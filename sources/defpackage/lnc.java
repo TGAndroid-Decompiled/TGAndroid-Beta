@@ -1,37 +1,31 @@
 package defpackage;
+
+import org.telegram.messenger.video.VideoPlayerHolderBase;
 public final class lnc implements Runnable {
     public final byte a;
-    public final dkb b;
-    public final ob3 c;
+    public final VideoPlayerHolderBase b;
+    public final float c;
 
-    public lnc(dkb dkbVar, ob3 ob3Var, byte b) {
+    public lnc(VideoPlayerHolderBase videoPlayerHolderBase, float f, byte b) {
         this.a = b;
-        this.b = dkbVar;
-        this.c = ob3Var;
+        this.b = videoPlayerHolderBase;
+        this.c = f;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        float f = this.c;
+        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
+        switch (b) {
             case 0:
-                dkb dkbVar = this.b;
-                ob3 ob3Var = this.c;
-                String str = wjc.a;
-                dc3 dc3Var = ((o84) ((mnc) dkbVar.c)).a.s;
-                ck U = dc3Var.U();
-                dc3Var.V(U, 1015, new zb3(U, ob3Var, (byte) 24));
+                videoPlayerHolderBase.lambda$setSpeed$5(f);
+                return;
+            case 1:
+                videoPlayerHolderBase.lambda$play$7(f);
                 return;
             default:
-                dkb dkbVar2 = this.b;
-                ob3 ob3Var2 = this.c;
-                synchronized (ob3Var2) {
-                }
-                String str2 = wjc.a;
-                t84 t84Var = ((o84) ((mnc) dkbVar2.c)).a;
-                dc3 dc3Var2 = t84Var.s;
-                ck R = dc3Var2.R((d47) dc3Var2.d.e);
-                dc3Var2.V(R, 1020, new dv2(R, ob3Var2, (byte) 17));
-                t84Var.S = null;
+                videoPlayerHolderBase.lambda$setVolume$10(f);
                 return;
         }
     }

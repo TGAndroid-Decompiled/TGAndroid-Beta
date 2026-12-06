@@ -1,101 +1,29 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
-public final class sc5 implements ya9 {
-    private final Path a = new Path();
-    public final Paint b;
-    public final nd5 c;
+import org.telegram.ui.LaunchActivity;
+public final class sc5 implements ut7 {
+    public final long a;
+    public final LaunchActivity b;
+    public final k5 c;
 
-    public sc5(nd5 nd5Var) {
-        this.c = nd5Var;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(-14603467);
+    public sc5(long j, LaunchActivity launchActivity, k5 k5Var) {
+        this.a = j;
+        this.b = launchActivity;
+        this.c = k5Var;
     }
 
     @Override
-    public final void j(View view, nb9 nb9Var, boolean z, boolean z2) {
-        TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
-        String str = nb9Var.f;
-        if (str == null) {
-            str = "👍";
-        }
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        tL_textWithEntities.text = str;
-        long j = nb9Var.g;
-        if (j != 0) {
-            tL_messageEntityCustomEmoji.document_id = j;
-            tL_messageEntityCustomEmoji.offset = 0;
-            tL_messageEntityCustomEmoji.length = str.length();
-            tL_textWithEntities.entities.add(tL_messageEntityCustomEmoji);
-        }
-        nd5 nd5Var = this.c;
-        nd5Var.o1(tL_textWithEntities);
-        sb5 sb5Var = nd5Var.w1;
-        if (sb5Var.o()) {
-            sb5Var.k();
-        } else {
-            sb5Var.l();
-        }
-        d73 reactionsWindow = nd5Var.z1.getReactionsWindow();
-        if (reactionsWindow != null && !reactionsWindow.r) {
-            nd5Var.z1.getReactionsWindow().e();
-            nd5Var.z1.k();
-        }
-    }
-
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final boolean m() {
-        return false;
-    }
-
-    @Override
-    public final void q(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
-        int i2 = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-        Paint paint = this.b;
-        if (i2 > 0) {
-            canvas.drawRoundRect(rectF, f, f, paint);
-        } else {
-            canvas.drawRect(rectF, paint);
-        }
-        if (Build.VERSION.SDK_INT >= 29 && canvas.isHardwareAccelerated()) {
-            nd5 nd5Var = this.c;
-            if (nd5Var.C4 != null) {
-                canvas.save();
-                if (i2 > 0) {
-                    this.a.rewind();
-                    this.a.addRoundRect(rectF, f, f, Path.Direction.CW);
-                    this.a.close();
-                    canvas.clipPath(this.a);
-                } else {
-                    canvas.clipRect(rectF);
-                }
-                canvas.translate(-nd5Var.z1.getX(), -nd5Var.z1.getY());
-                float f4 = nd5Var.D4;
-                canvas.scale(f4, f4);
-                canvas.drawRenderNode(nd5Var.C4);
-                canvas.restore();
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        qe2 qe2Var;
+        TLRPC.GroupCall groupCall;
+        if (VoIPService.getSharedInstance() != null) {
+            yt7.e().n(this, yt7.w2);
+            VoIPService sharedInstance = VoIPService.getSharedInstance();
+            if (sharedInstance != null && (qe2Var = sharedInstance.groupCall) != null && (groupCall = qe2Var.b) != null && groupCall.id == this.a && !this.b.isFinishing()) {
+                td5.N0(this.b, this.c, null, null, false, null);
             }
         }
-    }
-
-    @Override
-    public final boolean u() {
-        return true;
-    }
-
-    @Override
-    public final void s() {
     }
 }

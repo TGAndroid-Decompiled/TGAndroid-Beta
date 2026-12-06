@@ -1,60 +1,40 @@
 package defpackage;
 
-import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-public final class zb8 implements ya9 {
-    public final wc8 a;
+import org.telegram.tgnet.TLRPC;
+public final class zb8 implements n67 {
+    public final dd8 a;
 
-    public zb8(wc8 wc8Var) {
-        this.a = wc8Var;
+    public zb8(dd8 dd8Var) {
+        this.a = dd8Var;
     }
 
     @Override
-    public final void j(View view, nb9 nb9Var, boolean z, boolean z2) {
-        wc8 wc8Var = this.a;
-        if (!z) {
-            wc8Var.f0(new ag7(this, view, nb9Var, z, z2));
-        } else {
-            rj.X(wc8Var.w2, wc8Var.v1, 1, new yw1(this, z, nb9Var, view));
-        }
+    public final void G(TLRPC.BotInlineResult botInlineResult, boolean z, int i) {
+        dd8 dd8Var = this.a;
+        xj.X(dd8Var.c2, dd8Var.b1, 1, new t42(this, botInlineResult, z, i, (byte) 1));
     }
 
     @Override
-    public final boolean k() {
-        return true;
+    public final void G0(int i, int i2, CharSequence charSequence, boolean z) {
+        this.a.B1.x1(i, i2, charSequence, z);
     }
 
     @Override
-    public final boolean m() {
-        return this.a.I0();
+    public final void M0(String str) {
+        wb8 wb8Var = this.a.B1;
+        wb8Var.a0();
+        wb8Var.V0.d(str);
     }
 
     @Override
-    public final void q(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
-        wc8 wc8Var = this.a;
-        Paint paint = wc8Var.h2;
-        rp rpVar = wc8Var.J1;
-        float f4 = -f2;
-        float f5 = -f3;
-        rpVar.j(f4, f5, wc8Var.getMeasuredWidth() + f4, wc8Var.getMeasuredHeight() + f5);
-        if (f > 0.0f) {
-            canvas.drawRoundRect(rectF, f, f, (Paint) rpVar.a);
-            canvas.drawRoundRect(rectF, f, f, paint);
-            return;
-        }
-        canvas.drawRect(rectF, (Paint) rpVar.a);
-        canvas.drawRect(rectF, paint);
+    public final Paint.FontMetricsInt g0() {
+        return this.a.B1.getEditField().getPaint().getFontMetricsInt();
     }
 
     @Override
-    public final void s() {
-        ((ljb) this.a.K1).b(false);
-    }
-
-    @Override
-    public final boolean u() {
-        return false;
+    public final void u0(TLRPC.TL_document tL_document, String str, Object obj) {
+        dd8 dd8Var = this.a;
+        xj.X(dd8Var.c2, dd8Var.b1, 1, new ov0(this, tL_document, str, obj, (byte) 14));
     }
 }

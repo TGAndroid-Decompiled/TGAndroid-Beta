@@ -1,21 +1,44 @@
 package defpackage;
 
-import android.webkit.WebView;
-public final class jw0 implements WebView.FindListener {
-    public final lw0 a;
+import android.webkit.JsResult;
+public final class jw0 implements td {
+    public final byte a;
+    public final boolean[] b;
+    public final JsResult c;
 
-    public jw0(lw0 lw0Var) {
-        this.a = lw0Var;
+    public jw0(boolean[] zArr, JsResult jsResult, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = jsResult;
     }
 
     @Override
-    public final void onFindResultReceived(int i, int i2, boolean z) {
-        lw0 lw0Var = this.a;
-        lw0Var.H = i;
-        lw0Var.I = i2;
-        Runnable runnable = lw0Var.J;
-        if (runnable != null) {
-            runnable.run();
+    public final void r(wd wdVar, int i) {
+        byte b = this.a;
+        JsResult jsResult = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.cancel();
+                    return;
+                }
+                return;
+            case 1:
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.confirm();
+                    return;
+                }
+                return;
+            default:
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.confirm();
+                    return;
+                }
+                return;
         }
     }
 }

@@ -1,39 +1,34 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class u6a extends v95 {
-    public final byte Q;
-    public final g8a R;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
+public final class u6a implements td, fd9 {
+    public final r8a a;
 
-    public u6a(g8a g8aVar, byte b) {
-        super(40);
-        this.Q = b;
-        this.R = g8aVar;
+    public u6a(r8a r8aVar) {
+        this.a = r8aVar;
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, re9 re9Var, int i) {
-        switch (this.Q) {
-            case 0:
-                try {
-                    gy3 gy3Var = new gy3((byte) 3, recyclerView.getContext(), this);
-                    gy3Var.a = i;
-                    v0(gy3Var);
-                    return;
-                } catch (Exception e) {
-                    ef4.g(e, true);
-                    return;
-                }
-            default:
-                try {
-                    gy3 gy3Var2 = new gy3((byte) 5, recyclerView.getContext(), this);
-                    gy3Var2.a = i;
-                    v0(gy3Var2);
-                    return;
-                } catch (Exception e2) {
-                    ef4.g(e2, true);
-                    return;
-                }
+    public final void e() {
+        this.a.l();
+    }
+
+    @Override
+    public final void r(wd wdVar, int i) {
+        r8a r8aVar = this.a;
+        int i2 = r8aVar.W;
+        ConnectionsManager.getInstance(i2).sendRequest(new TL_account.clearRecentEmojiStatuses(), null);
+        yw6 d0 = yw6.d0(i2);
+        ArrayList[] arrayListArr = d0.F0;
+        ArrayList arrayList = arrayListArr[0];
+        if (arrayList != null) {
+            arrayList.clear();
         }
+        d0.E0[0] = 0;
+        d0.getMessagesStorage().a.b(new xt6(d0, (byte) 9));
+        ArrayList arrayList2 = arrayListArr[0];
+        r8aVar.B(false, true, true);
     }
 }

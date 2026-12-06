@@ -1,26 +1,25 @@
 package defpackage;
+public final class ss extends ma {
+    public final String c;
+    public final byte d;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class ss implements xbb {
-    public final View a;
-    public final TLRPC.StickerSetCovered b;
-    public final us c;
-
-    public ss(us usVar, View view, TLRPC.StickerSetCovered stickerSetCovered) {
-        this.c = usVar;
-        this.a = view;
-        this.b = stickerSetCovered;
+    public ss(int i, int i2, String str) {
+        super(i, false);
+        this.d = i2;
+        this.c = str;
     }
 
-    @Override
-    public final void a() {
-        l29 l29Var = ((rs) this.a).f;
-        if (l29Var != null) {
-            l29Var.a(true, true);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && ss.class == obj.getClass()) {
+                ss ssVar = (ss) obj;
+                if (this.d == ssVar.d && this.c.equals(ssVar.c)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        lm6 lm6Var = this.c.a;
-        TLRPC.StickerSetCovered stickerSetCovered = this.b;
-        lm6Var.k(stickerSetCovered.set.id, stickerSetCovered);
+        return true;
     }
 }

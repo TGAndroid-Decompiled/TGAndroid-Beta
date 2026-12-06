@@ -1,102 +1,95 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class h6b extends mz0 implements nt7 {
-    public final long O1;
-    public final bs0 P1;
-    public final FrameLayout Q1;
-    public final vm4 R1;
-    public Runnable S1;
-    public final TLRPC.InputPeer T1;
-    public final boolean U1;
-    public ahc V1;
-    public boolean W1;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+public final class h6b extends t2b {
+    public Paint[] r;
+    public final short s;
+    public final byte w;
 
-    public h6b(android.content.Context r17, defpackage.hvb r18, long r19, int r21, java.lang.String r22, java.lang.Runnable r23, long r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.h6b.<init>(android.content.Context, hvb, long, int, java.lang.String, java.lang.Runnable, long):void");
+    public h6b(Context context, int i, int i2) {
+        super(context);
+        this.s = i;
+        this.w = i2;
+        c();
     }
 
     @Override
-    public final sd9 B0(td9 td9Var) {
-        ahc ahcVar = new ahc(this.j1, getContext(), this.a, 0, true, new zo8(this, (byte) 28), this.H0);
-        this.V1 = ahcVar;
-        return ahcVar;
-    }
-
-    @Override
-    public final void E() {
-        super.E();
-        rt7.f(this.a).n(this, rt7.y3);
-        rt7.f(this.a).n(this, rt7.B3);
-    }
-
-    @Override
-    public final CharSequence E0() {
-        bs0 bs0Var = this.P1;
-        if (bs0Var == null) {
-            return null;
+    public final void a() {
+        int i;
+        int f;
+        float f2;
+        int i2;
+        int i3;
+        s2b s2bVar = new s2b(this.s);
+        this.a = s2bVar;
+        s2bVar.N = 105;
+        int i4 = 0;
+        s2bVar.L = false;
+        s2bVar.G = false;
+        s2bVar.J = true;
+        s2bVar.H = true;
+        s2bVar.I = false;
+        s2bVar.m = true;
+        s2bVar.h = true;
+        byte b = this.w;
+        if (b == 1) {
+            s2bVar.k = ul.M(24.0f);
         }
-        return ((TextView) bs0Var.b).getText();
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        Runnable runnable;
-        if (i == rt7.y3 || i == rt7.B3) {
-            ahc ahcVar = this.V1;
-            if (ahcVar != null) {
-                ahcVar.O(true);
-            }
-            long j = o4b.v(this.a, false).m().amount;
-            long j2 = this.O1;
-            ((TextView) this.P1.b).setText(ag6.H(',', "StarsNeededTitle", (int) (j2 - j)));
-            iz0 iz0Var = this.k1;
-            if (iz0Var != null) {
-                iz0Var.setTitle(E0());
-            }
-            if (j >= j2 && (runnable = this.S1) != null) {
-                runnable.run();
-                this.S1 = null;
-                dismiss();
-            }
-        }
-    }
-
-    @Override
-    public final void dismiss() {
-        super.dismiss();
-        bs0 bs0Var = this.P1;
-        if (bs0Var != null) {
-            ((jw4) bs0Var.c).setPaused(true);
-        }
-    }
-
-    @Override
-    public final void show() {
-        ns1 ns1Var;
-        if (!this.U1) {
-            zt2.u(null, 2131747071, new c41(n21.a(getContext()), this.H0), 2131624223, 36);
-        } else if (o4b.v(this.a, false).m().amount >= this.O1) {
-            Runnable runnable = this.S1;
-            if (runnable != null) {
-                runnable.run();
-                this.S1 = null;
-            }
+        if (b == 2) {
+            i = 40;
         } else {
-            e Q = LaunchActivity.Q();
-            if (Q instanceof bw1) {
-                bw1 bw1Var = (bw1) Q;
-                if (bw1Var.X7() && (ns1Var = bw1Var.a0) != null) {
-                    ns1Var.V();
-                }
-            }
-            super.show();
-            rt7.f(this.a).b(this, rt7.y3);
-            rt7.f(this.a).b(this, rt7.B3);
+            i = 20;
         }
+        this.r = new Paint[i];
+        while (true) {
+            Paint[] paintArr = this.r;
+            if (i4 >= paintArr.length) {
+                break;
+            }
+            paintArr[i4] = new Paint(1);
+            if (b == 2) {
+                if (i4 >= 20) {
+                    f2 = (i4 - 20) / 19.0f;
+                    i2 = -1005568;
+                    i3 = -2062336;
+                } else if (i4 % 5 == 0) {
+                    f = -2340;
+                } else {
+                    f2 = i4 / 19.0f;
+                    i2 = -10645;
+                    i3 = -20165;
+                }
+                f = qo2.f(f2, i2, i3);
+            } else {
+                f = qo2.f(i4 / (this.r.length - 1), -371690, -14281);
+            }
+            this.r[i4].setColorFilter(new PorterDuffColorFilter(f, PorterDuff.Mode.SRC_IN));
+            i4++;
+        }
+        s2b s2bVar2 = this.a;
+        s2bVar2.l = new d32(this, (byte) 9);
+        s2bVar2.r = (byte) 17;
+        s2bVar2.s = (byte) 18;
+        s2bVar2.t = (byte) 19;
+        if (b == 2) {
+            s2bVar2.M = true;
+            s2bVar2.r = (byte) 9;
+            s2bVar2.s = (byte) 11;
+            s2bVar2.t = (byte) 13;
+            s2bVar2.o = 1.6f;
+            s2bVar2.x = (short) 1400;
+            s2bVar2.y = (short) 1600;
+            s2bVar2.K = true;
+        }
+        s2bVar2.P = svb.G6;
+        s2bVar2.c();
+    }
+
+    @Override
+    public final int getStarsRectWidth() {
+        return getMeasuredWidth();
     }
 }

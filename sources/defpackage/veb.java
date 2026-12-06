@@ -1,10 +1,11 @@
 package defpackage;
 
-import java.util.ArrayList;
-public interface veb {
-    void a(ArrayList arrayList);
-
-    void b(long j, long j2, boolean z);
-
-    void c();
+import android.text.StaticLayout;
+public final class veb {
+    public qm a;
+    public StaticLayout b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
 }

@@ -1,10 +1,9 @@
 package defpackage;
 
-import android.content.res.Resources;
-import android.graphics.Rect;
 import android.view.View;
-import androidx.appcompat.widget.SearchView;
-public final class hx0 implements View.OnLayoutChangeListener {
+import android.view.WindowInsets;
+import org.telegram.ui.SecretMediaViewer;
+public final class hx0 implements View.OnApplyWindowInsetsListener {
     public final byte a;
     public final Object b;
 
@@ -14,72 +13,16 @@ public final class hx0 implements View.OnLayoutChangeListener {
     }
 
     @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        int i9;
+    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
         byte b = this.a;
-        int i10 = 0;
         Object obj = this.b;
         switch (b) {
             case 0:
-                view.removeOnLayoutChangeListener(this);
-                vx0 vx0Var = (vx0) obj;
-                wq0 wq0Var = vx0Var.o0;
-                mx0 mx0Var = vx0Var.x;
-                mx0Var.setSwipeOffsetY(mx0Var.getHeight());
-                vx0Var.f.setAlpha(1.0f);
-                if (vx0Var.I0 != Float.MAX_VALUE) {
-                    mx0Var.setSwipeOffsetAnimationDisallowed(true);
-                    mx0Var.setOffsetY(vx0Var.I0);
-                    mx0Var.setSwipeOffsetAnimationDisallowed(false);
-                }
-                vx0Var.E.l(true, true);
-                co coVar = new co((int[]) null);
-                coVar.d();
-                if (!vx0Var.H0 && !vx0Var.p()) {
-                    axa axaVar = new axa((Object) mx0Var, (xn4) q32.c0, 0.0f);
-                    bxa bxaVar = new bxa(0.0f);
-                    bxaVar.a(0.75f);
-                    bxaVar.b(500.0f);
-                    axaVar.m = bxaVar;
-                    axaVar.a(new gx0(coVar, (byte) 0));
-                    axaVar.h();
-                } else {
-                    mx0Var.e(mx0Var.getTopActionBarOffsetY() + (-mx0Var.getOffsetY()), false, new ts0(coVar, (byte) 5));
-                }
-                mx0Var.L = true;
-                if (vx0Var.f0 && wq0Var != null) {
-                    wq0Var.setAlpha(0.0f);
-                    wq0Var.animate().alpha(1.0f).setDuration(220L).start();
-                    return;
-                }
-                return;
+                return ((ay0) obj).r(view, windowInsets);
             case 1:
-                ((f51) obj).m0();
-                return;
+                return ((qy0) obj).S(windowInsets);
             default:
-                SearchView searchView = (SearchView) obj;
-                SearchView.SearchAutoComplete searchAutoComplete = searchView.G;
-                View view2 = searchView.O;
-                if (view2.getWidth() > 1) {
-                    Resources resources = searchView.getContext().getResources();
-                    int paddingLeft = searchView.I.getPaddingLeft();
-                    Rect rect = new Rect();
-                    boolean a = wqc.a(searchView);
-                    if (searchView.g0) {
-                        i10 = resources.getDimensionPixelSize(2131165225) + resources.getDimensionPixelSize(2131165226);
-                    }
-                    searchAutoComplete.getDropDownBackground().getPadding(rect);
-                    int i11 = rect.left;
-                    if (a) {
-                        i9 = -i11;
-                    } else {
-                        i9 = paddingLeft - (i11 + i10);
-                    }
-                    searchAutoComplete.setDropDownHorizontalOffset(i9);
-                    searchAutoComplete.setDropDownWidth((((view2.getWidth() + rect.left) + rect.right) + i10) - paddingLeft);
-                    return;
-                }
-                return;
+                return ((SecretMediaViewer) obj).f(windowInsets);
         }
     }
 }

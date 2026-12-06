@@ -1,60 +1,39 @@
 package defpackage;
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.RunnableFuture;
-import java.util.concurrent.locks.LockSupport;
-public final class aqf extends rof implements RunnableFuture {
-    public volatile udc n;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+public final class aqf extends c4 {
+    public static final Parcelable.Creator<aqf> CREATOR = new fdf((byte) 25);
+    public final ArrayList a;
 
-    public aqf(Callable callable) {
-        this.n = new udc(this, callable);
+    public aqf(ArrayList arrayList) {
+        r4f.h(arrayList);
+        this.a = arrayList;
     }
 
-    @Override
-    public final String a() {
-        udc udcVar = this.n;
-        if (udcVar != null) {
-            return wx6.o("task=[", udcVar.toString(), "]");
-        }
-        return super.a();
-    }
-
-    @Override
-    public final void d() {
-        udc udcVar;
-        Object obj = this.a;
-        if ((obj instanceof jof) && ((jof) obj).a && (udcVar = this.n) != null) {
-            fw fwVar = udc.h;
-            fw fwVar2 = udc.f;
-            Runnable runnable = (Runnable) udcVar.get();
-            if (runnable instanceof Thread) {
-                fpf fpfVar = new fpf(udcVar);
-                fpf.a(fpfVar, Thread.currentThread());
-                if (udcVar.compareAndSet(runnable, fpfVar)) {
-                    try {
-                        Thread thread = (Thread) runnable;
-                        thread.interrupt();
-                        if (((Runnable) udcVar.getAndSet(fwVar2)) == fwVar) {
-                            LockSupport.unpark(thread);
-                        }
-                    } catch (Throwable th) {
-                        if (((Runnable) udcVar.getAndSet(fwVar2)) == fwVar) {
-                            LockSupport.unpark((Thread) runnable);
-                        }
-                        throw th;
-                    }
-                }
+    public final boolean equals(Object obj) {
+        if (obj instanceof aqf) {
+            ArrayList arrayList = ((aqf) obj).a;
+            ArrayList arrayList2 = this.a;
+            if (arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2)) {
+                return true;
             }
+            return false;
         }
-        this.n = null;
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{new HashSet(this.a)});
     }
 
     @Override
-    public final void run() {
-        udc udcVar = this.n;
-        if (udcVar != null) {
-            udcVar.run();
-        }
-        this.n = null;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.p(parcel, 1, this.a);
+        u6f.s(parcel, r);
     }
 }

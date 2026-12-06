@@ -1,48 +1,31 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class du1 implements Runnable {
-    public final byte a;
-    public final e97 b;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.UndoView;
+public final class du1 extends z15 {
+    public final gw1 i1;
 
-    public du1(kea keaVar, e97 e97Var) {
-        this.a = (byte) 2;
-        this.b = e97Var;
+    public du1(gw1 gw1Var, Activity activity, e eVar) {
+        super(activity, eVar);
+        this.i1 = gw1Var;
     }
 
     @Override
-    public final void run() {
-        TLRPC.Message message;
-        byte b = this.a;
-        e97 e97Var = this.b;
-        switch (b) {
-            case 0:
-                e97Var.q = false;
-                return;
-            case 1:
-                gac.f(e97Var);
-                return;
-            case 2:
-                if (e97Var != null && (message = e97Var.k) != null) {
-                    message.reqId = 0;
-                    return;
-                }
-                return;
-            case 3:
-                m50 m50Var = (m50) lvb.e5.remove(e97Var);
-                if (m50Var != null) {
-                    m50Var.i = null;
-                    return;
-                }
-                return;
-            default:
-                rt7.f(e97Var.K1).k(118, e97Var);
-                return;
+    public final void y0() {
+        gw1 gw1Var = this.i1;
+        gw1Var.i6();
+        UndoView undoView = gw1Var.N3;
+        if (undoView == null) {
+            return;
         }
+        undoView.j(75, 0L, null);
+        gw1Var.getMessagesController().w4(gw1Var.l6, "CONVERT_GIGAGROUP");
     }
 
-    public du1(e97 e97Var, byte b) {
-        this.a = b;
-        this.b = e97Var;
+    @Override
+    public final void z0() {
+        gw1 gw1Var = this.i1;
+        gw1Var.getMessagesController().Q(gw1Var.getParentActivity(), gw1Var.e, gw1Var, new gf1(this, (byte) 9));
     }
 }

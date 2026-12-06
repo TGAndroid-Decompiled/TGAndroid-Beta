@@ -1,61 +1,49 @@
 package defpackage;
-public final class ib0 extends pt9 {
-    public final String b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final long f;
+public final class ib0 extends aq7 {
+    public final zp7 a;
+    public final yp7 b;
 
-    public ib0(String str, String str2, String str3, String str4, long j) {
-        if (str != null) {
-            this.b = str;
-            if (str2 != null) {
-                this.c = str2;
-                this.d = str3;
-                if (str4 != null) {
-                    this.e = str4;
-                    this.f = j;
-                    return;
-                }
-                b8d.i("Null variantId");
-                throw null;
-            }
-            b8d.i("Null parameterKey");
-            throw null;
-        }
-        b8d.i("Null rolloutId");
-        throw null;
+    public ib0(zp7 zp7Var, yp7 yp7Var) {
+        this.a = zp7Var;
+        this.b = yp7Var;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof pt9) {
-                ib0 ib0Var = (ib0) ((pt9) obj);
-                if (this.b.equals(ib0Var.b) && this.c.equals(ib0Var.c) && this.d.equals(ib0Var.d) && this.e.equals(ib0Var.e) && this.f == ib0Var.f) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof aq7) {
+            aq7 aq7Var = (aq7) obj;
+            zp7 zp7Var = this.a;
+            if (zp7Var != null ? zp7Var.equals(((ib0) aq7Var).a) : ((ib0) aq7Var).a == null) {
+                yp7 yp7Var = this.b;
+                ib0 ib0Var = (ib0) aq7Var;
+                if (yp7Var != null ? yp7Var.equals(ib0Var.b) : ib0Var.b == null) {
                     return true;
                 }
-                return false;
             }
-            return false;
         }
-        return true;
+        return false;
     }
 
     public final int hashCode() {
-        long j = this.f;
-        return ((((((((this.b.hashCode() ^ 1000003) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e.hashCode()) * 1000003) ^ ((int) ((j >>> 32) ^ j));
+        int hashCode;
+        int i = 0;
+        zp7 zp7Var = this.a;
+        if (zp7Var == null) {
+            hashCode = 0;
+        } else {
+            hashCode = zp7Var.hashCode();
+        }
+        int i2 = (hashCode ^ 1000003) * 1000003;
+        yp7 yp7Var = this.b;
+        if (yp7Var != null) {
+            i = yp7Var.hashCode();
+        }
+        return i2 ^ i;
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("RolloutAssignment{rolloutId=");
-        sb.append(this.b);
-        sb.append(", parameterKey=");
-        sb.append(this.c);
-        sb.append(", parameterValue=");
-        sb.append(this.d);
-        sb.append(", variantId=");
-        sb.append(this.e);
-        sb.append(", templateVersion=");
-        return wx6.q(sb, this.f, "}");
+        return "NetworkConnectionInfo{networkType=" + this.a + ", mobileSubtype=" + this.b + "}";
     }
 }

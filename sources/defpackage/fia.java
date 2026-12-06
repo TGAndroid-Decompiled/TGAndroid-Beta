@@ -1,16 +1,18 @@
 package defpackage;
+public final class fia extends cz2 {
+    public Object a;
+    public final gia b;
+    public int c;
 
-import android.content.Context;
-public final class fia extends xy8 {
-    public final nia H;
-
-    public fia(nia niaVar, nia niaVar2, Context context) {
-        super(niaVar2, context);
-        this.H = niaVar;
+    public fia(gia giaVar, cz2 cz2Var) {
+        super(cz2Var);
+        this.b = giaVar;
     }
 
     @Override
-    public final void f() {
-        this.H.c.g3.O(true);
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= Integer.MIN_VALUE;
+        return this.b.b(this);
     }
 }

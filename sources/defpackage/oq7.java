@@ -1,33 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class oq7 implements RequestDelegate {
-    public final byte a;
-    public final lr7 b;
+import android.view.View;
+public final class oq7 implements fd9, by7 {
+    public final rr7 a;
 
-    public oq7(lr7 lr7Var, byte b) {
-        this.a = b;
-        this.b = lr7Var;
+    public oq7(rr7 rr7Var) {
+        this.a = rr7Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        lr7 lr7Var = this.b;
-        switch (b) {
-            case 0:
-                pl.e3(new mj7(lr7Var, tLObject, (byte) 7));
-                return;
-            default:
-                if (tLObject instanceof TLRPC.Updates) {
-                    lr7Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
-                    return;
-                } else {
-                    lr7Var.getClass();
-                    return;
-                }
-        }
+    public final void e() {
+        this.a.b2();
+    }
+
+    @Override
+    public final zad w0(View view, zad zadVar) {
+        uu5 I0 = ul.I0(zadVar, false);
+        int i = I0.d;
+        rr7 rr7Var = this.a;
+        rr7Var.H = i;
+        rr7Var.Q = zadVar.a.f(8).d;
+        view.setPadding(I0.a, view.getPaddingTop(), I0.c, 0);
+        rr7Var.W1(false);
+        view.post(new rq7(rr7Var, (byte) 2));
+        return zad.b;
     }
 }

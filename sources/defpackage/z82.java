@@ -1,59 +1,69 @@
 package defpackage;
+
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
 public final class z82 implements Runnable {
     public final byte a;
-    public final j92 b;
+    public final o92 b;
+    public final ql0 c;
 
-    public z82(j92 j92Var, byte b) {
+    public z82(o92 o92Var, ql0 ql0Var, byte b) {
         this.a = b;
-        this.b = j92Var;
+        this.b = o92Var;
+        this.c = ql0Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        j92 j92Var = this.b;
+        ql0 ql0Var = this.c;
+        o92 o92Var = this.b;
         switch (b) {
             case 0:
-                j92 j92Var2 = this.b;
-                j92Var2.W(true, 2147483646, 0, 0L, false);
-                eb7 eb7Var = j92Var2.l0;
-                if (eb7Var != null) {
-                    eb7Var.f(false);
-                    j92Var2.l0 = null;
+                op9 op9Var = o92Var.K;
+                View J1 = op9Var.J1(ql0Var);
+                if (J1 instanceof fq9) {
+                    ((fq9) J1).g(ql0Var, op9Var.getMapDelegate());
+                    return;
+                } else {
+                    op9Var.h3.O(false);
                     return;
                 }
-                return;
             case 1:
-                j92 j92Var3 = this.b;
-                j92Var3.W(false, 0, 0, 0L, false);
-                eb7 eb7Var2 = j92Var3.l0;
-                if (eb7Var2 != null) {
-                    eb7Var2.f(true);
-                    j92Var3.l0 = null;
-                    return;
-                }
+                o92Var.K.g5(ql0Var, 0);
                 return;
             case 2:
-                if (!nic.h(j92Var.J).p()) {
-                    new mr8(j92Var.d.k1, j92Var.getContext(), j92Var.J, 43, true).show();
-                    return;
-                }
+                o92Var.K.g5(ql0Var, 1);
                 return;
             case 3:
-                if (j92Var.a0 && j92Var.c0 == null && j92Var.d0 == 0) {
-                    j92Var.p0();
-                    return;
-                }
+                o92Var.K.g5(ql0Var, 2);
                 return;
             case 4:
-                ip9 ip9Var = j92Var.L;
-                if (ip9Var != null) {
-                    ip9Var.setSendEnabled(j92Var.K.O3());
-                    return;
-                }
+                o92Var.K.g5(ql0Var, 3);
+                return;
+            case 5:
+                o92Var.K.f5(ql0Var, new TL_iv.pageBlockParagraph());
+                return;
+            case 6:
+                op9 op9Var2 = o92Var.K;
+                ArrayList arrayList = op9.B4;
+                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
+                pageblockblockquote.caption = new TL_iv.textEmpty();
+                op9Var2.e5(this.c, pageblockblockquote, 0, 0, false, false);
+                return;
+            case 7:
+                op9 op9Var3 = o92Var.K;
+                ArrayList arrayList2 = op9.B4;
+                TL_iv.pageBlockPullquote pageblockpullquote = new TL_iv.pageBlockPullquote();
+                pageblockpullquote.caption = new TL_iv.textEmpty();
+                op9Var3.e5(this.c, pageblockpullquote, 0, 0, false, false);
+                return;
+            case 8:
+                o92Var.K.f5(ql0Var, new TL_iv.pageBlockPreformatted());
                 return;
             default:
-                j92Var.x0();
+                o92Var.K.f5(ql0Var, new TL_iv.pageBlockFooter());
                 return;
         }
     }

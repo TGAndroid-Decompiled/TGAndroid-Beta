@@ -1,8 +1,9 @@
 package defpackage;
-public enum gee implements z0f {
-    CLASSIFICATION_UNKNOWN(0),
-    CLASSIFICATION_NONE(1),
-    CLASSIFICATION_ALL(2);
+public enum gee implements d1f {
+    REASON_UNKNOWN(0),
+    REASON_MISSING(1),
+    REASON_UPGRADE(2),
+    REASON_INVALID(3);
     
     public final byte a;
 

@@ -1,34 +1,24 @@
 package defpackage;
-public enum e2c extends f4c {
+public enum e2c extends m4c {
     public e2c() {
-        super("ScriptDataEscapedDash", 22);
+        super("ScriptDataLessthanSign", 16);
     }
 
     @Override
-    public final void c(p1c p1cVar, jl1 jl1Var) {
-        if (jl1Var.j()) {
-            p1cVar.l(this);
-            p1cVar.c = f4c.a;
-            return;
-        }
-        char d = jl1Var.d();
-        d2c d2cVar = f4c.L;
-        if (d != 0) {
-            if (d != '-') {
-                if (d != '<') {
-                    p1cVar.f(d);
-                    p1cVar.c = d2cVar;
-                    return;
-                }
-                p1cVar.c = f4c.O;
+    public final void c(w1c w1cVar, pl1 pl1Var) {
+        char d = pl1Var.d();
+        if (d != '!') {
+            if (d != '/') {
+                w1cVar.h("<");
+                pl1Var.q();
+                w1cVar.c = m4c.f;
                 return;
             }
-            p1cVar.f(d);
-            p1cVar.c = f4c.N;
+            w1cVar.e();
+            w1cVar.c = m4c.H;
             return;
         }
-        p1cVar.m(this);
-        p1cVar.f((char) 65533);
-        p1cVar.c = d2cVar;
+        w1cVar.h("<!");
+        w1cVar.c = m4c.J;
     }
 }

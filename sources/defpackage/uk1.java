@@ -1,97 +1,31 @@
 package defpackage;
+public final class uk1 extends vk1 {
+    public final Throwable a;
 
-import j$.util.Objects;
-public final class uk1 implements sk1 {
-    public final long a;
-    public final long b;
-    public final boolean c;
-    public final e36 d;
-
-    public uk1(long j, long j2, boolean z, e36 e36Var) {
-        boolean z2;
-        if (j != -9223372036854775807L && j2 != -9223372036854775807L && j > j2) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        q4f.f(z2);
-        this.a = j;
-        this.b = j2;
-        this.c = z;
-        this.d = e36Var;
-    }
-
-    @Override
-    public final mr4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
+    public uk1(Throwable th) {
+        this.a = th;
     }
 
     public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && uk1.class == obj.getClass()) {
-                uk1 uk1Var = (uk1) obj;
-                if (this.a == uk1Var.a && this.b == uk1Var.b && this.c == uk1Var.c && Objects.equals(this.d, uk1Var.d)) {
-                    return true;
-                }
-                return false;
+        if (obj instanceof uk1) {
+            if (dw5.a(this.a, ((uk1) obj).a)) {
+                return true;
             }
             return false;
         }
-        return true;
+        return false;
     }
 
     public final int hashCode() {
-        int i;
-        int b = (((h1f.b(this.b) + ((h1f.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
-        e36 e36Var = this.d;
-        if (e36Var != null) {
-            i = e36Var.hashCode();
-        } else {
-            i = 0;
+        Throwable th = this.a;
+        if (th != null) {
+            return th.hashCode();
         }
-        return b + i;
-    }
-
-    public final String toString() {
-        Object valueOf;
-        String n;
-        String str;
-        StringBuilder sb = new StringBuilder("Chapter: startTimeMs=");
-        long j = this.a;
-        if (j == -9223372036854775807L) {
-            valueOf = "UNSET";
-        } else {
-            valueOf = Long.valueOf(j);
-        }
-        sb.append(valueOf);
-        long j2 = this.b;
-        String str2 = "";
-        if (j2 == -9223372036854775807L) {
-            n = "";
-        } else {
-            n = wx6.n(j2, ", endTimeMs=");
-        }
-        sb.append(n);
-        if (!this.c) {
-            str = "";
-        } else {
-            str = ", hidden";
-        }
-        sb.append(str);
-        e36 e36Var = this.d;
-        if (e36Var != null) {
-            str2 = ", title=" + e36Var;
-        }
-        sb.append(str2);
-        return sb.toString();
+        return 0;
     }
 
     @Override
-    public final void b(tx6 tx6Var) {
+    public final String toString() {
+        return "Closed(" + this.a + ')';
     }
 }

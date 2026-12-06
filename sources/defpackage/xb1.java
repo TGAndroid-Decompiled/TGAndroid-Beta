@@ -1,12 +1,4 @@
 package defpackage;
-
-import android.os.CancellationSignal;
-public abstract class xb1 {
-    public static void a(CancellationSignal cancellationSignal) {
-        cancellationSignal.cancel();
-    }
-
-    public static CancellationSignal b() {
-        return new CancellationSignal();
-    }
+public interface xb1 extends ht7 {
+    void a(Throwable th);
 }

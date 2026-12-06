@@ -1,48 +1,81 @@
 package defpackage;
-public final class puf extends fsf {
-    public static final puf r = new puf(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
 
-    public puf(int i, Object[] objArr) {
-        super((byte) 3);
-        this.h = objArr;
-        this.n = i;
+import android.text.TextUtils;
+import com.google.android.gms.cast.CastDevice;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+public final class puf {
+    public static final zi6 n = new zi6("SessionFlowSummary", null);
+    public static final String o = "21.4.0";
+    public static long p = System.currentTimeMillis();
+    public final uy2 a;
+    public final List b;
+    public final List c;
+    public final List d;
+    public final Map e;
+    public final jje f;
+    public final String g;
+    public final long h;
+    public final long i;
+    public se1 j;
+    public String k;
+    public String l;
+    public String m;
+
+    public puf(jje jjeVar, String str) {
+        lcf lcfVar = lcf.F;
+        uy2 uy2Var = new uy2((byte) 2);
+        uy2Var.c = lcfVar;
+        this.a = uy2Var;
+        this.b = DesugarCollections.synchronizedList(new ArrayList());
+        this.c = DesugarCollections.synchronizedList(new ArrayList());
+        this.d = DesugarCollections.synchronizedList(new ArrayList());
+        this.e = DesugarCollections.synchronizedMap(new HashMap());
+        this.f = jjeVar;
+        this.g = str;
+        this.h = System.currentTimeMillis();
+        long j = p;
+        p = 1 + j;
+        this.i = j;
     }
 
-    @Override
-    public final Object get(int i) {
-        hgf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
+    public final void a(se1 se1Var) {
+        if (se1Var == null) {
+            b(2);
+            return;
+        }
+        r4f.e("Must be called from the main thread.");
+        CastDevice castDevice = se1Var.k;
+        if (castDevice == null) {
+            b(3);
+            return;
+        }
+        this.j = se1Var;
+        String str = this.l;
+        String str2 = castDevice.x;
+        if (str == null) {
+            this.l = str2;
+            this.m = castDevice.e;
+            se1Var.e();
+        } else if (!TextUtils.equals(str, str2)) {
+            b(5);
+        }
     }
 
-    @Override
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int i() {
-        return this.n;
-    }
-
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    public final void b(int i) {
+        Integer valueOf = Integer.valueOf(i - 1);
+        Map map = this.e;
+        fjd fjdVar = (fjd) map.get(valueOf);
+        if (fjdVar == null) {
+            fjd fjdVar2 = new fjd(new h10(i));
+            fjdVar2.c = this.h;
+            map.put(valueOf, fjdVar2);
+            return;
+        }
+        fjdVar.d.incrementAndGet();
+        fjdVar.b = System.currentTimeMillis();
     }
 }

@@ -1,81 +1,47 @@
 package defpackage;
 
-import android.content.Context;
-import android.net.Uri;
-import android.os.Build;
-import android.webkit.RenderProcessGoneDetail;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class hw0 extends WebViewClient {
-    public final WebView a;
-    public final iw0 b;
+import android.webkit.GeolocationPermissions;
+public final class hw0 implements pv2 {
+    public final byte a;
+    public final nw0 b;
+    public final GeolocationPermissions.Callback c;
+    public final String d;
 
-    public hw0(iw0 iw0Var, WebView webView) {
-        this.b = iw0Var;
-        this.a = webView;
+    public hw0(nw0 nw0Var, GeolocationPermissions.Callback callback, String str, byte b) {
+        this.a = b;
+        this.b = nw0Var;
+        this.c = callback;
+        this.d = str;
     }
 
     @Override
-    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
-        hvb hvbVar;
-        Integer valueOf;
-        Boolean valueOf2;
-        int i = Build.VERSION.SDK_INT;
-        lw0 lw0Var = this.b.e;
-        if (i >= 26) {
-            StringBuilder sb = new StringBuilder("newWebView.onRenderProcessGone priority=");
-            if (renderProcessGoneDetail == null) {
-                valueOf = null;
-            } else {
-                valueOf = Integer.valueOf(renderProcessGoneDetail.rendererPriorityAtExit());
-            }
-            sb.append(valueOf);
-            sb.append(" didCrash=");
-            if (renderProcessGoneDetail == null) {
-                valueOf2 = null;
-            } else {
-                valueOf2 = Boolean.valueOf(renderProcessGoneDetail.didCrash());
-            }
-            sb.append(valueOf2);
-            lw0Var.b(sb.toString());
-        } else {
-            lw0Var.b("newWebView.onRenderProcessGone");
+    public final void accept(Object obj) {
+        byte b = this.a;
+        String str = this.d;
+        GeolocationPermissions.Callback callback = this.c;
+        nw0 nw0Var = this.b;
+        Boolean bool = (Boolean) obj;
+        switch (b) {
+            case 0:
+                if (nw0Var.a != null) {
+                    nw0Var.a = null;
+                    if (bool.booleanValue()) {
+                        hw0 hw0Var = new hw0(nw0Var, callback, str, (byte) 1);
+                        boolean z = uw0.R0;
+                        nw0Var.e.R.R(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, hw0Var);
+                        return;
+                    }
+                    callback.invoke(str, false, false);
+                    return;
+                }
+                return;
+            default:
+                callback.invoke(str, bool.booleanValue(), false);
+                if (bool.booleanValue()) {
+                    nw0Var.e.R.U = true;
+                    return;
+                }
+                return;
         }
-        try {
-            if (!pl.M1(lw0Var.getContext())) {
-                return true;
-            }
-            Context context = lw0Var.getContext();
-            pw0 pw0Var = lw0Var.R;
-            if (pw0Var == null) {
-                hvbVar = null;
-            } else {
-                hvbVar = pw0Var.e;
-            }
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, hvbVar, context);
-            qd qdVar = alertDialog$Builder.a;
-            qdVar.S = ag6.M0(2131752061, null);
-            qdVar.U = pl.P2(ag6.M0(2131752062, null), -1, 0, new ts0(this, (byte) 3), null);
-            alertDialog$Builder.j(ag6.M0(2131747505, null), null);
-            qdVar.setOnDismissListener(new o1(this, (byte) 8));
-            alertDialog$Builder.o();
-            return true;
-        } catch (Exception e) {
-            ef4.g(e, true);
-            return false;
-        }
-    }
-
-    @Override
-    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
-        pw0 pw0Var = this.b.e.R;
-        if (pw0Var != null) {
-            Uri parse = Uri.parse(str);
-            boolean z = pw0.R0;
-            pw0Var.E(parse, null, !pw0Var.p0, false, false);
-            this.a.destroy();
-        }
-        return true;
     }
 }

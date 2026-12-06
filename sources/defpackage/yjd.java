@@ -1,62 +1,52 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.content.ContentProviderClient;
 import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.RemoteException;
-import android.util.Log;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import java.util.HashMap;
 public abstract class yjd {
-    public static final Uri a = new Uri.Builder().scheme("content").authority("com.google.android.gms.chimera").build();
+    public static final zi6 a = new zi6("CastDynamiteModule", null);
 
-    public static Intent a(Context context, uff uffVar) {
-        Bundle bundle;
-        ContentProviderClient acquireUnstableContentProviderClient;
-        String str = uffVar.a;
-        Intent intent = null;
-        if (str == null) {
-            return new Intent().setComponent(null);
-        }
-        if (uffVar.c) {
-            Bundle bundle2 = new Bundle();
-            bundle2.putString("serviceActionBundleKey", str);
-            try {
-                acquireUnstableContentProviderClient = context.getContentResolver().acquireUnstableContentProviderClient(a);
-            } catch (RemoteException | IllegalArgumentException e) {
-                Log.w("ServiceBindIntentUtils", "Dynamic intent resolution failed: ".concat(e.toString()));
-                bundle = null;
-            }
-            if (acquireUnstableContentProviderClient != null) {
-                bundle = acquireUnstableContentProviderClient.call("serviceIntentCall", null, bundle2);
-                acquireUnstableContentProviderClient.release();
-                if (bundle != null) {
-                    Intent intent2 = (Intent) bundle.getParcelable("serviceResponseIntentKey");
-                    if (intent2 != null) {
-                        intent = intent2;
-                    } else {
-                        PendingIntent pendingIntent = (PendingIntent) bundle.getParcelable("serviceMissingResolutionIntentKey");
-                        if (pendingIntent != null) {
-                            StringBuilder sb = new StringBuilder(str.length() + 72);
-                            sb.append("Dynamic lookup for intent failed for action ");
-                            sb.append(str);
-                            sb.append(" but has possible resolution");
-                            Log.w("ServiceBindIntentUtils", sb.toString());
-                            throw new njd(new su2(25, pendingIntent, null));
-                        }
-                    }
-                }
-                if (intent == null) {
-                    Log.w("ServiceBindIntentUtils", "Dynamic lookup for intent failed for action: ".concat(str));
-                }
+    public static rkd a(Context context, re1 re1Var, upd updVar, HashMap hashMap) {
+        rkd hcdVar;
+        tkd b = b(context);
+        px7 px7Var = new px7(context.getApplicationContext());
+        Parcel R = b.R();
+        ntd.d(R, px7Var);
+        ntd.c(R, re1Var);
+        ntd.d(R, updVar);
+        R.writeMap(hashMap);
+        Parcel T = b.T(R, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
+        int i = nkd.b;
+        if (readStrongBinder == null) {
+            hcdVar = 0;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ICastContext");
+            if (queryLocalInterface instanceof rkd) {
+                hcdVar = (rkd) queryLocalInterface;
             } else {
-                throw new RemoteException("Failed to acquire ContentProviderClient");
+                hcdVar = new hcd(readStrongBinder, "com.google.android.gms.cast.framework.ICastContext", (byte) 3);
             }
         }
-        if (intent == null) {
-            return new Intent(str).setPackage(uffVar.b);
+        T.recycle();
+        return hcdVar;
+    }
+
+    public static tkd b(Context context) {
+        try {
+            IBinder b = dv3.c(context, dv3.b, "com.google.android.gms.cast.framework.dynamite").b("com.google.android.gms.cast.framework.internal.CastDynamiteModuleImpl");
+            if (b == null) {
+                return null;
+            }
+            IInterface queryLocalInterface = b.queryLocalInterface("com.google.android.gms.cast.framework.internal.ICastDynamiteModule");
+            if (queryLocalInterface instanceof tkd) {
+                return (tkd) queryLocalInterface;
+            }
+            return new hcd(b, "com.google.android.gms.cast.framework.internal.ICastDynamiteModule", (byte) 3);
+        } catch (av3 e) {
+            throw new Exception(e);
         }
-        return intent;
     }
 }

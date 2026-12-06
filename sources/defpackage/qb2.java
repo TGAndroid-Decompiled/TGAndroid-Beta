@@ -1,72 +1,41 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class qb2 implements Runnable {
-    public final byte a;
-    public final cc2 b;
-    public final qd[] c;
-    public final int d;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class qb2 implements xr5 {
+    public boolean a;
+    public final d51 b;
+    public final f51 c;
 
-    public qb2(cc2 cc2Var, qd[] qdVarArr, int i, byte b) {
-        this.a = b;
-        this.b = cc2Var;
-        this.c = qdVarArr;
-        this.d = i;
+    public qb2(f51 f51Var, d51 d51Var) {
+        this.c = f51Var;
+        this.b = d51Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        final int i = this.d;
-        qd[] qdVarArr = this.c;
-        final cc2 cc2Var = this.b;
-        switch (b) {
-            case 0:
-                qd qdVar = qdVarArr[0];
-                if (qdVar != null) {
-                    qdVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                        @Override
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            byte b2 = r3;
-                            int i2 = i;
-                            cc2 cc2Var2 = cc2Var;
-                            switch (b2) {
-                                case 0:
-                                    cc2Var2.c0(i2);
-                                    return;
-                                default:
-                                    cc2Var2.a0(i2);
-                                    return;
-                            }
-                        }
-                    });
-                    cc2Var.showDialog(qdVarArr[0]);
+    public final void D(int i, Drawable drawable) {
+        d99 d99Var;
+        il0 il0Var;
+        if (!this.a) {
+            if ((i == 0 || i == 3) && drawable != null) {
+                this.a = true;
+                boolean z = drawable instanceof d99;
+                d51 d51Var = this.b;
+                if (z && (il0Var = (d99Var = (d99) drawable).C0) != null && il0Var.h()) {
+                    d99Var.B0 = new kz1(this, d51Var, (byte) 27);
                     return;
                 }
-                return;
-            default:
-                qd qdVar2 = qdVarArr[0];
-                if (qdVar2 != null) {
-                    qdVar2.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                        @Override
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            byte b2 = r3;
-                            int i2 = i;
-                            cc2 cc2Var2 = cc2Var;
-                            switch (b2) {
-                                case 0:
-                                    cc2Var2.c0(i2);
-                                    return;
-                                default:
-                                    cc2Var2.a0(i2);
-                                    return;
-                            }
-                        }
-                    });
-                    cc2Var.showDialog(qdVarArr[0]);
-                    return;
-                }
-                return;
+                this.c.d();
+                d51Var.run();
+            }
         }
+    }
+
+    @Override
+    public final void t(ImageReceiver imageReceiver) {
+    }
+
+    @Override
+    public final void y(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
     }
 }

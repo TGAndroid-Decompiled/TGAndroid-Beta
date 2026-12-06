@@ -1,32 +1,43 @@
 package defpackage;
-
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
 public final class ij7 implements Runnable {
-    public final ak7 a;
+    public final byte a;
     public final int b;
-    public final ArrayList c;
-    public final boolean d;
-    public final lm6 e;
-    public final lm6 f;
-    public final ArrayList h;
-    public final ArrayList n;
-    public final CountDownLatch r;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final Object f;
 
-    public ij7(ak7 ak7Var, int i, ArrayList arrayList, int i2, lm6 lm6Var, lm6 lm6Var2, ArrayList arrayList2, ArrayList arrayList3, CountDownLatch countDownLatch) {
-        this.a = ak7Var;
+    public ij7(Object obj, int i, int i2, int i3, int i4, byte b) {
+        this.a = b;
+        this.f = obj;
         this.b = i;
-        this.c = arrayList;
-        this.d = i2;
-        this.e = lm6Var;
-        this.f = lm6Var2;
-        this.h = arrayList2;
-        this.n = arrayList3;
-        this.r = countDownLatch;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ij7.run():void");
+        byte b = this.a;
+        int i = this.e;
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = this.b;
+        Object obj = this.f;
+        switch (b) {
+            case 0:
+                ((gk7) obj).D1(i4, i3, i2, i);
+                return;
+            default:
+                tub tubVar = (tub) obj;
+                tubVar.J = null;
+                tubVar.h = i4;
+                tubVar.n = i3;
+                tubVar.e = i2;
+                tubVar.f = i;
+                tubVar.g();
+                tubVar.requestLayout();
+                return;
+        }
     }
 }

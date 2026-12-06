@@ -1,37 +1,184 @@
 package defpackage;
 
 import android.os.Bundle;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.text.TextUtils;
+import android.widget.TextView;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import org.telegram.messenger.b;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-public final class xk6 implements RequestDelegate {
-    public final byte a;
-    public final gl6 b;
-    public final Bundle c;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class xk6 extends qua {
+    public GoogleSignInAccount E;
+    public final im6 F;
+    public final x08 a;
+    public final EditTextBoldCursor b;
+    public final TextView c;
+    public final db6 d;
+    public final TextView e;
+    public final jm6 f;
+    public final g99 h;
+    public Bundle n;
+    public boolean r;
+    public String s;
+    public String w;
+    public String x;
+    public String y;
 
-    public xk6(gl6 gl6Var, Bundle bundle, byte b) {
-        this.a = b;
-        this.b = gl6Var;
-        this.c = bundle;
+    public xk6(defpackage.im6 r26, android.content.Context r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xk6.<init>(im6, android.content.Context):void");
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                gl6 gl6Var = this.b;
-                if (tLObject != null) {
-                    pl.e3(new yw5(gl6Var, this.c, tLObject, (byte) 28));
-                    return;
-                } else if (tL_error != null && tL_error.text != null) {
-                    pl.e3(new e86(gl6Var, tL_error, (byte) 21));
-                    return;
-                } else {
-                    return;
-                }
-            default:
-                pl.e3(new ia5(this.b, tL_error, this.c, tLObject, (byte) 18));
-                return;
+    public final boolean b() {
+        return !this.F.i0;
+    }
+
+    @Override
+    public String getHeaderName() {
+        return fg6.M0(2131754434, "AddEmailTitle");
+    }
+
+    @Override
+    public final void h(String str) {
+        String obj;
+        int i;
+        int i2;
+        if (this.r) {
+            return;
         }
+        GoogleSignInAccount googleSignInAccount = this.E;
+        if (googleSignInAccount != null) {
+            obj = googleSignInAccount.c;
+        } else {
+            obj = this.b.getText().toString();
+        }
+        Bundle bundle = new Bundle();
+        bundle.putString("phone", this.s);
+        bundle.putString("ephone", this.w);
+        bundle.putString("phoneFormated", this.x);
+        bundle.putString("phoneHash", this.y);
+        bundle.putString("email", obj);
+        bundle.putBoolean("setup", true);
+        GoogleSignInAccount googleSignInAccount2 = this.E;
+        im6 im6Var = this.F;
+        if (googleSignInAccount2 != null) {
+            TL_account.verifyEmail verifyemail = new TL_account.verifyEmail();
+            if (im6Var.G == 3) {
+                verifyemail.purpose = new TLRPC.TL_emailVerifyPurposeLoginChange();
+            } else {
+                TLRPC.TL_emailVerifyPurposeLoginSetup tL_emailVerifyPurposeLoginSetup = new TLRPC.TL_emailVerifyPurposeLoginSetup();
+                tL_emailVerifyPurposeLoginSetup.phone_number = this.x;
+                tL_emailVerifyPurposeLoginSetup.phone_code_hash = this.y;
+                verifyemail.purpose = tL_emailVerifyPurposeLoginSetup;
+            }
+            TLRPC.TL_emailVerificationGoogle tL_emailVerificationGoogle = new TLRPC.TL_emailVerificationGoogle();
+            tL_emailVerificationGoogle.token = this.E.b;
+            verifyemail.verification = tL_emailVerificationGoogle;
+            this.E = null;
+            i2 = ((e) im6Var).currentAccount;
+            ConnectionsManager.getInstance(i2).sendRequest(verifyemail, new ua5(this, bundle, verifyemail, (byte) 8), 10);
+        } else if (TextUtils.isEmpty(obj)) {
+            n();
+        } else {
+            this.r = true;
+            im6Var.B1(0, true);
+            TL_account.sendVerifyEmailCode sendverifyemailcode = new TL_account.sendVerifyEmailCode();
+            if (im6Var.G == 3) {
+                sendverifyemailcode.purpose = new TLRPC.TL_emailVerifyPurposeLoginChange();
+            } else {
+                TLRPC.TL_emailVerifyPurposeLoginSetup tL_emailVerifyPurposeLoginSetup2 = new TLRPC.TL_emailVerifyPurposeLoginSetup();
+                tL_emailVerifyPurposeLoginSetup2.phone_number = this.x;
+                tL_emailVerifyPurposeLoginSetup2.phone_code_hash = this.y;
+                sendverifyemailcode.purpose = tL_emailVerifyPurposeLoginSetup2;
+            }
+            sendverifyemailcode.email = obj;
+            i = ((e) im6Var).currentAccount;
+            ConnectionsManager.getInstance(i).sendRequest(sendverifyemailcode, new ua5(this, bundle, sendverifyemailcode, (byte) 9), 10);
+        }
+    }
+
+    @Override
+    public final void j() {
+        ul.f3(new wk6(this, (byte) 0), im6.A0);
+    }
+
+    @Override
+    public final void k(Bundle bundle) {
+        Bundle bundle2 = bundle.getBundle("emailsetup_params");
+        this.n = bundle2;
+        if (bundle2 != null) {
+            m(bundle2, true);
+        }
+        String string = bundle.getString("emailsetup_email");
+        if (string != null) {
+            this.b.setText(string);
+        }
+    }
+
+    @Override
+    public final void l(Bundle bundle) {
+        String obj = this.b.getText().toString();
+        if (obj != null && obj.length() != 0) {
+            bundle.putString("emailsetup_email", obj);
+        }
+        Bundle bundle2 = this.n;
+        if (bundle2 != null) {
+            bundle.putBundle("emailsetup_params", bundle2);
+        }
+    }
+
+    @Override
+    public final void m(Bundle bundle, boolean z) {
+        int i;
+        if (bundle == null) {
+            return;
+        }
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        editTextBoldCursor.setText("");
+        this.n = bundle;
+        this.s = bundle.getString("phone");
+        this.w = this.n.getString("ephone");
+        this.x = this.n.getString("phoneFormated");
+        this.y = this.n.getString("phoneHash");
+        if (bundle.getBoolean("googleSignInAllowed") && b.b.hasServices()) {
+            i = 0;
+        } else {
+            i = 8;
+        }
+        this.f.setVisibility(i);
+        this.e.setVisibility(i);
+        this.F.M1(editTextBoldCursor);
+        editTextBoldCursor.requestFocus();
+    }
+
+    public final void n() {
+        x08 x08Var = this.a;
+        if (this.F.getParentActivity() == null) {
+            return;
+        }
+        try {
+            x08Var.performHapticFeedback(3, 2);
+        } catch (Exception unused) {
+        }
+        this.b.requestFocus();
+        im6.E1(x08Var, true);
+        postDelayed(new wk6(this, (byte) 1), 300L);
+    }
+
+    @Override
+    public final void updateColors() {
+        int i = svb.G6;
+        this.c.setTextColor(svb.x0(null, i, false));
+        int x0 = svb.x0(null, svb.D6, false);
+        db6 db6Var = this.d;
+        db6Var.setTextColor(x0);
+        db6Var.setLinkTextColor(svb.x0(null, svb.Xc, false));
+        this.b.setTextColor(svb.x0(null, i, false));
+        this.e.setTextColor(svb.x0(null, svb.q6, false));
+        this.f.updateColors();
+        this.a.invalidate();
     }
 }

@@ -1,5 +1,10 @@
 package defpackage;
+public final class jo5 {
+    public final double a;
+    public final double b;
 
-import android.os.IInterface;
-public interface jo5 extends IInterface {
+    public jo5(double d, double d2) {
+        this.a = d;
+        this.b = d2;
+    }
 }

@@ -1,12 +1,9 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-public final class rd6 extends CharacterStyle {
-    public final float a = 0.75f;
-
+import android.view.View;
+public final class rd6 extends ee3 {
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setAlpha((int) (this.a * textPaint.getAlpha()));
+    public final float A(View view) {
+        return 0.5f;
     }
 }

@@ -36,7 +36,7 @@ public final class l1 implements ValueAnimator.AnimatorUpdateListener {
                 FrameLayout frameLayout2 = t1Var.K;
                 Float f3 = (Float) valueAnimator.getAnimatedValue();
                 ((Float) valueAnimator.getAnimatedValue()).getClass();
-                Typeface typeface = pl.a;
+                Typeface typeface = ul.a;
                 float min = Math.min((f3.floatValue() - ((Float) ((AtomicReference) obj2).getAndSet(f3)).floatValue()) * 1000.0f * 8.0f, 250.0f);
                 while (true) {
                     int i = (min > 0.0f ? 1 : (min == 0.0f ? 0 : -1));
@@ -49,13 +49,13 @@ public final class l1 implements ValueAnimator.AnimatorUpdateListener {
                         s1Var.a = (f6 * min2) + f4;
                         min -= min2;
                     } else {
-                        float T1 = pl.T1(f2, f, f4);
-                        t1Var.W = T1;
+                        float T1 = ul.T1(f2, f, f4);
+                        t1Var.e0 = T1;
                         if (T1 > 0.8f && frameLayout2.getBackground() == null) {
                             frameLayout2.setBackground(t1Var.L);
                         }
-                        t1Var.r.setAlpha(1.0f - t1Var.W);
-                        t1Var.s.setAlpha((float) Math.pow(1.0f - t1Var.W, 2.0d));
+                        t1Var.r.setAlpha(1.0f - t1Var.e0);
+                        t1Var.s.setAlpha((float) Math.pow(1.0f - t1Var.e0, 2.0d));
                         t1Var.i();
                         frameLayout2.invalidate();
                         return;
@@ -64,18 +64,18 @@ public final class l1 implements ValueAnimator.AnimatorUpdateListener {
                 break;
             default:
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ((HorizontalScrollView) frameLayout).setScrollX((int) tg4.A(f, f2, floatValue, f2));
-                ((ia9) obj2).setOutlineProgress(1.0f - floatValue);
-                ((ia9) obj).setOutlineProgress(floatValue);
+                ((HorizontalScrollView) frameLayout).setScrollX((int) xg4.A(f, f2, floatValue, f2));
+                ((ra9) obj2).setOutlineProgress(1.0f - floatValue);
+                ((ra9) obj).setOutlineProgress(floatValue);
                 return;
         }
     }
 
-    public l1(HorizontalScrollView horizontalScrollView, float f, float f2, ia9 ia9Var, ia9 ia9Var2) {
+    public l1(HorizontalScrollView horizontalScrollView, float f, float f2, ra9 ra9Var, ra9 ra9Var2) {
         this.d = horizontalScrollView;
         this.b = f;
         this.c = f2;
-        this.e = ia9Var;
-        this.f = ia9Var2;
+        this.e = ra9Var;
+        this.f = ra9Var2;
     }
 }

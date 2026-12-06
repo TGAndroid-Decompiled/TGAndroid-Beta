@@ -1,85 +1,170 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
-public abstract class r87 {
-    public static final char[] a;
+import android.view.KeyEvent;
+import android.view.View;
+import java.util.ArrayList;
+public final class r87 extends ca5 {
+    public final byte S;
+    public final KeyEvent.Callback T;
 
-    static {
-        char[] cArr = new char[80];
-        a = cArr;
-        Arrays.fill(cArr, ' ');
+    public r87(KeyEvent.Callback callback, byte b) {
+        super(true);
+        this.S = b;
+        this.T = callback;
     }
 
-    public static void a(int i, StringBuilder sb) {
-        while (i > 0) {
-            int i2 = 80;
-            if (i <= 80) {
-                i2 = i;
-            }
-            sb.append(a, 0, i2);
-            i -= i2;
-        }
-    }
-
-    public static void b(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            for (Object obj2 : (List) obj) {
-                b(sb, i, str, obj2);
-            }
-        } else if (obj instanceof Map) {
-            for (Map.Entry entry : ((Map) obj).entrySet()) {
-                b(sb, i, str, entry);
-            }
-        } else {
-            sb.append('\n');
-            a(i, sb);
-            if (!str.isEmpty()) {
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append(Character.toLowerCase(str.charAt(0)));
-                for (int i2 = 1; i2 < str.length(); i2++) {
-                    char charAt = str.charAt(i2);
-                    if (Character.isUpperCase(charAt)) {
-                        sb2.append("_");
-                    }
-                    sb2.append(Character.toLowerCase(charAt));
+    @Override
+    public final boolean A1(View view) {
+        switch (this.S) {
+            case 0:
+                if (!(view instanceof qd2)) {
+                    return false;
                 }
-                str = sb2.toString();
-            }
-            sb.append(str);
-            if (obj instanceof String) {
-                sb.append(": \"");
-                m61 m61Var = m61.c;
-                sb.append(k8f.a(new m61(((String) obj).getBytes(tv5.a))));
-                sb.append('\"');
-            } else if (obj instanceof m61) {
-                sb.append(": \"");
-                sb.append(k8f.a((m61) obj));
-                sb.append('\"');
-            } else if (obj instanceof by4) {
-                sb.append(" {");
-                c((by4) obj, sb, i + 2);
-                sb.append("\n");
-                a(i, sb);
-                sb.append("}");
-            } else if (obj instanceof Map.Entry) {
-                sb.append(" {");
-                Map.Entry entry2 = (Map.Entry) obj;
-                int i3 = i + 2;
-                b(sb, i3, "key", entry2.getKey());
-                b(sb, i3, "value", entry2.getValue());
-                sb.append("\n");
-                a(i, sb);
-                sb.append("}");
-            } else {
-                sb.append(": ");
-                sb.append(obj);
-            }
+                return !((qd2) view).getMessageObject().P3();
+            case 1:
+                return false;
+            default:
+                if (!(view instanceof qd2)) {
+                    return false;
+                }
+                return !((qd2) view).getMessageObject().P3();
         }
     }
 
-    public static void c(defpackage.by4 r21, java.lang.StringBuilder r22, int r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.r87.c(by4, java.lang.StringBuilder, int):void");
+    @Override
+    public final void a0(ij2 ij2Var, bf9 bf9Var) {
+        switch (this.S) {
+            case 1:
+                boolean z = j21.a;
+                try {
+                    super.a0(ij2Var, bf9Var);
+                    return;
+                } catch (Exception e) {
+                    if4.g(e, true);
+                    ul.e3(new pa6(this, (byte) 28));
+                    return;
+                }
+            default:
+                super.a0(ij2Var, bf9Var);
+                return;
+        }
+    }
+
+    @Override
+    public final int j(bf9 bf9Var) {
+        switch (this.S) {
+            case 2:
+                return A0(bf9Var);
+            default:
+                return super.j(bf9Var);
+        }
+    }
+
+    @Override
+    public final int k(bf9 bf9Var) {
+        switch (this.S) {
+            case 2:
+                return B0(bf9Var);
+            default:
+                return super.k(bf9Var);
+        }
+    }
+
+    @Override
+    public final int l(bf9 bf9Var) {
+        switch (this.S) {
+            case 2:
+                return C0(bf9Var);
+            default:
+                return super.l(bf9Var);
+        }
+    }
+
+    @Override
+    public final boolean x0() {
+        switch (this.S) {
+            case 0:
+                return false;
+            case 1:
+            default:
+                return super.x0();
+            case 2:
+                return true;
+        }
+    }
+
+    @Override
+    public final boolean z1(int i) {
+        c97 d;
+        byte b;
+        byte b2;
+        byte b3;
+        byte b4 = this.S;
+        KeyEvent.Callback callback = this.T;
+        switch (b4) {
+            case 0:
+                h38 h38Var = (h38) callback;
+                ArrayList arrayList = h38Var.u0;
+                int size = (arrayList.size() - 1) - i;
+                f97 f97Var = h38Var.v0;
+                if (f97Var != null && size >= 0 && size < arrayList.size() && (d = f97Var.d((k97) arrayList.get(size))) != null && d.a != d.b && (b = d.c) == d.d && b != 0) {
+                    int size2 = f97Var.e.size();
+                    for (int i2 = 0; i2 < size2; i2++) {
+                        c97 c97Var = (c97) f97Var.e.get(i2);
+                        if (c97Var != d) {
+                            byte b5 = c97Var.c;
+                            byte b6 = d.c;
+                            if (b5 <= b6 && c97Var.d >= b6) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+                return false;
+            case 1:
+                ga7 ga7Var = (ga7) callback;
+                k97 k97Var = (k97) ga7Var.r.f.get(i);
+                f97 c = ga7Var.c(k97Var);
+                if (c != null) {
+                    ArrayList arrayList2 = c.e;
+                    c97 d2 = c.d(k97Var);
+                    if (d2.a != d2.b && (b2 = d2.c) == d2.d && b2 != 0) {
+                        int size3 = arrayList2.size();
+                        for (int i3 = 0; i3 < size3; i3++) {
+                            c97 c97Var2 = (c97) arrayList2.get(i3);
+                            if (c97Var2 != d2) {
+                                byte b7 = c97Var2.c;
+                                byte b8 = d2.c;
+                                if (b7 <= b8 && c97Var2.d >= b8) {
+                                    return true;
+                                }
+                            }
+                        }
+                    }
+                }
+                return false;
+            default:
+                kb7 kb7Var = (kb7) callback;
+                k97 k97Var2 = (k97) kb7Var.N.get((A() - 1) - i);
+                f97 j = kb7Var.j(k97Var2);
+                if (j != null) {
+                    ArrayList arrayList3 = j.e;
+                    c97 d3 = j.d(k97Var2);
+                    if (d3.a != d3.b && (b3 = d3.c) == d3.d && b3 != 0) {
+                        int size4 = arrayList3.size();
+                        for (int i4 = 0; i4 < size4; i4++) {
+                            c97 c97Var3 = (c97) arrayList3.get(i4);
+                            if (c97Var3 != d3) {
+                                byte b9 = c97Var3.c;
+                                byte b10 = d3.c;
+                                if (b9 <= b10 && c97Var3.d >= b10) {
+                                    return true;
+                                }
+                            }
+                        }
+                    }
+                }
+                return false;
+        }
     }
 }

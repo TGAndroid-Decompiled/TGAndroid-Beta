@@ -1,17 +1,19 @@
 package defpackage;
 
-import android.webkit.JavascriptInterface;
-public final class mx3 {
-    public final nx3 a;
+import android.content.DialogInterface;
+public final class mx3 implements DialogInterface.OnShowListener {
+    public final rx3 a;
 
-    public mx3(nx3 nx3Var) {
-        this.a = nx3Var;
+    public mx3(rx3 rx3Var) {
+        this.a = rx3Var;
     }
 
-    @JavascriptInterface
-    public void postEvent(String str, String str2) {
-        if ("loaded".equals(str)) {
-            pl.e3(new bf3(this, (byte) 28));
+    @Override
+    public final void onShow(DialogInterface dialogInterface) {
+        rx3 rx3Var = this.a;
+        v6d v6dVar = rx3Var.i1;
+        if (rx3Var.C0() && v6dVar.f()) {
+            v6dVar.getViewTreeObserver().addOnPreDrawListener(new ib(this, (byte) 2));
         }
     }
 }

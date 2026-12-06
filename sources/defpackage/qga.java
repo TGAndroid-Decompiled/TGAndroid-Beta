@@ -1,33 +1,89 @@
 package defpackage;
-public final class qga extends hnb implements jv4 {
-    public pu5 a;
-    public sga b;
-    public pga c;
-    public ml4 d;
-    public mga e;
-    public vha f;
-    public byte h;
-    public final sga n;
-    public final mga r;
+public final class qga {
+    public static final pga Companion = new Object();
+    public final Boolean a;
+    public final Double b;
+    public final Integer c;
+    public final Integer d;
+    public final Long e;
 
-    public qga(sga sgaVar, mga mgaVar, wy2 wy2Var) {
-        super(2, wy2Var);
-        this.n = sgaVar;
-        this.r = mgaVar;
+    public qga(int i, Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        if (31 == (i & 31)) {
+            this.a = bool;
+            this.b = d;
+            this.c = num;
+            this.d = num2;
+            this.e = l;
+            return;
+        }
+        p4f.a(i, 31, oga.a.d());
+        throw null;
     }
 
-    @Override
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        return new qga(this.n, this.r, wy2Var);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof qga)) {
+            return false;
+        }
+        qga qgaVar = (qga) obj;
+        if (dw5.a(this.a, qgaVar.a) && dw5.a(this.b, qgaVar.b) && dw5.a(this.c, qgaVar.c) && dw5.a(this.d, qgaVar.d) && dw5.a(this.e, qgaVar.e)) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        return ((qga) create((rz2) obj, (wy2) obj2)).invokeSuspend(vgc.a);
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2;
+        int hashCode3;
+        int hashCode4;
+        int i = 0;
+        Boolean bool = this.a;
+        if (bool == null) {
+            hashCode = 0;
+        } else {
+            hashCode = bool.hashCode();
+        }
+        int i2 = hashCode * 31;
+        Double d = this.b;
+        if (d == null) {
+            hashCode2 = 0;
+        } else {
+            hashCode2 = d.hashCode();
+        }
+        int i3 = (i2 + hashCode2) * 31;
+        Integer num = this.c;
+        if (num == null) {
+            hashCode3 = 0;
+        } else {
+            hashCode3 = num.hashCode();
+        }
+        int i4 = (i3 + hashCode3) * 31;
+        Integer num2 = this.d;
+        if (num2 == null) {
+            hashCode4 = 0;
+        } else {
+            hashCode4 = num2.hashCode();
+        }
+        int i5 = (i4 + hashCode4) * 31;
+        Long l = this.e;
+        if (l != null) {
+            i = l.hashCode();
+        }
+        return i5 + i;
     }
 
-    @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qga.invokeSuspend(java.lang.Object):java.lang.Object");
+    public final String toString() {
+        return "SessionConfigs(sessionsEnabled=" + this.a + ", sessionSamplingRate=" + this.b + ", sessionTimeoutSeconds=" + this.c + ", cacheDurationSeconds=" + this.d + ", cacheUpdatedTimeSeconds=" + this.e + ')';
+    }
+
+    public qga(Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        this.a = bool;
+        this.b = d;
+        this.c = num;
+        this.d = num2;
+        this.e = l;
     }
 }

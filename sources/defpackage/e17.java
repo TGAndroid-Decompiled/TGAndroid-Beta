@@ -1,20 +1,20 @@
 package defpackage;
-public interface e17 {
-    void a(int i, bga bgaVar);
 
-    void b(int i);
+import android.media.MediaRouter;
+public final class e17 extends MediaRouter.VolumeCallback {
+    public final d17 a;
 
-    void c(int i, int i2, int i3);
+    public e17(d17 d17Var) {
+        this.a = d17Var;
+    }
 
-    void d(int i, b76 b76Var);
+    @Override
+    public final void onVolumeSetRequest(MediaRouter.RouteInfo routeInfo, int i) {
+        this.a.a(routeInfo, i);
+    }
 
-    void e();
-
-    void f(int i, mm8 mm8Var);
-
-    void g(int i, aha ahaVar);
-
-    void h(int i, xm8 xm8Var, mm8 mm8Var, boolean z, boolean z2);
-
-    void i(int i, xga xgaVar, boolean z, boolean z2, int i2);
+    @Override
+    public final void onVolumeUpdateRequest(MediaRouter.RouteInfo routeInfo, int i) {
+        this.a.b(routeInfo, i);
+    }
 }

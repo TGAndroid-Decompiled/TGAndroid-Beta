@@ -1,26 +1,17 @@
 package defpackage;
+public final class sme implements nx7 {
+    public static final sme a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class sme extends c4 {
-    public static final Parcelable.Creator<sme> CREATOR = new obe((byte) 15);
-    public final String a;
-    public final String b;
-    public final long c;
-
-    public sme(long j, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = j;
+    static {
+        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.l(parcel, 2, this.a);
-        q6f.l(parcel, 3, this.b);
-        q6f.q(parcel, 4, 8);
-        parcel.writeLong(this.c);
-        q6f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,53 +1,16 @@
 package defpackage;
-public class e79 {
-    public static final e79 d = new e79(0, 0, (byte) 0);
-    public final byte a;
-    public int b;
-    public int c;
-
-    public e79(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
-    }
-
-    public final int a() {
-        int i = this.c;
-        if (i != 2) {
-            if (i != 5) {
-                if (i != 29) {
-                    if (i != 42) {
-                        if (i != 22) {
-                            if (i != 23) {
-                                return 0;
-                            }
-                            return 15;
-                        }
-                        return 1073741824;
-                    }
-                    return 16;
-                }
-                return 12;
-            }
-            return 11;
-        }
-        return 10;
-    }
-
-    public final int b() {
-        return this.b | this.c;
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                StringBuilder sb = new StringBuilder(e79.class.getSimpleName());
-                sb.append("[position = ");
-                sb.append(this.b);
-                sb.append(", length = ");
-                return io9.k(sb, this.c, "]");
-            default:
-                return super.toString();
-        }
-    }
+public final class e79 {
+    public final long[] a = new long[4096];
+    public final boolean[] b = new boolean[4096];
+    public final float[] c = new float[4096];
+    public final float[] d = new float[4096];
+    public final float[] e = new float[4096];
+    public final float[] f = new float[4096];
+    public final float[] g = new float[4096];
+    public final float[] h = new float[4096];
+    public final float[] i = new float[4096];
+    public final float[] j = new float[4096];
+    public final int[] k = new int[4096];
+    public final int[] l = new int[4096];
+    public int m;
 }

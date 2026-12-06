@@ -1,20 +1,14 @@
 package defpackage;
+public interface oh3 {
+    void k(sh3 sh3Var);
 
-import android.app.Dialog;
-import android.content.DialogInterface;
-public final class oh3 implements DialogInterface.OnCancelListener {
-    public final rh3 a;
+    boolean l();
 
-    public oh3(rh3 rh3Var) {
-        this.a = rh3Var;
-    }
+    void o(sh3 sh3Var);
 
-    @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        rh3 rh3Var = this.a;
-        Dialog dialog = rh3Var.w0;
-        if (dialog != null) {
-            rh3Var.onCancel(dialog);
-        }
-    }
+    void s();
+
+    void v(sh3 sh3Var);
+
+    void w(sh3 sh3Var);
 }

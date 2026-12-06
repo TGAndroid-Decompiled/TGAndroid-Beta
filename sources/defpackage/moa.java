@@ -1,32 +1,19 @@
 package defpackage;
 
-import android.content.Context;
-public final class moa extends ypa {
-    public final bqa H;
+import android.view.View;
+public final class moa implements View.OnLayoutChangeListener {
+    public final oqa a;
 
-    public moa(bqa bqaVar, Context context) {
-        super(bqaVar, context, 0, false);
-        this.H = bqaVar;
+    public moa(oqa oqaVar) {
+        this.a = oqaVar;
     }
 
     @Override
-    public final void f() {
-        boolean z;
-        super.f();
-        bqa bqaVar = this.H;
-        xoa R = bqaVar.R(8);
-        if (R != null && R.n.getVisibility() == 0) {
-            bqaVar.g0.f();
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        t7 t7Var = this.a.q0;
+        if (t7Var == null) {
+            return;
         }
-        if (R != null) {
-            tna tnaVar = R.w;
-            fdb fdbVar = this.s;
-            if (fdbVar != null && (fdbVar.k() || (bqaVar.f0() && this.s.g() > 0))) {
-                z = true;
-            } else {
-                z = false;
-            }
-            tnaVar.e(z, true);
-        }
+        t7Var.setTranslationX(((View) t7Var.getParent()).getMeasuredWidth() - t7Var.getRight());
     }
 }

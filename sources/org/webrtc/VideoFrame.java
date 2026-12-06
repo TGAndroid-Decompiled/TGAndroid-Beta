@@ -80,10 +80,10 @@ public class VideoFrame implements RefCounted {
                 this.timestampNs = j;
                 return;
             }
-            zf6.i("rotation must be a multiple of 90");
+            eg6.i("rotation must be a multiple of 90");
             throw null;
         }
-        zf6.i("buffer not allowed to be null");
+        eg6.i("buffer not allowed to be null");
         throw null;
     }
 

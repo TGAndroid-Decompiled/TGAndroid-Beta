@@ -1,34 +1,29 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class cs8 extends g8a {
-    public final xe7 f2;
-    public final w7a[] g2;
-    public final PremiumPreviewFragment h2;
+import android.animation.ValueAnimator;
+public final class cs8 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final gs8 b;
 
-    public cs8(PremiumPreviewFragment premiumPreviewFragment, PremiumPreviewFragment premiumPreviewFragment2, Activity activity, Integer num, int i, hvb hvbVar, int i2, xe7 xe7Var, w7a[] w7aVarArr) {
-        super(premiumPreviewFragment2, activity, true, num, i, true, hvbVar, i2);
-        this.h2 = premiumPreviewFragment;
-        this.f2 = xe7Var;
-        this.g2 = w7aVarArr;
+    public cs8(gs8 gs8Var, byte b) {
+        this.a = b;
+        this.b = gs8Var;
     }
 
     @Override
-    public final float getScrimDrawableTranslationY() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        this.f2.a(l, num);
-        w7a w7aVar = this.g2[0];
-        if (w7aVar != null) {
-            this.h2.v0 = null;
-            w7aVar.dismiss();
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        gs8 gs8Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gs8Var.E2.getLayoutParams().height = ul.W1(floatValue, gs8Var.F2[0].getHeight(), gs8Var.F2[1].getHeight());
+                gs8Var.E2.requestLayout();
+                return;
+            default:
+                gs8Var.x2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gs8Var.c.invalidate();
+                return;
         }
     }
 }

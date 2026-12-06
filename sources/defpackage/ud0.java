@@ -1,44 +1,80 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-public final class ud0 extends qz5 {
-    public static final long n = rx.a.objectFieldOffset(ud0.class.getDeclaredField("_disposer$volatile"));
-    private volatile Object _disposer$volatile;
-    public final wb1 e;
-    public gr3 f;
-    public final wd0 h;
+import android.opengl.GLES20;
+public class ud0 {
+    public int a;
+    public int b;
+    public int c;
 
-    public ud0(wd0 wd0Var, wb1 wb1Var) {
-        this.h = wd0Var;
-        this.e = wb1Var;
-    }
-
-    @Override
-    public final void l(Throwable th) {
-        wb1 wb1Var = this.e;
-        if (th != null) {
-            ct8 E = wb1Var.E(new pr2(th, false), null);
-            if (E != null) {
-                wb1Var.e(E);
-                vd0 vd0Var = (vd0) rx.a.getObjectVolatile(this, n);
-                if (vd0Var != null) {
-                    vd0Var.b();
-                    return;
-                }
-                return;
-            }
+    public ud0(String str, String str2) {
+        int l = jv9.l(35633, str);
+        this.b = l;
+        int l2 = jv9.l(35632, str2);
+        this.c = l2;
+        int glCreateProgram = GLES20.glCreateProgram();
+        GLES20.glAttachShader(glCreateProgram, l);
+        GLES20.glAttachShader(glCreateProgram, l2);
+        GLES20.glBindAttribLocation(glCreateProgram, 0, "aPosition");
+        GLES20.glBindAttribLocation(glCreateProgram, 1, "aTextureCoord");
+        GLES20.glLinkProgram(glCreateProgram);
+        int[] iArr = new int[1];
+        GLES20.glGetProgramiv(glCreateProgram, 35714, iArr, 0);
+        if (iArr[0] != 0) {
+            this.a = glCreateProgram;
+            int glGetUniformLocation = GLES20.glGetUniformLocation(glCreateProgram, "sTexture");
+            GLES20.glUseProgram(glCreateProgram);
+            GLES20.glUniform1i(glGetUniformLocation, 0);
             return;
         }
-        AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = wd0.b;
-        wd0 wd0Var = this.h;
-        if (atomicIntegerFieldUpdater.decrementAndGet(wd0Var) == 0) {
-            rf3[] rf3VarArr = wd0Var.a;
-            ArrayList arrayList = new ArrayList(rf3VarArr.length);
-            for (rf3 rf3Var : rf3VarArr) {
-                arrayList.add(rf3Var.getCompleted());
+        String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
+        GLES20.glDeleteProgram(glCreateProgram);
+        fpb.c(f10.i("Unable to link program: ", glGetProgramInfoLog));
+        throw null;
+    }
+
+    public static ud0 a(int i, byte[] bArr) {
+        ?? obj = new Object();
+        obj.a = bArr;
+        obj.b = Math.min(i, bArr.length);
+        if (obj.b() == -1590787827) {
+            obj.c();
+            obj.b();
+            int b = obj.b();
+            if (!obj.d && b > 0) {
+                int b2 = obj.b();
+                obj.c();
+                int b3 = obj.b();
+                obj.b();
+                if (!obj.d && b2 >= 0) {
+                    long j = obj.c + b2;
+                    if (j <= i) {
+                        int i2 = (int) j;
+                        return new ud0(b3, i2, i - i2);
+                    }
+                    return null;
+                }
+                return null;
             }
-            wb1Var.resumeWith(arrayList);
+            return null;
         }
+        return null;
+    }
+
+    public final void b() {
+        GLES20.glDeleteProgram(this.a);
+        GLES20.glDeleteShader(this.b);
+        GLES20.glDeleteShader(this.c);
+    }
+
+    public ud0(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+    }
+
+    public ud0() {
+        this.a = 0;
+        this.b = 0;
+        this.c = 0;
     }
 }

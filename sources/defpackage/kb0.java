@@ -1,37 +1,29 @@
 package defpackage;
-
-import java.util.Set;
 public final class kb0 {
-    public final long a;
-    public final long b;
-    public final Set c;
+    public String a;
+    public int b;
+    public String c;
+    public String d;
+    public long e;
+    public long f;
+    public String g;
+    public byte h;
 
-    public kb0(long j, long j2, Set set) {
-        this.a = j;
-        this.b = j2;
-        this.c = set;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final lb0 a() {
+        if (this.h == 3 && this.b != 0) {
+            return new lb0(this.a, this.b, this.c, this.d, this.e, this.f, this.g);
         }
-        if (obj instanceof kb0) {
-            kb0 kb0Var = (kb0) obj;
-            if (this.a == kb0Var.a && this.b == kb0Var.b && this.c.equals(kb0Var.c)) {
-                return true;
-            }
+        StringBuilder sb = new StringBuilder();
+        if (this.b == 0) {
+            sb.append(" registrationStatus");
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        return ((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode();
-    }
-
-    public final String toString() {
-        return "ConfigValue{delta=" + this.a + ", maxAllowedDelay=" + this.b + ", flags=" + this.c + "}";
+        if ((this.h & 1) == 0) {
+            sb.append(" expiresInSecs");
+        }
+        if ((this.h & 2) == 0) {
+            sb.append(" tokenCreationEpochInSecs");
+        }
+        fpb.c(gu2.n("Missing required properties:", sb));
+        return null;
     }
 }

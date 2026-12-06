@@ -1,50 +1,82 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReference;
-public final class l92 implements Runnable {
-    public final byte a;
-    public final t92 b;
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class l92 implements v22 {
+    public final b32 a;
+    public final o92 b;
 
-    public l92(t92 t92Var, byte b) {
-        this.a = b;
-        this.b = t92Var;
+    public l92(o92 o92Var, b32 b32Var) {
+        this.b = o92Var;
+        this.a = b32Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        t92 t92Var = this.b;
-        switch (b) {
-            case 0:
-                AtomicReference atomicReference = t92Var.n;
-                gta gtaVar = (gta) atomicReference.get();
-                if (gtaVar != null) {
-                    t92Var.removeView(gtaVar);
-                    atomicReference.set(null);
-                    return;
+    public final void C0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        op9 op9Var = this.b.K;
+        b32 b32Var = this.a;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = b32Var.p1;
+        if (i == 7 || i == 8) {
+            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
+            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
+            ql0 ql0Var = op9Var.k4;
+            op9Var.k4 = null;
+            int i4 = 0;
+            while (true) {
+                if (i4 >= selectedPhotosOrder.size()) {
+                    break;
                 }
-                return;
-            case 1:
-                AtomicReference atomicReference2 = t92Var.w;
-                gta gtaVar2 = (gta) atomicReference2.get();
-                if (gtaVar2 != null) {
-                    t92Var.removeView(gtaVar2);
-                    atomicReference2.set(null);
-                    if (!t92Var.b) {
-                        t92Var.setClipChildren(true);
-                        return;
+                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
+                if (obj instanceof ct6) {
+                    if (ql0Var != null) {
+                        op9Var.W1(ql0Var, (ct6) obj);
+                    } else {
+                        op9Var.h2((ct6) obj);
                     }
-                    return;
+                } else {
+                    i4++;
                 }
-                return;
-            default:
-                t92Var.k0 = false;
-                t92Var.i0.c(false);
-                if (t92Var.a()) {
-                    t92Var.f();
-                    return;
-                }
-                return;
+            }
         }
+        op9Var.k4 = null;
+        b32Var.W(true);
+    }
+
+    @Override
+    public final boolean I0() {
+        return false;
+    }
+
+    @Override
+    public final void n(p1 p1Var) {
+        yt7.f(this.b.J).d(p1Var);
+    }
+
+    @Override
+    public final boolean x() {
+        return false;
+    }
+
+    @Override
+    public final void Q() {
+    }
+
+    @Override
+    public final void e0() {
+    }
+
+    @Override
+    public final void h0(Object obj) {
+    }
+
+    @Override
+    public final void y0(TLRPC.User user) {
+    }
+
+    @Override
+    public final void o0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

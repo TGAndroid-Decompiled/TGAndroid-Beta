@@ -1,73 +1,56 @@
 package defpackage;
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.MotionEvent;
+import android.graphics.Point;
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class zj3 extends ChatActivityEnterView {
-    public final rl3 Z7;
+public final class zj3 implements fh5, td9 {
+    public final xl3 a;
 
-    public zj3(rl3 rl3Var, Activity activity, kl3 kl3Var) {
-        super(activity, kl3Var, null, false, null);
-        this.Z7 = rl3Var;
+    public zj3(xl3 xl3Var) {
+        this.a = xl3Var;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int i;
-        if (motionEvent.getAction() == 0) {
-            rl3 rl3Var = this.Z7;
-            Activity parentActivity = rl3Var.getParentActivity();
-            i = ((e) rl3Var).classGuid;
-            pl.X2(parentActivity, i);
+    public final void a(gh5 gh5Var, long j) {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(fk7.a(-j, 0L));
+        xl3 xl3Var = this.a;
+        rl3 rl3Var = xl3Var.E2;
+        if (xl3Var.D2) {
+            xl3Var.removeSelfFromStack();
         }
-        return super.dispatchTouchEvent(motionEvent);
+        rl3Var.s(xl3Var, arrayList, null, true, xl3Var.L2, xl3Var.M2, xl3Var.N2, null);
     }
 
     @Override
-    public final void e1(float f) {
-        rl3 rl3Var = this.Z7;
-        rl3Var.A1.setInputBubbleHeight(f);
-        rl3Var.O2();
-        rl3Var.P2();
-    }
-
-    @Override
-    public final int getMessagesCount() {
-        CharSequence fieldText;
-        rl3 rl3Var = this.Z7;
-        int i = rl3Var.U0;
-        zj3 zj3Var = rl3Var.D1;
-        if (zj3Var == null) {
-            fieldText = "";
-        } else {
-            fieldText = zj3Var.getFieldText();
-        }
-        return Math.max(1, i + (!TextUtils.isEmpty(fieldText) ? 1 : 0));
-    }
-
-    @Override
-    public final long getStarsPrice() {
-        rl3 rl3Var = this.Z7;
-        ArrayList arrayList = rl3Var.K2;
-        if (arrayList == null) {
-            return 0L;
-        }
-        int size = arrayList.size();
-        int i = 0;
-        long j = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            long longValue = ((Long) obj).longValue();
-            long M1 = rl3Var.getMessagesController().M1(longValue);
-            if (M1 <= 0 && longValue > 0) {
-                M1 = uh3.j(rl3Var.getMessagesController().P2(longValue));
+    public final boolean mo5c(float f, float f2, int i, View view) {
+        boolean z = view instanceof c29;
+        xl3 xl3Var = this.a;
+        if (z) {
+            c29 c29Var = (c29) view;
+            if (c29Var.o0) {
+                xl3Var.i5(c29Var.getDialogId(), view);
+                return true;
             }
-            j += M1;
         }
-        return j;
+        el3 el3Var = xl3Var.D0;
+        j3a j3aVar = el3Var.b0;
+        return xl3Var.D4(view, i, f, el3Var.e0);
+    }
+
+    @Override
+    public final void j() {
+        Point point = ul.q;
+        if (point.x > point.y) {
+            this.a.finishPreviewFragment();
+        }
+    }
+
+    @Override
+    public final void o(float f) {
+        Point point = ul.q;
+        if (point.x > point.y) {
+            this.a.movePreviewFragment(f);
+        }
     }
 }

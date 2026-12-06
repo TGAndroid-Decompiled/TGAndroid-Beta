@@ -1,186 +1,194 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
+import android.graphics.drawable.Drawable;
 import android.view.View;
 import org.telegram.messenger.ImageReceiver;
-public final class ywb extends td9 {
-    public boolean f3;
-    public float g3;
-    public final cyb h3;
+import org.telegram.tgnet.TLRPC;
+public final class ywb implements xr5, rd9, a4d, td {
+    public final byte a;
+    public final jyb b;
 
-    public ywb(cyb cybVar, Context context) {
-        super(context, null);
-        this.h3 = cybVar;
+    public ywb(jyb jybVar, byte b) {
+        this.a = b;
+        this.b = jybVar;
     }
 
     @Override
-    public final boolean J0(View view) {
-        ue9 U;
-        ywb ywbVar = this.h3.w0;
-        View G = ywbVar.G(view);
-        if (G == null) {
-            U = null;
-        } else {
-            U = ywbVar.U(G);
-        }
-        if (U != null && U.f == 2) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        ue9 U;
-        boolean drawChild = super.drawChild(canvas, view, j);
-        if (view instanceof ld2) {
-            ld2 ld2Var = (ld2) view;
-            ld2Var.getMessageObject();
-            ImageReceiver avatarImage = ld2Var.getAvatarImage();
-            if (avatarImage != null) {
-                int top = view.getTop();
-                boolean K2 = ld2Var.K2();
-                cyb cybVar = this.h3;
-                if (K2 && (U = cybVar.w0.U(view)) != null) {
-                    if (cybVar.w0.L(U.b() - 1) != null) {
-                        avatarImage.M0 = -pl.M(1000.0f);
-                        avatarImage.h(canvas, null);
-                        return drawChild;
-                    }
-                }
-                float translationX = ld2Var.getTranslationX();
-                int layoutHeight = ld2Var.getLayoutHeight() + view.getTop();
-                int measuredHeight = cybVar.w0.getMeasuredHeight() - cybVar.w0.getPaddingBottom();
-                if (layoutHeight > measuredHeight) {
-                    layoutHeight = measuredHeight;
-                }
-                if (ld2Var.L2() && (r11 = cybVar.w0.U(view)) != null) {
-                    int i = 0;
-                    while (i < 20) {
-                        i++;
-                        ue9 U2 = cybVar.w0.L(U2.b() + 1);
-                        if (U2 == null) {
-                            break;
-                        }
-                        View view2 = U2.a;
-                        int top2 = view2.getTop();
-                        if (layoutHeight - pl.M(48.0f) < view2.getBottom()) {
-                            translationX = Math.min(view2.getTranslationX(), translationX);
-                        }
-                        if ((view2 instanceof ld2) && ((ld2) view2).L2()) {
-                            top = top2;
-                        } else {
-                            top = top2;
-                            break;
-                        }
-                    }
-                }
-                if (layoutHeight - pl.M(48.0f) < top) {
-                    layoutHeight = pl.M(48.0f) + top;
-                }
-                int i2 = (translationX > 0.0f ? 1 : (translationX == 0.0f ? 0 : -1));
-                if (i2 != 0) {
-                    canvas.save();
-                    canvas.translate(translationX, 0.0f);
-                }
-                avatarImage.M0 = layoutHeight - pl.M(44.0f);
-                avatarImage.h(canvas, null);
-                if (i2 != 0) {
-                    canvas.restore();
+    public final void c(float f, float f2, int i, View view) {
+        if (view instanceof qd2) {
+            qd2 qd2Var = (qd2) view;
+            boolean C2 = qd2Var.C2(f);
+            jyb jybVar = this.b;
+            if (C2) {
+                if (qd2Var.getMessageObject().P3()) {
+                    jybVar.d1(3, true);
+                    return;
+                } else {
+                    jybVar.d1(1, true);
+                    return;
                 }
             }
+            jybVar.d1(2, true);
         }
-        return drawChild;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.h3.X0();
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int action = motionEvent.getAction();
-        cyb cybVar = this.h3;
-        if (action == 1) {
-            if (!cybVar.t0 && (cybVar.D1 instanceof d4d) && cybVar.N0[0].getVisibility() == 0) {
-                cybVar.k1(0, false, true);
-            }
-            cybVar.t0 = false;
-        }
-        if (cybVar.c2) {
-            if (motionEvent.getAction() == 0) {
-                this.g3 = motionEvent.getX();
-                motionEvent.getY();
-                if (getParent() != null) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                this.f3 = true;
-            } else if (motionEvent.getAction() == 2) {
-                if (!this.f3 && Math.abs(this.g3 - motionEvent.getX()) > pl.e) {
-                    if (getParent() != null) {
-                        getParent().requestDisallowInterceptTouchEvent(true);
-                    }
-                    this.f3 = true;
-                }
-            } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
-                this.f3 = false;
-                if (getParent() != null) {
-                    getParent().requestDisallowInterceptTouchEvent(false);
-                }
-            }
-            cybVar.U1.a(motionEvent);
-        }
-        if (!this.f3 && !super.onTouchEvent(motionEvent)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void q1(View view, float f, float f2, boolean z) {
-        if (z && (view instanceof ld2) && !((ld2) view).E2(f)) {
+    public final void h(int i, int i2) {
+        jyb jybVar = this.b;
+        if (!jybVar.G1) {
             return;
         }
-        super.q1(view, f, f2, z);
+        jybVar.z0.getBackground();
+        float f = 1.0f;
+        if (jybVar.D0 != null) {
+            f = (jybVar.z0.getScaleX() - 1.0f) / (jybVar.A1 - 1.0f);
+        }
+        jybVar.z0.setTranslationX(i * f);
+        jybVar.z0.setTranslationY(i2 * f);
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        cyb cybVar = this.h3;
-        int i = 0;
-        if (cybVar.L0 != null) {
-            int i2 = 0;
-            while (true) {
-                h3d[] h3dVarArr = cybVar.L0;
-                if (i2 >= h3dVarArr.length) {
-                    break;
+    public final boolean o0(View view) {
+        return false;
+    }
+
+    @Override
+    public final void r(wd wdVar, int i) {
+        boolean z;
+        byte b = this.a;
+        jyb jybVar = this.b;
+        switch (b) {
+            case 3:
+                jybVar.u0.getActionBarMenuOnItemClick().b(4);
+                return;
+            case 4:
+                jybVar.P0(false);
+                return;
+            case 5:
+                qvb qvbVar = jybVar.w;
+                if (qvbVar.j == 4294967296L) {
+                    qvbVar.j = 0L;
+                    qvbVar.k = 0L;
+                    qvbVar.l = 0L;
+                    qvbVar.m = 0L;
+                    jybVar.r1(false);
+                    svb.t1(false, false);
                 }
-                h3dVarArr[i2].invalidate();
-                i2++;
+                jybVar.x = true;
+                svb.v1(true);
+                jybVar.d1(2, false);
+                return;
+            case 6:
+                qvb qvbVar2 = jybVar.w;
+                if (svb.c1() && svb.I.j0.d != 0) {
+                    mvb mvbVar = qvbVar2.y;
+                    qvbVar2.j = mvbVar.d;
+                    qvbVar2.k = mvbVar.e;
+                    qvbVar2.l = mvbVar.f;
+                    qvbVar2.m = mvbVar.g;
+                    qvbVar2.n = mvbVar.h;
+                    String str = mvbVar.c;
+                    qvbVar2.o = str;
+                    float f = mvbVar.k;
+                    qvbVar2.p = f;
+                    jybVar.n1 = f;
+                    if (str != null && !"c".equals(str)) {
+                        int size = jybVar.W0.size();
+                        int i2 = 0;
+                        while (true) {
+                            if (i2 < size) {
+                                TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) jybVar.W0.get(i2);
+                                if (tL_wallPaper.pattern && qvbVar2.o.equals(tL_wallPaper.slug)) {
+                                    jybVar.Y0 = tL_wallPaper;
+                                } else {
+                                    i2++;
+                                }
+                            }
+                        }
+                    } else {
+                        jybVar.Y0 = null;
+                    }
+                    jybVar.x = true;
+                    o3d o3dVar = jybVar.L0[1];
+                    if (jybVar.Y0 != null) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    o3dVar.a(z, true);
+                    jybVar.r1(false);
+                    svb.t1(false, false);
+                }
+                Drawable background = jybVar.z0.getBackground();
+                if (background instanceof em7) {
+                    em7 em7Var = (em7) background;
+                    em7Var.u(100, null);
+                    boolean o = svb.I.o();
+                    float f2 = jybVar.n1;
+                    if (o) {
+                        if (f2 < 0.0f) {
+                            jybVar.z0.getImageReceiver().W(em7Var.h);
+                        }
+                        f01 f01Var = jybVar.V0;
+                        if (f01Var != null) {
+                            f01Var.setTwoSided(true);
+                        }
+                    } else if (f2 < 0.0f) {
+                        jybVar.n1 = -f2;
+                    }
+                }
+                f01 f01Var2 = jybVar.V0;
+                if (f01Var2 != null) {
+                    f01Var2.setProgress(jybVar.n1);
+                }
+                svb.v1(true);
+                jybVar.d1(2, false);
+                return;
+            default:
+                qvb qvbVar3 = jybVar.w;
+                if (qvbVar3.j == 4294967296L) {
+                    qvbVar3.j = 0L;
+                    qvbVar3.k = 0L;
+                    qvbVar3.l = 0L;
+                    qvbVar3.m = 0L;
+                    jybVar.r1(false);
+                    svb.t1(false, false);
+                }
+                jybVar.x = true;
+                svb.v1(true);
+                jybVar.d1(2, false);
+                return;
+        }
+    }
+
+    @Override
+    public final void y(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        jyb jybVar = this.b;
+        if (!(jybVar.D1 instanceof k4d)) {
+            Drawable t = imageReceiver.t();
+            if (z && t != null) {
+                kxb kxbVar = jybVar.a;
+                ul.q(t);
+                kxbVar.a(jybVar.Q0(t), t, Float.valueOf(jybVar.n1));
+                if (!z2 && jybVar.H1 && jybVar.y1 == null) {
+                    jybVar.z0.getImageReceiver().B0 = false;
+                    jybVar.n1();
+                    jybVar.z0.getImageReceiver().B0 = true;
+                }
+                jybVar.X0();
             }
         }
-        if (cybVar.M0 != null) {
-            while (true) {
-                h3d[] h3dVarArr2 = cybVar.M0;
-                if (i >= h3dVarArr2.length) {
-                    break;
-                }
-                h3dVarArr2[i].invalidate();
-                i++;
-            }
-        }
-        bxb bxbVar = cybVar.F0;
-        if (bxbVar != null) {
-            bxbVar.invalidate();
-        }
-        bxb bxbVar2 = cybVar.G0;
-        if (bxbVar2 != null) {
-            bxbVar2.invalidate();
-        }
+    }
+
+    @Override
+    public final void t(ImageReceiver imageReceiver) {
+    }
+
+    @Override
+    public final void D(int i, Drawable drawable) {
+    }
+
+    @Override
+    public final void Q(View view, float f, float f2) {
     }
 }

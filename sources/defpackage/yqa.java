@@ -1,0 +1,91 @@
+package defpackage;
+
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Map;
+import java.util.Set;
+public final class yqa extends pnb implements qv4 {
+    public bra a;
+    public ko7 b;
+
+    @Override
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        ?? pnbVar = new pnb(3, (bz2) obj3);
+        pnbVar.a = (bra) obj;
+        pnbVar.b = (ko7) obj2;
+        return pnbVar.invokeSuspend(chc.a);
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        i6f.b(obj);
+        bra braVar = this.a;
+        ko7 ko7Var = this.b;
+        Set<vq8> keySet = ko7Var.a().keySet();
+        ArrayList arrayList = new ArrayList(pn2.c(keySet, 10));
+        for (vq8 vq8Var : keySet) {
+            arrayList.add(vq8Var.a);
+        }
+        Map<String, ?> all = braVar.a.getAll();
+        all.getClass();
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        Iterator<Map.Entry<String, ?>> it = all.entrySet().iterator();
+        while (true) {
+            boolean z = true;
+            if (!it.hasNext()) {
+                break;
+            }
+            Map.Entry<String, ?> next = it.next();
+            String key = next.getKey();
+            LinkedHashSet linkedHashSet = braVar.b;
+            if (linkedHashSet != null) {
+                z = linkedHashSet.contains(key);
+            }
+            if (z) {
+                linkedHashMap.put(next.getKey(), next.getValue());
+            }
+        }
+        LinkedHashMap linkedHashMap2 = new LinkedHashMap(lp6.b(linkedHashMap.size()));
+        for (Map.Entry entry : linkedHashMap.entrySet()) {
+            Object key2 = entry.getKey();
+            Object value = entry.getValue();
+            if (value instanceof Set) {
+                value = nn2.m((Iterable) value);
+            }
+            linkedHashMap2.put(key2, value);
+        }
+        LinkedHashMap linkedHashMap3 = new LinkedHashMap();
+        for (Map.Entry entry2 : linkedHashMap2.entrySet()) {
+            if (!arrayList.contains((String) entry2.getKey())) {
+                linkedHashMap3.put(entry2.getKey(), entry2.getValue());
+            }
+        }
+        ko7 ko7Var2 = new ko7(new LinkedHashMap(ko7Var.a()), false);
+        for (Map.Entry entry3 : linkedHashMap3.entrySet()) {
+            String str = (String) entry3.getKey();
+            Object value2 = entry3.getValue();
+            if (value2 instanceof Boolean) {
+                str.getClass();
+                ko7Var2.d(new vq8(str), value2);
+            } else if (value2 instanceof Float) {
+                str.getClass();
+                ko7Var2.d(new vq8(str), value2);
+            } else if (value2 instanceof Integer) {
+                str.getClass();
+                ko7Var2.d(new vq8(str), value2);
+            } else if (value2 instanceof Long) {
+                str.getClass();
+                ko7Var2.d(new vq8(str), value2);
+            } else if (value2 instanceof String) {
+                str.getClass();
+                ko7Var2.d(new vq8(str), value2);
+            } else if (value2 instanceof Set) {
+                str.getClass();
+                ko7Var2.d(new vq8(str), (Set) value2);
+            }
+        }
+        return new ko7(new LinkedHashMap(ko7Var2.a()), true);
+    }
+}

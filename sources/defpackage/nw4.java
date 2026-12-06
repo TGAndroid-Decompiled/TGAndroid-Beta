@@ -1,83 +1,161 @@
 package defpackage;
-public final class nw4 {
-    public static final b23 k = new b23((byte) 21);
-    public final int a;
-    public final int b;
-    public final boolean c;
-    public final long d;
-    public final String e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final long j;
 
-    public nw4(int i, int i2, int i3, int i4, int i5, int i6, long j, long j2, String str, boolean z) {
-        this.a = i;
-        this.b = i2;
-        this.c = z;
-        this.d = j;
-        this.e = str;
-        this.f = i3;
-        this.g = i4;
-        this.h = i5;
-        this.i = i6;
-        this.j = j2;
+import android.graphics.SurfaceTexture;
+import android.opengl.GLUtils;
+import javax.microedition.khronos.egl.EGL10;
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.egl.EGLContext;
+import javax.microedition.khronos.egl.EGLDisplay;
+import javax.microedition.khronos.egl.EGLSurface;
+import javax.microedition.khronos.opengles.GL10;
+public final class nw4 extends Thread {
+    public final SurfaceTexture a;
+    public volatile boolean b;
+    public boolean c;
+    public final ow4 d;
+
+    public nw4(ow4 ow4Var, SurfaceTexture surfaceTexture) {
+        this.d = ow4Var;
+        this.a = surfaceTexture;
     }
 
-    public static int a(nw4 nw4Var, nw4 nw4Var2) {
-        int i = (nw4Var.d > nw4Var2.d ? 1 : (nw4Var.d == nw4Var2.d ? 0 : -1));
-        if (i != 0) {
-            if (i <= 0) {
-                return 1;
-            }
-            return -1;
-        }
-        boolean z = nw4Var.c;
-        if (z != nw4Var2.c) {
-            if (z) {
-                return 1;
-            }
-            return -1;
-        }
-        return Integer.compare(nw4Var2.a, nw4Var.a);
-    }
-
-    public final long b() {
-        long j;
-        if (this.c) {
-            j = 4294967296L;
-        } else {
-            j = 0;
-        }
-        return j | (this.a & 4294967295L);
-    }
-
-    public final boolean c(nw4 nw4Var) {
-        if (this.a == nw4Var.a && this.c == nw4Var.c && this.b == nw4Var.b && this.d == nw4Var.d && this.f == nw4Var.f && this.g == nw4Var.g && this.h == nw4Var.h && this.i == nw4Var.i && this.j == nw4Var.j) {
-            String str = nw4Var.e;
-            String str2 = this.e;
-            if (str2 == null) {
-                if (str == null) {
-                    return true;
+    public final void a() {
+        int[] iArr;
+        int i;
+        boolean z;
+        ow4 ow4Var;
+        ew4 ew4Var;
+        ow4 ow4Var2 = this.d;
+        EGL10 egl10 = (EGL10) EGLContext.getEGL();
+        ow4Var2.r = egl10;
+        EGLDisplay eglGetDisplay = egl10.eglGetDisplay(EGL10.EGL_DEFAULT_DISPLAY);
+        ow4Var2.f = eglGetDisplay;
+        EGLDisplay eGLDisplay = EGL10.EGL_NO_DISPLAY;
+        EGL10 egl102 = ow4Var2.r;
+        if (eglGetDisplay != eGLDisplay) {
+            if (egl102.eglInitialize(eglGetDisplay, new int[2])) {
+                int[] iArr2 = new int[1];
+                EGLConfig[] eGLConfigArr = new EGLConfig[1];
+                if (k54.l(ow4Var2.getContext()).h()) {
+                    iArr = new int[]{12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 16, 12344};
+                } else {
+                    iArr = new int[]{12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 16, 12326, 0, 12338, 1, 12337, ow4Var2.getMsaaSamples(), 12344};
                 }
-                return false;
-            } else if (str2.equals(str)) {
-                return true;
-            } else {
-                return false;
+                ow4Var2.s = null;
+                if (!k54.l(ow4Var2.getContext()).h() && ow4Var2.r.eglChooseConfig(ow4Var2.f, iArr, eGLConfigArr, 1, iArr2) && iArr2[0] != 0) {
+                    ow4Var2.s = eGLConfigArr[0];
+                } else if (ow4Var2.r.eglChooseConfig(ow4Var2.f, new int[]{12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 16, 12326, 0, 12344}, eGLConfigArr, 1, iArr2)) {
+                    if (iArr2[0] > 0) {
+                        ow4Var2.s = eGLConfigArr[0];
+                    }
+                } else {
+                    p32.b(GLUtils.getEGLErrorString(ow4Var2.r.eglGetError()), "eglChooseConfig failed ");
+                    return;
+                }
+                EGLConfig eGLConfig = ow4Var2.s;
+                if (eGLConfig != null) {
+                    if (ow4Var2.T == 4) {
+                        i = 3;
+                    } else {
+                        i = 2;
+                    }
+                    EGL10 egl103 = ow4Var2.r;
+                    EGLDisplay eGLDisplay2 = ow4Var2.f;
+                    EGLContext eGLContext = EGL10.EGL_NO_CONTEXT;
+                    EGLContext eglCreateContext = egl103.eglCreateContext(eGLDisplay2, eGLConfig, eGLContext, new int[]{12440, i, 12344});
+                    ow4Var2.n = eglCreateContext;
+                    if (eglCreateContext != null && eglCreateContext != eGLContext) {
+                        ow4Var2.c();
+                        ow4Var2.h = ow4Var2.r.eglCreateWindowSurface(ow4Var2.f, ow4Var2.s, ow4Var2.c, null);
+                        ow4Var2.c();
+                        EGLSurface eGLSurface = ow4Var2.h;
+                        if (eGLSurface != null && eGLSurface != EGL10.EGL_NO_SURFACE) {
+                            if (ow4Var2.r.eglMakeCurrent(ow4Var2.f, eGLSurface, eGLSurface, ow4Var2.n)) {
+                                ow4Var2.c();
+                                ow4Var2.w = (GL10) ow4Var2.n.getGL();
+                                ow4Var2.c();
+                            } else {
+                                lec.j(GLUtils.getEGLErrorString(ow4Var2.r.eglGetError()), "eglMakeCurrent failed ");
+                                return;
+                            }
+                        } else {
+                            int eglGetError = ow4Var2.r.eglGetError();
+                            if (eglGetError == 12299) {
+                                if4.d("eglCreateWindowSurface returned EGL10.EGL_BAD_NATIVE_WINDOW");
+                            } else {
+                                lec.j(GLUtils.getEGLErrorString(eglGetError), "eglCreateWindowSurface failed ");
+                                return;
+                            }
+                        }
+                        this.d.d();
+                        long nanoTime = System.nanoTime();
+                        while (!this.b) {
+                            synchronized (this.d) {
+                                if (this.d.I && (ew4Var = (ow4Var = this.d).b) != null) {
+                                    ow4Var.f(ew4Var);
+                                    this.d.I = false;
+                                }
+                            }
+                            ow4 ow4Var3 = this.d;
+                            if (ow4Var3.b != null && !ow4Var3.H) {
+                                long nanoTime2 = System.nanoTime();
+                                this.d.e(((float) (nanoTime2 - nanoTime)) / 1.0E9f);
+                                if (!this.c) {
+                                    this.c = true;
+                                    ul.e3(new mw4(this, (byte) 1));
+                                }
+                                nanoTime = nanoTime2;
+                            }
+                            try {
+                                ow4 ow4Var4 = this.d;
+                                if (ow4Var4.b != null && !ow4Var4.H) {
+                                    z = false;
+                                } else {
+                                    z = true;
+                                }
+                                if (z) {
+                                    Thread.sleep(100L);
+                                } else {
+                                    long nanoTime3 = this.d.x - (System.nanoTime() - nanoTime);
+                                    if (nanoTime3 > 0) {
+                                        Thread.sleep(nanoTime3 / 1000000, (int) (nanoTime3 % 1000000));
+                                    }
+                                }
+                            } catch (InterruptedException unused) {
+                            }
+                        }
+                        return;
+                    }
+                    i8d.g(ow4Var2.r.eglGetError(), "eglCreateContext failed: ");
+                    return;
+                }
+                ql4.i("eglConfig not initialized");
+                return;
             }
+            lec.j(GLUtils.getEGLErrorString(ow4Var2.r.eglGetError()), "eglInitialize failed ");
+            return;
         }
-        return false;
+        lec.j(GLUtils.getEGLErrorString(egl102.eglGetError()), "eglGetDisplay failed ");
     }
 
-    public final String toString() {
-        String str;
-        if (this.c) {
-            str = "v";
-        } else {
-            str = "p";
+    @Override
+    public final void run() {
+        synchronized (this.d.d) {
+            if (this.b) {
+                return;
+            }
+            ow4 ow4Var = this.d;
+            ow4Var.c = this.a;
+            ow4Var.I = true;
+            try {
+                a();
+            } catch (Exception e) {
+                if (!this.b) {
+                    if4.g(e, true);
+                    ul.e3(new mw4(this, (byte) 0));
+                }
+            }
+            this.d.i();
         }
-        return str + this.a + "@" + this.d;
     }
 }

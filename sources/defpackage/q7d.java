@@ -1,74 +1,29 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public final class q7d {
-    public static final Pattern c = Pattern.compile("\\[voice=\"([^\"]*)\"\\]");
-    public static final Pattern d = Pattern.compile("^((?:[0-9]*\\.)?[0-9]+)(px|em|%)$");
-    public final l48 a = new l48();
-    public final StringBuilder b = new StringBuilder();
+import java.lang.reflect.InvocationTargetException;
+import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
+public abstract class q7d {
+    public static final s7d a;
 
-    public static String a(l48 l48Var, StringBuilder sb) {
-        boolean z = false;
-        sb.setLength(0);
-        int i = l48Var.b;
-        int i2 = l48Var.c;
-        while (i < i2 && !z) {
-            char c2 = (char) l48Var.a[i];
-            if ((c2 < 'A' || c2 > 'Z') && ((c2 < 'a' || c2 > 'z') && ((c2 < '0' || c2 > '9') && c2 != '#' && c2 != '-' && c2 != '.' && c2 != '_'))) {
-                z = true;
-            } else {
-                i++;
-                sb.append(c2);
-            }
-        }
-        l48Var.O(i - l48Var.b);
-        return sb.toString();
-    }
-
-    public static String b(l48 l48Var, StringBuilder sb) {
-        c(l48Var);
-        if (l48Var.a() == 0) {
-            return null;
-        }
-        String a = a(l48Var, sb);
-        if (!a.isEmpty()) {
-            return a;
-        }
-        return String.valueOf((char) l48Var.A());
-    }
-
-    public static void c(l48 l48Var) {
-        while (true) {
-            for (boolean z = true; l48Var.a() > 0 && z; z = false) {
-                int i = l48Var.b;
-                byte[] bArr = l48Var.a;
-                byte b = bArr[i];
-                char c2 = (char) b;
-                if (c2 != '\t' && c2 != '\n' && c2 != '\f' && c2 != '\r' && c2 != ' ') {
-                    int i2 = l48Var.c;
-                    int i3 = i + 2;
-                    if (i3 <= i2) {
-                        int i4 = i + 1;
-                        if (b == 47 && bArr[i4] == 42) {
-                            while (true) {
-                                int i5 = i3 + 1;
-                                if (i5 >= i2) {
-                                    break;
-                                } else if (((char) bArr[i3]) == '*' && ((char) bArr[i5]) == '/') {
-                                    i3 += 2;
-                                    i2 = i3;
-                                } else {
-                                    i3 = i5;
-                                }
-                            }
-                            l48Var.O(i2 - l48Var.b);
-                        }
-                    }
-                } else {
-                    l48Var.O(1);
-                }
-            }
+    static {
+        s7d ll2Var;
+        try {
+            ll2Var = new he9((WebViewProviderFactoryBoundaryInterface) tz0.a(WebViewProviderFactoryBoundaryInterface.class, rbf.a()), (byte) 20);
+        } catch (ClassNotFoundException unused) {
+            ll2Var = new ll2((byte) 2);
+        } catch (IllegalAccessException e) {
+            e = e;
+            fpb.d(e);
+            return;
+        } catch (NoSuchMethodException e2) {
+            e = e2;
+            fpb.d(e);
+            return;
+        } catch (InvocationTargetException e3) {
+            e = e3;
+            fpb.d(e);
             return;
         }
+        a = ll2Var;
     }
 }

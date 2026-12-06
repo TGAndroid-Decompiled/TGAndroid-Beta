@@ -1,212 +1,94 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
+import android.graphics.Canvas;
 import android.graphics.Path;
 import android.graphics.RectF;
-import android.graphics.Shader;
-import android.widget.ImageView;
-import org.telegram.messenger.ImageReceiver;
-public class rr8 extends ImageView {
-    public static final int M = 0;
-    public Paint E;
-    public ImageReceiver F;
-    public em G;
-    public float H;
-    public boolean I;
-    public boolean J;
-    public gf1 K;
-    public Integer L;
-    public final byte a;
-    public final float[] b;
-    public final j2b c;
-    public final hvb d;
-    public boolean e;
-    public final float f;
-    public boolean h;
-    public int n;
-    public int r;
-    public int s;
-    public LinearGradient w;
-    Path x;
-    public Paint y;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ScrollView;
+public final class rr8 extends FrameLayout {
+    private final Path a;
+    public final ScrollView b;
+    public final Drawable c;
+    public final tr8 d;
 
-    public rr8(int i, hvb hvbVar, Context context) {
+    public rr8(tr8 tr8Var, Context context, ScrollView scrollView, Drawable drawable) {
         super(context);
-        int i2;
-        this.b = new float[3];
-        this.f = 1.0f;
-        this.h = false;
-        this.n = -1;
-        this.w = null;
-        this.x = new Path();
-        this.y = new Paint(1);
-        this.H = 1.0f;
-        this.a = i;
-        this.d = hvbVar;
-        if (i == 0) {
-            i2 = 2131232316;
-        } else {
-            i2 = 2131232253;
-        }
-        setImageResource(i2);
-        if (i == 0) {
-            j2b j2bVar = new j2b(5);
-            this.c = j2bVar;
-            j2bVar.g();
-            j2bVar.L = false;
-            j2bVar.s = (byte) 4;
-            j2bVar.t = (byte) 4;
-            j2bVar.r = (byte) 2;
-            j2bVar.o = 0.1f;
-            j2bVar.c();
-        } else if (i == 2) {
-            this.f = 0.8f;
-            this.y.setColor(lvb.w0(null, lvb.a7, false));
-        } else if (i == 3) {
-            setScaleType(ImageView.ScaleType.CENTER);
-            setImageResource(2131232061);
-        } else if (i == 4) {
-            setScaleType(ImageView.ScaleType.CENTER);
-            setImageResource(2131232209);
+        this.d = tr8Var;
+        this.b = scrollView;
+        this.c = drawable;
+        this.a = new Path();
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        tr8 tr8Var = this.d;
+        tr8Var.q0.setBounds(0, f10.A(2.0f, tr8Var.C1 + tr8Var.r0, 1), getMeasuredWidth(), getMeasuredHeight());
+        tr8Var.q0.draw(canvas);
+        super.dispatchDraw(canvas);
+        a30 a30Var = tr8Var.D1;
+        if (a30Var != null && a30Var.getVisibility() == 0 && tr8Var.D1.getAlpha() != 0.0f) {
+            int bottom = tr8Var.D1.getBottom();
+            int measuredWidth = getMeasuredWidth();
+            int bottom2 = tr8Var.D1.getBottom();
+            Drawable drawable = this.c;
+            drawable.setBounds(0, bottom, measuredWidth, drawable.getIntrinsicHeight() + bottom2);
+            drawable.setAlpha((int) (tr8Var.D1.getAlpha() * 255.0f));
+            drawable.draw(canvas);
         }
     }
 
-    public final void a() {
-        if (this.e && getMeasuredHeight() != 0 && getMeasuredWidth() != 0) {
-            int i = this.n;
-            float[] fArr = this.b;
-            Color.colorToHSV(i, fArr);
-            fArr[1] = fArr[1] * 1.0f;
-            if (fArr[2] > 0.7f) {
-                fArr[2] = 0.7f;
-            }
-            int HSVToColor = Color.HSVToColor(fArr);
-            int i2 = lvb.d6;
-            hvb hvbVar = this.d;
-            int f = mo2.f(0.5f, HSVToColor, lvb.v0(i2, hvbVar));
-            int f2 = mo2.f(0.4f, HSVToColor, lvb.v0(i2, hvbVar));
-            if (this.w == null || this.r != f2 || this.s != f) {
-                if (this.J) {
-                    Paint paint = this.y;
-                    this.E = paint;
-                    paint.setAlpha(255);
-                    this.H = 0.0f;
-                }
-                this.y = new Paint(1);
-                this.r = f2;
-                this.s = f;
-                LinearGradient linearGradient = new LinearGradient(0.0f, getMeasuredHeight(), 0.0f, 0.0f, new int[]{f2, f}, (float[]) null, Shader.TileMode.CLAMP);
-                this.w = linearGradient;
-                this.y.setShader(linearGradient);
-                invalidate();
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            float y = motionEvent.getY();
+            tr8 tr8Var = this.d;
+            if (y < ul.M(2.0f) + (tr8Var.C1 - tr8Var.r0)) {
+                tr8Var.dismiss();
             }
         }
-    }
-
-    public ImageReceiver getImageReceiver() {
-        return this.F;
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = true;
-        if (this.a != 0) {
-            a();
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.b) {
+            canvas.save();
+            this.a.rewind();
+            RectF rectF = ul.P;
+            rectF.set(getPaddingLeft(), ul.M(18.0f) + this.d.C1, getMeasuredWidth() - getPaddingRight(), getMeasuredHeight());
+            this.a.addRoundRect(rectF, ul.M(18.0f), ul.M(18.0f), Path.Direction.CW);
+            canvas.clipPath(this.a);
+            super.drawChild(canvas, view, j);
+            canvas.restore();
+            return true;
         }
+        return super.drawChild(canvas, view, j);
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.e = false;
-        Paint paint = this.y;
-        if (paint != null && this.a != 2) {
-            paint.setShader(null);
-            this.y = null;
-        }
-        this.w = null;
-        this.J = false;
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rr8.onDraw(android.graphics.Canvas):void");
+    public final boolean hasOverlappingRendering() {
+        return false;
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
+        tr8 tr8Var = this.d;
+        tr8Var.B1 = 0;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), Integer.MIN_VALUE);
+        ScrollView scrollView = this.b;
+        scrollView.measure(i, makeMeasureSpec);
+        tr8Var.B1 = (View.MeasureSpec.getSize(i2) - scrollView.getMeasuredHeight()) + tr8Var.r0;
         super.onMeasure(i, i2);
-        if (this.a == 0) {
-            this.x.rewind();
-            RectF rectF = pl.P;
-            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            Path.Direction direction = Path.Direction.CW;
-            this.x.addCircle(rectF.width() / 2.0f, rectF.centerY(), rectF.width() / 2.0f, direction);
-            rectF.set((getMeasuredWidth() / 2.0f) + pl.M(2.5f), pl.O(5.7f) + (getMeasuredHeight() / 2.0f), getMeasuredWidth() - pl.O(0.2f), getMeasuredHeight());
-            this.x.addRoundRect(rectF, pl.M(2.0f), pl.M(2.0f), direction);
-            this.x.close();
-            j2b j2bVar = this.c;
-            j2bVar.a.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            j2bVar.a.inset(pl.M(6.0f), pl.M(6.0f));
-            return;
-        }
-        a();
+        tr8Var.y0();
     }
 
-    public void setAnimatedEmojiDrawable(em emVar) {
-        this.G = emVar;
-        if (emVar != null) {
-            this.I = true;
-            invalidate();
-        }
-    }
-
-    public void setBlendWithColor(Integer num) {
-        this.L = num;
-    }
-
-    public void setColor(int i) {
-        this.h = true;
-        Integer num = this.L;
-        if (num != null) {
-            i = lvb.v(i, num.intValue());
-        }
-        if (this.n != i) {
-            this.n = i;
-            byte b = this.a;
-            if (b != 0 && b != 2) {
-                a();
-            } else {
-                Paint paint = this.y;
-                if (paint != null) {
-                    paint.setColor(i);
-                }
-            }
-            invalidate();
-        }
-    }
-
-    public void setImageReceiver(ImageReceiver imageReceiver) {
-        this.F = imageReceiver;
-        if (imageReceiver != null) {
-            this.I = true;
-            invalidate();
-        }
-    }
-
-    public void setLocked(boolean z) {
-        int i;
-        if (this.a != 0) {
-            if (z) {
-                i = 2131232253;
-            } else {
-                i = 2131232257;
-            }
-            setImageResource(i);
-        }
+    @Override
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        this.d.a0(f);
     }
 }

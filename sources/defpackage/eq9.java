@@ -1,15 +1,26 @@
 package defpackage;
-public final class eq9 implements Runnable {
-    public final byte a;
-    public final gq9 b;
 
-    public eq9(gq9 gq9Var, byte b) {
-        this.a = b;
-        this.b = gq9Var;
+import android.content.Context;
+import android.view.View;
+public final class eq9 extends xfc {
+    public static final int b = 0;
+
+    static {
+        xfc.h(new xfc());
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eq9.run():void");
+    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
+        ((fq9) view).g((ql0) yfcVar.H, (dq9) yfcVar.I);
+    }
+
+    @Override
+    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
+        return new fq9(i, nvbVar, context);
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

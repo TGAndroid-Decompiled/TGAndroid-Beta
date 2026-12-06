@@ -1,28 +1,35 @@
 package defpackage;
+public final class fd5 implements Runnable {
+    public final byte a;
+    public final gd5 b;
 
-import android.view.View;
-import org.telegram.ui.LaunchActivity;
-public final class fd5 extends cg5 {
-    public final id5 h0;
-
-    public fd5(id5 id5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.h0 = id5Var;
+    public fd5(gd5 gd5Var, byte b) {
+        this.a = b;
+        this.b = gd5Var;
     }
 
     @Override
-    public final void d(cg5 cg5Var) {
-        nd5 nd5Var = this.h0.N;
-        nd5 nd5Var2 = nd5.o5;
-        nd5Var.v1(cg5Var);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        if (pl.Q1()) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(pl.M(420.0f), View.MeasureSpec.getSize(i)), 1073741824), i2);
-        } else {
-            super.onMeasure(i, i2);
+    public final void run() {
+        byte b = this.a;
+        gd5 gd5Var = this.b;
+        switch (b) {
+            case 0:
+                vb vbVar = gd5Var.b;
+                if (vbVar != null) {
+                    vbVar.setVisibility(0);
+                }
+                ul.f3(new fd5(gd5Var, (byte) 2), 16L);
+                return;
+            case 1:
+                vb vbVar2 = gd5Var.b;
+                if (vbVar2 != null) {
+                    vbVar2.setVisibility(4);
+                    return;
+                }
+                return;
+            default:
+                gd5Var.b();
+                return;
         }
     }
 }

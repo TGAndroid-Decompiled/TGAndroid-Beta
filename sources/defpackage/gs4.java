@@ -1,6 +1,11 @@
 package defpackage;
-public final class gs4 implements m76 {
-    @Override
-    public final void b(p76 p76Var, f76 f76Var) {
-    }
+public final class gs4 {
+    public float[] a;
+    public float[] b;
+    public float[] c;
+    public float[] d;
+    public byte e;
+    public int[] f;
+    public float[] g;
+    public float[] h;
 }

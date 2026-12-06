@@ -1,17 +1,11 @@
 package defpackage;
-public final class qy8 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public qy8(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
-
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+public final class qy8 extends jv7 {
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qy8.run():void");
+    public final int a(int i) {
+        RectF rectF = ProfileActivity.s7;
+        return i;
     }
 }

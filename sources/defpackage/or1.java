@@ -1,27 +1,21 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class or1 implements rj7 {
-    public final boolean a;
-    public final pr1 b;
+import android.app.Activity;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class or1 extends t04 {
+    public final gw1 M1;
 
-    public or1(pr1 pr1Var, boolean z) {
-        this.b = pr1Var;
-        this.a = z;
+    public or1(gw1 gw1Var, e eVar, Activity activity, nvb nvbVar, ArrayList arrayList) {
+        super(eVar, activity, nvbVar, arrayList);
+        this.M1 = gw1Var;
     }
 
     @Override
-    public final void g(boolean z) {
-        bw1 bw1Var = this.b.b;
-        if (z) {
-            TLRPC.User user = bw1Var.f;
-            boolean z2 = this.a;
-            if (user != null || z2) {
-                ak7 messagesStorage = bw1Var.getMessagesStorage();
-                messagesStorage.a.b(new aj7(messagesStorage, bw1Var.l6, new nr1((byte) 1, this, z2), (byte) 0));
-                return;
-            }
-        }
-        bw1Var.Ha(bw1Var.s4, z);
+    public final void dismiss() {
+        super.dismiss();
+        gw1 gw1Var = this.M1;
+        gw1Var.getClass();
+        gw1Var.y6(false, true, 0.0f);
     }
 }

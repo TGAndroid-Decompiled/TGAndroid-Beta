@@ -1,20 +1,9 @@
 package defpackage;
-public final class nv5 implements n16 {
-    public static final nv5 a = new Object();
-    public static final ft8 b = new ft8("kotlin.Int", et8.d);
+public final class nv5 extends f7d {
+    public final int b;
 
-    @Override
-    public final void b(a40 a40Var, Object obj) {
-        a40Var.d(((Number) obj).intValue());
-    }
-
-    @Override
-    public final Object c(etf etfVar) {
-        return Integer.valueOf(etfVar.c());
-    }
-
-    @Override
-    public final ifa d() {
-        return b;
+    public nv5(int i) {
+        super(20, "The end of the stream has been reached unexpectedly.");
+        this.b = i;
     }
 }

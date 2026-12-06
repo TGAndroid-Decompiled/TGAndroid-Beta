@@ -1,43 +1,20 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Set;
-public abstract class hs5 extends vs5 {
-    public static hs5 g(HashMap hashMap) {
-        int i;
-        Set entrySet = hashMap.entrySet();
-        if (entrySet != null) {
-            i = entrySet.size();
-        } else {
-            i = 4;
-        }
-        ?? xpVar = new xp(i);
-        xpVar.G(entrySet);
-        return xpVar.D();
-    }
+import org.telegram.tgnet.TLRPC;
+public interface hs5 {
+    void I(float f);
 
-    @Override
-    public final ls5 f() {
-        xf9 xf9Var = ((xf9) this).n;
-        dt5 dt5Var = xf9Var.b;
-        if (dt5Var == null) {
-            bg9 d = xf9Var.d();
-            xf9Var.b = d;
-            return d;
-        }
-        return dt5Var;
-    }
+    void P(boolean z, boolean z2);
 
-    @Override
-    public final Collection values() {
-        xf9 xf9Var = ((xf9) this).n;
-        dt5 dt5Var = xf9Var.b;
-        if (dt5Var == null) {
-            bg9 d = xf9Var.d();
-            xf9Var.b = d;
-            return d;
-        }
-        return dt5Var;
-    }
+    void U();
+
+    void V(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize);
+
+    boolean e();
+
+    xj8 getCloseIntoObject();
+
+    String getInitialSearchString();
+
+    boolean y();
 }

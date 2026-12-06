@@ -1,18 +1,29 @@
 package defpackage;
-public final class uha extends xy2 {
-    public Object a;
-    public final vha b;
-    public int c;
 
-    public uha(vha vhaVar, xy2 xy2Var) {
-        super(xy2Var);
-        this.b = vhaVar;
+import org.telegram.ui.SessionsActivity;
+public final class uha implements Runnable {
+    public final byte a;
+    public final SessionsActivity b;
+    public final boolean c;
+
+    public uha(SessionsActivity sessionsActivity, boolean z, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
+        this.c = z;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= Integer.MIN_VALUE;
-        return this.b.b(this);
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                sessionsActivity.p0(z);
+                return;
+            default:
+                sessionsActivity.p0(z);
+                return;
+        }
     }
 }

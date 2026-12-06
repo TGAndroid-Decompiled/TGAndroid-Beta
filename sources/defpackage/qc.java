@@ -1,27 +1,25 @@
 package defpackage;
-
-import java.util.concurrent.Executor;
-public final class qc implements Executor {
+public final class qc implements Runnable {
     public final byte a;
+    public final rc b;
 
-    public qc(byte b) {
+    public qc(rc rcVar, byte b) {
         this.a = b;
+        this.b = rcVar;
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        rc rcVar = this.b;
+        switch (b) {
             case 0:
-                pl.e3(runnable);
+                rcVar.invalidateSelf();
                 return;
             case 1:
-                runnable.run();
-                return;
             default:
+                rcVar.a();
                 return;
         }
-    }
-
-    private final void a(Runnable runnable) {
     }
 }

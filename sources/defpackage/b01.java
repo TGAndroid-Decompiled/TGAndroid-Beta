@@ -1,66 +1,18 @@
 package defpackage;
+public final class b01 {
+    public final int a;
+    public final int b;
+    public final short c;
+    public final boolean d;
+    public final int e;
+    public final int f;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.os.Bundle;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public abstract class b01 extends FrameLayout {
-    public final byte a;
-    public final ImageView b;
-    public final ImageView c;
-    public final a01 d;
-
-    public b01(Context context) {
-        super(context);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        addView(imageView, j0f.d(24, 24.0f, 51, 17.0f, 12.0f, 0.0f, 0.0f));
-        a01 a01Var = new a01(context, true, null, (byte) 0);
-        this.d = a01Var;
-        a01Var.setReportChanges(true);
-        a01Var.setDelegate(new ng9(this, (byte) 13));
-        a01Var.setImportantForAccessibility(2);
-        addView(a01Var, j0f.d(-1, 38.0f, 51, 54.0f, 5.0f, 54.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.c = imageView2;
-        addView(imageView2, j0f.d(24, 24.0f, 53, 0.0f, 12.0f, 17.0f, 0.0f));
-        imageView.setImageResource(2131232083);
-        imageView2.setImageResource(2131232082);
-        this.a = (byte) 48;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        int i = lvb.m6;
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        jwb.s(this.b, i, null, mode);
-        jwb.s(this.c, i, null, mode);
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        this.d.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(this.a), 1073741824));
-    }
-
-    @Override
-    public final boolean performAccessibilityAction(int i, Bundle bundle) {
-        if (!super.performAccessibilityAction(i, bundle) && !this.d.getSeekBarAccessibilityDelegate().g(this, i, bundle)) {
-            return false;
-        }
-        return true;
-    }
-
-    public void setProgress(float f) {
-        this.d.setProgress(f);
+    public b01(int i, long j, int i2, int i3, boolean z, int i4, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = z;
+        this.e = i4;
+        this.f = i5;
     }
 }

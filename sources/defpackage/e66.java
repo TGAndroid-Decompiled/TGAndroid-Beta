@@ -1,20 +1,22 @@
 package defpackage;
 
-import android.view.View;
-public final class e66 implements View.OnLayoutChangeListener {
-    public boolean a;
+import org.telegram.tgnet.TLRPC;
+public final class e66 implements if2 {
+    public final xl3 a;
+    public final int b;
+
+    public e66(xl3 xl3Var, int i) {
+        this.a = xl3Var;
+        this.b = i;
+    }
 
     @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        boolean z;
-        if (i4 - i2 > i3 - i) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z != this.a) {
-            pl.e3(new ho3(this, (byte) 22));
-            this.a = z;
-        }
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        this.a.removeSelfFromStack();
+        yt7.f(this.b).k(yt7.s, new Object[0]);
+    }
+
+    @Override
+    public final void a(TLRPC.User user) {
     }
 }

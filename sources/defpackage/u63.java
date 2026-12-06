@@ -1,135 +1,104 @@
 package defpackage;
 
-import android.database.Cursor;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.BaseAdapter;
-import android.widget.Filter;
-import android.widget.Filterable;
-import android.widget.ImageView;
-public abstract class u63 extends BaseAdapter implements Filterable {
-    public boolean a;
-    public boolean b;
-    public Cursor c;
-    public int d;
-    public s63 e;
-    public t63 f;
-    public v63 h;
+import java.io.InputStream;
+import java.util.ArrayList;
+import org.json.JSONObject;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class u63 implements Runnable {
+    public final byte a;
+    public final v63 b;
+    public final TL_wallet.currencyRates c;
 
-    public abstract void a(View view, Cursor cursor);
+    public u63(v63 v63Var, TL_wallet.currencyRates currencyrates, byte b) {
+        this.a = b;
+        this.b = v63Var;
+        this.c = currencyrates;
+    }
 
-    public void b(Cursor cursor) {
-        Cursor cursor2 = this.c;
-        if (cursor == cursor2) {
-            cursor2 = null;
-        } else {
-            if (cursor2 != null) {
-                s63 s63Var = this.e;
-                if (s63Var != null) {
-                    cursor2.unregisterContentObserver(s63Var);
+    @Override
+    public final void run() {
+        byte b;
+        boolean z;
+        String str;
+        switch (this.a) {
+            case 0:
+                v63 v63Var = this.b;
+                TL_wallet.currencyRates currencyrates = this.c;
+                boolean z2 = true;
+                if (currencyrates != null && currencyrates.rates != null) {
+                    try {
+                        InputStream open = a.b.getAssets().open("currencies.json");
+                        String str2 = dkc.a;
+                        JSONObject jSONObject = new JSONObject(new String(n61.b(open), sl1.a));
+                        ArrayList<TL_wallet.currencyRate> arrayList = currencyrates.rates;
+                        int size = arrayList.size();
+                        int i = 0;
+                        while (i < size) {
+                            TL_wallet.currencyRate currencyrate = arrayList.get(i);
+                            i++;
+                            TL_wallet.currencyRate currencyrate2 = currencyrate;
+                            if (currencyrate2 != null) {
+                                JSONObject optJSONObject = jSONObject.optJSONObject(currencyrate2.currency);
+                                if (optJSONObject == null) {
+                                    String str3 = currencyrate2.currency;
+                                    currencyrate2.title = str3;
+                                    currencyrate2.symbol = str3;
+                                    currencyrate2.thousandsSeparator = ",";
+                                    currencyrate2.decimalSeparator = ".";
+                                    currencyrate2.spaceBetween = z2;
+                                    currencyrate2.exp = 2;
+                                } else {
+                                    currencyrate2.title = optJSONObject.optString("title", currencyrate2.currency);
+                                    String optString = optJSONObject.optString("native", currencyrate2.currency);
+                                    String optString2 = optJSONObject.optString("symbol", currencyrate2.currency);
+                                    if (("$".equals(optString) && !"USD".equals(currencyrate2.currency)) || "kr".equals(optString)) {
+                                        z = true;
+                                    } else {
+                                        z = false;
+                                    }
+                                    if ("AED".equals(currencyrate2.currency)) {
+                                        str = "\u20c3";
+                                    } else if ("GEL".equals(currencyrate2.currency)) {
+                                        str = "₾";
+                                    } else if (z) {
+                                        str = optString2;
+                                    } else {
+                                        str = optString;
+                                    }
+                                    currencyrate2.symbol = str;
+                                    currencyrate2.thousandsSeparator = optJSONObject.optString("thousands_sep", ",");
+                                    currencyrate2.decimalSeparator = optJSONObject.optString("decimal_sep", ".");
+                                    currencyrate2.symbolLeft = optJSONObject.optBoolean("symbol_left");
+                                    currencyrate2.spaceBetween = optJSONObject.optBoolean("space_between");
+                                    currencyrate2.dropZeros = optJSONObject.optBoolean("drop_zeros");
+                                    currencyrate2.exp = optJSONObject.optInt("exp", 2);
+                                    if ("AED".equals(currencyrate2.currency)) {
+                                        currencyrate2.title = currencyrate2.title.replace("United Arab Emirates", "UAE");
+                                    } else if ("USD".equalsIgnoreCase(currencyrate2.currency)) {
+                                        currencyrate2.title = currencyrate2.title.replace("United States", "US");
+                                    }
+                                    z2 = true;
+                                }
+                            }
+                        }
+                        open.close();
+                        b = 1;
+                    } catch (Exception e) {
+                        b = 1;
+                        if4.g(e, true);
+                    }
+                } else {
+                    b = 1;
                 }
-                t63 t63Var = this.f;
-                if (t63Var != null) {
-                    cursor2.unregisterDataSetObserver(t63Var);
-                }
-            }
-            this.c = cursor;
-            if (cursor != null) {
-                s63 s63Var2 = this.e;
-                if (s63Var2 != null) {
-                    cursor.registerContentObserver(s63Var2);
-                }
-                t63 t63Var2 = this.f;
-                if (t63Var2 != null) {
-                    cursor.registerDataSetObserver(t63Var2);
-                }
-                this.d = cursor.getColumnIndexOrThrow("_id");
-                this.a = true;
-                notifyDataSetChanged();
-            } else {
-                this.d = -1;
-                this.a = false;
-                notifyDataSetInvalidated();
-            }
+                ul.e3(new u63(v63Var, currencyrates, b));
+                return;
+            default:
+                v63 v63Var2 = this.b;
+                v63Var2.d = this.c;
+                v63Var2.c = false;
+                v63Var2.b.W();
+                return;
         }
-        if (cursor2 != null) {
-            cursor2.close();
-        }
-    }
-
-    public abstract String c(Cursor cursor);
-
-    @Override
-    public final int getCount() {
-        Cursor cursor;
-        if (this.a && (cursor = this.c) != null) {
-            return cursor.getCount();
-        }
-        return 0;
-    }
-
-    @Override
-    public View getDropDownView(int i, View view, ViewGroup viewGroup) {
-        if (this.a) {
-            this.c.moveToPosition(i);
-            if (view == null) {
-                pmb pmbVar = (pmb) this;
-                view = pmbVar.s.inflate(pmbVar.r, viewGroup, false);
-            }
-            a(view, this.c);
-            return view;
-        }
-        return null;
-    }
-
-    @Override
-    public final Filter getFilter() {
-        v63 v63Var = this.h;
-        if (v63Var == null) {
-            ?? filter = new Filter();
-            filter.a = this;
-            this.h = filter;
-            return filter;
-        }
-        return v63Var;
-    }
-
-    @Override
-    public final Object getItem(int i) {
-        Cursor cursor;
-        if (this.a && (cursor = this.c) != null) {
-            cursor.moveToPosition(i);
-            return this.c;
-        }
-        return null;
-    }
-
-    @Override
-    public final long getItemId(int i) {
-        Cursor cursor;
-        if (!this.a || (cursor = this.c) == null || !cursor.moveToPosition(i)) {
-            return 0L;
-        }
-        return this.c.getLong(this.d);
-    }
-
-    @Override
-    public View getView(int i, View view, ViewGroup viewGroup) {
-        if (this.a) {
-            if (this.c.moveToPosition(i)) {
-                if (view == null) {
-                    pmb pmbVar = (pmb) this;
-                    view = pmbVar.s.inflate(pmbVar.n, viewGroup, false);
-                    view.setTag(new omb(view));
-                    ((ImageView) view.findViewById(2131296422)).setImageResource(pmbVar.F);
-                }
-                a(view, this.c);
-                return view;
-            }
-            xob.c(io9.j(i, "couldn't move cursor to position "));
-            return null;
-        }
-        xob.c("this should only be called when the cursor is valid");
-        return null;
     }
 }

@@ -1,3 +1,4 @@
 package defpackage;
-public final class d37 extends e37 {
+public interface d37 {
+    void a(l17 l17Var);
 }

@@ -1,17 +1,6 @@
 package defpackage;
-public final class bve implements gx7 {
-    public static final bve a = new Object();
-
-    static {
-        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class bve {
+    public static final java.lang.Object a(defpackage.rp4 r8, defpackage.ov8 r9, boolean r10, defpackage.cz2 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bve.a(rp4, ov8, boolean, cz2):java.lang.Object");
     }
 }

@@ -1,35 +1,30 @@
 package defpackage;
 
-import android.os.Build;
-import java.util.HashSet;
-public abstract class ro {
-    public static final HashSet c = new HashSet();
-    public final String a;
-    public final String b;
+import android.window.BackEvent;
+public final class ro {
+    public static final ro a = new Object();
 
-    public ro(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        c.add(this);
+    public final BackEvent a(float f, float f2, float f3, int i) {
+        return new BackEvent(f, f2, f3, i);
     }
 
-    public boolean a() {
-        if (Build.VERSION.SDK_INT >= 33) {
-            return true;
-        }
-        return false;
+    public final float b(BackEvent backEvent) {
+        backEvent.getClass();
+        return backEvent.getProgress();
     }
 
-    public boolean b() {
-        HashSet hashSet = po.a;
-        String str = this.b;
-        if (!hashSet.contains(str)) {
-            String str2 = Build.TYPE;
-            if ((!"eng".equals(str2) && !"userdebug".equals(str2)) || !hashSet.contains(str.concat(":dev"))) {
-                return false;
-            }
-            return true;
-        }
-        return true;
+    public final int c(BackEvent backEvent) {
+        backEvent.getClass();
+        return backEvent.getSwipeEdge();
+    }
+
+    public final float d(BackEvent backEvent) {
+        backEvent.getClass();
+        return backEvent.getTouchX();
+    }
+
+    public final float e(BackEvent backEvent) {
+        backEvent.getClass();
+        return backEvent.getTouchY();
     }
 }

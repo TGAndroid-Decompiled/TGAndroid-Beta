@@ -1,7 +1,35 @@
 package defpackage;
-public final class vn0 extends pw7 {
+
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+public final class vn0 implements Runnable {
+    public final byte a = 1;
+    public final TLRPC.Chat b;
+
+    public vn0(m2b m2bVar, TLRPC.Chat chat) {
+        this.b = chat;
+    }
+
     @Override
-    public final CharSequence d(int i) {
-        return ag6.G(i, "Minutes", new Object[0]);
+    public final void run() {
+        byte b = this.a;
+        TLRPC.Chat chat = this.b;
+        switch (b) {
+            case 0:
+                if (chat != null) {
+                    ?? obj = new Object();
+                    obj.a = true;
+                    LaunchActivity.Q().showAsSheet(new op0(-chat.id), obj);
+                    return;
+                }
+                return;
+            default:
+                m2b.b2(l9b.e0(chat, true));
+                return;
+        }
+    }
+
+    public vn0(TLRPC.Chat chat) {
+        this.b = chat;
     }
 }

@@ -1,146 +1,67 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-public final class lj1 extends cg0 {
-    public ns5 i;
-    public ns5 j;
+import android.content.Context;
+import android.view.ContextThemeWrapper;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.PhotoViewer;
+public final class lj1 extends RadialProgressView {
+    public final byte O;
+    public final Object P;
+
+    public lj1(hs5 hs5Var, Context context, byte b) {
+        super(context, null);
+        this.O = b;
+        this.P = hs5Var;
+    }
 
     @Override
-    public final void d(ByteBuffer byteBuffer) {
-        int i;
-        boolean z;
-        int i2;
-        int i3;
-        ns5 ns5Var = this.j;
-        ns5Var.getClass();
-        int position = byteBuffer.position();
-        int limit = byteBuffer.limit();
-        ByteBuffer l = l(((limit - position) / this.b.d) * this.c.d);
-        while (position < limit) {
-            for (int i4 = 0; i4 < ns5Var.b; i4++) {
-                int u = (wjc.u(this.b.c) * ns5Var.b(i4)) + position;
-                int i5 = this.b.c;
-                if (i5 != 2) {
-                    if (i5 != 3) {
-                        if (i5 != 4) {
-                            if (i5 != 21) {
-                                if (i5 != 22) {
-                                    if (i5 != 268435456) {
-                                        if (i5 != 1342177280) {
-                                            if (i5 != 1610612736) {
-                                                if (i5 != 1879048192) {
-                                                    if (i5 != 1895825408) {
-                                                        if (i5 != 1912602624) {
-                                                            b8d.g(this.b.c, "Unexpected encoding: ");
-                                                            return;
-                                                        }
-                                                    }
-                                                }
-                                                l.putDouble(byteBuffer.getDouble(u));
-                                            }
-                                        }
-                                    }
-                                }
-                                l.putInt(byteBuffer.getInt(u));
-                            }
-                            ByteOrder order = byteBuffer.order();
-                            ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
-                            if (order == byteOrder) {
-                                i = u;
-                            } else {
-                                i = u + 2;
-                            }
-                            byte b = byteBuffer.get(i);
-                            byte b2 = byteBuffer.get(u + 1);
-                            if (byteBuffer.order() == byteOrder) {
-                                u += 2;
-                            }
-                            int i6 = ((((b << 24) & (-16777216)) | ((b2 << 16) & 16711680)) | ((byteBuffer.get(u) << 8) & 65280)) >> 8;
-                            boolean z2 = true;
-                            if (((-16777216) & i6) != 0 && (i6 & (-8388608)) != -8388608) {
-                                z = false;
-                            } else {
-                                z = true;
-                            }
-                            q4f.h(z, "Value out of range of 24-bit integer: %s", Integer.toHexString(i6));
-                            if (l.remaining() < 3) {
-                                z2 = false;
-                            }
-                            q4f.f(z2);
-                            if (l.order() == byteOrder) {
-                                i2 = (i6 & 16711680) >> 16;
-                            } else {
-                                i2 = i6 & 255;
-                            }
-                            byte b3 = (byte) i2;
-                            byte b4 = (byte) ((65280 & i6) >> 8);
-                            if (l.order() == byteOrder) {
-                                i3 = i6 & 255;
-                            } else {
-                                i3 = (i6 & 16711680) >> 16;
-                            }
-                            l.put(b3).put(b4).put((byte) i3);
-                        }
-                        l.putFloat(byteBuffer.getFloat(u));
-                    } else {
-                        l.put(byteBuffer.get(u));
-                    }
+    public final void invalidate() {
+        switch (this.O) {
+            case 3:
+                super.invalidate();
+                sj8 sj8Var = ((PhotoViewer) this.P).f0;
+                if (sj8Var != null) {
+                    sj8Var.invalidate();
+                    return;
                 }
-                l.putShort(byteBuffer.getShort(u));
-            }
-            position += this.b.d;
+                return;
+            default:
+                super.invalidate();
+                return;
         }
-        byteBuffer.position(limit);
-        l.flip();
     }
 
     @Override
-    public final j30 h(j30 j30Var) {
-        boolean z;
-        boolean z2;
-        int i = j30Var.c;
-        ns5 ns5Var = this.i;
-        if (ns5Var == null) {
-            return j30.e;
-        }
-        int i2 = j30Var.b;
-        if (wjc.N(i)) {
-            int i3 = ns5Var.b;
-            if (i2 != i3) {
-                z = true;
-            } else {
-                z = false;
-            }
-            for (int i4 = 0; i4 < i3; i4++) {
-                int b = ns5Var.b(i4);
-                if (b < i2) {
-                    if (b != i4) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    z |= z2;
-                } else {
-                    throw new m30("Channel map (" + ns5Var + ") trying to access non-existent input channel.", j30Var);
+    public final void setAlpha(float f) {
+        byte b = this.O;
+        Object obj = this.P;
+        switch (b) {
+            case 0:
+                super.setAlpha(f);
+                ((nj1) obj).h.invalidate();
+                return;
+            case 1:
+                super.setAlpha(f);
+                ((gh5) obj).e.invalidate();
+                return;
+            case 2:
+                super.setAlpha(f);
+                ((uk6) obj).h.invalidate();
+                return;
+            default:
+                super.setAlpha(f);
+                sj8 sj8Var = ((PhotoViewer) obj).f0;
+                if (sj8Var != null) {
+                    sj8Var.invalidate();
+                    return;
                 }
-            }
-            if (z) {
-                return new j30(j30Var.a, i3, i);
-            }
-            return j30.e;
+                return;
         }
-        throw new m30(j30Var);
     }
 
-    @Override
-    public final void i() {
-        this.j = this.i;
-    }
-
-    @Override
-    public final void k() {
-        this.j = null;
-        this.i = null;
+    public lj1(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper, nvb nvbVar) {
+        super(contextThemeWrapper, nvbVar);
+        this.O = (byte) 3;
+        this.P = photoViewer;
     }
 }

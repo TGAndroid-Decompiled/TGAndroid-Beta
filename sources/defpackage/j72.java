@@ -1,45 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class j72 {
-    public float a;
-    public int b;
-    public int c;
-    public int d;
-    public final Object e;
-    public final Object f;
-    public Object g;
-    public final Object h;
+import java.lang.ref.WeakReference;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class j72 implements wx4 {
+    public final WeakReference a;
 
-    public j72(Context context, ap3 ap3Var) {
-        this.b = -1;
-        this.c = -1;
-        this.d = -1;
-        this.h = new int[]{Integer.MAX_VALUE, 0};
-        this.e = context;
-        this.f = ap3Var;
+    public j72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
+        this.a = new WeakReference(chatAttachAlertPhotoLayout);
     }
 
-    public static float b(int i, int i2, float[] fArr) {
-        float f = 0.0f;
-        while (i < i2) {
-            f += fArr[i];
-            i++;
+    @Override
+    public final void a(tx4 tx4Var, int[] iArr) {
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.a.get();
+        if (chatAttachAlertPhotoLayout == null) {
+            xx4.a().c(this);
+            return;
         }
-        return 1000.0f / f;
-    }
-
-    public final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j72.a():void");
-    }
-
-    public j72(p72 p72Var, ArrayList arrayList) {
-        this.h = p72Var;
-        this.e = new ArrayList();
-        this.g = new HashMap();
-        this.f = arrayList;
-        a();
+        boolean z = ChatAttachAlertPhotoLayout.J1;
+        if (chatAttachAlertPhotoLayout.S != null) {
+            if (tx4Var == chatAttachAlertPhotoLayout.i1 && chatAttachAlertPhotoLayout.j1 == null) {
+                return;
+            }
+            chatAttachAlertPhotoLayout.j1 = tx4Var;
+            ul.r(chatAttachAlertPhotoLayout.k1);
+            chatAttachAlertPhotoLayout.g0();
+        }
     }
 }

@@ -1,4 +1,9 @@
 package defpackage;
-public interface nj {
-    void a(int i);
+
+import android.widget.TextView;
+public final class nj extends db6 {
+    @Override
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(yx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+    }
 }

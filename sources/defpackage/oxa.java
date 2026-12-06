@@ -1,98 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Path;
-import android.graphics.RectF;
-import java.util.ArrayList;
-public class oxa extends ng0 {
-    public final Matrix E1;
-    public final float[] F1;
-    Path G1;
-    public boolean[] H1;
-    public float[] I1;
+import android.graphics.PointF;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class oxa {
+    public static final Pattern a = Pattern.compile("\\{([^}]*)\\}");
+    public static final Pattern b;
+    public static final Pattern c;
+    public static final Pattern d;
 
-    public oxa(Context context) {
-        super(context, null);
-        this.E1 = new Matrix();
-        this.F1 = new float[2];
-        this.G1 = new Path();
-        this.x0 = true;
-        this.y0 = true;
-        this.e = false;
+    static {
+        String str = dkc.a;
+        Locale locale = Locale.US;
+        b = Pattern.compile(String.format(locale, "\\\\pos\\((%1$s),(%1$s)\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
+        c = Pattern.compile(String.format(locale, "\\\\move\\(%1$s,%1$s,(%1$s),(%1$s)(?:,%1$s,%1$s)?\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
+        d = Pattern.compile("\\\\an(\\d+)");
     }
 
-    @Override
-    public pxa h(ol1 ol1Var) {
-        return new pxa(ol1Var);
-    }
-
-    public final int M(float f, float f2) {
-        RectF rectF = this.I0;
-        float centerX = rectF.centerX();
-        float centerY = rectF.centerY() + pl.M(16.0f);
-        if (f >= centerX) {
-            if (f2 <= centerY) {
-                return 0;
+    public static PointF a(String str) {
+        String group;
+        String group2;
+        Matcher matcher = b.matcher(str);
+        Matcher matcher2 = c.matcher(str);
+        boolean find = matcher.find();
+        boolean find2 = matcher2.find();
+        if (find) {
+            if (find2) {
+                vnd.e("SsaStyle.Overrides", "Override has both \\pos(x,y) and \\move(x1,y1,x2,y2); using \\pos values. override='" + str + "'");
             }
-            if (f2 >= centerY) {
-                return 1;
-            }
+            group = matcher.group(1);
+            group2 = matcher.group(2);
+        } else if (find2) {
+            group = matcher2.group(1);
+            group2 = matcher2.group(2);
+        } else {
+            return null;
         }
-        if (f < centerX && f2 >= centerY) {
-            return 2;
-        }
-        return 3;
-    }
-
-    @Override
-    public float getMinDistance() {
-        return 0.1f;
-    }
-
-    @Override
-    public void k(android.graphics.Canvas r46) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oxa.k(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public void n(android.graphics.Canvas r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oxa.n(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public void onDraw(Canvas canvas) {
-        F();
-        k(canvas);
-        i(canvas);
-        ArrayList arrayList = this.b;
-        this.n0 = arrayList.size();
-        int i = 0;
-        while (true) {
-            this.o0 = i;
-            int i2 = this.o0;
-            if (i2 < this.n0) {
-                l(canvas, (sl1) arrayList.get(i2));
-                p(canvas, (sl1) arrayList.get(this.o0));
-                i = this.o0 + 1;
-            } else {
-                j(canvas);
-                m(canvas);
-                o(canvas);
-                super.onDraw(canvas);
-                return;
-            }
-        }
-    }
-
-    @Override
-    public void q(defpackage.lac r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oxa.q(lac):void");
-    }
-
-    @Override
-    public final long r(int i, int i2) {
-        return 100L;
+        group.getClass();
+        float parseFloat = Float.parseFloat(group.trim());
+        group2.getClass();
+        return new PointF(parseFloat, Float.parseFloat(group2.trim()));
     }
 }

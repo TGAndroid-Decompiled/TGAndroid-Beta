@@ -1,97 +1,58 @@
 package defpackage;
 
-import android.app.DownloadManager;
-import android.net.Uri;
-import android.os.Environment;
-import android.text.TextUtils;
+import android.os.AsyncTask;
+import android.os.Build;
 import android.util.Pair;
-import java.io.File;
-import org.json.JSONObject;
-import org.telegram.tgnet.TLRPC;
-public final class jq0 {
-    public Long a;
-    public final String b;
+import java.net.HttpURLConnection;
+import java.net.URL;
+public final class jq0 extends AsyncTask {
+    public String a;
+    public long b;
     public final String c;
-    public File d;
-    public final String e;
-    public long f;
-    public long g;
-    public boolean h;
-    public boolean i;
-    public long j;
-    public boolean k;
-    public boolean l;
-    public final Runnable m = new f00(this, (byte) 22);
-    public final kq0 n;
+    public final c d;
 
-    public jq0(kq0 kq0Var, String str, String str2) {
-        String o;
-        this.n = kq0Var;
-        this.b = str;
-        this.c = str2;
-        TLRPC.User X1 = kh7.s1(kq0Var.b).X1(Long.valueOf(kq0Var.c));
-        DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str));
-        request.setTitle(bjc.r(X1));
-        if (TextUtils.isEmpty(str2)) {
-            o = "Downloading file...";
-        } else {
-            o = wx6.o("Downloading ", str2, "...");
-        }
-        request.setDescription(o);
-        request.setNotificationVisibility(0);
-        request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, str2);
-        this.a = Long.valueOf(kq0Var.d.enqueue(request));
+    public jq0(String str, c cVar) {
+        this.c = str;
+        this.d = cVar;
     }
 
-    public final void a() {
-        kq0 kq0Var = this.n;
-        kq0Var.getClass();
-        this.i = true;
-        Long l = this.a;
-        if (l != null) {
-            kq0Var.d.remove(l.longValue());
-            this.a = null;
-        }
-        kq0Var.e.remove(this);
-        kq0Var.e();
-    }
-
-    public final Pair b() {
-        if (this.h) {
-            return new Pair(Long.valueOf(this.g), Long.valueOf(this.g));
-        }
-        if (this.a != null && !this.i) {
-            if (System.currentTimeMillis() - this.j < 150) {
-                return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
+    @Override
+    public final Object doInBackground(Object[] objArr) {
+        String[] strArr = (String[]) objArr;
+        try {
+            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(this.c).openConnection();
+            httpURLConnection.setRequestMethod("GET");
+            httpURLConnection.setRequestProperty("Accept-Encoding", "identity");
+            httpURLConnection.setConnectTimeout(1000);
+            httpURLConnection.setReadTimeout(1000);
+            httpURLConnection.setUseCaches(false);
+            httpURLConnection.setDefaultUseCaches(false);
+            httpURLConnection.setDoOutput(false);
+            httpURLConnection.setDoInput(false);
+            httpURLConnection.getResponseCode();
+            if (Build.VERSION.SDK_INT >= 24) {
+                this.b = httpURLConnection.getContentLengthLong();
+            } else {
+                this.b = httpURLConnection.getContentLength();
             }
-            d();
-            return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
+            String contentType = httpURLConnection.getContentType();
+            this.a = contentType;
+            if (contentType.contains("; ")) {
+                String str = this.a;
+                this.a = str.substring(0, str.indexOf("; "));
+            }
+            httpURLConnection.getInputStream().close();
+            return null;
+        } catch (Exception e) {
+            if4.g(e, true);
+            return null;
         }
-        return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
     }
 
-    public final boolean c() {
-        if (!this.h && this.a != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jq0.d():void");
-    }
-
-    public jq0(kq0 kq0Var, JSONObject jSONObject) {
-        this.n = kq0Var;
-        this.b = jSONObject.optString("url");
-        this.c = jSONObject.optString("file_name");
-        this.g = jSONObject.optLong("size");
-        this.h = jSONObject.optBoolean("done");
-        this.e = jSONObject.optString("mime");
-        String optString = jSONObject.optString("path");
-        if (TextUtils.isEmpty(optString)) {
-            return;
-        }
-        this.d = new File(optString);
+    @Override
+    public final void onPostExecute(Object obj) {
+        String str = (String) obj;
+        pq0.h.put(this.c, new Pair(this.a, Long.valueOf(this.b)));
+        this.d.a(this.a, Long.valueOf(this.b));
     }
 }

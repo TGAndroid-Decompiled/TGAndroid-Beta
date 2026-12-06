@@ -1,75 +1,58 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
+import android.view.KeyEvent;
+import android.widget.TextView;
+import androidx.appcompat.widget.SearchView;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.c;
-public final class cz1 implements qz4 {
+public final class cz1 implements TextView.OnEditorActionListener {
     public final byte a;
-    public final c b;
-    public final FrameLayout c;
+    public final Object b;
 
-    public cz1(c cVar, FrameLayout frameLayout, byte b) {
+    public cz1(Object obj, byte b) {
         this.a = b;
-        this.b = cVar;
-        this.c = frameLayout;
+        this.b = obj;
     }
 
     @Override
-    public final void a(Canvas canvas) {
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
         byte b = this.a;
-        wr1 wr1Var = null;
-        FrameLayout frameLayout = this.c;
-        c cVar = this.b;
-        cVar.getClass();
+        Object obj = this.b;
         switch (b) {
             case 0:
-                int[] iArr = new int[2];
-                int[] iArr2 = new int[2];
-                frameLayout.getLocationInWindow(iArr);
-                ChatActivityEnterView chatActivityEnterView = cVar.a;
-                bua buaVar = chatActivityEnterView.b2;
-                buaVar.getLocationInWindow(iArr2);
-                canvas.save();
-                canvas.translate(iArr2[0] - iArr[0], iArr2[1] - iArr[1]);
-                Drawable backgroundImage = buaVar.getBackgroundImage();
-                if (backgroundImage != null) {
-                    backgroundImage.draw(canvas);
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
+                if (i == 4) {
+                    chatActivityEnterView.D1();
+                } else if (keyEvent == null || i != 0 || keyEvent.isShiftPressed()) {
+                    return false;
+                } else {
+                    if (chatActivityEnterView.q3) {
+                        if (keyEvent.isCtrlPressed()) {
+                            return false;
+                        }
+                    } else if (!keyEvent.isCtrlPressed()) {
+                        return false;
+                    }
+                    if (keyEvent.getAction() != 0 || chatActivityEnterView.O2 != null) {
+                        return false;
+                    }
+                    chatActivityEnterView.D1();
                 }
-                bw1 bw1Var = chatActivityEnterView.E3;
-                if (bw1Var != null) {
-                    wr1Var = bw1Var.A0;
+                return true;
+            case 1:
+                if (i != 6) {
+                    return false;
                 }
-                if (wr1Var != null && wr1Var.getWidth() > 0) {
-                    canvas.translate(wr1Var.getX(), wr1Var.getY());
-                    wr1Var.draw(canvas);
+                ((hf3) obj).run();
+                return true;
+            case 2:
+                if (i != 6) {
+                    return false;
                 }
-                canvas.restore();
-                return;
+                ((Runnable) obj).run();
+                return true;
             default:
-                int[] iArr3 = new int[2];
-                int[] iArr4 = new int[2];
-                frameLayout.getLocationInWindow(iArr3);
-                ChatActivityEnterView chatActivityEnterView2 = cVar.a;
-                bua buaVar2 = chatActivityEnterView2.b2;
-                buaVar2.getLocationInWindow(iArr4);
-                canvas.save();
-                canvas.translate(iArr4[0] - iArr3[0], iArr4[1] - iArr3[1]);
-                Drawable backgroundImage2 = buaVar2.getBackgroundImage();
-                if (backgroundImage2 != null) {
-                    backgroundImage2.draw(canvas);
-                }
-                bw1 bw1Var2 = chatActivityEnterView2.E3;
-                if (bw1Var2 != null) {
-                    wr1Var = bw1Var2.A0;
-                }
-                if (wr1Var != null && wr1Var.getWidth() > 0) {
-                    canvas.translate(wr1Var.getX(), wr1Var.getY());
-                    wr1Var.draw(canvas);
-                }
-                canvas.restore();
-                return;
+                ((SearchView) obj).p();
+                return true;
         }
     }
 }

@@ -1,37 +1,78 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class xba implements Runnable {
-    public final byte a;
-    public final kea b;
-    public final TLRPC.Updates c;
-    public final TLRPC.Message d;
-    public final boolean e;
-
-    public xba(kea keaVar, TLRPC.Updates updates, TLRPC.Message message, boolean z, byte b) {
-        this.a = b;
-        this.b = keaVar;
-        this.c = updates;
-        this.d = message;
-        this.e = z;
+import org.telegram.ui.ActionBar.e;
+public final class xba implements hm1 {
+    @Override
+    public final long a() {
+        return 0L;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.e;
-        TLRPC.Message message = this.d;
-        TLRPC.Updates updates = this.c;
-        kea keaVar = this.b;
-        switch (b) {
-            case 0:
-                keaVar.getMessagesController().Z3(updates, false);
-                pl.e3(new lca(keaVar, message, z, (byte) 1));
-                return;
-            default:
-                keaVar.getMessagesController().Z3(updates, false);
-                pl.e3(new lca(keaVar, message, z, (byte) 0));
-                return;
-        }
+    public final long c() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean f() {
+        return true;
+    }
+
+    @Override
+    public final boolean h0(km1 km1Var, float f, float f2) {
+        return false;
+    }
+
+    @Override
+    public final e v() {
+        return null;
+    }
+
+    @Override
+    public final void D(long j) {
+    }
+
+    @Override
+    public final void I(km1 km1Var) {
+    }
+
+    @Override
+    public final void W(km1 km1Var) {
+    }
+
+    @Override
+    public final void h(km1 km1Var) {
+    }
+
+    @Override
+    public final void n(km1 km1Var) {
+    }
+
+    @Override
+    public final void w(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+    }
+
+    @Override
+    public final void j(km1 km1Var, String str) {
+    }
+
+    @Override
+    public final void y(km1 km1Var, int i) {
+    }
+
+    @Override
+    public final void e0(km1 km1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    }
+
+    @Override
+    public final void l(km1 km1Var, int i, int i2) {
+    }
+
+    @Override
+    public final void p(km1 km1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    }
+
+    @Override
+    public final void x(km1 km1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 }

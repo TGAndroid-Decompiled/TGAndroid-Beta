@@ -1,131 +1,112 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class ar8 extends FrameLayout implements b18 {
-    public final hvb a;
-    public final ArrayList b;
-    public final zq8 c;
-    public final zq8 d;
-    public final zq8 e;
-    public final boolean f;
+import j$.util.DesugarCollections;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.util.Map;
+public final class ar8 extends hy4 {
+    private static final ar8 DEFAULT_INSTANCE;
+    private static volatile t48 PARSER = null;
+    public static final int PREFERENCES_FIELD_NUMBER = 1;
+    private xo6 preferences_ = xo6.b;
 
-    public ar8(Context context, hvb hvbVar) {
-        super(context);
-        n66[] values;
-        this.b = new ArrayList();
-        this.a = hvbVar;
-        for (n66 n66Var : n66.values()) {
-            if (n66Var.e) {
-                this.b.add(n66Var);
-            }
-            if (this.b.size() == 3) {
-                break;
-            }
-        }
-        if (this.b.size() < 3) {
-            ef4.g(new IllegalArgumentException("There should be at least 3 premium icons!"), true);
-            this.f = true;
-            return;
-        }
-        this.c = a(context, 0);
-        this.d = a(context, 1);
-        this.e = a(context, 2);
-        setClipChildren(false);
+    static {
+        ar8 ar8Var = new ar8();
+        DEFAULT_INSTANCE = ar8Var;
+        hy4.j(ar8.class, ar8Var);
     }
 
-    public final zq8 a(Context context, int i) {
-        n66 n66Var = (n66) this.b.get(i);
-        ?? zrVar = new zr(context);
-        j2b j2bVar = new j2b(20);
-        zrVar.e = j2bVar;
-        Paint paint = new Paint(1);
-        zrVar.f = paint;
-        j2bVar.r = (byte) 12;
-        j2bVar.s = (byte) 8;
-        j2bVar.t = (byte) 6;
-        if (i == 1) {
-            j2bVar.N = 1001;
+    public static yq8 n() {
+        return (yq8) ((fy4) DEFAULT_INSTANCE.c(5));
+    }
+
+    public static ar8 o(FileInputStream fileInputStream) {
+        ar8 ar8Var = DEFAULT_INSTANCE;
+        pm2 pm2Var = new pm2(fileInputStream);
+        aa4 a = aa4.a();
+        hy4 i = ar8Var.i();
+        try {
+            o39 o39Var = o39.c;
+            o39Var.getClass();
+            h1a a2 = o39Var.a(i.getClass());
+            fg0 fg0Var = pm2Var.b;
+            if (fg0Var == null) {
+                fg0Var = new fg0(pm2Var);
+            }
+            a2.i(i, fg0Var, a);
+            a2.c(i);
+            if (hy4.f(i, true)) {
+                return (ar8) i;
+            }
+            throw new IOException(new bhc().getMessage());
+        } catch (bhc e) {
+            throw new IOException(e.getMessage());
+        } catch (kw5 e2) {
+            if (e2.a) {
+                throw new IOException(e2.getMessage(), e2);
+            }
+            throw e2;
+        } catch (IOException e3) {
+            if (e3.getCause() instanceof kw5) {
+                throw ((kw5) e3.getCause());
+            }
+            throw new IOException(e3.getMessage(), e3);
+        } catch (RuntimeException e4) {
+            if (e4.getCause() instanceof kw5) {
+                throw ((kw5) e4.getCause());
+            }
+            throw e4;
         }
-        if (i == 0) {
-            j2bVar.N = 1002;
-        }
-        j2bVar.O = this.a;
-        j2bVar.P = lvb.Qk;
-        j2bVar.c();
-        paint.setColor(-1);
-        zrVar.setLayoutParams(j0f.d(-2, -2.0f, 17, 0.0f, 52.0f, 0.0f, 0.0f));
-        zrVar.setForeground(n66Var.c);
-        zrVar.setBackgroundResource(n66Var.b);
-        zrVar.setPadding(pl.M(8.0f));
-        zrVar.setBackgroundOuterPadding(pl.M(32.0f));
-        addView(zrVar);
-        return zrVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (this.f) {
-            return;
+    public final Object c(int i) {
+        t48 t48Var;
+        switch (er8.F(i)) {
+            case 0:
+                return (byte) 1;
+            case 1:
+                return null;
+            case 2:
+                return new x99(DEFAULT_INSTANCE, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u00012", new Object[]{"preferences_", zq8.a});
+            case 3:
+                return new ar8();
+            case 4:
+                return new fy4(DEFAULT_INSTANCE);
+            case 5:
+                return DEFAULT_INSTANCE;
+            case 6:
+                t48 t48Var2 = PARSER;
+                if (t48Var2 == null) {
+                    synchronized (ar8.class) {
+                        t48 t48Var3 = PARSER;
+                        t48Var = t48Var3;
+                        if (t48Var3 == null) {
+                            ?? obj = new Object();
+                            PARSER = obj;
+                            t48Var = obj;
+                        }
+                    }
+                    return t48Var;
+                }
+                return t48Var2;
+            default:
+                i8d.b();
+                return null;
         }
-        int min = Math.min(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        int M = pl.M(76.0f);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.c.getLayoutParams();
-        layoutParams.height = M;
-        layoutParams.width = M;
-        float f = M;
-        layoutParams.bottomMargin = (int) ((min * 0.1f) + f);
-        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) this.d.getLayoutParams();
-        layoutParams2.height = M;
-        layoutParams2.width = M;
-        int i3 = (int) (f * 0.95f);
-        layoutParams2.rightMargin = i3;
-        FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) this.e.getLayoutParams();
-        layoutParams3.height = M;
-        layoutParams3.width = M;
-        layoutParams3.leftMargin = i3;
     }
 
-    @Override
-    public void setOffset(float f) {
-        if (this.f) {
-            return;
+    public final Map l() {
+        return DesugarCollections.unmodifiableMap(this.preferences_);
+    }
+
+    public final xo6 m() {
+        xo6 xo6Var = this.preferences_;
+        if (!xo6Var.a) {
+            xo6 c = xo6Var.c();
+            this.preferences_ = c;
+            return c;
         }
-        float abs = Math.abs(f / getMeasuredWidth());
-        float interpolation = j63.i.getInterpolation(abs);
-        int right = getRight();
-        zq8 zq8Var = this.e;
-        zq8Var.setTranslationX(((zq8Var.getWidth() * 1.5f) + (right - zq8Var.getRight()) + pl.M(32.0f)) * interpolation);
-        zq8Var.setTranslationY(pl.M(16.0f) * interpolation);
-        float f2 = 1.0f;
-        float i = Utilities.i(pl.T1(1.0f, 1.5f, interpolation), 1.0f, 0.0f);
-        zq8Var.setScaleX(i);
-        zq8Var.setScaleY(i);
-        int top = getTop();
-        zq8 zq8Var2 = this.c;
-        zq8Var2.setTranslationY((((top - zq8Var2.getTop()) - (zq8Var2.getHeight() * 1.8f)) - pl.M(32.0f)) * abs);
-        zq8Var2.setTranslationX(pl.M(16.0f) * abs);
-        float i2 = Utilities.i(pl.T1(1.0f, 1.8f, abs), 1.0f, 0.0f);
-        zq8Var2.setScaleX(i2);
-        zq8Var2.setScaleY(i2);
-        float interpolation2 = j63.g.getInterpolation(abs);
-        int left = getLeft();
-        zq8 zq8Var3 = this.d;
-        zq8Var3.setTranslationX((((left - zq8Var3.getLeft()) - (zq8Var3.getWidth() * 2.5f)) + pl.M(32.0f)) * interpolation2);
-        zq8Var3.setTranslationY(((zq8Var3.getHeight() * 2.5f) + (getBottom() - zq8Var3.getBottom()) + pl.M(32.0f)) * interpolation2);
-        float i3 = Utilities.i(pl.T1(1.0f, 2.5f, abs), 1.0f, 0.0f);
-        zq8Var3.setScaleX(i3);
-        zq8Var3.setScaleY(i3);
-        if (abs < 0.4f) {
-            f2 = abs / 0.4f;
-        }
-        zq8Var.h = f2;
-        zq8Var2.h = f2;
-        zq8Var3.h = f2;
+        return xo6Var;
     }
 }

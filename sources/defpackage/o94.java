@@ -1,22 +1,28 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class o94 extends c4 {
-    public static final Parcelable.Creator<o94> CREATOR = new f41((byte) 17);
-    public final Bundle a;
+import android.content.Context;
+import android.view.View;
+public final class o94 extends xfc {
+    static {
+        xfc.h(new xfc());
+    }
 
-    public o94(Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
+    public static yfc i(String str, CharSequence charSequence, int i) {
+        yfc L = yfc.L(o94.class);
+        L.b = false;
+        L.A = i;
+        L.m = str;
+        L.n = charSequence;
+        return L;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = q6f.r(parcel, 20293);
-        q6f.b(parcel, 1, this.a);
-        q6f.s(parcel, r);
+    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
+        ((p94) view).a(yfcVar.A, yfcVar.m, yfcVar.n);
+    }
+
+    @Override
+    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
+        return new p94(0, nvbVar, context);
     }
 }

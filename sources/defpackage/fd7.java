@@ -1,43 +1,55 @@
 package defpackage;
 
-import org.telegram.SQLite.SQLitePreparedStatement;
+import android.content.SharedPreferences;
+import org.telegram.messenger.BackupAgent;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 public final class fd7 implements Runnable {
     public final byte a;
-    public final Object b;
-    public final Object c;
+    public final TLObject b;
 
-    public fd7(Object obj, Object obj2, byte b) {
+    public fd7(TLObject tLObject, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
-
-    private final void a() {
-        ak7 ak7Var = (ak7) this.b;
-        String str = (String) this.c;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        try {
-            try {
-                sQLitePreparedStatement = ak7Var.b.executeFast("DELETE FROM onchain_offer_intents WHERE slug = ?");
-                sQLitePreparedStatement.bindString(1, str);
-                sQLitePreparedStatement.step();
-                sQLitePreparedStatement.dispose();
-            } catch (Exception e) {
-                ak7Var.p(e, true);
-                if (sQLitePreparedStatement != null) {
-                    sQLitePreparedStatement.dispose();
-                }
-            }
-        } catch (Throwable th) {
-            if (sQLitePreparedStatement != null) {
-                sQLitePreparedStatement.dispose();
-            }
-            throw th;
-        }
+        this.b = tLObject;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fd7.run():void");
+        byte b = this.a;
+        TLObject tLObject = this.b;
+        switch (b) {
+            case 0:
+                if (tLObject instanceof TLRPC.TL_auth_loggedOut) {
+                    TLRPC.TL_auth_loggedOut tL_auth_loggedOut = (TLRPC.TL_auth_loggedOut) tLObject;
+                    if (tL_auth_loggedOut.future_auth_token != null) {
+                        SharedPreferences sharedPreferences = a.b.getSharedPreferences("saved_tokens", 0);
+                        int i = sharedPreferences.getInt("count", 0);
+                        SerializedData serializedData = new SerializedData(tL_auth_loggedOut.getObjectSize());
+                        tL_auth_loggedOut.serializeToStream(serializedData);
+                        sharedPreferences.edit().putString(to9.k(i, "log_out_token_"), Utilities.f(serializedData.toByteArray())).putInt("count", i + 1).apply();
+                        BackupAgent.a();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                if (tLObject instanceof TLRPC.TL_help_passportConfig) {
+                    TLRPC.TL_help_passportConfig tL_help_passportConfig = (TLRPC.TL_help_passportConfig) tLObject;
+                    String str = tL_help_passportConfig.countries_langs.data;
+                    int i2 = tL_help_passportConfig.hash;
+                    fma.f0 = null;
+                    fma.e0 = str;
+                    fma.g0 = i2;
+                    fma.x();
+                    fma.n();
+                    return;
+                }
+                fma.n();
+                return;
+        }
     }
 }

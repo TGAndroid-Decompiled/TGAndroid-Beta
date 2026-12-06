@@ -1,56 +1,143 @@
 package defpackage;
 
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.widget.TextView;
 import org.telegram.messenger.Utilities;
-public final class dk6 implements Runnable {
-    public final byte a;
-    public final fk6 b;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class dk6 extends qua {
+    public final im6 E;
+    public final EditTextBoldCursor a;
+    public final TextView b;
+    public final TextView c;
+    public final TextView d;
+    public final g99 e;
+    public Bundle f;
+    public boolean h;
+    public TL_account.Password n;
+    public String r;
+    public String s;
+    public String w;
+    public String x;
+    public final x08 y;
 
-    public dk6(fk6 fk6Var, byte b) {
-        this.a = b;
-        this.b = fk6Var;
+    public dk6(defpackage.im6 r21, android.content.Context r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dk6.<init>(im6, android.content.Context):void");
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = 1;
-        fk6 fk6Var = this.b;
-        switch (b) {
-            case 0:
-                m7 m7Var = fk6Var.c;
-                m7Var.requestFocus();
-                String str = fk6Var.L;
-                if (str != null && str.length() > 1) {
-                    String obj = m7Var.getText().toString();
-                    int length = obj.length();
-                    int i2 = 0;
-                    while (i2 < length && obj.charAt(i2) <= ' ') {
-                        i2++;
-                    }
-                    int length2 = fk6Var.L.length() + i2;
-                    if (length2 < 0 || length2 >= obj.length() || obj.charAt(length2) != ' ') {
-                        i = 0;
-                    }
-                    m7Var.setSelection(Utilities.j(length2 + i, obj.length(), 0), m7Var.getText().length());
+    public final boolean b() {
+        return true;
+    }
+
+    @Override
+    public final boolean c(boolean z) {
+        this.h = false;
+        this.E.y1(true, true);
+        this.f = null;
+        return true;
+    }
+
+    @Override
+    public final void d() {
+        this.h = false;
+    }
+
+    @Override
+    public String getHeaderName() {
+        return fg6.M0(2131748470, "LoginPassword");
+    }
+
+    @Override
+    public final void h(String str) {
+        if (!this.h && this.n != null) {
+            String obj = this.a.getText().toString();
+            if (obj.length() == 0) {
+                if (this.E.getParentActivity() == null) {
                     return;
                 }
-                m7Var.setSelection(0, m7Var.getText().length());
+                im6.E1(this.y, true);
                 return;
-            case 1:
-                fk6Var.p(true);
-                return;
-            case 2:
-                fk6Var.n(false);
-                return;
-            default:
-                m7 m7Var2 = fk6Var.c;
-                if (m7Var2 != null) {
-                    m7Var2.requestFocus();
-                    m7Var2.setSelection(m7Var2.length());
-                    pl.G3(m7Var2);
-                    return;
-                }
-                return;
+            }
+            this.h = true;
+            this.E.B1(0, true);
+            Utilities.e.b(new j86(this, obj, (byte) 16));
         }
+    }
+
+    @Override
+    public final void j() {
+        ul.f3(new pa6(this, (byte) 9), im6.A0);
+    }
+
+    @Override
+    public final void k(Bundle bundle) {
+        Bundle bundle2 = bundle.getBundle("passview_params");
+        this.f = bundle2;
+        if (bundle2 != null) {
+            m(bundle2, true);
+        }
+        String string = bundle.getString("passview_code");
+        if (string != null) {
+            this.a.setText(string);
+        }
+    }
+
+    @Override
+    public final void l(Bundle bundle) {
+        String obj = this.a.getText().toString();
+        if (obj.length() != 0) {
+            bundle.putString("passview_code", obj);
+        }
+        Bundle bundle2 = this.f;
+        if (bundle2 != null) {
+            bundle.putBundle("passview_params", bundle2);
+        }
+    }
+
+    @Override
+    public final void m(Bundle bundle, boolean z) {
+        if (bundle == null) {
+            return;
+        }
+        boolean isEmpty = bundle.isEmpty();
+        EditTextBoldCursor editTextBoldCursor = this.a;
+        if (isEmpty) {
+            ul.v1(editTextBoldCursor);
+            return;
+        }
+        editTextBoldCursor.setText("");
+        this.f = bundle;
+        String string = bundle.getString("password");
+        this.r = string;
+        if (string != null) {
+            SerializedData serializedData = new SerializedData(Utilities.v(string));
+            this.n = TL_account.Password.TLdeserialize(serializedData, serializedData.readInt32(false), false);
+        }
+        this.s = bundle.getString("phoneFormated");
+        this.w = bundle.getString("phoneHash");
+        this.x = bundle.getString("code");
+        TL_account.Password password = this.n;
+        if (password != null && !TextUtils.isEmpty(password.hint)) {
+            editTextBoldCursor.setHint(this.n.hint);
+        } else {
+            editTextBoldCursor.setHint((CharSequence) null);
+        }
+    }
+
+    @Override
+    public final void updateColors() {
+        int i = svb.G6;
+        this.d.setTextColor(svb.x0(null, i, false));
+        this.b.setTextColor(svb.x0(null, svb.D6, false));
+        int x0 = svb.x0(null, i, false);
+        EditTextBoldCursor editTextBoldCursor = this.a;
+        editTextBoldCursor.setTextColor(x0);
+        editTextBoldCursor.setCursorColor(svb.x0(null, i, false));
+        editTextBoldCursor.setHintTextColor(svb.x0(null, svb.H6, false));
+        this.c.setTextColor(svb.x0(null, svb.q6, false));
+        this.y.f();
     }
 }

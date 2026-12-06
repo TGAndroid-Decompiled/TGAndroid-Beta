@@ -1,17 +1,10 @@
 package defpackage;
-public final class h80 implements gx7 {
+public final class h80 implements nx7 {
     public static final h80 a = new Object();
-
-    static {
-        ud4.c("messagingClientEventExtension");
-    }
+    public static final yd4 b = new yd4("storageMetrics", f10.n(f10.m(n39.class, new oy(1))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        ((ox7) obj2).a(b, ((a45) obj).a);
     }
 }

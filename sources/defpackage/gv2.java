@@ -1,55 +1,29 @@
 package defpackage;
-public final class gv2 extends fv2 implements x5a {
-    public final long i;
-    public final long j;
 
-    public gv2(long j, long j2, int i, int i2, boolean z, boolean z2, long j3) {
-        super(j, j2, i, i2, z, z2);
-        this.i = j3;
-        this.j = j == -1 ? -1L : j;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.play.core.integrity.IntegrityTokenResponse;
+import org.telegram.tgnet.ConnectionsManager;
+public final class gv2 implements OnSuccessListener, OnFailureListener {
+    public final int a;
+    public final long b;
+    public final int c;
+    public final String d;
+
+    public gv2(int i, long j, String str, int i2) {
+        this.a = i;
+        this.b = j;
+        this.c = i2;
+        this.d = str;
     }
 
     @Override
-    public final long a() {
-        return this.j;
+    public final void onFailure(Exception exc) {
+        ConnectionsManager.lambda$onIntegrityCheckClassic$26(this.a, this.b, this.c, this.d, exc);
     }
 
     @Override
-    public final long b() {
-        return this.b;
-    }
-
-    @Override
-    public final r5a e(long j) {
-        long j2 = this.i;
-        if (j2 != -9223372036854775807L && j >= j2) {
-            long j3 = this.j;
-            if (j3 != -1) {
-                long j4 = this.c;
-                long j5 = this.b;
-                u5a u5aVar = new u5a(Math.max(0L, j2 - (((Math.max(0L, (j4 + j5) - j5) << 3) * 1000000) / this.e)), Math.max(j5, j3 - j4));
-                return new r5a(u5aVar, u5aVar);
-            }
-        }
-        return super.e(j);
-    }
-
-    @Override
-    public final long f(long j) {
-        return ((Math.max(0L, j - this.b) << 3) * 1000000) / this.e;
-    }
-
-    @Override
-    public final int g() {
-        return this.e;
-    }
-
-    @Override
-    public final long h() {
-        long j = this.i;
-        if (j != -9223372036854775807L) {
-            return j;
-        }
-        return this.f;
+    public final void onSuccess(Object obj) {
+        ConnectionsManager.lambda$onIntegrityCheckClassic$25(this.a, this.b, this.c, this.d, (IntegrityTokenResponse) obj);
     }
 }

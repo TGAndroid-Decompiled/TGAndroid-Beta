@@ -1,4 +1,9 @@
 package defpackage;
-public abstract class w4f extends acd implements f9f {
-    public static final int b = 0;
+public abstract class w4f {
+    public static void a(Object obj, String str) {
+        if (obj != null) {
+            return;
+        }
+        i8d.i(str);
+    }
 }

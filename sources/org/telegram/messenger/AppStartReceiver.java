@@ -9,7 +9,7 @@ public class AppStartReceiver extends BroadcastReceiver {
     @Override
     public final void onReceive(Context context, Intent intent) {
         if (intent != null && "android.intent.action.BOOT_COMPLETED".equals(intent.getAction())) {
-            pl.e3(new sc((byte) 3));
+            ul.e3(new uc((byte) 3));
         }
     }
 }

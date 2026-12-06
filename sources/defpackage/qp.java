@@ -1,209 +1,120 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.Log;
-import android.view.KeyEvent;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import androidx.appcompat.widget.ActionBarOverlayLayout;
-import androidx.appcompat.widget.Toolbar;
-public abstract class qp extends is2 {
-    public op d;
-    public final pp e;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.util.SparseIntArray;
+import android.view.MenuItem;
+public abstract class qp {
+    public Object a;
+    public Object b;
 
-    public qp(android.view.ContextThemeWrapper r5, int r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qp.<init>(android.view.ContextThemeWrapper, int):void");
+    public qp() {
+        this.a = new SparseIntArray();
+        this.b = new SparseIntArray();
     }
 
-    @Override
-    public final void addContentView(View view, ViewGroup.LayoutParams layoutParams) {
-        op opVar = (op) c();
-        opVar.k();
-        ((ViewGroup) opVar.K.findViewById(16908290)).addView(view, layoutParams);
-        opVar.h.a(opVar.f.getCallback());
-    }
-
-    public final cp c() {
-        op opVar = this.d;
-        if (opVar == null) {
-            int i = cp.a;
-            op opVar2 = new op(this, this);
-            this.d = opVar2;
-            return opVar2;
-        }
-        return opVar;
-    }
-
-    public final boolean d(KeyEvent keyEvent) {
-        return super.dispatchKeyEvent(keyEvent);
-    }
-
-    @Override
-    public void dismiss() {
-        super.dismiss();
-        op opVar = (op) c();
-        qp qpVar = opVar.d;
-        if (opVar.i0) {
-            opVar.f.getDecorView().removeCallbacks(opVar.k0);
-        }
-        opVar.a0 = true;
-        if (opVar.c0 != -100) {
-            qp qpVar2 = opVar.d;
-        }
-        op.r0.remove(opVar.d.getClass().getName());
-        kp kpVar = opVar.g0;
-        if (kpVar != null) {
-            kpVar.c();
-        }
-        kp kpVar2 = opVar.h0;
-        if (kpVar2 != null) {
-            kpVar2.c();
+    public final void c() {
+        ok okVar = (ok) this.a;
+        if (okVar != null) {
+            try {
+                ((tp) this.b).e.unregisterReceiver(okVar);
+            } catch (IllegalArgumentException unused) {
+            }
+            this.a = null;
         }
     }
 
-    @Override
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        return hze.a(this.e, getWindow().getDecorView(), this, keyEvent);
-    }
+    public abstract IntentFilter d();
 
-    @Override
-    public final View findViewById(int i) {
-        op opVar = (op) c();
-        opVar.k();
-        return opVar.f.findViewById(i);
-    }
+    public abstract int e();
 
-    @Override
-    public final void invalidateOptionsMenu() {
-        op opVar = (op) c();
-        if (opVar.n != null) {
-            opVar.p().getClass();
-            opVar.q(0);
+    public final MenuItem f(MenuItem menuItem) {
+        if (menuItem instanceof lnb) {
+            lnb lnbVar = (lnb) menuItem;
+            kta ktaVar = (kta) this.b;
+            if (ktaVar == null) {
+                ktaVar = new kta(0);
+                this.b = ktaVar;
+            }
+            MenuItem menuItem2 = (MenuItem) ktaVar.get(lnbVar);
+            if (menuItem2 == null) {
+                c77 c77Var = new c77((Context) this.a, lnbVar);
+                ((kta) this.b).put(lnbVar, c77Var);
+                return c77Var;
+            }
+            return menuItem2;
         }
+        return menuItem;
     }
 
-    @Override
-    public void onCreate(Bundle bundle) {
-        op opVar = (op) c();
-        LayoutInflater from = LayoutInflater.from(opVar.e);
-        if (from.getFactory() == null) {
-            from.setFactory2(opVar);
-        } else if (!(from.getFactory2() instanceof op)) {
-            Log.i("AppCompatDelegate", "The Activity's LayoutInflater already has a Factory installed so we can not install AppCompat's");
+    public final int g(int i, int i2) {
+        int i3 = i(i);
+        int i4 = 0;
+        int i5 = 0;
+        for (int i6 = 0; i6 < i; i6++) {
+            int i7 = i(i6);
+            i4 += i7;
+            if (i4 == i2) {
+                i5++;
+                i4 = 0;
+            } else if (i4 > i2) {
+                i5++;
+                i4 = i7;
+            }
         }
-        super.onCreate(bundle);
-        c().a();
-    }
-
-    @Override
-    public final void onStop() {
-        sqc sqcVar;
-        super.onStop();
-        x9d p = ((op) c()).p();
-        if (p != null && (sqcVar = p.s) != null) {
-            sqcVar.a();
+        if (i4 + i3 > i2) {
+            return i5 + 1;
         }
+        return i5;
     }
 
-    @Override
-    public final void setContentView(int i) {
-        op opVar = (op) c();
-        opVar.k();
-        ViewGroup viewGroup = (ViewGroup) opVar.K.findViewById(16908290);
-        viewGroup.removeAllViews();
-        LayoutInflater.from(opVar.e).inflate(i, viewGroup);
-        opVar.h.a(opVar.f.getCallback());
-    }
-
-    @Override
-    public void setTitle(int i) {
-        super.setTitle(i);
-        cp c = c();
-        String string = getContext().getString(i);
-        op opVar = (op) c;
-        opVar.r = string;
-        ActionBarOverlayLayout actionBarOverlayLayout = opVar.s;
-        if (actionBarOverlayLayout != null) {
-            actionBarOverlayLayout.setWindowTitle(string);
-            return;
-        }
-        x9d x9dVar = opVar.n;
-        if (x9dVar != null) {
-            x4c x4cVar = (x4c) x9dVar.e;
-            if (!x4cVar.g) {
-                Toolbar toolbar = x4cVar.a;
-                x4cVar.h = string;
-                if ((x4cVar.b & 8) != 0) {
-                    toolbar.setTitle(string);
-                    if (x4cVar.g) {
-                        zoc.m(toolbar.getRootView(), string);
-                        return;
-                    }
-                    return;
+    public int h(int i, int i2) {
+        int i3 = i(i);
+        if (i3 != i2) {
+            int i4 = 0;
+            for (int i5 = 0; i5 < i; i5++) {
+                int i6 = i(i5);
+                i4 += i6;
+                if (i4 == i2) {
+                    i4 = 0;
+                } else if (i4 > i2) {
+                    i4 = i6;
                 }
-                return;
             }
-            return;
+            if (i3 + i4 <= i2) {
+                return i4;
+            }
         }
-        TextView textView = opVar.L;
-        if (textView != null) {
-            textView.setText(string);
-        }
+        return 0;
     }
 
-    @Override
-    public final void setContentView(View view) {
-        op opVar = (op) c();
-        opVar.k();
-        ViewGroup viewGroup = (ViewGroup) opVar.K.findViewById(16908290);
-        viewGroup.removeAllViews();
-        viewGroup.addView(view);
-        opVar.h.a(opVar.f.getCallback());
+    public abstract int i(int i);
+
+    public final void j() {
+        ((SparseIntArray) this.a).clear();
     }
 
-    @Override
-    public final void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
-        op opVar = (op) c();
-        opVar.k();
-        ViewGroup viewGroup = (ViewGroup) opVar.K.findViewById(16908290);
-        viewGroup.removeAllViews();
-        viewGroup.addView(view, layoutParams);
-        opVar.h.a(opVar.f.getCallback());
+    public abstract void k();
+
+    public final void l() {
+        c();
+        IntentFilter d = d();
+        if (d.countActions() == 0) {
+            return;
+        }
+        ok okVar = (ok) this.a;
+        if (okVar == null) {
+            okVar = new ok(this, (byte) 1);
+            this.a = okVar;
+        }
+        ((tp) this.b).e.registerReceiver(okVar, d);
     }
 
-    @Override
-    public void setTitle(CharSequence charSequence) {
-        super.setTitle(charSequence);
-        op opVar = (op) c();
-        opVar.r = charSequence;
-        ActionBarOverlayLayout actionBarOverlayLayout = opVar.s;
-        if (actionBarOverlayLayout != null) {
-            actionBarOverlayLayout.setWindowTitle(charSequence);
-            return;
-        }
-        x9d x9dVar = opVar.n;
-        if (x9dVar != null) {
-            x4c x4cVar = (x4c) x9dVar.e;
-            if (x4cVar.g) {
-                return;
-            }
-            Toolbar toolbar = x4cVar.a;
-            x4cVar.h = charSequence;
-            if ((x4cVar.b & 8) != 0) {
-                toolbar.setTitle(charSequence);
-                if (x4cVar.g) {
-                    zoc.m(toolbar.getRootView(), charSequence);
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        TextView textView = opVar.L;
-        if (textView != null) {
-            textView.setText(charSequence);
-        }
+    public qp(Context context) {
+        this.a = context;
+    }
+
+    public qp(tp tpVar) {
+        this.b = tpVar;
     }
 }

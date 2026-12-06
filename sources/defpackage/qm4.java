@@ -1,24 +1,41 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.LinkedHashMap;
-import java.util.Map;
+import java.util.concurrent.CountDownLatch;
 public final class qm4 {
-    public static final qm4 a = new Object();
-    public static final Map b = DesugarCollections.synchronizedMap(new LinkedHashMap());
+    public final CountDownLatch a;
+    public v03 b = null;
 
-    public static om4 a(cha chaVar) {
-        Map map = b;
-        map.getClass();
-        Object obj = map.get(chaVar);
-        if (obj != null) {
-            return (om4) obj;
-        }
-        ol4.g(chaVar, ". Dependencies should be added at class load time.", "Cannot get dependency ");
-        return null;
+    public qm4(CountDownLatch countDownLatch) {
+        this.a = countDownLatch;
     }
 
-    public final java.lang.Object b(defpackage.wy2 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qm4.b(wy2):java.lang.Object");
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof qm4) {
+                qm4 qm4Var = (qm4) obj;
+                if (!this.a.equals(qm4Var.a) || !dw5.a(this.b, qm4Var.b)) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2 = this.a.hashCode() * 31;
+        v03 v03Var = this.b;
+        if (v03Var == null) {
+            hashCode = 0;
+        } else {
+            hashCode = v03Var.hashCode();
+        }
+        return hashCode2 + hashCode;
+    }
+
+    public final String toString() {
+        return "Dependency(latch=" + this.a + ", subscriber=" + this.b + ')';
     }
 }

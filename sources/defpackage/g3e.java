@@ -1,24 +1,24 @@
 package defpackage;
 
-import java.util.ArrayDeque;
-import java.util.Arrays;
-public abstract class g3e {
-    public static byte[] a(ArrayDeque arrayDeque, int i) {
-        if (arrayDeque.isEmpty()) {
-            return new byte[0];
-        }
-        byte[] bArr = (byte[]) arrayDeque.remove();
-        if (bArr.length == i) {
-            return bArr;
-        }
-        int length = i - bArr.length;
-        byte[] copyOf = Arrays.copyOf(bArr, i);
-        while (length > 0) {
-            byte[] bArr2 = (byte[]) arrayDeque.remove();
-            int min = Math.min(length, bArr2.length);
-            System.arraycopy(bArr2, 0, copyOf, i - length, min);
-            length -= min;
-        }
-        return copyOf;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class g3e extends c4 {
+    public static final Parcelable.Creator<g3e> CREATOR = new u2e((byte) 1);
+    public final int a;
+    public final int b;
+
+    public g3e(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        u6f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        u6f.s(parcel, r);
     }
 }

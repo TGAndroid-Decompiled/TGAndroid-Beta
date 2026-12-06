@@ -1,33 +1,22 @@
 package defpackage;
-public final class h40 implements Runnable {
-    public final byte a;
-    public final aj2 b;
-    public final Exception c;
+public final class h40 {
+    public static final h40 a;
+    public static final h40 b;
+    public static final h40[] c;
 
-    public h40(aj2 aj2Var, Exception exc, byte b) {
-        this.a = b;
-        this.b = aj2Var;
-        this.c = exc;
+    static {
+        ?? r0 = new Enum("DISABLED", 0);
+        a = r0;
+        ?? r1 = new Enum("RNNOISE", 1);
+        b = r1;
+        c = new h40[]{r0, r1};
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Exception exc = this.c;
-        aj2 aj2Var = this.b;
-        switch (b) {
-            case 0:
-                String str = wjc.a;
-                dc3 dc3Var = ((o84) ((m40) aj2Var.c)).a.s;
-                ck U = dc3Var.U();
-                dc3Var.V(U, 1029, new zb3(U, exc, (byte) 5));
-                return;
-            default:
-                String str2 = wjc.a;
-                dc3 dc3Var2 = ((o84) ((m40) aj2Var.c)).a.s;
-                ck U2 = dc3Var2.U();
-                dc3Var2.V(U2, 1014, new zb3(U2, exc, (byte) 27));
-                return;
-        }
+    public static h40 valueOf(String str) {
+        return (h40) Enum.valueOf(h40.class, str);
+    }
+
+    public static h40[] values() {
+        return (h40[]) c.clone();
     }
 }

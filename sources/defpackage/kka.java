@@ -1,87 +1,96 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-public final class kka extends pw3 {
-    public boolean d0;
-    public int e0;
-    public int f0;
-    public ValueAnimator g0;
-    public final fla h0;
+import android.view.View;
+import android.widget.Toast;
+import org.telegram.ui.PhotoViewer;
+public final class kka implements View.OnClickListener {
+    public final byte a;
+    public final qla b;
 
-    public kka(fla flaVar, Context context, rka rkaVar, hvb hvbVar) {
-        super(context, rkaVar, null, 1, true, hvbVar);
-        this.h0 = flaVar;
+    public kka(qla qlaVar, byte b) {
+        this.a = b;
+        this.b = qlaVar;
     }
 
     @Override
-    public final void c() {
-        this.h0.O0();
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.d0) {
-            bw3 editText = this.h0.j1.getEditText();
-            editText.setOffsetY(editText.getOffsetY() - ((this.f0 - editText.getScrollY()) + (this.e0 - editText.getMeasuredHeight())));
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(editText.getOffsetY(), 0.0f);
-            ofFloat.addUpdateListener(new saa(editText, (byte) 4));
-            ValueAnimator valueAnimator = this.g0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            this.g0 = ofFloat;
-            ofFloat.setDuration(200L);
-            ofFloat.setInterpolator(j63.f);
-            ofFloat.start();
-            this.d0 = false;
+    public final void onClick(View view) {
+        byte b = this.a;
+        qla qlaVar = this.b;
+        switch (b) {
+            case 0:
+                qlaVar.K0(true);
+                return;
+            case 1:
+                ii2 ii2Var = qlaVar.V1;
+                ii2Var.a(!ii2Var.a.q, true);
+                qlaVar.Q0();
+                return;
+            case 2:
+                o8 o8Var = qlaVar.A2;
+                if (o8Var != null && o8Var.isShowing()) {
+                    qlaVar.A2.d(true);
+                }
+                qlaVar.K0(false);
+                return;
+            case 3:
+                o8 o8Var2 = qlaVar.A2;
+                if (o8Var2 != null && o8Var2.isShowing()) {
+                    qlaVar.A2.d(true);
+                }
+                qlaVar.K0(true);
+                return;
+            case 4:
+                String[] strArr = qlaVar.f2;
+                if (qlaVar.L1.m() == 0) {
+                    if (qlaVar.e2 || strArr[0] != null) {
+                        qlaVar.dismiss();
+                        PhotoViewer.r0().B(true, false);
+                        if (strArr[0] == null && qlaVar.c2) {
+                            qlaVar.d2 = true;
+                            Toast.makeText(qlaVar.getContext(), fg6.M0(2131748523, null), 0).show();
+                            return;
+                        }
+                        qlaVar.getContext();
+                        qlaVar.A0();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 5:
+                String[] strArr2 = qlaVar.f2;
+                if (qlaVar.L1.m() == 0) {
+                    if (qlaVar.e2 || strArr2[0] != null) {
+                        qlaVar.dismiss();
+                        if (strArr2[0] == null && qlaVar.c2) {
+                            qlaVar.d2 = true;
+                            Toast.makeText(qlaVar.getContext(), fg6.M0(2131748523, null), 0).show();
+                            return;
+                        }
+                        qlaVar.getContext();
+                        qlaVar.A0();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                String[] strArr3 = qlaVar.f2;
+                if (qlaVar.L1.m() == 0) {
+                    if (qlaVar.e2 || strArr3[0] != null) {
+                        qlaVar.dismiss();
+                        if (strArr3[0] == null && qlaVar.c2) {
+                            qlaVar.d2 = true;
+                            Toast.makeText(qlaVar.getContext(), fg6.M0(2131748523, null), 0).show();
+                            return;
+                        }
+                        qlaVar.getContext();
+                        qlaVar.A0();
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final void g() {
-        super.g();
-        s44 emojiView = getEmojiView();
-        fla flaVar = this.h0;
-        if (emojiView != null) {
-            emojiView.x0 = false;
-            emojiView.x2 = false;
-            emojiView.setShouldDrawBackground(false);
-            emojiView.setBottomInset(flaVar.x2.d);
-        }
-        FrameLayout frameLayout = flaVar.T1;
-        if (frameLayout != null) {
-            frameLayout.bringToFront();
-        }
-        jka jkaVar = flaVar.i1;
-        if (jkaVar != null) {
-            jkaVar.bringToFront();
-        }
-        jka jkaVar2 = flaVar.l1;
-        if (jkaVar2 != null) {
-            jkaVar2.bringToFront();
-        }
-    }
-
-    @Override
-    public final void t(int i, int i2) {
-        fla flaVar = this.h0;
-        jka jkaVar = flaVar.i1;
-        if (!TextUtils.isEmpty(getEditText().getText())) {
-            this.d0 = true;
-            this.e0 = getEditText().getMeasuredHeight();
-            this.f0 = getEditText().getScrollY();
-            invalidate();
-        } else {
-            getEditText().animate().cancel();
-            getEditText().setOffsetY(0.0f);
-            this.d0 = false;
-        }
-        flaVar.m2 = jkaVar.getTop() + flaVar.l2;
-        jkaVar.invalidate();
     }
 }

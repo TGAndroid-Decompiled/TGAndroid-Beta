@@ -1,20 +1,43 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class yb9 extends AnimatorListenerAdapter {
-    public final xb9 a;
-    public final zb9 b;
+import android.os.Bundle;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class yb9 implements Runnable {
+    public final byte a = 1;
+    public final long b;
+    public final e c;
 
-    public yb9(zb9 zb9Var, xb9 xb9Var) {
-        this.b = zb9Var;
-        this.a = xb9Var;
+    public yb9(long j, e eVar) {
+        this.b = j;
+        this.c = eVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        xb9 xb9Var = this.a;
-        xb9Var.setLayerType(0, null);
-        this.b.d.removeView(xb9Var);
+    public final void run() {
+        byte b = this.a;
+        e eVar = this.c;
+        long j = this.b;
+        switch (b) {
+            case 0:
+                eVar.presentFragment(l9b.e0(eVar.getMessagesController().M0(Long.valueOf(-j)), true));
+                return;
+            default:
+                Bundle bundle = new Bundle();
+                if (j >= 0) {
+                    bundle.putLong("user_id", j);
+                } else {
+                    bundle.putLong("chat_id", -j);
+                }
+                bundle.putBoolean("my_profile", true);
+                bundle.putBoolean("open_gifts", true);
+                eVar.presentFragment(new ProfileActivity(bundle, null));
+                return;
+        }
+    }
+
+    public yb9(e eVar, long j) {
+        this.c = eVar;
+        this.b = j;
     }
 }

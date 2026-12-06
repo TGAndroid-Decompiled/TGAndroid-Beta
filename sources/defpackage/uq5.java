@@ -1,29 +1,35 @@
 package defpackage;
 
-import android.os.SystemClock;
+import java.util.Arrays;
 public final class uq5 {
-    public final int a;
-    public final kr5 b;
+    public static final uq5 b;
+    public final float a;
 
-    public uq5(kr5 kr5Var, int i) {
-        this.b = kr5Var;
-        this.a = i;
+    static {
+        ?? obj = new Object();
+        obj.a = 0.5f;
+        b = new uq5(obj);
     }
 
-    public final void a(qg4 qg4Var, final String str, final long j, final long j2, final boolean z) {
-        this.b.u.put(str, new long[]{j, j2});
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j3 = qg4Var.S;
-        if (j3 != 0 && j3 >= elapsedRealtime - 100 && j != j2) {
-            return;
+    public uq5(ao4 ao4Var) {
+        this.a = ao4Var.a;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        qg4Var.S = elapsedRealtime;
-        final int i = this.a;
-        pl.e3(new Runnable() {
-            @Override
-            public final void run() {
-                rt7.f(i).k(rt7.Y1, str, Long.valueOf(j), Long.valueOf(j2), Boolean.valueOf(z));
-            }
-        });
+        if (!(obj instanceof uq5)) {
+            return false;
+        }
+        uq5 uq5Var = (uq5) obj;
+        if (uq5.class.equals(uq5.class) && Float.compare(this.a, uq5Var.a) == 0 && o3f.a(null, null)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{uq5.class, Float.valueOf(this.a), null});
     }
 }

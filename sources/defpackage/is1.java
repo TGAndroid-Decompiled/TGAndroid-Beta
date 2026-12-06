@@ -1,317 +1,252 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_feed;
-import org.telegram.ui.ActionBar.e;
-public final class is1 extends mqc {
-    public final byte W;
-    public final Object a0;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+public final class is1 extends ue9 {
+    public boolean b;
+    public final gw1 d;
+    public float a = 0.0f;
+    public final int c = ul.M(100.0f);
 
-    public is1(byte b, Context context, Object obj) {
-        super(context, null);
-        this.W = b;
-        this.a0 = obj;
+    public is1(gw1 gw1Var) {
+        this.d = gw1Var;
     }
 
     @Override
-    public final int G() {
-        switch (this.W) {
-            case 10:
-                return 12;
-            default:
-                return super.G();
+    public final void a(RecyclerView recyclerView, int i) {
+        gw1 gw1Var = this.d;
+        if (i == 0) {
+            qd2 qd2Var = gw1Var.E2;
+            if (qd2Var != null) {
+                gw1Var.rc(qd2Var, -1, gw1Var.F2, gw1Var.G2);
+                gw1Var.E2 = null;
+            }
+            gw1Var.y3 = false;
+            gw1Var.z3 = false;
+            gw1Var.A3 = false;
+            gw1Var.B3 = false;
+            gw1Var.E7(true);
+            gw1Var.F7(true);
+            if (fma.o() == 0) {
+                int i2 = gw1.Md;
+                yt7.e().k(yt7.m1, 512);
+            }
+            yt7.e().k(yt7.o1, new Object[0]);
+            gw1Var.A0.setOverScrollMode(0);
+            gw1Var.w9.U();
+            gw1Var.Id(false);
+            gw1Var.Ra = false;
+            return;
+        }
+        uk5 uk5Var = gw1Var.N1;
+        if (uk5Var != null && uk5Var.W) {
+            uk5Var.f(true);
+        }
+        ao aoVar = gw1Var.l3;
+        if (aoVar != null && aoVar.getVisibility() == 0 && gw1Var.X7()) {
+            ul.v1(gw1Var.getParentActivity().getCurrentFocus());
+        }
+        gw1Var.Ya();
+        if (i == 2) {
+            gw1Var.R4 = true;
+            gw1Var.A3 = true;
+        } else if (i == 1) {
+            gw1Var.E2 = null;
+            gw1Var.R4 = true;
+            gw1Var.y3 = true;
+            gw1Var.z3 = true;
+            gw1Var.B3 = true;
+            gw1Var.A3 = true;
+        }
+        if (fma.o() == 0) {
+            int i3 = gw1.Md;
+            yt7.e().k(yt7.l1, 512);
+        }
+        yt7.e().k(yt7.n1, new Object[0]);
+        rf2 rf2Var = gw1Var.xa;
+        if (rf2Var != null && rf2Var.d()) {
+            gw1Var.xa.setHiddenByScroll(true);
         }
     }
 
     @Override
-    public final boolean c(android.view.MotionEvent r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.is1.c(android.view.MotionEvent):boolean");
-    }
-
-    @Override
-    public final boolean canScrollHorizontally(int i) {
-        switch (this.W) {
-            case 4:
-                return false;
-            default:
-                return super.canScrollHorizontally(i);
-        }
-    }
-
-    @Override
-    public final boolean d(MotionEvent motionEvent) {
-        switch (this.W) {
-            case 1:
-                if (getCurrentPosition() != 2) {
-                    return true;
-                }
-                return false;
-            case 4:
-                lr7 lr7Var = (lr7) this.a0;
-                hr7[] hr7VarArr = lr7Var.b;
-                int length = hr7VarArr.length;
-                int i = 0;
-                while (true) {
-                    if (i < length) {
-                        gr7 gr7Var = hr7VarArr[i].g;
-                        if (!xq8.A(gr7Var) || !gr7Var.u3) {
-                            i++;
-                        }
-                    } else if (!lr7Var.X0(false)) {
-                        return true;
-                    }
-                }
-                return false;
-            default:
-                return super.d(motionEvent);
-        }
-    }
-
-    @Override
-    public final boolean g(MotionEvent motionEvent) {
-        switch (this.W) {
-            case 1:
-            case 4:
-            case 7:
-                return false;
-            default:
-                return super.g(motionEvent);
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.W) {
-            case 0:
-                return false;
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final void s(View view, View view2, int i, int i2) {
-        switch (this.W) {
-            case 8:
-                fhb fhbVar = (fhb) this.a0;
-                if (fhbVar.d) {
-                    fhbVar.A0();
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void t() {
-        switch (this.W) {
-            case 1:
-                if (getCurrentPosition() == 1) {
-                    ((oq2) this.a0).q1.d.g3.O(false);
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void u() {
-        bi9 bi9Var;
-        switch (this.W) {
-            case 4:
-                lr7 lr7Var = (lr7) this.a0;
-                if (lr7Var.N && TextUtils.isEmpty(lr7Var.R)) {
-                    lr7Var.v0();
-                    return;
-                }
-                return;
-            case 7:
-                if ((getCurrentView() instanceof ci9) && (bi9Var = ((ci9) getCurrentView()).n) != null) {
-                    pl.v1(bi9Var);
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void v(boolean z) {
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        boolean z;
         boolean z2;
-        is1 is1Var;
-        int i;
-        byte b = this.W;
-        Object obj = this.a0;
-        switch (b) {
-            case 0:
-                bw1 bw1Var = (bw1) obj;
-                bw1Var.m1.getClass();
-                bw1Var.m1.getClass();
-                bw1Var.x5();
-                return;
-            case 1:
-                ((oq2) obj).b.invalidate();
-                return;
-            case 2:
-                ez3 ez3Var = (ez3) obj;
-                is1 is1Var2 = ez3Var.l1;
-                dz3 dz3Var = ez3Var.m1;
-                if (dz3Var != null) {
-                    dz3Var.G = is1Var2.getPositionAnimated();
-                    dz3Var.invalidate();
-                }
-                ez3Var.b.invalidate();
-                invalidate();
-                ez3.y1 = is1Var2.getCurrentPosition();
-                return;
-            case 3:
-                ((gp7) obj).b.invalidate();
-                return;
-            case 4:
-                lr7 lr7Var = (lr7) obj;
-                yq7 yq7Var = lr7Var.y;
-                if (yq7Var != null && (is1Var = lr7Var.x) != null && !yq7Var.Q) {
-                    int currentPosition = is1Var.getCurrentPosition();
-                    float positionAnimated = lr7Var.x.getPositionAnimated();
-                    float f = currentPosition;
-                    float abs = Math.abs(positionAnimated - f);
-                    int i2 = (abs > 0.001f ? 1 : (abs == 0.001f ? 0 : -1));
-                    yq7 yq7Var2 = lr7Var.y;
-                    if (i2 < 0) {
-                        yq7Var2.j(1.0f, currentPosition);
-                    } else {
-                        if (positionAnimated > f) {
-                            i = currentPosition + 1;
+        boolean z3;
+        boolean z4;
+        gw1 gw1Var = this.d;
+        gw1Var.A0.invalidate();
+        if (i2 < 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.b = z;
+        int K0 = gw1Var.C0.K0();
+        f27 f27Var = null;
+        if (((i2 != 0 && gw1Var.Ra && recyclerView.getScrollState() == 2) || recyclerView.getScrollState() == 1) && gw1Var.b5 != 0) {
+            if (this.b && !gw1Var.c5) {
+                if (!gw1Var.A0.W1 && K0 != -1) {
+                    int M0 = gw1Var.C0.M0();
+                    k97 k97Var = null;
+                    while (true) {
+                        if (M0 >= K0) {
+                            View m = gw1Var.C0.m(M0);
+                            if (m instanceof qd2) {
+                                k97Var = ((qd2) m).getMessageObject();
+                            } else if (m instanceof km1) {
+                                k97Var = ((km1) m).getMessageObject();
+                            }
+                            if (k97Var != null && gw1Var.b5 == k97Var.f1()) {
+                                z4 = true;
+                                break;
+                            }
+                            M0--;
                         } else {
-                            i = currentPosition - 1;
-                        }
-                        yq7Var2.j(abs, i);
-                    }
-                }
-                lr7Var.Z1();
-                int currentPosition2 = getCurrentPosition();
-                lr7Var.x1(currentPosition2);
-                if (currentPosition2 != lr7Var.f0 && (currentPosition2 == 0 || currentPosition2 == 1)) {
-                    lr7Var.f0 = currentPosition2;
-                    if (!lr7Var.g0) {
-                        lr7Var.h0 = true;
-                        int Z = lr7.Z(lr7Var);
-                        if (currentPosition2 == 1) {
-                            z2 = true;
-                        } else {
-                            z2 = false;
-                        }
-                        es7 e = es7.e(Z);
-                        if (e.c != z2) {
-                            e.c = z2;
-                            e.o(Z);
-                            TL_feed.TL_feed_setSelectedTab tL_feed_setSelectedTab = new TL_feed.TL_feed_setSelectedTab();
-                            tL_feed_setSelectedTab.open_added = z2;
-                            ConnectionsManager.getInstance(Z).sendRequest(tL_feed_setSelectedTab, new dx0(Z, (byte) 4));
+                            z4 = false;
+                            break;
                         }
                     }
-                }
-                if (currentPosition2 != lr7Var.e0) {
-                    lr7Var.e0 = currentPosition2;
-                    lr7Var.p1(currentPosition2);
-                    lr7Var.P1(currentPosition2);
-                    lr7Var.W1(currentPosition2, true);
-                    lr7Var.U1(true);
-                    return;
-                }
-                return;
-            case 5:
-                pa8 pa8Var = (pa8) obj;
-                float positionAnimated2 = pa8Var.J.getPositionAnimated();
-                pa8Var.N.setSelected(positionAnimated2);
-                pa8Var.e.setProgressToGradient(1.0f - p1f.a((positionAnimated2 - 0.333333f) / 0.333333f, 0.0f, 1.0f));
-                pa8Var.K0();
-                ia8 F0 = pa8Var.F0();
-                b61 b61Var = pa8Var.R;
-                if (b61Var != null && F0 != null && F0 != pa8Var.S) {
-                    pa8Var.S = F0;
-                    nm4 nm4Var = F0.e;
-                    b61Var.i((CharSequence) nm4Var.b, true, true);
-                    pa8Var.R.g((SpannableStringBuilder) nm4Var.c, true);
-                    return;
-                }
-                return;
-            case 6:
-                ((xo8) obj).e();
-                return;
-            case 7:
-                ((di9) obj).b.invalidate();
-                return;
-            case 8:
-                ((fhb) obj).b.invalidate();
-                return;
-            case 9:
-                ((y0c) obj).e();
-                return;
-            default:
-                pyc pycVar = (pyc) obj;
-                pycVar.j1();
-                t0d t0dVar = pycVar.p0;
-                if (t0dVar != null && t0dVar.i1) {
-                    t0dVar.h0();
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void x(int i) {
-        h1d h1dVar;
-        switch (this.W) {
-            case 10:
-                pyc pycVar = (pyc) this.a0;
-                pycVar.k0 = i;
-                if (i != 1 && (h1dVar = pycVar.o0) != null) {
-                    h1dVar.b(false);
-                }
-                if (i == 1) {
-                    pycVar.x0.post(new wwc(pycVar, (byte) 9));
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void z(int i) {
-        switch (this.W) {
-            case 0:
-                if (i == 0) {
-                    bw1 bw1Var = (bw1) this.a0;
-                    if (bw1Var.H1) {
-                        bw1Var.H1 = false;
-                        bw1Var.F1.h.clear();
-                        return;
+                    if (!z4 && k97Var != null && k97Var.f1() < gw1Var.b5) {
+                        gw1Var.b5 = 0;
                     }
+                }
+            } else {
+                gw1Var.b5 = 0;
+            }
+        }
+        if (recyclerView.getScrollState() == 1) {
+            gw1Var.c5 = false;
+            if (!gw1Var.R4 && i2 != 0) {
+                gw1Var.R4 = true;
+            }
+        }
+        if (i2 != 0) {
+            gw1Var.G7(true);
+            if (gw1Var.y3 && !gw1Var.u3) {
+                if (gw1Var.e8 != Integer.MAX_VALUE) {
+                    gw1Var.db();
+                    gw1Var.Id(false);
+                }
+                gw1Var.ic(true);
+            }
+        }
+        if (gw1Var.R7() && i2 != 0 && gw1Var.z3 && !gw1Var.u3) {
+            if (gw1Var.e8 != Integer.MAX_VALUE) {
+                gw1Var.db();
+                gw1Var.Id(false);
+            }
+            gw1Var.jc(true);
+        }
+        gw1Var.m5(true);
+        if (K0 != -1) {
+            gw1Var.D0.b();
+            if (K0 == 0 && gw1Var.W6[0]) {
+                if (i2 >= 0) {
+                    gw1Var.F9 = false;
+                    gw1Var.fd();
+                }
+            } else {
+                f27[] f27VarArr = gw1Var.y1.e;
+                if (1 < f27VarArr.length) {
+                    f27Var = f27VarArr[1];
+                }
+                if (f27Var != null && ((in0) f27Var.c).f) {
+                    z3 = true;
+                } else {
+                    z3 = false;
+                }
+                int i3 = this.c;
+                if (i2 > 0) {
+                    if (!z3) {
+                        float f = this.a + i2;
+                        this.a = f;
+                        if (f > i3) {
+                            this.a = 0.0f;
+                            gw1Var.F9 = true;
+                            gw1Var.fd();
+                            gw1Var.z1 = true;
+                        }
+                    }
+                } else if (gw1Var.z1 && z3) {
+                    float f2 = this.a + i2;
+                    this.a = f2;
+                    if (f2 < (-i3)) {
+                        gw1Var.F9 = false;
+                        gw1Var.fd();
+                        this.a = 0.0f;
+                    }
+                }
+            }
+        }
+        gw1Var.P7();
+        gw1Var.w9.F();
+        ArrayList arrayList = gw1Var.Wa.G;
+        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+            if (!((by3) arrayList.get(i4)).c) {
+                ((by3) arrayList.get(i4)).b -= i2;
+            }
+        }
+        sb9 sb9Var = sb9.B;
+        if (sb9Var != null) {
+            sb9Var.r -= i2;
+            if (i2 != 0) {
+                sb9Var.u = true;
+            }
+        }
+        gw1Var.u5(false);
+        uk5 uk5Var = gw1Var.M1;
+        if (uk5Var != null) {
+            if (uk5Var.W) {
+                uk5Var.f(true);
+            } else if (!gw1Var.Tc) {
+                gw1Var.Sc = System.currentTimeMillis();
+                ul.r(new hq1(gw1Var, (byte) 6));
+                ul.f3(new hq1(gw1Var, (byte) 6), 2000L);
+            }
+        }
+        eu1 eu1Var = gw1Var.Q1;
+        if (eu1Var != null && eu1Var.W) {
+            eu1Var.f(true);
+        }
+        uk5 uk5Var2 = gw1Var.O1;
+        if (uk5Var2 != null && uk5Var2.W) {
+            uk5Var2.f(true);
+        } else {
+            ul.r(new hq1(gw1Var, (byte) 7));
+            ul.f3(new hq1(gw1Var, (byte) 7), 2000L);
+        }
+        uk5 uk5Var3 = gw1Var.P1;
+        if (uk5Var3 != null) {
+            uk5Var3.f(true);
+        }
+        ts1 ts1Var = gw1Var.a0;
+        if (ts1Var != null) {
+            ts1Var.L0();
+        }
+        a3b a3bVar = gw1Var.ud;
+        if (a3bVar != null) {
+            a3bVar.invalidate();
+        }
+        pw1 pw1Var = gw1Var.Oc;
+        if (pw1Var != null && pw1Var.b > 0) {
+            int childCount = pw1Var.a.getChildCount();
+            for (int i5 = 0; i5 < childCount; i5++) {
+                View childAt = pw1Var.a.getChildAt(i5);
+                if (childAt instanceof qd2) {
+                    z2 = pw1Var.a(((qd2) childAt).getMessageObject());
+                } else if (childAt instanceof km1) {
+                    z2 = pw1Var.a(((km1) childAt).getMessageObject());
+                } else {
+                    z2 = false;
+                }
+                if (z2) {
                     return;
                 }
-                return;
-            default:
-                return;
+            }
+            pw1Var.b(0, 0L);
         }
-    }
-
-    public is1(e eVar, Context context, hvb hvbVar, byte b) {
-        super(context, hvbVar);
-        this.W = b;
-        this.a0 = eVar;
     }
 }

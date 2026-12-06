@@ -1,53 +1,37 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ActionBar.a;
-public final class wc5 extends ke9 {
-    public final nd5 a;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class wc5 extends o8 {
+    public final td5 p;
 
-    public wc5(nd5 nd5Var) {
-        this.a = nd5Var;
+    public wc5(td5 td5Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = td5Var;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        dd9 dd9Var;
-        nd5 nd5Var = this.a;
-        vc5 vc5Var = nd5Var.F1;
-        if (i == 0) {
-            int M = pl.M(74.0f);
-            vc5Var.getChildAt(0);
-            if ((nd5Var.o2 - M) + nd5Var.r0 < a.getCurrentActionBarHeight() && vc5Var.canScrollVertically(1) && (dd9Var = (dd9) vc5Var.L(0)) != null) {
-                View view = dd9Var.a;
-                if (view.getTop() > 0) {
-                    vc5Var.A0(0, view.getTop(), null);
-                    return;
-                }
-                return;
-            }
+    public final void dismiss() {
+        d(true);
+        td5 td5Var = this.p;
+        if (td5Var.Q4 != this) {
             return;
         }
-        pk5 pk5Var = nd5Var.b2;
-        if (pk5Var != null) {
-            pk5Var.a();
+        td5Var.Q4 = null;
+        AnimatorSet animatorSet = td5Var.P4;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            td5Var.P4 = null;
         }
-        pk5 pk5Var2 = nd5Var.c2;
-        if (pk5Var2 != null) {
-            pk5Var2.a();
-        }
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        le2 le2Var;
-        nd5 nd5Var = this.a;
-        if (nd5Var.F1.getChildCount() > 0 && (le2Var = nd5Var.P2) != null) {
-            if (!le2Var.u && !le2Var.t && nd5Var.N1.M0() > nd5Var.E1.G - 5) {
-                nd5Var.P2.l(false);
-            }
-            nd5Var.A1();
-            nd5Var.b.invalidate();
-        }
+        td5Var.N1.X = true;
+        td5Var.P4 = new AnimatorSet();
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(ObjectAnimator.ofInt(td5Var.H4, lo.b, 0));
+        td5Var.P4.playTogether(arrayList);
+        td5Var.P4.setDuration(220L);
+        td5Var.P4.addListener(new xw4(this, (byte) 2));
+        td5Var.P4.start();
     }
 }

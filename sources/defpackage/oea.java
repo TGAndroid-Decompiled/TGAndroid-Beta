@@ -1,25 +1,23 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.LinearLayout;
-public final class oea extends LinearLayout {
-    public final int a;
-    public final int b;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class oea {
+    public String a;
+    public String b;
+    public boolean c;
+    public String d;
+    public boolean e;
+    public TLRPC.TL_inputStickerSetItem f;
+    public lmc g;
 
-    public oea(Context context, int i, int i2) {
-        super(context);
-        this.a = i;
-        this.b = i2;
-    }
-
-    @Override
-    public final int getSuggestedMinimumWidth() {
-        return pl.M(260.0f);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), this.a), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), this.b), View.MeasureSpec.getMode(i2)));
+    public final void a(int i, TLRPC.InputFile inputFile, Runnable runnable) {
+        TLRPC.TL_messages_uploadMedia tL_messages_uploadMedia = new TLRPC.TL_messages_uploadMedia();
+        tL_messages_uploadMedia.peer = new TLRPC.TL_inputPeerSelf();
+        TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument = new TLRPC.TL_inputMediaUploadedDocument();
+        tL_messages_uploadMedia.media = tL_inputMediaUploadedDocument;
+        tL_inputMediaUploadedDocument.file = inputFile;
+        tL_inputMediaUploadedDocument.mime_type = this.d;
+        ConnectionsManager.getInstance(i).sendRequest(tL_messages_uploadMedia, new nea(this, runnable), 2);
     }
 }

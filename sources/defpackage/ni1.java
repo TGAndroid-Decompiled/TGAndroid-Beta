@@ -1,122 +1,107 @@
 package defpackage;
 
 import android.app.Activity;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
 import android.view.View;
+import org.telegram.ui.ActionBar.e;
 public final class ni1 extends View {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    private final Path e;
-    private final Path f;
-    public boolean h;
-    public boolean n;
-    public final u51 r;
-    public boolean s;
-    public final um w;
-    public final oi1 x;
+    public final byte a;
+    public final Canvas b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final Paint f;
+    public final Bitmap h;
+    public final Paint n;
+    public final float r;
+    public final float s;
+    public final e w;
 
-    public ni1(oi1 oi1Var, Activity activity) {
+    public ni1(e eVar, Activity activity, Canvas canvas, float f, float f2, float f3, Paint paint, Bitmap bitmap, Paint paint2, float f4, float f5, byte b) {
         super(activity);
-        this.x = oi1Var;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.c = new Paint(1);
-        this.d = new Paint(1);
-        this.e = new Path();
-        this.f = new Path();
-        this.r = new u51(this);
-        this.w = new um(this, 0L, 320L, j63.h);
-        paint.setStyle(Paint.Style.STROKE);
-    }
-
-    public final void a(ah7 ah7Var) {
-        boolean o;
-        boolean z;
-        hvb hvbVar = this.x.a;
-        if (hvbVar != null) {
-            o = hvbVar.b();
-        } else {
-            o = lvb.I.o();
-        }
-        boolean z2 = false;
-        Paint paint = this.c;
-        Paint paint2 = this.b;
-        if (o && ah7Var.g() != ah7Var.f() && ah7Var.i() == ah7Var.f()) {
-            paint2.setColor(ah7Var.e(1, hvbVar));
-            paint.setColor(ah7Var.e(0, hvbVar));
-        } else {
-            paint2.setColor(ah7Var.e(0, hvbVar));
-            paint.setColor(ah7Var.e(1, hvbVar));
-        }
-        this.d.setColor(ah7Var.e(2, hvbVar));
-        if (ah7Var.g() != ah7Var.f()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.h = z;
-        if (ah7Var.i() != ah7Var.f()) {
-            z2 = true;
-        }
-        this.n = z2;
+        this.a = b;
+        this.w = eVar;
+        this.b = canvas;
+        this.c = f;
+        this.d = f2;
+        this.e = f3;
+        this.f = paint;
+        this.h = bitmap;
+        this.n = paint2;
+        this.r = f4;
+        this.s = f5;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        float a = this.r.a(0.05f);
-        canvas.scale(a, a, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        canvas.save();
-        canvas.clipPath(this.e);
-        canvas.drawPaint(this.b);
-        if (this.h) {
-            canvas.drawPath(this.f, this.c);
+    public final void onDraw(Canvas canvas) {
+        byte b = this.a;
+        float f = this.s;
+        float f2 = this.r;
+        Bitmap bitmap = this.h;
+        Paint paint = this.f;
+        Canvas canvas2 = this.b;
+        e eVar = this.w;
+        float f3 = this.c;
+        float f4 = this.d;
+        float f5 = this.e;
+        Paint paint2 = this.n;
+        switch (b) {
+            case 0:
+                super.onDraw(canvas);
+                dj1 dj1Var = (dj1) eVar;
+                boolean z = dj1Var.K;
+                float f6 = dj1Var.o0;
+                if (z) {
+                    if (f6 > 0.0f) {
+                        canvas2.drawCircle(f3, f4, f5 * f6, paint);
+                    }
+                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
+                } else {
+                    canvas.drawCircle(f3, f4, (1.0f - f6) * f5, paint2);
+                }
+                canvas.save();
+                canvas.translate(f2, f);
+                dj1Var.M.draw(canvas);
+                canvas.restore();
+                return;
+            case 1:
+                super.onDraw(canvas);
+                wa8 wa8Var = (wa8) eVar;
+                boolean z2 = wa8Var.T;
+                float f7 = wa8Var.Z;
+                if (z2) {
+                    if (f7 > 0.0f) {
+                        canvas2.drawCircle(f3, f4, f5 * f7, paint);
+                    }
+                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
+                } else {
+                    canvas.drawCircle(f3, f4, (1.0f - f7) * f5, paint2);
+                }
+                canvas.save();
+                canvas.translate(f2, f);
+                wa8Var.L.draw(canvas);
+                canvas.restore();
+                return;
+            default:
+                super.onDraw(canvas);
+                jyb jybVar = (jyb) eVar;
+                boolean b2 = jybVar.a.b();
+                float f8 = jybVar.k2;
+                if (b2) {
+                    if (f8 > 0.0f) {
+                        canvas2.drawCircle(f3, f4, f5 * f8, paint);
+                    }
+                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
+                } else {
+                    canvas.drawCircle(f3, f4, (1.0f - f8) * f5, paint2);
+                }
+                canvas.save();
+                canvas.translate(f2, f);
+                jybVar.Q1.draw(canvas);
+                canvas.restore();
+                return;
         }
-        canvas.restore();
-        if (this.n) {
-            canvas.save();
-            RectF rectF = pl.P;
-            rectF.set((getMeasuredWidth() - pl.M(12.4f)) / 2.0f, (getMeasuredHeight() - pl.M(12.4f)) / 2.0f, (pl.M(12.4f) + getMeasuredWidth()) / 2.0f, (pl.M(12.4f) + getMeasuredHeight()) / 2.0f);
-            canvas.rotate(45.0f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-            canvas.drawRoundRect(rectF, pl.M(2.33f), pl.M(2.33f), this.d);
-            canvas.restore();
-        }
-        float d = this.w.d(this.s);
-        if (d > 0.0f) {
-            float O = pl.O(2.0f);
-            Paint paint = this.a;
-            paint.setStrokeWidth(O);
-            canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, pl.T1((paint.getStrokeWidth() * 0.5f) + pl.M(20.0f), pl.M(20.0f) - (paint.getStrokeWidth() * 2.0f), d), paint);
-        }
-        canvas.restore();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(pl.M(56.0f), pl.M(56.0f));
-        this.e.rewind();
-        this.e.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, pl.M(20.0f), Path.Direction.CW);
-        this.f.rewind();
-        this.f.moveTo(getMeasuredWidth(), 0.0f);
-        this.f.lineTo(getMeasuredWidth(), getMeasuredHeight());
-        this.f.lineTo(0.0f, getMeasuredHeight());
-        this.f.close();
-    }
-
-    @Override
-    public final void setBackgroundColor(int i) {
-        this.a.setColor(i);
-    }
-
-    @Override
-    public final void setPressed(boolean z) {
-        super.setPressed(z);
-        this.r.c(z);
     }
 }

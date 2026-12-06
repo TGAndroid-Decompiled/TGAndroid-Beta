@@ -1,29 +1,24 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_update;
-public final class bca implements Runnable {
-    public final byte a;
-    public final kea b;
-    public final TL_update.TL_updateNewChannelMessage c;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
+public final class bca extends View {
+    public final TL_stars.StarGift a;
+    public final float b;
 
-    public bca(kea keaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, byte b) {
-        this.a = b;
-        this.b = keaVar;
-        this.c = tL_updateNewChannelMessage;
+    public bca(Context context, TL_stars.StarGift starGift, float f) {
+        super(context);
+        this.a = starGift;
+        this.b = f;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
-        kea keaVar = this.b;
-        switch (b) {
-            case 0:
-                keaVar.getMessagesController().W3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
-                return;
-            default:
-                keaVar.getMessagesController().W3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
-                return;
+    public final void onMeasure(int i, int i2) {
+        if (this.a == null) {
+            super.onMeasure(i, i2);
+        } else {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (View.MeasureSpec.getSize(i) * this.b), 1073741824), i2);
         }
     }
 }

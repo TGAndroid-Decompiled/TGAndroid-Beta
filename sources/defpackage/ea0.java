@@ -1,26 +1,31 @@
 package defpackage;
-public final class ea0 extends q13 {
-    public final String a;
+public final class ea0 {
+    public long a;
+    public String b;
+    public String c;
+    public long d;
+    public int e;
+    public byte f;
 
-    public ea0(String str) {
-        this.a = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final fa0 a() {
+        String str;
+        if (this.f == 7 && (str = this.b) != null) {
+            return new fa0(str, this.e, this.c, this.a, this.d);
         }
-        if (obj instanceof q13) {
-            return this.a.equals(((ea0) ((q13) obj)).a);
+        StringBuilder sb = new StringBuilder();
+        if ((this.f & 1) == 0) {
+            sb.append(" pc");
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
-    }
-
-    public final String toString() {
-        return a10.k(new StringBuilder("Log{content="), this.a, "}");
+        if (this.b == null) {
+            sb.append(" symbol");
+        }
+        if ((this.f & 2) == 0) {
+            sb.append(" offset");
+        }
+        if ((this.f & 4) == 0) {
+            sb.append(" importance");
+        }
+        fpb.c(gu2.n("Missing required properties:", sb));
+        return null;
     }
 }

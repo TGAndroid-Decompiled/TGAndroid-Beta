@@ -1,4 +1,4 @@
 package defpackage;
-public final class x0a {
-    public final byte a;
+public interface x0a extends u76 {
+    gp g();
 }

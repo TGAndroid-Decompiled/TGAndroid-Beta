@@ -1,4 +1,8 @@
 package defpackage;
 public interface op4 {
-    Object k(pp4 pp4Var, wy2 wy2Var);
+    void a(int i, int i2, int i3);
+
+    void b(int i, int i2, int i3);
+
+    int c(int i, int i2);
 }

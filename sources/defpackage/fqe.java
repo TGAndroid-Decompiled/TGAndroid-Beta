@@ -1,12 +1,17 @@
 package defpackage;
+public final class fqe implements nx7 {
+    public static final fqe a = new Object();
 
-import java.util.Date;
-public abstract class fqe {
-    public static long a(Date date) {
-        return (date.getTime() / 1000) + 2082844800;
+    static {
+        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public static Date b(long j) {
-        return new Date((j - 2082844800) * 1000);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

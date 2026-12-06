@@ -1,189 +1,178 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.os.Build;
-import android.util.Log;
-import android.view.InflateException;
-import android.view.Menu;
-import android.view.MenuItem;
+import android.graphics.RenderEffect;
+import android.graphics.RuntimeShader;
+import android.view.RoundedCorner;
 import android.view.View;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Method;
-public final class bnb {
-    public CharSequence A;
-    public CharSequence B;
-    public final cnb E;
-    public final Menu a;
-    public boolean h;
-    public int i;
-    public int j;
-    public CharSequence k;
-    public CharSequence l;
-    public int m;
-    public char n;
-    public int o;
-    public char p;
-    public int q;
-    public int r;
-    public boolean s;
-    public boolean t;
-    public boolean u;
-    public int v;
-    public int w;
-    public String x;
-    public String y;
-    public t67 z;
-    public ColorStateList C = null;
-    public PorterDuff.Mode D = null;
-    public int b = 0;
-    public int c = 0;
-    public int d = 0;
-    public int e = 0;
-    public boolean f = true;
-    public boolean g = true;
+import android.view.WindowInsets;
+import java.util.ArrayList;
+public final class bnb extends g43 {
+    public final ArrayList b;
+    public final RuntimeShader c;
+    public RenderEffect d;
+    public int e;
+    public int f;
+    public int g;
+    public float h;
+    public final float[] i;
+    public final float[] j;
+    public final float[] k;
+    public final float[] l;
 
-    public bnb(cnb cnbVar, Menu menu) {
-        this.E = cnbVar;
-        this.a = menu;
+    public bnb(View view) {
+        super(view);
+        this.b = new ArrayList();
+        this.i = new float[7];
+        this.j = new float[7];
+        this.k = new float[7];
+        this.l = new float[7];
+        RuntimeShader e = fc.e(ul.x2(null, 2131624239));
+        this.c = e;
+        h(true);
+        this.d = RenderEffect.createRuntimeShaderEffect(e, "img");
     }
 
-    public final Object a(String str, Class[] clsArr, Object[] objArr) {
-        try {
-            Constructor<?> constructor = Class.forName(str, false, this.E.c.getClassLoader()).getConstructor(clsArr);
-            constructor.setAccessible(true);
-            return constructor.newInstance(objArr);
-        } catch (Exception e) {
-            Log.w("SupportMenuInflater", "Cannot instantiate class: " + str, e);
-            return null;
+    public final void h(boolean z) {
+        RoundedCorner roundedCorner;
+        RoundedCorner roundedCorner2;
+        RoundedCorner roundedCorner3;
+        RoundedCorner roundedCorner4;
+        float f;
+        float radius;
+        float f2;
+        View view = (View) this.a;
+        if (!z && this.f == view.getWidth() && this.g == view.getHeight() && Math.abs(this.h - ul.p) <= 0.01f) {
+            return;
         }
-    }
-
-    public final void b(MenuItem menuItem) {
-        boolean z;
-        cnb cnbVar = this.E;
-        Context context = cnbVar.c;
-        MenuItem enabled = menuItem.setChecked(this.s).setVisible(this.t).setEnabled(this.u);
-        boolean z2 = false;
-        if (this.r >= 1) {
-            z = true;
+        RuntimeShader runtimeShader = this.c;
+        int width = view.getWidth();
+        this.f = width;
+        int height = view.getHeight();
+        this.g = height;
+        runtimeShader.setFloatUniform("size", width, height);
+        RuntimeShader runtimeShader2 = this.c;
+        float f3 = ul.p;
+        this.h = f3;
+        runtimeShader2.setFloatUniform("density", f3);
+        WindowInsets rootWindowInsets = view.getRootWindowInsets();
+        if (rootWindowInsets == null) {
+            roundedCorner4 = null;
+            roundedCorner = null;
+            roundedCorner2 = null;
+            roundedCorner3 = null;
         } else {
-            z = false;
+            roundedCorner = rootWindowInsets.getRoundedCorner(0);
+            roundedCorner2 = rootWindowInsets.getRoundedCorner(1);
+            roundedCorner3 = rootWindowInsets.getRoundedCorner(3);
+            roundedCorner4 = rootWindowInsets.getRoundedCorner(2);
         }
-        enabled.setCheckable(z).setTitleCondensed(this.l).setIcon(this.m);
-        int i = this.v;
-        if (i >= 0) {
-            menuItem.setShowAsAction(i);
+        RuntimeShader runtimeShader3 = this.c;
+        float f4 = 0.0f;
+        if (roundedCorner4 != null && (view == view.getRootView() || ul.n <= 0)) {
+            f = roundedCorner4.getRadius();
+        } else {
+            f = 0.0f;
         }
-        if (this.y != null) {
-            if (!context.isRestricted()) {
-                Object obj = cnbVar.d;
-                if (obj == null) {
-                    obj = cnb.a(context);
-                    cnbVar.d = obj;
-                }
-                String str = this.y;
-                anb anbVar = new anb();
-                anbVar.b = obj;
-                Class<?> cls = obj.getClass();
-                try {
-                    anbVar.c = cls.getMethod(str, anb.d);
-                    menuItem.setOnMenuItemClickListener(anbVar);
-                } catch (Exception e) {
-                    StringBuilder p = xq8.p("Couldn't resolve menu item onClick handler ", str, " in class ");
-                    p.append(cls.getName());
-                    InflateException inflateException = new InflateException(p.toString());
-                    inflateException.initCause(e);
-                    throw inflateException;
-                }
+        if (roundedCorner2 == null) {
+            radius = 0.0f;
+        } else {
+            radius = roundedCorner2.getRadius();
+        }
+        if (roundedCorner3 != null && (view == view.getRootView() || ul.n <= 0)) {
+            f2 = roundedCorner3.getRadius();
+        } else {
+            f2 = 0.0f;
+        }
+        if (roundedCorner != null) {
+            f4 = roundedCorner.getRadius();
+        }
+        runtimeShader3.setFloatUniform("radius", f, radius, f2, f4);
+    }
+
+    public final void i() {
+        RenderEffect renderEffect;
+        boolean z;
+        float[] fArr;
+        float[] fArr2;
+        float[] fArr3;
+        float[] fArr4;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        View view = (View) this.a;
+        ArrayList arrayList = this.b;
+        boolean z5 = false;
+        if (!arrayList.isEmpty()) {
+            boolean z6 = true;
+            if (this.e != Math.min(7, arrayList.size())) {
+                z = true;
             } else {
-                xob.c("The android:onClick attribute cannot be used within a restricted context");
-                return;
+                z = false;
             }
-        }
-        if (this.r >= 2) {
-            if (menuItem instanceof s67) {
-                s67 s67Var = (s67) menuItem;
-                s67Var.x = (s67Var.x & (-5)) | 4;
-            } else if (menuItem instanceof w67) {
-                w67 w67Var = (w67) menuItem;
-                dnb dnbVar = w67Var.c;
-                try {
-                    Method method = w67Var.d;
-                    if (method == null) {
-                        method = dnbVar.getClass().getDeclaredMethod("setExclusiveCheckable", Boolean.TYPE);
-                        w67Var.d = method;
-                    }
-                    method.invoke(dnbVar, Boolean.TRUE);
-                } catch (Exception e2) {
-                    Log.w("MenuItemWrapper", "Error while calling setExclusiveCheckable", e2);
+            this.e = Math.min(7, arrayList.size());
+            int i = 0;
+            while (true) {
+                int i2 = this.e;
+                fArr = this.l;
+                fArr2 = this.k;
+                fArr3 = this.j;
+                fArr4 = this.i;
+                if (i >= i2) {
+                    break;
                 }
+                anb anbVar = (anb) arrayList.get(i);
+                if (!z && Math.abs(fArr4[i] - anbVar.d) <= 0.001f) {
+                    z2 = false;
+                } else {
+                    z2 = true;
+                }
+                float f = anbVar.d;
+                float f2 = anbVar.c;
+                float f3 = anbVar.b;
+                float f4 = anbVar.a;
+                fArr4[i] = f;
+                if (!z2 && Math.abs(fArr3[i] - f4) <= 0.001f) {
+                    z3 = false;
+                } else {
+                    z3 = true;
+                }
+                fArr3[i] = f4;
+                if (!z3 && Math.abs(fArr2[i] - f3) <= 0.001f) {
+                    z4 = false;
+                } else {
+                    z4 = true;
+                }
+                fArr2[i] = f3;
+                if (!z4 && Math.abs(fArr[i] - f2) <= 0.001f) {
+                    z = false;
+                } else {
+                    z = true;
+                }
+                fArr[i] = f2;
+                i++;
             }
-        }
-        String str2 = this.x;
-        if (str2 != null) {
-            menuItem.setActionView((View) a(str2, cnb.e, cnbVar.a));
-            z2 = true;
-        }
-        int i2 = this.w;
-        if (i2 > 0) {
-            if (!z2) {
-                menuItem.setActionView(i2);
-            } else {
-                Log.w("SupportMenuInflater", "Ignoring attribute 'itemActionViewLayout'. Action view already specified.");
+            if (!z && this.f == view.getWidth() && this.g == view.getHeight() && Math.abs(this.h - ul.p) <= 0.01f) {
+                z6 = false;
             }
-        }
-        t67 t67Var = this.z;
-        if (t67Var != null) {
-            if (menuItem instanceof dnb) {
-                ((dnb) menuItem).a(t67Var);
-            } else {
-                Log.w("MenuItemCompat", "setActionProvider: item does not implement SupportMenuItem; ignoring");
+            if (z6) {
+                this.c.setIntUniform("count", this.e);
+                this.c.setFloatUniform("t", fArr4);
+                this.c.setFloatUniform("centerX", fArr3);
+                this.c.setFloatUniform("centerY", fArr2);
+                this.c.setFloatUniform("intensity", fArr);
+                h(false);
+                this.d = RenderEffect.createRuntimeShaderEffect(this.c, "img");
             }
+            z5 = z6;
         }
-        CharSequence charSequence = this.A;
-        boolean z3 = menuItem instanceof dnb;
-        if (z3) {
-            ((dnb) menuItem).setContentDescription(charSequence);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            h10.l(menuItem, charSequence);
+        if (arrayList.isEmpty()) {
+            renderEffect = null;
+        } else {
+            renderEffect = this.d;
         }
-        CharSequence charSequence2 = this.B;
-        if (z3) {
-            ((dnb) menuItem).setTooltipText(charSequence2);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            h10.p(menuItem, charSequence2);
-        }
-        char c = this.n;
-        int i3 = this.o;
-        if (z3) {
-            ((dnb) menuItem).setAlphabeticShortcut(c, i3);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            h10.k(menuItem, c, i3);
-        }
-        char c2 = this.p;
-        int i4 = this.q;
-        if (z3) {
-            ((dnb) menuItem).setNumericShortcut(c2, i4);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            h10.o(menuItem, c2, i4);
-        }
-        PorterDuff.Mode mode = this.D;
-        if (mode != null) {
-            if (z3) {
-                ((dnb) menuItem).setIconTintMode(mode);
-            } else if (Build.VERSION.SDK_INT >= 26) {
-                h10.n(menuItem, mode);
-            }
-        }
-        ColorStateList colorStateList = this.C;
-        if (colorStateList != null) {
-            if (z3) {
-                ((dnb) menuItem).setIconTintList(colorStateList);
-            } else if (Build.VERSION.SDK_INT >= 26) {
-                h10.m(menuItem, colorStateList);
-            }
+        view.setRenderEffect(renderEffect);
+        if (z5) {
+            view.invalidate();
         }
     }
 }

@@ -2,31 +2,28 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class ac extends qfc {
+public final class ac extends xfc {
     static {
-        qfc.h(new qfc());
+        xfc.h(new xfc());
     }
 
-    public static rfc i(int i, String str, String str2) {
-        rfc L = rfc.L(ac.class);
-        L.k = i;
-        L.m = str;
-        L.n = str2;
+    public static yfc i(int i, int i2, CharSequence charSequence, String str) {
+        yfc L = yfc.L(ac.class);
+        L.d = i;
+        L.A = i2;
+        L.k = 2131231110;
+        L.m = charSequence;
+        L.n = str;
         return L;
     }
 
     @Override
-    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
-        ((bc) view).a(rfcVar.k, rfcVar.m, rfcVar.n);
+    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
+        ((bc) view).a(yfcVar.A, yfcVar.k, yfcVar.m, yfcVar.n);
     }
 
     @Override
-    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
-        return new bc(hvbVar, context, false);
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
+    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
+        return new bc(context, nvbVar);
     }
 }

@@ -1,3 +1,10 @@
 package defpackage;
-public abstract class t94 extends rg0 {
+
+import java.io.ByteArrayOutputStream;
+public final class t94 extends ByteArrayOutputStream {
+    public final byte[] a() {
+        byte[] bArr = ((ByteArrayOutputStream) this).buf;
+        bArr.getClass();
+        return bArr;
+    }
 }

@@ -1,50 +1,17 @@
 package defpackage;
+public final class ewd implements nx7 {
+    public static final ewd a = new Object();
 
-import java.util.Iterator;
-import java.util.Map;
-public final class ewd extends lvd {
-    public final mwd s;
-
-    public ewd(mwd mwdVar) {
-        super((byte) 4);
-        this.s = mwdVar;
+    static {
+        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final wud B() {
-        return new yvd(this);
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object obj2 = this.s.get(entry.getKey());
-            if (obj2 != null && obj2.equals(entry.getValue())) {
-                return true;
-            }
-            return false;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final int hashCode() {
-        return gef.a(this.s.entrySet());
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return A().listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.s.d.size();
-    }
-
-    @Override
-    public final khc u() {
-        return A().listIterator(0);
+        throw new ClassCastException();
     }
 }

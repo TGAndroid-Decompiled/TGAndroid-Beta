@@ -1,40 +1,90 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.List;
-public final class ct2 extends h2 {
-    public static final qj4 f;
-    public List e;
-
-    static {
-        ua4 ua4Var = new ua4(ct2.class, "CompositionTimeToSample.java");
-        ua4Var.e(ua4Var.d("getEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "", "", "java.util.List"));
-        f = ua4Var.e(ua4Var.d("setEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "java.util.List", "entries", "void"));
-    }
+import android.os.Handler;
+import java.util.HashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
+public abstract class ct2 extends uh0 {
+    public final HashMap i = new HashMap();
+    public Handler j;
 
     @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = u3e.a(lye.g(byteBuffer));
-        this.e = new ArrayList(a);
-        for (int i = 0; i < a; i++) {
-            this.e.add(new bt2(u3e.a(lye.g(byteBuffer)), byteBuffer.getInt()));
+    public final void e() {
+        for (bt2 bt2Var : this.i.values()) {
+            bt2Var.a.d(bt2Var.b);
         }
     }
 
     @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.size());
-        for (bt2 bt2Var : this.e) {
-            byteBuffer.putInt(bt2Var.a);
-            byteBuffer.putInt(bt2Var.b);
+    public final void g() {
+        for (bt2 bt2Var : this.i.values()) {
+            bt2Var.a.f(bt2Var.b);
         }
     }
 
     @Override
-    public final long getContentSize() {
-        return (this.e.size() << 3) + 8;
+    public void k() {
+        for (bt2 bt2Var : this.i.values()) {
+            bt2Var.a.k();
+        }
+    }
+
+    @Override
+    public void q() {
+        HashMap hashMap = this.i;
+        for (bt2 bt2Var : hashMap.values()) {
+            uh0 uh0Var = bt2Var.a;
+            at2 at2Var = bt2Var.c;
+            uh0Var.p(bt2Var.b);
+            uh0Var.s(at2Var);
+            uh0Var.r(at2Var);
+        }
+        hashMap.clear();
+    }
+
+    public abstract j47 u(Integer num, j47 j47Var);
+
+    public abstract void x(Integer num, uh0 uh0Var, uzb uzbVar);
+
+    public final void y(final Integer num, uh0 uh0Var) {
+        HashMap hashMap = this.i;
+        u4f.f(!hashMap.containsKey(num));
+        ?? r1 = new k47() {
+            @Override
+            public final void a(uh0 uh0Var2, uzb uzbVar) {
+                ct2.this.x(num, uh0Var2, uzbVar);
+            }
+        };
+        at2 at2Var = new at2(this, num);
+        hashMap.put(num, new bt2(uh0Var, r1, at2Var));
+        Handler handler = this.j;
+        handler.getClass();
+        uh0Var.getClass();
+        ?? obj = new Object();
+        obj.a = handler;
+        obj.b = at2Var;
+        ((CopyOnWriteArrayList) uh0Var.c.d).add(obj);
+        Handler handler2 = this.j;
+        handler2.getClass();
+        CopyOnWriteArrayList copyOnWriteArrayList = uh0Var.d.c;
+        ?? obj2 = new Object();
+        obj2.a = handler2;
+        obj2.b = at2Var;
+        copyOnWriteArrayList.add(obj2);
+        cn8 cn8Var = this.g;
+        cn8Var.getClass();
+        pc3 pc3Var = this.h;
+        pc3Var.getClass();
+        uh0Var.l(r1, cn8Var, pc3Var);
+        if (this.b.isEmpty()) {
+            uh0Var.d(r1);
+        }
+    }
+
+    public long v(long j, Integer num) {
+        return j;
+    }
+
+    public int w(int i, Integer num) {
+        return i;
     }
 }

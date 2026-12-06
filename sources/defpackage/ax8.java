@@ -1,61 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-public final class ax8 extends sl {
-    public final ProfileActivity W0;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ax8 implements RequestDelegate {
+    public final byte a;
+    public final cx8 b;
 
-    public ax8(ProfileActivity profileActivity, Context context) {
-        super(context);
-        this.W0 = profileActivity;
+    public ax8(cx8 cx8Var, byte b) {
+        this.a = b;
+        this.b = cx8Var;
     }
 
     @Override
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
-        RectF rectF = ProfileActivity.a7;
-        this.W0.I1();
-    }
-
-    @Override
-    public final void setTextColor(int i) {
-        int p1;
-        ProfileActivity profileActivity = this.W0;
-        profileActivity.K5 = i;
-        int f = mo2.f(profileActivity.G5, i, lvb.v0(lvb.y6, profileActivity.A0));
-        super.setTextColor(f);
-        yy8 yy8Var = profileActivity.G6;
-        if (yy8Var != null && yy8Var.c != (p1 = lvb.p1(1.4f, lvb.a(-0.02f, 0.15f, f)))) {
-            yy8Var.c = p1;
-            yy8Var.invalidateSelf();
-        }
-    }
-
-    @Override
-    public final void setTranslationX(float f) {
-        super.setTranslationX(f);
-        RectF rectF = ProfileActivity.a7;
-        ProfileActivity profileActivity = this.W0;
-        profileActivity.l2();
-        p2b p2bVar = profileActivity.T;
-        if (p2bVar != null) {
-            p2bVar.setTranslationX(f - profileActivity.l2());
-        }
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        RectF rectF = ProfileActivity.a7;
-        ProfileActivity profileActivity = this.W0;
-        if (profileActivity.T != null) {
-            pl.M(3.0f);
-            profileActivity.T.getVisibilityFactor();
-        }
-        p2b p2bVar = profileActivity.T;
-        if (p2bVar != null) {
-            p2bVar.setTranslationY(f - pl.M(5.0f));
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        cx8 cx8Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
+                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
+                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
+                cx8Var.c.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new ax8(cx8Var, (byte) 1));
+                return;
+            default:
+                cx8Var.c.getMessagesController().a3(true);
+                return;
         }
     }
 }

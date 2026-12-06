@@ -1,51 +1,50 @@
 package defpackage;
 
-import java.util.Set;
-public abstract class guf extends yld implements Set {
-    public transient fsf f;
+import j$.util.DesugarCollections;
+import java.util.AbstractList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+public final class guf extends AbstractList implements RandomAccess, usf {
+    public final ssf a;
 
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
+    public guf(ssf ssfVar) {
+        this.a = ssfVar;
     }
 
     @Override
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        for (Object obj : this) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
-        }
-        return i2;
+    public final Object b(int i) {
+        return this.a.b.get(i);
     }
 
-    public final fsf l() {
-        fsf fsfVar = this.f;
-        if (fsfVar == null) {
-            wuf wufVar = new wuf((bid) this);
-            this.f = wufVar;
-            return wufVar;
-        }
-        return fsfVar;
+    @Override
+    public final Object get(int i) {
+        return this.a.get(i);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new jpd(this);
+    }
+
+    @Override
+    public final ListIterator listIterator(int i) {
+        return new ice(this, i);
+    }
+
+    @Override
+    public final int size() {
+        return this.a.b.size();
+    }
+
+    @Override
+    public final List zzh() {
+        return DesugarCollections.unmodifiableList(this.a.b);
+    }
+
+    @Override
+    public final usf zzd() {
+        return this;
     }
 }

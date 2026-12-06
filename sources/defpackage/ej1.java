@@ -1,84 +1,44 @@
 package defpackage;
+public final class ej1 implements Runnable {
+    public final byte a;
+    public final nj1 b;
 
-import android.content.Context;
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class ej1 extends x89 {
-    public final byte r;
-    public final Object s;
-
-    public ej1(byte b, Context context, Object obj) {
-        super(context);
-        this.r = b;
-        this.s = obj;
+    public ej1(nj1 nj1Var, byte b) {
+        this.a = b;
+        this.b = nj1Var;
     }
 
     @Override
-    public final void invalidate() {
-        byte b = this.r;
-        Object obj = this.s;
+    public final void run() {
+        byte b = this.a;
+        nj1 nj1Var = this.b;
         switch (b) {
             case 0:
-                super.invalidate();
-                ((hj1) obj).h.invalidate();
+                nj1Var.m0(true);
                 return;
             case 1:
-            default:
-                super.invalidate();
+                nj1Var.l0 = true;
+                nj1Var.n0();
                 return;
             case 2:
-                super.invalidate();
-                ((sd5) obj).invalidate();
+                nj1Var.E = null;
+                nj1Var.F = null;
+                nj1Var.n0 = null;
+                nj1Var.o0 = null;
+                nj1Var.q0 = null;
+                nj1Var.p0 = null;
+                nj1Var.r0 = 0.0d;
+                nj1Var.j0(false, true);
+                nj1Var.f.n(null, null, nj1Var.w, null);
+                nj1Var.n.setAnimation(nj1Var.L);
+                nj1Var.L.I(0);
                 return;
-            case 3:
-                super.invalidate();
-                ((ah5) obj).e.invalidate();
-                return;
-            case 4:
-                super.invalidate();
-                ((pk6) obj).h.invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.r) {
-            case 1:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                if (((eg2) this.s).C1) {
-                    accessibilityNodeInfo.setText(ag6.M0(2131754746, null));
-                    return;
-                } else {
-                    accessibilityNodeInfo.setText(ag6.M0(2131754745, null));
-                    return;
+            default:
+                nj1Var.l0 = true;
+                if (nj1Var.y.length() > 0) {
+                    nj1Var.e0(nj1Var.y.getText().toString());
                 }
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                return;
-        }
-    }
-
-    @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        byte b = this.r;
-        Object obj = this.s;
-        switch (b) {
-            case 0:
-                super.invalidate(i, i2, i3, i4);
-                ((hj1) obj).h.invalidate();
-                return;
-            case 1:
-            case 2:
-            default:
-                super.invalidate(i, i2, i3, i4);
-                return;
-            case 3:
-                super.invalidate(i, i2, i3, i4);
-                ((ah5) obj).e.invalidate();
-                return;
-            case 4:
-                super.invalidate(i, i2, i3, i4);
-                ((pk6) obj).h.invalidate();
+                nj1Var.n0();
                 return;
         }
     }

@@ -1,4 +1,7 @@
 package defpackage;
-public interface w37 {
-    void a(f17 f17Var, int i);
+public final class w37 implements tu2 {
+    @Override
+    public final lc6 run() {
+        return ms5.b;
+    }
 }

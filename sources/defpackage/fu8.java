@@ -1,171 +1,102 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Shader;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.util.SparseIntArray;
 import org.telegram.ui.PrivacyControlActivity;
-public final class fu8 extends FrameLayout {
-    public ve0 a;
-    public final ld2 b;
-    public Drawable c;
-    public final Drawable d;
-    public final e97 e;
-    public final PrivacyControlActivity f;
+public final class fu8 extends mre {
+    public int a;
+    public final SparseIntArray b = new SparseIntArray();
+    public final SparseIntArray c = new SparseIntArray();
+    public final PrivacyControlActivity d;
 
-    public fu8(PrivacyControlActivity privacyControlActivity, Context context) {
-        super(context);
+    public fu8(PrivacyControlActivity privacyControlActivity) {
+        this.d = privacyControlActivity;
+    }
+
+    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
+        if (i2 >= 0) {
+            sparseIntArray.put(i2, i);
+        }
+    }
+
+    @Override
+    public final boolean a(int i, int i2) {
+        return b(i, i2);
+    }
+
+    @Override
+    public final boolean b(int i, int i2) {
+        int i3 = this.b.get(i, -1);
+        if (i3 == this.c.get(i2, -1) && i3 >= 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int c() {
+        return this.d.t0;
+    }
+
+    @Override
+    public final int d() {
+        return this.a;
+    }
+
+    public final void e(SparseIntArray sparseIntArray) {
         int i;
         int i2;
         int i3;
         int i4;
         int i5;
-        this.f = privacyControlActivity;
-        setWillNotDraw(false);
-        setClipToPadding(false);
-        this.d = lvb.W0(context, 2131231236, lvb.b7);
-        setPadding(0, pl.M(11.0f), 0, pl.M(11.0f));
-        i = ((e) privacyControlActivity).currentAccount;
-        kh7 s1 = kh7.s1(i);
-        i2 = ((e) privacyControlActivity).currentAccount;
-        TLRPC.User X1 = s1.X1(Long.valueOf(nic.h(i2).e()));
-        TLRPC.TL_message tL_message = new TLRPC.TL_message();
-        tL_message.message = ag6.M0(2131746508, null);
-        tL_message.date = ((int) (System.currentTimeMillis() / 1000)) - 3540;
-        tL_message.dialog_id = 1L;
-        tL_message.flags = 261;
-        tL_message.from_id = new TLRPC.TL_peerUser();
-        tL_message.id = 1;
-        TLRPC.TL_messageFwdHeader tL_messageFwdHeader = new TLRPC.TL_messageFwdHeader();
-        tL_message.fwd_from = tL_messageFwdHeader;
-        tL_messageFwdHeader.from_name = ix2.m(0, X1.first_name, X1.last_name);
-        tL_message.media = new TLRPC.TL_messageMediaEmpty();
-        tL_message.out = false;
-        TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-        tL_message.peer_id = tL_peerUser;
-        i3 = ((e) privacyControlActivity).currentAccount;
-        tL_peerUser.user_id = nic.h(i3).e();
-        i4 = ((e) privacyControlActivity).currentAccount;
-        e97 e97Var = new e97(i4, tL_message, true, false);
-        this.e = e97Var;
-        e97Var.T = 1L;
-        e97Var.S1 = false;
-        i5 = ((e) privacyControlActivity).currentAccount;
-        ld2 ld2Var = new ld2(context, i5);
-        this.b = ld2Var;
-        ld2Var.setDelegate(new lif((byte) 23));
-        ld2Var.i6 = false;
-        ld2Var.setFullyDraw(true);
-        ld2Var.z3(e97Var, null, false, false, false, false);
-        addView(ld2Var, j0f.o(-1, -2));
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        this.f.P0();
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.b.invalidate();
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.f.P0();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.f.P0();
-        ve0 ve0Var = this.a;
-        if (ve0Var != null) {
-            ve0Var.dispose();
-            this.a = null;
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Drawable s0 = lvb.s0();
-        if (s0 != null && this.c != s0) {
-            ve0 ve0Var = this.a;
-            if (ve0Var != null) {
-                ve0Var.dispose();
-                this.a = null;
-            }
-            this.c = s0;
-        }
-        Drawable drawable = this.c;
-        if (!(drawable instanceof ColorDrawable) && !(drawable instanceof GradientDrawable) && !(drawable instanceof yl7)) {
-            if (drawable instanceof BitmapDrawable) {
-                if (((BitmapDrawable) drawable).getTileModeX() == Shader.TileMode.REPEAT) {
-                    canvas.save();
-                    float f = 2.0f / pl.p;
-                    canvas.scale(f, f);
-                    this.c.setBounds(0, 0, (int) Math.ceil(getMeasuredWidth() / f), (int) Math.ceil(getMeasuredHeight() / f));
-                } else {
-                    int measuredHeight = getMeasuredHeight();
-                    float max = Math.max(getMeasuredWidth() / this.c.getIntrinsicWidth(), measuredHeight / this.c.getIntrinsicHeight());
-                    int ceil = (int) Math.ceil(this.c.getIntrinsicWidth() * max);
-                    int ceil2 = (int) Math.ceil(this.c.getIntrinsicHeight() * max);
-                    int measuredWidth = (getMeasuredWidth() - ceil) / 2;
-                    int i = (measuredHeight - ceil2) / 2;
-                    canvas.save();
-                    canvas.clipRect(0, 0, ceil, getMeasuredHeight());
-                    this.c.setBounds(measuredWidth, i, ceil + measuredWidth, ceil2 + i);
-                }
-                this.c.draw(canvas);
-                canvas.restore();
-            } else {
-                super.onDraw(canvas);
-            }
-        } else {
-            drawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            Drawable drawable2 = this.c;
-            if (drawable2 instanceof we0) {
-                this.a = ((we0) drawable2).b(canvas, this);
-            } else {
-                drawable2.draw(canvas);
-            }
-        }
-        if ((getParent() instanceof td9) && ((td9) getParent()).f1()) {
-            return;
-        }
-        int measuredWidth2 = getMeasuredWidth();
-        int measuredHeight2 = getMeasuredHeight();
-        Drawable drawable3 = this.d;
-        drawable3.setBounds(0, 0, measuredWidth2, measuredHeight2);
-        drawable3.draw(canvas);
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void dispatchSetPressed(boolean z) {
+        int i6;
+        int i7;
+        int i8;
+        sparseIntArray.clear();
+        PrivacyControlActivity privacyControlActivity = this.d;
+        f(1, privacyControlActivity.O, sparseIntArray);
+        f(2, privacyControlActivity.P, sparseIntArray);
+        i = privacyControlActivity.everybodyRow;
+        f(3, i, sparseIntArray);
+        f(4, privacyControlActivity.Q, sparseIntArray);
+        i2 = privacyControlActivity.nobodyRow;
+        f(5, i2, sparseIntArray);
+        f(6, privacyControlActivity.i0, sparseIntArray);
+        f(7, privacyControlActivity.R, sparseIntArray);
+        f(8, privacyControlActivity.T, sparseIntArray);
+        f(9, privacyControlActivity.U, sparseIntArray);
+        f(10, privacyControlActivity.V, sparseIntArray);
+        f(11, privacyControlActivity.W, sparseIntArray);
+        f(12, privacyControlActivity.X, sparseIntArray);
+        f(13, privacyControlActivity.Y, sparseIntArray);
+        f(14, privacyControlActivity.Z, sparseIntArray);
+        f(15, privacyControlActivity.a0, sparseIntArray);
+        i3 = privacyControlActivity.photoForRestRow;
+        f(16, i3, sparseIntArray);
+        i4 = privacyControlActivity.currentPhotoForRestRow;
+        f(17, i4, sparseIntArray);
+        f(18, privacyControlActivity.b0, sparseIntArray);
+        f(19, privacyControlActivity.c0, sparseIntArray);
+        f(20, privacyControlActivity.d0, sparseIntArray);
+        f(21, privacyControlActivity.e0, sparseIntArray);
+        i5 = privacyControlActivity.readRow;
+        f(22, i5, sparseIntArray);
+        f(23, privacyControlActivity.f0, sparseIntArray);
+        f(24, privacyControlActivity.g0, sparseIntArray);
+        f(25, privacyControlActivity.h0, sparseIntArray);
+        f(26, privacyControlActivity.j0, sparseIntArray);
+        i6 = privacyControlActivity.priceRow;
+        f(27, i6, sparseIntArray);
+        f(28, privacyControlActivity.l0, sparseIntArray);
+        i7 = privacyControlActivity.showGiftIconRow;
+        f(29, i7, sparseIntArray);
+        f(30, privacyControlActivity.m0, sparseIntArray);
+        i8 = privacyControlActivity.giftTypesHeaderRow;
+        f(31, i8, sparseIntArray);
+        f(32, privacyControlActivity.o0, sparseIntArray);
+        f(33, privacyControlActivity.n0, sparseIntArray);
+        f(34, privacyControlActivity.p0, sparseIntArray);
+        f(35, privacyControlActivity.q0, sparseIntArray);
+        f(36, privacyControlActivity.r0, sparseIntArray);
+        f(37, privacyControlActivity.s0, sparseIntArray);
     }
 }

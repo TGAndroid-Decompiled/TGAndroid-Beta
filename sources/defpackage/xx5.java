@@ -1,20 +1,22 @@
 package defpackage;
+public final class xx5 extends vz5 {
+    public static final long f = wx.a.objectFieldOffset(xx5.class.getDeclaredField("_invoked$volatile"));
+    private volatile int _invoked$volatile = 0;
+    public final av4 e;
 
-import androidx.car.app.model.CarText;
-import androidx.car.app.model.ItemList;
-import java.util.ArrayList;
-public final class xx5 {
-    public final ArrayList a;
-    public final int b;
-    public final oy7 c;
-    public final ky7 d;
-    public final CarText e;
+    public xx5(av4 av4Var) {
+        this.e = av4Var;
+    }
 
-    public xx5(ItemList itemList) {
-        this.b = itemList.getSelectedIndex();
-        this.c = itemList.getOnSelectedDelegate();
-        this.d = itemList.getOnItemVisibilityChangedDelegate();
-        this.e = itemList.getNoItemsMessage();
-        this.a = new ArrayList(itemList.getItems());
+    @Override
+    public final boolean k() {
+        return true;
+    }
+
+    @Override
+    public final void l(Throwable th) {
+        if (wx.a.compareAndSwapInt(this, f, 0, 1)) {
+            this.e.invoke(th);
+        }
     }
 }

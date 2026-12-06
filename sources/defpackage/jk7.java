@@ -1,8 +1,18 @@
 package defpackage;
-public interface jk7 {
-    mr4 a();
+public enum jk7 implements l39 {
+    UNKNOWN_OS(0),
+    ANDROID(1),
+    IOS(2),
+    WEB(3);
+    
+    public final byte a;
 
-    void b(tx6 tx6Var);
+    jk7(int i) {
+        this.a = i;
+    }
 
-    byte[] c();
+    @Override
+    public final int a() {
+        return this.a;
+    }
 }

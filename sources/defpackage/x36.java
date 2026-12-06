@@ -1,52 +1,50 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import org.telegram.messenger.a;
-import ru.noties.jlatexmath.JLatexMathAndroid;
-import ru.noties.jlatexmath.JLatexMathDrawable;
-public final class x36 {
-    public static volatile boolean e = false;
-    public final Bitmap a;
-    public final int b;
-    public final int c;
-    public final int d;
+import android.telephony.PhoneNumberUtils;
+import j$.util.function.Predicate$CC;
+import java.util.function.Predicate;
+public final class x36 implements Predicate {
+    public final byte a;
+    public final String b;
 
-    public x36(Bitmap bitmap, int i, int i2, int i3) {
-        this.a = bitmap;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
+    public x36(String str, byte b) {
+        this.a = b;
+        this.b = str;
     }
 
-    public static x36 a(String str, float f, boolean z) {
-        if (str != null && !str.isEmpty()) {
-            try {
-                if (!e) {
-                    synchronized (x36.class) {
-                        if (!e) {
-                            JLatexMathAndroid.init(a.b);
-                            e = true;
-                        }
-                    }
+    public final Predicate and(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$CC.$default$and(this, predicate);
+    }
+
+    public final Predicate negate() {
+        byte b = this.a;
+        return Predicate$CC.$default$negate(this);
+    }
+
+    public final Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$CC.$default$or(this, predicate);
+    }
+
+    @Override
+    public final boolean test(Object obj) {
+        byte b = this.a;
+        String str = this.b;
+        String str2 = (String) obj;
+        switch (b) {
+            case 0:
+                if (str2 == null || !str2.equals(str)) {
+                    return false;
                 }
-                JLatexMathDrawable build = JLatexMathDrawable.builder(str).textSize(f).build();
-                int intrinsicWidth = build.getIntrinsicWidth();
-                int intrinsicHeight = build.getIntrinsicHeight();
-                if (intrinsicWidth > 0 && intrinsicHeight > 0) {
-                    Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, intrinsicHeight, Bitmap.Config.ALPHA_8);
-                    int i = 0;
-                    build.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
-                    build.draw(new Canvas(createBitmap));
-                    if (z) {
-                        i = build.icon().getIconDepth();
-                    }
-                    return new x36(createBitmap, intrinsicWidth, intrinsicHeight, i);
+                return true;
+            case 1:
+                return PhoneNumberUtils.compare(str, str2);
+            default:
+                if (str2 == null || !str2.equals(str)) {
+                    return false;
                 }
-            } catch (Throwable th) {
-                ef4.g(th, true);
-            }
+                return true;
         }
-        return null;
     }
 }

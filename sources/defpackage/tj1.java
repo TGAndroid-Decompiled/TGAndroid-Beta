@@ -1,82 +1,53 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.KeyEvent;
-import java.util.HashSet;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class tj1 implements RequestDelegate {
-    public final byte a;
-    public final boolean b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import android.view.View;
+import java.io.Serializable;
+public final class tj1 implements csa, td, kkc {
+    public final pk1 a;
 
-    public tj1(ly3 ly3Var, boolean z, TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults, String str) {
-        this.a = (byte) 4;
-        this.c = ly3Var;
-        this.b = z;
-        this.d = tL_messages_getInlineBotResults;
-        this.e = str;
+    public tj1(pk1 pk1Var) {
+        this.a = pk1Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.e;
-        Object obj3 = this.c;
-        switch (b) {
-            case 0:
-                pl.e3(new rda((KeyEvent.Callback) ((jk1) obj3), tL_error, (Object) ((TwoStepVerificationActivity) obj), (Object) ((Activity) obj2), this.b, tLObject, (byte) 2));
+    public final int d() {
+        return this.a.R0;
+    }
+
+    @Override
+    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        pk1 pk1Var = this.a;
+        uj1 uj1Var = pk1Var.s1;
+        int i = pk1Var.o0;
+        long j = pk1Var.p0;
+        int i2 = ((yfc) obj).d;
+        if (i2 == 1) {
+            if (pk1Var.r0 < qh7.s1(i).n4.e2.f()) {
+                if (pk1Var.q0 != null) {
+                    l9b l9bVar = pk1Var.m0;
+                    z86 z86Var = new z86(30, pk1Var.o0, pk1Var.n0, pk1Var.getContext(), l9bVar);
+                    z86Var.n1(j);
+                    z86Var.l1(pk1Var.q0, true);
+                    qh7.s1(i).G0().b(j, pk1Var.q0, new y0(pk1Var, z86Var, (byte) 16));
+                    return;
+                }
                 return;
-            case 1:
-                pl.e3(new kf7((Object) ((bw1) obj3), (Object) ((dr1) obj), (Object) tLObject, (Object) ((qn1) obj2), this.b, (byte) 7));
-                return;
-            case 2:
-                pl.e3(new rda((gb2) obj3, (TLRPC.TL_channels_toggleUsername) obj, tLObject, (TLRPC.TL_username) obj2, this.b, tL_error));
-                return;
-            case 3:
-                pl.e3(new rda((g33) obj3, tLObject, (b61) obj, this.b, (HashSet) obj2, tL_error));
-                return;
-            case 4:
-                pl.e3(new kf7((ly3) obj3, tLObject, this.b, (TLRPC.TL_messages_getInlineBotResults) obj, (String) obj2, (byte) 11));
-                return;
-            case 5:
-                pl.e3(new kf7((a44) obj3, (String) obj, this.b, (String) obj2, tLObject, (byte) 12));
-                return;
-            case 6:
-                pl.e3(new kf7((qa4) obj3, tLObject, (TLRPC.TL_textWithEntities) obj, this.b, (qd) obj2, (byte) 13));
-                return;
-            default:
-                pl.e3(new rda((KeyEvent.Callback) ((d2b) obj3), tL_error, (Object) ((t85) obj2), (Object) ((TwoStepVerificationActivity) obj), this.b, tLObject, (byte) 14));
-                return;
+            }
+            pk1Var.j1 = !pk1Var.j1;
+            ul.r(uj1Var);
+            ul.f3(uj1Var, 1000L);
+            pk1Var.X0.h3.O(true);
+        } else if (i2 == 4) {
+            pk1Var.m0.presentFragment(new uh1(j));
         }
     }
 
-    public tj1(d2b d2bVar, t85 t85Var, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
-        this.a = (byte) 7;
-        this.c = d2bVar;
-        this.e = t85Var;
-        this.d = twoStepVerificationActivity;
-        this.b = z;
-    }
-
-    public tj1(Object obj, Object obj2, Object obj3, boolean z, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = z;
-    }
-
-    public tj1(Object obj, Object obj2, boolean z, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = z;
-        this.e = obj3;
+    @Override
+    public final void r(wd wdVar, int i) {
+        this.a.m0.presentFragment(new lfc(6, null));
     }
 }

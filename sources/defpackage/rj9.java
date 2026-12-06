@@ -1,12 +1,13 @@
 package defpackage;
-public final class rj9 extends em {
-    @Override
-    public final int getIntrinsicHeight() {
-        return pl.M(24.0f);
-    }
 
+import android.view.View;
+public final class rj9 extends c8 {
     @Override
-    public final int getIntrinsicWidth() {
-        return pl.M(24.0f);
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = ul.M(250.0f);
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
     }
 }

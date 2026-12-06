@@ -1,14 +1,30 @@
 package defpackage;
+public enum cpe implements d1f {
+    UNRECOGNIZED(0),
+    CODE_128(1),
+    CODE_39(2),
+    CODE_93(3),
+    CODABAR(4),
+    DATA_MATRIX(5),
+    EAN_13(6),
+    EAN_8(7),
+    ITF(8),
+    QR_CODE(9),
+    UPC_A(10),
+    UPC_E(11),
+    PDF417(12),
+    AZTEC(13),
+    DATABAR(14),
+    TEZ_CODE(16);
+    
+    public final byte a;
 
-import java.util.concurrent.Executor;
-public final class cpe {
-    public static final cpe d = new cpe(null, null);
-    public final Runnable a;
-    public final Executor b;
-    public cpe c;
+    cpe(int i) {
+        this.a = i;
+    }
 
-    public cpe(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    @Override
+    public final String toString() {
+        return "<" + cpe.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

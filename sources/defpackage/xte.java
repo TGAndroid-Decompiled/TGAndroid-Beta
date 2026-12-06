@@ -1,11 +1,18 @@
 package defpackage;
-public final class xte {
-    public static final su5 a;
+public enum xte implements cld {
+    TYPE_UNKNOWN(0),
+    TYPE_THIN(1),
+    TYPE_THICK(2),
+    TYPE_GMV(3);
+    
+    public final byte a;
 
-    static {
-        int i = lvd.r;
-        Object[] objArr = tyd.F;
-        new yzd("FIDO");
-        a = new su5(Boolean.FALSE);
+    xte(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
     }
 }

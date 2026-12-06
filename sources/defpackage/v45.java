@@ -1,71 +1,63 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageInstaller;
-import android.content.pm.PackageManager;
-import android.os.Build;
-import android.util.Log;
-import java.util.concurrent.atomic.AtomicBoolean;
-public abstract class v45 {
-    public static boolean b = false;
-    public static boolean c = false;
-    public static final int e = 0;
-    public static final AtomicBoolean a = new AtomicBoolean();
-    public static final AtomicBoolean d = new AtomicBoolean();
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.RemoteException;
+import com.google.android.gms.maps.model.LatLng;
+public final class v45 {
+    public final tp6 a;
 
-    public static int a(Context context) {
-        try {
-            return context.getPackageManager().getPackageInfo("com.google.android.gms", 0).versionCode;
-        } catch (PackageManager.NameNotFoundException unused) {
-            Log.w("GooglePlayServicesUtil", "Google Play services is missing.");
-            return 0;
-        }
+    public v45(tp6 tp6Var) {
+        this.a = tp6Var;
     }
 
-    public static boolean b(Context context) {
-        int i;
+    public final jo5 a() {
+        LatLng createFromParcel;
+        tp6 tp6Var = this.a;
+        tp6Var.getClass();
         try {
-            if (!c) {
-                uk0 a2 = obd.a(context);
-                if (Build.VERSION.SDK_INT >= 28) {
-                    i = 134217792;
-                } else {
-                    i = 64;
-                }
-                PackageInfo c2 = a2.c(i, "com.google.android.gms");
-                z45.a(context);
-                if (c2 != null && !z45.b(c2, false) && z45.b(c2, true)) {
-                    b = true;
-                } else {
-                    b = false;
-                }
+            uuf uufVar = (uuf) tp6Var.a;
+            Parcel Q = uufVar.Q(uufVar.R(), 4);
+            Parcelable.Creator<LatLng> creator = LatLng.CREATOR;
+            int i = wtd.a;
+            if (Q.readInt() == 0) {
+                createFromParcel = null;
+            } else {
+                createFromParcel = creator.createFromParcel(Q);
             }
-        } catch (PackageManager.NameNotFoundException e2) {
-            Log.w("GooglePlayServicesUtil", "Cannot find Google Play services package name.", e2);
-        } finally {
-            c = true;
+            LatLng latLng = createFromParcel;
+            Q.recycle();
+            return new jo5(latLng.a, latLng.b);
+        } catch (RemoteException e) {
+            i8d.j(e);
+            return null;
         }
-        if (!b && "user".equals(Build.TYPE)) {
-            return false;
-        }
-        return true;
     }
 
-    public static int c(android.content.Context r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v45.c(android.content.Context, int):int");
-    }
-
-    public static boolean d(Context context) {
+    public final void b(jo5 jo5Var) {
+        LatLng latLng = new LatLng(jo5Var.a, jo5Var.b);
+        tp6 tp6Var = this.a;
+        tp6Var.getClass();
         try {
-            for (PackageInstaller.SessionInfo sessionInfo : context.getPackageManager().getPackageInstaller().getAllSessions()) {
-                if ("com.google.android.gms".equals(sessionInfo.getAppPackageName())) {
-                    return true;
-                }
-            }
-            return context.getPackageManager().getApplicationInfo("com.google.android.gms", 8192).enabled;
-        } catch (PackageManager.NameNotFoundException | Exception unused) {
-            return false;
+            uuf uufVar = (uuf) tp6Var.a;
+            Parcel R = uufVar.R();
+            wtd.b(R, latLng);
+            uufVar.V(R, 3);
+        } catch (RemoteException e) {
+            i8d.j(e);
+        }
+    }
+
+    public final void c(float f) {
+        tp6 tp6Var = this.a;
+        tp6Var.getClass();
+        try {
+            uuf uufVar = (uuf) tp6Var.a;
+            Parcel R = uufVar.R();
+            R.writeFloat(f);
+            uufVar.V(R, 22);
+        } catch (RemoteException e) {
+            i8d.j(e);
         }
     }
 }

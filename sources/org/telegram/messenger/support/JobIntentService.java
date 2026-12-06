@@ -238,7 +238,7 @@ public abstract class JobIntentService extends Service {
             }
             return;
         }
-        zf6.i("work must not be null");
+        eg6.i("work must not be null");
     }
 
     public static WorkEnqueuer getWorkEnqueuer(Context context, ComponentName componentName, boolean z, int i) {
@@ -250,7 +250,7 @@ public abstract class JobIntentService extends Service {
                 if (z) {
                     compatWorkEnqueuer = new JobWorkEnqueuer(context, componentName, i);
                 } else {
-                    zf6.i("Can't be here without a job id");
+                    eg6.i("Can't be here without a job id");
                     return null;
                 }
             } else {
@@ -422,7 +422,7 @@ public abstract class JobIntentService extends Service {
                 this.mJobId = i;
             } else if (this.mJobId == i) {
             } else {
-                b8d.h(this.mJobId, io9.l(i, "Given job ID ", " is different than previous "));
+                i8d.h(this.mJobId, to9.m(i, "Given job ID ", " is different than previous "));
             }
         }
 

@@ -1,43 +1,106 @@
 package defpackage;
 
-import android.content.DialogInterface;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
 import android.view.View;
-public final class h51 implements DialogInterface.OnDismissListener {
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.ImageView;
+import android.widget.ToggleButton;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.ActionBar.a;
+public final class h51 extends ImageView {
     public final byte a;
-    public final View b;
 
-    public h51(View view, byte b) {
-        this.a = b;
-        this.b = view;
+    public h51(tw3 tw3Var, Context context) {
+        super(context);
+        this.a = (byte) 1;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        View view = this.b;
-        switch (b) {
-            case 0:
-                m51.e = null;
-                if (view != null) {
-                    view.requestFocus();
-                    return;
-                }
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
             case 1:
-                qa4.i = null;
-                view.requestFocus();
+                super.dispatchDraw(canvas);
                 return;
-            case 2:
-                q79.f = null;
-                if (view != null) {
-                    view.requestFocus();
+            default:
+                super.dispatchDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 3:
+                super.onDraw(canvas);
+                invalidate();
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
+            case 5:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setClassName(ToggleButton.class.getName());
+                accessibilityNodeInfo.setCheckable(true);
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                if (sharedInstance != null) {
+                    accessibilityNodeInfo.setChecked(sharedInstance.isSpeakerphoneOn());
                     return;
                 }
                 return;
             default:
-                g3a.I = null;
-                view.requestFocus();
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
                 return;
         }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        float f2;
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                Matrix imageMatrix = getImageMatrix();
+                int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
+                int measuredHeight = (getMeasuredHeight() - getPaddingTop()) - getPaddingBottom();
+                int intrinsicWidth = getDrawable().getIntrinsicWidth();
+                int intrinsicHeight = getDrawable().getIntrinsicHeight();
+                if (intrinsicWidth * measuredHeight > intrinsicHeight * measuredWidth) {
+                    f = measuredHeight;
+                    f2 = intrinsicHeight;
+                } else {
+                    f = measuredWidth;
+                    f2 = intrinsicWidth;
+                }
+                float f3 = f / f2;
+                imageMatrix.setScale(f3, f3);
+                setImageMatrix(imageMatrix);
+                return;
+            case 1:
+            case 3:
+            default:
+                super.onMeasure(i, i2);
+                return;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), 1073741824));
+                return;
+            case 4:
+                int size = View.MeasureSpec.getSize(i);
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size, 1073741824));
+                return;
+        }
+    }
+
+    public h51(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 }

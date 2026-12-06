@@ -1,56 +1,38 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class tm3 extends AnimatorListenerAdapter {
+import android.animation.ValueAnimator;
+public final class tm3 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final ue9 b;
-    public final mh3 c;
-    public final qj3 d;
+    public final vm3 b;
 
-    public tm3(qj3 qj3Var, ue9 ue9Var, mh3 mh3Var, byte b) {
+    public tm3(vm3 vm3Var, byte b) {
         this.a = b;
-        this.d = qj3Var;
-        this.b = ue9Var;
-        this.c = mh3Var;
+        this.b = vm3Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        ue9 ue9Var = this.b;
-        qj3 qj3Var = this.d;
-        mh3 mh3Var = this.c;
+        vm3 vm3Var = this.b;
         switch (b) {
             case 0:
-                animator.removeAllListeners();
-                mh3Var.setClipProgress(0.0f);
-                mh3Var.setElevation(0.0f);
-                qj3Var.d(ue9Var);
-                qj3Var.x.remove(ue9Var);
-                qj3Var.A();
+                vm3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vm3Var.requestLayout();
+                pv2 pv2Var = vm3Var.c;
+                if (pv2Var != null) {
+                    pv2Var.accept(Float.valueOf(vm3Var.a));
+                    return;
+                }
                 return;
             default:
-                animator.removeAllListeners();
-                mh3Var.setClipProgress(0.0f);
-                mh3Var.setElevation(0.0f);
-                qj3Var.d(ue9Var);
-                qj3Var.x.remove(ue9Var);
-                qj3Var.A();
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
-        qj3 qj3Var = this.d;
-        switch (b) {
-            case 0:
-                qj3Var.y();
-                return;
-            default:
-                qj3Var.y();
+                vm3Var.getClass();
+                vm3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vm3Var.requestLayout();
+                pv2 pv2Var2 = vm3Var.c;
+                if (pv2Var2 != null) {
+                    pv2Var2.accept(Float.valueOf(vm3Var.a));
+                    return;
+                }
                 return;
         }
     }

@@ -1,43 +1,47 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.TextView;
-import org.telegram.ui.LaunchActivity;
-public final class zb5 extends TextView {
-    public final RectF a;
-    public final Paint b;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+public final class zb5 implements TextWatcher {
+    public final td5 a;
 
-    public zb5(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.a = new RectF();
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStyle(Paint.Style.FILL);
-        paint.setColor(-16711936);
+    public zb5(td5 td5Var) {
+        this.a = td5Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        RectF rectF = this.a;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, pl.M(8.0f), pl.M(8.0f), this.b);
-        super.dispatchDraw(canvas);
+    public final void afterTextChanged(Editable editable) {
+        String str;
+        int i;
+        td5 td5Var = this.a;
+        ao aoVar = td5Var.B1;
+        td5Var.l5.a(TextUtils.isEmpty(editable), true);
+        int codePointCount = Character.codePointCount(editable, 0, editable.length());
+        int i2 = td5Var.S1;
+        if (codePointCount + 25 > i2) {
+            str = String.valueOf(i2 - codePointCount);
+        } else {
+            str = null;
+        }
+        aoVar.a();
+        aoVar.setText(str);
+        if (codePointCount >= i2) {
+            i = -1280137;
+        } else {
+            i = -1;
+        }
+        aoVar.setTextColor(i);
+        if (codePointCount > i2) {
+            by0.APP_ERROR.a();
+        }
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Paint paint = this.b;
-        paint.setColor(-16711936);
-        RectF rectF = this.a;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, pl.M(8.0f), pl.M(8.0f), paint);
-        super.onDraw(canvas);
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

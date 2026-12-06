@@ -2,17 +2,17 @@ package defpackage;
 
 import android.app.Activity;
 import org.telegram.ui.Wallet.c;
-public final class p implements yjc {
+public final class p implements fkc {
     public final byte a;
     public final Object b;
     public final Object c;
     public final Object d;
 
-    public p(bs7 bs7Var, String str, wh7 wh7Var, Activity activity) {
+    public p(hs7 hs7Var, String str, ci7 ci7Var, Activity activity) {
         this.a = (byte) 22;
-        this.b = bs7Var;
+        this.b = hs7Var;
         this.c = str;
-        this.d = wh7Var;
+        this.d = ci7Var;
     }
 
     @Override
@@ -27,9 +27,9 @@ public final class p implements yjc {
         this.d = obj3;
     }
 
-    public p(c cVar, mv0 mv0Var, String str, String str2) {
+    public p(c cVar, rv0 rv0Var, String str, String str2) {
         this.a = (byte) 16;
-        this.b = mv0Var;
+        this.b = rv0Var;
         this.c = str;
         this.d = str2;
     }

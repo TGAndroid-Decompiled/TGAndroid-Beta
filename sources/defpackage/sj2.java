@@ -1,115 +1,99 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-public class sj2 extends Drawable {
-    public static final xa4 h = new xa4((byte) 1);
-    public float a;
-    public final float b;
-    public long c;
-    public final float[] d;
-    public final Paint e;
-    public float f;
-    public final RectF g;
+import android.graphics.Path;
+import java.util.Random;
+public final class sj2 {
+    public float g;
+    public float j;
+    private Path a = new Path();
+    public final float[] b = new float[4];
+    public final float[] c = new float[4];
+    public final Matrix d = new Matrix();
+    public final Random h = new Random();
+    public final byte f = 6;
+    public final float e = (float) (Math.tan(0.2617993877991494d) * 1.3333333333333333d);
+    public final float[] i = new float[6];
 
-    public sj2(float f, float f2, int i) {
-        this.a = pl.M(18.0f);
-        this.b = pl.M(2.25f);
-        this.c = -1L;
-        this.d = new float[2];
-        Paint paint = new Paint();
-        this.e = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        this.g = new RectF();
-        this.a = f;
-        this.b = f2;
-        b(i);
+    public sj2() {
+        for (int i = 0; i < this.f; i++) {
+            this.i[i] = (this.h.nextInt() % 100) / 100.0f;
+        }
     }
 
-    public static void a(float f, float[] fArr) {
+    public final void a(float f, float f2, Canvas canvas, Paint paint) {
+        float f3;
         int i;
-        float f2 = (1520.0f * f) / 5400.0f;
-        fArr[0] = Math.max(0.0f, f2 - 20.0f);
-        fArr[1] = f2;
-        for (int i2 = 0; i2 < 4; i2++) {
-            xa4 xa4Var = h;
-            fArr[1] = (xa4Var.getInterpolation((f - (i2 * 1350)) / 667.0f) * 250.0f) + fArr[1];
-            fArr[0] = (xa4Var.getInterpolation((f - (i + 667)) / 667.0f) * 250.0f) + fArr[0];
+        float f4;
+        float f5 = this.g;
+        float f6 = (f5 - 0.0f) - 0.0f;
+        float f7 = f5 + 0.0f + 0.0f;
+        float max = Math.max(f6, f7);
+        float f8 = this.e;
+        float f9 = max * f8 * 1.0f;
+        this.a.reset();
+        byte b = 0;
+        while (true) {
+            byte b2 = this.f;
+            if (b < b2) {
+                Matrix matrix = this.d;
+                matrix.reset();
+                float f10 = 360.0f / b2;
+                matrix.setRotate(b * f10, f, f2);
+                if (b % 2 == 0) {
+                    f3 = f6;
+                } else {
+                    f3 = f7;
+                }
+                float f11 = this.j;
+                float[] fArr = this.i;
+                float f12 = (fArr[b] * f11) + f3;
+                float[] fArr2 = this.b;
+                fArr2[0] = f;
+                float f13 = f2 - f12;
+                fArr2[1] = f13;
+                float f14 = f7;
+                fArr2[2] = f10.x(f11, fArr[b], f8, f + f9);
+                fArr2[3] = f13;
+                matrix.mapPoints(fArr2);
+                int i2 = b + 1;
+                if (i2 >= b2) {
+                    i = 0;
+                } else {
+                    i = i2;
+                }
+                if (i % 2 == 0) {
+                    f4 = f6;
+                } else {
+                    f4 = f14;
+                }
+                float f15 = this.j;
+                float[] fArr3 = this.c;
+                fArr3[0] = f;
+                float f16 = f2 - ((fArr[i] * f15) + f4);
+                fArr3[1] = f16;
+                float f17 = f6;
+                fArr3[2] = f10.x(f15, fArr[i], f8, f - f9);
+                fArr3[3] = f16;
+                matrix.reset();
+                matrix.setRotate(f10 * i, f, f2);
+                matrix.mapPoints(fArr3);
+                if (b == 0) {
+                    this.a.moveTo(fArr2[0], fArr2[1]);
+                }
+                this.a.cubicTo(fArr2[2], fArr2[3], fArr3[2], fArr3[3], fArr3[0], fArr3[1]);
+                b = i2;
+                f7 = f14;
+                f6 = f17;
+            } else {
+                canvas.save();
+                canvas.rotate(0.0f, f, f2);
+                canvas.drawPath(this.a, paint);
+                canvas.restore();
+                return;
+            }
         }
-    }
-
-    public final void b(int i) {
-        this.e.setColor(i);
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        if (this.c < 0) {
-            this.c = SystemClock.elapsedRealtime();
-        }
-        float[] fArr = this.d;
-        a((float) ((SystemClock.elapsedRealtime() - this.c) % 5400), fArr);
-        float f = this.f;
-        float f2 = fArr[0];
-        Paint paint = this.e;
-        canvas.drawArc(this.g, f + f2, fArr[1] - f2, false, paint);
-        invalidateSelf();
-    }
-
-    @Override
-    public int getIntrinsicHeight() {
-        return (int) (this.a + this.b);
-    }
-
-    @Override
-    public int getIntrinsicWidth() {
-        return (int) (this.a + this.b);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.e.setAlpha(i);
-    }
-
-    @Override
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        float f = i;
-        float f2 = i3 - i;
-        float f3 = this.b;
-        float f4 = this.a;
-        float f5 = i2;
-        float f6 = i4 - i2;
-        this.g.set(cq1.y(f2 - (f3 / 2.0f), f4, 2.0f, f), (((f6 - (f3 / 2.0f)) - f4) / 2.0f) + f5, ((((f3 / 2.0f) + f2) + f4) / 2.0f) + f, ((((f3 / 2.0f) + f6) + f4) / 2.0f) + f5);
-        super.setBounds(i, i2, i3, i4);
-        this.e.setStrokeWidth(f3);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public sj2(int i) {
-        this.a = pl.M(18.0f);
-        this.b = pl.M(2.25f);
-        this.c = -1L;
-        this.d = new float[2];
-        Paint paint = new Paint();
-        this.e = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        this.g = new RectF();
-        b(i);
     }
 }

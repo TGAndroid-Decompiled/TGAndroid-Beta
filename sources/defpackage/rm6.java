@@ -1,50 +1,75 @@
 package defpackage;
 
-import android.media.LoudnessCodecController;
-import android.media.LoudnessCodecController$OnLoudnessCodecUpdateListener;
-import android.media.MediaCodec;
-import java.util.HashSet;
-import java.util.Iterator;
-public final class rm6 {
-    public final HashSet a = new HashSet();
-    public LoudnessCodecController b;
+import android.content.SharedPreferences;
+import java.util.function.LongSupplier;
+import org.telegram.tgnet.TLRPC;
+public abstract class rm6 extends yt2 {
+    public final LongSupplier d;
+    public final long e;
+    public final long f;
+    public final int g;
+    public volatile boolean h;
+    public volatile long i;
 
-    public final void a(MediaCodec mediaCodec) {
-        LoudnessCodecController loudnessCodecController = this.b;
-        if (loudnessCodecController != null && !loudnessCodecController.addMediaCodec(mediaCodec)) {
-            return;
-        }
-        q4f.p(this.a.add(mediaCodec));
+    public rm6(String str, LongSupplier longSupplier, long j, long j2, int i) {
+        super(str);
+        this.d = longSupplier;
+        this.e = j;
+        this.f = j2;
+        this.g = i;
     }
 
-    public final void b() {
-        this.a.clear();
-        LoudnessCodecController loudnessCodecController = this.b;
-        if (loudnessCodecController != null) {
-            loudnessCodecController.close();
+    @Override
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        if (jSONValue instanceof TLRPC.TL_jsonNumber) {
+            double d = ((TLRPC.TL_jsonNumber) jSONValue).value;
+            if (d == Math.rint(d) && d >= -9.223372036854776E18d && d < 9.223372036854776E18d) {
+                long max = Math.max(this.e, Math.min(this.f, (long) d));
+                if (max != f()) {
+                    this.i = max;
+                    this.h = true;
+                    editor.putLong(e(), max);
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
+        return false;
     }
 
-    public final void c(MediaCodec mediaCodec) {
-        LoudnessCodecController loudnessCodecController;
-        if (this.a.remove(mediaCodec) && (loudnessCodecController = this.b) != null) {
-            loudnessCodecController.removeMediaCodec(mediaCodec);
-        }
-    }
-
-    public final void d(int i) {
-        LoudnessCodecController loudnessCodecController = this.b;
-        if (loudnessCodecController != null) {
-            loudnessCodecController.close();
-            this.b = null;
-        }
-        LoudnessCodecController create = LoudnessCodecController.create(i, oq3.a, (LoudnessCodecController$OnLoudnessCodecUpdateListener) new Object());
-        this.b = create;
-        Iterator it = this.a.iterator();
-        while (it.hasNext()) {
-            if (!create.addMediaCodec((MediaCodec) it.next())) {
-                it.remove();
+    @Override
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.g == 2 && this.h) {
+            long j = this.i;
+            this.h = false;
+            editor.remove(e());
+            if (j != f()) {
+                return true;
             }
         }
+        return false;
+    }
+
+    @Override
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            if (sharedPreferences.contains(e())) {
+                this.i = Math.max(this.e, Math.min(this.f, sharedPreferences.getLong(e(), 0L)));
+                this.h = true;
+                return;
+            }
+            this.h = false;
+        } catch (ClassCastException e) {
+            if4.g(e, true);
+            this.h = false;
+        }
+    }
+
+    public final long f() {
+        if (this.h) {
+            return this.i;
+        }
+        return Math.max(this.e, Math.min(this.f, this.d.getAsLong()));
     }
 }

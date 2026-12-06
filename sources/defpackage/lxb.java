@@ -1,48 +1,32 @@
 package defpackage;
 
-import android.graphics.Point;
-public final class lxb extends z0e {
-    public final byte a;
-    public final nt7 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+public final class lxb extends FrameLayout {
+    public final int a;
+    public final Rect b;
+    public final jyb c;
 
-    public lxb(nt7 nt7Var, byte b) {
-        this.a = b;
-        this.b = nt7Var;
+    public lxb(jyb jybVar, Context context, int i, Rect rect) {
+        super(context);
+        this.c = jybVar;
+        this.a = i;
+        this.b = rect;
     }
 
     @Override
-    public final void a() {
-        switch (this.a) {
-            case 1:
-                ((esc) this.b).w.invalidate();
-                return;
-            default:
-                return;
+    public final void onDraw(Canvas canvas) {
+        jyb jybVar = this.c;
+        Drawable drawable = jybVar.r;
+        Rect rect = this.b;
+        if (this.a == 0) {
+            drawable.setBounds(jybVar.X.getLeft() - rect.left, 0, jybVar.X.getRight() + rect.right, getMeasuredHeight());
+        } else {
+            drawable.setBounds(-rect.left, 0, getMeasuredWidth() + rect.right, getMeasuredHeight());
         }
-    }
-
-    @Override
-    public final void b(int i, int i2) {
-        boolean z;
-        switch (this.a) {
-            case 0:
-                Point point = pl.q;
-                boolean z2 = false;
-                if (point.x <= point.y) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (i <= i2) {
-                    z2 = true;
-                }
-                if (z == z2) {
-                    ((cyb) this.b).z0.invalidate();
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
+        jybVar.r.draw(canvas);
     }
 }

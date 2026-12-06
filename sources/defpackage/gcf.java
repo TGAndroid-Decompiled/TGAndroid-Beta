@@ -1,7 +1,17 @@
 package defpackage;
+public final class gcf implements nx7 {
+    public static final gcf a = new Object();
 
-import java.io.Closeable;
-public abstract class gcf implements Closeable {
-    public static final int a = 0;
-    public static final int b = 0;
+    static {
+        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

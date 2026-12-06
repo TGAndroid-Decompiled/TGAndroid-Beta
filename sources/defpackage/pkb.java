@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class pkb extends okb {
+public final class pkb implements w94 {
+    public final byte a;
 }

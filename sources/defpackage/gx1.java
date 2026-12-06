@@ -1,43 +1,70 @@
 package defpackage;
 
-import android.view.KeyEvent;
+import android.text.InputFilter;
+import android.text.Spanned;
+import java.math.BigDecimal;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class gx1 implements jr0, nd, zv3, l8 {
-    public final ChatActivityEnterView a;
+public final class gx1 implements InputFilter {
+    public final byte a;
 
-    public gx1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    public gx1(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void e() {
-        int i = ChatActivityEnterView.Y7;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.F0.f();
-        zz1 zz1Var = chatActivityEnterView.O3;
-        if (zz1Var != null) {
-            zz1Var.c1(chatActivityEnterView.F0.getTextToUse());
-        }
-    }
-
-    @Override
-    public final void m(KeyEvent keyEvent) {
-        ChatActivityEnterView chatActivityEnterView;
-        py1 py1Var;
-        int i = ChatActivityEnterView.Y7;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (py1Var = (chatActivityEnterView = this.a).O0) != null && py1Var.isShowing()) {
-            chatActivityEnterView.O0.dismiss();
-        }
-    }
-
-    @Override
-    public final void n(qd qdVar, int i) {
-        int i2 = ChatActivityEnterView.Y7;
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.U();
-        vy1 vy1Var = chatActivityEnterView.F0;
-        if (vy1Var != null) {
-            vy1Var.setText("");
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        StringBuilder sb = null;
+        switch (this.a) {
+            case 0:
+                int i5 = ChatActivityEnterView.W7;
+                for (int i6 = i; i6 < i2; i6++) {
+                    char charAt = charSequence.charAt(i6);
+                    if (charAt == '\n' || charAt == '\r') {
+                        sb = new StringBuilder(i2 - i);
+                        while (i < i2) {
+                            char charAt2 = charSequence.charAt(i);
+                            if (charAt2 != '\n' && charAt2 != '\r') {
+                                sb.append(charAt2);
+                            }
+                            i++;
+                        }
+                        return sb;
+                    }
+                }
+                return sb;
+            default:
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append(spanned.subSequence(0, i3).toString());
+                sb2.append((Object) charSequence.subSequence(i, i2));
+                sb2.append((Object) spanned.subSequence(i4, spanned.length()));
+                String sb3 = sb2.toString();
+                int max = Math.max(sb3.indexOf(46), sb3.indexOf(44));
+                if (max >= 0 && (sb3.length() - max) - 1 > 9) {
+                    return spanned.subSequence(i3, i4);
+                }
+                if (u2d.l0(sb3).compareTo(BigDecimal.valueOf(4611686018427387903L, 9)) > 0) {
+                    return spanned.subSequence(i3, i4);
+                }
+                if (i == i2) {
+                    return null;
+                }
+                boolean z = false;
+                for (int i7 = 0; i7 < sb3.length(); i7++) {
+                    char charAt3 = sb3.charAt(i7);
+                    if (charAt3 == '.' || charAt3 == ',') {
+                        if (z) {
+                            return spanned.subSequence(i3, i4);
+                        }
+                        z = true;
+                    }
+                }
+                if (i3 == 0 && (sb3.startsWith(".") || sb3.startsWith(","))) {
+                    return "0" + ((Object) charSequence.subSequence(i, i2));
+                } else if (!sb3.startsWith("00")) {
+                    return null;
+                } else {
+                    return spanned.subSequence(i3, i4);
+                }
         }
     }
 }

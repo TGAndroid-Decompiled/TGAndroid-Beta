@@ -1,8 +1,7 @@
 package defpackage;
-public abstract class o7b {
-    public final int a;
-
-    public o7b(int i) {
-        this.a = i;
-    }
+public final class o7b {
+    public boolean a;
+    public boolean b;
+    public long c;
+    public long d;
 }

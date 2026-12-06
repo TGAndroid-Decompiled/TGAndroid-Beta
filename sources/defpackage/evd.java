@@ -1,17 +1,15 @@
 package defpackage;
-public final class evd implements gx7 {
-    public static final evd a = new Object();
+public final class evd {
+    public static final evd a;
+    public static final evd[] b;
 
     static {
-        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)), 3)), 4)), 5)), 6)));
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new evd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static evd[] values() {
+        return (evd[]) b.clone();
     }
 }

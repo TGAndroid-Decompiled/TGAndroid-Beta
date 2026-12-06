@@ -1,70 +1,54 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-public final class kq2 extends FrameLayout {
-    public final um a;
-    public float b;
-    private final Path c;
-    public final oq2 d;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+public final class kq2 implements TextWatcher {
+    public final byte a;
+    public final sq2 b;
 
-    public kq2(oq2 oq2Var, Context context) {
-        super(context);
-        this.d = oq2Var;
-        this.a = new um(250L, this, j63.h);
-        this.c = new Path();
+    public kq2(sq2 sq2Var, byte b) {
+        this.a = b;
+        this.b = sq2Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        oq2 oq2Var = this.d;
-        View[] viewPages = oq2Var.j1.getViewPages();
-        float f = 0.0f;
-        this.b = 0.0f;
-        for (View view : viewPages) {
-            if (view != null) {
-                mq2 mq2Var = (mq2) view;
-                this.b = (mq2Var.b() * Utilities.i(1.0f - Math.abs(mq2Var.getTranslationX() / mq2Var.getMeasuredWidth()), 1.0f, 0.0f)) + this.b;
-                if (mq2Var.getVisibility() == 0) {
-                    mq2Var.c();
-                }
-            }
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        sq2 sq2Var = this.b;
+        switch (b) {
+            case 0:
+                String obj = editable.toString();
+                boolean isEmpty = TextUtils.isEmpty(sq2Var.H1);
+                sq2Var.H1 = obj;
+                sq2Var.v1.h(0L, sq2Var.k1, 0L, 0L, null, false, obj, isEmpty);
+                return;
+            default:
+                sq2Var.I1 = editable.toString();
+                sq2Var.w1.h3.O(true);
+                return;
         }
-        if (this.b <= pl.m) {
-            f = 1.0f;
-        }
-        float e = this.a.e(false, f);
-        float max = (Math.max(pl.m, this.b) - (pl.m * e)) - (pl.M(10.0f) * Math.max(oq2Var.h1.e, oq2Var.i1.e));
-        this.b = max;
-        RectF rectF = pl.P;
-        rectF.set(oq2Var.s0, max, getWidth() - oq2Var.s0, pl.M(8.0f) + getHeight());
-        float W1 = pl.W1(e, pl.M(14.0f), 0);
-        canvas.drawRoundRect(rectF, W1, W1, oq2Var.F1);
-        canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, W1, W1, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        super.dispatchDraw(canvas);
-        canvas.restore();
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.b) {
-            this.d.dismiss();
-            return true;
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

@@ -1,105 +1,137 @@
 package defpackage;
 
-import java.math.RoundingMode;
-public final class k4d implements j4d {
-    public final ga4 a;
-    public final j9c b;
-    public final xu9 c;
-    public final mr4 d;
+import android.graphics.Bitmap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+public final class k4d {
+    public String a;
+    public final int b;
+    public final int c;
+    public final int d;
     public final int e;
-    public long f;
-    public int g;
-    public long h;
+    public int f;
+    public TLRPC.TL_wallPaper g;
+    public float h;
+    public final boolean i;
+    public final boolean j;
+    public TLRPC.WallPaper k;
+    public Bitmap l;
 
-    public k4d(ga4 ga4Var, j9c j9cVar, xu9 xu9Var, String str, int i) {
-        int i2;
-        this.a = ga4Var;
-        this.b = j9cVar;
-        this.c = xu9Var;
-        int i3 = xu9Var.a;
-        int i4 = xu9Var.b;
-        int i5 = (xu9Var.d * i3) / 8;
-        int i6 = xu9Var.c;
-        if (i6 == i5) {
-            int i7 = i4 * i5;
-            int i8 = i7 << 3;
-            int max = Math.max(i5, i7 / 10);
-            this.e = max;
-            lr4 lr4Var = new lr4();
-            lr4Var.r = uk7.n("audio/wav");
-            lr4Var.s = uk7.n(str);
-            lr4Var.i = i8;
-            lr4Var.j = i8;
-            lr4Var.t = max;
-            lr4Var.M = i3;
-            int i9 = xu9Var.e;
-            if (i9 == 0) {
-                i2 = -1;
+    public k4d(String str, int i, int i2, int i3, int i4, int i5, float f, boolean z) {
+        int i6;
+        int i7;
+        this.a = str;
+        this.b = i | (-16777216);
+        if (i2 == 0) {
+            i6 = 0;
+        } else {
+            i6 = i2 | (-16777216);
+        }
+        this.c = i6;
+        if (i3 == 0) {
+            i7 = 0;
+        } else {
+            i7 = i3 | (-16777216);
+        }
+        this.d = i7;
+        this.e = i4 != 0 ? i4 | (-16777216) : 0;
+        this.f = i6 == 0 ? 45 : i5;
+        this.h = f;
+        this.i = z;
+    }
+
+    public final String a() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(String.valueOf(this.b));
+        sb.append(this.c);
+        sb.append(this.d);
+        sb.append(this.e);
+        sb.append(this.f);
+        sb.append(this.h);
+        String str = this.a;
+        if (str == null) {
+            str = "";
+        }
+        sb.append(str);
+        return Utilities.a(sb.toString());
+    }
+
+    public final String b() {
+        String str;
+        String str2;
+        String str3 = null;
+        int i = this.c;
+        if (i != 0) {
+            str = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i >> 16)) & 255), Integer.valueOf(((byte) (i >> 8)) & 255), Byte.valueOf((byte) (i & 255))).toLowerCase();
+        } else {
+            str = null;
+        }
+        int i2 = this.b;
+        String lowerCase = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i2 >> 16)) & 255), Integer.valueOf(((byte) (i2 >> 8)) & 255), Byte.valueOf((byte) (i2 & 255))).toLowerCase();
+        int i3 = this.d;
+        if (i3 != 0) {
+            str2 = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i3 >> 16)) & 255), Integer.valueOf(((byte) (i3 >> 8)) & 255), Byte.valueOf((byte) (i3 & 255))).toLowerCase();
+        } else {
+            str2 = null;
+        }
+        int i4 = this.e;
+        if (i4 != 0) {
+            str3 = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i4 >> 16)) & 255), Integer.valueOf(((byte) (i4 >> 8)) & 255), Byte.valueOf((byte) (i4 & 255))).toLowerCase();
+        }
+        if (str != null) {
+            if (str2 != null) {
+                if (str3 != null) {
+                    StringBuilder sb = new StringBuilder();
+                    sb.append(lowerCase);
+                    sb.append("~");
+                    sb.append(str);
+                    sb.append("~");
+                    sb.append(str2);
+                    lowerCase = f10.k(sb, "~", str3);
+                } else {
+                    lowerCase = lowerCase + "~" + str + "~" + str2;
+                }
             } else {
-                i2 = i9 << 2;
-            }
-            lr4Var.N = i2;
-            lr4Var.O = i4;
-            lr4Var.P = i;
-            this.d = new mr4(lr4Var);
-            return;
-        }
-        throw o48.a("Expected block size: " + i5 + "; got: " + i6, null);
-    }
-
-    @Override
-    public final boolean a(bd3 bd3Var, long j) {
-        int i;
-        int i2;
-        int i3;
-        long j2 = j;
-        while (true) {
-            i = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
-            if (i <= 0 || (i2 = this.g) >= (i3 = this.e)) {
-                break;
-            }
-            int f = this.b.f(bd3Var, (int) Math.min(i3 - i2, j2), true);
-            if (f == -1) {
-                j2 = 0;
-            } else {
-                this.g += f;
-                j2 -= f;
+                String p = xg4.p(lowerCase, "-", str);
+                if (this.g != null) {
+                    StringBuilder l = f10.l(p, "&rotation=");
+                    l.append(ul.s1(this.f, true));
+                    lowerCase = l.toString();
+                } else {
+                    StringBuilder l2 = f10.l(p, "?rotation=");
+                    l2.append(ul.s1(this.f, true));
+                    lowerCase = l2.toString();
+                }
             }
         }
-        xu9 xu9Var = this.c;
-        int i4 = xu9Var.c;
-        int i5 = this.g / i4;
-        if (i5 > 0) {
-            long j3 = this.f;
-            long j4 = this.h;
-            long j5 = xu9Var.b;
-            String str = wjc.a;
-            int i6 = i5 * i4;
-            int i7 = this.g - i6;
-            this.b.a(j3 + wjc.b0(j4, 1000000L, j5, RoundingMode.DOWN), 1, i6, i7, null);
-            this.h += i5;
-            this.g = i7;
+        TLRPC.TL_wallPaper tL_wallPaper = this.g;
+        int i5 = uic.t0;
+        if (tL_wallPaper != null) {
+            String str4 = "https://" + qh7.s1(i5).P2 + "/bg/" + this.g.slug + "?intensity=" + ((int) (this.h * 100.0f)) + "&bg_color=" + lowerCase;
+            if (this.i) {
+                return str4.concat("&mode=motion");
+            }
+            return str4;
         }
-        if (i <= 0) {
-            return true;
-        }
-        return false;
+        return ez6.o(qh7.s1(i5).P2, "/bg/", lowerCase, new StringBuilder("https://"));
     }
 
-    @Override
-    public final void b(long j) {
-        this.f = j;
-        this.g = 0;
-        this.h = 0L;
+    public k4d(int i, int i2, int i3, int i4, String str) {
+        this.a = str;
+        this.b = i | (-16777216);
+        this.c = i2 == 0 ? 0 : i2 | (-16777216);
+        this.d = i3 == 0 ? 0 : i3 | (-16777216);
+        this.e = i4 != 0 ? i4 | (-16777216) : 0;
+        this.h = 1.0f;
+        this.j = true;
     }
 
-    @Override
-    public final void c(int i, long j) {
-        n4d n4dVar = new n4d(this.c, 1, i, j);
-        this.a.m0(n4dVar);
-        mr4 mr4Var = this.d;
-        j9c j9cVar = this.b;
-        j9cVar.g(mr4Var);
-        j9cVar.d(n4dVar.e);
+    public k4d(int i, int i2, int i3, String str) {
+        this.a = str;
+        this.b = i | (-16777216);
+        int i4 = i2 == 0 ? 0 : i2 | (-16777216);
+        this.c = i4;
+        this.f = i4 == 0 ? 0 : i3;
+        this.h = 1.0f;
     }
 }

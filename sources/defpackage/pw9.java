@@ -1,347 +1,172 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.StickersActivity;
-import org.telegram.ui.ThemeActivity;
-public final class pw9 implements fkc {
-    public final byte a;
-    public final Object b;
+import android.graphics.SurfaceTexture;
+import android.opengl.EGL14;
+import android.opengl.EGLConfig;
+import android.opengl.EGLContext;
+import android.opengl.EGLDisplay;
+import android.opengl.EGLSurface;
+import android.opengl.GLES20;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.view.Surface;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.FloatBuffer;
+public final class pw9 {
+    public static final float[] n = {-1.0f, -1.0f, 0.0f, 0.0f, 1.0f, -1.0f, 1.0f, 0.0f, -1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f};
+    public final short a;
+    public final FloatBuffer d;
+    public final HandlerThread e;
+    public int i;
+    public int j;
+    public SurfaceTexture k;
+    public Surface l;
+    public boolean m;
+    public final Object b = new Object();
+    public final float[] c = new float[16];
+    public EGLDisplay f = EGL14.EGL_NO_DISPLAY;
+    public EGLContext g = EGL14.EGL_NO_CONTEXT;
+    public EGLSurface h = EGL14.EGL_NO_SURFACE;
 
-    public pw9(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public pw9(Surface surface, int i) {
+        this.a = i;
+        FloatBuffer asFloatBuffer = ByteBuffer.allocateDirect(64).order(ByteOrder.nativeOrder()).asFloatBuffer();
+        this.d = asFloatBuffer;
+        asFloatBuffer.put(n).position(0);
+        HandlerThread handlerThread = new HandlerThread("RoundVideoTranscoderFrames");
+        this.e = handlerThread;
+        handlerThread.start();
+        try {
+            c(surface);
+            this.i = b();
+            int[] iArr = new int[1];
+            GLES20.glGenTextures(1, iArr, 0);
+            int i2 = iArr[0];
+            this.j = i2;
+            GLES20.glBindTexture(36197, i2);
+            GLES20.glTexParameteri(36197, 10241, 9729);
+            GLES20.glTexParameteri(36197, 10240, 9729);
+            GLES20.glTexParameteri(36197, 10242, 33071);
+            GLES20.glTexParameteri(36197, 10243, 33071);
+            SurfaceTexture surfaceTexture = new SurfaceTexture(this.j);
+            this.k = surfaceTexture;
+            surfaceTexture.setOnFrameAvailableListener(new vb1(this, (byte) 2), new Handler(handlerThread.getLooper()));
+            this.l = new Surface(this.k);
+        } catch (RuntimeException e) {
+            d();
+            throw e;
+        }
     }
 
-    @Override
-    public final void a(Object obj) {
-        float f;
-        float f2;
-        String K;
-        String concat;
-        String str;
-        byte b;
-        CharSequence V;
-        ahc ahcVar;
-        byte b2;
-        byte b3 = this.a;
-        float f3 = -0.07f;
-        float f4 = 0.25f;
-        TLRPC.User user = null;
-        TL_account.TL_birthday tL_birthday = null;
-        boolean z = false;
-        int i = 0;
-        Object obj2 = this.b;
-        switch (b3) {
-            case 0:
-                uw9 uw9Var = (uw9) obj2;
-                if (((Boolean) obj).booleanValue() && !uw9Var.w) {
-                    uw9Var.n = true;
-                    uw9Var.R = true;
-                    uw9Var.E(false);
-                    ie6.N = uw9Var;
-                    uw9Var.S = NativeInstance.createVideoCapturer(uw9Var.Q, uw9Var.R ? 1 : 0);
-                    uw9Var.M();
-                    uw9Var.I();
-                    uw9Var.n();
-                    rt7.f(uw9Var.e).k(178, Long.valueOf(uw9Var.f.id));
-                    return;
-                }
-                return;
-            case 1:
-                yjc yjcVar = (yjc) obj2;
-                Bitmap bitmap = (Bitmap) obj;
-                ColorMatrix colorMatrix = new ColorMatrix();
-                if (lvb.I.o()) {
-                    f4 = 0.04f;
-                }
-                pl.i(colorMatrix, f4);
-                if (lvb.I.o()) {
-                    f = -0.04f;
-                } else {
-                    f = -0.07f;
-                }
-                pl.h(colorMatrix, f);
-                Bitmap l = pl.l(bitmap, colorMatrix);
-                l.setHasAlpha(false);
-                ColorMatrix colorMatrix2 = new ColorMatrix();
-                if (lvb.I.o()) {
-                    f2 = 2.0f;
-                } else {
-                    f2 = 3.0f;
-                }
-                colorMatrix2.setSaturation(f2);
-                if (!lvb.I.o()) {
-                    if (lvb.I.o()) {
-                        f3 = -0.2f;
-                    }
-                    pl.h(colorMatrix2, f3);
-                }
-                Bitmap l2 = pl.l(bitmap, colorMatrix2);
-                l2.setHasAlpha(false);
-                bitmap.recycle();
-                yjcVar.a(l, l2);
-                return;
-            case 2:
-                k8a k8aVar = (k8a) obj2;
-                Long l3 = (Long) obj;
-                k8aVar.u2 = false;
-                if (l3 != null) {
-                    user = kh7.s1(k8aVar.a).X1(l3);
-                }
-                k8aVar.t2 = user;
-                if (user == null) {
-                    z = true;
-                }
-                k8aVar.v2 = z;
-                if (user != null) {
-                    k8aVar.W0();
-                    return;
-                }
-                return;
-            case 3:
-                HashMap hashMap = ((f9a) obj2).r;
-                hashMap.clear();
-                hashMap.putAll((HashMap) obj);
-                return;
-            case 4:
-                raa raaVar = (raa) obj;
-                zaa zaaVar = ((waa) obj2).e;
-                while (true) {
-                    ArrayList arrayList = zaaVar.H;
-                    if (i < arrayList.size()) {
-                        if (raaVar != arrayList.get(i)) {
-                            ((raa) arrayList.get(i)).getClass();
-                        }
-                        i++;
-                    } else {
-                        return;
-                    }
-                }
-            case 5:
-                wn0.j(((tba) obj2).getContext(), (TLRPC.TL_error) obj);
-                return;
-            case 6:
-                mya myaVar = (mya) obj2;
-                Integer num = (Integer) obj;
-                myaVar.Z1.g();
-                myaVar.b2.O(true);
-                return;
-            case 7:
-                o0b o0bVar = (o0b) obj2;
-                o0bVar.s = new Matrix();
-                o0bVar.w = new Matrix();
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                BitmapShader bitmapShader = new BitmapShader((Bitmap) obj, tileMode, tileMode);
-                o0bVar.r = bitmapShader;
-                Paint paint = o0bVar.c;
-                paint.setShader(bitmapShader);
-                ColorMatrix colorMatrix3 = new ColorMatrix();
-                pl.i(colorMatrix3, 0.25f);
-                paint.setColorFilter(new ColorMatrixColorFilter(colorMatrix3));
-                return;
-            case 8:
-                k2b k2bVar = (k2b) obj2;
-                Boolean bool = (Boolean) obj;
-                boolean e = rc6.e(131072);
-                if (k2bVar.e != e) {
-                    k2bVar.e = e;
-                    k2bVar.invalidate();
-                    return;
-                }
-                return;
-            case 9:
-                ((o4b) obj2).T((TL_stars.StarGifts) obj);
-                return;
-            case 10:
-                ((Boolean) obj).getClass();
-                ((ly0) obj2).dismiss();
-                return;
-            case 11:
-                TextView textView = (TextView) obj2;
-                TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
-                if (starGift != null) {
-                    boolean z2 = starGift instanceof TL_stars.TL_starGiftUnique;
-                    int i2 = starGift.availability_remains;
-                    if (z2) {
-                        if (i2 <= 0) {
-                            concat = ag6.H(',', "Gift2QuantityIssuedNone", starGift.availability_total);
-                        } else {
-                            concat = ag6.H(',', "Gift2QuantityIssued1", starGift.availability_issued).concat(ag6.H(',', "Gift2QuantityIssued2", starGift.availability_total));
-                        }
-                        textView.setText(concat);
-                        return;
-                    }
-                    int i3 = starGift.availability_total;
-                    if (i2 <= 0) {
-                        K = ag6.H(',', "Gift2Availability2ValueNone", i3);
-                    } else {
-                        K = ag6.K("Gift2Availability4Value", i2, ',', ag6.E(i3, ','));
-                    }
-                    textView.setText(K);
-                    return;
-                }
-                return;
-            case 12:
-                ((StickersActivity) obj2).q0((View) obj);
-                return;
-            case 13:
-                leb lebVar = (leb) obj2;
-                TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj;
-                lebVar.p = true;
-                if (storyItem != null && (str = storyItem.caption) != null) {
-                    lebVar.m = true;
-                    lebVar.l = str;
-                    lebVar.f = TextUtils.isEmpty(str);
-                    View view = lebVar.r;
-                    if (view != null) {
-                        view.invalidate();
-                    }
-                    Runnable runnable = lebVar.s;
-                    if (runnable != null) {
-                        runnable.run();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 14:
-                ufb ufbVar = (ufb) obj2;
-                ufbVar.n = (Bitmap) obj;
-                Paint paint2 = new Paint(1);
-                ufbVar.s = paint2;
-                Bitmap bitmap2 = ufbVar.n;
-                Shader.TileMode tileMode2 = Shader.TileMode.CLAMP;
-                BitmapShader bitmapShader2 = new BitmapShader(bitmap2, tileMode2, tileMode2);
-                ufbVar.r = bitmapShader2;
-                paint2.setShader(bitmapShader2);
-                ColorMatrix colorMatrix4 = new ColorMatrix();
-                if (lvb.I.o()) {
-                    f4 = 0.08f;
-                }
-                pl.i(colorMatrix4, f4);
-                if (lvb.I.o()) {
-                    f3 = -0.02f;
-                }
-                pl.h(colorMatrix4, f3);
-                ufbVar.s.setColorFilter(new ColorMatrixColorFilter(colorMatrix4));
-                ufbVar.w = new Matrix();
-                return;
-            case 15:
-                agb agbVar = (agb) obj2;
-                pa6 pa6Var = (pa6) obj;
-                if (pa6Var == null) {
-                    agbVar.U0();
-                    return;
-                }
-                agbVar.f2 = pa6Var.e;
-                agbVar.e2 = pa6Var.f;
-                return;
-            case 16:
-                ((wgb) obj2).n.a0.x1 = ((Integer) obj).intValue();
-                return;
-            case 17:
-                ((bib) obj2).h((fkc) obj);
-                return;
-            case 18:
-                emb embVar = (emb) obj2;
-                TL_account.TL_birthday tL_birthday2 = (TL_account.TL_birthday) obj;
-                TL_account.updateBirthday updatebirthday = new TL_account.updateBirthday();
-                updatebirthday.flags |= 1;
-                updatebirthday.birthday = tL_birthday2;
-                int i4 = embVar.a;
-                TLRPC.UserFull Y1 = kh7.s1(i4).Y1(nic.h(i4).e());
-                if (Y1 != null) {
-                    tL_birthday = Y1.birthday;
-                    Y1.flags2 |= 32;
-                    Y1.birthday = tL_birthday2;
-                    ak7.a0(i4).m2(Y1, false);
-                }
-                ConnectionsManager.getInstance(i4).sendRequest(updatebirthday, new du8(embVar, Y1, tL_birthday, (byte) 25), 1024);
-                kh7.s1(i4).j2();
-                kh7.s1(i4).w4(0L, "BIRTHDAY_SETUP");
-                rt7.f(i4).k(110, new Object[0]);
-                return;
-            case 19:
-                ((ThemeActivity) obj2).B0((TL_account.contentSettings) obj);
-                return;
-            case 20:
-                ((is1) obj2).D(((Integer) obj).intValue());
-                return;
-            case 21:
-                ((f7c) obj2).Y = (TL_stories.TL_premium_boostsStatus) obj;
-                return;
-            case 22:
-                fhc fhcVar = (fhc) obj2;
-                fhcVar.g3.R(fhcVar.U((View) obj), fhcVar.k3);
-                return;
-            case 23:
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
-                ((esc) obj2).v(true);
-                return;
-            case 24:
-                ((VoIPService) obj2).lambda$onStartCommand$1((Boolean) obj);
-                return;
-            case 25:
-                ((lvc) ((s6d) obj2).e).m(obj);
-                return;
-            case 26:
-                pl.e3(new ixc((t0d) obj2, (TLRPC.UserFull) obj, (byte) 7));
-                return;
-            case 27:
-                w0d w0dVar = (w0d) obj2;
-                if (((Integer) obj).intValue() == 0) {
-                    b = 12;
-                } else {
-                    b = 24;
-                }
-                if (w0dVar.a != b) {
-                    w0dVar.a = b;
-                    w0dVar.Z(w0dVar.getParentActivity());
-                    w0dVar.d0();
-                    ya6 ya6Var = w0dVar.h;
-                    if (w0dVar.s != null) {
-                        V = ag6.V(null, null, 2131742684, Integer.valueOf(b));
-                    } else {
-                        V = ag6.V(null, null, 2131742682, Integer.valueOf(b));
-                    }
-                    ya6Var.setText(V);
-                    return;
-                }
-                return;
-            case 28:
-                p5d p5dVar = (p5d) obj2;
-                p5dVar.r = ((ArrayList) obj).size();
-                wa waVar = p5dVar.a;
-                if (waVar != null && (ahcVar = waVar.g3) != null && waVar.H) {
-                    ahcVar.O(true);
-                    return;
-                }
-                return;
-            default:
-                cbd cbdVar = (cbd) obj2;
-                if (((y16) obj) == y16.d && ((b2 = cbdVar.s) == 2 || b2 == 3)) {
-                    cbdVar.s = (byte) 1;
-                }
-                cbdVar.h.run();
-                return;
+    public static int a(int i, String str) {
+        int glCreateShader = GLES20.glCreateShader(i);
+        GLES20.glShaderSource(glCreateShader, str);
+        GLES20.glCompileShader(glCreateShader);
+        int[] iArr = new int[1];
+        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+        if (iArr[0] != 0) {
+            return glCreateShader;
         }
+        String glGetShaderInfoLog = GLES20.glGetShaderInfoLog(glCreateShader);
+        GLES20.glDeleteShader(glCreateShader);
+        fpb.c(f10.i("Unable to compile shader: ", glGetShaderInfoLog));
+        return 0;
+    }
+
+    public static int b() {
+        int a = a(35633, "uniform mat4 uTextureMatrix;\nattribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = (uTextureMatrix * aTextureCoord).xy;\n}\n");
+        int a2 = a(35632, "#extension GL_OES_EGL_image_external : require\nprecision mediump float;\nvarying vec2 vTextureCoord;\nuniform samplerExternalOES sTexture;\nvoid main() {\n    gl_FragColor = texture2D(sTexture, vTextureCoord);\n}\n");
+        int glCreateProgram = GLES20.glCreateProgram();
+        GLES20.glAttachShader(glCreateProgram, a);
+        GLES20.glAttachShader(glCreateProgram, a2);
+        GLES20.glLinkProgram(glCreateProgram);
+        GLES20.glDeleteShader(a);
+        GLES20.glDeleteShader(a2);
+        int[] iArr = new int[1];
+        GLES20.glGetProgramiv(glCreateProgram, 35714, iArr, 0);
+        if (iArr[0] != 0) {
+            return glCreateProgram;
+        }
+        String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
+        GLES20.glDeleteProgram(glCreateProgram);
+        fpb.c(f10.i("Unable to link program: ", glGetProgramInfoLog));
+        return 0;
+    }
+
+    public final void c(Surface surface) {
+        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
+        this.f = eglGetDisplay;
+        int[] iArr = new int[2];
+        if (eglGetDisplay != EGL14.EGL_NO_DISPLAY && EGL14.eglInitialize(eglGetDisplay, iArr, 0, iArr, 1)) {
+            EGLConfig[] eGLConfigArr = new EGLConfig[1];
+            int[] iArr2 = new int[1];
+            if (EGL14.eglChooseConfig(this.f, new int[]{12324, 8, 12323, 8, 12322, 8, 12321, 8, 12352, 4, 12610, 1, 12344}, 0, eGLConfigArr, 0, 1, iArr2, 0) && iArr2[0] != 0) {
+                EGLContext eglCreateContext = EGL14.eglCreateContext(this.f, eGLConfigArr[0], EGL14.EGL_NO_CONTEXT, new int[]{12440, 2, 12344}, 0);
+                this.g = eglCreateContext;
+                if (eglCreateContext != EGL14.EGL_NO_CONTEXT) {
+                    EGLSurface eglCreateWindowSurface = EGL14.eglCreateWindowSurface(this.f, eGLConfigArr[0], surface, new int[]{12344}, 0);
+                    this.h = eglCreateWindowSurface;
+                    if (eglCreateWindowSurface != EGL14.EGL_NO_SURFACE) {
+                        if (EGL14.eglMakeCurrent(this.f, eglCreateWindowSurface, eglCreateWindowSurface, this.g)) {
+                            return;
+                        }
+                        fpb.c("Unable to make EGL context current");
+                        return;
+                    }
+                    fpb.c("Unable to create EGL surface");
+                    return;
+                }
+                fpb.c("Unable to create EGL context");
+                return;
+            }
+            fpb.c("Unable to choose EGL config");
+            return;
+        }
+        fpb.c("Unable to initialize EGL");
+    }
+
+    public final void d() {
+        EGLDisplay eGLDisplay = this.f;
+        if (eGLDisplay != EGL14.EGL_NO_DISPLAY) {
+            EGLSurface eGLSurface = this.h;
+            EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.g);
+            int i = this.i;
+            if (i != 0) {
+                GLES20.glDeleteProgram(i);
+            }
+            int i2 = this.j;
+            if (i2 != 0) {
+                GLES20.glDeleteTextures(1, new int[]{i2}, 0);
+            }
+            EGLDisplay eGLDisplay2 = this.f;
+            EGLSurface eGLSurface2 = EGL14.EGL_NO_SURFACE;
+            EGL14.eglMakeCurrent(eGLDisplay2, eGLSurface2, eGLSurface2, EGL14.EGL_NO_CONTEXT);
+            EGLSurface eGLSurface3 = this.h;
+            if (eGLSurface3 != EGL14.EGL_NO_SURFACE) {
+                EGL14.eglDestroySurface(this.f, eGLSurface3);
+            }
+            EGLContext eGLContext = this.g;
+            if (eGLContext != EGL14.EGL_NO_CONTEXT) {
+                EGL14.eglDestroyContext(this.f, eGLContext);
+            }
+            EGL14.eglReleaseThread();
+        }
+        this.f = EGL14.EGL_NO_DISPLAY;
+        this.g = EGL14.EGL_NO_CONTEXT;
+        this.h = EGL14.EGL_NO_SURFACE;
+        this.i = 0;
+        this.j = 0;
+        Surface surface = this.l;
+        if (surface != null) {
+            surface.release();
+            this.l = null;
+        }
+        SurfaceTexture surfaceTexture = this.k;
+        if (surfaceTexture != null) {
+            surfaceTexture.release();
+            this.k = null;
+        }
+        this.e.quitSafely();
     }
 }

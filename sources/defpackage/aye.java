@@ -1,9 +1,14 @@
 package defpackage;
 
-import android.content.Context;
+import android.os.Parcel;
+import android.os.Parcelable;
 public abstract class aye {
-    public static ogd a(Context context) {
-        n4f.h(context);
-        return new ogd(context, new Object());
+    public static void a(Parcel parcel, Parcelable parcelable) {
+        if (parcelable != null) {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, 0);
+            return;
+        }
+        parcel.writeInt(0);
     }
 }

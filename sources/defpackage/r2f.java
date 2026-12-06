@@ -1,18 +1,21 @@
 package defpackage;
-public final class r2f {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
 
-    public r2f(f2f f2fVar) {
-        this.a = f2fVar.a;
-        this.b = f2fVar.b;
-        this.c = f2fVar.c;
-        this.d = f2fVar.d;
-        this.e = f2fVar.e;
-        this.f = f2fVar.f;
+import java.io.Serializable;
+public enum r2f {
+    VOID(Void.class, null),
+    INT(Integer.class, 0),
+    LONG(Long.class, 0L),
+    FLOAT(Float.class, Float.valueOf(0.0f)),
+    DOUBLE(Double.class, Double.valueOf(0.0d)),
+    BOOLEAN(Boolean.class, Boolean.FALSE),
+    STRING(String.class, ""),
+    BYTE_STRING(uve.class, uve.c),
+    ENUM(Integer.class, null),
+    MESSAGE(Object.class, null);
+    
+    public final Class a;
+
+    r2f(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

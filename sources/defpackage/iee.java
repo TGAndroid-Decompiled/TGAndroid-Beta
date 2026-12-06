@@ -1,9 +1,9 @@
 package defpackage;
-public enum iee implements z0f {
-    MODE_UNKNOWN(0),
-    MODE_ACCURATE(1),
-    MODE_FAST(2),
-    MODE_SELFIE(3);
+public enum iee implements d1f {
+    RESULT_UNKNOWN(0),
+    RESULT_SUCCESS(1),
+    RESULT_FAIL(2),
+    RESULT_SKIPPED(3);
     
     public final byte a;
 

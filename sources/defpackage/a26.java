@@ -1,3 +1,6 @@
 package defpackage;
-public final class a26 extends Exception {
+
+import android.view.KeyEvent;
+public interface a26 {
+    boolean i(KeyEvent keyEvent);
 }

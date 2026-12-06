@@ -1,40 +1,50 @@
 package defpackage;
-public abstract class wm6 {
-    public final int a;
-    public final int b;
 
-    public wm6(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+import android.media.LoudnessCodecController;
+import android.media.LoudnessCodecController$OnLoudnessCodecUpdateListener;
+import android.media.MediaCodec;
+import java.util.HashSet;
+import java.util.Iterator;
+public final class wm6 {
+    public final HashSet a = new HashSet();
+    public LoudnessCodecController b;
+
+    public final void a(MediaCodec mediaCodec) {
+        LoudnessCodecController loudnessCodecController = this.b;
+        if (loudnessCodecController != null && !loudnessCodecController.addMediaCodec(mediaCodec)) {
+            return;
+        }
+        u4f.p(this.a.add(mediaCodec));
     }
 
-    public abstract byte[] a();
-
-    public abstract byte[] b(int i, byte[] bArr);
-
-    public final String toString() {
-        char c;
-        int i = this.a;
-        byte[] bArr = new byte[i];
-        int i2 = this.b;
-        StringBuilder sb = new StringBuilder((i + 1) * i2);
-        for (int i3 = 0; i3 < i2; i3++) {
-            bArr = b(i3, bArr);
-            for (int i4 = 0; i4 < i; i4++) {
-                int i5 = bArr[i4] & 255;
-                if (i5 < 64) {
-                    c = '#';
-                } else if (i5 < 128) {
-                    c = '+';
-                } else if (i5 < 192) {
-                    c = '.';
-                } else {
-                    c = ' ';
-                }
-                sb.append(c);
-            }
-            sb.append('\n');
+    public final void b() {
+        this.a.clear();
+        LoudnessCodecController loudnessCodecController = this.b;
+        if (loudnessCodecController != null) {
+            loudnessCodecController.close();
         }
-        return sb.toString();
+    }
+
+    public final void c(MediaCodec mediaCodec) {
+        LoudnessCodecController loudnessCodecController;
+        if (this.a.remove(mediaCodec) && (loudnessCodecController = this.b) != null) {
+            loudnessCodecController.removeMediaCodec(mediaCodec);
+        }
+    }
+
+    public final void d(int i) {
+        LoudnessCodecController loudnessCodecController = this.b;
+        if (loudnessCodecController != null) {
+            loudnessCodecController.close();
+            this.b = null;
+        }
+        LoudnessCodecController create = LoudnessCodecController.create(i, tq3.a, (LoudnessCodecController$OnLoudnessCodecUpdateListener) new Object());
+        this.b = create;
+        Iterator it = this.a.iterator();
+        while (it.hasNext()) {
+            if (!create.addMediaCodec((MediaCodec) it.next())) {
+                it.remove();
+            }
+        }
     }
 }

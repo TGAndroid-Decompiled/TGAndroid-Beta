@@ -1,3 +1,3 @@
 package defpackage;
-public final class fo5 extends ho5 {
+public interface fo5 {
 }

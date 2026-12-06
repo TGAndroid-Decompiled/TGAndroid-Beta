@@ -1,29 +1,26 @@
 package defpackage;
-
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
 public final class d29 implements Runnable {
     public final byte a;
-    public final e b;
-    public final TL_wallet.card c;
+    public final g29 b;
+    public final int c;
 
-    public d29(e eVar, TL_wallet.card cardVar, byte b) {
+    public d29(g29 g29Var, int i, byte b) {
         this.a = b;
-        this.b = eVar;
-        this.c = cardVar;
+        this.b = g29Var;
+        this.c = i;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        TL_wallet.card cardVar = this.c;
-        e eVar = this.b;
+        int i = this.c;
+        g29 g29Var = this.b;
         switch (b) {
             case 0:
-                eVar.presentFragment(new x1d(eVar.getCurrentAccount(), cardVar.address));
+                g29Var.b.e(i, g29Var.d.i(i));
                 return;
             default:
-                eVar.presentFragment(new x1d(eVar.getCurrentAccount(), cardVar.address));
+                g29Var.b.e(i, g29Var.d.i(i));
                 return;
         }
     }

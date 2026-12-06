@@ -1,60 +1,107 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.concurrent.CopyOnWriteArrayList;
+import android.content.SharedPreferences;
+import java.lang.reflect.Array;
 import org.telegram.messenger.a;
-public final class ow9 implements Runnable {
-    public final byte a;
-    public final uw9 b;
+public abstract class ow9 {
+    public static final String[] a = {"round_video_switch_back_to_front_ms", "round_video_switch_front_to_back_ms"};
+    public static final int[][] b = (int[][]) Array.newInstance(Integer.TYPE, 2, 8);
+    public static final int[] c = new int[2];
+    public static final int[] d = new int[2];
+    public static boolean e;
 
-    public ow9(uw9 uw9Var, byte b) {
-        this.a = b;
-        this.b = uw9Var;
+    public static int a(int i) {
+        int i2 = c[i];
+        if (i2 == 0) {
+            if (i == 0) {
+                return 680;
+            }
+            return 630;
+        }
+        int i3 = 0;
+        for (int i4 = 0; i4 < i2; i4++) {
+            i3 += b[i][i4];
+        }
+        return Math.round(i3 / i2);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        uw9 uw9Var = this.b;
-        switch (b) {
-            case 0:
-                jy9 jy9Var = uw9Var.V;
-                if (jy9Var != null && uw9Var.X) {
-                    uw9Var.X = false;
-                    w01 w01Var = jy9Var.e;
-                    Objects.requireNonNull(w01Var);
-                    jy9Var.b.post(new f01(w01Var, (byte) 7));
-                    return;
-                } else if (!uw9Var.w && uw9Var.P != null && jy9Var == null) {
-                    uw9Var.V = new jy9(uw9Var.e, uw9Var.f, uw9Var.k(), new tw9(uw9Var));
-                    ky9 ky9Var = new ky9();
-                    uw9Var.W = ky9Var;
-                    rw9 rw9Var = uw9Var.Q;
-                    if (rw9Var != null) {
-                        CopyOnWriteArrayList copyOnWriteArrayList = ky9Var.a;
-                        if (!copyOnWriteArrayList.contains(rw9Var)) {
-                            copyOnWriteArrayList.add(rw9Var);
+    public static void b() {
+        int[] iArr = c;
+        if (!e) {
+            e = true;
+            SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
+            int i = 0;
+            while (true) {
+                String[] strArr = a;
+                if (i < 2) {
+                    String string = sharedPreferences.getString(strArr[i], null);
+                    if (string != null && !string.isEmpty()) {
+                        String[] split = string.split(",");
+                        for (int max = Math.max(0, split.length - 8); max < split.length; max++) {
+                            try {
+                                int max2 = Math.max(200, Math.min(2000, Integer.parseInt(split[max])));
+                                int[] iArr2 = b[i];
+                                int i2 = iArr[i];
+                                iArr[i] = i2 + 1;
+                                iArr2[i2] = max2;
+                            } catch (NumberFormatException unused) {
+                            }
                         }
+                        d[i] = iArr[i] % 8;
                     }
-                    uw9Var.V.l(uw9Var.W, null);
-                    jy9 jy9Var2 = uw9Var.V;
-                    float f = uw9Var.H;
-                    jy9Var2.getClass();
-                    jy9Var2.b.post(new vt(jy9Var2, f, (byte) 5));
-                    uw9Var.V.k(a.o());
-                    jy9 jy9Var3 = uw9Var.V;
-                    jy9Var3.getClass();
-                    jy9Var3.b.post(new yw9(jy9Var3, (byte) 3));
-                    return;
+                    i++;
                 } else {
                     return;
                 }
-            case 1:
-                uw9Var.C(true);
-                return;
-            default:
-                uw9Var.C(true);
-                return;
+            }
         }
+    }
+
+    public static void c(int i) {
+        int i2;
+        int i3 = c[i];
+        if (i3 == 8) {
+            i2 = d[i];
+        } else {
+            i2 = 0;
+        }
+        StringBuilder sb = new StringBuilder(i3 * 5);
+        for (int i4 = 0; i4 < i3; i4++) {
+            if (i4 > 0) {
+                sb.append(',');
+            }
+            sb.append(b[i][(i2 + i4) % 8]);
+        }
+        a.b.getSharedPreferences("mainconfig", 0).edit().putString(a[i], sb.toString()).apply();
+    }
+
+    public static synchronized int d(cw9 cw9Var, cw9 cw9Var2, int i) {
+        int i2;
+        int a2;
+        synchronized (ow9.class) {
+            b();
+            if (cw9Var != cw9Var2) {
+                if (cw9Var == cw9.b) {
+                    i2 = 0;
+                } else {
+                    i2 = 1;
+                }
+                int max = Math.max(200, Math.min(2000, i));
+                int[] iArr = b[i2];
+                int[] iArr2 = d;
+                iArr[iArr2[i2]] = max;
+                iArr2[i2] = (iArr2[i2] + 1) % 8;
+                int[] iArr3 = c;
+                int i3 = iArr3[i2];
+                if (i3 < 8) {
+                    iArr3[i2] = i3 + 1;
+                }
+                c(i2);
+                a2 = a(i2);
+            } else {
+                throw new IllegalArgumentException("Camera switch direction must change");
+            }
+        }
+        return a2;
     }
 }

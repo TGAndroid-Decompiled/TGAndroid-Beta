@@ -1,15 +1,9 @@
 package defpackage;
+public final class o25 {
+    public boolean a;
+    public final t25 b;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public interface o25 {
-    int a();
-
-    void d(float f, float f2, int i, Canvas canvas, RectF rectF);
-
-    int f();
-
-    int g();
-
-    boolean h();
+    public o25(t25 t25Var) {
+        this.b = t25Var;
+    }
 }

@@ -1,24 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public final class qba extends View {
-    public final TL_stars.StarGift a;
-    public final float b;
+import java.util.concurrent.atomic.AtomicReferenceArray;
+public final class qba extends k6a {
+    public final AtomicReferenceArray g;
 
-    public qba(Context context, TL_stars.StarGift starGift, float f) {
-        super(context);
-        this.a = starGift;
-        this.b = f;
+    public qba(long j, qba qbaVar, int i) {
+        super(j, qbaVar, i);
+        this.g = new AtomicReferenceArray(pba.f);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        if (this.a == null) {
-            super.onMeasure(i, i2);
-        } else {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (View.MeasureSpec.getSize(i) * this.b), 1073741824), i2);
-        }
+    public final int g() {
+        return pba.f;
+    }
+
+    @Override
+    public final void h(int i, oz2 oz2Var) {
+        this.g.set(i, pba.e);
+        i();
+    }
+
+    public final String toString() {
+        return "SemaphoreSegment[id=" + this.d + ", hashCode=" + hashCode() + ']';
     }
 }

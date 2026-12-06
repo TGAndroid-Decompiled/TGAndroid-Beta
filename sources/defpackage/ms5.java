@@ -1,28 +1,56 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class ms5 extends n3 implements Serializable {
-    public final Object b;
-    public final Object c;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public final class ms5 implements lc6 {
+    public static final ms5 b = new ms5(null);
+    public static final v66 c = new v66(ms5.class, (byte) 0);
+    public final Object a;
 
-    public ms5(Object obj, Object obj2) {
-        super((byte) 0, false);
-        this.b = obj;
-        this.c = obj2;
+    public ms5(Object obj) {
+        this.a = obj;
     }
 
     @Override
-    public final Object getKey() {
-        return this.b;
+    public final void b(Runnable runnable, Executor executor) {
+        try {
+            executor.execute(runnable);
+        } catch (Exception e) {
+            Logger a = c.a();
+            Level level = Level.SEVERE;
+            a.log(level, "RuntimeException while executing runnable " + runnable + " with executor " + executor, (Throwable) e);
+        }
     }
 
     @Override
-    public final Object getValue() {
-        return this.c;
+    public final boolean cancel(boolean z) {
+        return false;
     }
 
     @Override
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException();
+    public final Object get(long j, TimeUnit timeUnit) {
+        timeUnit.getClass();
+        return this.a;
+    }
+
+    @Override
+    public final boolean isCancelled() {
+        return false;
+    }
+
+    @Override
+    public final boolean isDone() {
+        return true;
+    }
+
+    public final String toString() {
+        return super.toString() + "[status=SUCCESS, result=[" + this.a + "]]";
+    }
+
+    @Override
+    public final Object get() {
+        return this.a;
     }
 }

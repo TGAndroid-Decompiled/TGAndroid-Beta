@@ -1,22 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-public final class c8b extends td9 {
-    public int f3;
-    public final c9b g3;
+import java.nio.ByteBuffer;
+public final class c8b extends nj2 {
+    public static final xu4 h;
+    public static final xu4 n;
+    public long[] f;
 
-    public c8b(c9b c9bVar, Context context) {
-        super(context, null);
-        this.g3 = c9bVar;
+    static {
+        ya4 ya4Var = new ya4(c8b.class, "StaticChunkOffsetBox.java");
+        h = ya4Var.e(ya4Var.d("getChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "", "", "[J"));
+        n = ya4Var.e(ya4Var.d("setChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "[J", "chunkOffsets", "void"));
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        h8b h8bVar;
-        super.onMeasure(i, i2);
-        if (this.f3 != getMeasuredHeight() && (h8bVar = this.g3.X) != null) {
-            h8bVar.f();
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = z3e.a(pye.g(byteBuffer));
+        this.f = new long[a];
+        for (int i = 0; i < a; i++) {
+            this.f[i] = pye.g(byteBuffer);
         }
-        this.f3 = getMeasuredHeight();
+    }
+
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.f.length);
+        for (long j : this.f) {
+            byteBuffer.putInt((int) j);
+        }
+    }
+
+    @Override
+    public final long getContentSize() {
+        return (this.f.length << 2) + 8;
     }
 }

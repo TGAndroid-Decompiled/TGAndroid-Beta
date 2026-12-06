@@ -1,66 +1,257 @@
 package defpackage;
 
+import android.app.Activity;
+import android.content.Context;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class ai1 implements akc {
-    public final xi1 a;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+public final class ai1 extends FrameLayout {
+    public int E;
+    public final yh1 F;
+    public final ce9 G;
+    public boolean H;
+    public final LinearLayout I;
+    public final TLRPC.Chat J;
+    public String K;
+    public String L;
+    public byte M;
+    public byte N;
+    public int O;
+    public int P;
+    public final long a;
     public final int b;
-    public final View c;
+    public final l9b c;
+    public TL_stories.TL_premium_boostsStatus d;
+    public final nvb e;
+    public ScrollSlidingTextTabStrip f;
+    public final ArrayList h;
+    public final ArrayList n;
+    public boolean r;
+    public int s;
+    public boolean w;
+    public int x;
+    public final ArrayList y;
 
-    public ai1(xi1 xi1Var, int i, View view) {
-        this.a = xi1Var;
+    public ai1(l9b l9bVar, long j, nvb nvbVar) {
+        super(l9bVar.getParentActivity());
+        int i = uic.t0;
         this.b = i;
-        this.c = view;
+        this.h = new ArrayList();
+        this.n = new ArrayList();
+        this.y = new ArrayList();
+        this.E = 0;
+        yh1 yh1Var = new yh1(this);
+        this.F = yh1Var;
+        this.K = "";
+        this.L = "";
+        this.M = (byte) 5;
+        this.N = (byte) 5;
+        this.c = l9bVar;
+        Activity parentActivity = l9bVar.getParentActivity();
+        this.e = nvbVar;
+        this.a = j;
+        this.J = qh7.s1(i).M0(Long.valueOf(-j));
+        ce9 ce9Var = new ce9(parentActivity, null);
+        this.G = ce9Var;
+        ce9Var.setSections(true);
+        ce9Var.setCaptureSectionsDecoratorAllowed(true);
+        ce9Var.setLayoutManager(new l96());
+        ee3 ee3Var = new ee3();
+        ee3Var.m = false;
+        ee3Var.C = false;
+        ce9Var.setItemAnimator(ee3Var);
+        ce9Var.setClipToPadding(false);
+        ce9Var.setOnItemClickListener(new wh1(this, parentActivity, j, nvbVar, l9bVar));
+        addView(ce9Var);
+        qh7.s1(i).G0().a(j, new og2(this, (byte) 14));
+        ce9Var.setAdapter(yh1Var);
+        d(false);
+        Context context = getContext();
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.I = linearLayout;
+        linearLayout.setOrientation(1);
+        ?? imageView = new ImageView(context);
+        imageView.setAutoRepeat(true);
+        imageView.f(2131624226, 120, 120, null);
+        imageView.d();
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 20.0f);
+        textView.setTypeface(ul.o());
+        int i2 = svb.Dj;
+        qwb.X(textView, i2, null);
+        textView.setTag(Integer.valueOf(i2));
+        textView.setText(fg6.M0(2131748521, null));
+        textView.setGravity(1);
+        TextView textView2 = new TextView(context);
+        textView2.setTextSize(1, 15.0f);
+        int i3 = svb.Ej;
+        qwb.X(textView2, i3, null);
+        textView2.setTag(Integer.valueOf(i3));
+        textView2.setText(fg6.M0(2131748520, null));
+        textView2.setGravity(1);
+        this.I.addView((View) imageView, n0f.t(120, 120, 1, 0, 0, 0, 20));
+        this.I.addView(textView, n0f.t(-2, -2, 1, 0, 0, 0, 10));
+        this.I.addView(textView2, n0f.r(-2, -2, 1));
+        addView(this.I, n0f.d(240, -2.0f, 17, 0.0f, 0.0f, 0.0f, 30.0f));
+        this.I.setAlpha(0.0f);
+        this.I.animate().alpha(1.0f).setDuration(200L).setStartDelay(500L).start();
+        x4b.v(i, false).s();
     }
 
-    @Override
-    public final void a(Object obj, Object obj2, Object obj3) {
-        boolean z;
-        Long l = (Long) obj;
-        Integer num = (Integer) obj2;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
-        xi1 xi1Var = this.a;
-        int i = xi1Var.V;
-        int i2 = this.b;
-        if (i2 == i) {
-            xi1Var.n = l.longValue();
-            xi1Var.h1(true);
-        } else if (i2 == xi1Var.d0) {
-            xi1Var.x = l.longValue();
-            xi1Var.i1();
-        } else if (i2 == xi1Var.g0) {
-            if (l.longValue() == 0) {
-                xi1Var.E = null;
-            } else if (tL_starGiftUnique != null) {
-                TLRPC.TL_emojiStatusCollectible p0 = kh7.p0(tL_starGiftUnique);
-                if (num != null) {
-                    p0.flags |= 1;
-                    p0.until = num.intValue();
-                }
-                xi1Var.E = p0;
-                xi1Var.s = -1;
-                xi1Var.x = 0L;
-            } else {
-                TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-                tL_emojiStatus.document_id = l.longValue();
-                if (num != null) {
-                    tL_emojiStatus.flags |= 1;
-                    tL_emojiStatus.until = num.intValue();
-                }
-                xi1Var.E = tL_emojiStatus;
-            }
-            xi1Var.i1();
+    public final void a(CountDownLatch countDownLatch, xh1 xh1Var) {
+        TL_stories.TL_premium_getBoostsList tL_premium_getBoostsList = new TL_stories.TL_premium_getBoostsList();
+        tL_premium_getBoostsList.limit = this.N;
+        tL_premium_getBoostsList.offset = this.K;
+        int i = this.b;
+        tL_premium_getBoostsList.peer = qh7.s1(i).j1(this.a);
+        ConnectionsManager.getInstance(i).sendRequest(tL_premium_getBoostsList, new io0(this, countDownLatch, xh1Var, (byte) 13), 2);
+    }
+
+    public final void b(CountDownLatch countDownLatch, xh1 xh1Var) {
+        TL_stories.TL_premium_getBoostsList tL_premium_getBoostsList = new TL_stories.TL_premium_getBoostsList();
+        tL_premium_getBoostsList.limit = this.M;
+        tL_premium_getBoostsList.gifts = true;
+        tL_premium_getBoostsList.offset = this.L;
+        int i = this.b;
+        tL_premium_getBoostsList.peer = qh7.s1(i).j1(this.a);
+        ConnectionsManager.getInstance(i).sendRequest(tL_premium_getBoostsList, new io0(this, countDownLatch, xh1Var, (byte) 12), 2);
+    }
+
+    public final void c(Boolean bool) {
+        if (this.H) {
+            return;
         }
-        xi1Var.e1(true);
-        li1 li1Var = (li1) this.c;
-        long longValue = l.longValue();
-        if (tL_starGiftUnique != null) {
-            z = true;
+        this.H = true;
+        if (bool == null) {
+            Utilities.e.b(new xh1(this, (byte) 0));
+        } else if (bool.booleanValue()) {
+            b(null, new xh1(this, (byte) 1));
         } else {
-            z = false;
+            a(null, new xh1(this, (byte) 2));
         }
-        li1Var.c(longValue, z, true);
-        xi1Var.g1(true);
+    }
+
+    public final void d(boolean z) {
+        boolean z2;
+        int i;
+        int i2;
+        boolean z3;
+        boolean z4;
+        ArrayList arrayList = new ArrayList(this.y);
+        this.y.clear();
+        if (this.d != null) {
+            this.y.add(new ma(4, false));
+            this.y.add(new zh1(1, fg6.M0(2131744494, null)));
+            this.y.add(new ma(0, false));
+            this.y.add(new ma(2, false));
+            if (this.d.prepaid_giveaways.size() > 0) {
+                this.y.add(new zh1(12, fg6.M0(2131753310, null)));
+                for (int i3 = 0; i3 < this.d.prepaid_giveaways.size(); i3++) {
+                    TL_stories.PrepaidGiveaway prepaidGiveaway = this.d.prepaid_giveaways.get(i3);
+                    ArrayList arrayList2 = this.y;
+                    if (i3 == this.d.prepaid_giveaways.size() - 1) {
+                        z4 = true;
+                    } else {
+                        z4 = false;
+                    }
+                    ?? maVar = new ma(11, true);
+                    maVar.e = prepaidGiveaway;
+                    maVar.f = z4;
+                    arrayList2.add(maVar);
+                }
+                this.y.add(new zh1(6, fg6.M0(2131753272, null)));
+            }
+            this.y.add(new zh1(13, fg6.M0(2131753592, null)));
+            int i4 = 2131753590;
+            if (this.E == 0) {
+                if (this.h.isEmpty()) {
+                    this.y.add(new ma(8, false));
+                    this.y.add(new ma(2, false));
+                } else {
+                    for (int i5 = 0; i5 < this.h.size(); i5++) {
+                        ArrayList arrayList3 = this.y;
+                        TL_stories.Boost boost = (TL_stories.Boost) this.h.get(i5);
+                        if (i5 == this.h.size() - 1 && !this.r) {
+                            z3 = true;
+                        } else {
+                            z3 = false;
+                        }
+                        arrayList3.add(new zh1(boost, z3, this.E));
+                    }
+                    boolean z5 = this.r;
+                    ArrayList arrayList4 = this.y;
+                    if (z5) {
+                        arrayList4.add(new ma(9, true));
+                    } else {
+                        arrayList4.add(new ma(7, false));
+                    }
+                    ArrayList arrayList5 = this.y;
+                    if (se2.V(this.J)) {
+                        i4 = 2131753591;
+                    }
+                    arrayList5.add(new zh1(6, fg6.M0(i4, null)));
+                }
+            } else if (this.n.isEmpty()) {
+                this.y.add(new ma(8, false));
+                this.y.add(new ma(2, false));
+            } else {
+                for (int i6 = 0; i6 < this.n.size(); i6++) {
+                    ArrayList arrayList6 = this.y;
+                    TL_stories.Boost boost2 = (TL_stories.Boost) this.n.get(i6);
+                    if (i6 == this.n.size() - 1 && !this.w) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    arrayList6.add(new zh1(boost2, z2, this.E));
+                }
+                boolean z6 = this.w;
+                ArrayList arrayList7 = this.y;
+                if (z6) {
+                    arrayList7.add(new ma(9, true));
+                } else {
+                    arrayList7.add(new ma(7, false));
+                }
+                ArrayList arrayList8 = this.y;
+                if (se2.V(this.J)) {
+                    i4 = 2131753591;
+                }
+                arrayList8.add(new zh1(6, fg6.M0(i4, null)));
+            }
+            this.y.add(new zh1(1, fg6.M0(2131748658, null)));
+            this.y.add(new zh1(3, this.d.boost_url));
+            if (qh7.s1(this.b).n4.Z1.f && se2.N(this.J)) {
+                ArrayList arrayList9 = this.y;
+                if (se2.V(this.J)) {
+                    i = 2131753255;
+                } else {
+                    i = 2131753254;
+                }
+                arrayList9.add(new zh1(6, fg6.M0(i, null)));
+                this.y.add(new ma(10, true));
+                ArrayList arrayList10 = this.y;
+                if (se2.V(this.J)) {
+                    i2 = 2131753489;
+                } else {
+                    i2 = 2131753488;
+                }
+                arrayList10.add(new zh1(6, fg6.M0(i2, null)));
+            }
+        }
+        yh1 yh1Var = this.F;
+        if (z) {
+            yh1Var.E(arrayList, this.y);
+        } else {
+            yh1Var.f();
+        }
     }
 }

@@ -1,50 +1,47 @@
 package defpackage;
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpSender;
-import org.webrtc.TimestampAligner;
-public final class e50 implements kc6, kv2, NativeLifecycleLock.NativePointerCallable {
-    public final byte a;
-    public final long b;
+import android.media.AudioTrack;
+public final class e50 {
+    public final d50 a;
+    public final int b;
+    public final v35 c;
+    public byte d;
+    public long e;
+    public int f;
+    public long g;
+    public long h;
+    public long i;
 
-    public e50(byte b, long j) {
-        this.a = b;
-        this.b = j;
+    public e50(AudioTrack audioTrack, v35 v35Var) {
+        this.a = new d50(audioTrack);
+        this.b = audioTrack.getSampleRate();
+        this.c = v35Var;
+        a(0);
     }
 
-    @Override
-    public final void accept(Object obj) {
-        ((bn8) obj).d(this.b);
-    }
-
-    @Override
-    public final Object call(long j) {
-        Boolean lambda$setTrack$0;
-        Long lambda$translateTimestamp$0;
-        switch (this.a) {
-            case 2:
-                return MediaStream.m(this.b, j);
-            case 3:
-                return MediaStream.f(this.b, j);
-            case 4:
-                return MediaStream.k(this.b, j);
-            case 5:
-                lambda$setTrack$0 = RtpSender.lambda$setTrack$0(this.b, j);
-                return lambda$setTrack$0;
-            default:
-                lambda$translateTimestamp$0 = TimestampAligner.lambda$translateTimestamp$0(this.b, j);
-                return lambda$translateTimestamp$0;
+    public final void a(int i) {
+        this.d = i;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2 && i != 3) {
+                    if (i == 4) {
+                        this.f = 500000;
+                        return;
+                    } else {
+                        fpb.b();
+                        return;
+                    }
+                }
+                this.f = 10000000;
+                return;
+            }
+            this.f = 10000;
+            return;
         }
-    }
-
-    @Override
-    public final void invoke(Object obj) {
-        s40 s40Var;
-        gc3 gc3Var = (gc3) obj;
-        ic3 ic3Var = gc3Var.a;
-        if (gc3Var == ic3Var.j && (s40Var = ic3Var.n) != null) {
-            s40Var.m(this.b);
-        }
+        this.g = 0L;
+        this.h = -1L;
+        this.i = -9223372036854775807L;
+        this.e = System.nanoTime() / 1000;
+        this.f = 10000;
     }
 }

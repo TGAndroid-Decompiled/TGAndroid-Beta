@@ -1,17 +1,12 @@
 package defpackage;
-public final class vte implements gx7 {
-    public static final vte a = new Object();
-
-    static {
-        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
+public final class vte extends hde {
+    public final void c(ove oveVar) {
+        b();
+        hue.q((hue) this.b, (hwe) oveVar.a());
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void d(x3f x3fVar) {
+        b();
+        hue.s((hue) this.b, (f4f) x3fVar.a());
     }
 }

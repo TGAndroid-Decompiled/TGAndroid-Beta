@@ -1,71 +1,202 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Set;
-public final class pp6 {
-    public static final Set e = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("a", "abbr", "acronym", "b", "bdo", "big", "br", "button", "cite", "code", "dfn", "em", "i", "img", "input", "kbd", "label", "map", "object", "q", "samp", "script", "select", "small", "span", "strong", "sub", "sup", "textarea", "time", "tt", "var")));
-    public static final Set f = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("area", "base", "br", "col", "embed", "hr", "img", "input", "keygen", "link", "meta", "param", "source", "track", "wbr")));
-    public static final Set g = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("address", "article", "aside", "blockquote", "canvas", "dd", "div", "dl", "dt", "fieldset", "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hgroup", "hr", "li", "main", "nav", "noscript", "ol", "output", "p", "pre", "section", "table", "tfoot", "ul", "video")));
-    public final ArrayList a = new ArrayList(0);
-    public km5 b = new km5("", 0, Collections.EMPTY_MAP, null);
-    public boolean c;
-    public boolean d;
+import org.telegram.tgnet.tl.TL_iv;
+public final class pp6 extends vyd {
+    public int a;
+    public final TL_iv.PageBlock b;
+    public TL_iv.textConcat c = new TL_iv.textConcat();
 
-    public pp6(lif lifVar, gl2 gl2Var) {
+    public pp6(TL_iv.PageBlock pageBlock) {
+        this.b = pageBlock;
     }
 
-    public static Map a(j1c j1cVar) {
-        boolean z;
-        fz fzVar = j1cVar.m;
-        int i = fzVar.a;
-        if (i > 0) {
-            HashMap hashMap = new HashMap(i);
-            int i2 = 0;
-            while (true) {
-                if (i2 < fzVar.a) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (z) {
-                    String str = fzVar.c[i2];
-                    String str2 = fzVar.b[i2];
-                    if (str == null) {
-                        str = "";
-                    }
-                    ?? obj = new Object();
-                    if (str2 != null) {
-                        obj.a = str2.trim();
-                        if (str2.length() != 0) {
-                            obj.b = str;
-                            obj.c = fzVar;
-                            i2++;
-                            hashMap.put(obj.a.toLowerCase(Locale.US), obj.b);
-                        } else {
-                            zf6.i("String must not be empty");
-                            return null;
-                        }
-                    } else {
-                        zf6.i("Object must not be null");
-                        return null;
-                    }
-                } else {
-                    return DesugarCollections.unmodifiableMap(hashMap);
-                }
-            }
-        } else {
-            return Collections.EMPTY_MAP;
+    public static TL_iv.RichText x(TL_iv.textConcat textconcat) {
+        if (textconcat.texts.isEmpty()) {
+            return new TL_iv.textEmpty();
+        }
+        if (textconcat.texts.size() == 1) {
+            return textconcat.texts.get(0);
+        }
+        return textconcat;
+    }
+
+    @Override
+    public final void a(nl0 nl0Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(nl0Var);
+        } finally {
+            this.a--;
         }
     }
 
-    public final void b(java.lang.Appendable r17, java.lang.String r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pp6.b(java.lang.Appendable, java.lang.String):void");
+    @Override
+    public final void b(k21 k21Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(k21Var);
+        } finally {
+            this.a--;
+        }
+    }
+
+    @Override
+    public final void c(sl2 sl2Var) {
+        TL_iv.textFixed textfixed = new TL_iv.textFixed();
+        textfixed.text = sp6.l(sl2Var.h);
+        w(textfixed);
+    }
+
+    @Override
+    public final void d(j73 j73Var) {
+        if (j73Var instanceof nkb) {
+            TL_iv.textStrike textstrike = new TL_iv.textStrike();
+            textstrike.text = y(j73Var);
+            w(textstrike);
+        } else if (j73Var instanceof jz5) {
+            w(sp6.h(((jz5) j73Var).g));
+        } else {
+            v(j73Var);
+        }
+    }
+
+    @Override
+    public final void e(x44 x44Var) {
+        TL_iv.textItalic textitalic = new TL_iv.textItalic();
+        textitalic.text = y(x44Var);
+        w(textitalic);
+    }
+
+    @Override
+    public final void i(nq5 nq5Var) {
+        w(y(nq5Var));
+    }
+
+    @Override
+    public final void k(qb6 qb6Var) {
+        if (qb6Var instanceof gz5) {
+            if (!this.c.texts.isEmpty()) {
+                w(sp6.l("\n"));
+            }
+            w(sp6.h(((gz5) qb6Var).g));
+            w(sp6.l("\n"));
+            return;
+        }
+        v(qb6Var);
+    }
+
+    @Override
+    public final void l(xb6 xb6Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(xb6Var);
+        } finally {
+            this.a--;
+        }
+    }
+
+    @Override
+    public final void m(q08 q08Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(q08Var);
+        } finally {
+            this.a--;
+        }
+    }
+
+    @Override
+    public final void n(n48 n48Var) {
+        if (!this.c.texts.isEmpty()) {
+            w(sp6.l("\n\n"));
+        }
+        v(n48Var);
+    }
+
+    @Override
+    public final void o(isb isbVar) {
+        w(sp6.l(isbVar.g));
+    }
+
+    @Override
+    public final void q(sl2 sl2Var) {
+        w(sp6.l(sl2Var.h));
+    }
+
+    @Override
+    public final void r(x44 x44Var) {
+        w(sp6.l("\n"));
+    }
+
+    @Override
+    public final void s(nq5 nq5Var) {
+        String str = nq5Var.h;
+        if (str == null) {
+            str = "";
+        }
+        String trim = str.trim();
+        if (trim.startsWith("mailto:")) {
+            TL_iv.RichText textemail = new TL_iv.textEmail();
+            textemail.text = y(nq5Var);
+            textemail.email = trim.substring(7);
+            w(textemail);
+        } else if (trim.startsWith("tel:")) {
+            TL_iv.textPhone textphone = new TL_iv.textPhone();
+            textphone.text = y(nq5Var);
+            textphone.phone = trim.substring(4);
+            w(textphone);
+        } else {
+            TL_iv.RichText texturl = new TL_iv.textUrl();
+            texturl.text = y(nq5Var);
+            texturl.url = trim;
+            w(texturl);
+        }
+    }
+
+    @Override
+    public final void t(x44 x44Var) {
+        String str;
+        if (this.b instanceof TL_iv.pageBlockBlockquote) {
+            str = "\n";
+        } else {
+            str = " ";
+        }
+        w(sp6.l(str));
+    }
+
+    @Override
+    public final void u(x44 x44Var) {
+        TL_iv.textBold textbold = new TL_iv.textBold();
+        textbold.text = y(x44Var);
+        w(textbold);
+    }
+
+    public final void w(TL_iv.RichText richText) {
+        this.c.texts.add(richText);
+    }
+
+    public final TL_iv.RichText y(pn6 pn6Var) {
+        TL_iv.textConcat textconcat = this.c;
+        this.c = new TL_iv.textConcat();
+        v(pn6Var);
+        TL_iv.RichText x = x(this.c);
+        this.c = textconcat;
+        return x;
     }
 }

@@ -1,18 +1,17 @@
 package defpackage;
+public final class bye implements nx7 {
+    public static final bye a = new Object();
 
-import java.util.ArrayList;
-public abstract class bye {
-    public static final Object a(Object obj, Object obj2) {
+    static {
+        pvb.y(pvb.p(kvd.class, new ftd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            return obj2;
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
         }
-        if (obj instanceof ArrayList) {
-            ((ArrayList) obj).add(obj2);
-            return obj;
-        }
-        ArrayList arrayList = new ArrayList(4);
-        arrayList.add(obj);
-        arrayList.add(obj2);
-        return arrayList;
+        throw new ClassCastException();
     }
 }

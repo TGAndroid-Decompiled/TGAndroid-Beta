@@ -1,99 +1,67 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.Html;
-import java.util.ArrayDeque;
-import org.xml.sax.Attributes;
-import org.xml.sax.ContentHandler;
-import org.xml.sax.Locator;
-import org.xml.sax.XMLReader;
-public final class cz2 implements Html.TagHandler, ContentHandler {
-    public ContentHandler a;
-    public Editable b;
-    public final ArrayDeque c = new ArrayDeque();
+import sun.misc.Unsafe;
+public abstract class cz2 extends tg0 {
+    private final oz2 _context;
+    private transient bz2 intercepted;
 
-    public cz2(gl2 gl2Var) {
+    public cz2(defpackage.bz2 r2) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cz2.<init>(bz2):void");
     }
 
-    public static String a(String str, Attributes attributes) {
-        int length = attributes.getLength();
-        for (int i = 0; i < length; i++) {
-            if (str.equals(attributes.getLocalName(i))) {
-                return attributes.getValue(i);
+    @Override
+    public oz2 getContext() {
+        oz2 oz2Var = this._context;
+        oz2Var.getClass();
+        return oz2Var;
+    }
+
+    public final bz2 intercepted() {
+        bz2 bz2Var;
+        bz2 bz2Var2 = this.intercepted;
+        if (bz2Var2 == null) {
+            rz2 rz2Var = (rz2) getContext().get(ll2.b);
+            if (rz2Var != null) {
+                bz2Var = new fr3(rz2Var, this);
+            } else {
+                bz2Var = this;
+            }
+            this.intercepted = bz2Var;
+            return bz2Var;
+        }
+        return bz2Var2;
+    }
+
+    @Override
+    public void releaseIntercepted() {
+        Unsafe unsafe;
+        long j;
+        bc1 bc1Var;
+        bz2 bz2Var = this.intercepted;
+        if (bz2Var != null && bz2Var != this) {
+            mz2 mz2Var = getContext().get(ll2.b);
+            mz2Var.getClass();
+            rz2 rz2Var = (rz2) mz2Var;
+            fr3 fr3Var = (fr3) bz2Var;
+            do {
+                unsafe = wx.a;
+                j = fr3.n;
+            } while (unsafe.getObjectVolatile(fr3Var, j) == nfc.b);
+            Object objectVolatile = unsafe.getObjectVolatile(fr3Var, j);
+            if (objectVolatile instanceof bc1) {
+                bc1Var = (bc1) objectVolatile;
+            } else {
+                bc1Var = null;
+            }
+            if (bc1Var != null) {
+                bc1Var.n();
             }
         }
-        return null;
+        this.intercepted = sr2.b;
     }
 
-    @Override
-    public final void characters(char[] cArr, int i, int i2) {
-        this.a.characters(cArr, i, i2);
-    }
-
-    @Override
-    public final void endDocument() {
-        this.a.endDocument();
-    }
-
-    @Override
-    public final void endElement(String str, String str2, String str3) {
-        if (!((Boolean) this.c.removeLast()).booleanValue()) {
-            this.a.endElement(str, str2, str3);
-        }
-        gl2.Y1(false, str2, this.b, null);
-    }
-
-    @Override
-    public final void endPrefixMapping(String str) {
-        this.a.endPrefixMapping(str);
-    }
-
-    @Override
-    public final void handleTag(boolean z, String str, Editable editable, XMLReader xMLReader) {
-        if (this.a == null) {
-            this.b = editable;
-            this.a = xMLReader.getContentHandler();
-            xMLReader.setContentHandler(this);
-            this.c.addLast(Boolean.FALSE);
-        }
-    }
-
-    @Override
-    public final void ignorableWhitespace(char[] cArr, int i, int i2) {
-        this.a.ignorableWhitespace(cArr, i, i2);
-    }
-
-    @Override
-    public final void processingInstruction(String str, String str2) {
-        this.a.processingInstruction(str, str2);
-    }
-
-    @Override
-    public final void setDocumentLocator(Locator locator) {
-        this.a.setDocumentLocator(locator);
-    }
-
-    @Override
-    public final void skippedEntity(String str) {
-        this.a.skippedEntity(str);
-    }
-
-    @Override
-    public final void startDocument() {
-        this.a.startDocument();
-    }
-
-    @Override
-    public final void startElement(String str, String str2, String str3, Attributes attributes) {
-        boolean Y1 = gl2.Y1(true, str2, this.b, attributes);
-        this.c.addLast(Boolean.valueOf(Y1));
-        if (!Y1) {
-            this.a.startElement(str, str2, str3, attributes);
-        }
-    }
-
-    @Override
-    public final void startPrefixMapping(String str, String str2) {
-        this.a.startPrefixMapping(str, str2);
+    public cz2(bz2 bz2Var, oz2 oz2Var) {
+        super(bz2Var);
+        this._context = oz2Var;
     }
 }

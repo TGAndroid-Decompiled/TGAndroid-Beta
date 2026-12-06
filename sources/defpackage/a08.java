@@ -1,61 +1,57 @@
 package defpackage;
 
-import java.util.Calendar;
-import java.util.Locale;
-public final class a08 {
-    public int a;
-    public int b;
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class a08 implements TextWatcher {
+    public final b08 a;
 
-    public a08(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public a08(b08 b08Var) {
+        this.a = b08Var;
     }
 
-    public static String a(int i) {
-        String str;
-        String str2;
-        int i2 = i % 60;
-        Calendar calendar = Calendar.getInstance();
-        calendar.set(0, 0, 0, ((i - i2) / 60) % 24, i2);
-        ag6 D0 = ag6.D0();
-        if (D0.c == null) {
-            synchronized (D0) {
-                if (D0.c == null) {
-                    Locale locale = D0.y;
-                    if (locale == null) {
-                        locale = Locale.getDefault();
-                    }
-                    String language = locale.getLanguage();
-                    if (language == null) {
-                        language = "en";
-                    }
-                    String lowerCase = language.toLowerCase();
-                    if (!lowerCase.toLowerCase().equals("ar") && !lowerCase.toLowerCase().equals("ko")) {
-                        locale = Locale.US;
-                    }
-                    boolean z = ag6.c0;
-                    if (z) {
-                        str = "HH:mm";
-                    } else {
-                        str = "h:mm a";
-                    }
-                    if (z) {
-                        str2 = "HH:mm";
-                    } else {
-                        str2 = "h:mm a";
-                    }
-                    D0.c = ag6.k(str, str2, locale);
-                }
-            }
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        String obj;
+        boolean z;
+        ck i;
+        long j;
+        if (editable == null) {
+            obj = "";
+        } else {
+            obj = editable.toString();
         }
-        String format = D0.c.format(calendar.getTime());
-        if (i > 1440) {
-            return ag6.a0(null, null, 2131752721, format);
+        int indexOf = obj.indexOf(46);
+        if (indexOf >= 0 && (obj.length() - indexOf) - 1 > 2) {
+            editable.delete(indexOf + 3, obj.length());
+            return;
         }
-        return format;
+        if (!obj.isEmpty() && !".".equals(obj)) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (z) {
+            i = null;
+        } else {
+            i = ck.i(obj, dk.b);
+        }
+        if (!z && i == null) {
+            editable.delete(obj.length() - 1, obj.length());
+            return;
+        }
+        if (z) {
+            j = 0;
+        } else {
+            j = i.b;
+        }
+        this.a.z0(j);
     }
 
-    public final String toString() {
-        return a(this.a) + " - " + a(this.b);
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -14,7 +14,7 @@ public class ContextUtils {
         if (context != null) {
             applicationContext = context;
         } else {
-            zf6.i("Application context cannot be null for ContextUtils.initialize.");
+            eg6.i("Application context cannot be null for ContextUtils.initialize.");
         }
     }
 }

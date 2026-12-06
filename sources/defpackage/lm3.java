@@ -1,64 +1,69 @@
 package defpackage;
 
-import android.app.Activity;
-import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public abstract class lm3 extends ahc {
-    public final int Q;
-    public final int R;
-    public final ArrayList S;
-    public final ArrayList T;
-    public final ArrayList U;
-    public final ArrayList V;
-    public boolean W;
-    public boolean X;
-    public final ArrayList Y;
-    public boolean Z;
-    public boolean a0;
-    public boolean b0;
-    public int c0;
-    public int d0;
-    public String e0;
-    public final bf3 f0;
+public final class lm3 implements RequestDelegate {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final boolean d;
+    public final Object e;
 
-    public lm3(td9 td9Var, Activity activity, int i, int i2) {
-        super(td9Var, activity, i, 0, false, null, null);
-        this.S = new ArrayList();
-        this.T = new ArrayList();
-        this.U = new ArrayList();
-        this.V = new ArrayList();
-        this.Y = new ArrayList();
-        b4a b4aVar = (b4a) this;
-        this.f0 = new bf3(b4aVar, (byte) 12);
-        this.w = new ba2(b4aVar, (byte) 20);
-        this.Q = i;
-        this.R = i2;
-        O(false);
+    public lm3(int i, String str, VoIPService voIPService, boolean z) {
+        this.a = (byte) 4;
+        this.e = voIPService;
+        this.b = i;
+        this.d = z;
+        this.c = str;
     }
 
-    public final void W(boolean r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lm3.W(boolean):void");
-    }
-
-    public final void X() {
-        ArrayList arrayList = new ArrayList();
-        int i = this.Q;
-        ArrayList arrayList2 = kh7.s1(i).y;
-        int size = arrayList2.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            TLRPC.Chat M0 = kh7.s1(i).M0(Long.valueOf(-((TLRPC.Dialog) obj).id));
-            if (M0 != null && ne2.V(M0) && ne2.t0(M0) && !ne2.r0(M0)) {
-                arrayList.add(M0);
-                if (arrayList.size() >= 100) {
-                    break;
-                }
-            }
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.e;
+        switch (b) {
+            case 0:
+                ul.e3(new jm3((pm3) obj2, this.b, (TLRPC.TL_messages_searchGlobal) obj, this.d, tLObject, (byte) 0));
+                return;
+            case 1:
+                ul.e3(new jm3((rm3) obj2, this.b, (TLRPC.TL_messages_searchGlobal) obj, this.d, tLObject, (byte) 1));
+                return;
+            case 2:
+                ul.e3(new jm3((vea) obj2, tLObject, (hea) obj, this.d, this.b));
+                return;
+            case 3:
+                ul.e3(new jm3((o4b) obj2, (int[]) obj, tLObject, this.b, this.d));
+                return;
+            default:
+                ((VoIPService) obj2).lambda$startConferenceGroupCall$57(this.b, this.d, (String) obj, tLObject, tL_error);
+                return;
         }
-        ArrayList arrayList3 = this.Y;
-        arrayList3.clear();
-        arrayList3.addAll(arrayList);
+    }
+
+    public lm3(vea veaVar, hea heaVar, boolean z, int i) {
+        this.a = (byte) 2;
+        this.e = veaVar;
+        this.c = heaVar;
+        this.d = z;
+        this.b = i;
+    }
+
+    public lm3(o4b o4bVar, int[] iArr, int i, boolean z) {
+        this.a = (byte) 3;
+        this.e = o4bVar;
+        this.c = iArr;
+        this.b = i;
+        this.d = z;
+    }
+
+    public lm3(hhc hhcVar, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, byte b) {
+        this.a = b;
+        this.e = hhcVar;
+        this.b = i;
+        this.c = tL_messages_searchGlobal;
+        this.d = z;
     }
 }

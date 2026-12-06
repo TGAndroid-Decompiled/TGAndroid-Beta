@@ -1,32 +1,19 @@
 package defpackage;
+public final class i55 extends wr8 {
+    public final byte r;
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class i55 implements Runnable {
-    public final byte a;
-    public final e b;
-    public final TwoStepVerificationActivity c;
-
-    public i55(e eVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = eVar;
-        this.c = twoStepVerificationActivity;
+    public i55(int i, int i2, int i3, int i4, nvb nvbVar, byte b) {
+        super(i, i2, i3, i4, nvbVar);
+        this.r = b;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
-        e eVar = this.b;
-        switch (b) {
+    public final int c(int i) {
+        switch (this.r) {
             case 0:
-                eVar.presentFragment(twoStepVerificationActivity);
-                return;
+                return svb.E0(i);
             default:
-                ?? obj = new Object();
-                obj.a = true;
-                eVar.showAsSheet(twoStepVerificationActivity, obj);
-                return;
+                return svb.E0(i);
         }
     }
 }

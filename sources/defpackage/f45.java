@@ -1,16 +1,13 @@
 package defpackage;
 
-import java.util.Collections;
-import java.util.Set;
-import java.util.WeakHashMap;
-public abstract class f45 {
-    public static final Set a = Collections.newSetFromMap(new WeakHashMap());
+import android.os.Looper;
+public final class f45 {
+    public static final f45 c = new f45(new grf((byte) 13), Looper.getMainLooper());
+    public final grf a;
+    public final Looper b;
 
-    public boolean a(tgd tgdVar) {
-        throw new UnsupportedOperationException();
-    }
-
-    public void b() {
-        throw new UnsupportedOperationException();
+    public f45(grf grfVar, Looper looper) {
+        this.a = grfVar;
+        this.b = looper;
     }
 }

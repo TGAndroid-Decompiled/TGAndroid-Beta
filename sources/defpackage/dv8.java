@@ -1,43 +1,70 @@
 package defpackage;
-public final class dv8 {
-    public final String a;
-    public final int b;
-    public final int c;
-    public final boolean d;
+public final class dv8 implements iy4 {
+    public static final dv8 a;
+    private static final tfa descriptor;
 
-    public dv8(int i, int i2, String str, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+    static {
+        ?? obj = new Object();
+        a = obj;
+        on8 on8Var = new on8("com.google.firebase.sessions.ProcessData", obj, 2);
+        on8Var.j("pid", false);
+        on8Var.j("uuid", false);
+        descriptor = on8Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof dv8) {
-                dv8 dv8Var = (dv8) obj;
-                if (!this.a.equals(dv8Var.a) || this.b != dv8Var.b || this.c != dv8Var.c || this.d != dv8Var.d) {
-                    return false;
+    @Override
+    public final s16[] a() {
+        return new s16[]{sv5.a, skb.a};
+    }
+
+    @Override
+    public final void b(f40 f40Var, Object obj) {
+        fv8 fv8Var = (fv8) obj;
+        fv8Var.getClass();
+        tfa tfaVar = descriptor;
+        f40 a2 = f40Var.a(tfaVar);
+        int i = fv8Var.a;
+        a2.c(tfaVar, 0);
+        a2.d(i);
+        String str = fv8Var.b;
+        str.getClass();
+        a2.c(tfaVar, 1);
+        a2.k(str);
+        a2.l(tfaVar);
+    }
+
+    @Override
+    public final Object c(ktf ktfVar) {
+        tfa tfaVar = descriptor;
+        ktf b = ktfVar.b(tfaVar);
+        String str = null;
+        boolean z = true;
+        int i = 0;
+        int i2 = 0;
+        while (z) {
+            int c = b.c(tfaVar);
+            if (c != -1) {
+                if (c != 0) {
+                    if (c == 1) {
+                        str = b.n(tfaVar, 1);
+                        i |= 2;
+                    } else {
+                        throw new j16(c);
+                    }
+                } else {
+                    i2 = b.e(tfaVar, 0);
+                    i |= 1;
                 }
-                return true;
+            } else {
+                z = false;
             }
-            return false;
         }
-        return true;
+        b.o(tfaVar);
+        return new fv8(i, i2, str);
     }
 
-    public final int hashCode() {
-        int i;
-        int hashCode = ((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31;
-        if (this.d) {
-            i = 1231;
-        } else {
-            i = 1237;
-        }
-        return hashCode + i;
-    }
-
-    public final String toString() {
-        return "ProcessDetails(processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", isDefaultProcess=" + this.d + ')';
+    @Override
+    public final tfa d() {
+        return descriptor;
     }
 }

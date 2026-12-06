@@ -1,18 +1,83 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class ipd implements ks2, vrf {
-    public static final CharSequence a(Object obj) {
-        Objects.requireNonNull(obj);
-        if (obj instanceof CharSequence) {
-            return (CharSequence) obj;
+import java.util.ListIterator;
+public final class ipd extends rhc implements ListIterator {
+    public final int b;
+    public int c;
+    public final tpd d;
+
+    public ipd(tpd tpdVar, int i) {
+        super((byte) 8);
+        int size = tpdVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = tpdVar;
+            return;
         }
-        return obj.toString();
+        du3.g(oif.e(i, size, "index"));
+        throw null;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public final Object X(rn2 rn2Var) {
-        ek2 ek2Var = (ek2) rn2Var.a(ek2.class);
-        return new gl2((byte) 0);
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        ka5.n();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        ka5.n();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

@@ -1,35 +1,37 @@
 package defpackage;
 
+import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class qn0 implements Runnable {
-    public final byte a = 1;
-    public final TLRPC.Chat b;
+public final class qn0 implements mkc {
+    public final byte a;
+    public final AtomicBoolean b;
+    public final p11 c;
 
-    public qn0(d2b d2bVar, TLRPC.Chat chat) {
-        this.b = chat;
+    public qn0(AtomicBoolean atomicBoolean, p11 p11Var, byte b) {
+        this.a = b;
+        this.b = atomicBoolean;
+        this.c = p11Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        TLRPC.Chat chat = this.b;
+        p11 p11Var = this.c;
+        AtomicBoolean atomicBoolean = this.b;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
         switch (b) {
             case 0:
-                if (chat != null) {
-                    ?? obj = new Object();
-                    obj.a = true;
-                    LaunchActivity.Q().showAsSheet(new jp0(-chat.id), obj);
+                if (!atomicBoolean.get()) {
+                    p11Var.b();
                     return;
                 }
                 return;
             default:
-                d2b.b2(c9b.e0(chat, true));
+                if (!atomicBoolean.get() && p11Var != null) {
+                    p11Var.b();
+                    return;
+                }
                 return;
         }
-    }
-
-    public qn0(TLRPC.Chat chat) {
-        this.b = chat;
     }
 }

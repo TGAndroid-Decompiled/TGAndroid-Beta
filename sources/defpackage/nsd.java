@@ -1,36 +1,17 @@
 package defpackage;
+public final class nsd {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-import java.io.Serializable;
-import java.util.Comparator;
-public final class nsd extends jyd implements Serializable {
-    public final Comparator a;
-
-    public nsd(Comparator comparator) {
-        comparator.getClass();
-        this.a = comparator;
+    public nsd(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj, obj2);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof nsd) {
-            return this.a.equals(((nsd) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+    public final IllegalArgumentException a() {
+        Object obj = this.a;
+        return new IllegalArgumentException(ez6.o(String.valueOf(obj), "=", String.valueOf(this.c), pvb.l("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
     }
 }

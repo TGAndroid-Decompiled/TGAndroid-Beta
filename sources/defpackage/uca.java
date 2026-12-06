@@ -1,43 +1,53 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 public final class uca implements Runnable {
-    public final byte a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final boolean e;
-    public final nt7 f;
-    public final Object h;
-    public final Object n;
-    public final Object r;
+    public final wb7 E;
+    public final gp8 F;
+    public final ArrayList G;
+    public final ArrayList H;
+    public final ArrayList a;
+    public final ArrayList b;
+    public final k5 c;
+    public final ArrayList d;
+    public final long e;
+    public final k97 f;
+    public final k97 h;
+    public final vv1 n;
+    public final boolean r;
+    public final int s;
+    public final gca w;
+    public final long x;
+    public final long y;
 
-    public uca(kea keaVar, int i, TLRPC.Message message, int i2, int i3, TLRPC.Message message2, e97 e97Var, int i4) {
-        this.a = (byte) 0;
-        this.f = keaVar;
-        this.b = i;
-        this.h = message;
-        this.d = i2;
-        this.e = i3;
-        this.n = message2;
-        this.r = e97Var;
-        this.c = i4;
+    public uca(ArrayList arrayList, ArrayList arrayList2, k5 k5Var, ArrayList arrayList3, long j, k97 k97Var, k97 k97Var2, vv1 vv1Var, boolean z, int i, gca gcaVar, long j2, long j3, wb7 wb7Var, gp8 gp8Var, ArrayList arrayList4, ArrayList arrayList5) {
+        this.a = arrayList;
+        this.b = arrayList2;
+        this.c = k5Var;
+        this.d = arrayList3;
+        this.e = j;
+        this.f = k97Var;
+        this.h = k97Var2;
+        this.n = vv1Var;
+        this.r = z;
+        this.s = i;
+        this.w = gcaVar;
+        this.x = j2;
+        this.y = j3;
+        this.E = wb7Var;
+        this.F = gp8Var;
+        this.G = arrayList4;
+        this.H = arrayList5;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uca.run():void");
-    }
-
-    public uca(bjb bjbVar, fib fibVar, int i, int i2, lfb lfbVar, boolean z, boolean z2, Runnable runnable, byte b) {
-        this.a = b;
-        this.f = bjbVar;
-        this.h = fibVar;
-        this.b = i;
-        this.c = i2;
-        this.n = lfbVar;
-        this.d = z;
-        this.e = z2;
-        this.r = runnable;
+        ArrayList arrayList = this.a;
+        boolean isEmpty = arrayList.isEmpty();
+        ArrayList arrayList2 = this.b;
+        if (isEmpty && arrayList2.isEmpty()) {
+            return;
+        }
+        vea.U(this.s, this.e, 0L, this.x, this.y, this.c, this.n, null, this.f, this.h, null, this.E, this.F, this.w, null, null, arrayList, this.d, arrayList2, null, this.G, this.H, null, this.r, false);
     }
 }

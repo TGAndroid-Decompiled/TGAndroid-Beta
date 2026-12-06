@@ -1,49 +1,31 @@
 package defpackage;
-public final class pe8 extends fo {
-    public final byte b;
-    public final se8 c;
 
-    public pe8(se8 se8Var, byte b) {
-        super("thumbAnimationProgress", (byte) 0);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = se8Var;
-                super("thumbImageVisibleProgress", (byte) 0);
-                return;
-            default:
-                this.c = se8Var;
-                return;
-        }
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+public final class pe8 extends FrameLayout {
+    public final byte a;
+    public RectF b;
+
+    public pe8(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
     @Override
-    public final void c(Object obj, float f) {
-        byte b = this.b;
-        se8 se8Var = this.c;
-        switch (b) {
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
             case 0:
-                se8Var.r = f;
-                ((se8) obj).invalidate();
+                RectF rectF = this.b;
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                canvas.drawRoundRect(rectF, ul.M(4.0f), ul.M(4.0f), svb.i2);
                 return;
             default:
-                se8Var.n = f;
-                ((se8) obj).invalidate();
+                RectF rectF2 = this.b;
+                rectF2.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                canvas.drawRoundRect(rectF2, ul.M(4.0f), ul.M(4.0f), svb.i2);
                 return;
-        }
-    }
-
-    @Override
-    public final Object get(Object obj) {
-        byte b = this.b;
-        se8 se8Var = this.c;
-        switch (b) {
-            case 0:
-                se8 se8Var2 = (se8) obj;
-                return Float.valueOf(se8Var.r);
-            default:
-                se8 se8Var3 = (se8) obj;
-                return Float.valueOf(se8Var.n);
         }
     }
 }

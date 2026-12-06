@@ -1,21 +1,6 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class mh7 extends qfc {
-    public static final int b = 0;
-
-    static {
-        qfc.h(new qfc());
-    }
-
-    @Override
-    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
-        ((nh7) view).a((adb) rfcVar.H);
-    }
-
-    @Override
-    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
-        return new nh7(context, hvbVar);
-    }
+import org.telegram.tgnet.TLRPC;
+public final class mh7 {
+    public TLRPC.TL_channels_sendAsPeers a;
 }

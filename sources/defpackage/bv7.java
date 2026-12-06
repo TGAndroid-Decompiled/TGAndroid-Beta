@@ -1,17 +1,15 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.Components.Switch;
-public final class bv7 extends Switch {
-    public final cv7 b0;
+import android.content.ComponentName;
+import java.util.ArrayDeque;
+public final class bv7 {
+    public final ComponentName a;
+    public ip5 c;
+    public boolean b = false;
+    public final ArrayDeque d = new ArrayDeque();
+    public int e = 0;
 
-    public bv7(cv7 cv7Var, Context context, hvb hvbVar) {
-        super(context, hvbVar);
-        this.b0 = cv7Var;
-    }
-
-    @Override
-    public final int a(int i) {
-        return this.b0.a(i);
+    public bv7(ComponentName componentName) {
+        this.a = componentName;
     }
 }

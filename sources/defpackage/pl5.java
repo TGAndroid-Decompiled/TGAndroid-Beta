@@ -1,236 +1,303 @@
 package defpackage;
 
-import android.util.Base64;
-import java.nio.charset.StandardCharsets;
+import android.net.Uri;
+import android.os.Handler;
+import android.os.Looper;
+import j$.util.Objects;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.UUID;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class pl5 implements p48 {
-    public final ml5 a;
-    public final il5 b;
-    public static final Pattern c = Pattern.compile("AVERAGE-BANDWIDTH=(\\d+)\\b");
-    public static final Pattern d = Pattern.compile("VIDEO=\"((?:.|\f)+?)\"");
-    public static final Pattern e = Pattern.compile("AUDIO=\"((?:.|\f)+?)\"");
-    public static final Pattern f = Pattern.compile("SUBTITLES=\"((?:.|\f)+?)\"");
-    public static final Pattern h = Pattern.compile("CLOSED-CAPTIONS=\"((?:.|\f)+?)\"");
-    public static final Pattern n = Pattern.compile("[^-]BANDWIDTH=(\\d+)\\b");
-    public static final Pattern r = Pattern.compile("CHANNELS=\"((?:.|\f)+?)\"");
-    public static final Pattern s = Pattern.compile("SAMPLE-RATE=(\\d+)\\b");
-    public static final Pattern w = Pattern.compile("VIDEO-RANGE=(SDR|PQ|HLG)");
-    public static final Pattern x = Pattern.compile("CODECS=\"((?:.|\f)+?)\"");
-    public static final Pattern y = Pattern.compile("SUPPLEMENTAL-CODECS=\"((?:.|\f)+?)\"");
-    public static final Pattern E = Pattern.compile("MIME=\"(.+?)\"");
-    public static final Pattern F = Pattern.compile("CACHED=\"(.+?)\"");
-    public static final Pattern G = Pattern.compile("DOCID=\"(.+?)\"");
-    public static final Pattern H = Pattern.compile("DOCFILENAME=\"(.+?)\"");
-    public static final Pattern I = Pattern.compile("ACCOUNT=\"(.+?)\"");
-    public static final Pattern J = Pattern.compile("RESOLUTION=(\\d+x\\d+)");
-    public static final Pattern K = Pattern.compile("FRAME-RATE=([\\d\\.]+)\\b");
-    public static final Pattern L = Pattern.compile("SCORE=([\\d\\.]+)\\b");
-    public static final Pattern M = Pattern.compile("SERVER-URI=\"((?:.|\f)+?)\"");
-    public static final Pattern N = Pattern.compile("PATHWAY-ID=\"((?:.|\f)+?)\"");
-    public static final Pattern O = Pattern.compile("STABLE-VARIANT-ID=\"((?:.|\f)+?)\"");
-    public static final Pattern P = Pattern.compile("STABLE-RENDITION-ID=\"((?:.|\f)+?)\"");
-    public static final Pattern Q = Pattern.compile("#EXT-X-TARGETDURATION:(\\d+)\\b");
-    public static final Pattern R = Pattern.compile("DURATION=([\\d\\.]+)\\b");
-    public static final Pattern S = Pattern.compile("[:,]DURATION=([\\d\\.]+)\\b");
-    public static final Pattern T = Pattern.compile("PART-TARGET=([\\d\\.]+)\\b");
-    public static final Pattern U = Pattern.compile("#EXT-X-VERSION:(\\d+)\\b");
-    public static final Pattern V = Pattern.compile("#EXT-X-PLAYLIST-TYPE:(.+)\\b");
-    public static final Pattern W = Pattern.compile("CAN-SKIP-UNTIL=([\\d\\.]+)\\b");
-    public static final Pattern X = a("CAN-SKIP-DATERANGES");
-    public static final Pattern Y = Pattern.compile("SKIPPED-SEGMENTS=(\\d+)\\b");
-    public static final Pattern Z = Pattern.compile("[:|,]HOLD-BACK=([\\d\\.]+)\\b");
-    public static final Pattern a0 = Pattern.compile("PART-HOLD-BACK=([\\d\\.]+)\\b");
-    public static final Pattern b0 = a("CAN-BLOCK-RELOAD");
-    public static final Pattern c0 = Pattern.compile("#EXT-X-MEDIA-SEQUENCE:(\\d+)\\b");
-    public static final Pattern d0 = Pattern.compile("#EXTINF:([\\d\\.]+)\\b");
-    public static final Pattern e0 = Pattern.compile("#EXTINF:[\\d\\.]+\\b,(.+)");
-    public static final Pattern f0 = Pattern.compile("LAST-MSN=(\\d+)\\b");
-    public static final Pattern g0 = Pattern.compile("LAST-PART=(\\d+)\\b");
-    public static final Pattern h0 = Pattern.compile("TIME-OFFSET=(-?[\\d\\.]+)\\b");
-    public static final Pattern i0 = Pattern.compile("#EXT-X-BYTERANGE:(\\d+(?:@\\d+)?)\\b");
-    public static final Pattern j0 = Pattern.compile("BYTERANGE=\"(\\d+(?:@\\d+)?)\\b\"");
-    public static final Pattern k0 = Pattern.compile("BYTERANGE-START=(\\d+)\\b");
-    public static final Pattern l0 = Pattern.compile("BYTERANGE-LENGTH=(\\d+)\\b");
-    public static final Pattern m0 = Pattern.compile("METHOD=(NONE|AES-128|SAMPLE-AES|SAMPLE-AES-CENC|SAMPLE-AES-CTR)\\s*(?:,|$)");
-    public static final Pattern n0 = Pattern.compile("KEYFORMAT=\"((?:.|\f)+?)\"");
-    public static final Pattern o0 = Pattern.compile("KEYFORMATVERSIONS=\"((?:.|\f)+?)\"");
-    public static final Pattern p0 = Pattern.compile("URI=\"((?:.|\f)+?)\"");
-    public static final Pattern q0 = Pattern.compile("IV=([^,.*]+)");
-    public static final Pattern r0 = Pattern.compile("TYPE=(AUDIO|VIDEO|SUBTITLES|CLOSED-CAPTIONS)");
-    public static final Pattern s0 = Pattern.compile("TYPE=(PART|MAP)");
-    public static final Pattern t0 = Pattern.compile("LANGUAGE=\"((?:.|\f)+?)\"");
-    public static final Pattern u0 = Pattern.compile("NAME=\"((?:.|\f)+?)\"");
-    public static final Pattern v0 = Pattern.compile("QUERYPARAM=\"((?:.|\f)+?)\"");
-    public static final Pattern w0 = Pattern.compile("GROUP-ID=\"((?:.|\f)+?)\"");
-    public static final Pattern x0 = Pattern.compile("CHARACTERISTICS=\"((?:.|\f)+?)\"");
-    public static final Pattern y0 = Pattern.compile("INSTREAM-ID=\"((?:CC|SERVICE)\\d+)\"");
-    public static final Pattern z0 = a("AUTOSELECT");
-    public static final Pattern A0 = a("DEFAULT");
-    public static final Pattern B0 = a("FORCED");
-    public static final Pattern C0 = a("INDEPENDENT");
-    public static final Pattern D0 = a("GAP");
-    public static final Pattern E0 = a("PRECISE");
-    public static final Pattern F0 = Pattern.compile("VALUE=\"((?:.|\f)+?)\"");
-    public static final Pattern G0 = Pattern.compile("IMPORT=\"((?:.|\f)+?)\"");
-    public static final Pattern H0 = Pattern.compile("[:,]ID=\"((?:.|\f)+?)\"");
-    public static final Pattern I0 = Pattern.compile("CLASS=\"((?:.|\f)+?)\"");
-    public static final Pattern J0 = Pattern.compile("START-DATE=\"((?:.|\f)+?)\"");
-    public static final Pattern K0 = Pattern.compile("CUE=\"((?:.|\f)+?)\"");
-    public static final Pattern L0 = Pattern.compile("END-DATE=\"((?:.|\f)+?)\"");
-    public static final Pattern M0 = Pattern.compile("PLANNED-DURATION=([\\d\\.]+)\\b");
-    public static final Pattern N0 = a("END-ON-NEXT");
-    public static final Pattern O0 = Pattern.compile("X-ASSET-URI=\"((?:.|\f)+?)\"");
-    public static final Pattern P0 = Pattern.compile("X-ASSET-LIST=\"((?:.|\f)+?)\"");
-    public static final Pattern Q0 = Pattern.compile("X-RESUME-OFFSET=(-?[\\d\\.]+)\\b");
-    public static final Pattern R0 = Pattern.compile("X-PLAYOUT-LIMIT=([\\d\\.]+)\\b");
-    public static final Pattern S0 = Pattern.compile("X-SNAP=\"((?:.|\f)+?)\"");
-    public static final Pattern T0 = Pattern.compile("X-RESTRICT=\"((?:.|\f)+?)\"");
-    public static final Pattern U0 = Pattern.compile("X-CONTENT-MAY-VARY=\"((?:.|\f)+?)\"");
-    public static final Pattern V0 = Pattern.compile("X-TIMELINE-OCCUPIES=\"((?:.|\f)+?)\"");
-    public static final Pattern W0 = Pattern.compile("X-TIMELINE-STYLE=\"((?:.|\f)+?)\"");
-    public static final Pattern X0 = Pattern.compile("X-SKIP-CONTROL-OFFSET=([\\d\\.]+)\\b");
-    public static final Pattern Y0 = Pattern.compile("X-SKIP-CONTROL-DURATION=([\\d\\.]+)\\b");
-    public static final Pattern Z0 = Pattern.compile("X-SKIP-CONTROL-LABEL-ID=\"((?:.|\f)+?)\"");
-    public static final Pattern a1 = Pattern.compile("\\{\\$([a-zA-Z0-9\\-_]+)\\}");
-    public static final Pattern b1 = Pattern.compile("\\b(X-[A-Z0-9-]+)=");
+public final class pl5 extends uh0 {
+    public final nd3 i;
+    public final bu9 j;
+    public final ol7 k;
+    public final wt3 l;
+    public final lff m;
+    public final boolean n;
+    public final boolean o;
+    public final rd3 p;
+    public final long q;
+    public nx6 r;
+    public nac s;
+    public tx6 t;
 
-    public pl5(ml5 ml5Var, il5 il5Var) {
-        this.a = ml5Var;
-        this.b = il5Var;
+    static {
+        ux6.a("media3.exoplayer.hls");
     }
 
-    public static Pattern a(String str) {
-        return Pattern.compile(str.concat("=(NO|YES)"));
+    public pl5(tx6 tx6Var, bu9 bu9Var, nd3 nd3Var, ol7 ol7Var, wt3 wt3Var, lff lffVar, rd3 rd3Var, long j, boolean z, int i) {
+        this.t = tx6Var;
+        this.r = tx6Var.c;
+        this.j = bu9Var;
+        this.i = nd3Var;
+        this.k = ol7Var;
+        this.l = wt3Var;
+        this.m = lffVar;
+        this.p = rd3Var;
+        this.q = j;
+        this.n = z;
+        this.o = i;
     }
 
-    public static kt3 b(String str, jt3[] jt3VarArr) {
-        jt3[] jt3VarArr2 = new jt3[jt3VarArr.length];
-        for (int i = 0; i < jt3VarArr.length; i++) {
-            jt3 jt3Var = jt3VarArr[i];
-            jt3VarArr2[i] = new jt3(jt3Var.b, jt3Var.c, jt3Var.d, null);
+    public static jl5 u(ys5 ys5Var, long j) {
+        jl5 jl5Var = null;
+        for (int i = 0; i < ys5Var.size(); i++) {
+            jl5 jl5Var2 = (jl5) ys5Var.get(i);
+            if (jl5Var2.e > j) {
+                break;
+            }
+            if (jl5Var2.x) {
+                jl5Var = jl5Var2;
+            }
         }
-        return new kt3(str, true, jt3VarArr2);
+        return jl5Var;
     }
 
-    public static jt3 c(String str, String str2, HashMap hashMap, su4 su4Var) {
-        String j = j(str, o0, "1", hashMap, su4Var);
-        boolean equals = "urn:uuid:edef8ba9-79d6-4ace-a3c8-27dcd51d21ed".equals(str2);
-        Pattern pattern = p0;
-        if (equals) {
-            String k = k(str, pattern, hashMap, su4Var);
-            return new jt3(n61.e, null, "video/mp4", Base64.decode(k.substring(k.indexOf(44)), 0));
-        } else if ("com.widevine".equals(str2)) {
-            UUID uuid = n61.e;
-            String str3 = wjc.a;
-            return new jt3(uuid, null, "hls", str.getBytes(StandardCharsets.UTF_8));
-        } else if (!"com.microsoft.playready".equals(str2) || !"1".equals(j)) {
-            return null;
-        } else {
-            String k2 = k(str, pattern, hashMap, su4Var);
-            byte[] decode = Base64.decode(k2.substring(k2.indexOf(44)), 0);
-            UUID uuid2 = n61.f;
-            return new jt3(uuid2, null, "video/mp4", j5f.a(uuid2, null, decode));
-        }
-    }
-
-    public static defpackage.il5 d(defpackage.ml5 r140, defpackage.il5 r141, defpackage.oo3 r142, android.net.Uri r143, defpackage.su4 r144) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pl5.d(ml5, il5, oo3, android.net.Uri, su4):il5");
-    }
-
-    public static defpackage.ml5 e(defpackage.oo3 r51, android.net.Uri r52, defpackage.su4 r53) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pl5.e(oo3, android.net.Uri, su4):ml5");
-    }
-
-    public static boolean f(String str, Pattern pattern, su4 su4Var) {
-        int i = su4.b;
-        Matcher b = su4Var.b(pattern, str);
-        if (b.find()) {
-            return "YES".equals(b.group(1));
+    @Override
+    public final boolean a(tx6 tx6Var) {
+        tx6 i = i();
+        ox6 ox6Var = i.b;
+        ox6Var.getClass();
+        ox6 ox6Var2 = tx6Var.b;
+        if (ox6Var2 != null && ox6Var2.a.equals(ox6Var.a) && ox6Var2.e.equals(ox6Var.e) && Objects.equals(ox6Var2.c, ox6Var.c) && i.c.equals(tx6Var.c)) {
+            return true;
         }
         return false;
     }
 
-    public static double g(String str, Pattern pattern, double d2, su4 su4Var) {
-        int i = su4.b;
-        Matcher b = su4Var.b(pattern, str);
-        if (b.find()) {
-            String group = b.group(1);
-            group.getClass();
-            return Double.parseDouble(group);
-        }
-        return d2;
-    }
-
-    public static int h(String str, Pattern pattern, su4 su4Var) {
-        int i = su4.b;
-        Matcher b = su4Var.b(pattern, str);
-        if (b.find()) {
-            String group = b.group(1);
-            group.getClass();
-            return Integer.parseInt(group);
-        }
-        return -1;
-    }
-
-    public static long i(String str, Pattern pattern, su4 su4Var) {
-        int i = su4.b;
-        Matcher b = su4Var.b(pattern, str);
-        if (b.find()) {
-            String group = b.group(1);
-            group.getClass();
-            return Long.parseLong(group);
-        }
-        return -1L;
-    }
-
-    public static String j(String str, Pattern pattern, String str2, Map map, su4 su4Var) {
-        int i = su4.b;
-        Matcher b = su4Var.b(pattern, str);
-        if (b.find()) {
-            str2 = b.group(1);
-            str2.getClass();
-        }
-        if (!map.isEmpty() && str2 != null) {
-            return l(str2, map, su4Var);
-        }
-        return str2;
-    }
-
-    public static String k(String str, Pattern pattern, Map map, su4 su4Var) {
-        String j = j(str, pattern, null, map, su4Var);
-        if (j != null) {
-            return j;
-        }
-        throw o48.b("Couldn't match " + pattern.pattern() + " in " + str, null);
-    }
-
-    public static String l(String str, Map map, su4 su4Var) {
-        int i = su4.b;
-        Matcher b = su4Var.b(a1, str);
-        StringBuffer stringBuffer = new StringBuffer();
-        while (b.find()) {
-            String group = b.group(1);
-            if (map.containsKey(group)) {
-                b.appendReplacement(stringBuffer, Matcher.quoteReplacement((String) map.get(group)));
-            }
-        }
-        b.appendTail(stringBuffer);
-        return stringBuffer.toString();
-    }
-
-    public static void m(String str, HashMap hashMap) {
-        if (!hashMap.containsKey(str)) {
-            return;
-        }
-        throw o48.b("duplicate variable name \"" + str + "\"", null);
+    @Override
+    public final ly6 c(j47 j47Var, f27 f27Var, long j) {
+        cq b = b(j47Var);
+        tt3 tt3Var = new tt3(this.d.c, 0, j47Var);
+        nac nacVar = this.s;
+        cn8 cn8Var = this.g;
+        cn8Var.getClass();
+        return new fl5(this.i, this.p, this.j, nacVar, this.l, tt3Var, this.m, b, f27Var, this.k, this.n, this.o ? 1 : 0, cn8Var);
     }
 
     @Override
-    public final java.lang.Object y(android.net.Uri r8, defpackage.k93 r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pl5.y(android.net.Uri, k93):java.lang.Object");
+    public final synchronized tx6 i() {
+        return this.t;
+    }
+
+    @Override
+    public final void k() {
+        rd3 rd3Var = this.p;
+        f27 f27Var = rd3Var.h;
+        if (f27Var != null) {
+            f27Var.f();
+        }
+        u48 u48Var = rd3Var.x;
+        if (u48Var == null) {
+            Uri uri = rd3Var.I;
+            if (uri != null) {
+                rd3Var.i(uri);
+                return;
+            }
+            return;
+        }
+        throw u48Var;
+    }
+
+    @Override
+    public final void m(nac nacVar) {
+        boolean z;
+        this.s = nacVar;
+        Looper myLooper = Looper.myLooper();
+        myLooper.getClass();
+        cn8 cn8Var = this.g;
+        cn8Var.getClass();
+        wt3 wt3Var = this.l;
+        wt3Var.r(myLooper, cn8Var);
+        wt3Var.a();
+        cq b = b(null);
+        ox6 ox6Var = i().b;
+        ox6Var.getClass();
+        Uri uri = ox6Var.a;
+        pc3 pc3Var = this.h;
+        pc3Var.getClass();
+        Handler q = dkc.q(null);
+        rd3 rd3Var = this.p;
+        rd3Var.n = q;
+        rd3Var.f = b;
+        rd3Var.r = this;
+        rd3Var.s = pc3Var;
+        Map map = Collections.EMPTY_MAP;
+        u4f.l(uri, "The uri must be set.");
+        w48 w48Var = new w48(((j93) rd3Var.a.b).createDataSource(), new r93(uri, 1, null, map, 0L, -1L, null, 1), 4, rd3Var.b.n());
+        if (rd3Var.h == null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        u4f.p(z);
+        f27 f27Var = new f27("DefaultHlsPlaylistTracker:MultivariantPlaylist");
+        rd3Var.h = f27Var;
+        f27Var.w0(w48Var, rd3Var, rd3Var.c.u3(w48Var.c));
+    }
+
+    @Override
+    public final void q() {
+        rd3 rd3Var = this.p;
+        HashMap hashMap = rd3Var.d;
+        rd3Var.I = null;
+        rd3Var.J = null;
+        rd3Var.w = null;
+        dl5 dl5Var = rd3Var.y;
+        if (dl5Var != null) {
+            dl5Var.f();
+        }
+        rd3Var.E = null;
+        rd3Var.F = null;
+        rd3Var.G = null;
+        rd3Var.H = null;
+        rd3Var.x = null;
+        rd3Var.M = -9223372036854775807L;
+        rd3Var.h.f0(null);
+        rd3Var.h = null;
+        for (qd3 qd3Var : hashMap.values()) {
+            for (pd3 pd3Var : qd3Var.b.values()) {
+                pd3Var.c.f0(null);
+            }
+        }
+        rd3Var.n.removeCallbacksAndMessages(null);
+        rd3Var.n = null;
+        rd3Var.s = null;
+        hashMap.clear();
+        this.l.release();
+    }
+
+    @Override
+    public final synchronized void t(tx6 tx6Var) {
+        this.t = tx6Var;
+    }
+
+    public final void v(ol5 ol5Var) {
+        long j;
+        long j2;
+        long j3;
+        vta vtaVar;
+        long j4;
+        long j5;
+        long j6;
+        long j7;
+        boolean z;
+        float f;
+        long j8;
+        long j9;
+        boolean z2 = ol5Var.p;
+        boolean z3 = ol5Var.g;
+        ys5 ys5Var = ol5Var.r;
+        long j10 = ol5Var.u;
+        long j11 = ol5Var.e;
+        byte b = ol5Var.d;
+        long j12 = ol5Var.h;
+        if (z2) {
+            j = dkc.i0(j12);
+        } else {
+            j = -9223372036854775807L;
+        }
+        if (b != 2 && b != 1) {
+            j2 = -9223372036854775807L;
+        } else {
+            j2 = j;
+        }
+        rd3 rd3Var = this.p;
+        rd3Var.w.getClass();
+        lff lffVar = new lff((byte) 20);
+        if (rd3Var.L) {
+            nl5 nl5Var = ol5Var.v;
+            long j13 = nl5Var.c;
+            long j14 = nl5Var.d;
+            long j15 = j12 - rd3Var.M;
+            boolean z4 = ol5Var.o;
+            if (z4) {
+                j4 = j15 + j10;
+            } else {
+                j4 = -9223372036854775807L;
+            }
+            if (ol5Var.p) {
+                j5 = dkc.T(dkc.E(this.q)) - (j12 + j10);
+            } else {
+                j5 = 0;
+            }
+            long j16 = this.r.a;
+            if (j16 != -9223372036854775807L) {
+                j7 = dkc.T(j16);
+            } else {
+                if (j11 != -9223372036854775807L) {
+                    j6 = j10 - j11;
+                } else if (j14 != -9223372036854775807L && ol5Var.n != -9223372036854775807L) {
+                    j6 = j14;
+                } else if (j13 != -9223372036854775807L) {
+                    j6 = j13;
+                } else {
+                    j6 = 3 * ol5Var.m;
+                }
+                j7 = j6 + j5;
+            }
+            long j17 = j10 + j5;
+            long j18 = dkc.j(j7, j5, j17);
+            nx6 nx6Var = i().c;
+            boolean z5 = false;
+            if (nx6Var.d == -3.4028235E38f && nx6Var.e == -3.4028235E38f && j13 == -9223372036854775807L && j14 == -9223372036854775807L) {
+                z = true;
+            } else {
+                z = false;
+            }
+            mx6 a = this.r.a();
+            a.a = dkc.i0(j18);
+            float f2 = 1.0f;
+            if (z) {
+                f = 1.0f;
+            } else {
+                f = this.r.d;
+            }
+            a.d = f;
+            if (!z) {
+                f2 = this.r.e;
+            }
+            a.e = f2;
+            nx6 nx6Var2 = new nx6(a);
+            this.r = nx6Var2;
+            if (j11 == -9223372036854775807L) {
+                j11 = j17 - dkc.T(nx6Var2.a);
+            }
+            if (z3) {
+                j9 = j11;
+            } else {
+                jl5 u = u(ol5Var.s, j11);
+                if (u != null) {
+                    j8 = u.e;
+                } else if (ys5Var.isEmpty()) {
+                    j9 = 0;
+                } else {
+                    ll5 ll5Var = (ll5) ys5Var.get(dkc.d(ys5Var, Long.valueOf(j11), true));
+                    jl5 u2 = u(ll5Var.y, j11);
+                    if (u2 != null) {
+                        j8 = u2.e;
+                    } else {
+                        j8 = ll5Var.e;
+                    }
+                }
+                j9 = j8;
+            }
+            if (b == 2 && ol5Var.f) {
+                z5 = true;
+            }
+            vtaVar = new vta(j2, j, j4, ol5Var.u, j15, j9, true, !z4, z5, lffVar, i(), this.r);
+        } else {
+            if (j11 != -9223372036854775807L && !ys5Var.isEmpty()) {
+                if (!z3 && j11 != j10) {
+                    j11 = ((ll5) ys5Var.get(dkc.d(ys5Var, Long.valueOf(j11), true))).e;
+                }
+                j3 = j11;
+            } else {
+                j3 = 0;
+            }
+            long j19 = ol5Var.u;
+            vtaVar = new vta(j2, j, j19, j19, 0L, j3, true, false, true, lffVar, i(), null);
+        }
+        n(vtaVar);
     }
 }

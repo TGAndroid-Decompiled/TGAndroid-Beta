@@ -1,47 +1,44 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Locale;
-public enum s64 implements Parcelable {
-    NOT_SUPPORTED_ERR(9),
-    INVALID_STATE_ERR(11),
-    SECURITY_ERR(18),
-    NETWORK_ERR(19),
-    ABORT_ERR(20),
-    TIMEOUT_ERR(23),
-    ENCODING_ERR(27),
-    UNKNOWN_ERR(28),
-    CONSTRAINT_ERR(29),
-    DATA_ERR(30),
-    NOT_ALLOWED_ERR(35),
-    ATTESTATION_NOT_PRIVATE_ERR(36);
-    
-    public static final Parcelable.Creator<s64> CREATOR = new tsf((byte) 7);
-    public final byte a;
-
-    s64(int i) {
-        this.a = i;
-    }
-
-    public static s64 a(int i) {
-        s64[] values;
-        for (s64 s64Var : values()) {
-            if (i == s64Var.a) {
-                return s64Var;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.AbstractMap;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_ephemeral;
+public final class s64 extends r64 {
+    public final void b(int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, int i2) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            TLRPC.TL_message b = u64.b((TL_ephemeral.EphemeralMessage) obj);
+            int i4 = i;
+            ConcurrentHashMap concurrentHashMap3 = concurrentHashMap;
+            ConcurrentHashMap concurrentHashMap4 = concurrentHashMap2;
+            k97 k97Var = new k97(i4, (TLRPC.Message) b, (AbstractMap) concurrentHashMap3, (AbstractMap) concurrentHashMap4, true, true);
+            long B0 = k97.B0(b);
+            if (i2 != 0) {
+                b.edit_date = i2;
+                b.flags |= 32768;
             }
+            qm6 qm6Var = this.b;
+            TLRPC.TL_messages_messages tL_messages_messages = (TLRPC.TL_messages_messages) qm6Var.f(B0);
+            if (tL_messages_messages == null) {
+                tL_messages_messages = new TLRPC.TL_messages_messages();
+                qm6Var.k(B0, tL_messages_messages);
+            }
+            tL_messages_messages.messages.add(b);
+            qm6 qm6Var2 = this.c;
+            ArrayList arrayList2 = (ArrayList) qm6Var2.f(B0);
+            if (arrayList2 == null) {
+                arrayList2 = xg4.s(qm6Var2, B0);
+            }
+            arrayList2.add(k97Var);
+            i = i4;
+            concurrentHashMap = concurrentHashMap3;
+            concurrentHashMap2 = concurrentHashMap4;
         }
-        Locale locale = Locale.US;
-        throw new Exception(tg4.o(i, "Error code ", " is not supported"));
-    }
-
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
     }
 }

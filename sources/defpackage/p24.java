@@ -1,36 +1,59 @@
 package defpackage;
+public final class p24 {
+    public final int a;
+    public final long b;
+    public final long c;
+    public boolean e;
+    public final byte g;
+    public final ut7 h;
+    public boolean d = false;
+    public long f = -1;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class p24 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final s44 c;
-
-    public p24(s44 s44Var, boolean z, byte b) {
-        this.a = b;
-        this.c = s44Var;
-        this.b = z;
+    public p24(ut7 ut7Var, int i, long j, long j2, byte b) {
+        this.g = b;
+        this.h = ut7Var;
+        this.a = i;
+        this.b = j;
+        this.c = j2;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        s44 s44Var = this.c;
-        boolean z = this.b;
+    public final void a() {
+        boolean z;
+        byte b = this.g;
+        ut7 ut7Var = this.h;
         switch (b) {
             case 0:
-                if (!z) {
-                    s44Var.y.setVisibility(4);
-                    return;
+                w44 w44Var = (w44) ut7Var;
+                if (w44Var.u1 != null && w44Var.getVisibility() == 0 && w44Var.L0) {
+                    z = true;
+                    break;
+                } else {
+                    z = false;
+                    break;
                 }
-                return;
+                break;
             default:
-                if (!z) {
-                    s44Var.E.setVisibility(4);
-                    return;
-                }
-                return;
+                z = ((g67) ut7Var).N();
+                break;
+        }
+        this.d = z;
+        if (!z) {
+            if (this.e) {
+                qh7.s1(this.a).Q4(2, 0, this.b, this.c, null);
+            }
+            this.f = -1L;
+        }
+    }
+
+    public final void b() {
+        if (this.d) {
+            if (this.f == -1) {
+                this.f = System.currentTimeMillis();
+            } else if (System.currentTimeMillis() - this.f > 2000) {
+                this.e = true;
+                this.f = System.currentTimeMillis();
+                qh7.s1(this.a).Q4(10, 0, this.b, this.c, null);
+            }
         }
     }
 }

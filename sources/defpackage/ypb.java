@@ -1,25 +1,25 @@
 package defpackage;
+public final class ypb {
+    public static final ypb a;
+    public static final ypb b;
+    public static final ypb c;
+    public static final ypb[] d;
 
-import android.util.Pair;
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-public final class ypb extends ArrayList {
-    public final Class a;
-    public final Class b;
-
-    public ypb(Class cls, Class cls2) {
-        this.a = cls;
-        this.b = cls2;
+    static {
+        ?? r0 = new Enum("LEFT", 0);
+        a = r0;
+        ?? r1 = new Enum("CENTER", 1);
+        b = r1;
+        ?? r3 = new Enum("RIGHT", 2);
+        c = r3;
+        d = new ypb[]{r0, r1, r3};
     }
 
-    public final du9 h() {
-        int size = size();
-        Object[] objArr = (Object[]) Array.newInstance(this.a, size);
-        Object[] objArr2 = (Object[]) Array.newInstance(this.b, size);
-        for (int i = 0; i < size; i++) {
-            objArr[i] = ((Pair) get(i)).first;
-            objArr2[i] = ((Pair) get(i)).second;
-        }
-        return new du9(objArr, objArr2);
+    public static ypb valueOf(String str) {
+        return (ypb) Enum.valueOf(ypb.class, str);
+    }
+
+    public static ypb[] values() {
+        return (ypb[]) d.clone();
     }
 }

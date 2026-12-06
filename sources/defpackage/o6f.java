@@ -1,17 +1,9 @@
 package defpackage;
-public final class o6f implements gx7 {
-    public static final o6f a = new Object();
-
-    static {
-        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
+public abstract class o6f {
+    public static boolean a(char c) {
+        if (c != ' ' && c != '\t' && c != '\n' && c != '\r' && c != '\f') {
+            return false;
         }
-        throw new ClassCastException();
+        return true;
     }
 }

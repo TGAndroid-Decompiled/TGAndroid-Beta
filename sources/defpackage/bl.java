@@ -1,18 +1,31 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.view.View;
-public final class bl implements View.OnLayoutChangeListener {
-    public final td9 a;
-    public final Runnable b;
+public final class bl implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final View b;
 
-    public bl(td9 td9Var, Runnable runnable) {
-        this.a = td9Var;
-        this.b = runnable;
+    public bl(View view, byte b) {
+        this.a = b;
+        this.b = view;
     }
 
     @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        this.a.removeOnLayoutChangeListener(this);
-        this.b.run();
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        View view = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                double sin = Math.sin(floatValue * 3.141592653589793d * 4.0d);
+                view.setTranslationX((float) (sin * (1.0f - floatValue) * floatValue * 4.0f * ul.M(4.0f)));
+                return;
+            default:
+                float sin2 = (((float) Math.sin(((Float) valueAnimator.getAnimatedValue()).floatValue() * 3.141592653589793d)) * 0.03f) + 1.0f;
+                view.setScaleX(sin2);
+                view.setScaleY(sin2);
+                return;
+        }
     }
 }

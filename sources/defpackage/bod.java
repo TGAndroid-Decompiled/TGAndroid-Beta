@@ -1,18 +1,41 @@
 package defpackage;
 
-import android.os.SystemClock;
-public abstract class bod {
-    public static final nnd a;
+import java.util.Set;
+public abstract class bod extends dmd implements Set {
+    public transient gnd f;
 
-    static {
-        nnd nndVar;
-        try {
-            SystemClock.elapsedRealtimeNanos();
-            nndVar = new nnd((byte) 0);
-        } catch (Throwable unused) {
-            SystemClock.elapsedRealtime();
-            nndVar = new nnd((byte) 1);
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
         }
-        a = nndVar;
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        for (Object obj : this) {
+            if (obj != null) {
+                i = obj.hashCode();
+            } else {
+                i = 0;
+            }
+            i2 += i;
+        }
+        return i2;
     }
 }

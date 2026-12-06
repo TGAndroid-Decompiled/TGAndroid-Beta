@@ -1,47 +1,92 @@
 package defpackage;
 
-import android.view.Surface;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.webrtc.EglBase;
-import org.webrtc.SurfaceTextureHelper;
-public final class ky9 implements iy9 {
-    public final CopyOnWriteArrayList a = new CopyOnWriteArrayList();
-    public SurfaceTextureHelper b;
-    public Surface c;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import java.nio.ByteBuffer;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+import org.webrtc.JavaI420Buffer;
+import org.webrtc.VideoFrame;
+public final class ky9 {
+    public final ImageReceiver a;
+    public VideoFrame b;
 
     public ky9() {
-        EglBase.Context context;
-        EglBase eglBase = VideoCapturerDevice.getEglBase();
-        if (eglBase != null) {
-            context = eglBase.getEglBaseContext();
+        TLRPC.Chat chat;
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.a = imageReceiver;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            chat = sharedInstance.getChat();
         } else {
-            context = null;
+            chat = null;
         }
-        SurfaceTextureHelper create = SurfaceTextureHelper.create("RtmpStreamTexture", context);
-        this.b = create;
-        if (create != null) {
-            this.c = new Surface(this.b.getSurfaceTexture());
-            this.b.startListening(new b11(this, (byte) 1));
+        uc0 uc0Var = new uc0((nvb) null);
+        if (chat != null) {
+            sharedInstance.getAccount();
+            uc0Var.p(chat);
+            imageReceiver.d = sharedInstance.getAccount();
         }
+        imageReceiver.q0(60);
+        imageReceiver.h1 = new am9(this, (byte) 13);
+        imageReceiver.I();
+        imageReceiver.d0(chat != null ? sr5.a(1, chat) : null, "100_100", uc0Var, null, chat, 0);
+        a();
     }
 
-    @Override
-    public final void a(int i, int i2) {
-        SurfaceTextureHelper surfaceTextureHelper = this.b;
-        if (surfaceTextureHelper != null) {
-            surfaceTextureHelper.setTextureSize(i, i2);
-            this.b.setFrameRotation(0);
+    public final void a() {
+        ByteBuffer byteBuffer;
+        Bitmap createBitmap = Bitmap.createBitmap(640, 360, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        canvas.drawColor(-14999773);
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(260.0f, 120.0f, 120.0f, 120.0f);
+        imageReceiver.h(canvas, null);
+        int width = createBitmap.getWidth();
+        int height = createBitmap.getHeight();
+        int[] iArr = new int[width * height];
+        createBitmap.getPixels(iArr, 0, width, 0, 0, width, height);
+        JavaI420Buffer allocate = JavaI420Buffer.allocate(width, height);
+        ByteBuffer dataY = allocate.getDataY();
+        ByteBuffer dataU = allocate.getDataU();
+        ByteBuffer dataV = allocate.getDataV();
+        int strideY = allocate.getStrideY();
+        int strideU = allocate.getStrideU();
+        int strideV = allocate.getStrideV();
+        for (int i = 0; i < height; i++) {
+            int i2 = 0;
+            while (i2 < width) {
+                int i3 = iArr[(i * width) + i2];
+                Bitmap bitmap = createBitmap;
+                int i4 = (i3 >> 16) & 255;
+                int i5 = (i3 >> 8) & 255;
+                int i6 = i3 & 255;
+                int[] iArr2 = iArr;
+                int i7 = width;
+                dataY.put((i * strideY) + i2, (byte) (((((i6 * 25) + ((i5 * 129) + (i4 * 66))) + 128) >> 8) + 16));
+                if ((i & 1) == 0 && (i2 & 1) == 0) {
+                    int i8 = i >> 1;
+                    int i9 = i2 >> 1;
+                    byteBuffer = dataY;
+                    dataU.put((i8 * strideU) + i9, (byte) (((((i6 * 112) + ((i4 * (-38)) - (i5 * 74))) + 128) >> 8) + 128));
+                    dataV.put((i8 * strideV) + i9, (byte) ((((((i4 * 112) - (i5 * 94)) - (i6 * 18)) + 128) >> 8) + 128));
+                } else {
+                    byteBuffer = dataY;
+                }
+                i2++;
+                createBitmap = bitmap;
+                iArr = iArr2;
+                width = i7;
+                dataY = byteBuffer;
+            }
         }
-    }
-
-    @Override
-    public final boolean b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ky9.b():boolean");
-    }
-
-    @Override
-    public final Surface getSurface() {
-        return this.c;
+        VideoFrame videoFrame = new VideoFrame(allocate, 0, 0L);
+        createBitmap.recycle();
+        VideoFrame videoFrame2 = this.b;
+        if (videoFrame2 != null) {
+            videoFrame2.release();
+        }
+        this.b = videoFrame;
     }
 }

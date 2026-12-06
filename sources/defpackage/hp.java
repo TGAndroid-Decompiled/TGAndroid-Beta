@@ -1,61 +1,26 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.drawable.Drawable;
-import android.window.OnBackInvokedCallback;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-public final class hp implements OnBackInvokedCallback {
-    public final byte a;
-    public final Object b;
+import java.lang.ref.WeakReference;
+public abstract class hp {
+    public static final int a = -100;
+    public static final kt b = new kt(0);
+    public static final Object c = new Object();
 
-    public hp(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    public final void onBackInvoked() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((op) obj).r();
-                return;
-            case 1:
-                ((tu4) obj).invoke();
-                return;
-            case 2:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.e9;
-                Activity activity = photoViewer.E;
-                if (activity instanceof LaunchActivity) {
-                    ((LaunchActivity) activity).onBackPressed();
-                    return;
-                } else if (photoViewer.V0()) {
-                    photoViewer.B(true, false);
-                    return;
-                } else {
-                    return;
+    public static void b(tp tpVar) {
+        synchronized (c) {
+            kt ktVar = b;
+            ktVar.getClass();
+            et etVar = new et(ktVar);
+            while (etVar.hasNext()) {
+                hp hpVar = (hp) ((WeakReference) etVar.next()).get();
+                if (hpVar == tpVar || hpVar == null) {
+                    etVar.remove();
                 }
-            case 3:
-                ((bjb) obj).L();
-                return;
-            case 4:
-                ujb ujbVar = (ujb) obj;
-                LaunchActivity launchActivity = LaunchActivity.H1;
-                if (launchActivity != null) {
-                    launchActivity.onBackPressed();
-                    return;
-                } else {
-                    ujbVar.p();
-                    return;
-                }
-            case 5:
-                ((Runnable) obj).run();
-                return;
-            default:
-                ((prc) obj).run();
-                return;
+            }
         }
     }
+
+    public abstract void a();
+
+    public abstract boolean c(int i);
 }

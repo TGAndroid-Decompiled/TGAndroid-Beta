@@ -1,87 +1,91 @@
 package defpackage;
 
-import android.view.View;
-public final class c96 {
-    public rt2 a;
-    public int b;
-    public int c;
-    public boolean d;
-    public boolean e;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import android.graphics.Path;
+public class c96 {
+    public final ul1 a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public final Path e;
+    public final Path f;
+    public final Path g;
+    public ValueAnimator h;
+    public ValueAnimator i;
+    public int j;
+    public final float[] k;
+    public final float[] l;
+    public int m;
+    public boolean n;
+    public float o;
+    public final nvb p;
 
-    public final void a() {
-        int j;
-        boolean z = this.d;
-        rt2 rt2Var = this.a;
+    public c96(ul1 ul1Var, boolean z, nvb nvbVar) {
+        int i;
+        int i2;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        Paint paint3 = new Paint(1);
+        this.d = paint3;
+        this.e = new Path();
+        this.f = new Path();
+        this.g = new Path();
+        this.n = true;
+        this.o = 1.0f;
+        this.p = nvbVar;
+        this.a = ul1Var;
+        paint2.setStrokeWidth(ul.O(2.0f));
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        if (!sg0.B1) {
+            paint2.setStrokeJoin(Paint.Join.ROUND);
+        }
+        paint2.setColor(ul1Var.h);
+        paint.setStrokeWidth(ul.O(1.0f));
+        paint.setStyle(style);
+        paint.setColor(ul1Var.h);
+        paint3.setStrokeWidth(ul.O(10.0f));
+        paint3.setStyle(style);
+        paint3.setStrokeCap(Paint.Cap.ROUND);
+        paint3.setColor(ul1Var.h);
+        long[] jArr = ul1Var.a;
+        int length = jArr.length;
         if (z) {
-            j = rt2Var.f();
+            i = length << 3;
         } else {
-            j = rt2Var.j();
+            i = length << 2;
         }
-        this.c = j;
+        this.k = new float[i];
+        int length2 = jArr.length;
+        if (z) {
+            i2 = length2 << 3;
+        } else {
+            i2 = length2 << 2;
+        }
+        this.l = new float[i2];
     }
 
-    public final void b(int i, View view) {
-        int k;
-        rt2 rt2Var = this.a;
-        int i2 = 0;
-        if (Integer.MIN_VALUE == rt2Var.a) {
-            k = 0;
+    public void a() {
+        int i;
+        ul1 ul1Var = this.a;
+        int i2 = ul1Var.g;
+        nvb nvbVar = this.p;
+        if (i2 >= 0 && svb.f1(i2)) {
+            i = svb.w0(ul1Var.g, nvbVar);
+            this.m = i;
         } else {
-            k = rt2Var.k() - rt2Var.a;
-        }
-        if (k >= 0) {
-            boolean z = this.d;
-            rt2 rt2Var2 = this.a;
-            if (z) {
-                int a = rt2Var2.a(view);
-                rt2 rt2Var3 = this.a;
-                if (Integer.MIN_VALUE != rt2Var3.a) {
-                    i2 = rt2Var3.k() - rt2Var3.a;
-                }
-                this.c = i2 + a;
+            if (qo2.h(svb.w0(svb.d6, nvbVar)) < 0.5d) {
+                i = ul1Var.i;
             } else {
-                this.c = rt2Var2.d(view);
+                i = ul1Var.h;
             }
-            this.b = i;
-            return;
+            this.m = i;
         }
-        this.b = i;
-        boolean z2 = this.d;
-        rt2 rt2Var4 = this.a;
-        if (z2) {
-            int f = (rt2Var4.f() - k) - this.a.a(view);
-            this.c = this.a.f() - f;
-            if (f > 0) {
-                int b = this.c - this.a.b(view);
-                int j = this.a.j();
-                int min = b - (Math.min(this.a.d(view) - j, 0) + j);
-                if (min < 0) {
-                    this.c = Math.min(f, -min) + this.c;
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        int d = rt2Var4.d(view);
-        int j2 = d - this.a.j();
-        this.c = d;
-        if (j2 > 0) {
-            int f2 = (this.a.f() - Math.min(0, (this.a.f() - k) - this.a.a(view))) - (this.a.b(view) + d);
-            if (f2 < 0) {
-                this.c -= Math.min(j2, -f2);
-            }
-        }
-    }
-
-    public final void c() {
-        this.b = -1;
-        this.c = Integer.MIN_VALUE;
-        this.d = false;
-        this.e = false;
-    }
-
-    public final String toString() {
-        return "AnchorInfo{mPosition=" + this.b + ", mCoordinate=" + this.c + ", mLayoutFromEnd=" + this.d + ", mValid=" + this.e + '}';
+        this.c.setColor(i);
+        this.b.setColor(this.m);
+        this.d.setColor(this.m);
     }
 }

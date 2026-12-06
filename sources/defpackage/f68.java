@@ -1,37 +1,24 @@
 package defpackage;
+public final class f68 implements bz2 {
+    public final yo1 a;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class f68 implements RequestDelegate {
-    public final byte a;
-    public final k78 b;
-
-    public f68(k78 k78Var, byte b) {
-        this.a = b;
-        this.b = k78Var;
+    public f68(yo1 yo1Var) {
+        this.a = yo1Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        k78 k78Var = this.b;
-        switch (b) {
-            case 0:
-                k78Var.getClass();
-                pl.e3(new wh7(k78Var, tL_error, tLObject, (byte) 23));
-                return;
-            case 1:
-                k78Var.getClass();
-                pl.e3(new s38(k78Var, tL_error, (byte) 7));
-                return;
-            case 2:
-                k78Var.getClass();
-                pl.e3(new b68(k78Var, (byte) 5));
-                return;
-            default:
-                pl.e3(new s38(k78Var, tLObject, (byte) 6));
-                return;
+    public final oz2 getContext() {
+        return c54.a;
+    }
+
+    @Override
+    public final void resumeWith(Object obj) {
+        boolean z = obj instanceof il9;
+        yo1 yo1Var = this.a;
+        if (z) {
+            yo1Var.a(null, ((il9) obj).a);
+        } else {
+            yo1Var.a(obj, null);
         }
     }
 }

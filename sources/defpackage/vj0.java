@@ -1,37 +1,38 @@
 package defpackage;
+public final class vj0 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final CharSequence c;
+    public final fk0 d;
 
-import android.content.Context;
-import android.content.DialogInterface;
-import android.hardware.biometrics.BiometricPrompt;
-import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
-import android.os.CancellationSignal;
-import java.util.concurrent.Executor;
-public abstract class vj0 {
-    public static void a(BiometricPrompt biometricPrompt, BiometricPrompt.CryptoObject cryptoObject, CancellationSignal cancellationSignal, Executor executor, BiometricPrompt$AuthenticationCallback biometricPrompt$AuthenticationCallback) {
-        biometricPrompt.authenticate(cryptoObject, cancellationSignal, executor, biometricPrompt$AuthenticationCallback);
+    public vj0(fk0 fk0Var, int i, CharSequence charSequence, byte b) {
+        this.a = b;
+        this.d = fk0Var;
+        this.b = i;
+        this.c = charSequence;
     }
 
-    public static void b(BiometricPrompt biometricPrompt, CancellationSignal cancellationSignal, Executor executor, BiometricPrompt$AuthenticationCallback biometricPrompt$AuthenticationCallback) {
-        biometricPrompt.authenticate(cancellationSignal, executor, biometricPrompt$AuthenticationCallback);
-    }
-
-    public static BiometricPrompt c(BiometricPrompt.Builder builder) {
-        return builder.build();
-    }
-
-    public static BiometricPrompt.Builder d(Context context) {
-        return new BiometricPrompt.Builder(context);
-    }
-
-    public static void e(BiometricPrompt.Builder builder, CharSequence charSequence) {
-        builder.setDescription(charSequence);
-    }
-
-    public static void f(BiometricPrompt.Builder builder, CharSequence charSequence, Executor executor, DialogInterface.OnClickListener onClickListener) {
-        builder.setNegativeButton(charSequence, executor, onClickListener);
-    }
-
-    public static void g(BiometricPrompt.Builder builder, CharSequence charSequence) {
-        builder.setTitle(charSequence);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        CharSequence charSequence = this.c;
+        int i = this.b;
+        fk0 fk0Var = this.d;
+        switch (b) {
+            case 0:
+                qk0 qk0Var = fk0Var.m0;
+                q1e q1eVar = qk0Var.c;
+                q1e q1eVar2 = q1eVar;
+                if (q1eVar == null) {
+                    ?? obj = new Object();
+                    qk0Var.c = obj;
+                    q1eVar2 = obj;
+                }
+                q1eVar2.a(i, charSequence);
+                return;
+            default:
+                fk0Var.U(i, charSequence);
+                return;
+        }
     }
 }

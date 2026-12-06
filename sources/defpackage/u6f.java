@@ -1,123 +1,203 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.util.LongSparseArray;
-import org.telegram.messenger.a;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.List;
 public abstract class u6f {
-    public static b0a a;
-    public static b0a b;
-    public static b0a c;
-
-    public static b0a a(int i) {
-        if (i == 1) {
-            return a;
+    public static void a(Parcel parcel, int i, Boolean bool) {
+        if (bool == null) {
+            return;
         }
-        if (i == 2) {
-            return b;
-        }
-        if (i == 4) {
-            return c;
-        }
-        return null;
+        q(parcel, i, 4);
+        parcel.writeInt(bool.booleanValue() ? 1 : 0);
     }
 
-    public static void b(SharedPreferences sharedPreferences) {
-        int i;
-        boolean z;
-        boolean z2;
-        boolean z3 = false;
-        if (sharedPreferences.getBoolean("save_gallery", false) && e21.b) {
-            i = 7;
-        } else {
-            i = sharedPreferences.getInt("save_gallery_flags", -1);
+    public static void b(Parcel parcel, int i, Bundle bundle) {
+        if (bundle == null) {
+            return;
         }
-        if (i != -1) {
-            sharedPreferences.edit().remove("save_gallery").remove("save_gallery_flags").apply();
-            ?? a0aVar = new a0a();
-            a = a0aVar;
-            if ((i & 1) != 0) {
-                z = true;
+        int r = r(parcel, i);
+        parcel.writeBundle(bundle);
+        s(parcel, r);
+    }
+
+    public static void c(Parcel parcel, int i, byte[] bArr) {
+        if (bArr == null) {
+            return;
+        }
+        int r = r(parcel, i);
+        parcel.writeByteArray(bArr);
+        s(parcel, r);
+    }
+
+    public static void d(Parcel parcel, int i, byte[][] bArr) {
+        if (bArr == null) {
+            return;
+        }
+        int r = r(parcel, i);
+        parcel.writeInt(bArr.length);
+        for (byte[] bArr2 : bArr) {
+            parcel.writeByteArray(bArr2);
+        }
+        s(parcel, r);
+    }
+
+    public static void e(Parcel parcel, int i, Float f) {
+        if (f == null) {
+            return;
+        }
+        q(parcel, i, 4);
+        parcel.writeFloat(f.floatValue());
+    }
+
+    public static void f(Parcel parcel, int i, IBinder iBinder) {
+        if (iBinder == null) {
+            return;
+        }
+        int r = r(parcel, i);
+        parcel.writeStrongBinder(iBinder);
+        s(parcel, r);
+    }
+
+    public static void g(Parcel parcel, int i, int[] iArr) {
+        if (iArr == null) {
+            return;
+        }
+        int r = r(parcel, i);
+        parcel.writeIntArray(iArr);
+        s(parcel, r);
+    }
+
+    public static void h(Parcel parcel, int i, List list) {
+        if (list == null) {
+            return;
+        }
+        int r = r(parcel, i);
+        int size = list.size();
+        parcel.writeInt(size);
+        for (int i2 = 0; i2 < size; i2++) {
+            parcel.writeInt(((Integer) list.get(i2)).intValue());
+        }
+        s(parcel, r);
+    }
+
+    public static void i(Parcel parcel, int i, Integer num) {
+        if (num == null) {
+            return;
+        }
+        q(parcel, i, 4);
+        parcel.writeInt(num.intValue());
+    }
+
+    public static void j(Parcel parcel, int i, long[] jArr) {
+        if (jArr == null) {
+            return;
+        }
+        int r = r(parcel, i);
+        parcel.writeLongArray(jArr);
+        s(parcel, r);
+    }
+
+    public static void k(Parcel parcel, int i, Parcelable parcelable, int i2) {
+        if (parcelable == null) {
+            return;
+        }
+        int r = r(parcel, i);
+        parcelable.writeToParcel(parcel, i2);
+        s(parcel, r);
+    }
+
+    public static void l(Parcel parcel, int i, String str) {
+        if (str == null) {
+            return;
+        }
+        int r = r(parcel, i);
+        parcel.writeString(str);
+        s(parcel, r);
+    }
+
+    public static void m(Parcel parcel, int i, String[] strArr) {
+        if (strArr == null) {
+            return;
+        }
+        int r = r(parcel, i);
+        parcel.writeStringArray(strArr);
+        s(parcel, r);
+    }
+
+    public static void n(Parcel parcel, int i, List list) {
+        if (list == null) {
+            return;
+        }
+        int r = r(parcel, i);
+        parcel.writeStringList(list);
+        s(parcel, r);
+    }
+
+    public static void o(Parcel parcel, int i, Parcelable[] parcelableArr, int i2) {
+        if (parcelableArr == null) {
+            return;
+        }
+        int r = r(parcel, i);
+        parcel.writeInt(parcelableArr.length);
+        for (Parcelable parcelable : parcelableArr) {
+            if (parcelable == null) {
+                parcel.writeInt(0);
             } else {
-                z = false;
+                int dataPosition = parcel.dataPosition();
+                parcel.writeInt(1);
+                int dataPosition2 = parcel.dataPosition();
+                parcelable.writeToParcel(parcel, i2);
+                int dataPosition3 = parcel.dataPosition();
+                parcel.setDataPosition(dataPosition);
+                parcel.writeInt(dataPosition3 - dataPosition2);
+                parcel.setDataPosition(dataPosition3);
             }
-            a0aVar.b = z;
-            a0aVar.a = z;
-            a0aVar.c = 104857600L;
-            a0aVar.e("user", sharedPreferences);
-            ?? a0aVar2 = new a0a();
-            b = a0aVar2;
-            b0a b0aVar = a;
-            if ((i & 2) != 0) {
-                z2 = true;
+        }
+        s(parcel, r);
+    }
+
+    public static void p(Parcel parcel, int i, List list) {
+        if (list == null) {
+            return;
+        }
+        int r = r(parcel, i);
+        int size = list.size();
+        parcel.writeInt(size);
+        for (int i2 = 0; i2 < size; i2++) {
+            Parcelable parcelable = (Parcelable) list.get(i2);
+            if (parcelable == null) {
+                parcel.writeInt(0);
             } else {
-                z2 = false;
-            }
-            b0aVar.b = z2;
-            a0aVar2.a = z2;
-            a0aVar2.c = 104857600L;
-            a0aVar2.e("groups", sharedPreferences);
-            ?? a0aVar3 = new a0a();
-            c = a0aVar3;
-            if ((i & 4) != 0) {
-                z3 = true;
-            }
-            a0aVar3.b = z3;
-            a0aVar3.a = z3;
-            a0aVar3.c = 104857600L;
-            a0aVar3.e("channels", sharedPreferences);
-        } else {
-            a = b0a.d("user", sharedPreferences);
-            b = b0a.d("groups", sharedPreferences);
-            c = b0a.d("channels", sharedPreferences);
-        }
-        a.d = (byte) 1;
-        b.d = (byte) 2;
-        c.d = (byte) 4;
-    }
-
-    public static LongSparseArray c(SharedPreferences sharedPreferences) {
-        LongSparseArray longSparseArray = new LongSparseArray();
-        int i = sharedPreferences.getInt("count", 0);
-        for (int i2 = 0; i2 < i; i2++) {
-            ?? a0aVar = new a0a();
-            a0aVar.d = sharedPreferences.getLong(i2 + "_dialog_id", 0L);
-            a0aVar.a = sharedPreferences.getBoolean(i2 + "_photo", false);
-            a0aVar.b = sharedPreferences.getBoolean(i2 + "_video", false);
-            a0aVar.c = sharedPreferences.getLong(i2 + "_limitVideo", 104857600L);
-            long j = a0aVar.d;
-            if (j != 0) {
-                longSparseArray.put(j, a0aVar);
+                int dataPosition = parcel.dataPosition();
+                parcel.writeInt(1);
+                int dataPosition2 = parcel.dataPosition();
+                parcelable.writeToParcel(parcel, 0);
+                int dataPosition3 = parcel.dataPosition();
+                parcel.setDataPosition(dataPosition);
+                parcel.writeInt(dataPosition3 - dataPosition2);
+                parcel.setDataPosition(dataPosition3);
             }
         }
-        return longSparseArray;
+        s(parcel, r);
     }
 
-    public static boolean d(int r7, defpackage.kf4 r8, defpackage.e97 r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u6f.d(int, kf4, e97, int):boolean");
+    public static void q(Parcel parcel, int i, int i2) {
+        parcel.writeInt((i2 << 16) | i);
     }
 
-    public static void e(SharedPreferences sharedPreferences, LongSparseArray longSparseArray) {
-        sharedPreferences.edit().clear().apply();
-        SharedPreferences.Editor edit = sharedPreferences.edit();
-        edit.putInt("count", longSparseArray.size());
-        for (int i = 0; i < longSparseArray.size(); i++) {
-            zz9 zz9Var = (zz9) longSparseArray.valueAt(i);
-            edit.putLong(cq1.o(i, "_dialog_id"), zz9Var.d);
-            edit.putBoolean(i + "_photo", zz9Var.a);
-            edit.putBoolean(i + "_video", zz9Var.b);
-            edit.putLong(i + "_limitVideo", zz9Var.c);
-        }
-        edit.apply();
+    public static int r(Parcel parcel, int i) {
+        parcel.writeInt(i | (-65536));
+        parcel.writeInt(0);
+        return parcel.dataPosition();
     }
 
-    public static void f(int i) {
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
-        if (i == 1) {
-            a.e("user", sharedPreferences);
-        } else if (i == 2) {
-            b.e("groups", sharedPreferences);
-        } else if (i == 4) {
-            c.e("channels", sharedPreferences);
-        }
+    public static void s(Parcel parcel, int i) {
+        int dataPosition = parcel.dataPosition();
+        parcel.setDataPosition(i - 4);
+        parcel.writeInt(dataPosition - i);
+        parcel.setDataPosition(dataPosition);
     }
 }

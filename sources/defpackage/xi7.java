@@ -1,15 +1,15 @@
 package defpackage;
 public final class xi7 implements Runnable {
     public final byte a;
-    public final ak7 b;
+    public final gk7 b;
     public final long c;
-    public final boolean d;
+    public final long d;
 
-    public xi7(ak7 ak7Var, long j, boolean z, byte b) {
+    public xi7(gk7 gk7Var, long j, long j2, byte b) {
         this.a = b;
-        this.b = ak7Var;
+        this.b = gk7Var;
         this.c = j;
-        this.d = z;
+        this.d = j2;
     }
 
     @Override

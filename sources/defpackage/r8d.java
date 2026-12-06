@@ -1,29 +1,31 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class r8d {
-    public final ArrayList a = new ArrayList();
+import android.graphics.Canvas;
+public abstract class r8d {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public final synchronized boolean a(int i, int i2, boolean z) {
-        int i3 = 0;
-        while (true) {
-            if (i3 >= this.a.size()) {
-                break;
-            }
-            int[] iArr = (int[]) this.a.get(i3);
-            if (iArr[0] != i) {
-                i3++;
-            } else if (iArr[1] == i2 && iArr[2] == z && i3 == 0) {
-                return false;
-            } else {
-                this.a.remove(i3);
-            }
-        }
-        this.a.add(0, new int[]{i, i2, z ? 1 : 0});
-        while (this.a.size() > 4) {
-            ArrayList arrayList = this.a;
-            arrayList.remove(arrayList.size() - 1);
-        }
+    public r8d(int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+    }
+
+    public abstract Canvas a();
+
+    public abstract void b();
+
+    public abstract void c(Canvas canvas, float f);
+
+    public abstract void d();
+
+    public boolean e() {
         return true;
+    }
+
+    public void f() {
     }
 }

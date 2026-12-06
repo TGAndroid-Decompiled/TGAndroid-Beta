@@ -1,42 +1,39 @@
 package defpackage;
-public final class ikb {
-    public static final ikb e;
-    public boolean a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
 
-    static {
-        ?? obj = new Object();
-        obj.a = true;
-        obj.b = true;
-        obj.c = false;
-        obj.d = false;
-        e = obj;
-        obj.a = true;
-        obj.b = true;
-        obj.c = false;
-        obj.d = false;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.tl.TL_stories;
+public final class ikb extends wr5 {
+    public final ArrayList a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+
+    public ikb(TL_stories.StoryItem storyItem) {
+        for (int i = 0; i < storyItem.media_areas.size(); i++) {
+            if (storyItem.media_areas.get(i) instanceof TL_stories.TL_mediaAreaSuggestedReaction) {
+                if (this.a == null) {
+                    this.a = new ArrayList();
+                }
+                this.a.add(new fkb(this, (TL_stories.TL_mediaAreaSuggestedReaction) storyItem.media_areas.get(i)));
+            } else if (storyItem.media_areas.get(i) instanceof TL_stories.TL_mediaAreaWeather) {
+                if (this.a == null) {
+                    this.a = new ArrayList();
+                }
+                this.a.add(new hkb(this, (TL_stories.TL_mediaAreaWeather) storyItem.media_areas.get(i)));
+            }
+        }
     }
 
-    public static String a(String str, Class cls, boolean z) {
-        if (cls == null) {
-            return "ANONYMOUS";
-        }
-        if (cls.isArray()) {
-            Class<?> componentType = cls.getComponentType();
-            StringBuffer stringBuffer = new StringBuffer();
-            stringBuffer.append(a(componentType.getName(), componentType, z));
-            stringBuffer.append("[]");
-            return stringBuffer.toString();
-        } else if (z) {
-            int lastIndexOf = str.lastIndexOf(46);
-            if (lastIndexOf != -1) {
-                str = str.substring(lastIndexOf + 1);
+    @Override
+    public final void a(ImageReceiver imageReceiver) {
+        ArrayList arrayList = this.a;
+        if (arrayList != null) {
+            for (int i = 0; i < arrayList.size(); i++) {
+                ((ekb) arrayList.get(i)).c(imageReceiver.e);
+                ((ekb) arrayList.get(i)).b(true);
             }
-            return str.replace('$', '.');
-        } else {
-            return str.replace('$', '.');
         }
     }
 }

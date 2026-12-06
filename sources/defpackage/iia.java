@@ -1,116 +1,214 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class iia extends LinearLayout implements evb {
-    public final hvb a;
-    public final pc0 b;
-    public final bf0 c;
-    public final gta d;
-    public final TextView e;
-    public final ImageView f;
-    public final cm h;
-    public final cm n;
-    public int r;
+import java.util.AbstractCollection;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.RandomAccess;
+import java.util.Set;
+public class iia extends AbstractCollection implements Set {
+    public final Set a;
+    public final lq8 b;
 
-    public iia(Context context, hvb hvbVar) {
-        super(context);
-        this.a = hvbVar;
-        setOrientation(0);
-        this.b = new pc0((hvb) null);
-        bf0 bf0Var = new bf0(context);
-        this.c = bf0Var;
-        bf0Var.setRoundRadius(pl.M(14.0f));
-        gta gtaVar = new gta(context);
-        this.d = gtaVar;
-        gtaVar.setTextSize(15);
-        gtaVar.setTypeface(pl.o());
-        jwb.W(gtaVar, lvb.G6, hvbVar);
-        this.h = new cm(pl.M(24.0f), 7, gtaVar, false);
-        this.n = new cm(pl.M(24.0f), 7, gtaVar, false);
-        gtaVar.addOnAttachStateChangeListener(new fd(this, (byte) 19));
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setPadding(pl.M(6.66f), 0, pl.M(6.66f), 0);
-        textView.setTextSize(1, 11.0f);
-        textView.setTypeface(pl.o());
-        textView.setGravity(17);
-        jwb.X(textView, lvb.Ji, hvbVar);
-        int M = pl.M(10.0f);
-        int i = lvb.Fi;
-        ShapeDrawable b0 = lvb.b0(M, lvb.v0(i, hvbVar));
-        fwb M2 = jwb.M(i);
-        textView.setBackground(b0);
-        jwb.j(textView, b0, M2, null, hvbVar);
-        ImageView imageView = new ImageView(context);
-        this.f = imageView;
-        imageView.setImageResource(2131232067);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        jwb.s(imageView, lvb.m6, hvbVar, PorterDuff.Mode.SRC_IN);
-        if (ag6.a0) {
-            gtaVar.setGravity(21);
-            imageView.setScaleX(-1.0f);
-            addView(imageView, j0f.q(24, 24, 0.0f, 19, 12, 0, 0, 0));
-            addView(textView, j0f.q(-2, 20, 0.0f, 16, 0, 0, 0, 0));
-            addView(gtaVar, j0f.q(0, -1, 1.0f, 119, 18, 0, 0, 0));
-            addView(bf0Var, j0f.t(28, 28, 21, 18, 0, 18, 0));
+    public iia(Set set, lq8 lq8Var) {
+        this.a = set;
+        this.b = lq8Var;
+    }
+
+    @Override
+    public final boolean add(Object obj) {
+        u4f.f(this.b.apply(obj));
+        return this.a.add(obj);
+    }
+
+    @Override
+    public final boolean addAll(Collection collection) {
+        for (Object obj : collection) {
+            u4f.f(this.b.apply(obj));
+        }
+        return this.a.addAll(collection);
+    }
+
+    @Override
+    public final void clear() {
+        Set set = this.a;
+        boolean z = set instanceof RandomAccess;
+        lq8 lq8Var = this.b;
+        if (z && (set instanceof List)) {
+            List list = (List) set;
+            lq8Var.getClass();
+            int i = 0;
+            for (int i2 = 0; i2 < list.size(); i2++) {
+                Object obj = list.get(i2);
+                if (!lq8Var.apply(obj)) {
+                    if (i2 > i) {
+                        try {
+                            list.set(i, obj);
+                        } catch (IllegalArgumentException unused) {
+                            sye.c(list, lq8Var, i, i2);
+                            return;
+                        } catch (UnsupportedOperationException unused2) {
+                            sye.c(list, lq8Var, i, i2);
+                            return;
+                        }
+                    }
+                    i++;
+                }
+            }
+            list.subList(i, list.size()).clear();
             return;
         }
-        gtaVar.setGravity(19);
-        addView(bf0Var, j0f.t(28, 28, 19, 18, 0, 18, 0));
-        addView(gtaVar, j0f.q(0, -1, 1.0f, 119, 0, 0, 18, 0));
-        addView(textView, j0f.q(-2, 20, 0.0f, 16, 0, 0, 0, 0));
-        addView(imageView, j0f.q(24, 24, 0.0f, 21, 0, 0, 12, 0));
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(lvb.qi));
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(48.0f), 1073741824));
-    }
-
-    public void set(int r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iia.set(int):void");
-    }
-
-    @Override
-    public final void updateColors() {
-        int i = lvb.G6;
-        hvb hvbVar = this.a;
-        int v0 = lvb.v0(i, hvbVar);
-        gta gtaVar = this.d;
-        gtaVar.setTextColor(v0);
-        TextView textView = this.e;
-        lvb.A1(lvb.v0(lvb.Fi, hvbVar), textView.getBackground());
-        textView.invalidate();
-        int v02 = lvb.v0(lvb.m6, hvbVar);
-        int i2 = this.r;
-        ImageView imageView = this.f;
-        if (v02 != i2 || imageView.getColorFilter() == null) {
-            this.r = v02;
-            imageView.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.SRC_IN));
-        }
-        int i3 = lvb.qi;
-        this.n.k(Integer.valueOf(lvb.v0(i3, hvbVar)));
-        try {
-            cm cmVar = this.h;
-            if (cmVar != null) {
-                cmVar.k(Integer.valueOf(lvb.v0(i3, hvbVar)));
-                gtaVar.invalidate();
+        Iterator it = set.iterator();
+        lq8Var.getClass();
+        while (it.hasNext()) {
+            if (lq8Var.apply(it.next())) {
+                it.remove();
             }
-        } catch (Exception e) {
-            ef4.g(e, true);
+        }
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        boolean z;
+        Set set = this.a;
+        set.getClass();
+        try {
+            z = set.contains(obj);
+        } catch (ClassCastException | NullPointerException unused) {
+            z = false;
+        }
+        if (!z) {
+            return false;
+        }
+        return this.b.apply(obj);
+    }
+
+    @Override
+    public final boolean containsAll(Collection collection) {
+        for (Object obj : collection) {
+            if (!contains(obj)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        return j7f.a(this, obj);
+    }
+
+    @Override
+    public final int hashCode() {
+        return j7f.c(this);
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        Iterator it = this.a.iterator();
+        lq8 lq8Var = this.b;
+        u4f.l(lq8Var, "predicate");
+        boolean z = false;
+        int i = 0;
+        while (true) {
+            if (it.hasNext()) {
+                if (lq8Var.apply(it.next())) {
+                    break;
+                }
+                i++;
+            } else {
+                i = -1;
+                break;
+            }
+        }
+        if (i != -1) {
+            z = true;
+        }
+        return !z;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        Iterator it = this.a.iterator();
+        it.getClass();
+        lq8 lq8Var = this.b;
+        lq8Var.getClass();
+        return new zy5(it, lq8Var);
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        if (contains(obj) && this.a.remove(obj)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        Iterator it = this.a.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (this.b.apply(next) && collection.contains(next)) {
+                it.remove();
+                z = true;
+            }
+        }
+        return z;
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        Iterator it = this.a.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (this.b.apply(next) && !collection.contains(next)) {
+                it.remove();
+                z = true;
+            }
+        }
+        return z;
+    }
+
+    @Override
+    public final int size() {
+        int i = 0;
+        for (Object obj : this.a) {
+            if (this.b.apply(obj)) {
+                i++;
+            }
+        }
+        return i;
+    }
+
+    @Override
+    public final Object[] toArray() {
+        Iterator it = iterator();
+        ArrayList arrayList = new ArrayList();
+        while (true) {
+            zy5 zy5Var = (zy5) it;
+            if (zy5Var.hasNext()) {
+                arrayList.add(zy5Var.next());
+            } else {
+                return arrayList.toArray();
+            }
+        }
+    }
+
+    @Override
+    public final Object[] toArray(Object[] objArr) {
+        Iterator it = iterator();
+        ArrayList arrayList = new ArrayList();
+        while (true) {
+            zy5 zy5Var = (zy5) it;
+            if (zy5Var.hasNext()) {
+                arrayList.add(zy5Var.next());
+            } else {
+                return arrayList.toArray(objArr);
+            }
         }
     }
 }

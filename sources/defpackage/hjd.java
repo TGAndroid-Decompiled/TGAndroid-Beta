@@ -1,37 +1,19 @@
 package defpackage;
+public final class hjd extends kkd {
+    public final transient Object[] e;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class hjd extends w35 {
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
-        if (queryLocalInterface instanceof gid) {
-            return (gid) queryLocalInterface;
-        }
-        return new gid(iBinder);
+    public hjd(Object[] objArr) {
+        super((byte) 6);
+        this.e = objArr;
     }
 
     @Override
-    public final int i() {
-        return 12600000;
+    public final java.lang.Object get(java.lang.Object r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hjd.get(java.lang.Object):java.lang.Object");
     }
 
     @Override
-    public final String l() {
-        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+    public final int size() {
+        return 1;
     }
 }

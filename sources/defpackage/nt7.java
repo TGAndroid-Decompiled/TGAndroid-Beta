@@ -1,4 +1,13 @@
 package defpackage;
-public interface nt7 {
-    void didReceivedNotification(int i, int i2, Object... objArr);
+
+import android.content.AsyncQueryHandler;
+import android.os.Message;
+public final class nt7 extends AsyncQueryHandler {
+    @Override
+    public final void handleMessage(Message message) {
+        try {
+            super.handleMessage(message);
+        } catch (Throwable unused) {
+        }
+    }
 }

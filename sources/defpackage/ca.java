@@ -1,112 +1,89 @@
 package defpackage;
 
-import android.net.Uri;
+import android.os.Parcel;
+import android.os.Parcelable;
 import java.util.Arrays;
-public final class ca {
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public static final String p;
-    public static final String q;
-    public static final String r;
-    public static final String s;
-    public final int a;
-    public final Uri[] b;
-    public final nx6[] c;
-    public final int[] d;
-    public final long[] e;
-    public final String[] f;
-    public final da[] g;
+import java.util.regex.Pattern;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class ca extends c4 {
+    public static final Parcelable.Creator<ca> CREATOR = new pmd((byte) 19);
+    public final long a;
+    public final String b;
+    public final long c;
+    public final boolean d;
+    public final String[] e;
+    public final boolean f;
+    public final boolean h;
 
-    static {
-        String str = wjc.a;
-        h = "0";
-        i = "1";
-        j = "2";
-        k = "3";
-        l = "4";
-        m = "5";
-        n = "6";
-        o = "7";
-        p = "8";
-        q = "9";
-        r = "a";
-        s = "b";
+    public ca(long j, String str, long j2, boolean z, String[] strArr, boolean z2, boolean z3) {
+        this.a = j;
+        this.b = str;
+        this.c = j2;
+        this.d = z;
+        this.e = strArr;
+        this.f = z2;
+        this.h = z3;
     }
 
-    public ca(int i2, int[] iArr, nx6[] nx6VarArr, long[] jArr, String[] strArr, da[] daVarArr) {
-        boolean z;
-        Uri uri;
-        int i3 = 0;
-        if (iArr.length == nx6VarArr.length) {
-            z = true;
-        } else {
-            z = false;
-        }
-        q4f.f(z);
-        q4f.f(iArr.length == daVarArr.length);
-        this.a = i2;
-        this.d = iArr;
-        this.c = nx6VarArr;
-        this.e = jArr;
-        this.b = new Uri[nx6VarArr.length];
-        while (true) {
-            Uri[] uriArr = this.b;
-            if (i3 < uriArr.length) {
-                nx6 nx6Var = nx6VarArr[i3];
-                if (nx6Var == null) {
-                    uri = null;
-                } else {
-                    ix6 ix6Var = nx6Var.b;
-                    ix6Var.getClass();
-                    uri = ix6Var.a;
+    public final JSONObject b() {
+        JSONObject jSONObject = new JSONObject();
+        try {
+            jSONObject.put("id", this.b);
+            long j = this.a;
+            Pattern pattern = we1.a;
+            jSONObject.put("position", j / 1000.0d);
+            jSONObject.put("isWatched", this.d);
+            jSONObject.put("isEmbedded", this.f);
+            jSONObject.put("duration", this.c / 1000.0d);
+            jSONObject.put("expanded", this.h);
+            String[] strArr = this.e;
+            if (strArr != null) {
+                JSONArray jSONArray = new JSONArray();
+                for (String str : strArr) {
+                    jSONArray.put(str);
                 }
-                uriArr[i3] = uri;
-                i3++;
-            } else {
-                this.f = strArr;
-                this.g = daVarArr;
-                return;
+                jSONObject.put("breakClipIds", jSONArray);
             }
+        } catch (JSONException unused) {
         }
-    }
-
-    public final int a(int i2) {
-        int i3;
-        int i4 = i2 + 1;
-        while (true) {
-            int[] iArr = this.d;
-            if (i4 >= iArr.length || (i3 = iArr[i4]) == 0 || i3 == 1) {
-                break;
-            }
-            i4++;
-        }
-        return i4;
+        return jSONObject;
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (obj != null && ca.class == obj.getClass()) {
-            ca caVar = (ca) obj;
-            if (this.a == caVar.a && Arrays.equals(this.c, caVar.c) && Arrays.equals(this.d, caVar.d) && Arrays.equals(this.e, caVar.e) && Arrays.equals(this.f, caVar.f) && Arrays.equals(this.g, caVar.g)) {
-                return true;
-            }
+        if (!(obj instanceof ca)) {
             return false;
+        }
+        ca caVar = (ca) obj;
+        if (we1.d(this.b, caVar.b) && this.a == caVar.a && this.c == caVar.c && this.d == caVar.d && Arrays.equals(this.e, caVar.e) && this.f == caVar.f && this.h == caVar.h) {
+            return true;
         }
         return false;
     }
 
     public final int hashCode() {
-        int hashCode = Arrays.hashCode(this.c);
-        int hashCode2 = Arrays.hashCode(this.d);
-        int hashCode3 = Arrays.hashCode(this.e);
-        return (Arrays.hashCode(this.g) + ((((hashCode3 + ((hashCode2 + ((hashCode + (((this.a * 31) - 1) * 961)) * 31)) * 31)) * 29791) + Arrays.hashCode(this.f)) * 31)) * 31;
+        return this.b.hashCode();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 2, 8);
+        parcel.writeLong(this.a);
+        u6f.l(parcel, 3, this.b);
+        u6f.q(parcel, 4, 8);
+        parcel.writeLong(this.c);
+        u6f.q(parcel, 5, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        u6f.m(parcel, 6, this.e);
+        u6f.q(parcel, 7, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        u6f.q(parcel, 8, 4);
+        parcel.writeInt(this.h ? 1 : 0);
+        u6f.s(parcel, r);
     }
 }

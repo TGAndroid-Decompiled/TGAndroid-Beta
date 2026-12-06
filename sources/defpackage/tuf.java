@@ -1,32 +1,76 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class tuf extends c4 {
-    public static final Parcelable.Creator<tuf> CREATOR = new shd((byte) 7);
-    public final boolean a;
+import android.content.ContentResolver;
+import android.net.Uri;
+import java.util.HashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.regex.Pattern;
+public abstract class tuf {
+    public static HashMap f;
+    public static Object k;
+    public static boolean l;
+    public static final Uri a = Uri.parse("content://com.google.android.gsf.gservices");
+    public static final Uri b = Uri.parse("content://com.google.android.gsf.gservices/prefix");
+    public static final Pattern c = Pattern.compile("^(1|true|t|on|yes|y)$", 2);
+    public static final Pattern d = Pattern.compile("^(0|false|f|off|no|n)$", 2);
+    public static final AtomicBoolean e = new AtomicBoolean();
+    public static final HashMap g = new HashMap();
+    public static final HashMap h = new HashMap();
+    public static final HashMap i = new HashMap();
+    public static final HashMap j = new HashMap();
+    public static final String[] m = new String[0];
 
-    public tuf(boolean z) {
-        this.a = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof tuf) || this.a != ((tuf) obj).a) {
-            return false;
+    public static Object a(HashMap hashMap, String str, Object obj) {
+        synchronized (tuf.class) {
+            if (hashMap.containsKey(str)) {
+                Object obj2 = hashMap.get(str);
+                if (obj2 != null) {
+                    obj = obj2;
+                }
+                return obj;
+            }
+            return null;
         }
-        return true;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    public static java.lang.String b(android.content.ContentResolver r14, java.lang.String r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tuf.b(android.content.ContentResolver, java.lang.String):java.lang.String");
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        q6f.s(parcel, r);
+    public static void c(ContentResolver contentResolver) {
+        HashMap hashMap = f;
+        AtomicBoolean atomicBoolean = e;
+        if (hashMap == null) {
+            atomicBoolean.set(false);
+            f = new HashMap();
+            k = new Object();
+            l = false;
+            contentResolver.registerContentObserver(a, true, new ve1(null, (byte) 1));
+        } else if (atomicBoolean.getAndSet(false)) {
+            f.clear();
+            g.clear();
+            h.clear();
+            i.clear();
+            j.clear();
+            k = new Object();
+            l = false;
+        }
+    }
+
+    public static void d(Object obj, String str, String str2) {
+        synchronized (tuf.class) {
+            if (obj == k) {
+                f.put(str, str2);
+            }
+        }
+    }
+
+    public static void e(Object obj, HashMap hashMap, String str, Object obj2) {
+        synchronized (tuf.class) {
+            if (obj == k) {
+                hashMap.put(str, obj2);
+                f.remove(str);
+            }
+        }
     }
 }

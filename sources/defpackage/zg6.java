@@ -1,32 +1,47 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_stories;
-public final class zg6 extends bqa {
-    public final gh6 z2;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.tgnet.TLRPC;
+public final class zg6 extends d6 {
+    public final lh6 a;
 
-    public zg6(gh6 gh6Var, Context context, tpa tpaVar, gh6 gh6Var2, yg6 yg6Var, hvb hvbVar) {
-        super(context, 0L, tpaVar, 0, null, null, null, 8, 0, gh6Var2, yg6Var, 0, hvbVar, null);
-        this.z2 = gh6Var;
+    public zg6(lh6 lh6Var) {
+        this.a = lh6Var;
     }
 
     @Override
-    public final boolean I() {
-        return true;
-    }
-
-    @Override
-    public final int M0() {
-        return 32;
-    }
-
-    @Override
-    public final int d1() {
-        return 3;
-    }
-
-    @Override
-    public final TL_stories.MediaArea getStoriesArea() {
-        return this.z2.T0;
+    public final void b(int i) {
+        lh6 lh6Var = this.a;
+        if (i == -1) {
+            lh6Var.finishFragment();
+            return;
+        }
+        int i2 = 1;
+        if (i == 1) {
+            try {
+                TLRPC.GeoPoint geoPoint = lh6Var.J0.k.media.geo;
+                double d = geoPoint.lat;
+                double d2 = geoPoint._long;
+                lh6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
+            } catch (Exception e) {
+                if4.g(e, true);
+            }
+        } else if (i == 5) {
+            lh6Var.C0(false);
+        } else if (i == 6) {
+            lh6Var.B0(null);
+        } else if ((i == 2 || i == 3 || i == 4) && lh6Var.F != null) {
+            lh6Var.D0();
+            w45 w45Var = lh6Var.F;
+            if (i != 3) {
+                if (i == 4) {
+                    i2 = 2;
+                } else {
+                    i2 = 0;
+                }
+            }
+            w45Var.j(i2);
+        }
     }
 }

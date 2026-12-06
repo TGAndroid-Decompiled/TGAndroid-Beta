@@ -1,12 +1,17 @@
 package defpackage;
-public final class s11 extends u11 {
+public final class s11 extends z11 {
     @Override
     public final int b() {
-        return -47814;
+        return -30208;
     }
 
     @Override
-    public final int d() {
-        return 2131624133;
+    public final float c() {
+        return 0.25f;
+    }
+
+    @Override
+    public final float i() {
+        return 0.25f;
     }
 }

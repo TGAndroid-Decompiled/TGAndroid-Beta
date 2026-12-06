@@ -1,155 +1,193 @@
 package defpackage;
 
-import android.hardware.Sensor;
-import android.hardware.SensorManager;
-import android.media.AudioRecord;
-import android.os.PowerManager;
-import android.telephony.TelephonyManager;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
-public final class nr6 implements Runnable {
-    public final byte a;
-    public final MediaController b;
+import android.media.MediaCodecInfo;
+import android.os.Build;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+public abstract class nr6 {
+    public static final HashMap a = new HashMap();
 
-    public nr6(MediaController mediaController, byte b) {
-        this.a = b;
-        this.b = mediaController;
+    public static void a(String str, ArrayList arrayList) {
+        if ("audio/raw".equals(str)) {
+            if (Build.VERSION.SDK_INT < 26 && Build.DEVICE.equals("R9") && arrayList.size() == 1 && ((er6) arrayList.get(0)).a.equals("OMX.MTK.AUDIO.DECODER.RAW")) {
+                arrayList.add(er6.i("OMX.google.raw.decoder", "audio/raw", "audio/raw", null, false, true, false, false));
+            }
+            Collections.sort(arrayList, new n01(new eg6((byte) 6), (byte) 6));
+        }
+        if (Build.VERSION.SDK_INT < 32 && arrayList.size() > 1 && "OMX.qti.audio.decoder.flac".equals(((er6) arrayList.get(0)).a)) {
+            arrayList.add((er6) arrayList.remove(0));
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        MediaController mediaController = this.b;
-        switch (b) {
-            case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                try {
-                    mediaController.B1 = (char) 48000;
-                    int minBufferSize = AudioRecord.getMinBufferSize(48000, 16, 2);
-                    if (minBufferSize <= 0) {
-                        minBufferSize = 1280;
+    public static MediaCodecInfo.CodecProfileLevel b(int i, int i2) {
+        MediaCodecInfo.CodecProfileLevel codecProfileLevel = new MediaCodecInfo.CodecProfileLevel();
+        codecProfileLevel.profile = i;
+        codecProfileLevel.level = i2;
+        return codecProfileLevel;
+    }
+
+    public static String c(or4 or4Var) {
+        lm2 d;
+        boolean z;
+        String str = or4Var.t;
+        if ("audio/eac3-joc".equals(str)) {
+            if (!Objects.equals(Build.MANUFACTURER, "Google")) {
+                return "audio/eac3";
+            }
+            return null;
+        } else if (!"audio/vnd.dts.hd".equals(str) && !"audio/vnd.dts.uhd;profile=p2".equals(str)) {
+            if ("video/dolby-vision".equals(str) && (d = mm2.d(or4Var)) != null && (z = d.c)) {
+                u4f.p(z);
+                int i = d.a;
+                if (i != 16 && i != 256) {
+                    if (i == 512) {
+                        return "video/avc";
                     }
-                    mediaController.A1 = minBufferSize;
-                    while (i < 5) {
-                        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(mediaController.A1);
-                        allocateDirect.order(ByteOrder.nativeOrder());
-                        mediaController.y1.add(allocateDirect);
-                        i++;
-                    }
-                    return;
-                } catch (Exception e) {
-                    ef4.g(e, true);
-                    return;
-                }
-            case 1:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
-                try {
-                    mediaController.q0 = kh7.e1().getFloat("playbackSpeed", 1.0f);
-                    mediaController.r0 = kh7.e1().getFloat("musicPlaybackSpeed", 1.0f);
-                    mediaController.s0 = kh7.e1().getFloat("fastPlaybackSpeed", 1.8f);
-                    mediaController.t0 = kh7.e1().getFloat("fastMusicPlaybackSpeed", 1.8f);
-                    SensorManager sensorManager = (SensorManager) a.b.getSystemService("sensor");
-                    mediaController.c = sensorManager;
-                    mediaController.h = sensorManager.getDefaultSensor(10);
-                    Sensor defaultSensor = mediaController.c.getDefaultSensor(9);
-                    mediaController.n = defaultSensor;
-                    if (mediaController.h == null || defaultSensor == null) {
-                        if (e21.a) {
-                            ef4.b("gravity or linear sensor not found");
+                    if (i == 1024) {
+                        wn2 wn2Var = or4Var.L;
+                        if (wn2Var == null || wn2Var.c != 6 || wn2Var.b != 1) {
+                            return "video/av01";
                         }
-                        mediaController.f = mediaController.c.getDefaultSensor(1);
-                        mediaController.h = null;
-                        mediaController.n = null;
+                        return null;
                     }
-                    mediaController.e = mediaController.c.getDefaultSensor(8);
-                    mediaController.d = ((PowerManager) a.b.getSystemService("power")).newWakeLock(32, "telegram:proximity_lock");
-                } catch (Exception e2) {
-                    ef4.g(e2, true);
+                } else {
+                    return "video/hevc";
                 }
-                try {
-                    js6 js6Var = new js6(mediaController);
-                    TelephonyManager telephonyManager = (TelephonyManager) a.b.getSystemService("phone");
-                    if (telephonyManager != null) {
-                        telephonyManager.listen(js6Var, 32);
-                        return;
-                    }
-                    return;
-                } catch (Exception e3) {
-                    ef4.g(e3, true);
-                    return;
-                }
-            case 2:
-                ConcurrentHashMap concurrentHashMap3 = MediaController.W1;
-                while (i < 4) {
-                    rt7.f(i).a(mediaController, 145);
-                    rt7.f(i).a(mediaController, 138);
-                    rt7.f(i).a(mediaController, 1);
-                    rt7.f(i).a(mediaController, 7);
-                    rt7.f(i).a(mediaController, 44);
-                    rt7.f(i).a(mediaController, 76);
-                    rt7.f(i).a(mediaController, 35);
-                    rt7.f(i).a(mediaController, 249);
-                    rt7.e().a(mediaController, 290);
-                    i++;
-                }
-                return;
-            case 3:
-                ConcurrentHashMap concurrentHashMap4 = MediaController.W1;
-                Sensor sensor = mediaController.h;
-                if (sensor != null) {
-                    mediaController.c.unregisterListener(mediaController, sensor);
-                }
-                Sensor sensor2 = mediaController.n;
-                if (sensor2 != null) {
-                    mediaController.c.unregisterListener(mediaController, sensor2);
-                }
-                Sensor sensor3 = mediaController.f;
-                if (sensor3 != null) {
-                    mediaController.c.unregisterListener(mediaController, sensor3);
-                }
-                mediaController.c.unregisterListener(mediaController, mediaController.e);
-                return;
-            case 4:
-                ConcurrentHashMap concurrentHashMap5 = MediaController.W1;
-                Sensor sensor4 = mediaController.n;
-                if (sensor4 != null) {
-                    mediaController.c.registerListener(mediaController, sensor4, 30000);
-                }
-                Sensor sensor5 = mediaController.h;
-                if (sensor5 != null) {
-                    mediaController.c.registerListener(mediaController, sensor5, 30000);
-                }
-                Sensor sensor6 = mediaController.f;
-                if (sensor6 != null) {
-                    mediaController.c.registerListener(mediaController, sensor6, 30000);
-                }
-                mediaController.c.registerListener(mediaController, mediaController.e, 3);
-                return;
-            case 5:
-                ConcurrentHashMap concurrentHashMap6 = MediaController.W1;
-                mediaController.Q();
-                return;
-            case 6:
-                ConcurrentHashMap concurrentHashMap7 = MediaController.W1;
-                mediaController.M1 = null;
-                rt7.f(mediaController.i1).k(159, Integer.valueOf(mediaController.h1));
-                return;
-            default:
-                ConcurrentHashMap concurrentHashMap8 = MediaController.W1;
-                mediaController.b0(true);
-                mediaController.f1 = new AudioRecord(0, mediaController.B1, 16, 2, mediaController.A1);
-                System.currentTimeMillis();
-                mediaController.m1 = 0;
-                mediaController.w1 = 0L;
-                mediaController.z1.rewind();
-                mediaController.f1.startRecording();
-                mediaController.N1.b(mediaController.P1);
-                rt7.f(mediaController.i1).k(162, new Object[0]);
-                return;
+            }
+            if ("video/mv-hevc".equals(str)) {
+                return "video/hevc";
+            }
+            return null;
+        } else {
+            return "audio/vnd.dts";
         }
+    }
+
+    public static String d(MediaCodecInfo mediaCodecInfo, String str, String str2) {
+        String[] supportedTypes;
+        for (String str3 : mediaCodecInfo.getSupportedTypes()) {
+            if (str3.equalsIgnoreCase(str2)) {
+                return str3;
+            }
+        }
+        if (str2.equals("video/dolby-vision")) {
+            if ("OMX.MS.HEVCDV.Decoder".equals(str)) {
+                return "video/hevcdv";
+            }
+            if ("OMX.RTK.video.decoder".equals(str) || "OMX.realtek.video.decoder.tunneled".equals(str)) {
+                return "video/dv_hevc";
+            }
+            return null;
+        } else if (str2.equals("video/mv-hevc")) {
+            if ("c2.qti.mvhevc.decoder".equals(str) || "c2.qti.mvhevc.decoder.secure".equals(str)) {
+                return "video/x-mvhevc";
+            }
+            return null;
+        } else if (str2.equals("audio/alac") && "OMX.lge.alac.decoder".equals(str)) {
+            return "audio/x-lg-alac";
+        } else {
+            if (str2.equals("audio/flac") && "OMX.lge.flac.decoder".equals(str)) {
+                return "audio/x-lg-flac";
+            }
+            if (str2.equals("audio/ac3") && "OMX.lge.ac3.decoder".equals(str)) {
+                return "audio/lg-ac3";
+            }
+            return null;
+        }
+    }
+
+    public static synchronized List e(String str, boolean z, boolean z2) {
+        synchronized (nr6.class) {
+            jr6 jr6Var = new jr6(str, z, z2);
+            HashMap hashMap = a;
+            List list = (List) hashMap.get(jr6Var);
+            if (list != null) {
+                return list;
+            }
+            ArrayList f = f(jr6Var, new r41(z, z2, str.equals("video/mv-hevc")));
+            if (z && f.isEmpty() && Build.VERSION.SDK_INT == 23) {
+                f = f(jr6Var, new rif((byte) 21));
+                if (!f.isEmpty()) {
+                    vnd.f("MediaCodecUtil", "MediaCodecList API didn't list secure decoder for: " + str + ". Assuming: " + ((er6) f.get(0)).a);
+                }
+            }
+            a(str, f);
+            ys5 q = ys5.q(f);
+            hashMap.put(jr6Var, q);
+            return q;
+        }
+    }
+
+    public static java.util.ArrayList f(defpackage.jr6 r20, defpackage.lr6 r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nr6.f(jr6, lr6):java.util.ArrayList");
+    }
+
+    public static ig9 g(or4 or4Var, boolean z, boolean z2) {
+        Iterable e;
+        List e2 = e(or4Var.t, z, z2);
+        String c = c(or4Var);
+        if (c == null) {
+            ws5 ws5Var = ys5.b;
+            e = ig9.e;
+        } else {
+            e = e(c, z, z2);
+        }
+        vs5 p = ys5.p();
+        p.d(e2);
+        p.d(e);
+        return p.f();
+    }
+
+    public static boolean h(MediaCodecInfo mediaCodecInfo, String str, boolean z, String str2) {
+        if (!mediaCodecInfo.isEncoder()) {
+            if (z || !str.endsWith(".secure")) {
+                int i = Build.VERSION.SDK_INT;
+                if (i < 24 && (("OMX.SEC.aac.dec".equals(str) || "OMX.Exynos.AAC.Decoder".equals(str)) && "samsung".equals(Build.MANUFACTURER))) {
+                    String str3 = Build.DEVICE;
+                    if (str3.startsWith("zeroflte") || str3.startsWith("zerolte") || str3.startsWith("zenlte") || "SC-05G".equals(str3) || "marinelteatt".equals(str3) || "404SC".equals(str3) || "SC-04G".equals(str3) || "SCV31".equals(str3)) {
+                        return false;
+                    }
+                }
+                if (i != 23 || !"audio/eac3-joc".equals(str2) || !"OMX.MTK.AUDIO.DECODER.DSPAC3".equals(str)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public static boolean i(MediaCodecInfo mediaCodecInfo, String str) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            return mediaCodecInfo.isHardwareAccelerated();
+        }
+        return !j(mediaCodecInfo, str);
+    }
+
+    public static boolean j(MediaCodecInfo mediaCodecInfo, String str) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            return mediaCodecInfo.isSoftwareOnly();
+        }
+        if (!al7.i(str)) {
+            String c = a0e.c(mediaCodecInfo.getName());
+            if (!c.startsWith("arc.")) {
+                if (!c.startsWith("omx.google.") && !c.startsWith("omx.ffmpeg.")) {
+                    if ((!c.startsWith("omx.sec.") || !c.contains(".sw.")) && !c.equals("omx.qcom.video.decoder.hevcswvdec") && !c.startsWith("c2.android.") && !c.startsWith("c2.google.")) {
+                        if (c.startsWith("omx.") || c.startsWith("c2.")) {
+                            return false;
+                        }
+                        return true;
+                    }
+                    return true;
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
     }
 }

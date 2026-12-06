@@ -1,59 +1,28 @@
 package defpackage;
+public final class d51 implements Runnable {
+    public final byte a;
+    public final k51 b;
 
-import android.content.Context;
-import android.text.Editable;
-public final class d51 extends dw3 {
-    public final byte F;
-    public final f51 G;
+    public d51(k51 k51Var, byte b) {
+        this.a = b;
+        this.b = k51Var;
+    }
 
-    public d51(f51 f51Var, Context context, String str, int i, hvb hvbVar, byte b) {
-        super(context, str, false, false, i, hvbVar);
-        this.F = b;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        k51 k51Var = this.b;
         switch (b) {
+            case 0:
+                k51Var.j0();
+                return;
             case 1:
-                this.G = f51Var;
-                super(context, str, true, false, i, hvbVar);
+                k51Var.n0();
                 return;
             default:
-                this.G = f51Var;
-                return;
-        }
-    }
-
-    @Override
-    public final void a(boolean z) {
-        wa waVar;
-        wa waVar2;
-        byte b = this.F;
-        f51 f51Var = this.G;
-        switch (b) {
-            case 0:
-                if (z && (waVar = f51Var.a) != null) {
-                    waVar.C0(2);
-                    return;
-                }
-                return;
-            default:
-                if (z && (waVar2 = f51Var.a) != null) {
-                    waVar2.C0(3);
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void b(Editable editable) {
-        byte b = this.F;
-        f51 f51Var = this.G;
-        switch (b) {
-            case 0:
-                f51Var.n.c(f51Var.s.getText().toString(), f51Var.w.getText().toString());
-                f51Var.g0(true);
-                return;
-            default:
-                f51Var.n.c(f51Var.s.getText().toString(), f51Var.w.getText().toString());
-                f51Var.g0(true);
+                d51 d51Var = k51Var.e;
+                ul.r(d51Var);
+                ul.f3(d51Var, 5000L);
                 return;
         }
     }

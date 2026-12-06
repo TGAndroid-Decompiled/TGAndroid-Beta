@@ -1,124 +1,151 @@
 package defpackage;
 
-import android.os.Parcel;
-public final class jqd extends acd {
-    public final wga b;
-    public final Class c;
+import android.os.SystemClock;
+import java.net.DatagramPacket;
+import java.net.DatagramSocket;
+import java.net.InetAddress;
+import java.net.SocketTimeoutException;
+import java.util.Arrays;
+public abstract class jqd {
+    public static final Object a = new Object();
+    public static final Object b = new Object();
+    public static boolean c;
+    public static long d;
 
-    public jqd(wga wgaVar) {
-        super("com.google.android.gms.cast.framework.ISessionManagerListener", (byte) 4);
-        this.b = wgaVar;
-        this.c = ne1.class;
+    public static void a() {
+        synchronized (b) {
+        }
     }
 
-    @Override
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        boolean z = false;
-        Class cls = this.c;
-        wga wgaVar = this.b;
-        switch (i) {
-            case 1:
-                ix7 ix7Var = new ix7(wgaVar);
-                parcel2.writeNoException();
-                itd.d(parcel2, ix7Var);
-                return true;
-            case 2:
-                dp5 T = ix7.T(parcel.readStrongBinder());
-                itd.b(parcel);
-                pfa pfaVar = (pfa) ix7.U(T);
-                if (cls.isInstance(pfaVar) && wgaVar != null) {
-                    wgaVar.b((pfa) cls.cast(pfaVar));
+    public static long b() {
+        byte b2;
+        SocketTimeoutException socketTimeoutException;
+        byte[] bArr;
+        DatagramSocket datagramSocket = new DatagramSocket();
+        try {
+            synchronized (b) {
+            }
+            datagramSocket.setSoTimeout(1000);
+            a();
+            InetAddress[] allByName = InetAddress.getAllByName("time.android.com");
+            int length = allByName.length;
+            byte b3 = 0;
+            SocketTimeoutException socketTimeoutException2 = null;
+            int i = 0;
+            int i2 = 0;
+            while (i < length) {
+                byte[] bArr2 = new byte[48];
+                DatagramPacket datagramPacket = new DatagramPacket(bArr2, 48, allByName[i], 123);
+                bArr2[b3] = 27;
+                long currentTimeMillis = System.currentTimeMillis();
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                if (currentTimeMillis == 0) {
+                    Arrays.fill(bArr2, 40, 48, b3);
+                    b2 = b3;
+                    socketTimeoutException = socketTimeoutException2;
+                    bArr = bArr2;
+                } else {
+                    long j = currentTimeMillis / 1000;
+                    Long.signum(j);
+                    long j2 = currentTimeMillis - (j * 1000);
+                    b2 = b3;
+                    socketTimeoutException = socketTimeoutException2;
+                    long j3 = j + 2208988800L;
+                    bArr = bArr2;
+                    bArr[40] = (byte) (j3 >> 24);
+                    bArr[41] = (byte) (j3 >> 16);
+                    bArr[42] = (byte) (j3 >> 8);
+                    bArr[43] = (byte) j3;
+                    long j4 = (j2 * 4294967296L) / 1000;
+                    bArr[44] = (byte) (j4 >> 24);
+                    bArr[45] = (byte) (j4 >> 16);
+                    bArr[46] = (byte) (j4 >> 8);
+                    bArr[47] = (byte) (Math.random() * 255.0d);
                 }
-                parcel2.writeNoException();
-                return true;
-            case 3:
-                dp5 T2 = ix7.T(parcel.readStrongBinder());
-                String readString = parcel.readString();
-                itd.b(parcel);
-                pfa pfaVar2 = (pfa) ix7.U(T2);
-                if (cls.isInstance(pfaVar2) && wgaVar != null) {
-                    wgaVar.p((pfa) cls.cast(pfaVar2), readString);
+                datagramSocket.send(datagramPacket);
+                byte[] bArr3 = bArr;
+                try {
+                    datagramSocket.receive(new DatagramPacket(bArr3, 48));
+                    long elapsedRealtime2 = SystemClock.elapsedRealtime();
+                    long j5 = (elapsedRealtime2 - elapsedRealtime) + currentTimeMillis;
+                    byte b4 = bArr3[b2];
+                    byte b5 = (byte) ((b4 >> 6) & 3);
+                    byte b6 = (byte) (b4 & 7);
+                    int i3 = bArr3[1] & 255;
+                    long d2 = d(24, bArr3);
+                    long d3 = d(32, bArr3);
+                    long d4 = d(40, bArr3);
+                    if (b5 != 3) {
+                        if (b6 != 4 && b6 != 5) {
+                            du3.d(to9.k(b6, "SNTP: Untrusted mode: "));
+                        } else if (i3 != 0 && i3 <= 15) {
+                            if (d4 == 0) {
+                                du3.d("SNTP: Zero transmitTime");
+                            }
+                        } else {
+                            du3.d(to9.k(i3, "SNTP: Untrusted stratum: "));
+                        }
+                    } else {
+                        du3.d("SNTP: Unsynchronized server");
+                    }
+                    long j6 = (j5 + (((d4 - j5) + (d3 - d2)) / 2)) - elapsedRealtime2;
+                    datagramSocket.close();
+                    return j6;
+                } catch (SocketTimeoutException e) {
+                    if (socketTimeoutException == null) {
+                        socketTimeoutException2 = e;
+                    } else {
+                        SocketTimeoutException socketTimeoutException3 = socketTimeoutException;
+                        socketTimeoutException3.addSuppressed(e);
+                        socketTimeoutException2 = socketTimeoutException3;
+                    }
+                    int i4 = i2 + 1;
+                    if (i2 >= 10) {
+                        break;
+                    }
+                    i++;
+                    i2 = i4;
+                    b3 = b2;
                 }
-                parcel2.writeNoException();
-                return true;
-            case 4:
-                dp5 T3 = ix7.T(parcel.readStrongBinder());
-                int readInt = parcel.readInt();
-                itd.b(parcel);
-                pfa pfaVar3 = (pfa) ix7.U(T3);
-                if (cls.isInstance(pfaVar3) && wgaVar != null) {
-                    wgaVar.m((pfa) cls.cast(pfaVar3), readInt);
-                }
-                parcel2.writeNoException();
-                return true;
-            case 5:
-                dp5 T4 = ix7.T(parcel.readStrongBinder());
-                itd.b(parcel);
-                pfa pfaVar4 = (pfa) ix7.U(T4);
-                if (cls.isInstance(pfaVar4) && wgaVar != null) {
-                    wgaVar.e((pfa) cls.cast(pfaVar4));
-                }
-                parcel2.writeNoException();
-                return true;
-            case 6:
-                dp5 T5 = ix7.T(parcel.readStrongBinder());
-                int readInt2 = parcel.readInt();
-                itd.b(parcel);
-                pfa pfaVar5 = (pfa) ix7.U(T5);
-                if (cls.isInstance(pfaVar5) && wgaVar != null) {
-                    wgaVar.a((pfa) cls.cast(pfaVar5), readInt2);
-                }
-                parcel2.writeNoException();
-                return true;
-            case 7:
-                dp5 T6 = ix7.T(parcel.readStrongBinder());
-                String readString2 = parcel.readString();
-                itd.b(parcel);
-                pfa pfaVar6 = (pfa) ix7.U(T6);
-                if (cls.isInstance(pfaVar6) && wgaVar != null) {
-                    wgaVar.o((pfa) cls.cast(pfaVar6), readString2);
-                }
-                parcel2.writeNoException();
-                return true;
-            case 8:
-                dp5 T7 = ix7.T(parcel.readStrongBinder());
-                int i2 = itd.a;
-                if (parcel.readInt() != 0) {
-                    z = true;
-                }
-                itd.b(parcel);
-                pfa pfaVar7 = (pfa) ix7.U(T7);
-                if (cls.isInstance(pfaVar7) && wgaVar != null) {
-                    wgaVar.h((pfa) cls.cast(pfaVar7), z);
-                }
-                parcel2.writeNoException();
-                return true;
-            case 9:
-                dp5 T8 = ix7.T(parcel.readStrongBinder());
-                int readInt3 = parcel.readInt();
-                itd.b(parcel);
-                pfa pfaVar8 = (pfa) ix7.U(T8);
-                if (cls.isInstance(pfaVar8) && wgaVar != null) {
-                    wgaVar.j((pfa) cls.cast(pfaVar8), readInt3);
-                }
-                parcel2.writeNoException();
-                return true;
-            case 10:
-                dp5 T9 = ix7.T(parcel.readStrongBinder());
-                int readInt4 = parcel.readInt();
-                itd.b(parcel);
-                pfa pfaVar9 = (pfa) ix7.U(T9);
-                if (cls.isInstance(pfaVar9) && wgaVar != null) {
-                    wgaVar.c((pfa) cls.cast(pfaVar9), readInt4);
-                }
-                parcel2.writeNoException();
-                return true;
-            case 11:
-                parcel2.writeNoException();
-                parcel2.writeInt(12451000);
-                return true;
-            default:
-                return false;
+            }
+            socketTimeoutException2.getClass();
+            throw socketTimeoutException2;
+        } catch (Throwable th) {
+            try {
+                datagramSocket.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
         }
+    }
+
+    public static long c(int i, byte[] bArr) {
+        int i2 = bArr[i];
+        int i3 = bArr[i + 1];
+        int i4 = bArr[i + 2];
+        int i5 = bArr[i + 3];
+        if ((i2 & 128) == 128) {
+            i2 = (i2 & 127) + 128;
+        }
+        if ((i3 & 128) == 128) {
+            i3 = (i3 & 127) + 128;
+        }
+        if ((i4 & 128) == 128) {
+            i4 = (i4 & 127) + 128;
+        }
+        if ((i5 & 128) == 128) {
+            i5 = (i5 & 127) + 128;
+        }
+        return (i2 << 24) + (i3 << 16) + (i4 << 8) + i5;
+    }
+
+    public static long d(int i, byte[] bArr) {
+        long c2 = c(i, bArr);
+        long c3 = c(i + 4, bArr);
+        if (c2 == 0 && c3 == 0) {
+            return 0L;
+        }
+        return ((c3 * 1000) / 4294967296L) + ((c2 - 2208988800L) * 1000);
     }
 }

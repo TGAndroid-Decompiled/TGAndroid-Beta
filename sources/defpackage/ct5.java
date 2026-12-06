@@ -1,34 +1,209 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class ct5 extends js5 {
-    @Override
-    public final ks5 a(Object obj) {
-        f(obj);
-        return this;
-    }
+import j$.util.Map;
+import java.io.Serializable;
+import java.util.Map;
+import java.util.Set;
+import java.util.SortedMap;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+public abstract class ct5 implements Map, Serializable, j$.util.Map {
+    public transient kt5 a;
+    public transient kt5 b;
+    public transient ss5 c;
 
-    public final void f(Object obj) {
-        obj.getClass();
-        c(obj);
-    }
-
-    public final dt5 g() {
-        int i = this.b;
-        if (i != 0) {
-            Object[] objArr = this.a;
-            if (i != 1) {
-                dt5 p = dt5.p(i, objArr);
-                this.b = p.size();
-                this.c = true;
-                return p;
-            }
-            Object obj = objArr[0];
-            Objects.requireNonNull(obj);
-            int i2 = dt5.c;
-            return new qta(obj);
+    public static ct5 b(Map map) {
+        int i;
+        if ((map instanceof ct5) && !(map instanceof SortedMap)) {
+            return (ct5) map;
         }
-        int i3 = dt5.c;
-        return fg9.s;
+        Set entrySet = map.entrySet();
+        if (entrySet != null) {
+            i = entrySet.size();
+        } else {
+            i = 4;
+        }
+        cq cqVar = new cq(i);
+        cqVar.y(entrySet);
+        return cqVar.e(true);
+    }
+
+    public abstract kg9 c();
+
+    @Override
+    public final void clear() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final Object compute(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$compute(this, obj, biFunction);
+    }
+
+    @Override
+    public final Object computeIfAbsent(Object obj, Function function) {
+        return Map.CC.$default$computeIfAbsent(this, obj, function);
+    }
+
+    @Override
+    public final Object computeIfPresent(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$computeIfPresent(this, obj, biFunction);
+    }
+
+    @Override
+    public final boolean containsKey(Object obj) {
+        if (get(obj) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean containsValue(Object obj) {
+        return values().contains(obj);
+    }
+
+    public abstract lg9 d();
+
+    public ss5 e() {
+        throw new AssertionError("should never be called");
+    }
+
+    @Override
+    public final Set entrySet() {
+        kt5 kt5Var = this.a;
+        if (kt5Var == null) {
+            kg9 c = c();
+            this.a = c;
+            return c;
+        }
+        return kt5Var;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        return o1f.b(this, obj);
+    }
+
+    @Override
+    public ss5 values() {
+        ss5 ss5Var = this.c;
+        if (ss5Var == null) {
+            ss5 e = e();
+            this.c = e;
+            return e;
+        }
+        return ss5Var;
+    }
+
+    @Override
+    public final void forEach(BiConsumer biConsumer) {
+        Map.CC.$default$forEach(this, biConsumer);
+    }
+
+    @Override
+    public abstract Object get(Object obj);
+
+    @Override
+    public final Object getOrDefault(Object obj, Object obj2) {
+        Object obj3 = get(obj);
+        if (obj3 != null) {
+            return obj3;
+        }
+        return obj2;
+    }
+
+    @Override
+    public final int hashCode() {
+        kt5 kt5Var = this.a;
+        if (kt5Var == null) {
+            kt5Var = c();
+            this.a = kt5Var;
+        }
+        return j7f.c(kt5Var);
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        if (size() == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Set keySet() {
+        kt5 kt5Var = this.b;
+        if (kt5Var == null) {
+            lg9 d = d();
+            this.b = d;
+            return d;
+        }
+        return kt5Var;
+    }
+
+    @Override
+    public final Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        return Map.CC.$default$merge(this, obj, obj2, biFunction);
+    }
+
+    @Override
+    public final Object put(Object obj, Object obj2) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void putAll(java.util.Map map) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final Object putIfAbsent(Object obj, Object obj2) {
+        return Map.CC.$default$putIfAbsent(this, obj, obj2);
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final Object replace(Object obj, Object obj2) {
+        return Map.CC.$default$replace(this, obj, obj2);
+    }
+
+    @Override
+    public final void replaceAll(BiFunction biFunction) {
+        Map.CC.$default$replaceAll(this, biFunction);
+    }
+
+    public final String toString() {
+        int size = size();
+        z4e.b(size, "size");
+        StringBuilder sb = new StringBuilder((int) Math.min(size << 3, 1073741824L));
+        sb.append('{');
+        boolean z = true;
+        for (Map.Entry entry : entrySet()) {
+            if (!z) {
+                sb.append(", ");
+            }
+            sb.append(entry.getKey());
+            sb.append('=');
+            sb.append(entry.getValue());
+            z = false;
+        }
+        sb.append('}');
+        return sb.toString();
+    }
+
+    @Override
+    public final boolean replace(Object obj, Object obj2, Object obj3) {
+        return Map.CC.$default$replace(this, obj, obj2, obj3);
+    }
+
+    @Override
+    public final boolean remove(Object obj, Object obj2) {
+        return Map.CC.$default$remove(this, obj, obj2);
     }
 }

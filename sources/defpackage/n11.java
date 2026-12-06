@@ -1,17 +1,42 @@
 package defpackage;
-public final class n11 extends u11 {
-    @Override
-    public final int b() {
-        return -30208;
+
+import android.content.DialogInterface;
+import java.util.Iterator;
+import java.util.Map;
+import org.telegram.tgnet.ConnectionsManager;
+public final class n11 implements DialogInterface.OnCancelListener {
+    public final byte a;
+    public final int b;
+
+    public n11(int i, byte b) {
+        this.a = b;
+        this.b = i;
     }
 
     @Override
-    public final float c() {
-        return 0.25f;
-    }
-
-    @Override
-    public final float i() {
-        return 0.25f;
+    public final void onCancel(DialogInterface dialogInterface) {
+        byte b = this.a;
+        int i = this.b;
+        switch (b) {
+            case 0:
+                ConnectionsManager.getInstance(uic.t0).cancelRequest(i, true);
+                return;
+            default:
+                fg6 D0 = fg6.D0();
+                if (i != 0) {
+                    Iterator it = D0.T.entrySet().iterator();
+                    while (it.hasNext()) {
+                        bg6 bg6Var = (bg6) ((Map.Entry) it.next()).getValue();
+                        if (bg6Var.c == i) {
+                            ConnectionsManager.getInstance(bg6Var.d).cancelRequest(i, true);
+                            it.remove();
+                            bg6Var.a();
+                            return;
+                        }
+                    }
+                    return;
+                }
+                return;
+        }
     }
 }

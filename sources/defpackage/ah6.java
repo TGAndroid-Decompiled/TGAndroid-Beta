@@ -1,17 +1,23 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class ah6 extends n8 {
-    public final gh6 p;
-
-    public ah6(gh6 gh6Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.p = gh6Var;
-    }
+import android.text.InputFilter;
+import android.text.Spanned;
+public final class ah6 implements InputFilter {
+    public final byte a;
 
     @Override
-    public final void dismiss() {
-        d(true);
-        this.p.P0 = null;
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                if (charSequence != null) {
+                    String charSequence2 = charSequence.toString();
+                    if (charSequence2.contains("\n")) {
+                        return charSequence2.replaceAll("\n", "");
+                    }
+                }
+                return null;
+            default:
+                return String.valueOf(charSequence).replaceAll("[^\\d_\\p{L}\\x{200c}\\x{00b7}\\x{0d80}-\\x{0dff}]", "");
+        }
     }
 }

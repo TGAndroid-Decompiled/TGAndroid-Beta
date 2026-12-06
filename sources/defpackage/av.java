@@ -1,16 +1,18 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.ui.o;
-public final class av extends View {
-    @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.drawLine(0.0f, 0.0f, getMeasuredWidth(), 0.0f, o.t1);
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
+public final class av extends qp {
+    public final ev c;
+
+    public av(ev evVar) {
+        this.c = evVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), pl.M(4.0f) + 1);
+    public final int i(int i) {
+        ev evVar = this.c;
+        ArrayList<TL_iv.PageBlock> arrayList = evVar.s.items;
+        return ((c97) evVar.w.b.get(arrayList.get((arrayList.size() - i) - 1))).i;
     }
 }

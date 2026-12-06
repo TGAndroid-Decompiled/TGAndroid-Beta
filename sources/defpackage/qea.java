@@ -1,38 +1,84 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import androidx.recyclerview.widget.RecyclerView;
-public final class qea extends ke9 {
-    public final ky1 a;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import org.telegram.tgnet.TLRPC;
+public final class qea {
+    public String e;
+    public String f;
+    public String g;
+    public long h;
+    public long i;
+    public int j;
+    public double k;
+    public long l;
+    public long m;
+    public final vea o;
+    public final HashMap a = new HashMap();
+    public final HashMap b = new HashMap();
+    public final HashMap c = new HashMap();
+    public final ArrayList d = new ArrayList();
+    public int n = Integer.MAX_VALUE;
 
-    public qea(ky1 ky1Var) {
-        this.a = ky1Var;
+    public qea(vea veaVar) {
+        this.o = veaVar;
     }
 
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        boolean z;
-        float f;
-        ky1 ky1Var = this.a;
-        View view = ky1Var.v;
-        if (ky1Var.x.H0() != 0) {
-            z = true;
-        } else {
-            z = false;
+    public final void a(String str, long j, float f) {
+        this.b.put(str, Float.valueOf(f));
+        Long valueOf = Long.valueOf(j);
+        HashMap hashMap = this.c;
+        hashMap.put(str, valueOf);
+        this.i = 0L;
+        for (Map.Entry entry : hashMap.entrySet()) {
+            this.i = ((Long) entry.getValue()).longValue() + this.i;
         }
-        Boolean bool = ky1Var.y;
-        if (bool != null && z == bool.booleanValue()) {
-            return;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j2 = this.i;
+        long j3 = this.m;
+        if (j2 != j3) {
+            long j4 = this.l;
+            if (elapsedRealtime != j4) {
+                double d = (j2 - j3) / ((elapsedRealtime - j4) / 1000.0d);
+                double d2 = this.k;
+                if (d2 == 0.0d) {
+                    this.k = d;
+                } else {
+                    d = (d * 0.01d) + (0.99d * d2);
+                    this.k = d;
+                }
+                this.n = (int) (((this.h - j2) * 1000) / d);
+                this.m = j2;
+                this.l = elapsedRealtime;
+            }
         }
-        view.animate().cancel();
-        ViewPropertyAnimator animate = view.animate();
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
+        int i = (int) ((((float) j2) / ((float) this.h)) * 100.0f);
+        if (this.j != i) {
+            this.j = i;
+            this.o.getNotificationCenter().k(yt7.y1, this.e);
         }
-        animate.alpha(f).setDuration(150L).start();
-        ky1Var.y = Boolean.valueOf(z);
+    }
+
+    public final void b() {
+        TLRPC.TL_stickers_createStickerSet tL_stickers_createStickerSet = new TLRPC.TL_stickers_createStickerSet();
+        tL_stickers_createStickerSet.user_id = new TLRPC.TL_inputUserSelf();
+        tL_stickers_createStickerSet.title = this.f;
+        tL_stickers_createStickerSet.short_name = this.e;
+        String str = this.g;
+        if (str != null) {
+            tL_stickers_createStickerSet.software = str;
+            tL_stickers_createStickerSet.flags |= 8;
+        }
+        ArrayList arrayList = this.d;
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            TLRPC.TL_inputStickerSetItem tL_inputStickerSetItem = ((oea) arrayList.get(i)).f;
+            if (tL_inputStickerSetItem != null) {
+                tL_stickers_createStickerSet.stickers.add(tL_inputStickerSetItem);
+            }
+        }
+        this.o.getConnectionsManager().sendRequest(tL_stickers_createStickerSet, new pea(this, tL_stickers_createStickerSet));
     }
 }

@@ -1,215 +1,231 @@
 package defpackage;
 
-import android.util.LongSparseArray;
-import android.util.SparseArray;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-public final class c81 {
-    public final boolean a;
-    public long k;
-    public boolean m;
-    public boolean n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public long r;
-    public long s;
-    public long t;
-    public long u;
-    public long v;
-    public ArrayList b = new ArrayList();
-    public final LongSparseArray c = new LongSparseArray();
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public final ArrayList g = new ArrayList();
-    public final ArrayList h = new ArrayList();
-    public final HashSet i = new HashSet();
-    public final HashSet j = new HashSet();
-    public final HashSet l = new HashSet();
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class c81 extends FrameLayout implements ut7 {
+    public x71 a;
+    public final nvb b;
+    public final TextView c;
+    public final ao d;
+    public final gf0 e;
+    public boolean f;
+    public boolean h;
+    public ii2 n;
 
-    public c81(boolean z) {
-        this.a = z;
-    }
-
-    public final void a(int i, boolean z) {
-        if (this.a) {
-            if (!z) {
-                if (i == 0) {
-                    this.m = false;
-                    return;
-                } else if (i == 1) {
-                    this.n = false;
-                    return;
-                } else if (i == 2) {
-                    this.o = false;
-                    return;
-                } else if (i == 3) {
-                    this.p = false;
-                    return;
-                } else if (i == 4) {
-                    this.q = false;
-                    return;
-                } else {
-                    return;
-                }
-            }
-            ArrayList arrayList = this.d;
-            if (i == 0) {
-                this.m = b(i, arrayList);
-            } else if (i == 1) {
-                this.n = b(i, arrayList);
-            } else if (i == 2) {
-                this.o = b(i, this.e);
-            } else if (i == 3) {
-                this.p = b(i, this.f);
-            } else if (i == 4) {
-                this.q = b(i, this.g);
-            } else if (i == 7) {
-                b(i, this.h);
-            }
-        }
-    }
-
-    public final boolean b(int i, ArrayList arrayList) {
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            if (((b81) arrayList.get(i2)).d == i && !this.j.contains(arrayList.get(i2))) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final void c() {
-        if (!this.a) {
-            HashSet hashSet = this.i;
-            hashSet.clear();
-            HashSet hashSet2 = this.j;
-            Iterator it = hashSet2.iterator();
-            while (it.hasNext()) {
-                long j = ((b81) it.next()).b;
-                if (j != 0) {
-                    hashSet.add(Long.valueOf(j));
-                }
-            }
-            HashSet hashSet3 = this.l;
-            hashSet3.clear();
-            Iterator it2 = hashSet.iterator();
-            while (it2.hasNext()) {
-                s71 s71Var = (s71) this.c.get(((Long) it2.next()).longValue());
-                if (s71Var != null) {
-                    SparseArray sparseArray = s71Var.d;
-                    int i = 0;
-                    while (true) {
-                        if (i < sparseArray.size()) {
-                            ArrayList arrayList = ((t71) sparseArray.valueAt(i)).b;
-                            int size = arrayList.size();
-                            int i2 = 0;
-                            while (i2 < size) {
-                                Object obj = arrayList.get(i2);
-                                i2++;
-                                if (!hashSet2.contains((b81) obj)) {
-                                    break;
-                                }
-                            }
-                            i++;
-                        } else {
-                            hashSet3.add(Long.valueOf(s71Var.a));
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    public final void d() {
-        this.k = 0L;
-        this.j.clear();
-        this.l.clear();
-    }
-
-    public final ArrayList e(int i) {
-        if (i == 0 || i == 1) {
-            return this.d;
-        }
-        if (i == 2) {
-            return this.e;
-        }
-        if (i == 3) {
-            return this.f;
-        }
-        if (i == 4) {
-            return this.g;
-        }
-        if (i == 7) {
-            return this.h;
-        }
-        return null;
-    }
-
-    public final long f(int i) {
-        if (i == 0) {
-            return this.r;
-        }
-        if (i == 1) {
-            return this.s;
-        }
-        if (i == 2) {
-            return this.t;
-        }
-        if (i == 3) {
-            return this.u;
-        }
-        if (i == 4) {
-            return this.v;
-        }
-        return -1L;
-    }
-
-    public final void g(b81 b81Var, boolean z) {
-        long j = b81Var.c;
-        if (!z) {
-            j = -j;
-        }
-        byte b = b81Var.d;
-        if (b == 0) {
-            this.r += j;
-        } else if (b == 1) {
-            this.s += j;
-        } else if (b == 2) {
-            this.t += j;
-        } else if (b == 3) {
-            this.u += j;
-        } else if (b == 4) {
-            this.v += j;
-        }
-    }
-
-    public final boolean h() {
-        if (this.d.isEmpty() && this.e.isEmpty() && this.f.isEmpty()) {
-            if (this.a || this.b.isEmpty()) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final void i(b81 b81Var) {
-        HashSet hashSet = this.j;
-        if (hashSet.contains(b81Var)) {
-            hashSet.remove(b81Var);
-            g(b81Var, false);
-            this.k -= b81Var.c;
-            a(b81Var.d, false);
+    public c81(Context context, nvb nvbVar) {
+        super(context);
+        int i;
+        int i2;
+        float f;
+        float f2;
+        int i3;
+        int i4;
+        float f3;
+        float f4;
+        this.b = nvbVar;
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setSingleLine();
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setTextSize(1, 16.0f);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        if (fg6.a0) {
+            i = 5;
         } else {
-            hashSet.add(b81Var);
-            g(b81Var, true);
-            this.k += b81Var.c;
-            a(b81Var.d, true);
+            i = 3;
         }
-        c();
+        textView.setGravity(i | 16);
+        qwb.X(textView, svb.G6, nvbVar);
+        boolean z = fg6.a0;
+        if (z) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        int i5 = i2 | 48;
+        if (z) {
+            f = 21.0f;
+        } else {
+            f = 72.0f;
+        }
+        if (z) {
+            f2 = 72.0f;
+        } else {
+            f2 = 21.0f;
+        }
+        addView(textView, n0f.d(-1, -1.0f, i5, f, 0.0f, f2, 0.0f));
+        ao aoVar = new ao(context, true, true, !fg6.a0);
+        this.d = aoVar;
+        aoVar.b(0.55f, 320L, n63.h);
+        aoVar.setTextSize(ul.M(16.0f));
+        if (fg6.a0) {
+            i3 = 3;
+        } else {
+            i3 = 5;
+        }
+        aoVar.setGravity(i3 | 16);
+        qwb.U(aoVar, svb.I6, nvbVar);
+        boolean z2 = fg6.a0;
+        if (z2) {
+            i4 = 3;
+        } else {
+            i4 = 5;
+        }
+        int i6 = i4 | 48;
+        if (z2) {
+            f3 = 21.0f;
+        } else {
+            f3 = 72.0f;
+        }
+        if (z2) {
+            f4 = 72.0f;
+        } else {
+            f4 = 21.0f;
+        }
+        addView(aoVar, n0f.d(-2, -1.0f, i6, f3, 0.0f, f4, 0.0f));
+        gf0 gf0Var = new gf0(context);
+        this.e = gf0Var;
+        gf0Var.getAvatarDrawable().p = 0.8f;
+        addView(gf0Var, n0f.d(38, 38.0f, (fg6.a0 ? 5 : 3) | 16, 17.0f, 0.0f, 17.0f, 0.0f));
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TextView textView;
+        if (i == yt7.n4 && (textView = this.c) != null) {
+            textView.invalidate();
+        }
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float M;
+        int i;
+        super.dispatchDraw(canvas);
+        if (this.f) {
+            if (fg6.a0) {
+                M = 0.0f;
+            } else {
+                M = ul.M(72.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (fg6.a0) {
+                i = ul.M(72.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, svb.j0);
+        }
+    }
+
+    public gf0 getImageView() {
+        return this.e;
+    }
+
+    public TextView getTextView() {
+        return this.c;
+    }
+
+    public ao getValueTextView() {
+        return this.d;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        yt7.e().b(this, yt7.n4);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        yt7.e().n(this, yt7.n4);
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        String str;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        StringBuilder sb = new StringBuilder();
+        sb.append((Object) this.c.getText());
+        ao aoVar = this.d;
+        if (aoVar != null && aoVar.getVisibility() == 0) {
+            str = "\n" + ((Object) aoVar.getText());
+        } else {
+            str = "";
+        }
+        sb.append(str);
+        accessibilityNodeInfo.setText(sb.toString());
+        accessibilityNodeInfo.setEnabled(isEnabled());
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), ul.M(50.0f) + (this.f ? 1 : 0));
+        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - ul.M(34.0f);
+        int i3 = measuredWidth / 2;
+        gf0 gf0Var = this.e;
+        if (gf0Var.getVisibility() == 0) {
+            gf0Var.measure(View.MeasureSpec.makeMeasureSpec(ul.M(38.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(38.0f), 1073741824));
+        }
+        ao aoVar = this.d;
+        if (aoVar.getVisibility() == 0) {
+            aoVar.measure(View.MeasureSpec.makeMeasureSpec(i3, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
+            measuredWidth = (measuredWidth - aoVar.getMeasuredWidth()) - ul.M(8.0f);
+        }
+        int M = ul.M(12.0f) + aoVar.getMeasuredWidth();
+        boolean z = fg6.a0;
+        TextView textView = this.c;
+        if (z) {
+            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).leftMargin = M;
+        } else {
+            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).rightMargin = M;
+        }
+        textView.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth - M, 1073741824), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
+        ii2 ii2Var = this.n;
+        if (ii2Var != null) {
+            ii2Var.measure(View.MeasureSpec.makeMeasureSpec(ul.M(24.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(24.0f), 1073741824));
+        }
+    }
+
+    public void setCanDisable(boolean z) {
+        this.h = z;
+    }
+
+    @Override
+    public void setEnabled(boolean z) {
+        float f;
+        super.setEnabled(z);
+        float f2 = 1.0f;
+        if (!z && this.h) {
+            f = 0.5f;
+        } else {
+            f = 1.0f;
+        }
+        this.c.setAlpha(f);
+        ao aoVar = this.d;
+        if (aoVar.getVisibility() == 0) {
+            if (!z && this.h) {
+                f2 = 0.5f;
+            }
+            aoVar.setAlpha(f2);
+        }
+    }
+
+    public void setTextColor(int i) {
+        this.c.setTextColor(i);
+    }
+
+    public void setTextValueColor(int i) {
+        this.d.setTextColor(i);
     }
 }

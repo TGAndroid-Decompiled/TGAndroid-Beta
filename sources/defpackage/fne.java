@@ -1,12 +1,17 @@
 package defpackage;
+public final class fne implements nx7 {
+    public static final fne a = new Object();
 
-import j$.util.concurrent.ConcurrentHashMap;
-public final class fne {
-    public static final fne c = new fne();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final p35 a = new p35((byte) 2);
+    static {
+        pvb.y(pvb.p(kvd.class, new ftd(1)));
+    }
 
-    public final defpackage.xne a(java.lang.Class r39) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fne.a(java.lang.Class):xne");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

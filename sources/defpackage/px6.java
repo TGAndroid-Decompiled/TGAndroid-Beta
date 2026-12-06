@@ -1,30 +1,79 @@
 package defpackage;
 
+import android.net.Uri;
 import android.os.Bundle;
+import j$.util.Objects;
 public final class px6 {
-    public static final String a;
-    public static final String b;
-    public static final String c;
-    public static final String d;
+    public static final px6 d = new px6(new uo3((byte) 17, false));
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final Uri a;
+    public final String b;
+    public final Bundle c;
 
     static {
-        String str = wjc.a;
-        a = "0";
-        b = "1";
-        c = "2";
-        d = "3";
+        String str = dkc.a;
+        e = "0";
+        f = "1";
+        g = "2";
     }
 
-    public static px6 a(Bundle bundle) {
-        Bundle o = wjc.o(bundle.getBundle(a));
-        bundle.getBoolean(b, false);
-        bundle.getBoolean(c, false);
-        bundle.getBoolean(d, false);
-        if (o == null) {
-            o = Bundle.EMPTY;
+    public px6(uo3 uo3Var) {
+        this.a = (Uri) uo3Var.b;
+        this.b = (String) uo3Var.c;
+        this.c = (Bundle) uo3Var.d;
+    }
+
+    public final boolean equals(Object obj) {
+        boolean z;
+        boolean z2;
+        if (this == obj) {
+            return true;
         }
-        ?? obj = new Object();
-        new Bundle(o);
-        return obj;
+        if (!(obj instanceof px6)) {
+            return false;
+        }
+        px6 px6Var = (px6) obj;
+        if (Objects.equals(this.a, px6Var.a) && Objects.equals(this.b, px6Var.b)) {
+            if (this.c == null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (px6Var.c == null) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if (z == z2) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2;
+        int i = 0;
+        Uri uri = this.a;
+        if (uri == null) {
+            hashCode = 0;
+        } else {
+            hashCode = uri.hashCode();
+        }
+        int i2 = hashCode * 31;
+        String str = this.b;
+        if (str == null) {
+            hashCode2 = 0;
+        } else {
+            hashCode2 = str.hashCode();
+        }
+        int i3 = (i2 + hashCode2) * 31;
+        if (this.c != null) {
+            i = 1;
+        }
+        return i3 + i;
     }
 }

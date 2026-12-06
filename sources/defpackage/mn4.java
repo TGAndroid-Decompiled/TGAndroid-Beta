@@ -1,4 +1,3 @@
 package defpackage;
-public interface mn4 {
-    boolean run();
+public abstract class mn4 {
 }

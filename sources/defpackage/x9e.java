@@ -1,5 +1,17 @@
 package defpackage;
+public final class x9e implements nx7 {
+    public static final x9e a = new Object();
 
-import java.util.RandomAccess;
-public abstract class x9e extends a5e implements RandomAccess {
+    static {
+        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -1,7 +1,8 @@
 package defpackage;
 
 import org.telegram.tgnet.tl.TL_iv;
-public final class gx extends TL_iv.PageBlock {
-    public TL_iv.PageBlock a;
-    public TL_iv.PageBlock b;
+public final class gx {
+    public int a;
+    public Object b;
+    public TL_iv.PageBlock c;
 }

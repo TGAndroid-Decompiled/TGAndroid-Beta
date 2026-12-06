@@ -1,32 +1,38 @@
 package defpackage;
 
+import java.util.HashSet;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class mtc implements Runnable {
+public final class mtc implements RequestDelegate {
     public final byte a;
     public final VoIPService b;
-    public final TLRPC.Updates c;
-    public final long d;
+    public final long c;
+    public final HashSet d;
+    public final AtomicInteger e;
+    public final int f;
+    public final String g;
 
-    public mtc(VoIPService voIPService, TLRPC.Updates updates, long j, byte b) {
+    public mtc(VoIPService voIPService, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, String str, byte b) {
         this.a = b;
         this.b = voIPService;
-        this.c = updates;
-        this.d = j;
+        this.c = j;
+        this.d = hashSet;
+        this.e = atomicInteger;
+        this.f = i;
+        this.g = str;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        TLRPC.Updates updates = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
             case 0:
-                voIPService.lambda$startConferenceGroupCall$49(updates, j);
+                this.b.lambda$startConferenceGroupCall$54(this.c, this.d, this.e, this.f, this.g, tLObject, tL_error);
                 return;
             default:
-                voIPService.lambda$startConferenceGroupCall$41(updates, j);
+                this.b.lambda$startConferenceGroupCall$46(this.c, this.d, this.e, this.f, this.g, tLObject, tL_error);
                 return;
         }
     }

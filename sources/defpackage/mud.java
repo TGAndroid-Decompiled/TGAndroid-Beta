@@ -1,54 +1,16 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class mud extends esd {
-    public static final mud e = new mud(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class mud implements e6e, IInterface {
+    public final IBinder a;
 
-    public mud(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    public mud(IBinder iBinder) {
+        this.a = iBinder;
     }
 
     @Override
-    public final Object get(int i) {
-        jdf.a(i, this.d);
-        Object obj = this.c[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i = this.d;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int i() {
-        return this.d;
-    }
-
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final boolean l() {
-        return false;
-    }
-
-    @Override
-    public final Object[] m() {
-        return this.c;
-    }
-
-    @Override
-    public final int size() {
-        return this.d;
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

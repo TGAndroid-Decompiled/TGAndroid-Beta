@@ -1,36 +1,42 @@
 package defpackage;
+public final class ds1 implements Runnable {
+    public final byte a;
+    public final es1 b;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class ds1 extends o5c {
-    public final bw1 e;
-
-    public ds1(bw1 bw1Var, Context context, int i, hvb hvbVar) {
-        super(i, hvbVar, context);
-        this.e = bw1Var;
+    public ds1(es1 es1Var, byte b) {
+        this.a = b;
+        this.b = es1Var;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        a aVar;
-        if (getAlpha() != 0.0f) {
-            bw1 bw1Var = this.e;
-            aVar = ((e) bw1Var).actionBar;
-            if (!aVar.C() && !bw1Var.b8()) {
-                return super.onTouchEvent(motionEvent);
-            }
-            return false;
+    public final void run() {
+        byte b = this.a;
+        es1 es1Var = this.b;
+        switch (b) {
+            case 0:
+                es1Var.W = null;
+                gw1 gw1Var = es1Var.X;
+                if (gw1Var.ga != -1) {
+                    gw1Var.getNotificationCenter().j(gw1Var.ga);
+                    gw1Var.ga = -1;
+                }
+                if (j21.a) {
+                    if4.b("chatItemAnimator enable notifications");
+                    return;
+                }
+                return;
+            default:
+                es1Var.W = null;
+                gw1 gw1Var2 = es1Var.X;
+                if (gw1Var2.ga != -1) {
+                    gw1Var2.getNotificationCenter().j(gw1Var2.ga);
+                    gw1Var2.ga = -1;
+                }
+                if (j21.a) {
+                    if4.b("chatItemAnimator enable notifications");
+                    return;
+                }
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            invalidate();
-        }
-        super.setTranslationY(f);
     }
 }

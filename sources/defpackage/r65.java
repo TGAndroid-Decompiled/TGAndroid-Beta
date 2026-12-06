@@ -1,62 +1,30 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.ui.Wallet.a;
 import org.telegram.ui.Wallet.c;
-public final class r65 implements yjc {
-    public final byte a;
-    public final a b;
+public final class r65 implements Runnable {
+    public volatile boolean a;
+    public Runnable b;
+    public final String c;
+    public final long d;
+    public final String e;
+    public final byte[] f;
+    public final fkc h;
+    public final c n;
 
-    public r65(a aVar, byte b) {
-        this.a = b;
-        this.b = aVar;
+    public r65(c cVar, String str, long j, String str2, byte[] bArr, fkc fkcVar) {
+        this.n = cVar;
+        this.c = str;
+        this.d = j;
+        this.e = str2;
+        this.f = bArr;
+        this.h = fkcVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        String str = "NULL_ERROR";
-        a aVar = this.b;
-        switch (b) {
-            case 0:
-                WalletEngine2.ImportedWalletProof importedWalletProof = (WalletEngine2.ImportedWalletProof) obj;
-                String str2 = (String) obj2;
-                c cVar = aVar.d;
-                if (importedWalletProof == null) {
-                    if (str2 != null) {
-                        str = str2;
-                    }
-                    c.m("disable backup: failed to prove challenge: ".concat(str));
-                    return;
-                }
-                TL_wallet.disableBackup disablebackup = new TL_wallet.disableBackup();
-                disablebackup.new_public_key = aVar.c;
-                TL_wallet.walletOwnershipProof walletownershipproof = new TL_wallet.walletOwnershipProof();
-                disablebackup.proof = walletownershipproof;
-                walletownershipproof.signature = importedWalletProof.signature;
-                walletownershipproof.timestamp = importedWalletProof.timestamp;
-                ConnectionsManager.getInstance(cVar.a).sendRequestTyped(disablebackup, new qc((byte) 0), new r65(aVar, (byte) 1));
-                return;
-            default:
-                TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
-                ?? r5 = (TLRPC.TL_error) obj2;
-                c cVar2 = aVar.d;
-                if (walletState == null) {
-                    StringBuilder sb = new StringBuilder("disable backup: failed to disable backup on server: ");
-                    if (r5 != 0) {
-                        str = r5;
-                    }
-                    sb.append((Object) str);
-                    c.m(sb.toString());
-                    return;
-                }
-                cVar2.C0(walletState);
-                cVar2.c0();
-                pl.f3(new ho3((byte) 10), 1000L);
-                return;
+    public final synchronized void run() {
+        if (this.a) {
+            return;
         }
+        this.b = this.n.b.emulateSend(this.c, this.d, this.e, this.f, new lg2(this, this.h, (byte) 20));
     }
 }

@@ -1,56 +1,34 @@
 package defpackage;
 
-import android.content.ContentResolver;
-import android.database.Cursor;
-import android.database.sqlite.SQLiteException;
-import android.net.Uri;
-import android.util.Log;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
+import android.os.Parcel;
+import android.os.RemoteException;
 public final class oid {
-    public static final ConcurrentHashMap h = new ConcurrentHashMap();
-    public static final String[] i = {"key", "value"};
-    public final ContentResolver a;
-    public final Uri b;
-    public volatile HashMap e;
-    public final Object d = new Object();
-    public final Object f = new Object();
-    public final ArrayList g = new ArrayList();
-    public final s63 c = new s63(this, (byte) 2);
+    public final se1 a;
 
-    public oid(ContentResolver contentResolver, Uri uri) {
-        this.a = contentResolver;
-        this.b = uri;
+    public oid(se1 se1Var) {
+        this.a = se1Var;
     }
 
-    public final HashMap a() {
-        try {
-            HashMap hashMap = new HashMap();
-            Cursor query = this.a.query(this.b, i, null, null, null);
-            if (query != null) {
-                while (query.moveToNext()) {
-                    hashMap.put(query.getString(0), query.getString(1));
+    public final void a() {
+        se1 se1Var = this.a;
+        kld kldVar = se1Var.e;
+        if (kldVar != null) {
+            try {
+                vg9 vg9Var = se1Var.j;
+                if (vg9Var != null) {
+                    vg9Var.u();
                 }
-                query.close();
-                return hashMap;
+                zkd zkdVar = (zkd) kldVar;
+                Parcel R = zkdVar.R();
+                int i = ntd.a;
+                R.writeInt(0);
+                zkdVar.V(R, 1);
+            } catch (RemoteException e) {
+                se1.m.a(e, "Unable to call %s on %s.", "onConnected", kld.class.getSimpleName());
             }
-            return hashMap;
-        } catch (SQLiteException | SecurityException unused) {
-            Log.e("ConfigurationContentLoader", "PhenotypeFlag unable to load ContentProvider, using default values");
-            return null;
-        }
-    }
-
-    public final void b() {
-        synchronized (this.f) {
-            Iterator it = this.g.iterator();
-            if (it.hasNext()) {
-                if (it.next() == null) {
-                    throw null;
-                }
-                throw new ClassCastException();
+            hje hjeVar = se1Var.l;
+            if (hjeVar != null) {
+                vn2.L((vn2) hjeVar.b, new avf(new jl8(3)));
             }
         }
     }

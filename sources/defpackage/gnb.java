@@ -1,32 +1,101 @@
 package defpackage;
 
-import org.webrtc.SurfaceTextureHelper;
-public final class gnb implements Runnable {
-    public final byte a;
-    public final SurfaceTextureHelper b;
+import android.content.Context;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.View;
+public final class gnb extends ActionMode {
+    public final Context a;
+    public final h9 b;
 
-    public gnb(SurfaceTextureHelper surfaceTextureHelper, byte b) {
-        this.a = b;
-        this.b = surfaceTextureHelper;
+    public gnb(Context context, h9 h9Var) {
+        this.a = context;
+        this.b = h9Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        SurfaceTextureHelper surfaceTextureHelper = this.b;
-        switch (b) {
-            case 0:
-                SurfaceTextureHelper.c(surfaceTextureHelper);
-                return;
-            case 1:
-                SurfaceTextureHelper.b(surfaceTextureHelper);
-                return;
-            case 2:
-                SurfaceTextureHelper.a(surfaceTextureHelper);
-                return;
-            default:
-                SurfaceTextureHelper.g(surfaceTextureHelper);
-                return;
-        }
+    public final void finish() {
+        this.b.b();
+    }
+
+    @Override
+    public final View getCustomView() {
+        return this.b.c();
+    }
+
+    @Override
+    public final Menu getMenu() {
+        return new s77(this.a, this.b.d());
+    }
+
+    @Override
+    public final MenuInflater getMenuInflater() {
+        return this.b.e();
+    }
+
+    @Override
+    public final CharSequence getSubtitle() {
+        return this.b.f();
+    }
+
+    @Override
+    public final Object getTag() {
+        return this.b.b;
+    }
+
+    @Override
+    public final CharSequence getTitle() {
+        return this.b.g();
+    }
+
+    @Override
+    public final boolean getTitleOptionalHint() {
+        return this.b.a;
+    }
+
+    @Override
+    public final void invalidate() {
+        this.b.h();
+    }
+
+    @Override
+    public final boolean isTitleOptional() {
+        return this.b.i();
+    }
+
+    @Override
+    public final void setCustomView(View view) {
+        this.b.l(view);
+    }
+
+    @Override
+    public final void setSubtitle(CharSequence charSequence) {
+        this.b.n(charSequence);
+    }
+
+    @Override
+    public final void setTag(Object obj) {
+        this.b.b = obj;
+    }
+
+    @Override
+    public final void setTitle(CharSequence charSequence) {
+        this.b.p(charSequence);
+    }
+
+    @Override
+    public final void setTitleOptionalHint(boolean z) {
+        this.b.q(z);
+    }
+
+    @Override
+    public final void setSubtitle(int i) {
+        this.b.m(i);
+    }
+
+    @Override
+    public final void setTitle(int i) {
+        this.b.o(i);
     }
 }

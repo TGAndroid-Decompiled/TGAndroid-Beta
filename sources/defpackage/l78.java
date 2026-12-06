@@ -1,38 +1,57 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class l78 implements qec {
-    public final byte a;
-    public final int b;
-    public final gkc c;
-    public final mv0 d;
-    public final q78 e;
-    public final akc f;
-    public final boolean h;
-    public final boolean n;
-    public final g54 r;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class l78 implements TextWatcher {
+    public final int a;
+    public final n78 b;
 
-    public l78(int i, gkc gkcVar, mv0 mv0Var, q78 q78Var, akc akcVar, boolean z, boolean z2, g54 g54Var, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = gkcVar;
-        this.d = mv0Var;
-        this.e = q78Var;
-        this.f = akcVar;
-        this.h = z;
-        this.n = z2;
-        this.r = g54Var;
+    public l78(n78 n78Var, int i) {
+        this.b = n78Var;
+        this.a = i;
     }
 
     @Override
-    public final void j(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-        switch (this.a) {
-            case 0:
-                r78.a(this.b, this.c, this.d, tL_inputCheckPasswordSRP, this.e, this.f, this.h, this.n, this.r);
-                return;
-            default:
-                r78.a(this.b, this.c, this.d, tL_inputCheckPasswordSRP, this.e, this.f, this.h, this.n, this.r);
-                return;
+    public final void afterTextChanged(Editable editable) {
+        int length;
+        String code;
+        n78 n78Var = this.b;
+        if (!n78Var.I && (length = editable.length()) >= 1) {
+            int i = this.a;
+            if (length > 1) {
+                String obj = editable.toString();
+                n78Var.I = true;
+                for (int i2 = 0; i2 < Math.min(n78Var.P - i, length); i2++) {
+                    if (i2 == 0) {
+                        editable.replace(0, length, obj.substring(i2, i2 + 1));
+                    } else {
+                        n78Var.d[i + i2].setText(obj.substring(i2, i2 + 1));
+                    }
+                }
+                n78Var.I = false;
+            }
+            if (i != n78Var.P - 1) {
+                int i3 = i + 1;
+                EditTextBoldCursor editTextBoldCursor = n78Var.d[i3];
+                editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                n78Var.d[i3].requestFocus();
+            }
+            int i4 = n78Var.P;
+            if (i == i4 - 1 || (i == i4 - 2 && length >= 2)) {
+                code = n78Var.getCode();
+                if (code.length() == n78Var.P) {
+                    n78Var.h(null);
+                }
+            }
         }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

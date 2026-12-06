@@ -1,267 +1,107 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.os.AsyncTask;
-import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
-import android.text.style.URLSpan;
-import android.util.SparseIntArray;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.net.URLEncoder;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class fb extends FrameLayout {
-    public final db E;
-    public int F;
-    public int G;
-    public int H;
-    public int I;
-    public int J;
-    public float K;
-    public boolean L;
-    public tt M;
-    public ht N;
-    public ht O;
-    public AsyncTask P;
-    public final xo5 a;
-    public boolean b;
-    public final fg0 c;
-    public final FrameLayout d;
-    public final FrameLayout e;
-    public final ImageView f;
-    public final fg0 h;
-    public final ImageView n;
-    public final TextView r;
-    public final TextView s;
-    public final h82 w;
-    public final wa x;
-    public final ArrayList y;
+import org.telegram.tgnet.ConnectionsManager;
+public final class fb implements ut7 {
+    public final int b;
+    public final Runnable c;
+    public final String d;
+    public boolean f;
+    public boolean h;
+    public boolean n;
+    public final ArrayList a = new ArrayList();
+    public final int e = ConnectionsManager.generateClassGuid();
 
-    public fb(Activity activity) {
-        super(activity);
-        int i = nic.t0;
-        this.y = new ArrayList();
-        this.K = 0.0f;
-        setWillNotDraw(false);
-        int i2 = nic.t0;
-        c cVar = new c(this, (byte) 5);
-        ua uaVar = new ua(this);
-        xo5 xo5Var = new xo5((hvb) null);
-        this.a = xo5Var;
-        wa waVar = new wa(this, activity, i2, cVar, uaVar, xo5Var);
-        this.x = waVar;
-        waVar.g3.r = false;
-        waVar.setOverScrollMode(2);
-        waVar.setPadding(0, 0, 0, 0);
-        addView(waVar, j0f.e(-1, -1, 119));
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.d = frameLayout;
-        FrameLayout frameLayout2 = new FrameLayout(activity);
-        this.e = frameLayout2;
-        fg0 Z = lvb.Z(this.H, this.J, 15, 15);
-        this.c = Z;
-        frameLayout2.setBackground(Z);
-        x6f.b(frameLayout2, 0.04f, 1.25f);
-        frameLayout.addView(frameLayout2, j0f.d(-1, -2.0f, 7, 12.0f, 0.0f, 12.0f, 15.0f));
-        ImageView imageView = new ImageView(activity);
-        this.f = imageView;
-        frameLayout2.addView(imageView, j0f.d(24, 24.0f, 19, 16.0f, 16.0f, 16.0f, 16.0f));
-        ImageView imageView2 = new ImageView(activity);
-        this.n = imageView2;
-        x6f.a(imageView2);
-        imageView2.setScaleType(ImageView.ScaleType.CENTER);
-        imageView2.setImageResource(2131232111);
-        fg0 Z2 = lvb.Z(0, 0, 6, 6);
-        this.h = Z2;
-        imageView2.setBackground(Z2);
-        frameLayout2.addView(imageView2, j0f.d(32, 32.0f, 53, 14.0f, 14.0f, 14.0f, 14.0f));
-        LinearLayout linearLayout = new LinearLayout(activity);
-        linearLayout.setOrientation(1);
-        frameLayout2.addView(linearLayout, j0f.d(-1, -2.0f, 16, 54.0f, 9.0f, 54.0f, 9.0f));
-        TextView textView = new TextView(activity);
-        this.r = textView;
-        textView.setTextSize(1, 16.0f);
-        textView.setTypeface(pl.o());
-        textView.setMaxLines(4);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        linearLayout.addView(textView, j0f.t(-1, -2, 55, 0, 0, 0, 2));
-        TextView textView2 = new TextView(activity);
-        this.s = textView2;
-        textView2.setTextSize(1, 14.0f);
-        textView2.setMaxLines(3);
-        textView2.setEllipsize(TextUtils.TruncateAt.MIDDLE);
-        linearLayout.addView(textView2, j0f.t(-1, -2, 55, 0, 0, 0, 0));
-        this.E = new db(null, i, new c1(this, (byte) 6));
-        this.w = new h82(activity, (byte) 1);
-        int i3 = lvb.Gl;
-        c(lvb.w0(null, i3, false), pl.B(lvb.w0(null, i3, false)) >= 0.721f ? -16777216 : -1);
-        setOpenProgress(0.0f);
-        setImportantForAccessibility(4);
+    public fb(String str, int i, Runnable runnable) {
+        this.b = i;
+        this.d = str;
+        this.c = runnable;
     }
 
-    public static String a(e97 e97Var) {
-        TLRPC.Message message = e97Var.k;
-        if (message != null) {
-            TLRPC.MessageMedia messageMedia = message.media;
-            if (messageMedia instanceof TLRPC.TL_messageMediaWebPage) {
-                return messageMedia.webpage.url;
+    public final void a() {
+        if (!this.h) {
+            this.h = true;
+            int i = this.b;
+            yt7.f(i).b(this, yt7.X);
+            yt7.f(i).b(this, yt7.J1);
+            if (TextUtils.isEmpty(this.d)) {
+                d();
             }
         }
-        CharSequence charSequence = e97Var.v;
-        if (charSequence != null && charSequence.length() > 0) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(e97Var.v);
-            for (URLSpan uRLSpan : (URLSpan[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), URLSpan.class)) {
-                String url = uRLSpan.getURL();
-                if (url != null && !url.startsWith("@") && !url.startsWith("#") && !url.startsWith("$")) {
-                    return url;
+    }
+
+    public final void b(ArrayList arrayList) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList2 = this.a;
+            if (i < arrayList2.size()) {
+                if (arrayList.contains(Integer.valueOf(((k97) arrayList2.get(i)).f1()))) {
+                    arrayList2.remove(i);
+                    i--;
                 }
-            }
-            return null;
-        }
-        return null;
-    }
-
-    public static void b(android.content.Context r15, java.lang.String r16) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fb.b(android.content.Context, java.lang.String):void");
-    }
-
-    public final void c(int i, int i2) {
-        float f;
-        if (this.F != i) {
-            this.F = i;
-            invalidate();
-        }
-        this.I = i2;
-        if (pl.B(i) >= 0.721f) {
-            f = 0.0f;
-        } else {
-            f = 1.0f;
-        }
-        this.H = mo2.f(pl.T1(0.05f, 0.12f, f), i, i2);
-        this.G = i;
-        this.J = mo2.f(pl.T1(0.12f, 0.22f, f), i, i2);
-        int i3 = this.H;
-        fg0 fg0Var = this.c;
-        lvb.F1(fg0Var, i3, false);
-        lvb.F1(fg0Var, this.J, true);
-        this.e.invalidate();
-        this.r.setTextColor(i2);
-        this.s.setTextColor(lvb.p1(0.6f, i2));
-        ImageView imageView = this.f;
-        if (imageView.getColorFilter() != null) {
-            imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
-        }
-        this.n.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
-        lvb.F1(this.h, lvb.p1(1.5f, this.J), true);
-        int v = lvb.v(i, lvb.p1(0.05f, i2));
-        int v2 = lvb.v(i, lvb.p1(0.55f, i2));
-        xo5 xo5Var = this.a;
-        SparseIntArray sparseIntArray = (SparseIntArray) xo5Var.b;
-        ((SparseIntArray) xo5Var.b).put(lvb.d6, this.G);
-        sparseIntArray.put(lvb.G6, i2);
-        sparseIntArray.put(lvb.e7, v);
-        sparseIntArray.put(lvb.f7, v2);
-        sparseIntArray.put(lvb.G8, lvb.p1(0.2f, i2));
-        sparseIntArray.put(lvb.i6, lvb.p1(pl.T1(0.05f, 0.12f, f), i2));
-        this.x.l1();
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(0.0f, 0.0f, getWidth(), getHeight() * this.K);
-        canvas.drawColor(this.G);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.K < 0.3f) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        db dbVar = this.E;
-        if (dbVar != null && this.L) {
-            dbVar.a();
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        db dbVar = this.E;
-        if (dbVar != null) {
-            dbVar.c();
-        }
-    }
-
-    public void setInput(String str) {
-        AsyncTask asyncTask = this.P;
-        String str2 = null;
-        if (asyncTask != null) {
-            asyncTask.cancel(true);
-            this.P = null;
-        }
-        ArrayList arrayList = this.y;
-        boolean z = !arrayList.isEmpty();
-        if (TextUtils.isEmpty(str)) {
-            arrayList.clear();
-            wa waVar = this.x;
-            waVar.g3.O(true);
-            if (z != (!arrayList.isEmpty())) {
-                waVar.f3.g1(0, 0);
+                i++;
+            } else {
                 return;
             }
+        }
+    }
+
+    public final void c() {
+        if (!this.h) {
             return;
         }
-        rm5 rm5Var = new rm5(new sa((byte) 0, this, z));
-        String str3 = s2a.a().c;
-        if (str3 != null) {
-            str2 = str3 + URLEncoder.encode(str);
-        }
-        this.P = rm5Var.execute(str2);
+        this.h = false;
+        int i = this.b;
+        yt7.f(i).n(this, yt7.X);
+        yt7.f(i).n(this, yt7.J1);
+        ConnectionsManager.getInstance(i).cancelRequestsForGuid(this.e);
+        this.n = false;
     }
 
-    public void setOpenProgress(float f) {
+    public final void d() {
+        ArrayList arrayList;
         int i;
-        if (Math.abs(this.K - f) > 1.0E-4f) {
-            this.K = f;
-            if (f <= 1.0E-4f) {
-                i = 4;
+        if (!this.n && !this.f) {
+            this.n = true;
+            int i2 = this.b;
+            long e = uic.h(i2).e();
+            int i3 = 0;
+            int i4 = Integer.MAX_VALUE;
+            while (true) {
+                arrayList = this.a;
+                if (i3 >= arrayList.size()) {
+                    break;
+                }
+                i4 = Math.min(i4, ((k97) arrayList.get(i3)).f1());
+                i3++;
+            }
+            yw6 d0 = yw6.d0(i2);
+            if (arrayList.isEmpty()) {
+                i = 30;
             } else {
-                i = 0;
+                i = 50;
             }
-            if (getImportantForAccessibility() != i) {
-                setImportantForAccessibility(i);
+            if (i4 == Integer.MAX_VALUE) {
+                i4 = 0;
             }
-            invalidate();
+            d0.Q0(e, i, i4, 0, 3, 0L, 1, this.e, 0, null, this.d);
         }
     }
 
-    public void setOpened(boolean z) {
-        boolean z2;
-        db dbVar = this.E;
-        if (z && dbVar != null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.L = z2;
-        if (z2) {
-            dbVar.a();
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = yt7.X;
+        ArrayList arrayList = this.a;
+        if (i == i3) {
+            if (((Integer) objArr[3]).intValue() == this.e) {
+                this.n = false;
+                this.f = ((Boolean) objArr[5]).booleanValue();
+                arrayList.addAll((ArrayList) objArr[2]);
+                this.c.run();
+            }
+        } else if (i == yt7.J1) {
+            arrayList.add(0, (k97) objArr[0]);
         }
     }
 }

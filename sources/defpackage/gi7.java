@@ -1,17 +1,19 @@
 package defpackage;
+
+import java.util.concurrent.CountDownLatch;
 public final class gi7 implements Runnable {
     public final byte a;
-    public final ak7 b;
+    public final gk7 b;
     public final long c;
-    public final long d;
-    public final String e;
+    public final boolean[] d;
+    public final CountDownLatch e;
 
-    public gi7(ak7 ak7Var, long j, long j2, String str, byte b) {
+    public gi7(gk7 gk7Var, long j, boolean[] zArr, CountDownLatch countDownLatch, byte b) {
         this.a = b;
-        this.b = ak7Var;
+        this.b = gk7Var;
         this.c = j;
-        this.d = j2;
-        this.e = str;
+        this.d = zArr;
+        this.e = countDownLatch;
     }
 
     @Override

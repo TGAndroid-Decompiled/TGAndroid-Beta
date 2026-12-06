@@ -1,20 +1,13 @@
 package defpackage;
-public abstract class wm5 extends heb {
-    @Override
-    public final void invalidate() {
-        if (vm5.c) {
-            vm5.b.add(this);
-        } else {
-            super.invalidate();
-        }
-    }
 
-    @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (vm5.c) {
-            vm5.b.add(this);
-        } else {
-            super.invalidate(i, i2, i3, i4);
-        }
+import java.util.Map;
+public final class wm5 extends um5 {
+    public final int c;
+    public final Map d;
+
+    public wm5(int i, o93 o93Var, Map map) {
+        super(to9.k(i, "Response code: "), o93Var, 2004);
+        this.c = i;
+        this.d = map;
     }
 }

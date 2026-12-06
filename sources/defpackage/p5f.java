@@ -1,10 +1,17 @@
 package defpackage;
-public abstract class p5f {
-    public static mv5 a(int i, int i2) {
-        if (i2 <= Integer.MIN_VALUE) {
-            mv5 mv5Var = mv5.d;
-            return mv5.d;
+public final class p5f implements nx7 {
+    public static final p5f a = new Object();
+
+    static {
+        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
         }
-        return new mv5(i, i2 - 1, 1);
+        throw new ClassCastException();
     }
 }

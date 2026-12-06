@@ -1,31 +1,11 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public abstract class k8d {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+public interface k8d {
+    Bitmap canvasBitmap(int i);
 
-    public k8d(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-    }
+    Paint font(int i);
 
-    public abstract Canvas a();
-
-    public abstract void b();
-
-    public abstract void c(Canvas canvas, float f);
-
-    public abstract void d();
-
-    public boolean e() {
-        return true;
-    }
-
-    public void f() {
-    }
+    Bitmap image(int i);
 }

@@ -1,536 +1,427 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Rect;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.util.SparseIntArray;
+import android.graphics.Typeface;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.util.Base64;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.accessibility.AccessibilityNodeInfo;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.WeakHashMap;
-public class v95 extends g96 {
-    public boolean I;
-    public int J;
-    public int[] K;
-    public View[] L;
-    public final SparseIntArray M;
-    public final SparseIntArray N;
-    public lp O;
-    public final Rect P;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.security.SecureRandom;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
+import org.json.JSONObject;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.ui.Wallet.c;
+public abstract class v95 {
+    public static final ArrayList a = new ArrayList();
 
-    public v95(int i) {
-        this.I = false;
-        this.J = -1;
-        this.M = new SparseIntArray();
-        this.N = new SparseIntArray();
-        this.O = new ye3((byte) 1);
-        this.P = new Rect();
-        x1(i);
-    }
-
-    @Override
-    public int H(dj2 dj2Var, re9 re9Var) {
-        if (!this.o) {
-            return this.J;
-        }
-        if (re9Var.b() < 1) {
-            return 0;
-        }
-        return s1(re9Var.b() - 1, dj2Var, re9Var) + 1;
-    }
-
-    @Override
-    public final View P0(dj2 dj2Var, re9 re9Var, int i, int i2, int i3) {
-        int i4;
-        F0();
-        int j = this.q.j();
-        int f = this.q.f();
-        if (i2 > i) {
-            i4 = 1;
-        } else {
-            i4 = -1;
-        }
-        View view = null;
-        View view2 = null;
-        while (i != i2) {
-            View q = q(i);
-            int G = fe9.G(q);
-            if (G >= 0 && G < i3 && t1(G, dj2Var, re9Var) == 0) {
-                if (((ge9) q.getLayoutParams()).a.j()) {
-                    if (view2 == null) {
-                        view2 = q;
-                    }
-                } else if (this.q.d(q) < f && this.q.a(q) >= j) {
-                    return q;
-                } else {
-                    if (view == null) {
-                        view = q;
-                    }
-                }
-            }
-            i += i4;
-        }
-        if (view != null) {
-            return view;
-        }
-        return view2;
-    }
-
-    @Override
-    public final android.view.View Q(android.view.View r23, int r24, defpackage.dj2 r25, defpackage.re9 r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v95.Q(android.view.View, int, dj2, re9):android.view.View");
-    }
-
-    @Override
-    public void S(dj2 dj2Var, re9 re9Var, View view, v4 v4Var) {
-        boolean z;
-        boolean z2;
-        AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
-        ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-        if (!(layoutParams instanceof u95)) {
-            T(view, v4Var);
+    public static void a(Context context, LinearLayout linearLayout, TLRPC.User user, CharSequence charSequence, nvb nvbVar) {
+        gf0 gf0Var = new gf0(context);
+        gf0Var.setRoundRadius(ul.M(38.0f));
+        uc0 uc0Var = new uc0((nvb) null);
+        uc0Var.q(user);
+        gf0Var.g(user, uc0Var);
+        linearLayout.addView(gf0Var, n0f.t(76, 76, 1, 0, 24, 0, 0));
+        TextView v = h95.v(context, charSequence, 20, nvbVar);
+        v.setTypeface(ul.o());
+        linearLayout.addView(v, n0f.k(24.0f, 12.0f, 24.0f, 0.0f, -1, -2));
+        String p = ijc.p(user);
+        if (!TextUtils.isEmpty(p)) {
+            linearLayout.addView(h95.g(context, "@" + p, nvbVar), n0f.t(-2, -2, 1, 36, 6, 36, 12));
             return;
         }
-        u95 u95Var = (u95) layoutParams;
-        int s1 = s1(u95Var.b(), dj2Var, re9Var);
-        boolean z3 = this.o;
-        int i = u95Var.e;
-        int i2 = u95Var.f;
-        if (!z3) {
-            int i3 = this.J;
-            if (i3 > 1 && i2 == i3) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(i, i2, s1, 1, z2, false));
-            return;
-        }
-        int i4 = this.J;
-        if (i4 > 1 && i2 == i4) {
-            z = true;
-        } else {
-            z = false;
-        }
-        accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(s1, 1, i, i2, z, false));
+        linearLayout.addView(new View(context), n0f.o(-1, 12));
     }
 
-    @Override
-    public void U(RecyclerView recyclerView, int i, int i2) {
-        this.O.j();
-        ((SparseIntArray) this.O.b).clear();
+    public static void b(mp7 mp7Var, u95 u95Var) {
+        mp7Var.c0 = false;
+        mp7Var.x0 = new lu(u95Var, (byte) 2);
+        mp7Var.setOnDismissListener(new o1(u95Var, (byte) 23));
+        mp7Var.show();
+        ul.f3(new zh4(u95Var, mp7Var, (byte) 21), 700L);
     }
 
-    @Override
-    public void V(RecyclerView recyclerView) {
-        this.O.j();
-        ((SparseIntArray) this.O.b).clear();
-    }
-
-    @Override
-    public void W(RecyclerView recyclerView, int i, int i2) {
-        this.O.j();
-        ((SparseIntArray) this.O.b).clear();
-    }
-
-    @Override
-    public void X(RecyclerView recyclerView, int i, int i2) {
-        this.O.j();
-        ((SparseIntArray) this.O.b).clear();
-    }
-
-    @Override
-    public void Y0(defpackage.dj2 r18, defpackage.re9 r19, defpackage.e96 r20, defpackage.d96 r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v95.Y0(dj2, re9, e96, d96):void");
-    }
-
-    @Override
-    public void Z(RecyclerView recyclerView, int i, int i2, Object obj) {
-        this.O.j();
-        ((SparseIntArray) this.O.b).clear();
-    }
-
-    @Override
-    public final void Z0(dj2 dj2Var, re9 re9Var, c96 c96Var, int i) {
-        boolean z;
-        y1();
-        if (re9Var.b() > 0 && !re9Var.g) {
-            if (i == 1) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int t1 = t1(c96Var.b, dj2Var, re9Var);
-            if (z) {
-                while (t1 > 0) {
-                    int i2 = c96Var.b;
-                    if (i2 <= 0) {
-                        break;
-                    }
-                    int i3 = i2 - 1;
-                    c96Var.b = i3;
-                    t1 = t1(i3, dj2Var, re9Var);
-                }
-            } else {
-                int b = re9Var.b() - 1;
-                int i4 = c96Var.b;
-                while (i4 < b) {
-                    int i5 = i4 + 1;
-                    int t12 = t1(i5, dj2Var, re9Var);
-                    if (t12 <= t1) {
-                        break;
-                    }
-                    i4 = i5;
-                    t1 = t12;
-                }
-                c96Var.b = i4;
-            }
-        }
-        q1();
-    }
-
-    @Override
-    public void a0(dj2 dj2Var, re9 re9Var) {
-        boolean z = re9Var.g;
-        SparseIntArray sparseIntArray = this.N;
-        SparseIntArray sparseIntArray2 = this.M;
-        if (z) {
-            int r = r();
-            for (int i = 0; i < r; i++) {
-                u95 u95Var = (u95) q(i).getLayoutParams();
-                int b = u95Var.b();
-                sparseIntArray2.put(b, u95Var.f);
-                sparseIntArray.put(b, u95Var.e);
-            }
-        }
-        super.a0(dj2Var, re9Var);
-        sparseIntArray2.clear();
-        sparseIntArray.clear();
-    }
-
-    @Override
-    public final void b0(re9 re9Var) {
-        super.b0(re9Var);
-        this.I = false;
-    }
-
-    @Override
-    public final boolean f(ge9 ge9Var) {
-        return ge9Var instanceof u95;
-    }
-
-    @Override
-    public final int h(re9 re9Var) {
-        return B0(re9Var);
-    }
-
-    @Override
-    public final int i(re9 re9Var) {
-        return C0(re9Var);
-    }
-
-    @Override
-    public int k(re9 re9Var) {
-        return B0(re9Var);
-    }
-
-    @Override
-    public final void k1(boolean z) {
-        throw new UnsupportedOperationException("GridLayoutManager does not support stack from end. Consider using reverse layout");
-    }
-
-    @Override
-    public int l(re9 re9Var) {
-        return C0(re9Var);
-    }
-
-    @Override
-    public final int l0(int i, dj2 dj2Var, re9 re9Var) {
-        y1();
-        q1();
-        return super.l0(i, dj2Var, re9Var);
-    }
-
-    @Override
-    public final ge9 n() {
-        if (!this.o) {
-            return new u95(-2, -1);
-        }
-        return new u95(-1, -2);
-    }
-
-    @Override
-    public int n0(int i, dj2 dj2Var, re9 re9Var) {
-        y1();
-        q1();
-        return super.n0(i, dj2Var, re9Var);
-    }
-
-    @Override
-    public final ge9 o(Context context, AttributeSet attributeSet) {
-        ?? ge9Var = new ge9(context, attributeSet);
-        ge9Var.e = -1;
-        ge9Var.f = 0;
-        return ge9Var;
-    }
-
-    public final void o1(int i, dj2 dj2Var, re9 re9Var, boolean z) {
+    public static void c(Context context, final int i, final TLRPC.User user, final JSONObject jSONObject, final String str, final byte[] bArr, final nvb nvbVar, s95 s95Var) {
         int i2;
         int i3;
+        float f;
+        String M0;
         int i4;
-        int i5 = 0;
-        if (z) {
-            i4 = 1;
-            i3 = i;
-            i2 = 0;
+        final c D = c.D(i);
+        boolean equals = "text".equals(jSONObject.optString("type"));
+        final mp7 mp7Var = new mp7(context, nvbVar, new View[0]);
+        mp7Var.z0(svb.w0(svb.a7, nvbVar));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        a(context, linearLayout, user, fg6.V(null, null, 2131742789, ijc.r(user)), nvbVar);
+        LinearLayout j = to9.j(context, 1);
+        j.setPadding(ul.M(20.0f), ul.M(16.0f), ul.M(20.0f), ul.M(16.0f));
+        int M = ul.M(16.0f);
+        int i5 = svb.d6;
+        ShapeDrawable b0 = svb.b0(M, svb.w0(i5, nvbVar));
+        mwb M2 = qwb.M(i5);
+        j.setBackground(b0);
+        qwb.j(j, b0, M2, null, nvbVar);
+        if (equals) {
+            i2 = 2131742583;
         } else {
-            i2 = i - 1;
-            i3 = -1;
-            i4 = -1;
+            i2 = 2131742777;
         }
-        while (i2 != i3) {
-            View view = this.L[i2];
-            u95 u95Var = (u95) view.getLayoutParams();
-            int u1 = u1(((ge9) view.getLayoutParams()).b(), dj2Var, re9Var);
-            u95Var.f = u1;
-            u95Var.e = i5;
-            i5 += u1;
-            i2 += i4;
+        TextView v = h95.v(context, fg6.M0(i2, null), 14, nvbVar);
+        v.setGravity(3);
+        v.setTypeface(ul.o());
+        if (equals) {
+            i3 = svb.L6;
+        } else {
+            i3 = svb.q7;
         }
-    }
-
-    @Override
-    public final ge9 p(ViewGroup.LayoutParams layoutParams) {
-        if (layoutParams instanceof ViewGroup.MarginLayoutParams) {
-            ?? ge9Var = new ge9((ViewGroup.MarginLayoutParams) layoutParams);
-            ge9Var.e = -1;
-            ge9Var.f = 0;
-            return ge9Var;
+        qwb.X(v, i3, nvbVar);
+        if (equals) {
+            f = 12.0f;
+        } else {
+            f = 4.0f;
         }
-        ?? ge9Var2 = new ge9(layoutParams);
-        ge9Var2.e = -1;
-        ge9Var2.f = 0;
-        return ge9Var2;
-    }
-
-    public int[] p1(int i, int i2, int[] iArr) {
-        int i3;
-        if (iArr == null || iArr.length != i + 1 || iArr[iArr.length - 1] != i2) {
-            iArr = new int[i + 1];
+        j.addView(v, n0f.k(0.0f, 0.0f, 0.0f, f, -1, -2));
+        if (equals) {
+            M0 = jSONObject.optString("text");
+            i4 = 14;
+        } else {
+            M0 = fg6.M0(2131742776, null);
+            i4 = 16;
         }
-        int i4 = 0;
-        iArr[0] = 0;
-        int i5 = i2 / i;
-        int i6 = i2 % i;
-        int i7 = 0;
-        for (int i8 = 1; i8 <= i; i8++) {
-            i4 += i6;
-            if (i4 > 0 && i - i4 < i6) {
-                i3 = i5 + 1;
-                i4 -= i;
-            } else {
-                i3 = i5;
+        TextView v2 = h95.v(context, M0, i4, nvbVar);
+        v2.setGravity(3);
+        if (equals) {
+            v2.setTypeface(Typeface.MONOSPACE);
+        }
+        j.addView(v2, n0f.o(-1, -2));
+        r95 r95Var = new r95(context, 320);
+        r95Var.addView(j);
+        linearLayout.addView(r95Var, n0f.k(12.0f, 4.0f, 12.0f, 0.0f, -1, -2));
+        lp7 lp7Var = new lp7(context);
+        lp7Var.getContent().addView(linearLayout, n0f.c(-2.0f, -1));
+        mp7Var.y0(lp7Var);
+        LinearLayout j2 = to9.j(context, 1);
+        if (equals) {
+            TextView v3 = h95.v(context, fg6.M0(2131742602, null), 14, nvbVar);
+            v3.setGravity(3);
+            qwb.X(v3, svb.z6, nvbVar);
+            j2.addView(v3, n0f.k(36.0f, 12.0f, 36.0f, 0.0f, -1, -2));
+        }
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        linearLayout2.setPadding(ul.M(16.0f), ul.M(16.0f), ul.M(16.0f), ul.M(16.0f));
+        g61 g61Var = new g61(nvbVar, context, true);
+        g61Var.setRoundRadius(24);
+        g61Var.e();
+        g61Var.setText(fg6.M0(2131752563, null));
+        final g61 i6 = pvb.i(24, nvbVar, context, true);
+        i6.setText(fg6.M0(2131742585, null));
+        linearLayout2.addView(g61Var, n0f.m(1.0f, 0, 44, 0, 6, 0));
+        linearLayout2.addView(i6, n0f.m(1.0f, 0, 44, 6, 0, 0));
+        j2.addView(linearLayout2);
+        mp7Var.A0(j2);
+        final u95 u95Var = new u95(mp7Var, s95Var);
+        final ei4 ei4Var = new ei4(u95Var, i6, g61Var, (byte) 20);
+        u95Var.g = ei4Var;
+        g61Var.setOnClickListener(new k95(u95Var, (byte) 1));
+        i6.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view) {
+                final u95 u95Var2 = u95Var;
+                if (!u95Var2.a() && !u95Var2.d) {
+                    u95Var2.d = true;
+                    final g61 g61Var2 = i6;
+                    g61Var2.setLoading(true);
+                    final ei4 ei4Var2 = ei4Var;
+                    ei4Var2.run();
+                    final int i7 = i;
+                    final mp7 mp7Var2 = mp7Var;
+                    final nvb nvbVar2 = nvbVar;
+                    final String str2 = str;
+                    final JSONObject jSONObject2 = jSONObject;
+                    final TLRPC.User user2 = user;
+                    final c cVar = D;
+                    final byte[] bArr2 = bArr;
+                    cVar.F(true, false, false, new fkc() {
+                        @Override
+                        public final void a(Object obj, Object obj2) {
+                            u95 u95Var3 = u95Var2;
+                            g61 g61Var3 = g61Var2;
+                            mp7 mp7Var3 = mp7Var2;
+                            nvb nvbVar3 = nvbVar2;
+                            ei4 ei4Var3 = ei4Var2;
+                            c cVar2 = cVar;
+                            String str3 = str2;
+                            byte[] bArr3 = bArr2;
+                            int i8 = i7;
+                            TLRPC.User user3 = user2;
+                            JSONObject jSONObject3 = jSONObject2;
+                            b75 b75Var = (b75) obj;
+                            String str4 = (String) obj2;
+                            if (!u95Var3.e) {
+                                if (b75Var != null && str4 == null) {
+                                    if (str3.equals(cVar2.y()) && Arrays.equals(bArr3, cVar2.E())) {
+                                        b75 b = b75Var.b();
+                                        int currentTime = ConnectionsManager.getInstance(i8).getCurrentTime();
+                                        Utilities.e.b(new el0(b, str3, bArr3, jSONObject3, "bot" + user3.id, currentTime, u95Var3, cVar2, (byte) 2));
+                                        return;
+                                    }
+                                    h41.c0(fg6.M0(2131742459, null));
+                                    u95Var3.d = false;
+                                    if (!u95Var3.f) {
+                                        u95Var3.f = true;
+                                        u95Var3.b.a();
+                                    }
+                                    if (!u95Var3.e) {
+                                        u95Var3.a.dismiss();
+                                        return;
+                                    }
+                                    return;
+                                }
+                                u95Var3.d = false;
+                                g61Var3.setLoading(false);
+                                if (str4 != null) {
+                                    h41.d0(str4, mp7Var3.E, nvbVar3);
+                                }
+                                ei4Var3.run();
+                            }
+                        }
+                    });
+                }
             }
-            i7 += i3;
-            iArr[i8] = i7;
-        }
-        return iArr;
+        });
+        b(mp7Var, u95Var);
+        ei4Var.run();
     }
 
-    @Override
-    public final void q0(Rect rect, int i, int i2) {
-        int g;
-        int g2;
-        if (this.K == null) {
-            super.q0(rect, i, i2);
-        }
-        int D = D() + C();
-        int B = B() + E();
-        if (this.o) {
-            int height = rect.height() + B;
-            RecyclerView recyclerView = this.b;
-            WeakHashMap weakHashMap = zoc.a;
-            g2 = fe9.g(i2, height, recyclerView.getMinimumHeight());
-            int[] iArr = this.K;
-            g = fe9.g(i, iArr[iArr.length - 1] + D, this.b.getMinimumWidth());
-        } else {
-            int width = rect.width() + D;
-            RecyclerView recyclerView2 = this.b;
-            WeakHashMap weakHashMap2 = zoc.a;
-            g = fe9.g(i, width, recyclerView2.getMinimumWidth());
-            int[] iArr2 = this.K;
-            g2 = fe9.g(i2, iArr2[iArr2.length - 1] + B, this.b.getMinimumHeight());
-        }
-        this.b.setMeasuredDimension(g, g2);
-    }
-
-    public final void q1() {
-        View[] viewArr = this.L;
-        if (viewArr != null && viewArr.length == this.J) {
-            return;
-        }
-        this.L = new View[this.J];
-    }
-
-    public final int r1(int i, int i2) {
-        if (this.o && X0()) {
-            int[] iArr = this.K;
-            int i3 = this.J - i;
-            return iArr[i3] - iArr[i3 - i2];
-        }
-        int[] iArr2 = this.K;
-        return iArr2[i2 + i] - iArr2[i];
-    }
-
-    public final int s1(int i, dj2 dj2Var, re9 re9Var) {
-        if (!re9Var.g) {
-            return this.O.g(i, this.J);
-        }
-        int b = dj2Var.b(i);
-        if (b == -1) {
-            Log.w("GridLayoutManager", "Cannot find span size for pre layout position. " + i);
-            return 0;
-        }
-        return this.O.g(b, this.J);
-    }
-
-    public final int t1(int i, dj2 dj2Var, re9 re9Var) {
-        if (!re9Var.g) {
-            return this.O.h(i, this.J);
-        }
-        int i2 = this.N.get(i, -1);
-        if (i2 != -1) {
-            return i2;
-        }
-        int b = dj2Var.b(i);
-        if (b == -1) {
-            Log.w("GridLayoutManager", "Cannot find span size for pre layout position. It is not cached, not in the adapter. Pos:" + i);
-            return 0;
-        }
-        return this.O.h(b, this.J);
-    }
-
-    @Override
-    public int u(dj2 dj2Var, re9 re9Var) {
-        if (this.o) {
-            return this.J;
-        }
-        if (re9Var.b() < 1) {
-            return 0;
-        }
-        return s1(re9Var.b() - 1, dj2Var, re9Var) + 1;
-    }
-
-    public final int u1(int i, dj2 dj2Var, re9 re9Var) {
-        if (!re9Var.g) {
-            return this.O.i(i);
-        }
-        int i2 = this.M.get(i, -1);
-        if (i2 != -1) {
-            return i2;
-        }
-        int b = dj2Var.b(i);
-        if (b == -1) {
-            Log.w("GridLayoutManager", "Cannot find span size for pre layout position. It is not cached, not in the adapter. Pos:" + i);
-            return 1;
-        }
-        return this.O.i(b);
-    }
-
-    public void v1(int i, View view, boolean z) {
+    public static void d(final Context context, final int i, final TLRPC.User user, final g95 g95Var, final String str, final byte[] bArr, final nvb nvbVar, s95 s95Var) {
         int i2;
-        int i3;
-        u95 u95Var = (u95) view.getLayoutParams();
-        Rect rect = u95Var.b;
-        int i4 = rect.top + rect.bottom + ((ViewGroup.MarginLayoutParams) u95Var).topMargin + ((ViewGroup.MarginLayoutParams) u95Var).bottomMargin;
-        int i5 = rect.left + rect.right + ((ViewGroup.MarginLayoutParams) u95Var).leftMargin + ((ViewGroup.MarginLayoutParams) u95Var).rightMargin;
-        int r1 = r1(u95Var.e, u95Var.f);
-        if (this.o) {
-            i3 = fe9.s(false, r1, i, i5, ((ViewGroup.MarginLayoutParams) u95Var).width);
-            i2 = fe9.s(true, this.q.k(), this.l, i4, ((ViewGroup.MarginLayoutParams) u95Var).height);
-        } else {
-            int s = fe9.s(false, r1, i, i4, ((ViewGroup.MarginLayoutParams) u95Var).height);
-            int s2 = fe9.s(true, this.q.k(), this.k, i5, ((ViewGroup.MarginLayoutParams) u95Var).width);
-            i2 = s;
-            i3 = s2;
-        }
-        w1(i3, i2, view, z);
-    }
-
-    public final void w1(int i, int i2, View view, boolean z) {
-        boolean t0;
-        ge9 ge9Var = (ge9) view.getLayoutParams();
-        if (z) {
-            if (this.g && fe9.M(view.getMeasuredWidth(), i, ((ViewGroup.MarginLayoutParams) ge9Var).width) && fe9.M(view.getMeasuredHeight(), i2, ((ViewGroup.MarginLayoutParams) ge9Var).height)) {
-                t0 = false;
+        final c D = c.D(i);
+        char c = 0;
+        final mp7 mp7Var = new mp7(context, nvbVar, new View[0]);
+        mp7Var.z0(svb.w0(svb.a7, nvbVar));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        a(context, linearLayout, user, fg6.V(null, null, 2131742788, ijc.r(user)), nvbVar);
+        jzc jzcVar = new jzc(context, 2131232842, 24);
+        jzcVar.getCardHolderView().setMaxLines(2);
+        jzcVar.getCardHolderView().setSingleLine(false);
+        List<f95> list = g95Var.b;
+        jzcVar.setCardHolder(d1d.a0(((f95) list.get(0)).a));
+        ao balanceView = jzcVar.getBalanceView();
+        long j = g95Var.c;
+        balanceView.setText(h95.j(j));
+        jzcVar.getUsdBalanceView().setText(D.q(j, false));
+        linearLayout.addView(jzcVar, n0f.o(-1, -2));
+        LinearLayout F = h95.F(context, fg6.M0(2131742800, null), nvbVar);
+        for (f95 f95Var : list) {
+            if (f95Var.b != null && f95Var.d == null) {
+                i2 = 2131742746;
             } else {
-                t0 = true;
+                i2 = 2131742495;
             }
-        } else {
-            t0 = t0(view, i, i2, ge9Var);
+            String M0 = fg6.M0(i2, null);
+            Object[] objArr = new Object[1];
+            objArr[c] = h95.C(f95Var.a);
+            LinearLayout linearLayout2 = F;
+            linearLayout2.addView(h95.b(context, M0, fg6.V(null, null, 2131742490, objArr), h95.a(-f95Var.e), f95Var.d, nvbVar), n0f.o(-1, -2));
+            F = linearLayout2;
+            c = 0;
         }
-        if (t0) {
-            view.measure(i, i2);
-        }
+        LinearLayout linearLayout3 = F;
+        r95 r95Var = new r95(context, 240);
+        r95Var.addView(linearLayout3);
+        linearLayout.addView(r95Var, n0f.k(12.0f, 6.0f, 12.0f, 0.0f, -1, -2));
+        lp7 lp7Var = new lp7(context);
+        lp7Var.getContent().addView(linearLayout, n0f.c(-2.0f, -1));
+        mp7Var.y0(lp7Var);
+        LinearLayout j2 = to9.j(context, 1);
+        TextView v = h95.v(context, null, 14, nvbVar);
+        qwb.X(v, svb.z6, nvbVar);
+        j2.addView(v, n0f.k(20.0f, 16.0f, 20.0f, 16.0f, -1, -2));
+        LinearLayout linearLayout4 = new LinearLayout(context);
+        linearLayout4.setPadding(ul.M(16.0f), 0, ul.M(16.0f), ul.M(16.0f));
+        g61 g61Var = new g61(nvbVar, context, true);
+        g61Var.setRoundRadius(24);
+        g61Var.e();
+        g61Var.setText(fg6.M0(2131742736, null));
+        linearLayout4.addView(g61Var, n0f.m(1.0f, 0, 44, 0, 6, 0));
+        final g61 i3 = pvb.i(24, nvbVar, context, true);
+        i3.setText(fg6.M0(2131742761, null));
+        linearLayout4.addView(i3, n0f.m(1.0f, 0, 44, 6, 0, 0));
+        j2.addView(linearLayout4);
+        mp7Var.A0(j2);
+        final u95 u95Var = new u95(mp7Var, s95Var);
+        final int[] iArr = {0};
+        final jp1 jp1Var = new jp1(u95Var, i3, iArr, g61Var, (byte) 29);
+        final Runnable[] runnableArr = {new ge7(u95Var, iArr, v, jp1Var, D, g95Var, (byte) 16)};
+        ut7 ut7Var = new ut7() {
+            @Override
+            public final void didReceivedNotification(int i4, int i5, Object[] objArr2) {
+                if (iArr[0] == 2 && D.A() >= g95Var.c) {
+                    runnableArr[0].run();
+                }
+            }
+        };
+        yt7.f(i).a(ut7Var, yt7.e4);
+        u95Var.h = new kn3(i, ut7Var, (byte) 14);
+        u95Var.g = jp1Var;
+        g61Var.setOnClickListener(new k95(u95Var, (byte) 0));
+        i3.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view) {
+                final u95 u95Var2 = u95.this;
+                if (!u95Var2.a() && !u95Var2.d) {
+                    int i4 = iArr[0];
+                    final int i5 = i;
+                    final nvb nvbVar2 = nvbVar;
+                    if (i4 == 2) {
+                        wyc.O0(i5, nvbVar2, context);
+                    } else if (i4 == 1) {
+                        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i5);
+                        final g95 g95Var2 = g95Var;
+                        long j3 = g95Var2.a;
+                        if (j3 != 0 && j3 <= connectionsManager.getCurrentTime()) {
+                            h41.c0(fg6.M0(2131742458, null));
+                            u95Var2.d = false;
+                            if (!u95Var2.f) {
+                                u95Var2.f = true;
+                                u95Var2.b.a();
+                            }
+                            if (!u95Var2.e) {
+                                u95Var2.a.dismiss();
+                                return;
+                            }
+                            return;
+                        }
+                        u95Var2.d = true;
+                        g61 g61Var2 = i3;
+                        g61Var2.setLoading(true);
+                        jp1 jp1Var2 = jp1Var;
+                        jp1Var2.run();
+                        final mp7 mp7Var2 = mp7Var;
+                        final lv0 lv0Var = new lv0(u95Var2, g61Var2, mp7Var2, nvbVar2, jp1Var2, (byte) 7);
+                        final c cVar = D;
+                        final String str2 = str;
+                        final byte[] bArr2 = bArr;
+                        final TLRPC.User user2 = user;
+                        cVar.F(true, false, false, new fkc() {
+                            @Override
+                            public final void a(Object obj, Object obj2) {
+                                final u95 u95Var3 = u95.this;
+                                lv0 lv0Var2 = lv0Var;
+                                final c cVar2 = cVar;
+                                final String str3 = str2;
+                                final byte[] bArr3 = bArr2;
+                                final g95 g95Var3 = g95Var2;
+                                final TLRPC.User user3 = user2;
+                                final int i6 = i5;
+                                final mp7 mp7Var3 = mp7Var2;
+                                final nvb nvbVar3 = nvbVar2;
+                                b75 b75Var = (b75) obj;
+                                String str4 = (String) obj2;
+                                if (!u95Var3.e) {
+                                    if (b75Var != null && str4 == null) {
+                                        if (str3.equals(cVar2.y()) && Arrays.equals(bArr3, cVar2.E())) {
+                                            final WalletEngine2 walletEngine2 = cVar2.b;
+                                            if (walletEngine2 == null) {
+                                                lv0Var2.a(fg6.M0(2131742459, null));
+                                                return;
+                                            }
+                                            final b75 b = b75Var.b();
+                                            Utilities.e.b(new Runnable() {
+                                                @Override
+                                                public final void run() {
+                                                    final b75 b75Var2 = b75.this;
+                                                    final String str5 = str3;
+                                                    final byte[] bArr4 = bArr3;
+                                                    final byte[] f = v95.f(b75Var2, str5, bArr4);
+                                                    final u95 u95Var4 = u95Var3;
+                                                    final WalletEngine2 walletEngine22 = walletEngine2;
+                                                    final g95 g95Var4 = g95Var3;
+                                                    final TLRPC.User user4 = user3;
+                                                    final int i7 = i6;
+                                                    final c cVar3 = cVar2;
+                                                    final mp7 mp7Var4 = mp7Var3;
+                                                    final nvb nvbVar4 = nvbVar3;
+                                                    ul.e3(new Runnable() {
+                                                        @Override
+                                                        public final void run() {
+                                                            u95 u95Var5 = u95.this;
+                                                            WalletEngine2 walletEngine23 = walletEngine22;
+                                                            b75 b75Var3 = b75Var2;
+                                                            g95 g95Var5 = g95Var4;
+                                                            TLRPC.User user5 = user4;
+                                                            int i8 = i7;
+                                                            c cVar4 = cVar3;
+                                                            mp7 mp7Var5 = mp7Var4;
+                                                            String str6 = str5;
+                                                            byte[] bArr5 = bArr4;
+                                                            byte[] bArr6 = f;
+                                                            nvb nvbVar5 = nvbVar4;
+                                                            try {
+                                                                if (!u95Var5.e) {
+                                                                    walletEngine23.prepareTonConnectTransfer(b75Var3, g95Var5, "widget:" + user5.id + ":" + Utilities.b.nextLong(), new i95(i8, cVar4, mp7Var5, u95Var5, str6, bArr5, bArr6, nvbVar5));
+                                                                }
+                                                            } finally {
+                                                                b75Var3.close();
+                                                            }
+                                                        }
+                                                    });
+                                                }
+                                            });
+                                            return;
+                                        }
+                                        h41.c0(fg6.M0(2131742459, null));
+                                        u95Var3.d = false;
+                                        if (!u95Var3.f) {
+                                            u95Var3.f = true;
+                                            u95Var3.b.a();
+                                        }
+                                        if (!u95Var3.e) {
+                                            u95Var3.a.dismiss();
+                                            return;
+                                        }
+                                        return;
+                                    }
+                                    lv0Var2.a(str4);
+                                }
+                            }
+                        });
+                    }
+                }
+            }
+        });
+        b(mp7Var, u95Var);
+        runnableArr[0].run();
     }
 
-    @Override
-    public boolean x0() {
-        if (this.B == null && !this.I) {
-            return true;
-        }
-        return false;
+    public static TL_wallet.tonConnectSession e() {
+        TL_wallet.tonConnectSession tonconnectsession = new TL_wallet.tonConnectSession();
+        byte[] bArr = new byte[32];
+        SecureRandom secureRandom = Utilities.b;
+        secureRandom.nextBytes(bArr);
+        tonconnectsession.dapp_client_id = Utilities.f(bArr).toLowerCase(Locale.ROOT);
+        byte[] bArr2 = new byte[32];
+        tonconnectsession.nonce = bArr2;
+        secureRandom.nextBytes(bArr2);
+        return tonconnectsession;
     }
 
-    public final void x1(int i) {
-        if (i == this.J) {
-            return;
+    public static byte[] f(b75 b75Var, String str, byte[] bArr) {
+        try {
+            return Base64.decode(WalletEngine2.tonConnectCrypto(b75Var, e(), str, bArr, new JSONObject().put("account", true)).getJSONObject("account").getString("walletStateInit"), 2);
+        } catch (Exception e) {
+            if4.g(e, true);
+            return null;
         }
-        this.I = true;
-        if (i >= 1) {
-            this.J = i;
-            this.O.j();
-            k0();
-            return;
-        }
-        zf6.i(io9.j(i, "Span count should be at least 1. Provided "));
-    }
-
-    public final void y1() {
-        int B;
-        int E;
-        if (this.o) {
-            B = this.m - D();
-            E = C();
-        } else {
-            B = this.n - B();
-            E = E();
-        }
-        int i = B - E;
-        this.K = p1(this.J, i, this.K);
-    }
-
-    @Override
-    public final void z0(re9 re9Var, e96 e96Var, co coVar) {
-        int i = this.J;
-        for (int i2 = 0; i2 < this.J && e96Var.b(re9Var) && i > 0; i2++) {
-            int i3 = e96Var.d;
-            coVar.b(i3, Math.max(0, e96Var.g));
-            i -= this.O.i(i3);
-            e96Var.d += e96Var.e;
-        }
-    }
-
-    public v95(int i, boolean z) {
-        super(1, z);
-        this.I = false;
-        this.J = -1;
-        this.M = new SparseIntArray();
-        this.N = new SparseIntArray();
-        this.O = new ye3((byte) 1);
-        this.P = new Rect();
-        x1(i);
     }
 }

@@ -1,78 +1,58 @@
 package defpackage;
 
 import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
 import j$.util.Objects;
-public final class jd8 {
-    public CharSequence a;
-    public IconCompat b;
-    public String c;
-    public String d;
-    public boolean e;
-    public boolean f;
+public final class jd8 extends u99 {
+    public static final String c;
+    public final float b;
 
-    public static jd8 a(Bundle bundle) {
-        IconCompat iconCompat;
-        Bundle bundle2 = bundle.getBundle("icon");
-        CharSequence charSequence = bundle.getCharSequence("name");
-        if (bundle2 != null) {
-            iconCompat = IconCompat.a(bundle2);
-        } else {
-            iconCompat = null;
-        }
-        String string = bundle.getString("uri");
-        String string2 = bundle.getString("key");
-        boolean z = bundle.getBoolean("isBot");
-        boolean z2 = bundle.getBoolean("isImportant");
-        ?? obj = new Object();
-        obj.a = charSequence;
-        obj.b = iconCompat;
-        obj.c = string;
-        obj.d = string2;
-        obj.e = z;
-        obj.f = z2;
-        return obj;
+    static {
+        String str = dkc.a;
+        c = "1";
     }
 
-    public final Bundle b() {
-        Bundle bundle;
-        Bundle bundle2 = new Bundle();
-        bundle2.putCharSequence("name", this.a);
-        IconCompat iconCompat = this.b;
-        if (iconCompat != null) {
-            bundle = iconCompat.l();
+    public jd8(float f) {
+        boolean z;
+        if (f >= 0.0f && f <= 100.0f) {
+            z = true;
         } else {
-            bundle = null;
+            z = false;
         }
-        bundle2.putBundle("icon", bundle);
-        bundle2.putString("uri", this.c);
-        bundle2.putString("key", this.d);
-        bundle2.putBoolean("isBot", this.e);
-        bundle2.putBoolean("isImportant", this.f);
-        return bundle2;
+        u4f.e("percent must be in the range of [0, 100]", z);
+        this.b = f;
+    }
+
+    @Override
+    public final boolean b() {
+        if (this.b != -1.0f) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(u99.a, 1);
+        bundle.putFloat(c, this.b);
+        return bundle;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == null || !(obj instanceof jd8)) {
+        if (!(obj instanceof jd8)) {
             return false;
         }
-        jd8 jd8Var = (jd8) obj;
-        String str = this.d;
-        String str2 = jd8Var.d;
-        if (str == null && str2 == null) {
-            if (!Objects.equals(Objects.toString(this.a), Objects.toString(jd8Var.a)) || !Objects.equals(this.c, jd8Var.c) || !Boolean.valueOf(this.e).equals(Boolean.valueOf(jd8Var.e)) || !Boolean.valueOf(this.f).equals(Boolean.valueOf(jd8Var.f))) {
-                return false;
-            }
-            return true;
+        if (this.b != ((jd8) obj).b) {
+            return false;
         }
-        return Objects.equals(str, str2);
+        return true;
     }
 
     public final int hashCode() {
-        String str = this.d;
-        if (str != null) {
-            return str.hashCode();
-        }
-        return Objects.hash(this.a, this.c, Boolean.valueOf(this.e), Boolean.valueOf(this.f));
+        return Objects.hash(Float.valueOf(this.b));
+    }
+
+    public jd8() {
+        this.b = -1.0f;
     }
 }

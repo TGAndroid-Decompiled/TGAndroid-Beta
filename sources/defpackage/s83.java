@@ -1,36 +1,44 @@
 package defpackage;
-public final class s83 {
-    public final r83 a;
-    public final r83 b;
-    public final double c;
 
-    public s83(r83 r83Var, r83 r83Var2, double d) {
-        this.a = r83Var;
-        this.b = r83Var2;
-        this.c = d;
+import org.webrtc.DataChannel;
+import org.webrtc.NativeLifecycleLock;
+public final class s83 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativeCallable {
+    public final byte a;
+    public final DataChannel b;
+
+    public s83(DataChannel dataChannel, byte b) {
+        this.a = b;
+        this.b = dataChannel;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof s83) {
-                s83 s83Var = (s83) obj;
-                if (this.a != s83Var.a || this.b != s83Var.b || Double.compare(this.c, s83Var.c) != 0) {
-                    return false;
-                }
-                return true;
-            }
-            return false;
+    @Override
+    public final Object call() {
+        byte b = this.a;
+        DataChannel dataChannel = this.b;
+        switch (b) {
+            case 1:
+                return DataChannel.a(dataChannel);
+            case 2:
+            default:
+                return DataChannel.b(dataChannel);
+            case 3:
+                return DataChannel.i(dataChannel);
+            case 4:
+                return DataChannel.e(dataChannel);
         }
-        return true;
     }
 
-    public final int hashCode() {
-        int hashCode = this.b.hashCode();
-        long doubleToLongBits = Double.doubleToLongBits(this.c);
-        return ((hashCode + (this.a.hashCode() * 31)) * 31) + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
-    }
-
-    public final String toString() {
-        return "DataCollectionStatus(performance=" + this.a + ", crashlytics=" + this.b + ", sessionSamplingRate=" + this.c + ')';
+    @Override
+    public final void run() {
+        byte b = this.a;
+        DataChannel dataChannel = this.b;
+        switch (b) {
+            case 0:
+                DataChannel.d(dataChannel);
+                return;
+            default:
+                DataChannel.g(dataChannel);
+                return;
+        }
     }
 }

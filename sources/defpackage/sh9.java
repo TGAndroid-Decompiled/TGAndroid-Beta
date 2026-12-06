@@ -1,48 +1,12 @@
 package defpackage;
-public final class sh9 implements Runnable {
-    public final byte a;
-    public final boolean[] b;
-    public final fkc c;
 
-    public sh9(o4b o4bVar, boolean[] zArr, fkc fkcVar) {
-        this.a = (byte) 2;
-        this.b = zArr;
-        this.c = fkcVar;
-    }
+import java.util.ArrayList;
+public final class sh9 implements Comparable {
+    public long b = -9223372036854775807L;
+    public final ArrayList a = new ArrayList();
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        fkc fkcVar = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0] && fkcVar != null) {
-                    zArr[0] = true;
-                    fkcVar.a(Boolean.FALSE);
-                    return;
-                }
-                return;
-            case 1:
-                if (!zArr[0] && fkcVar != null) {
-                    zArr[0] = true;
-                    fkcVar.a(Boolean.TRUE);
-                }
-                pl.f3(new cl6((byte) 19), 220L);
-                return;
-            default:
-                if (!zArr[0] && fkcVar != null) {
-                    fkcVar.a("cancelled");
-                    zArr[0] = true;
-                    return;
-                }
-                return;
-        }
-    }
-
-    public sh9(byte b, fkc fkcVar, boolean[] zArr) {
-        this.a = b;
-        this.b = zArr;
-        this.c = fkcVar;
+    public final int compareTo(Object obj) {
+        return Long.compare(this.b, ((sh9) obj).b);
     }
 }

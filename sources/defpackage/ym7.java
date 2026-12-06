@@ -1,27 +1,19 @@
 package defpackage;
-
-import android.content.Context;
-public final class ym7 extends o9a {
-    public final byte n;
-
-    public ym7(Context context, hvb hvbVar, byte b) {
-        super(context, hvbVar);
-        this.n = b;
-    }
-
-    @Override
-    public final int getHeaderHeight() {
-        switch (this.n) {
-            case 0:
-                if (getResources().getConfiguration().orientation == 2) {
-                    return pl.M(48.0f);
-                }
-                return pl.M(54.0f);
-            default:
-                if (getResources().getConfiguration().orientation == 2) {
-                    return pl.M(48.0f);
-                }
-                return pl.M(54.0f);
-        }
-    }
+public final class ym7 {
+    public byte a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public String l;
+    public String m;
+    public int n;
+    public boolean o;
+    public String p;
 }

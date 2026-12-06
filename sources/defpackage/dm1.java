@@ -1,16 +1,15 @@
 package defpackage;
-public final class dm1 {
-    public boolean a;
-    public boolean b;
-    public float c = 1.0f;
-    public final em1 d;
+public final class dm1 implements Runnable {
+    public final byte a;
+    public final km1 b;
 
-    public dm1(em1 em1Var) {
-        this.d = em1Var;
+    public dm1(km1 km1Var, byte b) {
+        this.a = b;
+        this.b = km1Var;
     }
 
-    public final void a() {
-        this.a = true;
-        this.d.F0.q();
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dm1.run():void");
     }
 }

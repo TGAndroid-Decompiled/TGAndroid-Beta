@@ -1,140 +1,68 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class h05 {
-    public final TLRPC.TL_premiumGiftOption a;
-    public final TLRPC.TL_premiumGiftCodeOption b;
-    public final TLRPC.TL_premiumGiftOption c;
-    public final TLRPC.TL_premiumGiftCodeOption d;
-    public int e;
-    public long f;
-    public long g;
-    public nv8 h;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextPaint;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+public final class h05 extends View {
+    public final g05 a;
 
-    public h05(TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption, TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption2) {
-        this.a = null;
-        this.b = tL_premiumGiftCodeOption;
-        this.c = null;
-        this.d = xq8.A(tL_premiumGiftCodeOption2) ? tL_premiumGiftCodeOption2 : null;
+    public h05(Context context) {
+        super(context);
+        g05 g05Var = new g05();
+        this.a = g05Var;
+        g05Var.r = this;
+        g05Var.d.p0(this);
     }
 
-    public final String a() {
-        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
-        if (tL_premiumGiftOption != null) {
-            if (e21.b() || tL_premiumGiftOption.store_product == null) {
-                return tL_premiumGiftOption.currency;
-            }
-        } else {
-            TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
-            if (tL_premiumGiftCodeOption != null && (e21.b() || tL_premiumGiftCodeOption.store_product == null)) {
-                return tL_premiumGiftCodeOption.currency;
-            }
-        }
-        nv8 nv8Var = this.h;
-        if (nv8Var == null) {
-            return "";
-        }
-        return nv8Var.a().c;
+    public g05 getDrawable() {
+        return this.a;
     }
 
-    public final int b() {
-        if (this.e == 0) {
-            if (f() == 0) {
-                return 0;
-            }
-            if (this.g != 0) {
-                int f = (int) ((1.0d - (f() / this.g)) * 100.0d);
-                this.e = f;
-                if (f == 0) {
-                    this.e = -1;
-                }
-            }
-        }
-        return this.e;
+    public TextPaint getTextPaint() {
+        return this.a.c;
     }
 
-    public final String c() {
-        TLRPC.TL_premiumGiftOption tL_premiumGiftOption;
-        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption;
-        if (!e21.b() && (((tL_premiumGiftOption = this.a) == null || tL_premiumGiftOption.store_product != null) && ((tL_premiumGiftCodeOption = this.b) == null || tL_premiumGiftCodeOption.store_product != null))) {
-            if (this.h == null) {
-                return "";
-            }
-            bj0.h();
-            return bj0.f(a(), 6, e(), false);
-        }
-        return bj0.h().e(e(), a());
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.d.I();
     }
 
-    public final int d() {
-        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
-        if (tL_premiumGiftOption != null) {
-            return tL_premiumGiftOption.months;
-        }
-        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
-        if (tL_premiumGiftCodeOption != null) {
-            return tL_premiumGiftCodeOption.months;
-        }
-        return 1;
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        g05 g05Var = this.a;
+        g05Var.d.K();
+        um.release((View) null, g05Var.q);
+        g05Var.q = null;
     }
 
-    public final long e() {
-        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
-        if (tL_premiumGiftOption != null) {
-            if (e21.b() || tL_premiumGiftOption.store_product == null) {
-                return tL_premiumGiftOption.amount;
-            }
-        } else {
-            TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
-            if (tL_premiumGiftCodeOption != null && (e21.b() || tL_premiumGiftCodeOption.store_product == null)) {
-                return tL_premiumGiftCodeOption.amount;
-            }
-        }
-        nv8 nv8Var = this.h;
-        if (nv8Var == null) {
-            return 0L;
-        }
-        return nv8Var.a().b;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        g05 g05Var = this.a;
+        g05Var.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+        g05Var.draw(canvas);
     }
 
-    public final long f() {
-        if (this.f == 0) {
-            long e = e();
-            if (e != 0) {
-                this.f = e / d();
-            }
-        }
-        return this.f;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
+        g05 g05Var = this.a;
+        g05Var.b(size);
+        setMeasuredDimension(getPaddingRight() + getPaddingLeft() + g05Var.t, getPaddingBottom() + getPaddingTop() + g05Var.u);
     }
 
-    public final long g() {
-        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.c;
-        if (tL_premiumGiftOption != null) {
-            return tL_premiumGiftOption.amount;
-        }
-        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.d;
-        if (tL_premiumGiftCodeOption != null) {
-            return tL_premiumGiftCodeOption.amount;
-        }
-        return 0L;
+    public void setMessage(CharSequence charSequence) {
+        g05 g05Var = this.a;
+        g05Var.m = charSequence;
+        g05Var.s = -1;
+        requestLayout();
     }
 
-    public final String h() {
-        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
-        if (tL_premiumGiftOption != null) {
-            return tL_premiumGiftOption.store_product;
-        }
-        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
-        if (tL_premiumGiftCodeOption != null) {
-            return tL_premiumGiftCodeOption.store_product;
-        }
-        return null;
-    }
-
-    public h05(TLRPC.TL_premiumGiftOption tL_premiumGiftOption) {
-        this.a = tL_premiumGiftOption;
-        this.b = null;
-        this.c = null;
-        this.d = null;
+    public void setUser(TLObject tLObject) {
+        this.a.c(tLObject);
+        invalidate();
     }
 }

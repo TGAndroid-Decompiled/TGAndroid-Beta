@@ -1,97 +1,110 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
+import android.graphics.Point;
 import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-public final class pr9 extends rq9 implements Drawable.Callback {
-    public final uhc Z;
-    public final int a0;
-    public final int b0;
-    public final int c0;
-    public final int d0;
-    public yrf e0;
-    public Bitmap f0;
+import java.io.File;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+public final class pr9 extends or9 {
+    public final TL_iv.pageBlockPhoto t0;
+    public final TLRPC.Photo u0;
+    public final TLRPC.PhotoSize v0;
+    public final TLRPC.TL_photoStrippedSize w0;
 
-    public pr9(vr9 vr9Var, Rect rect, int i, int i2, int i3) {
-        super(vr9Var, rect, i);
-        this.c0 = i2;
-        this.d0 = i3;
-        uhc uhcVar = new uhc();
-        this.Z = uhcVar;
-        uhcVar.setCallback(this);
-        uhcVar.n = ag6.M0(2131743427, null);
-        uhcVar.o = ag6.M0(2131743428, null);
-        uhcVar.p = ag6.M0(2131743422, null);
-        uhcVar.j = new l79(vr9Var, (byte) 21);
+    public pr9(gs9 gs9Var, Rect rect, int i, TL_iv.pageBlockPhoto pageblockphoto, boolean z) {
+        super(gs9Var, rect, i, z);
+        int i2;
+        int i3;
+        this.t0 = pageblockphoto;
+        TLRPC.Photo u = gs9Var.u(pageblockphoto.photo_id);
+        this.u0 = u;
+        TLRPC.PhotoSize photoSize = null;
+        if (u != null) {
+            photoSize = df4.x(u.sizes, ul.Z0(false), false, null, false);
+            this.v0 = photoSize;
+            this.w0 = df4.S(u.sizes);
+        } else {
+            this.v0 = null;
+            this.w0 = null;
+        }
+        if (photoSize != null) {
+            i2 = photoSize.w;
+            i3 = photoSize.h;
+        } else {
+            i2 = 100;
+            i3 = 100;
+        }
         int i4 = this.c;
-        this.a0 = i4;
-        this.b0 = uhcVar.a(i4);
+        int max = (int) ((i4 / Math.max(1, i2)) * i3);
+        Point point = ul.q;
+        int max2 = (int) (Math.max(point.x, point.y) * 0.55f);
+        if (max > max2) {
+            i4 = (int) ((max2 / Math.max(1, i3)) * i2);
+            max = max2;
+        }
+        this.e0 = i4;
+        this.f0 = max;
+        n0();
     }
 
     @Override
-    public final int J() {
-        Rect rect = this.b;
-        return rect.top + this.b0 + rect.bottom;
+    public final void k0(boolean z) {
+        TLRPC.PhotoSize photoSize;
+        sr5 sr5Var;
+        TLRPC.Photo photo = this.u0;
+        if (photo != null && (photoSize = this.v0) != null) {
+            TLRPC.TL_photoStrippedSize tL_photoStrippedSize = this.w0;
+            if (tL_photoStrippedSize != null) {
+                sr5Var = sr5.i(tL_photoStrippedSize, photo);
+            } else {
+                sr5Var = null;
+            }
+            sr5 sr5Var2 = sr5Var;
+            sr5 i = sr5.i(photoSize, photo);
+            ImageReceiver imageReceiver = this.a0;
+            imageReceiver.O = i;
+            gs9 gs9Var = this.a;
+            if (z) {
+                imageReceiver.Y(null, null, sr5.i(photoSize, photo), null, sr5Var2, "b1", null, photoSize.size, null, gs9Var.b, 1);
+            } else {
+                imageReceiver.Y(null, null, null, null, sr5Var2, "b1", null, photoSize.size, null, gs9Var.b, 1);
+            }
+        }
     }
 
     @Override
-    public final boolean Z(MotionEvent motionEvent) {
-        View view = this.Y;
-        if (view != null) {
-            return this.Z.i.a(view, motionEvent);
+    public final boolean m0() {
+        TLRPC.PhotoSize photoSize = this.v0;
+        if (photoSize != null) {
+            gs9 gs9Var = this.a;
+            df4.H(gs9Var.a);
+            File L = df4.L(photoSize, null, true, true);
+            df4.H(gs9Var.a);
+            File L2 = df4.L(photoSize, null, false, true);
+            if (!L.exists() && (L2 == null || !L2.exists())) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public final TL_iv.PageBlock o0() {
+        return this.t0;
+    }
+
+    @Override
+    public final String p0() {
+        return df4.s(null, this.v0);
+    }
+
+    @Override
+    public final boolean s0() {
+        TL_iv.pageBlockPhoto pageblockphoto = this.t0;
+        if (pageblockphoto != null && pageblockphoto.spoiler) {
+            return true;
         }
         return false;
-    }
-
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        View view = this.Y;
-        if (view != null) {
-            view.invalidate();
-        }
-    }
-
-    public final float j0(sd2 sd2Var) {
-        int i;
-        if (sd2Var != null) {
-            vr9 vr9Var = this.a;
-            if (vr9Var.s || vr9Var.u) {
-                i = pl.W1(Math.max(0.0f, Math.min(1.0f, sd2Var.L1)), this.S, this.Q);
-                return i;
-            }
-        }
-        i = this.Q;
-        return i;
-    }
-
-    public final float k0(sd2 sd2Var) {
-        if (sd2Var != null) {
-            vr9 vr9Var = this.a;
-            if (vr9Var.s || vr9Var.u) {
-                return pl.T1(this.R, this.P, Math.max(0.0f, Math.min(1.0f, sd2Var.L1)));
-            }
-        }
-        return this.P;
-    }
-
-    @Override
-    public final void r(Canvas canvas) {
-        Rect rect = this.b;
-        int i = rect.left;
-        int i2 = rect.top;
-        uhc uhcVar = this.Z;
-        uhcVar.setBounds(i, i2, this.a0 + i, this.b0 + i2);
-        uhcVar.draw(canvas);
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-    }
-
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
     }
 }

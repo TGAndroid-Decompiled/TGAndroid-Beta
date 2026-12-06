@@ -1,12 +1,17 @@
 package defpackage;
-public final class qte extends cde {
-    public final void c(jve jveVar) {
-        b();
-        cue.q((cue) this.b, (cwe) jveVar.a());
+public final class qte implements nx7 {
+    public static final qte a = new Object();
+
+    static {
+        pvb.y(pvb.q(oxd.class, new gwd(1)));
     }
 
-    public final void d(t3f t3fVar) {
-        b();
-        cue.s((cue) this.b, (b4f) t3fVar.a());
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

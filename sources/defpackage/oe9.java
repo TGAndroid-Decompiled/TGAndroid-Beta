@@ -1,19 +1,18 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class oe9 extends x1 {
-    public static final Parcelable.Creator<oe9> CREATOR = new w1((byte) 1);
-    public Parcelable c;
-
-    public oe9(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        this.c = parcel.readParcelable(classLoader == null ? fe9.class.getClassLoader() : classLoader);
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public abstract class oe9 {
+    public void d(Rect rect, View view, RecyclerView recyclerView, bf9 bf9Var) {
+        ((qe9) view.getLayoutParams()).b();
+        rect.set(0, 0, 0, 0);
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeParcelable(this.c, 0);
+    public void e(Canvas canvas, RecyclerView recyclerView) {
+    }
+
+    public void g(Canvas canvas, RecyclerView recyclerView) {
     }
 }

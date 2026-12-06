@@ -1,36 +1,17 @@
 package defpackage;
-
-import java.util.Comparator;
-public final class ile implements Comparator {
-    public static final ile a;
-    public static final ile[] b;
+public final class ile implements nx7 {
+    public static final ile a = new Object();
 
     static {
-        ?? r0 = new Enum("INSTANCE", 0);
-        a = r0;
-        b = new ile[]{r0};
-    }
-
-    public static ile[] values() {
-        return (ile[]) b.clone();
+        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)));
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        byte[] bArr = (byte[]) obj;
-        byte[] bArr2 = (byte[]) obj2;
-        int min = Math.min(bArr.length, bArr2.length);
-        for (int i = 0; i < min; i++) {
-            int i2 = (bArr[i] & 255) - (bArr2[i] & 255);
-            if (i2 != 0) {
-                return i2;
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
         }
-        return bArr.length - bArr2.length;
-    }
-
-    @Override
-    public final String toString() {
-        return "UnsignedBytes.lexicographicalComparator() (pure Java version)";
+        throw new ClassCastException();
     }
 }

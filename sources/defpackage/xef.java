@@ -1,19 +1,23 @@
 package defpackage;
 public abstract class xef {
-    public static ubf a;
-
-    public static synchronized cef a(hdf hdfVar) {
-        cef cefVar;
-        synchronized (xef.class) {
-            ubf ubfVar = a;
-            if (ubfVar == null) {
-                ubfVar = new ubf((byte) 1);
-                a = ubfVar;
+    public static String a(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length) {
+            char charAt = str.charAt(i);
+            if (charAt >= 'a' && charAt <= 'z') {
+                char[] charArray = str.toCharArray();
+                while (i < length) {
+                    char c = charArray[i];
+                    if (c >= 'a' && c <= 'z') {
+                        charArray[i] = (char) (c ^ ' ');
+                    }
+                    i++;
+                }
+                return String.valueOf(charArray);
             }
-            cefVar = (cef) ubfVar.c(hdfVar);
+            i++;
         }
-        return cefVar;
+        return str;
     }
-
-    public abstract void b(Exception exc);
 }

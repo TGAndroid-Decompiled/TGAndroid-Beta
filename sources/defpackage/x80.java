@@ -1,34 +1,17 @@
 package defpackage;
-public final class x80 extends wk2 {
-    public final u80 a;
+public final class x80 implements nx7 {
+    public static final x80 a = new Object();
+    public static final yd4 b = yd4.c("eventType");
+    public static final yd4 c = yd4.c("sessionData");
+    public static final yd4 d = yd4.c("applicationInfo");
 
-    public x80(u80 u80Var) {
-        this.a = u80Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof wk2) {
-                wk2 wk2Var = (wk2) obj;
-                Object obj2 = vk2.a;
-                if (obj2.equals(obj2)) {
-                    if (this.a.equals(((x80) wk2Var).a)) {
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return ((vk2.a.hashCode() ^ 1000003) * 1000003) ^ this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "ClientInfo{clientType=" + vk2.a + ", androidClientInfo=" + this.a + "}";
+    @Override
+    public final void a(Object obj, Object obj2) {
+        zga zgaVar = (zga) obj;
+        ox7 ox7Var = (ox7) obj2;
+        zgaVar.getClass();
+        ox7Var.a(b, o74.SESSION_START);
+        ox7Var.a(c, zgaVar.a);
+        ox7Var.a(d, zgaVar.b);
     }
 }

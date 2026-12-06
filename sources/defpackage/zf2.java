@@ -1,7 +1,17 @@
 package defpackage;
-public final class zf2 extends h96 {
+
+import android.graphics.Bitmap;
+public final class zf2 extends jyb {
+    public final byte m2;
+
+    public zf2(Object obj, Bitmap bitmap, boolean z, byte b) {
+        super(obj, bitmap, z);
+        this.m2 = b;
+    }
+
     @Override
-    public final int n(int i) {
-        return super.n(i) * 6;
+    public final boolean W0() {
+        byte b = this.m2;
+        return true;
     }
 }

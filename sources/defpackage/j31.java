@@ -1,130 +1,69 @@
 package defpackage;
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import org.telegram.messenger.Utilities;
-public final class j31 extends GestureDetector.SimpleOnGestureListener {
-    public final y21 a;
-    public final k21 b;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class j31 implements hb9 {
+    public final k31 a;
 
-    public j31(k21 k21Var, y21 y21Var) {
-        this.b = k21Var;
-        this.a = y21Var;
+    public j31(k31 k31Var) {
+        this.a = k31Var;
     }
 
     @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        k21 k21Var = this.b;
-        if (k21Var.s) {
-            return false;
-        }
-        xn4 xn4Var = y21.IN_OUT_OFFSET_Y;
-        y21 y21Var = this.a;
-        k21Var.w = y21Var.c(true);
-        k21Var.x = y21Var.c(false);
-        return true;
+    public final boolean E() {
+        return false;
     }
 
     @Override
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        boolean z;
-        if (Math.abs(f) <= 2000.0f) {
-            return false;
+    public final void p(View view, wb9 wb9Var, boolean z, boolean z2) {
+        boolean z3;
+        k31 k31Var = this.a;
+        e eVar = k31Var.f;
+        if (k31Var.e == null) {
+            return;
         }
-        int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-        k21 k21Var = this.b;
-        if ((i < 0 && k21Var.w) || (f > 0.0f && k21Var.x)) {
-            z = true;
+        long e = uic.h(eVar.getCurrentAccount()).e();
+        if ((eVar instanceof gw1) && ((gw1) eVar).a() == e) {
+            z3 = true;
         } else {
-            z = false;
+            z3 = false;
         }
-        float signum = Math.signum(f);
-        y21 y21Var = this.a;
-        axa axaVar = new axa(y21Var, axa.o, signum * y21Var.getWidth() * 2.0f);
-        if (!z) {
-            axaVar.a(new tu3(this) {
-                public final j31 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void a(axa axaVar2, boolean z2, float f3, float f4) {
-                    byte b = r2;
-                    j31 j31Var = this.b;
-                    switch (b) {
-                        case 0:
-                            j31Var.b.E.b();
-                            return;
-                        default:
-                            j31Var.b.E.b();
-                            return;
-                    }
-                }
-            });
-            axaVar.b(new g20(y21Var, (byte) 2));
+        int i = 0;
+        for (int i2 = 0; i2 < k31Var.e.size(); i2++) {
+            int keyAt = k31Var.e.keyAt(i2);
+            TLRPC.Message message = new TLRPC.Message();
+            message.dialog_id = eVar.getUserConfig().e();
+            message.id = keyAt;
+            k97 k97Var = new k97(eVar.getCurrentAccount(), message, false, false);
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(wb9Var);
+            eVar.getSendMessagesHelper().r0(k97Var, arrayList, wb9Var, false, false, k31Var.f, null);
+            i = message.id;
         }
-        axaVar.m.a(1.0f);
-        axaVar.m.b(100.0f);
-        axaVar.a = f;
-        axaVar.h();
-        if (z) {
-            axa axaVar2 = new axa((Object) y21Var, (xn4) axa.v, 0.0f);
-            axaVar2.a(new tu3(this) {
-                public final j31 b;
+        k31Var.j();
+        z31.e();
+        ul.f3(new i31(this, wb9Var, !z3, eVar.getCurrentAccount(), i), 300L);
+    }
 
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void a(axa axaVar22, boolean z2, float f3, float f4) {
-                    byte b = r2;
-                    j31 j31Var = this.b;
-                    switch (b) {
-                        case 0:
-                            j31Var.b.E.b();
-                            return;
-                        default:
-                            j31Var.b.E.b();
-                            return;
-                    }
-                }
-            });
-            axaVar2.b(new Object());
-            axaVar.m.a(1.0f);
-            axaVar.m.b(10.0f);
-            axaVar.a = f;
-            axaVar2.h();
-        }
-        k21Var.s = true;
+    @Override
+    public final boolean r() {
         return true;
     }
 
     @Override
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        k21 k21Var = this.b;
-        float f3 = k21Var.h + f;
-        k21Var.h = f3;
-        float f4 = k21Var.n + f2;
-        k21Var.n = f4;
-        if (Utilities.t(0.0f, 0.0f, f3, f4) > pl.e) {
-            k21Var.r = true;
-        }
-        if (!k21Var.d) {
-            return false;
-        }
-        float f5 = k21Var.f - f;
-        k21Var.f = f5;
-        y21 y21Var = this.a;
-        y21Var.setTranslationX(f5);
-        float f6 = k21Var.f;
-        int i = (f6 > 0.0f ? 1 : (f6 == 0.0f ? 0 : -1));
-        if (i != 0 && ((f6 >= 0.0f || !k21Var.w) && (i <= 0 || !k21Var.x))) {
-            return true;
-        }
-        y21Var.setAlpha(1.0f - (Math.abs(f6) / y21Var.getWidth()));
-        return true;
+    public final boolean s() {
+        return false;
+    }
+
+    @Override
+    public final void z() {
+    }
+
+    @Override
+    public final void v(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

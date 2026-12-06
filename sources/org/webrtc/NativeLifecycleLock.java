@@ -35,7 +35,7 @@ public class NativeLifecycleLock {
         if (this.nativePointer != 0) {
             return;
         }
-        xob.c(a10.k(new StringBuilder(), this.className, " has been disposed."));
+        fpb.c(f10.k(new StringBuilder(), this.className, " has been disposed."));
     }
 
     public <T> T call(NativePointerCallable<T> nativePointerCallable) {

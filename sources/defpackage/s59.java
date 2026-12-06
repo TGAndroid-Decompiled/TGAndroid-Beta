@@ -1,40 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.GradientDrawable;
 import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class s59 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final j69 c;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class s59 {
+    public static final s59[] f = new s59[4];
+    public final int a;
+    public TLRPC.TL_shareThemeBackdrops b;
+    public boolean c;
+    public boolean d;
+    public final ArrayList e = new ArrayList();
 
-    public s59(j69 j69Var, Context context) {
-        super(context);
-        this.c = j69Var;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextColor(j69Var.y);
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(pl.o());
-        textView.setSingleLine();
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity(16);
-        addView(textView, j0f.d(-1, -1.0f, 51, 15.0f, 8.0f, 15.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextColor(-1);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setTypeface(pl.o());
-        textView2.setGravity(17);
-        textView2.setPadding(pl.M(10.0f), 0, pl.M(10.0f), 0);
-        textView2.setText(ag6.M0(2131743472, null));
-        GradientDrawable gradientDrawable = new GradientDrawable();
-        gradientDrawable.setColor(620756991);
-        gradientDrawable.setCornerRadius(pl.M(13.0f));
-        textView2.setBackground(gradientDrawable);
-        textView2.setOnClickListener(new au8(this, (byte) 6));
-        addView(textView2, j0f.d(-2, 26.0f, 21, 0.0f, 4.0f, 12.0f, 0.0f));
+    public s59(int i) {
+        this.a = i;
+        String string = qh7.s1(i).a4.getString("qrBackdrops", null);
+        if (!TextUtils.isEmpty(string)) {
+            try {
+                SerializedData serializedData = new SerializedData(Utilities.v(string));
+                TLRPC.ShareThemeBackdrops TLdeserialize = TLRPC.ShareThemeBackdrops.TLdeserialize(serializedData, serializedData.readInt32(false), false);
+                if (TLdeserialize instanceof TLRPC.TL_shareThemeBackdrops) {
+                    this.b = (TLRPC.TL_shareThemeBackdrops) TLdeserialize;
+                }
+                serializedData.cleanup();
+            } catch (Exception e) {
+                if4.g(e, true);
+            }
+        }
     }
 }

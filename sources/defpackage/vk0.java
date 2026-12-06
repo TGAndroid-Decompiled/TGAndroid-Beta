@@ -1,73 +1,115 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Point;
-import java.io.IOException;
-import java.nio.ByteBuffer;
-public final class vk0 extends ata {
-    public final Context r;
-    public final int s;
+import java.util.Arrays;
+public final class vk0 implements Cloneable {
+    public int a;
+    public int b;
+    public int c;
+    public int[] d;
 
-    public vk0(Context context) {
-        super(new rb3[1], new tk0[1]);
-        this.r = context;
-        this.s = -1;
-    }
-
-    @Override
-    public final tb3 g() {
-        return new tk0(this);
-    }
-
-    @Override
-    public final String getName() {
-        return "BitmapFactoryImageDecoder";
-    }
-
-    @Override
-    public final pb3 i(rb3 rb3Var, tb3 tb3Var, boolean z) {
-        boolean z2;
-        tk0 tk0Var = (tk0) tb3Var;
-        ByteBuffer byteBuffer = rb3Var.c;
-        byteBuffer.getClass();
-        q4f.p(byteBuffer.hasArray());
-        if (byteBuffer.arrayOffset() == 0) {
-            z2 = true;
-        } else {
-            z2 = false;
+    public vk0(int i, int i2) {
+        if (i >= 1 && i2 >= 1) {
+            this.a = i;
+            this.b = i2;
+            int i3 = (i + 31) / 32;
+            this.c = i3;
+            this.d = new int[i3 * i2];
+            return;
         }
-        q4f.f(z2);
-        try {
-            int i = this.s;
-            if (i == -1) {
-                Context context = this.r;
-                if (context != null) {
-                    Point y = wjc.y(context);
-                    int i2 = y.x;
-                    int i3 = y.y;
-                    mr4 mr4Var = rb3Var.a;
-                    if (mr4Var != null) {
-                        int i4 = mr4Var.V;
-                        if (i4 != -1) {
-                            i2 *= i4;
+        eg6.i("Both dimensions must be greater than 0");
+        throw null;
+    }
+
+    public final void a(int i, int i2) {
+        int i3 = (i / 32) + (i2 * this.c);
+        int[] iArr = this.d;
+        iArr[i3] = iArr[i3] ^ (1 << (i & 31));
+    }
+
+    public final boolean b(int i, int i2) {
+        int i3 = i2 * this.c;
+        if (((this.d[(i / 32) + i3] >>> (i & 31)) & 1) != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void c(int i, int i2) {
+        int i3 = (i / 32) + (i2 * this.c);
+        int[] iArr = this.d;
+        iArr[i3] = iArr[i3] | (1 << (i & 31));
+    }
+
+    public final Object clone() {
+        int i = this.a;
+        int i2 = this.b;
+        int i3 = this.c;
+        ?? obj = new Object();
+        obj.a = i;
+        obj.b = i2;
+        obj.c = i3;
+        obj.d = (int[]) this.d.clone();
+        return obj;
+    }
+
+    public final void d(int i, int i2, int i3, int i4) {
+        if (i2 >= 0 && i >= 0) {
+            if (i4 >= 1 && i3 >= 1) {
+                int i5 = i3 + i;
+                int i6 = i4 + i2;
+                if (i6 <= this.b && i5 <= this.a) {
+                    while (i2 < i6) {
+                        int i7 = this.c * i2;
+                        for (int i8 = i; i8 < i5; i8++) {
+                            int[] iArr = this.d;
+                            int i9 = (i8 / 32) + i7;
+                            iArr[i9] = iArr[i9] | (1 << (i8 & 31));
                         }
-                        int i5 = mr4Var.W;
-                        if (i5 != -1) {
-                            i3 *= i5;
-                        }
+                        i2++;
                     }
-                    i = (Math.max(i2, i3) << 1) - 1;
-                } else {
-                    i = 4096;
+                    return;
                 }
+                eg6.i("The region must fit inside the matrix");
+                return;
             }
-            tk0Var.a = vy.h(byteBuffer.remaining(), i, byteBuffer.array());
-            tk0Var.timeUs = rb3Var.e;
-            return null;
-        } catch (o48 e) {
-            return new Exception("Could not decode image data with BitmapFactory.", e);
-        } catch (IOException e2) {
-            return new Exception(e2);
+            eg6.i("Height and width must be at least 1");
+            return;
         }
+        eg6.i("Left and top must be nonnegative");
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof vk0)) {
+            return false;
+        }
+        vk0 vk0Var = (vk0) obj;
+        if (this.a != vk0Var.a || this.b != vk0Var.b || this.c != vk0Var.c || !Arrays.equals(this.d, vk0Var.d)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        return Arrays.hashCode(this.d) + (((((((i * 31) + i) * 31) + this.b) * 31) + this.c) * 31);
+    }
+
+    public final String toString() {
+        String str;
+        int i = this.b;
+        int i2 = this.a;
+        StringBuilder sb = new StringBuilder((i2 + 1) * i);
+        for (int i3 = 0; i3 < i; i3++) {
+            for (int i4 = 0; i4 < i2; i4++) {
+                if (b(i4, i3)) {
+                    str = "X ";
+                } else {
+                    str = "  ";
+                }
+                sb.append(str);
+            }
+            sb.append("\n");
+        }
+        return sb.toString();
     }
 }

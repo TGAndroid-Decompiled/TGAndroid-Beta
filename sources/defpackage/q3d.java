@@ -1,272 +1,108 @@
 package defpackage;
 
-import android.content.SharedPreferences;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
+import android.graphics.Color;
 import android.graphics.Matrix;
-import android.graphics.Point;
 import android.graphics.RectF;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.BufferedInputStream;
-import java.io.BufferedOutputStream;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.regex.Pattern;
-import java.util.zip.GZIPOutputStream;
-import javax.xml.parsers.SAXParserFactory;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-import org.xml.sax.InputSource;
-import org.xml.sax.XMLReader;
-public abstract class q3d {
-    public static final ConcurrentHashMap a = new ConcurrentHashMap();
-    public static volatile File b;
+public final class q3d {
+    public float f;
+    public float g;
+    public Bitmap h;
+    public boolean i;
+    public int j;
+    public Bitmap k;
+    public int l;
+    public float m;
+    public int a = 255;
+    public final RectF b = new RectF();
+    public final Matrix c = new Matrix();
+    public final Matrix d = new Matrix();
+    public float e = 1.0f;
+    public final y3d n = new y3d((byte) 1);
+    public final z3d o = new Object();
+    public final y3d p = new y3d((byte) 0);
+    public final cxa q = new cxa((byte) 7);
 
-    public static ArrayList a(String str) {
-        byte[] v = Utilities.v(str);
-        int length = v.length / 52;
-        SerializedData serializedData = new SerializedData(v);
-        ArrayList arrayList = new ArrayList(length);
-        for (int i = 0; i < length; i++) {
-            float readFloat = serializedData.readFloat(true);
-            float readFloat2 = serializedData.readFloat(true);
-            RectF rectF = new RectF(readFloat, readFloat2, serializedData.readFloat(true) + readFloat, serializedData.readFloat(true) + readFloat2);
-            Matrix matrix = new Matrix();
-            matrix.setValues(new float[]{serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true), serializedData.readFloat(true)});
-            arrayList.add(new l3d(rectF, matrix));
+    public final Bitmap a() {
+        Bitmap bitmap = this.h;
+        float f = this.m;
+        y3d y3dVar = this.p;
+        zkc zkcVar = y3dVar.a;
+        int round = Math.round(65535.0f * f);
+        if (y3dVar.c == null || zkcVar.c(bitmap) || round != y3dVar.b) {
+            int width = bitmap.getWidth();
+            int height = bitmap.getHeight();
+            Bitmap bitmap2 = y3dVar.c;
+            if (bitmap2 == null || bitmap2.getWidth() != width || y3dVar.c.getHeight() != height) {
+                Bitmap createBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+                y3dVar.c = createBitmap;
+                createBitmap.setHasAlpha(false);
+            }
+            Utilities.applyMultiply(bitmap, y3dVar.c, f);
+            zkcVar.f(bitmap);
+            y3dVar.b = round;
         }
-        serializedData.cleanup();
-        return arrayList;
+        return y3dVar.c;
     }
 
-    public static File b(sm5 sm5Var) {
-        File file = b;
-        if (file == null) {
-            file = new File(a.b.getCacheDir(), "wallpaper/mask");
-            b = file;
-            Pattern pattern = i3d.a;
-            SharedPreferences e1 = kh7.e1();
-            if (e1.getInt("wallpaperFilesCleanup", 0) < 1) {
-                Utilities.e.b(new nnc(e1, (byte) 28));
-            }
-        }
-        if (!file.exists()) {
-            file.mkdirs();
-        }
-        return new File(file, sm5Var.a());
+    public final int b() {
+        int i = this.j;
+        float f = this.m;
+        return Color.rgb((int) Math.floor((Color.red(i) * f) + 0.5f), (int) Math.floor((Color.green(i) * f) + 0.5f), (int) Math.floor((Color.blue(i) * f) + 0.5f));
     }
 
-    public static c3d c() {
-        Point point = pl.q;
-        return e(new sm5("r-default_pattern", Math.min(1440, Math.min(point.x, point.y))), new ucc((byte) 15));
+    public final Bitmap c() {
+        Bitmap bitmap = this.k;
+        cxa cxaVar = this.q;
+        zkc zkcVar = (zkc) cxaVar.c;
+        if (((Bitmap) cxaVar.b) == null || zkcVar.c(bitmap)) {
+            int width = bitmap.getWidth();
+            int height = bitmap.getHeight();
+            Bitmap bitmap2 = (Bitmap) cxaVar.b;
+            if (bitmap2 == null || bitmap2.getWidth() != width || ((Bitmap) cxaVar.b).getHeight() != height) {
+                cxaVar.b = Bitmap.createBitmap(width, height, Bitmap.Config.ALPHA_8);
+            }
+            Utilities.applyAlphaInvert(bitmap, (Bitmap) cxaVar.b, 255);
+            zkcVar.f(bitmap);
+        }
+        return (Bitmap) cxaVar.b;
     }
 
-    public static c3d d(String str) {
-        c3d g;
-        Object putIfAbsent;
-        if ("fqv01SQemVIBAAAApND8LDRUhRU".equals(str)) {
-            return c();
+    public final Bitmap d() {
+        Bitmap bitmap = this.h;
+        int i = this.l;
+        y3d y3dVar = this.n;
+        zkc zkcVar = y3dVar.a;
+        if (y3dVar.c == null || zkcVar.c(bitmap) || i != y3dVar.b) {
+            Bitmap bitmap2 = y3dVar.c;
+            if (bitmap2 == null || bitmap2.getWidth() != bitmap.getWidth() || y3dVar.c.getHeight() != bitmap.getHeight()) {
+                y3dVar.c = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
+            }
+            Utilities.applySoftLight(bitmap, y3dVar.c, i);
+            zkcVar.f(bitmap);
+            y3dVar.b = i;
         }
-        sm5 c = sm5.c(str);
-        String a2 = c.a();
-        ConcurrentHashMap concurrentHashMap = a;
-        Object obj = concurrentHashMap.get(a2);
-        if (obj == null && (putIfAbsent = concurrentHashMap.putIfAbsent(a2, (obj = new Object()))) != null) {
-            obj = putIfAbsent;
-        }
-        synchronized (obj) {
-            g = g(b(c));
-        }
-        return g;
+        return y3dVar.c;
     }
 
-    public static c3d e(sm5 sm5Var, p3d p3dVar) {
-        Object putIfAbsent;
-        String a2 = sm5Var.a();
-        ConcurrentHashMap concurrentHashMap = a;
-        Object obj = concurrentHashMap.get(a2);
-        if (obj == null && (putIfAbsent = concurrentHashMap.putIfAbsent(a2, (obj = new Object()))) != null) {
-            obj = putIfAbsent;
+    public final int e() {
+        int i = this.j;
+        int i2 = this.l;
+        z3d z3dVar = this.o;
+        if (!z3dVar.f || i != z3dVar.c || i2 != z3dVar.d) {
+            if (z3dVar.a == null) {
+                Bitmap.Config config = Bitmap.Config.ARGB_8888;
+                z3dVar.a = Bitmap.createBitmap(1, 1, config);
+                z3dVar.b = Bitmap.createBitmap(1, 1, config);
+            }
+            z3dVar.a.setPixel(0, 0, i);
+            Utilities.applySoftLight(z3dVar.a, z3dVar.b, i2);
+            z3dVar.e = z3dVar.b.getPixel(0, 0) | (-16777216);
+            z3dVar.c = i;
+            z3dVar.d = i2;
+            z3dVar.f = true;
         }
-        synchronized (obj) {
-            File b2 = b(sm5Var);
-            c3d g = g(b2);
-            if (g != null) {
-                return g;
-            }
-            c3d f = f(sm5Var, p3dVar);
-            if (f != null) {
-                i(b2, f);
-            }
-            return f;
-        }
-    }
-
-    public static c3d f(sm5 sm5Var, p3d p3dVar) {
-        nnb nnbVar;
-        Bitmap bitmap;
-        boolean z;
-        Bitmap extractAlpha;
-        c3d c3dVar;
-        try {
-            InputStream a2 = p3dVar.a();
-            if (a2 == null) {
-                if (a2 != null) {
-                    a2.close();
-                    return null;
-                }
-            } else {
-                BufferedInputStream bufferedInputStream = new BufferedInputStream(a2, 65536);
-                byte[] bArr = new byte[4];
-                bufferedInputStream.mark(4);
-                int read = bufferedInputStream.read(bArr);
-                bufferedInputStream.reset();
-                if (read >= 4) {
-                    boolean z2 = false;
-                    byte b2 = bArr[0];
-                    if (b2 == -119 && bArr[1] == 80 && bArr[2] == 78 && bArr[3] == 71) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (b2 == -1 && bArr[1] == -40) {
-                        z2 = true;
-                    }
-                    if (z || z2) {
-                        int i = sm5Var.b;
-                        Bitmap decodeStream = BitmapFactory.decodeStream(bufferedInputStream);
-                        if (decodeStream == null) {
-                            extractAlpha = null;
-                        } else {
-                            if (decodeStream.getWidth() != i) {
-                                Bitmap createScaledBitmap = Bitmap.createScaledBitmap(decodeStream, i, Math.max(1, Math.round((i / decodeStream.getWidth()) * decodeStream.getHeight())), true);
-                                if (createScaledBitmap != decodeStream) {
-                                    decodeStream.recycle();
-                                    decodeStream = createScaledBitmap;
-                                }
-                            }
-                            extractAlpha = decodeStream.extractAlpha();
-                            decodeStream.recycle();
-                        }
-                        if (extractAlpha != null) {
-                            c3dVar = new c3d(extractAlpha, 1, null);
-                        } else {
-                            c3dVar = null;
-                        }
-                        a2.close();
-                        return c3dVar;
-                    }
-                }
-                int i2 = sm5Var.b;
-                double[] dArr = qnb.a;
-                try {
-                    XMLReader xMLReader = SAXParserFactory.newInstance().newSAXParser().getXMLReader();
-                    nnbVar = new nnb(i2, i2, null, false, 1.0f, 2);
-                    nnbVar.F = true;
-                    xMLReader.setContentHandler(nnbVar);
-                    xMLReader.parse(new InputSource(bufferedInputStream));
-                } catch (Exception e) {
-                    ef4.g(e, true);
-                    nnbVar = null;
-                }
-                if (nnbVar != null) {
-                    bitmap = nnbVar.b;
-                } else {
-                    bitmap = null;
-                }
-                if (bitmap == null) {
-                    a2.close();
-                } else {
-                    c3d c3dVar2 = new c3d(bitmap, 1, nnbVar.K);
-                    a2.close();
-                    return c3dVar2;
-                }
-            }
-            return null;
-        } catch (Throwable th) {
-            ef4.g(th, true);
-            return null;
-        }
-    }
-
-    public static defpackage.c3d g(java.io.File r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q3d.g(java.io.File):c3d");
-    }
-
-    public static String h(List list) {
-        SerializedData serializedData = new SerializedData(list.size() * 52);
-        int size = list.size();
-        for (int i = 0; i < size; i++) {
-            l3d l3dVar = (l3d) list.get(i);
-            RectF rectF = l3dVar.a;
-            serializedData.writeFloat(rectF.left);
-            serializedData.writeFloat(rectF.top);
-            serializedData.writeFloat(rectF.width());
-            serializedData.writeFloat(rectF.height());
-            float[] fArr = new float[9];
-            l3dVar.b.getValues(fArr);
-            for (int i2 = 0; i2 < 9; i2++) {
-                serializedData.writeFloat(fArr[i2]);
-            }
-        }
-        String f = Utilities.f(serializedData.toByteArray());
-        serializedData.cleanup();
-        return f;
-    }
-
-    public static void i(File file, c3d c3dVar) {
-        Bitmap bitmap;
-        Bitmap bitmap2 = c3dVar.a;
-        File file2 = new File(file.getParentFile(), file.getName() + ".tmp");
-        Bitmap bitmap3 = null;
-        r3 = null;
-        List singletonList = null;
-        try {
-            List list = c3dVar.b;
-            if (bitmap2.getConfig() == Bitmap.Config.ALPHA_8) {
-                bitmap = null;
-            } else {
-                bitmap2 = bitmap2.extractAlpha();
-                bitmap = bitmap2;
-            }
-            if (list != null) {
-                try {
-                    if (!list.isEmpty()) {
-                        singletonList = Collections.singletonList("patterns = ".concat(h(list)));
-                    }
-                } catch (Throwable th) {
-                    th = th;
-                    bitmap3 = bitmap;
-                    try {
-                        ef4.g(th, true);
-                    } finally {
-                        if (bitmap3 != null) {
-                            bitmap3.recycle();
-                        }
-                        file2.delete();
-                    }
-                }
-            }
-            FileOutputStream fileOutputStream = new FileOutputStream(file2);
-            GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(new BufferedOutputStream(fileOutputStream, 65536));
-            u3f.e(bitmap2, gZIPOutputStream, singletonList);
-            gZIPOutputStream.finish();
-            gZIPOutputStream.flush();
-            fileOutputStream.getFD().sync();
-            fileOutputStream.close();
-            boolean renameTo = file2.renameTo(file);
-            if (bitmap != null) {
-                bitmap.recycle();
-            }
-            if (renameTo) {
-            }
-        } catch (Throwable th2) {
-            th = th2;
-        }
+        return z3dVar.e;
     }
 }

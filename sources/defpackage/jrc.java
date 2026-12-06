@@ -1,80 +1,89 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.os.SystemClock;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
+import android.content.Context;
+import android.view.MotionEvent;
 import android.view.View;
-public final class jrc extends ReplacementSpan {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import android.widget.FrameLayout;
+public final class jrc extends FrameLayout {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public boolean e;
 
-    public jrc(View[] viewArr) {
-        this.a = (byte) 0;
-        this.b = new j63(0.33d, 0.0d, 0.67d, 1.0d);
-        this.c = viewArr;
+    public jrc(Context context) {
+        super(context);
+        this.d = 68;
+        this.e = true;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float interpolation;
-        byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                j63 j63Var = (j63) obj;
-                canvas.save();
-                canvas.translate(f + pl.M(4.0f), i4 / 2.0f);
-                long uptimeMillis = (SystemClock.uptimeMillis() % 250) + 500;
-                for (int i6 = 0; i6 < 3; i6++) {
-                    float min = Math.min(1.0f, ((float) (((i6 * 250) + uptimeMillis) % 750)) / 667.0f);
-                    if (min <= 0.425f) {
-                        interpolation = j63Var.getInterpolation(min / 0.425f);
-                    } else {
-                        interpolation = 1.0f - j63Var.getInterpolation((min - 0.425f) / 0.575f);
-                    }
-                    canvas.drawCircle(pl.O((j63Var.getInterpolation(min) * 16.0f) + 1.667f), pl.M(3.0f), pl.O(interpolation * 2.0f), paint);
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (!isEnabled()) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        if (this.e) {
+            int childCount = (int) (((getChildCount() - this.a) / 2.0f) * (this.b + (this.c << 1)));
+            for (int i6 = 0; i6 < getChildCount(); i6++) {
+                View childAt = getChildAt(i6);
+                if (childAt.getVisibility() != 8) {
+                    int i7 = this.c;
+                    childAt.layout(childCount + i7, 0, childAt.getMeasuredWidth() + i7 + childCount, childAt.getMeasuredHeight());
+                    childCount = childAt.getMeasuredWidth() + (this.c << 1) + childCount;
                 }
-                canvas.restore();
-                for (View view : (View[]) obj2) {
-                    view.invalidate();
-                }
-                return;
-            default:
-                Paint.FontMetrics fontMetrics = paint.getFontMetrics();
-                float e = tg4.e(fontMetrics.ascent, fontMetrics.descent, 2.0f, i4);
-                float M = f + pl.M(8.0f);
-                Paint paint2 = (Paint) obj2;
-                paint2.setStyle(Paint.Style.STROKE);
-                paint2.setStrokeWidth(pl.M(1.1f));
-                paint2.setColor(paint.getColor());
-                canvas.drawCircle(M, e, pl.M(7.5f), paint2);
-                TextPaint textPaint = (TextPaint) obj;
-                textPaint.setColor(paint.getColor());
-                textPaint.setTextSize(pl.M(10.5f));
-                textPaint.setTextAlign(Paint.Align.CENTER);
-                Paint.FontMetrics fontMetrics2 = textPaint.getFontMetrics();
-                canvas.drawText(charSequence, i, i2, M, zt2.A(fontMetrics2.ascent, fontMetrics2.descent, 2.0f, e), textPaint);
-                return;
+            }
+            return;
+        }
+        if (this.a > 0) {
+            i5 = (getMeasuredWidth() - this.b) / (this.a - 1);
+        } else {
+            i5 = 0;
+        }
+        int i8 = 0;
+        for (int i9 = 0; i9 < getChildCount(); i9++) {
+            View childAt2 = getChildAt(i9);
+            if (childAt2.getVisibility() != 8) {
+                int i10 = i8 * i5;
+                childAt2.layout(i10, 0, childAt2.getMeasuredWidth() + i10, childAt2.getMeasuredHeight());
+                i8++;
+            }
         }
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                return pl.M(20.0f);
-            default:
-                return pl.M(18.0f);
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        this.a = 0;
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            if (getChildAt(i3).getVisibility() != 8) {
+                this.a++;
+            }
         }
+        this.b = ul.M(this.d);
+        this.c = ((size / getChildCount()) - this.b) / 2;
+        int i4 = 0;
+        for (int i5 = 0; i5 < getChildCount(); i5++) {
+            if (getChildAt(i5).getVisibility() != 8) {
+                getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(this.b, 1073741824), i2);
+                if (getChildAt(i5).getMeasuredHeight() > i4) {
+                    i4 = getChildAt(i5).getMeasuredHeight();
+                }
+            }
+        }
+        setMeasuredDimension(size, Math.max(i4, ul.M(80.0f)));
     }
 
-    public jrc() {
-        this.a = (byte) 1;
-        this.b = new TextPaint(1);
-        this.c = new Paint(1);
+    public void setChildSize(int i) {
+        this.d = i;
+    }
+
+    public void setUseStartPadding(boolean z) {
+        this.e = z;
     }
 }

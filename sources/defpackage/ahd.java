@@ -1,54 +1,36 @@
 package defpackage;
 
-import android.os.IInterface;
+import android.os.BadParcelableException;
 import android.os.Parcel;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.common.api.Status;
-public final class ahd extends acd implements IInterface {
-    public final byte b;
-    public final dhd c;
+import android.os.Parcelable;
+public abstract class ahd {
+    public static final int a = 0;
 
-    public ahd(dhd dhdVar, byte b) {
-        super("com.google.android.gms.auth.api.signin.internal.ISignInCallbacks", (byte) 2);
-        this.b = b;
-        this.c = dhdVar;
+    static {
+        ahd.class.getClassLoader();
     }
 
-    @Override
-    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
-        dhd dhdVar = this.c;
-        byte b = this.b;
-        switch (i) {
-            case 101:
-                GoogleSignInAccount googleSignInAccount = (GoogleSignInAccount) ugd.a(parcel, GoogleSignInAccount.CREATOR);
-                Status status = (Status) ugd.a(parcel, Status.CREATOR);
-                ugd.b(parcel);
-                b8d.b();
-                return false;
-            case 102:
-                Status status2 = (Status) ugd.a(parcel, Status.CREATOR);
-                ugd.b(parcel);
-                switch (b) {
-                    case 0:
-                        dhdVar.a(status2);
-                        break;
-                    default:
-                        throw new UnsupportedOperationException();
-                }
-            case 103:
-                Status status3 = (Status) ugd.a(parcel, Status.CREATOR);
-                ugd.b(parcel);
-                switch (b) {
-                    case 1:
-                        dhdVar.a(status3);
-                        break;
-                    default:
-                        throw new UnsupportedOperationException();
-                }
-            default:
-                return false;
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        parcel2.writeNoException();
-        return true;
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
+        }
+        throw new BadParcelableException(to9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
+    }
+
+    public static void c(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+            return;
+        }
+        parcel.writeInt(1);
+        parcelable.writeToParcel(parcel, 0);
     }
 }

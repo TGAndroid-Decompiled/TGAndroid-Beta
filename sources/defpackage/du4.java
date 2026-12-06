@@ -1,4 +1,4 @@
 package defpackage;
-public abstract class du4 implements si5, m0a, jpc {
-    public abstract void a();
+public final class du4 {
+    public static final du4 a = new Object();
 }

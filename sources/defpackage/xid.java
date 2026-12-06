@@ -1,23 +1,26 @@
 package defpackage;
+public final class xid extends lsf {
+    public final transient Object[] h;
+    public final transient boolean n;
+    public final transient boolean r;
 
-import android.content.Intent;
-import android.os.Bundle;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-public final class xid implements Continuation, kac, vrf {
-    public static final xid a = new Object();
-
-    @Override
-    public final Object apply(Object obj) {
-        return ((r1f) obj).a();
+    public xid(int i, Object[] objArr) {
+        super((byte) 3);
+        this.h = objArr;
+        this.n = i;
+        this.r = true;
     }
 
     @Override
-    public final Object then(Task task) {
-        Intent intent = (Intent) ((Bundle) task.getResult()).getParcelable("notification_data");
-        if (intent != null) {
-            return new ll2(intent);
-        }
-        return null;
+    public final Object get(int i) {
+        ngf.a(i, this.r ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

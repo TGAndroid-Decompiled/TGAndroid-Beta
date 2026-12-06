@@ -1,14 +1,15 @@
 package defpackage;
-public class y6d extends Exception {
-    public final int a;
 
-    public y6d(int i, String str) {
-        super(str);
-        this.a = i;
-    }
+import org.telegram.tgnet.RequestTimeDelegate;
+public final class y6d {
+    public final gf1 a;
+    public final k49 b;
+    public final RequestTimeDelegate c;
+    public int d;
 
-    public y6d(int i, String str, Throwable th) {
-        super(str, th);
-        this.a = i;
+    public y6d(gf1 gf1Var, k49 k49Var, RequestTimeDelegate requestTimeDelegate) {
+        this.a = gf1Var;
+        this.b = k49Var;
+        this.c = requestTimeDelegate;
     }
 }

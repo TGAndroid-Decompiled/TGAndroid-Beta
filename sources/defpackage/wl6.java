@@ -1,279 +1,199 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.text.TextUtils;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class wl6 implements RequestDelegate {
-    public final byte a;
-    public final cm6 b;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.PointF;
+import android.graphics.Typeface;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class wl6 extends FrameLayout {
+    public static final int G = 0;
+    public final PointF E;
+    public int F;
+    public final ad3 a;
+    public final ViewGroup b;
+    public final View c;
+    public final View d;
+    public final View e;
+    public final oac f;
+    public final ct4 h;
+    public final TextView n;
+    public final TextView r;
+    public final TextView s;
+    public final TextView w;
+    public final FrameLayout x;
+    public boolean y;
 
-    public wl6(cm6 cm6Var, byte b) {
-        this.a = b;
-        this.b = cm6Var;
+    public wl6(Context context, ViewGroup viewGroup, View view, String str, final ad3 ad3Var) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        PointF pointF = new PointF();
+        this.E = pointF;
+        this.b = viewGroup;
+        this.c = view;
+        this.a = ad3Var;
+        View view2 = new View(getContext());
+        this.d = view2;
+        view2.setOnClickListener(new tl6(this));
+        addView(view2, n0f.c(-1.0f, -1));
+        View view3 = new View(getContext());
+        this.e = view3;
+        view3.setBackgroundColor(1073741824);
+        view3.setAlpha(0.0f);
+        addView(view3, n0f.c(-1.0f, -1));
+        oac oacVar = new oac(getContext());
+        this.f = oacVar;
+        oacVar.setTransformType(1);
+        oacVar.setDrawBackground(false);
+        ct4 ct4Var = new ct4(null, context, false);
+        this.h = ct4Var;
+        ct4Var.addView(oacVar, n0f.e(56, 56, 17));
+        ct4Var.a(oacVar);
+        ct4Var.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view4) {
+                byte b = r1;
+                ad3 ad3Var2 = ad3Var;
+                wl6 wl6Var = this;
+                switch (b) {
+                    case 0:
+                        ad3Var2.Q(wl6Var);
+                        return;
+                    default:
+                        ad3Var2.Q(wl6Var);
+                        return;
+                }
+            }
+        });
+        ct4Var.setContentDescription(fg6.M0(2131751312, null));
+        addView(ct4Var, n0f.e(56, 56, 51));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.x = frameLayout;
+        addView(frameLayout, n0f.d(-1, 140.0f, 49, 24.0f, 0.0f, 24.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.n = textView;
+        textView.setText(fg6.M0(2131751774, null));
+        textView.setTextSize(1, 14.0f);
+        textView.setSingleLine();
+        if (fg6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        TextView l = er8.l(frameLayout, textView, n0f.d(-1, -2.0f, i, 24.0f, 20.0f, 24.0f, 0.0f), context);
+        this.r = l;
+        l.setText(str);
+        l.setTextSize(1, 18.0f);
+        l.setTypeface(ul.o());
+        l.setSingleLine();
+        if (fg6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        frameLayout.addView(l, n0f.d(-1, -2.0f, i2, 24.0f, 48.0f, 24.0f, 0.0f));
+        int M = ul.M(16.0f);
+        TextView textView2 = new TextView(context);
+        this.s = textView2;
+        textView2.setText(fg6.M0(2131751293, null));
+        textView2.setSingleLine();
+        textView2.setTextSize(1, 16.0f);
+        int M2 = ul.M(6.0f);
+        int i5 = svb.Li;
+        textView2.setBackground(svb.I0(M2, svb.x0(null, i5, false)));
+        textView2.setOnClickListener(new tl6(this, ad3Var));
+        Typeface typeface = Typeface.DEFAULT_BOLD;
+        textView2.setTypeface(typeface);
+        int i6 = M / 2;
+        textView2.setPadding(M, i6, M, i6);
+        if (fg6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        TextView l2 = er8.l(frameLayout, textView2, n0f.d(-2, -2.0f, i3 | 80, 8.0f, 8.0f, 8.0f, 8.0f), context);
+        this.w = l2;
+        l2.setText(fg6.M0(2131752110, null));
+        l2.setSingleLine();
+        l2.setTextSize(1, 16.0f);
+        l2.setBackground(svb.I0(ul.M(6.0f), svb.x0(null, i5, false)));
+        l2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view4) {
+                byte b = r1;
+                ad3 ad3Var2 = ad3Var;
+                wl6 wl6Var = this;
+                switch (b) {
+                    case 0:
+                        ad3Var2.Q(wl6Var);
+                        return;
+                    default:
+                        ad3Var2.Q(wl6Var);
+                        return;
+                }
+            }
+        });
+        l2.setTypeface(typeface);
+        l2.setPadding(M, i6, M, i6);
+        if (fg6.a0) {
+            i4 = 3;
+        } else {
+            i4 = 5;
+        }
+        frameLayout.addView(l2, n0f.d(-2, -2.0f, i4 | 80, 8.0f, 8.0f, 8.0f, 8.0f));
+        wqc.b(view, viewGroup, pointF);
+        ct4Var.setTranslationX(pointF.x);
+        ct4Var.setTranslationY(pointF.y);
+        requestLayout();
+        b();
+    }
+
+    public final void a() {
+        if (this.y) {
+            return;
+        }
+        this.y = true;
+        ((hm6) this.a.b).h0.c0 = null;
+        ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(250L);
+        duration.addListener(new vl6(this, (byte) 1));
+        duration.addUpdateListener(new sl6(this, (byte) 0));
+        duration.setInterpolator(n63.f);
+        duration.start();
+    }
+
+    public final void b() {
+        int x0 = svb.x0(null, svb.O9, false);
+        oac oacVar = this.f;
+        oacVar.setColor(x0);
+        oacVar.setBackgroundColor(svb.x0(null, svb.P9, false));
+        int x02 = svb.x0(null, svb.h5, false);
+        FrameLayout frameLayout = this.x;
+        if (frameLayout.getBackground() == null) {
+            frameLayout.setBackground(svb.b0(ul.M(12.0f), x02));
+        } else if (x02 != this.F) {
+            svb.C1(x02, frameLayout.getBackground());
+            frameLayout.invalidate();
+        }
+        this.F = x02;
+        this.n.setTextColor(svb.x0(null, svb.q5, false));
+        this.r.setTextColor(svb.x0(null, svb.j5, false));
+        int i = svb.Li;
+        this.s.setTextColor(svb.x0(null, i, false));
+        this.w.setTextColor(svb.x0(null, i, false));
+        this.h.updateColors();
     }
 
     @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final cm6 cm6Var = this.b;
-        switch (b) {
-            case 0:
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        int i;
-                        d03 d03Var;
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        cm6 cm6Var2 = cm6Var;
-                        switch (b2) {
-                            case 0:
-                                zl6 zl6Var = cm6Var2.a;
-                                HashMap hashMap = cm6Var2.J;
-                                ArrayList arrayList = cm6Var2.H;
-                                HashMap hashMap2 = cm6Var2.I;
-                                if (tL_error2 == null) {
-                                    arrayList.clear();
-                                    hashMap2.clear();
-                                    hashMap.clear();
-                                    TLRPC.TL_help_countriesList tL_help_countriesList = (TLRPC.TL_help_countriesList) tLObject2;
-                                    for (int i2 = 0; i2 < tL_help_countriesList.countries.size(); i2++) {
-                                        TLRPC.TL_help_country tL_help_country = tL_help_countriesList.countries.get(i2);
-                                        for (int i3 = 0; i3 < tL_help_country.country_codes.size(); i3++) {
-                                            TLRPC.TL_help_countryCode tL_help_countryCode = tL_help_country.country_codes.get(i3);
-                                            if (tL_help_countryCode != null) {
-                                                ?? obj = new Object();
-                                                String str = tL_help_country.name;
-                                                obj.a = str;
-                                                String str2 = tL_help_country.default_name;
-                                                obj.b = str2;
-                                                if (str == null && str2 != null) {
-                                                    obj.a = str2;
-                                                }
-                                                obj.c = tL_help_countryCode.country_code;
-                                                obj.d = tL_help_country.iso2;
-                                                arrayList.add(obj);
-                                                List list = (List) hashMap2.get(tL_help_countryCode.country_code);
-                                                if (list == null) {
-                                                    String str3 = tL_help_countryCode.country_code;
-                                                    ArrayList arrayList2 = new ArrayList();
-                                                    hashMap2.put(str3, arrayList2);
-                                                    list = arrayList2;
-                                                }
-                                                list.add(obj);
-                                                if (tL_help_countryCode.patterns.size() > 0) {
-                                                    hashMap.put(tL_help_countryCode.country_code, tL_help_countryCode.patterns);
-                                                }
-                                            }
-                                        }
-                                    }
-                                    dm6 dm6Var = cm6Var2.h0;
-                                    if (dm6Var.G == 2) {
-                                        i = ((e) dm6Var).currentAccount;
-                                        String i4 = nd8.i(nic.h(i).d(), false);
-                                        if (!TextUtils.isEmpty(i4)) {
-                                            if (i4.length() > 4) {
-                                                for (int i5 = 4; i5 >= 1; i5--) {
-                                                    String substring = i4.substring(0, i5);
-                                                    List list2 = (List) hashMap2.get(substring);
-                                                    if (list2 == null) {
-                                                        d03Var = null;
-                                                    } else if (list2.size() > 1) {
-                                                        String string = kh7.e1().getString("phone_code_last_matched_".concat(substring), null);
-                                                        Object n = cq1.n(1, list2);
-                                                        if (string != null) {
-                                                            d03Var = (d03) n;
-                                                            int size = arrayList.size();
-                                                            int i6 = 0;
-                                                            while (true) {
-                                                                if (i6 < size) {
-                                                                    Object obj2 = arrayList.get(i6);
-                                                                    i6++;
-                                                                    d03 d03Var2 = (d03) obj2;
-                                                                    if (Objects.equals(d03Var2.d, string)) {
-                                                                        d03Var = d03Var2;
-                                                                    }
-                                                                }
-                                                            }
-                                                        } else {
-                                                            d03Var = (d03) n;
-                                                        }
-                                                    } else {
-                                                        d03Var = (d03) list2.get(0);
-                                                    }
-                                                    if (d03Var != null) {
-                                                        zl6Var.setText(substring);
-                                                        return;
-                                                    }
-                                                }
-                                                zl6Var.setText(i4.substring(0, 1));
-                                                return;
-                                            }
-                                            return;
-                                        }
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                            default:
-                                cm6Var2.N = false;
-                                dm6 dm6Var2 = cm6Var2.h0;
-                                dm6Var2.K1(false, true);
-                                if (tL_error2 == null) {
-                                    TL_account.Password password = (TL_account.Password) tLObject2;
-                                    if (!TwoStepVerificationActivity.b0(password, true)) {
-                                        rj.u0(dm6Var2.getParentActivity(), ag6.M0(2131743416, "UpdateAppAlert"), true);
-                                        return;
-                                    }
-                                    Bundle bundle = new Bundle();
-                                    SerializedData serializedData = new SerializedData(password.getObjectSize());
-                                    password.serializeToStream(serializedData);
-                                    bundle.putString("password", Utilities.f(serializedData.toByteArray()));
-                                    dm6Var2.J1(6, true, bundle, false);
-                                    return;
-                                }
-                                dm6Var2.z1(ag6.M0(2131745742, null), tL_error2.text);
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        int i;
-                        d03 d03Var;
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        cm6 cm6Var2 = cm6Var;
-                        switch (b2) {
-                            case 0:
-                                zl6 zl6Var = cm6Var2.a;
-                                HashMap hashMap = cm6Var2.J;
-                                ArrayList arrayList = cm6Var2.H;
-                                HashMap hashMap2 = cm6Var2.I;
-                                if (tL_error2 == null) {
-                                    arrayList.clear();
-                                    hashMap2.clear();
-                                    hashMap.clear();
-                                    TLRPC.TL_help_countriesList tL_help_countriesList = (TLRPC.TL_help_countriesList) tLObject2;
-                                    for (int i2 = 0; i2 < tL_help_countriesList.countries.size(); i2++) {
-                                        TLRPC.TL_help_country tL_help_country = tL_help_countriesList.countries.get(i2);
-                                        for (int i3 = 0; i3 < tL_help_country.country_codes.size(); i3++) {
-                                            TLRPC.TL_help_countryCode tL_help_countryCode = tL_help_country.country_codes.get(i3);
-                                            if (tL_help_countryCode != null) {
-                                                ?? obj = new Object();
-                                                String str = tL_help_country.name;
-                                                obj.a = str;
-                                                String str2 = tL_help_country.default_name;
-                                                obj.b = str2;
-                                                if (str == null && str2 != null) {
-                                                    obj.a = str2;
-                                                }
-                                                obj.c = tL_help_countryCode.country_code;
-                                                obj.d = tL_help_country.iso2;
-                                                arrayList.add(obj);
-                                                List list = (List) hashMap2.get(tL_help_countryCode.country_code);
-                                                if (list == null) {
-                                                    String str3 = tL_help_countryCode.country_code;
-                                                    ArrayList arrayList2 = new ArrayList();
-                                                    hashMap2.put(str3, arrayList2);
-                                                    list = arrayList2;
-                                                }
-                                                list.add(obj);
-                                                if (tL_help_countryCode.patterns.size() > 0) {
-                                                    hashMap.put(tL_help_countryCode.country_code, tL_help_countryCode.patterns);
-                                                }
-                                            }
-                                        }
-                                    }
-                                    dm6 dm6Var = cm6Var2.h0;
-                                    if (dm6Var.G == 2) {
-                                        i = ((e) dm6Var).currentAccount;
-                                        String i4 = nd8.i(nic.h(i).d(), false);
-                                        if (!TextUtils.isEmpty(i4)) {
-                                            if (i4.length() > 4) {
-                                                for (int i5 = 4; i5 >= 1; i5--) {
-                                                    String substring = i4.substring(0, i5);
-                                                    List list2 = (List) hashMap2.get(substring);
-                                                    if (list2 == null) {
-                                                        d03Var = null;
-                                                    } else if (list2.size() > 1) {
-                                                        String string = kh7.e1().getString("phone_code_last_matched_".concat(substring), null);
-                                                        Object n = cq1.n(1, list2);
-                                                        if (string != null) {
-                                                            d03Var = (d03) n;
-                                                            int size = arrayList.size();
-                                                            int i6 = 0;
-                                                            while (true) {
-                                                                if (i6 < size) {
-                                                                    Object obj2 = arrayList.get(i6);
-                                                                    i6++;
-                                                                    d03 d03Var2 = (d03) obj2;
-                                                                    if (Objects.equals(d03Var2.d, string)) {
-                                                                        d03Var = d03Var2;
-                                                                    }
-                                                                }
-                                                            }
-                                                        } else {
-                                                            d03Var = (d03) n;
-                                                        }
-                                                    } else {
-                                                        d03Var = (d03) list2.get(0);
-                                                    }
-                                                    if (d03Var != null) {
-                                                        zl6Var.setText(substring);
-                                                        return;
-                                                    }
-                                                }
-                                                zl6Var.setText(i4.substring(0, 1));
-                                                return;
-                                            }
-                                            return;
-                                        }
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                            default:
-                                cm6Var2.N = false;
-                                dm6 dm6Var2 = cm6Var2.h0;
-                                dm6Var2.K1(false, true);
-                                if (tL_error2 == null) {
-                                    TL_account.Password password = (TL_account.Password) tLObject2;
-                                    if (!TwoStepVerificationActivity.b0(password, true)) {
-                                        rj.u0(dm6Var2.getParentActivity(), ag6.M0(2131743416, "UpdateAppAlert"), true);
-                                        return;
-                                    }
-                                    Bundle bundle = new Bundle();
-                                    SerializedData serializedData = new SerializedData(password.getObjectSize());
-                                    password.serializeToStream(serializedData);
-                                    bundle.putString("password", Utilities.f(serializedData.toByteArray()));
-                                    dm6Var2.J1(6, true, bundle, false);
-                                    return;
-                                }
-                                dm6Var2.z1(ag6.M0(2131745742, null), tL_error2.text);
-                                return;
-                        }
-                    }
-                });
-                return;
-        }
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        FrameLayout frameLayout = this.x;
+        int measuredHeight = frameLayout.getMeasuredHeight();
+        int translationY = (int) (this.h.getTranslationY() - ul.M(32.0f));
+        frameLayout.layout(frameLayout.getLeft(), translationY - measuredHeight, frameLayout.getRight(), translationY);
     }
 }

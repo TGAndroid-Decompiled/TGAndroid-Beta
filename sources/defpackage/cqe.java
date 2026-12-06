@@ -1,17 +1,9 @@
 package defpackage;
-public final class cqe implements gx7 {
-    public static final cqe a = new Object();
 
-    static {
-        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+import android.content.Context;
+import java.io.File;
+public abstract class cqe {
+    public static final File a(Context context, String str) {
+        return new File(context.getApplicationContext().getFilesDir(), "datastore/".concat(str));
     }
 }

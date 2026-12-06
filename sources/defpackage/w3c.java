@@ -1,35 +1,35 @@
 package defpackage;
-public enum w3c extends f4c {
+public enum w3c extends m4c {
     public w3c() {
-        super("DoctypeSystemIdentifier_doubleQuoted", 62);
+        super("DoctypePublicIdentifier_doubleQuoted", 56);
     }
 
     @Override
-    public final void c(p1c p1cVar, jl1 jl1Var) {
-        g1c g1cVar = p1cVar.m;
-        char d = jl1Var.d();
+    public final void c(w1c w1cVar, pl1 pl1Var) {
+        n1c n1cVar = w1cVar.m;
+        char d = pl1Var.d();
         if (d != 0) {
             if (d != '\"') {
-                a2c a2cVar = f4c.a;
+                h2c h2cVar = m4c.a;
                 if (d != '>') {
                     if (d != 65535) {
-                        g1cVar.g.append(d);
+                        n1cVar.f.append(d);
                         return;
                     }
-                    p1cVar.l(this);
-                    p1cVar.j();
-                    p1cVar.c = a2cVar;
+                    w1cVar.l(this);
+                    w1cVar.j();
+                    w1cVar.c = h2cVar;
                     return;
                 }
-                p1cVar.m(this);
-                p1cVar.j();
-                p1cVar.c = a2cVar;
+                w1cVar.m(this);
+                w1cVar.j();
+                w1cVar.c = h2cVar;
                 return;
             }
-            p1cVar.c = f4c.C0;
+            w1cVar.c = m4c.w0;
             return;
         }
-        p1cVar.m(this);
-        g1cVar.g.append((char) 65533);
+        w1cVar.m(this);
+        n1cVar.f.append((char) 65533);
     }
 }

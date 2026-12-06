@@ -1,21 +1,17 @@
 package defpackage;
+public final class h1e implements nx7 {
+    public static final h1e a = new Object();
 
-import java.nio.charset.Charset;
-public final class h1e {
-    public static final rvd b = new rvd((byte) 1);
-    public final v1e a;
+    static {
+        pvb.y(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, new ijd(1)), 2)), 3)));
+    }
 
-    public h1e() {
-        n3e n3eVar;
-        try {
-            n3eVar = (n3e) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
-        } catch (Exception unused) {
-            n3eVar = b;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
         }
-        n3e[] n3eVarArr = {rvd.b, n3eVar};
-        ?? obj = new Object();
-        obj.a = n3eVarArr;
-        Charset charset = dwd.a;
-        this.a = obj;
+        throw new ClassCastException();
     }
 }

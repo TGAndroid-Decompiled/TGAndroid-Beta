@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class nkf {
+public final class nkf extends hcd implements dof {
 }

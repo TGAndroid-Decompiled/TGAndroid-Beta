@@ -1,18 +1,27 @@
 package defpackage;
+public final class ni4 implements Runnable {
+    public final byte a;
+    public final pi4 b;
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_chatlists;
-import org.telegram.ui.ActionBar.e;
-public final class ni4 extends li4 {
-    public final oi4 F;
-
-    public ni4(oi4 oi4Var, Context context, e eVar, int i, int i2) {
-        super(context, eVar, i, i2);
-        this.F = oi4Var;
+    public ni4(pi4 pi4Var, byte b) {
+        this.a = b;
+        this.b = pi4Var;
     }
 
     @Override
-    public final void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
-        this.F.e.r0(tL_exportedChatlistInvite);
+    public final void run() {
+        byte b = this.a;
+        pi4 pi4Var = this.b;
+        switch (b) {
+            case 0:
+                pi4Var.d();
+                return;
+            case 1:
+                pi4Var.a();
+                return;
+            default:
+                pi4Var.b(pi4Var.E);
+                return;
+        }
     }
 }

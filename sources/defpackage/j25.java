@@ -1,4 +1,4 @@
 package defpackage;
-public interface j25 {
-    void o(int i);
+public final class j25 {
+    public final t25 a;
 }

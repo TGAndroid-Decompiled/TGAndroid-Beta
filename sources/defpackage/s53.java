@@ -1,372 +1,188 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.Path;
 import android.graphics.RectF;
-import android.os.Build;
-import android.text.TextPaint;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class s53 extends FrameLayout {
+import org.telegram.ui.BubbleActivity;
+public final class s53 extends View {
     public final Paint a;
-    public final Paint b;
-    public final ImageView c;
-    public final ImageView d;
-    public final ImageView e;
-    public String f;
-    public final TextPaint h;
-    public float n;
-    public final RectF r;
-    public float s;
-    public r53 w;
+    private final Path b;
+    public final RectF c;
+    public final t53 d;
 
-    public s53(Context context) {
+    public s53(t53 t53Var, Context context) {
         super(context);
-        this.r = new RectF(0.0f, 0.0f, 0.0f, 0.0f);
-        Paint paint = new Paint();
-        this.a = paint;
-        Paint.Style style = Paint.Style.FILL;
-        paint.setStyle(style);
-        paint.setColor(-1);
-        paint.setAlpha(255);
-        paint.setAntiAlias(true);
-        Paint paint2 = new Paint();
-        this.b = paint2;
-        paint2.setStyle(style);
-        paint2.setColor(-11420173);
-        paint2.setAlpha(255);
-        paint2.setAntiAlias(true);
-        ImageView imageView = new ImageView(context);
-        this.e = imageView;
-        imageView.setImageResource(2131232289);
-        imageView.setBackgroundDrawable(lvb.f0(1090519039, 1, -1));
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        imageView.setOnClickListener(new View.OnClickListener(this) {
-            public final s53 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                s53 s53Var = this.b;
-                switch (b) {
-                    case 0:
-                        r53 r53Var = s53Var.w;
-                        if (r53Var != null) {
-                            s53Var.setMirrored(r53Var.a());
-                            return;
-                        }
-                        return;
-                    case 1:
-                        r53 r53Var2 = s53Var.w;
-                        if (r53Var2 != null) {
-                            r53Var2.b();
-                            return;
-                        }
-                        return;
-                    default:
-                        r53 r53Var3 = s53Var.w;
-                        if (r53Var3 != null) {
-                            s53Var.setRotated(r53Var3.d());
-                            return;
-                        }
-                        return;
-                }
-            }
-        });
-        imageView.setOnLongClickListener(new mt(this, (byte) 3));
-        imageView.setContentDescription(ag6.M0(2131754835, null));
-        addView(imageView, j0f.e(70, 64, 19));
-        ImageView imageView2 = new ImageView(context);
-        this.c = imageView2;
-        imageView2.setImageResource(2131232287);
-        imageView2.setBackgroundDrawable(lvb.f0(1090519039, 1, -1));
-        imageView2.setScaleType(scaleType);
-        imageView2.setOnClickListener(new View.OnClickListener(this) {
-            public final s53 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                s53 s53Var = this.b;
-                switch (b) {
-                    case 0:
-                        r53 r53Var = s53Var.w;
-                        if (r53Var != null) {
-                            s53Var.setMirrored(r53Var.a());
-                            return;
-                        }
-                        return;
-                    case 1:
-                        r53 r53Var2 = s53Var.w;
-                        if (r53Var2 != null) {
-                            r53Var2.b();
-                            return;
-                        }
-                        return;
-                    default:
-                        r53 r53Var3 = s53Var.w;
-                        if (r53Var3 != null) {
-                            s53Var.setRotated(r53Var3.d());
-                            return;
-                        }
-                        return;
-                }
-            }
-        });
-        imageView2.setVisibility(8);
-        imageView2.setContentDescription(ag6.M0(2131754918, null));
-        addView(imageView2, j0f.e(70, 64, 19));
-        ImageView imageView3 = new ImageView(context);
-        this.d = imageView3;
-        imageView3.setImageResource(2131232290);
-        imageView3.setBackgroundDrawable(lvb.f0(1090519039, 1, -1));
-        imageView3.setScaleType(scaleType);
-        imageView3.setOnClickListener(new View.OnClickListener(this) {
-            public final s53 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                s53 s53Var = this.b;
-                switch (b) {
-                    case 0:
-                        r53 r53Var = s53Var.w;
-                        if (r53Var != null) {
-                            s53Var.setMirrored(r53Var.a());
-                            return;
-                        }
-                        return;
-                    case 1:
-                        r53 r53Var2 = s53Var.w;
-                        if (r53Var2 != null) {
-                            r53Var2.b();
-                            return;
-                        }
-                        return;
-                    default:
-                        r53 r53Var3 = s53Var.w;
-                        if (r53Var3 != null) {
-                            s53Var.setRotated(r53Var3.d());
-                            return;
-                        }
-                        return;
-                }
-            }
-        });
-        imageView3.setContentDescription(ag6.M0(2131754778, null));
-        addView(imageView3, j0f.e(70, 64, 21));
-        TextPaint textPaint = new TextPaint(1);
-        this.h = textPaint;
-        textPaint.setColor(-1);
-        textPaint.setTextSize(pl.M(14.0f));
-        setWillNotDraw(false);
-        b(0.0f);
+        this.d = t53Var;
+        this.a = new Paint(1);
+        this.b = new Path();
+        this.c = new RectF();
     }
 
-    public final void a(Canvas canvas, int i, float f, int i2, int i3, boolean z, Paint paint) {
-        int cos;
-        int M;
-        int i4;
-        int M2 = (int) ((i2 / 2.0f) - pl.M(70.0f));
-        int cos2 = (i2 / 2) + ((int) (Math.cos(Math.toRadians(90.0f - ((i * 5) + f))) * M2));
-        float abs = Math.abs(cos) / M2;
-        int min = Math.min(255, Math.max(0, (int) ((1.0f - (abs * abs)) * 255.0f)));
-        if (z) {
-            paint = this.b;
-        }
-        Paint paint2 = paint;
-        paint2.setAlpha(min);
-        if (z) {
-            M = pl.M(16.0f);
-            i4 = 4;
+    private float getContainerHeight() {
+        int i;
+        boolean z = getContext() instanceof BubbleActivity;
+        l53 l53Var = this.d.h;
+        float f = l53Var.F;
+        if (!z) {
+            i = ul.m;
         } else {
-            M = pl.M(12.0f);
-            i4 = 2;
+            i = 0;
         }
-        int i5 = i4 / 2;
-        canvas.drawRect(cos2 - i5, (i3 - M) / 2, cos2 + i5, (i3 + M) / 2, paint2);
+        float f2 = f + i;
+        return ((getHeight() - f2) - l53Var.E) - ul.M(32.0f);
     }
 
-    public final void b(float f) {
-        this.n = f;
-        if (Math.abs(f) < 0.099d) {
-            f = Math.abs(f);
-        }
-        this.f = String.format("%.1fº", Float.valueOf(f));
-        invalidate();
+    private float getContainerWidth() {
+        return getWidth() - ul.M(32.0f);
     }
 
     @Override
-    public float getRotation() {
-        return this.n;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        Paint paint;
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        int currentWidth;
+        int currentHeight;
+        float T1;
+        float T12;
         boolean z;
-        Paint paint2;
-        boolean z2;
-        super.onDraw(canvas);
-        int width = getWidth();
-        int height = getHeight();
-        float f2 = ((-this.n) * 2.0f) % 5.0f;
-        int floor = (int) Math.floor(f / 5.0f);
-        int i = 0;
-        while (true) {
-            Paint paint3 = this.b;
-            if (i < 16) {
-                Paint paint4 = this.a;
-                if (i >= floor && (i != 0 || f2 >= 0.0f)) {
-                    paint = paint4;
-                } else {
-                    paint = paint3;
-                }
-                if (i != floor && (i != 0 || floor != -1)) {
-                    z = false;
-                } else {
-                    z = true;
-                }
-                s53 s53Var = this;
-                Canvas canvas2 = canvas;
-                s53Var.a(canvas2, i, f2, width, height, z, paint);
-                int i2 = i;
-                if (i2 != 0) {
-                    int i3 = -i2;
-                    if (i3 > floor) {
-                        paint2 = paint3;
-                    } else {
-                        paint2 = paint4;
-                    }
-                    if (i3 == floor + 1) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    s53Var.a(canvas2, i3, f2, width, height, z2, paint2);
-                }
-                i = i2 + 1;
-                this = s53Var;
-                canvas = canvas2;
+        us6 us6Var;
+        float f;
+        float f2;
+        lg8 lg8Var;
+        float f3;
+        float f4;
+        t53 t53Var = this.d;
+        l53 l53Var = t53Var.h;
+        int[] iArr = t53Var.y;
+        zib zibVar = t53Var.a;
+        if (t53Var.b == null) {
+            return;
+        }
+        canvas.save();
+        Paint paint = this.a;
+        paint.setColor(-16777216);
+        paint.setAlpha((int) (t53Var.s * 255.0f));
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+        if (t53Var.s < 1.0f) {
+            this.b.rewind();
+            RectF rectF = this.c;
+            rectF.set(0.0f, 0.0f, zibVar.getWidth(), zibVar.getHeight());
+            int[] iArr2 = t53Var.x;
+            rectF.offset(iArr2[0], iArr2[1]);
+            RectF rectF2 = ul.P;
+            rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
+            ul.X1(t53Var.s, rectF, rectF2, rectF);
+            float W1 = ul.W1(t53Var.s, ul.M(12.0f), 0);
+            this.b.addRoundRect(rectF, W1, W1, Path.Direction.CW);
+            canvas.clipPath(this.b);
+        }
+        float f5 = t53Var.s;
+        float f6 = 1.0f - f5;
+        int[] iArr3 = t53Var.w;
+        canvas.translate((-iArr3[0]) * f6, (-iArr3[1]) * f6);
+        int i2 = (f6 > 0.0f ? 1 : (f6 == 0.0f ? 0 : -1));
+        if (i2 > 0) {
+            if (t53Var.F) {
+                t53Var.b.getLocationOnScreen(iArr);
+            }
+            canvas.translate(iArr[0] * f6, iArr[1] * f6);
+            us6 us6Var2 = t53Var.b.J0;
+            if (us6Var2 != null) {
+                f4 = us6Var2.e;
+                f3 = us6Var2.f;
             } else {
-                s53 s53Var2 = this;
-                Canvas canvas3 = canvas;
-                paint3.setAlpha(255);
-                RectF rectF = s53Var2.r;
-                rectF.left = (width - pl.M(2.5f)) / 2;
-                rectF.top = xq8.D(22.0f, height, 2);
-                rectF.right = (pl.M(2.5f) + width) / 2;
-                rectF.bottom = (pl.M(22.0f) + height) / 2;
-                canvas3.drawRoundRect(rectF, pl.M(2.0f), pl.M(2.0f), paint3);
-                String str = s53Var2.f;
-                TextPaint textPaint = s53Var2.h;
-                canvas3.drawText(s53Var2.f, (width - textPaint.measureText(str)) / 2.0f, pl.M(14.0f), textPaint);
-                return;
+                f3 = 1.0f;
+                f4 = 1.0f;
             }
+            float T13 = ul.T1(1.0f, (t53Var.b.getScaleX() * (lg8Var.getWidth() / f4)) / zibVar.getWidth(), f6);
+            canvas.scale(T13, T13);
+            canvas.rotate(t53Var.b.getRotation() * f6);
+            canvas.translate(((t53Var.b.getContentWidth() * f4) / 2.0f) * f6, ((t53Var.b.getContentHeight() * f3) / 2.0f) * f6);
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), pl.M(400.0f)), 1073741824), i2);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        float x = motionEvent.getX();
-        if (actionMasked == 0) {
-            this.s = x;
-            r53 r53Var = this.w;
-            if (r53Var != null) {
-                r53Var.e();
-                return true;
-            }
-        } else if (actionMasked != 1 && actionMasked != 3) {
-            if (actionMasked == 2) {
-                float f = wub.f(this.n, (float) ((((this.s - x) / pl.p) / 3.141592653589793d) / 1.649999976158142d), 45.0f, -45.0f);
-                if (Build.VERSION.SDK_INT >= 27) {
-                    try {
-                        if ((Math.abs(f - 45.0f) < 0.001f && Math.abs(this.n - 45.0f) >= 0.001f) || (Math.abs(f - (-45.0f)) < 0.001f && Math.abs(this.n - (-45.0f)) >= 0.001f)) {
-                            performHapticFeedback(3, 1);
-                        } else if (Math.floor(this.n / 2.5f) != Math.floor(f / 2.5f)) {
-                            pl.Y3(this);
-                        }
-                    } catch (Exception unused) {
-                    }
-                }
-                if (Math.abs(f - this.n) > 0.001d) {
-                    if (Math.abs(f) < 0.05d) {
-                        f = 0.0f;
-                    }
-                    b(f);
-                    r53 r53Var2 = this.w;
-                    if (r53Var2 != null) {
-                        r53Var2.f(this.n);
-                    }
-                    this.s = x;
-                }
-            }
+        boolean z2 = getContext() instanceof BubbleActivity;
+        float f7 = l53Var.F;
+        if (!z2) {
+            i = ul.m;
         } else {
-            r53 r53Var3 = this.w;
-            if (r53Var3 != null) {
-                r53Var3.c();
+            i = 0;
+        }
+        canvas.translate(((getContainerWidth() / 2.0f) + ul.M(16.0f)) * f5, (((getContainerHeight() + ul.M(32.0f)) / 2.0f) + f7 + i) * f5);
+        if (i2 > 0) {
+            float contentWidth = t53Var.b.getContentWidth();
+            float contentHeight = t53Var.b.getContentHeight();
+            us6 us6Var3 = t53Var.b.J0;
+            if (us6Var3 != null) {
+                f2 = us6Var3.e;
+                f = us6Var3.f;
+            } else {
+                f = 1.0f;
+                f2 = 1.0f;
             }
-            pl.i2(String.format("%.1f°", Float.valueOf(this.n)));
-            return true;
+            float T14 = (ul.T1(1.0f, f2, f6) * contentWidth) / 2.0f;
+            float T15 = (ul.T1(1.0f, f, f6) * contentHeight) / 2.0f;
+            float T16 = ul.T1(1.0f, 4.0f, f5);
+            canvas.clipRect((-T14) * T16, (-T15) * T16, T14 * T16, T15 * T16);
         }
-        return true;
-    }
-
-    public void setAspectLock(boolean z) {
-        PorterDuffColorFilter porterDuffColorFilter;
-        if (z) {
-            porterDuffColorFilter = new PorterDuffColorFilter(-11420173, PorterDuff.Mode.MULTIPLY);
+        currentWidth = t53Var.getCurrentWidth();
+        x53 x53Var = t53Var.E;
+        currentHeight = t53Var.getCurrentHeight();
+        int i3 = x53Var.i;
+        if (i3 == 90 || i3 == 270) {
+            currentHeight = currentWidth;
+            currentWidth = currentHeight;
+        }
+        float A = xg4.A(x53Var.l, 1.0f, f6, 1.0f);
+        float f8 = currentWidth;
+        float containerWidth = getContainerWidth() / f8;
+        float f9 = currentHeight;
+        if (containerWidth * f9 > getContainerHeight()) {
+            containerWidth = getContainerHeight() / f9;
+        }
+        canvas.translate(x53Var.d * 1.0f, x53Var.e * 1.0f);
+        float f10 = (x53Var.f / A) * containerWidth;
+        lg8 lg8Var2 = t53Var.b;
+        if (lg8Var2 != null && (us6Var = lg8Var2.J0) != null) {
+            T1 = ul.T1(us6Var.c, f10, f5);
         } else {
-            porterDuffColorFilter = null;
+            T1 = ul.T1(1.0f, f10, f5);
         }
-        this.c.setColorFilter(porterDuffColorFilter);
-    }
-
-    public void setListener(r53 r53Var) {
-        this.w = r53Var;
-    }
-
-    public void setMirrored(boolean z) {
-        PorterDuffColorFilter porterDuffColorFilter = null;
-        if (z) {
-            porterDuffColorFilter = new PorterDuffColorFilter(lvb.w0(null, lvb.qg, false), PorterDuff.Mode.MULTIPLY);
+        canvas.scale(T1, T1);
+        canvas.translate(x53Var.b * f8 * 1.0f, x53Var.c * f9 * 1.0f);
+        float e = t53Var.d.e(false, i3) + t53Var.b.getOrientation() + x53Var.g;
+        us6 us6Var4 = t53Var.b.J0;
+        if (us6Var4 == null) {
+            T12 = ul.T1(0.0f, e, t53Var.s);
+        } else {
+            T12 = ul.T1(us6Var4.d + us6Var4.k, e, t53Var.s);
         }
-        this.e.setColorFilter(porterDuffColorFilter);
-    }
-
-    public void setRotated(boolean z) {
-        PorterDuffColorFilter porterDuffColorFilter = null;
-        if (z) {
-            porterDuffColorFilter = new PorterDuffColorFilter(lvb.w0(null, lvb.qg, false), PorterDuff.Mode.MULTIPLY);
+        canvas.rotate(T12);
+        canvas.rotate(t53Var.b.getOrientation());
+        zm zmVar = t53Var.c;
+        if (t53Var.F) {
+            us6 us6Var5 = t53Var.b.J0;
+            if (us6Var5 != null && us6Var5.l) {
+                z = true;
+            }
+            z = false;
+        } else {
+            c63 c63Var = l53Var.M;
+            if (c63Var != null) {
+                z = c63Var.j;
+            }
+            z = false;
         }
-        this.d.setColorFilter(porterDuffColorFilter);
-    }
-
-    public void setFreeform(boolean z) {
+        canvas.scale(ul.T1(1.0f, -1.0f, zmVar.d(z)), 1.0f);
+        canvas.translate((-t53Var.b.getContentWidth()) / 2.0f, (-t53Var.b.getContentHeight()) / 2.0f);
+        lg8 lg8Var3 = t53Var.b;
+        Paint paint2 = lg8Var3.H0;
+        Bitmap bitmap = lg8Var3.C0;
+        if (bitmap != null) {
+            paint2.setAlpha(255);
+            canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
+        }
+        canvas.restore();
     }
 }

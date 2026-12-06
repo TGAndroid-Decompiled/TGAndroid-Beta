@@ -1,4 +1,11 @@
 package defpackage;
-public interface g79 {
-    void a(f79 f79Var, int i);
+public final class g79 {
+    public byte a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
 }

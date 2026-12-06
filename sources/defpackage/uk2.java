@@ -3,50 +3,19 @@ package defpackage;
 import android.os.Parcel;
 import android.os.Parcelable;
 public final class uk2 extends c4 {
-    public static final Parcelable.Creator<uk2> CREATOR = new u17((byte) 28);
-    public final int a;
-    public final String b;
+    public static final Parcelable.Creator<uk2> CREATOR = new k41((byte) 9);
+    public final boolean a;
 
-    public uk2(int i, String str) {
-        this.a = i;
-        this.b = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof uk2)) {
-            return false;
-        }
-        uk2 uk2Var = (uk2) obj;
-        if (uk2Var.a == this.a && k3f.a(uk2Var.b, this.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a;
-    }
-
-    public final String toString() {
-        int i = this.a;
-        int length = String.valueOf(i).length();
-        String str = this.b;
-        StringBuilder sb = new StringBuilder(length + 1 + String.valueOf(str).length());
-        sb.append(i);
-        sb.append(":");
-        sb.append(str);
-        return sb.toString();
+    public uk2(boolean z) {
+        this.a = z;
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        q6f.l(parcel, 2, this.b);
-        q6f.s(parcel, r);
+        parcel.getClass();
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        u6f.s(parcel, r);
     }
 }

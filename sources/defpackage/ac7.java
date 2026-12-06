@@ -1,49 +1,168 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-public final class ac7 implements Runnable {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ac7 implements RequestDelegate {
     public final byte a;
-    public final kh7 b;
-    public final o64 c;
-    public final ConcurrentHashMap d;
-    public final ConcurrentHashMap e;
+    public final qh7 b;
+    public final long c;
 
-    public ac7(kh7 kh7Var, o64 o64Var, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, byte b) {
+    public ac7(qh7 qh7Var, long j, byte b) {
         this.a = b;
-        this.b = kh7Var;
-        this.c = o64Var;
-        this.d = concurrentHashMap;
-        this.e = concurrentHashMap2;
+        this.b = qh7Var;
+        this.c = j;
     }
 
     @Override
-    public final void run() {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        ConcurrentHashMap concurrentHashMap = this.e;
-        ConcurrentHashMap concurrentHashMap2 = this.d;
-        o64 o64Var = this.c;
-        kh7 kh7Var = this.b;
+        long j = this.c;
+        qh7 qh7Var = this.b;
         switch (b) {
             case 0:
-                o64Var.b(kh7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
-                pl.e3(new pd7(kh7Var, o64Var, (byte) 1));
-                return;
-            case 1:
-                o64Var.b(kh7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
-                pl.e3(new pd7(kh7Var, o64Var, (byte) 2));
-                return;
-            default:
-                kh7 kh7Var2 = this.b;
-                ak7 messagesStorage = kh7Var2.getMessagesStorage();
-                o64 o64Var2 = this.c;
-                ArrayList arrayList = o64Var2.a;
-                ac7 ac7Var = new ac7(kh7Var2, o64Var2, this.d, this.e, (byte) 1);
-                messagesStorage.getClass();
-                if (!arrayList.isEmpty()) {
-                    messagesStorage.J(new lw6(messagesStorage, arrayList, ac7Var, (byte) 3));
+                if (tLObject instanceof TLRPC.TL_channels_channelParticipants) {
+                    qh7Var.T3(j, (TLRPC.TL_channels_channelParticipants) tLObject);
                     return;
                 }
+                return;
+            case 1:
+                if (tL_error == null) {
+                    qh7Var.Z3((TLRPC.Updates) tLObject, false);
+                }
+                if (j != 0) {
+                    qh7Var.getMessagesStorage().s1(j);
+                    return;
+                }
+                return;
+            case 2:
+                if (tL_error == null) {
+                    qh7Var.Z3((TLRPC.Updates) tLObject, false);
+                }
+                if (j != 0) {
+                    qh7Var.getMessagesStorage().s1(j);
+                    return;
+                }
+                return;
+            case 3:
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages = (TLRPC.TL_messages_affectedMessages) tLObject;
+                    qh7Var.X3(tL_messages_affectedMessages.pts, -1, tL_messages_affectedMessages.pts_count);
+                }
+                if (j != 0) {
+                    qh7Var.getMessagesStorage().s1(j);
+                    return;
+                }
+                return;
+            case 4:
+                if (j != 0) {
+                    qh7Var.getMessagesStorage().s1(j);
+                    return;
+                }
+                return;
+            case 5:
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages2 = (TLRPC.TL_messages_affectedMessages) tLObject;
+                    qh7Var.X3(tL_messages_affectedMessages2.pts, -1, tL_messages_affectedMessages2.pts_count);
+                }
+                if (j != 0) {
+                    qh7Var.getMessagesStorage().s1(j);
+                    return;
+                }
+                return;
+            case 6:
+                if (tL_error == null) {
+                    ul.e3(new hd7(qh7Var, tLObject, j));
+                    return;
+                }
+                return;
+            case 7:
+                if (j != 0) {
+                    qh7Var.getMessagesStorage().s1(j);
+                    return;
+                } else {
+                    qh7Var.getClass();
+                    return;
+                }
+            case 8:
+                if (j != 0) {
+                    qh7Var.getMessagesStorage().s1(j);
+                    return;
+                } else {
+                    qh7Var.getClass();
+                    return;
+                }
+            case 9:
+                if (j != 0) {
+                    qh7Var.getMessagesStorage().s1(j);
+                    return;
+                }
+                return;
+            case 10:
+                qh7Var.getMessagesStorage().s1(j);
+                return;
+            case 11:
+                if (tL_error == null) {
+                    qh7Var.Z3((TLRPC.Updates) tLObject, false);
+                }
+                if (j != 0) {
+                    qh7Var.getMessagesStorage().s1(j);
+                    return;
+                }
+                return;
+            case 12:
+                if (tLObject != null) {
+                    TLRPC.TL_chatOnlines tL_chatOnlines = (TLRPC.TL_chatOnlines) tLObject;
+                    qh7 qh7Var2 = this.b;
+                    gk7 messagesStorage = qh7Var2.getMessagesStorage();
+                    int i = tL_chatOnlines.onlines;
+                    ar3 ar3Var = messagesStorage.a;
+                    long j2 = this.c;
+                    ar3Var.b(new hi7(messagesStorage, i, j2, (byte) 7));
+                    ul.e3(new qu6(qh7Var2, j2, tL_chatOnlines, (byte) 7));
+                    return;
+                }
+                return;
+            case 13:
+                if (tL_error == null) {
+                    qh7Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                    ul.f3(new pc7(qh7Var, j, (byte) 19), 1000L);
+                    return;
+                }
+                return;
+            case 14:
+                if (tL_error == null) {
+                    qh7Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                    ul.f3(new pc7(qh7Var, j, (byte) 21), 1000L);
+                    return;
+                }
+                qh7Var.getClass();
+                return;
+            case 15:
+                if (j != 0) {
+                    qh7Var.getMessagesStorage().s1(j);
+                }
+                if (tLObject != null) {
+                    qh7Var.Z3((TLRPC.Updates) tLObject, false);
+                    return;
+                }
+                return;
+            case 16:
+                if (tLObject instanceof TLRPC.TL_boolTrue) {
+                    long j3 = -j;
+                    if (qh7Var.N0(j3) == null) {
+                        qh7Var.e3(0, j3, true);
+                        return;
+                    }
+                    return;
+                } else if (tL_error != null && tL_error.code == 400) {
+                    qh7Var.e3(0, -j, true);
+                    return;
+                } else {
+                    return;
+                }
+            default:
+                ul.e3(new hd7(qh7Var, j, tLObject));
                 return;
         }
     }

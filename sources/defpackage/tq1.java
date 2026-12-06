@@ -3,12 +3,12 @@ package defpackage;
 import android.app.Activity;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
-public final class tq1 extends p04 {
-    public final bw1 M1;
+public final class tq1 extends t04 {
+    public final gw1 M1;
 
-    public tq1(bw1 bw1Var, e eVar, Activity activity, hvb hvbVar, ArrayList arrayList) {
-        super(eVar, activity, hvbVar, arrayList);
-        this.M1 = bw1Var;
+    public tq1(gw1 gw1Var, e eVar, Activity activity, nvb nvbVar, ArrayList arrayList) {
+        super(eVar, activity, nvbVar, arrayList);
+        this.M1 = gw1Var;
     }
 
     @Override

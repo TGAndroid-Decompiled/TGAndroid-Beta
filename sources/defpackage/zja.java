@@ -1,96 +1,44 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.Toast;
-import org.telegram.ui.PhotoViewer;
-public final class zja implements View.OnClickListener {
-    public final byte a;
-    public final fla b;
+import android.graphics.RectF;
+public final class zja {
+    public final y11 a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public boolean l;
 
-    public zja(fla flaVar, byte b) {
-        this.a = b;
-        this.b = flaVar;
+    public zja(y11 y11Var) {
+        this.a = y11Var;
     }
 
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        fla flaVar = this.b;
-        switch (b) {
-            case 0:
-                flaVar.K0(true);
-                return;
-            case 1:
-                di2 di2Var = flaVar.V1;
-                di2Var.a(!di2Var.a.q, true);
-                flaVar.Q0();
-                return;
-            case 2:
-                n8 n8Var = flaVar.A2;
-                if (n8Var != null && n8Var.isShowing()) {
-                    flaVar.A2.d(true);
-                }
-                flaVar.K0(false);
-                return;
-            case 3:
-                n8 n8Var2 = flaVar.A2;
-                if (n8Var2 != null && n8Var2.isShowing()) {
-                    flaVar.A2.d(true);
-                }
-                flaVar.K0(true);
-                return;
-            case 4:
-                String[] strArr = flaVar.f2;
-                if (flaVar.L1.m() == 0) {
-                    if (flaVar.e2 || strArr[0] != null) {
-                        flaVar.dismiss();
-                        PhotoViewer.r0().B(true, false);
-                        if (strArr[0] == null && flaVar.c2) {
-                            flaVar.d2 = true;
-                            Toast.makeText(flaVar.getContext(), ag6.M0(2131748522, null), 0).show();
-                            return;
-                        }
-                        flaVar.getContext();
-                        flaVar.A0();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 5:
-                String[] strArr2 = flaVar.f2;
-                if (flaVar.L1.m() == 0) {
-                    if (flaVar.e2 || strArr2[0] != null) {
-                        flaVar.dismiss();
-                        if (strArr2[0] == null && flaVar.c2) {
-                            flaVar.d2 = true;
-                            Toast.makeText(flaVar.getContext(), ag6.M0(2131748522, null), 0).show();
-                            return;
-                        }
-                        flaVar.getContext();
-                        flaVar.A0();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                String[] strArr3 = flaVar.f2;
-                if (flaVar.L1.m() == 0) {
-                    if (flaVar.e2 || strArr3[0] != null) {
-                        flaVar.dismiss();
-                        if (strArr3[0] == null && flaVar.c2) {
-                            flaVar.d2 = true;
-                            Toast.makeText(flaVar.getContext(), ag6.M0(2131748522, null), 0).show();
-                            return;
-                        }
-                        flaVar.getContext();
-                        flaVar.A0();
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void a(RectF rectF) {
+        y11 y11Var = this.a;
+        if (y11Var.n() == 4) {
+            float f = this.b;
+            float f2 = this.k;
+            float f3 = this.c;
+            rectF.set(f - f2, f3 - f2, f + f2, f3 + f2);
+            rectF.union(this.d, this.e);
+            rectF.union(this.i, this.j);
+        } else {
+            float max = Math.max(Math.abs(this.d), Math.abs(this.e));
+            float f4 = this.b;
+            float f5 = max * 1.42f;
+            float f6 = this.c;
+            rectF.set(f4 - f5, f6 - f5, f4 + f5, f6 + f5);
+            if (y11Var.n() == 3) {
+                rectF.union(this.i, this.j);
+            }
         }
+        float f7 = (-this.f) - 3.0f;
+        rectF.inset(f7, f7);
     }
 }

@@ -1,55 +1,52 @@
 package defpackage;
 
-import java.util.Map;
-import java.util.concurrent.atomic.AtomicMarkableReference;
-import java.util.concurrent.atomic.AtomicReference;
-public final class pub implements Runnable {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.TextView;
+public abstract class pub extends TextView {
+    public boolean a;
+    public final zm b;
+    public final xj2 c;
 
-    public pub(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public pub(Context context) {
+        super(context);
+        this.a = false;
+        this.b = new zm(320L, this, n63.h);
+        this.c = new xj2(-1);
     }
 
-    private final void a() {
-        boolean z;
-        String str;
-        os2 os2Var = (os2) this.b;
-        synchronized (((AtomicMarkableReference) os2Var.h)) {
-            z = false;
-            if (((AtomicMarkableReference) os2Var.h).isMarked()) {
-                str = (String) ((AtomicMarkableReference) os2Var.h).getReference();
-                ((AtomicMarkableReference) os2Var.h).set(str, false);
-                z = true;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.b.d(this.a);
+        if (d < 1.0f) {
+            if (d <= 0.0f) {
+                canvas.save();
+                canvas2 = canvas;
             } else {
-                str = null;
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
             }
+            canvas2.translate(0.0f, ul.M(6.0f) * d);
+            super.onDraw(canvas2);
+            canvas2.restore();
+        } else {
+            canvas2 = canvas;
         }
-        if (z) {
-            ((hk7) os2Var.a).i((String) os2Var.c, str);
-        }
-    }
-
-    private final void b() {
-        bl4 bl4Var = (bl4) this.b;
-        Map map = null;
-        ((AtomicReference) bl4Var.c).set(null);
-        synchronized (bl4Var) {
-            if (((AtomicMarkableReference) bl4Var.b).isMarked()) {
-                map = ((b26) ((AtomicMarkableReference) bl4Var.b).getReference()).a();
-                AtomicMarkableReference atomicMarkableReference = (AtomicMarkableReference) bl4Var.b;
-                atomicMarkableReference.set((b26) atomicMarkableReference.getReference(), false);
-            }
-        }
-        if (map != null) {
-            os2 os2Var = (os2) bl4Var.d;
-            ((hk7) os2Var.a).h((String) os2Var.c, map, bl4Var.a);
+        if (d > 0.0f) {
+            int height = getHeight() / 2;
+            int width = (getWidth() / 2) - ((int) ((1.0f - d) * ul.M(6.0f)));
+            xj2 xj2Var = this.c;
+            xj2Var.setAlpha((int) (d * 255.0f));
+            xj2Var.setBounds(width - (xj2Var.getIntrinsicWidth() / 2), height - (xj2Var.getIntrinsicWidth() / 2), (xj2Var.getIntrinsicWidth() / 2) + width, (xj2Var.getIntrinsicHeight() / 2) + height);
+            xj2Var.draw(canvas2);
+            invalidate();
         }
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pub.run():void");
+    public void setTextColor(int i) {
+        super.setTextColor(i);
+        this.c.b(i);
     }
 }

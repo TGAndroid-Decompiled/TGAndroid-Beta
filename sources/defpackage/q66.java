@@ -1,70 +1,99 @@
 package defpackage;
 
-import java.util.logging.Logger;
+import android.view.View;
+import android.view.Window;
+import java.lang.ref.WeakReference;
+import org.telegram.ui.LaunchActivity;
 public final class q66 {
-    public final Object a;
-    public final Object b;
-    public volatile Object c;
+    public final byte a = 0;
+    public boolean b;
+    public boolean c;
+    public final Object d;
 
-    public q66(Class cls, byte b) {
-        switch (b) {
-            case 3:
-                this.b = new Object();
-                this.a = cls.getName();
+    public q66(LaunchActivity launchActivity, boolean z) {
+        this.d = new WeakReference(launchActivity);
+    }
+
+    public final void a() {
+        switch (this.a) {
+            case 0:
+                b(false);
+                this.c = true;
                 return;
             default:
-                this.b = new Object();
-                this.a = cls.getName();
+                b(false);
+                this.c = true;
                 return;
         }
     }
 
-    public final Logger a() {
-        Logger logger = (Logger) this.c;
-        if (logger != null) {
-            return logger;
-        }
-        synchronized (this.b) {
-            Logger logger2 = (Logger) this.c;
-            if (logger2 != null) {
-                return logger2;
-            }
-            Logger logger3 = Logger.getLogger((String) this.a);
-            this.c = logger3;
-            return logger3;
+    public final void b(boolean z) {
+        int i;
+        byte b = this.a;
+        int i2 = 8;
+        Object obj = this.d;
+        int i3 = 1;
+        boolean z2 = true;
+        switch (b) {
+            case 0:
+                if (this.b != z && !this.c) {
+                    this.b = z;
+                    LaunchActivity launchActivity = (LaunchActivity) ((WeakReference) obj).get();
+                    if (launchActivity != null) {
+                        String str = LaunchActivity.C1;
+                        int i4 = launchActivity.B1;
+                        if (!z) {
+                            i3 = -1;
+                        }
+                        int i5 = i4 + i3;
+                        launchActivity.B1 = i5;
+                        p66 p66Var = launchActivity.v0;
+                        if (p66Var != null) {
+                            if (i5 <= 0) {
+                                i2 = 0;
+                            }
+                            p66Var.setVisibility(i2);
+                        }
+                        launchActivity.getWindow();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                if (this.b != z && !this.c) {
+                    this.b = z;
+                    zkc zkcVar = (zkc) obj;
+                    if (z) {
+                        i = zkcVar.b + 1;
+                        zkcVar.b = i;
+                    } else {
+                        i = zkcVar.b - 1;
+                        zkcVar.b = i;
+                    }
+                    if (i <= 0) {
+                        z2 = false;
+                    }
+                    if (zkcVar.a != z2) {
+                        zkcVar.a = z2;
+                        Window window = (Window) ((WeakReference) ((a1c) zkcVar.c).b).get();
+                        if (window != null) {
+                            View decorView = window.getDecorView();
+                            if (!z2) {
+                                i2 = 0;
+                            }
+                            decorView.setVisibility(i2);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
     }
 
-    public final synchronized int[] b() {
-        if (((int[]) this.c) == null) {
-            this.c = ((ot8) this.a).b(this);
-        }
-        return (int[]) this.c;
-    }
-
-    public final Logger c() {
-        Logger logger = (Logger) this.c;
-        if (logger != null) {
-            return logger;
-        }
-        synchronized (((sa1) this.b)) {
-            Logger logger2 = (Logger) this.c;
-            if (logger2 != null) {
-                return logger2;
-            }
-            Logger logger3 = Logger.getLogger((String) this.a);
-            this.c = logger3;
-            return logger3;
-        }
-    }
-
-    public q66(String str, e59 e59Var, vu4 vu4Var, rz2 rz2Var) {
-        this.a = str;
-        this.b = new Object();
-    }
-
-    public q66(int[] iArr, ot8 ot8Var) {
-        this.b = iArr;
-        this.a = ot8Var;
+    public q66(zkc zkcVar) {
+        this.d = zkcVar;
     }
 }

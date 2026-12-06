@@ -1,31 +1,19 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class sd6 extends qfc {
-    public static final int b = 0;
+import java.util.Comparator;
+public final class sd6 implements Comparator {
+    public final byte a;
 
-    static {
-        qfc.h(new qfc());
+    public sd6(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
-        ((td6) view).set((yd6) rfcVar.H);
+    public final int compare(java.lang.Object r8, java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sd6.compare(java.lang.Object, java.lang.Object):int");
     }
 
-    @Override
-    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
-        td6 td6Var = new td6(i, context, false);
-        td6Var.setLayoutParams(new ge9(-2, -2));
-        return td6Var;
-    }
-
-    @Override
-    public final boolean e(rfc rfcVar, rfc rfcVar2) {
-        if (rfcVar.H == rfcVar2.H) {
-            return true;
-        }
-        return false;
+    public sd6(qh7 qh7Var, byte b) {
+        this.a = b;
     }
 }

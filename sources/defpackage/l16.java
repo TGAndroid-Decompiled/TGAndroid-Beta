@@ -1,12 +1,13 @@
 package defpackage;
-public interface l16 extends j16, kv4 {
-    boolean isExternal();
 
-    boolean isInfix();
+import java.util.regex.Pattern;
+public abstract class l16 {
+    static {
+        Pattern.compile("\\\\.");
+        Pattern.compile("[\\\\\"/\b\f\n\r\t]");
+    }
 
-    boolean isInline();
-
-    boolean isOperator();
-
-    boolean isSuspend();
+    public static boolean a(java.lang.Object r4, java.lang.Object r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.l16.a(java.lang.Object, java.lang.Object):boolean");
+    }
 }

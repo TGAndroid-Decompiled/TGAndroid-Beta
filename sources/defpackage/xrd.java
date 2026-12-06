@@ -1,4 +1,79 @@
 package defpackage;
-public abstract class xrd {
-    public static final ab4[] a = {new ab4("app_client", 4), new ab4("carrier_auth", 1), new ab4("wear3_oem_companion", 1), new ab4("wear_consent", 2), new ab4("wear_consent_recordoptin", 1), new ab4("wear_consent_supervised", 1), new ab4("wear_fast_pair_account_key_sync", 1), new ab4("wear_get_related_configs", 1), new ab4("wear_get_node_id", 1), new ab4("wear_retry_connection", 1), new ab4("wear_set_cloud_sync_setting_by_node", 1), new ab4("wear_update_config", 1), new ab4("wear_update_connection_retry_strategy", 1), new ab4("wearable_services", 1)};
+
+import java.util.ListIterator;
+public final class xrd extends rhc implements ListIterator {
+    public final int b;
+    public int c;
+    public final jsd d;
+
+    public xrd(jsd jsdVar, int i) {
+        super((byte) 9);
+        int size = jsdVar.size();
+        pdf.b(i, size);
+        this.b = size;
+        this.c = i;
+        this.d = jsdVar;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        ka5.n();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        ka5.n();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
+    }
 }

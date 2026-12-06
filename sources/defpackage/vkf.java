@@ -1,18 +1,22 @@
 package defpackage;
-public final class vkf extends rrf {
+public final class vkf extends xrf {
     private static final vkf zzb;
     private int zzd;
-    private int zze;
-    private int zzf;
+    private fsf zze = ttf.d;
+    private boolean zzf;
+    private boolean zzg;
+    private long zzh;
+    private long zzi;
+    private long zzj;
 
     static {
-        ?? rrfVar = new rrf();
-        zzb = rrfVar;
-        rrf.e(vkf.class, rrfVar);
+        vkf vkfVar = new vkf();
+        zzb = vkfVar;
+        xrf.e(vkf.class, vkfVar);
     }
 
     @Override
-    public final Object h(int i, rrf rrfVar) {
+    public final Object h(int i, xrf xrfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -23,11 +27,11 @@ public final class vkf extends rrf {
                         }
                         return zzb;
                     }
-                    return new qrf(zzb);
+                    return new wrf(zzb);
                 }
-                return new rrf();
+                return new vkf();
             }
-            return new otf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", yrf.s, "zzf"});
+            return new utf(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0001\u0000\u0001\u001b\u0002ဇ\u0000\u0003ဇ\u0001\u0004ဂ\u0002\u0005ဂ\u0003\u0006ဂ\u0004", new Object[]{"zzd", "zze", yjf.class, "zzf", "zzg", "zzh", "zzi", "zzj"});
         }
         return (byte) 1;
     }

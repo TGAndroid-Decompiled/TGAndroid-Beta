@@ -1,18 +1,10 @@
 package defpackage;
-
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Parcelable;
 public abstract class f3e {
-    public static Object a(Bundle bundle) {
-        if (Build.VERSION.SDK_INT >= 34) {
-            return t4.g(bundle);
+    public static final s16 a(s16 s16Var) {
+        s16Var.getClass();
+        if (s16Var.d().c()) {
+            return s16Var;
         }
-        Parcelable parcelable = bundle.getParcelable("RESULT_DATA");
-        if (Intent.class.isInstance(parcelable)) {
-            return parcelable;
-        }
-        return null;
+        return new qw7(s16Var);
     }
 }

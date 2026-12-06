@@ -1,31 +1,48 @@
 package defpackage;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class my4 implements s7b {
-    public final jkc a;
-    public final TaskCompletionSource b;
+import j$.util.Objects;
+import java.util.Arrays;
+public final class my4 extends gq5 {
+    public final String b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
 
-    public my4(jkc jkcVar, TaskCompletionSource taskCompletionSource) {
-        this.a = jkcVar;
-        this.b = taskCompletionSource;
+    public my4(String str, byte[] bArr, String str2, String str3) {
+        super("GEOB");
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+        this.e = bArr;
     }
 
-    @Override
-    public final boolean a(Exception exc) {
-        this.b.trySetException(exc);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && my4.class == obj.getClass()) {
+                my4 my4Var = (my4) obj;
+                if (Objects.equals(this.b, my4Var.b) && this.c.equals(my4Var.c) && this.d.equals(my4Var.d) && Arrays.equals(this.e, my4Var.e)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
         return true;
     }
 
-    @Override
-    public final boolean b(gb0 gb0Var) {
-        if (gb0Var.b == 4 && !this.a.a(gb0Var)) {
-            String str = gb0Var.c;
-            if (str != null) {
-                this.b.setResult(new xa0(gb0Var.e, gb0Var.f, str));
-                return true;
-            }
-            b8d.i("Null token");
+    public final int hashCode() {
+        int i;
+        String str = this.b;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
         }
-        return false;
+        return Arrays.hashCode(this.e) + gu2.i(gu2.i((527 + i) * 31, 31, this.c), 31, this.d);
+    }
+
+    @Override
+    public final String toString() {
+        return this.a + ": mimeType=" + this.b + ", filename=" + this.c + ", description=" + this.d;
     }
 }

@@ -1,26 +1,44 @@
 package defpackage;
-public final class ip2 implements Runnable {
+public final class ip2 implements ak7 {
     public final byte a;
-    public final op2 b;
+    public final wd b;
     public final long c;
+    public final boolean d;
+    public final ut7 e;
 
-    public ip2(op2 op2Var, long j, byte b) {
+    public ip2(ut7 ut7Var, wd wdVar, long j, boolean z, byte b) {
         this.a = b;
-        this.b = op2Var;
+        this.e = ut7Var;
+        this.b = wdVar;
         this.c = j;
+        this.d = z;
     }
 
     @Override
-    public final void run() {
+    public final void run(long j) {
         byte b = this.a;
-        long j = this.c;
-        op2 op2Var = this.b;
+        boolean z = this.d;
+        long j2 = this.c;
+        wd wdVar = this.b;
+        ut7 ut7Var = this.e;
         switch (b) {
             case 0:
-                op2Var.a0(j);
+                lp2 lp2Var = (lp2) ut7Var;
+                wdVar.dismiss();
+                if (j != 0) {
+                    lp2Var.b = -j;
+                    lp2Var.c = lp2Var.getMessagesController().M0(Long.valueOf(j));
+                    lp2Var.a0(j2, z);
+                    return;
+                }
                 return;
             default:
-                op2Var.presentFragment(bw1.ga(j));
+                sq2 sq2Var = (sq2) ut7Var;
+                wdVar.dismiss();
+                if (j != 0) {
+                    sq2Var.A0(qh7.s1(sq2Var.a).M0(Long.valueOf(j)), j2, z);
+                    return;
+                }
                 return;
         }
     }

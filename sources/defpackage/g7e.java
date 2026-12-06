@@ -1,17 +1,9 @@
 package defpackage;
-public final class g7e implements gx7 {
-    public static final g7e a = new Object();
-
-    static {
-        wub.z(wub.o(fkd.class, new cjd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
+public abstract class g7e {
+    public static final Object a(Object obj) {
+        if (obj instanceof tr2) {
+            return i6f.a(((tr2) obj).a);
         }
-        throw new ClassCastException();
+        return obj;
     }
 }

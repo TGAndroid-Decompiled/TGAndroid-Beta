@@ -1,57 +1,19 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public final class dub extends MetricAffectingSpan {
-    public final int a;
-    public final cub b;
+import android.graphics.Rect;
+import android.text.Layout;
+public interface dub {
+    Layout a();
 
-    public dub(cub cubVar, int i) {
-        this.b = cubVar;
-        if (i > 0) {
-            this.a = i;
-        }
-    }
+    Rect c();
 
-    public final void a(TextPaint textPaint) {
-        cub cubVar = this.b;
-        if (q1e.a(cubVar.a, 49152)) {
-            float textSize = textPaint.getTextSize();
-            textPaint.setTextSize(0.75f * textSize);
-            if (q1e.a(cubVar.a, 32768)) {
-                textPaint.baselineShift -= (int) (textSize * 0.35f);
-            } else if (q1e.a(cubVar.a, 16384)) {
-                textPaint.baselineShift += (int) (textSize * 0.12f);
-            }
-        }
-    }
+    CharSequence getPrefix();
 
-    public final boolean b() {
-        if ((this.b.a & 256) > 0) {
-            return true;
-        }
-        return false;
-    }
+    int getRow();
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        int i = this.a;
-        if (i != 0) {
-            textPaint.setTextSize(i);
-        }
-        a(textPaint);
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        this.b.a(textPaint);
-    }
+    CharSequence getText();
 
-    @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        int i = this.a;
-        if (i != 0) {
-            textPaint.setTextSize(i);
-        }
-        a(textPaint);
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        this.b.a(textPaint);
-    }
+    int getX();
+
+    int getY();
 }

@@ -1,31 +1,87 @@
 package defpackage;
-public final class ok1 extends pk1 {
-    public final Throwable a;
 
-    public ok1(Throwable th) {
-        this.a = th;
-    }
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
+public final class ok1 extends FrameLayout {
+    public final nvb a;
+    public final tm b;
+    public final TextView c;
+    public final TextView d;
+    public final DecimalFormat e;
+    public boolean f;
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof ok1) {
-            if (yv5.a(this.a, ((ok1) obj).a)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        Throwable th = this.a;
-        if (th != null) {
-            return th.hashCode();
-        }
-        return 0;
+    public ok1(Context context, nvb nvbVar) {
+        super(context);
+        this.a = nvbVar;
+        LinearLayout j = to9.j(context, 1);
+        addView(j, n0f.d(-1, -2.0f, 119, 17.0f, 9.0f, 130.0f, 9.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 16.0f);
+        qwb.X(textView, svb.G6, nvbVar);
+        j.addView(textView, n0f.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 13.0f);
+        qwb.X(textView2, svb.y6, nvbVar);
+        j.addView(textView2, n0f.k(0.0f, 4.0f, 0.0f, 0.0f, -1, -2));
+        tm tmVar = new tm(context);
+        this.b = tmVar;
+        tmVar.setTypeface(ul.o());
+        tmVar.setTextSize(1, 13.0f);
+        addView(tmVar, n0f.d(-2, -2.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
+        DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
+        decimalFormatSymbols.setDecimalSeparator('.');
+        DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
+        this.e = decimalFormat;
+        decimalFormat.setMinimumFractionDigits(2);
+        decimalFormat.setMaximumFractionDigits(12);
+        decimalFormat.setGroupingUsed(false);
     }
 
     @Override
-    public final String toString() {
-        return "Closed(" + this.a + ')';
+    public final void onDraw(Canvas canvas) {
+        Paint paint;
+        float M;
+        int i;
+        super.onDraw(canvas);
+        if (this.f) {
+            nvb nvbVar = this.a;
+            if (nvbVar != null) {
+                paint = nvbVar.e("paintDivider");
+            } else {
+                paint = svb.j0;
+            }
+            Paint paint2 = paint;
+            if (paint2 != null) {
+                if (fg6.a0) {
+                    M = 0.0f;
+                } else {
+                    M = ul.M(17.0f);
+                }
+                float f = M;
+                float measuredHeight = getMeasuredHeight() - 1;
+                int measuredWidth = getMeasuredWidth();
+                if (fg6.a0) {
+                    i = ul.M(17.0f);
+                } else {
+                    i = 0;
+                }
+                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, paint2);
+            }
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
     }
 }

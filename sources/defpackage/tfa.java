@@ -1,19 +1,24 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class tfa implements View.OnLongClickListener {
-    public final TLRPC.TL_authorization a;
-    public final zfa b;
+import java.util.List;
+public interface tfa {
+    String a();
 
-    public tfa(zfa zfaVar, TLRPC.TL_authorization tL_authorization) {
-        this.b = zfaVar;
-        this.a = tL_authorization;
-    }
+    boolean c();
 
-    @Override
-    public final boolean onLongClick(View view) {
-        this.b.y0(this.a.country);
-        return true;
-    }
+    int d(String str);
+
+    g7f e();
+
+    int f();
+
+    String g(int i);
+
+    List getAnnotations();
+
+    List h(int i);
+
+    tfa i(int i);
+
+    boolean isInline();
 }

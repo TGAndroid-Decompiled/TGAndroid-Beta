@@ -1,33 +1,18 @@
 package defpackage;
-public final class pt5 extends rs5 {
-    public final at5 c;
+public final class pt5 implements qt5 {
+    public final ft7 a;
 
-    public pt5(at5 at5Var) {
-        this.c = at5Var;
+    public pt5(ft7 ft7Var) {
+        this.a = ft7Var;
     }
 
     @Override
-    public final Object get(int i) {
-        at5 at5Var = this.c;
-        switch (at5Var.d) {
-            case 0:
-                dx7 dx7Var = ((eg9) at5Var.e).e;
-                q4f.j(i, dx7Var.c);
-                return new cx7(dx7Var, i);
-            default:
-                dx7 dx7Var2 = ((eg9) at5Var.e).e;
-                q4f.j(i, dx7Var2.c);
-                return dx7Var2.a[i];
-        }
+    public final ft7 b() {
+        return this.a;
     }
 
     @Override
-    public final boolean m() {
-        return this.c.m();
-    }
-
-    @Override
-    public final int size() {
-        return this.c.size();
+    public final boolean isActive() {
+        return false;
     }
 }

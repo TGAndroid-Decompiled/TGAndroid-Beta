@@ -1,67 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import java.io.File;
-import java.util.List;
+import java.util.Map;
 public abstract class jaf {
-    public static ir4 e(ir4[] ir4VarArr, int i) {
-        int i2;
-        boolean z;
-        int i3;
-        if ((i & 1) == 0) {
-            i2 = 400;
-        } else {
-            i2 = 700;
-        }
-        if ((i & 2) != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        ir4 ir4Var = null;
-        int i4 = Integer.MAX_VALUE;
-        for (ir4 ir4Var2 : ir4VarArr) {
-            int abs = Math.abs(ir4Var2.c - i2) << 1;
-            if (ir4Var2.d == z) {
-                i3 = 0;
-            } else {
-                i3 = 1;
+    public static kec a(kec kecVar, String[] strArr, Map map) {
+        int i = 0;
+        if (kecVar == null) {
+            if (strArr == null) {
+                return null;
             }
-            int i5 = abs + i3;
-            if (ir4Var == null || i4 > i5) {
-                ir4Var = ir4Var2;
-                i4 = i5;
+            if (strArr.length == 1) {
+                return (kec) map.get(strArr[0]);
+            }
+            if (strArr.length > 1) {
+                kec kecVar2 = new kec();
+                int length = strArr.length;
+                while (i < length) {
+                    kecVar2.a((kec) map.get(strArr[i]));
+                    i++;
+                }
+                return kecVar2;
+            }
+        } else if (strArr != null) {
+            if (strArr.length == 1) {
+                kecVar.a((kec) map.get(strArr[0]));
+                return kecVar;
+            } else if (strArr.length > 1) {
+                int length2 = strArr.length;
+                while (i < length2) {
+                    kecVar.a((kec) map.get(strArr[i]));
+                    i++;
+                }
             }
         }
-        return ir4Var;
-    }
-
-    public abstract Typeface a(Context context, er4 er4Var, Resources resources, int i);
-
-    public abstract Typeface b(Context context, ir4[] ir4VarArr, int i);
-
-    public Typeface c(Context context, List list, int i) {
-        throw new IllegalStateException("createFromFontInfoWithFallback must only be called on API 29+");
-    }
-
-    public Typeface d(Context context, Resources resources, int i, String str, int i2) {
-        File c = kaf.c(context);
-        Typeface typeface = null;
-        if (c == null) {
-            return null;
-        }
-        try {
-            if (kaf.a(c, resources, i)) {
-                typeface = Typeface.createFromFile(c.getPath());
-            }
-        } catch (RuntimeException unused) {
-        } catch (Throwable th) {
-            c.delete();
-            throw th;
-        }
-        c.delete();
-        return typeface;
+        return kecVar;
     }
 }

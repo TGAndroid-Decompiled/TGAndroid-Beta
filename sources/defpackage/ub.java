@@ -1,36 +1,13 @@
 package defpackage;
+public final class ub implements nkc {
+    public final byte a;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class ub extends b61 {
-    public final byte m0;
-
-    public ub(Context context, boolean z, hvb hvbVar, byte b) {
-        super(hvbVar, context, z);
-        this.m0 = b;
+    public ub(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.m0) {
-            case 1:
-                if (!this.e0) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                return super.dispatchTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final boolean j() {
-        switch (this.m0) {
-            case 0:
-            case 3:
-                return false;
-            default:
-                return super.j();
-        }
+    public final java.lang.Object a(java.lang.Object r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ub.a(java.lang.Object):java.lang.Object");
     }
 }

@@ -1,14 +1,6 @@
 package defpackage;
-public final class eve {
-    public final z5f a;
-    public final gue b;
-    public final ste c;
-    public final f1f d;
-
-    public eve(ofa ofaVar) {
-        this.a = (z5f) ofaVar.a;
-        this.b = (gue) ofaVar.b;
-        this.c = (ste) ofaVar.c;
-        this.d = (f1f) ofaVar.d;
+public abstract class eve {
+    public static final java.lang.Object a(defpackage.czb r4, defpackage.ba3 r5, java.lang.Throwable r6, defpackage.bz2 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.eve.a(czb, ba3, java.lang.Throwable, bz2):java.lang.Object");
     }
 }

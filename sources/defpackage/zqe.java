@@ -1,55 +1,105 @@
 package defpackage;
 
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
-public final class zqe extends pse {
-    public final boolean a;
+import java.util.Iterator;
+public final class zqe extends use {
+    public final syd a;
+    public final int b;
 
-    public zqe(boolean z) {
-        this.a = z;
+    public zqe(syd sydVar) {
+        sydVar.getClass();
+        this.a = sydVar;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            syd sydVar2 = this.a;
+            if (i >= sydVar2.s) {
+                break;
+            }
+            int a = ((use) sydVar2.get(i)).a();
+            if (i2 < a) {
+                i2 = a;
+            }
+            i++;
+        }
+        int i3 = i2 + 1;
+        this.b = i3;
+        if (i3 <= 8) {
+            return;
+        }
+        throw new IOException("Exceeded cutoff limit for max depth of cbor value");
+    }
+
+    @Override
+    public final int a() {
+        return this.b;
     }
 
     @Override
     public final int compareTo(Object obj) {
-        int i;
-        pse pseVar = (pse) obj;
-        int zza = pseVar.zza();
-        int c = pse.c((byte) -32);
+        syd sydVar = this.a;
+        int i = sydVar.s;
+        use useVar = (use) obj;
+        int zza = useVar.zza();
+        int c = use.c(Byte.MIN_VALUE);
         if (c != zza) {
-            return c - pseVar.zza();
+            return c - useVar.zza();
         }
-        zqe zqeVar = (zqe) pseVar;
-        int i2 = 21;
-        if (true != this.a) {
-            i = 20;
-        } else {
-            i = 21;
+        syd sydVar2 = ((zqe) useVar).a;
+        int i2 = sydVar2.s;
+        if (i != i2) {
+            return i - i2;
         }
-        if (true != zqeVar.a) {
-            i2 = 20;
+        for (int i3 = 0; i3 < i; i3++) {
+            int compareTo = ((use) sydVar.get(i3)).compareTo((use) sydVar2.get(i3));
+            if (compareTo != 0) {
+                return compareTo;
+            }
         }
-        return i - i2;
+        return 0;
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (obj != null && zqe.class == obj.getClass() && this.a == ((zqe) obj).a) {
-            return true;
+        if (obj == null || zqe.class != obj.getClass()) {
+            return false;
         }
-        return false;
+        return this.a.equals(((zqe) obj).a);
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(pse.c((byte) -32)), Boolean.valueOf(this.a)});
+        return Arrays.hashCode(new Object[]{Integer.valueOf(use.c(Byte.MIN_VALUE)), this.a});
     }
 
     public final String toString() {
-        return Boolean.toString(this.a);
-    }
-
-    @Override
-    public final int zza() {
-        return pse.c((byte) -32);
+        syd sydVar = this.a;
+        if (sydVar.isEmpty()) {
+            return "[]";
+        }
+        ArrayList arrayList = new ArrayList();
+        int i = sydVar.s;
+        for (int i2 = 0; i2 < i; i2++) {
+            arrayList.add(((use) sydVar.get(i2)).toString().replace("\n", "\n  "));
+        }
+        StringBuilder sb = new StringBuilder("[\n  ");
+        Iterator it = arrayList.iterator();
+        try {
+            if (it.hasNext()) {
+                sb.append(npd.a(it.next()));
+                while (it.hasNext()) {
+                    sb.append((CharSequence) ",\n  ");
+                    sb.append(npd.a(it.next()));
+                }
+            }
+            sb.append("\n]");
+            return sb.toString();
+        } catch (IOException e) {
+            s37.b(e);
+            return null;
+        }
     }
 }

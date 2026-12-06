@@ -1,36 +1,61 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import org.telegram.tgnet.tl.TL_stories;
-public final class un6 extends bf0 {
-    public final hvb H;
-    public final wn6 I;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+public final class un6 extends ReplacementSpan {
+    public final String a;
+    public final boolean b;
+    public final TextPaint c;
+    public final Paint d;
+    public final float e;
+    public final wn6 f;
 
-    public un6(wn6 wn6Var, Context context, hvb hvbVar) {
-        super(context);
-        this.I = wn6Var;
-        this.H = hvbVar;
+    public un6(wn6 wn6Var, int i, boolean z) {
+        this.f = wn6Var;
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        this.d = new Paint(1);
+        String valueOf = String.valueOf(i);
+        this.a = valueOf;
+        this.b = z;
+        textPaint.setTextSize(ul.O(11.0f));
+        textPaint.setTypeface(ul.o());
+        this.e = Math.max(ul.M(7.333f), textPaint.measureText(valueOf)) + ul.M(10.0f);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int M;
-        wn6 wn6Var = this.I;
-        aeb aebVar = wn6Var.O;
-        if (wn6Var.r != null) {
-            float M2 = pl.M(1.0f);
-            aebVar.F.set(M2, M2, getMeasuredWidth() - M, getMeasuredHeight() - M);
-            aebVar.a = false;
-            aebVar.b = false;
-            aebVar.v = true;
-            aebVar.o = false;
-            aebVar.J = this.H;
-            TL_stories.StoryItem storyItem = wn6Var.r;
-            aebVar.d = storyItem;
-            deb.h(storyItem.dialogId, canvas, this.a, aebVar);
-            return;
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int i6;
+        float M = f + ul.M(5.0f);
+        float M2 = ((i3 + i5) / 2.0f) + ul.M(1.0f);
+        float M3 = ul.M(17.333f) / 2.0f;
+        if (this.b) {
+            i6 = svb.Di;
+        } else {
+            i6 = svb.U9;
         }
-        super.onDraw(canvas);
+        wn6 wn6Var = this.f;
+        int themedColor = wn6Var.getThemedColor(i6);
+        Paint paint2 = this.d;
+        paint2.setColor(themedColor);
+        int themedColor2 = wn6Var.getThemedColor(svb.s8);
+        TextPaint textPaint = this.c;
+        textPaint.setColor(themedColor2);
+        RectF rectF = ul.P;
+        float f2 = this.e;
+        rectF.set(M, M2 - M3, M + f2, M2 + M3);
+        canvas.drawRoundRect(rectF, M3, M3, paint2);
+        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
+        float A = gu2.A(fontMetrics.ascent, fontMetrics.descent, 2.0f, M2);
+        String str = this.a;
+        canvas.drawText(str, ((f2 - textPaint.measureText(str)) / 2.0f) + M, A, textPaint);
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) Math.ceil(ul.M(5.0f) + this.e);
     }
 }

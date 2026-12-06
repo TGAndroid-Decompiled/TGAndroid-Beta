@@ -1,52 +1,70 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-public final class mb9 extends lb9 {
-    public final ob9 g0;
+public final class mb9 extends FrameLayout {
+    public final hm a;
+    public final nb9 b;
 
-    public mb9(ob9 ob9Var, lb9 lb9Var, TLRPC.ReactionCount reactionCount, boolean z) {
-        super(lb9Var, ob9Var.l, ob9Var.w, reactionCount, z, ob9Var.y);
-        this.g0 = ob9Var;
+    public mb9(nb9 nb9Var, Context context) {
+        super(context);
+        this.b = nb9Var;
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 16.0f);
+        qwb.X(textView, svb.G6, nb9Var.getResourceProvider());
+        textView.setText(fg6.M0(2131751308, null));
+        addView(textView, n0f.d(-1, -2.0f, 23, 20.0f, 0.0f, 48.0f, 0.0f));
+        this.a = new hm(ul.M(24.0f), this);
     }
 
-    @Override
-    public final float j() {
-        return this.g0.a;
-    }
-
-    @Override
-    public final ImageReceiver k() {
-        return (ImageReceiver) this.g0.E.get(this.r);
-    }
-
-    @Override
-    public final boolean l() {
-        return this.g0.x.P3();
-    }
-
-    @Override
-    public final boolean m() {
-        ob9 ob9Var = this.g0;
-        int f1 = ob9Var.x.f1();
-        long d1 = ob9Var.x.d1();
-        jb9 jb9Var = jb9.B;
-        if (jb9Var != null) {
-            int i = jb9Var.a;
-            if (i == 2 || i == 0) {
-                long j = jb9Var.o;
-                if (((j != 0 && d1 == j) || f1 == jb9Var.n) && jb9Var.p.equals(this.r)) {
-                    return true;
-                }
-                return false;
+    public final void a(boolean z) {
+        nb9 nb9Var = this.b;
+        String S = yw6.d0(nb9.c0(nb9Var)).S();
+        hm hmVar = this.a;
+        if (S != null && S.startsWith("animated_")) {
+            try {
+                hmVar.j(Long.parseLong(S.substring(9)), z);
+                return;
+            } catch (Exception unused) {
             }
-            return false;
         }
-        return false;
+        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) yw6.d0(nb9.d0(nb9Var)).r.get(S);
+        if (tL_availableReaction != null) {
+            hmVar.i(tL_availableReaction.static_icon, z);
+        }
+    }
+
+    public final void b() {
+        int width = getWidth();
+        hm hmVar = this.a;
+        hmVar.setBounds((width - hmVar.s) - ul.M(21.0f), (getHeight() - hmVar.s) / 2, getWidth() - ul.M(21.0f), (getHeight() + hmVar.s) / 2);
     }
 
     @Override
-    public final void n() {
-        this.g0.E.remove(this.r);
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        b();
+        this.a.draw(canvas);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.a();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.b();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(50.0f), 1073741824));
     }
 }

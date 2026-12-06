@@ -1,39 +1,84 @@
 package defpackage;
-public final class jj0 implements s5a {
-    public final lj0 a;
-    public final long b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public final long f;
 
-    public jj0(lj0 lj0Var, long j, long j2, long j3, long j4, long j5) {
-        this.a = lj0Var;
-        this.b = j;
-        this.c = j2;
-        this.d = j3;
-        this.e = j4;
-        this.f = j5;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.text.TextUtils;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+public final class jj0 {
+    public Object a;
+    public boolean b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
+
+    public jj0(Context context, gj0 gj0Var, bec becVar) {
+        this.a = context;
+        this.c = gj0Var;
+        this.d = becVar;
+        this.e = new jof(this, true);
+        this.f = new jof(this, false);
     }
 
-    @Override
-    public final boolean c() {
-        return true;
+    public final void a() {
+        this.a = null;
+        if (((pca) this.f) != null) {
+            Utilities.e.a((pca) this.f);
+        }
+        Bitmap bitmap = (Bitmap) this.c;
+        if (bitmap != null && !bitmap.isRecycled()) {
+            ((Bitmap) this.c).recycle();
+        }
+        this.c = null;
     }
 
-    @Override
-    public final boolean d() {
-        return false;
+    public final Bitmap b(vr5 vr5Var) {
+        if (vr5Var == null) {
+            return null;
+        }
+        return c(vr5Var.c, vr5Var.a, vr5Var.e, 0, false);
     }
 
-    @Override
-    public final r5a e(long j) {
-        u5a u5aVar = new u5a(j, kj0.a(this.a.d(j), 0L, this.c, this.d, this.e, this.f));
-        return new r5a(u5aVar, u5aVar);
+    public final Bitmap c(Bitmap bitmap, String str, int i, int i2, boolean z) {
+        if (bitmap != null && !bitmap.isRecycled()) {
+            if (TextUtils.equals((String) this.a, str)) {
+                Bitmap bitmap2 = (Bitmap) this.c;
+                if (bitmap2 != null) {
+                    return bitmap2;
+                }
+                if (((pca) this.f) != null) {
+                    return null;
+                }
+            }
+            if (((pca) this.f) != null) {
+                Utilities.e.a((pca) this.f);
+            }
+            this.a = str;
+            ar3 ar3Var = Utilities.e;
+            pca pcaVar = new pca(this, bitmap, i, i2, str, z);
+            this.f = pcaVar;
+            ar3Var.b(pcaVar);
+            return (Bitmap) this.c;
+        }
+        return null;
     }
 
-    @Override
-    public final long h() {
-        return this.b;
+    public final Bitmap d(ImageReceiver imageReceiver) {
+        if (imageReceiver == null) {
+            return null;
+        }
+        return c(imageReceiver.n(), imageReceiver.R, imageReceiver.V, imageReceiver.W, false);
+    }
+
+    public jj0(int i, Runnable runnable) {
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.b = i;
+        this.e = runnable;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 }

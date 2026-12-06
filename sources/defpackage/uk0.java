@@ -1,48 +1,98 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-public final class uk0 implements ocd {
-    public Context a;
+import java.util.Arrays;
+public final class uk0 implements Cloneable {
+    public static final int[] c = new int[0];
+    public int b = 0;
+    public int[] a = c;
 
-    public uk0(Context context, boolean z) {
-        this.a = context;
-    }
-
-    public static int d(defpackage.mr4 r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uk0.d(mr4):int");
-    }
-
-    @Override
-    public final Object a() {
-        return this.a;
-    }
-
-    public final t73 b() {
-        Context context = this.a;
-        if (context != null) {
-            ?? obj = new Object();
-            obj.a = tr3.a(imd.a);
-            su5 su5Var = new su5(context);
-            obj.b = su5Var;
-            obj.c = tr3.a(new cq4(su5Var, new y33(su5Var, (byte) 0), (byte) 11));
-            su5 su5Var2 = obj.b;
-            obj.d = new mc9(su5Var2, (byte) 6);
-            l39 a = tr3.a(new nm4(obj.d, tr3.a(new y33(su5Var2, (byte) 1)), (byte) 23));
-            obj.e = a;
-            fff fffVar = new fff((byte) 25);
-            su5 su5Var3 = obj.b;
-            du9 du9Var = new du9(su5Var3, a, fffVar, (byte) 3);
-            l39 l39Var = obj.a;
-            l39 l39Var2 = obj.c;
-            obj.f = tr3.a(new du9(new rn2(l39Var, l39Var2, du9Var, a, a, (byte) 4), new c5c(su5Var3, l39Var2, a, du9Var, l39Var, a, a), new s6d(l39Var, a, du9Var, a, (byte) 19), (byte) 10));
-            return obj;
+    public final void a(boolean z) {
+        c(this.b + 1);
+        if (z) {
+            int[] iArr = this.a;
+            int i = this.b;
+            int i2 = i / 32;
+            iArr[i2] = iArr[i2] | (1 << (i & 31));
         }
-        String canonicalName = Context.class.getCanonicalName();
-        throw new IllegalStateException(canonicalName + " must be set");
+        this.b++;
     }
 
-    public final PackageInfo c(int i, String str) {
-        return this.a.getPackageManager().getPackageInfo(str, i);
+    public final void b(int i, int i2) {
+        if (i2 >= 0 && i2 <= 32) {
+            int i3 = this.b;
+            c(i3 + i2);
+            for (int i4 = i2 - 1; i4 >= 0; i4--) {
+                if (((1 << i4) & i) != 0) {
+                    int[] iArr = this.a;
+                    int i5 = i3 / 32;
+                    iArr[i5] = iArr[i5] | (1 << (i3 & 31));
+                }
+                i3++;
+            }
+            this.b = i3;
+            return;
+        }
+        eg6.i("Num bits must be between 0 and 32");
+    }
+
+    public final void c(int i) {
+        if (i > (this.a.length << 5)) {
+            int[] iArr = new int[(((int) Math.ceil(i / 0.75f)) + 31) / 32];
+            int[] iArr2 = this.a;
+            System.arraycopy(iArr2, 0, iArr, 0, iArr2.length);
+            this.a = iArr;
+        }
+    }
+
+    public final Object clone() {
+        int i = this.b;
+        ?? obj = new Object();
+        obj.a = (int[]) this.a.clone();
+        obj.b = i;
+        return obj;
+    }
+
+    public final boolean d(int i) {
+        if ((this.a[i / 32] & (1 << (i & 31))) != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int e() {
+        return (this.b + 7) / 8;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof uk0)) {
+            return false;
+        }
+        uk0 uk0Var = (uk0) obj;
+        if (this.b != uk0Var.b || !Arrays.equals(this.a, uk0Var.a)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.a) + (this.b * 31);
+    }
+
+    public final String toString() {
+        char c2;
+        int i = this.b;
+        StringBuilder sb = new StringBuilder((i / 8) + i + 1);
+        for (int i2 = 0; i2 < this.b; i2++) {
+            if ((i2 & 7) == 0) {
+                sb.append(' ');
+            }
+            if (d(i2)) {
+                c2 = 'X';
+            } else {
+                c2 = '.';
+            }
+            sb.append(c2);
+        }
+        return sb.toString();
     }
 }

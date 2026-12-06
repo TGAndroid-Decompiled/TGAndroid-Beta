@@ -1,3 +1,3 @@
 package defpackage;
-public enum gbd extends hbd {
+public interface gbd {
 }

@@ -1,30 +1,15 @@
 package defpackage;
+public final class hld {
+    public static final hld a;
+    public static final hld[] b;
 
-import j$.util.Objects;
-import java.util.AbstractMap;
-public final class hld extends qjd {
-    public final lld r;
-
-    public hld(lld lldVar) {
-        super((byte) 2);
-        this.r = lldVar;
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new hld[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    @Override
-    public final Object get(int i) {
-        lld lldVar = this.r;
-        rif.a(i, lldVar.w);
-        Object[] objArr = lldVar.s;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        Objects.requireNonNull(obj);
-        Object obj2 = objArr[i2 + 1];
-        Objects.requireNonNull(obj2);
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override
-    public final int size() {
-        return this.r.w;
+    public static hld[] values() {
+        return (hld[]) b.clone();
     }
 }

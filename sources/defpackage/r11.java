@@ -1,56 +1,33 @@
 package defpackage;
-public final class r11 extends u11 {
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class r11 extends TLObject {
+    public long a;
+    public long b;
+    public String c;
+    public k6d d;
+
     @Override
-    public final float a() {
-        return 0.7f;
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.a = inputSerializedData.readInt64(z);
+        this.b = inputSerializedData.readInt64(z);
+        this.c = inputSerializedData.readString(z);
+        k6d k6dVar = new k6d();
+        this.d = k6dVar;
+        k6dVar.readParams(inputSerializedData, z);
     }
 
     @Override
-    public final int b() {
-        return -13318311;
-    }
-
-    @Override
-    public final float c() {
-        return 0.5f;
-    }
-
-    @Override
-    public final int d() {
-        return 2131624132;
-    }
-
-    @Override
-    public final float f() {
-        return 0.2f;
-    }
-
-    @Override
-    public final float g() {
-        return 1.45f;
-    }
-
-    @Override
-    public final String h(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    return null;
-                }
-                return "brushLight";
-            }
-            return "compositeWithMaskLight";
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt64(this.a);
+        outputSerializedData.writeInt64(this.b);
+        String str = this.c;
+        if (str == null) {
+            str = "";
         }
-        return "blitWithMaskLight";
-    }
-
-    @Override
-    public final float j() {
-        return 0.07f;
-    }
-
-    @Override
-    public final int k() {
-        return 2131232534;
+        outputSerializedData.writeString(str);
+        this.d.serializeToStream(outputSerializedData);
     }
 }

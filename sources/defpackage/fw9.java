@@ -1,10 +1,15 @@
 package defpackage;
 
-import android.media.MediaCodec;
-import android.media.MediaFormat;
-import java.nio.ByteBuffer;
-public interface fw9 {
-    void m(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo);
+import java.io.File;
+public final class fw9 {
+    public final long a;
+    public final File b;
+    public volatile long c;
+    public volatile boolean d;
+    public volatile boolean e;
 
-    void q(MediaFormat mediaFormat);
+    public fw9(long j, File file) {
+        this.a = j;
+        this.b = file;
+    }
 }

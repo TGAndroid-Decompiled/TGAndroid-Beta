@@ -1,112 +1,221 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.NativeByteBuffer;
-public final class hf8 {
-    public float a = 0.0f;
-    public float b = 25.0f;
-    public float c = 50.0f;
-    public float d = 75.0f;
-    public float e = 100.0f;
-    public float[] f;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PointF;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+public final class hf8 extends FrameLayout {
+    public static final float O = ul.M(20.0f);
+    public static final float P = ul.M(30.0f);
+    public static final float Q = ul.M(30.0f);
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public boolean H;
+    public int I;
+    public Paint J;
+    public Paint K;
+    public boolean L;
+    public gf8 M;
+    public int N;
+    public PointF a;
+    public float b;
+    public float c;
+    public fua d;
+    public PointF e;
+    public float f;
+    public float h;
+    public float n;
+    public RectF r;
+    public float s;
+    public float w;
+    public float x;
+    public float y;
 
-    public final float[] a() {
-        float f = this.a;
-        float f2 = this.e;
-        char c = 2;
-        int i = 5;
-        char c2 = '\f';
-        char c3 = '\r';
-        float[] fArr = {-0.001f, f / 100.0f, 0.0f, f / 100.0f, 0.25f, this.b / 100.0f, 0.5f, this.c / 100.0f, 0.75f, this.d / 100.0f, 1.0f, f2 / 100.0f, 1.001f, f2 / 100.0f};
-        int i2 = 100;
-        ArrayList arrayList = new ArrayList(100);
-        ArrayList arrayList2 = new ArrayList(100);
-        arrayList2.add(Float.valueOf(fArr[0]));
-        arrayList2.add(Float.valueOf(fArr[1]));
-        int i3 = 1;
-        while (i3 < i) {
-            int i4 = (i3 - 1) << 1;
-            float f3 = fArr[i4];
-            float f4 = fArr[i4 + 1];
-            int i5 = i3 << 1;
-            float f5 = fArr[i5];
-            float f6 = fArr[i5 + 1];
-            int i6 = i3 + 1;
-            int i7 = i6 << 1;
-            char c4 = c;
-            float f7 = fArr[i7];
-            char c5 = c2;
-            float f8 = fArr[i7 + 1];
-            int i8 = (i3 + 2) << 1;
-            float f9 = fArr[i8];
-            float f10 = fArr[i8 + 1];
-            char c6 = c3;
-            int i9 = 1;
-            while (i9 < i2) {
-                float f11 = i9 * 0.01f;
-                float f12 = f11 * f11;
-                float f13 = f12 * f11;
-                float A = ((((((f5 * 3.0f) - f3) - (f7 * 3.0f)) + f9) * f13) + ((((f7 * 4.0f) + ((f3 * 2.0f) - (f5 * 5.0f))) - f9) * f12) + tg4.A(f7, f3, f11, f5 * 2.0f)) * 0.5f;
-                float max = Math.max(0.0f, Math.min(1.0f, ((((((f6 * 3.0f) - f4) - (f8 * 3.0f)) + f10) * f13) + ((((4.0f * f8) + ((2.0f * f4) - (5.0f * f6))) - f10) * f12) + tg4.A(f8, f4, f11, f6 * 2.0f)) * 0.5f));
-                if (A > f3) {
-                    arrayList2.add(Float.valueOf(A));
-                    arrayList2.add(Float.valueOf(max));
+    public static float a(float f) {
+        return (f * 3.1415927f) / 180.0f;
+    }
+
+    public static float b(MotionEvent motionEvent) {
+        if (motionEvent.getPointerCount() != 2) {
+            return 0.0f;
+        }
+        float x = motionEvent.getX(0);
+        float y = motionEvent.getY(0);
+        float x2 = x - motionEvent.getX(1);
+        float y2 = y - motionEvent.getY(1);
+        return (float) Math.sqrt((y2 * y2) + (x2 * x2));
+    }
+
+    private PointF getActualCenterPoint() {
+        int i;
+        fua fuaVar = this.d;
+        float f = fuaVar.a;
+        float width = (this.e.x * f) + ((getWidth() - f) / 2.0f);
+        if (!this.L) {
+            i = ul.m;
+        } else {
+            i = 0;
+        }
+        float height = getHeight();
+        float f2 = fuaVar.b;
+        float y = iq1.y(height, f2, 2.0f, i);
+        float f3 = fuaVar.a;
+        return new PointF(width, (this.e.y * f3) + xg4.x(f3, f2, 2.0f, y));
+    }
+
+    private float getActualInnerRadius() {
+        fua fuaVar = this.d;
+        return Math.min(fuaVar.a, fuaVar.b) * this.f;
+    }
+
+    private float getActualOuterRadius() {
+        fua fuaVar = this.d;
+        return Math.min(fuaVar.a, fuaVar.b) * this.h;
+    }
+
+    public final void c(int r22, android.view.MotionEvent r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hf8.c(int, android.view.MotionEvent):void");
+    }
+
+    public final void d(int i, MotionEvent motionEvent) {
+        if (i != 1) {
+            if (i != 2) {
+                if (i == 3 || i == 4 || i == 5) {
+                    this.N = 1;
+                    return;
                 }
-                if ((i9 - 1) % 2 == 0) {
-                    arrayList.add(Float.valueOf(max));
+                return;
+            }
+        } else {
+            this.x = b(motionEvent);
+            this.y = 1.0f;
+            this.N = 5;
+        }
+        float b = b(motionEvent);
+        float B = f10.B(b - this.x, ul.p, 0.01f, this.y);
+        this.y = B;
+        float max = Math.max(0.1f, this.f * B);
+        this.f = max;
+        this.h = Math.max(max + 0.02f, this.h * this.y);
+        this.y = 1.0f;
+        this.x = b;
+        invalidate();
+        gf8 gf8Var = this.M;
+        if (gf8Var != null) {
+            PointF pointF = this.e;
+            float f = this.f;
+            float f2 = this.h;
+            rf8 rf8Var = ((kf8) gf8Var).a;
+            rf8Var.b0 = f2;
+            rf8Var.c0 = pointF;
+            rf8Var.d0 = f;
+            rf8Var.e0 = a(this.n) + 1.5707964f;
+            zi4 zi4Var = rf8Var.m0;
+            if (zi4Var != null) {
+                zi4Var.b(false, false, false);
+            }
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Paint paint;
+        Canvas canvas2 = canvas;
+        Paint paint2 = this.K;
+        RectF rectF = this.r;
+        Paint paint3 = paint2;
+        Paint paint4 = this.J;
+        super.onDraw(canvas);
+        PointF actualCenterPoint = getActualCenterPoint();
+        float actualInnerRadius = getActualInnerRadius();
+        float actualOuterRadius = getActualOuterRadius();
+        canvas2.translate(actualCenterPoint.x, actualCenterPoint.y);
+        int i = this.I;
+        int i2 = 0;
+        if (i == 0) {
+            canvas2.rotate(this.n);
+            float M = ul.M(6.0f);
+            float M2 = ul.M(12.0f);
+            float M3 = ul.M(1.5f);
+            int i3 = 0;
+            while (i3 < 30) {
+                float f = M2 + M;
+                float f2 = i3 * f;
+                float f3 = -actualInnerRadius;
+                float f4 = f2 + M2;
+                float f5 = M3 - actualInnerRadius;
+                canvas2.drawRect(f2, f3, f4, f5, paint4);
+                float f6 = ((-i3) * f) - M;
+                float f7 = f6 - M2;
+                canvas.drawRect(f7, f3, f6, f5, paint4);
+                float f8 = M3 + actualInnerRadius;
+                float f9 = actualInnerRadius;
+                canvas.drawRect(f2, f9, f4, f8, paint4);
+                canvas.drawRect(f7, f9, f6, f8, paint4);
+                i3++;
+                canvas2 = canvas;
+                actualInnerRadius = f9;
+            }
+            float M4 = ul.M(6.0f);
+            while (i2 < 64) {
+                float f10 = M4 + M;
+                float f11 = i2 * f10;
+                float f12 = -actualOuterRadius;
+                float f13 = M4 + f11;
+                float f14 = M3 - actualOuterRadius;
+                canvas.drawRect(f11, f12, f13, f14, paint4);
+                float f15 = ((-i2) * f10) - M;
+                float f16 = f15 - M4;
+                canvas.drawRect(f16, f12, f15, f14, paint4);
+                float f17 = M3 + actualOuterRadius;
+                float f18 = actualOuterRadius;
+                canvas.drawRect(f11, f18, f13, f17, paint4);
+                canvas.drawRect(f16, f18, f15, f17, paint4);
+                i2++;
+                actualOuterRadius = f18;
+            }
+            paint = paint4;
+        } else {
+            paint = paint4;
+            if (i == 1) {
+                float f19 = -actualInnerRadius;
+                rectF.set(f19, f19, actualInnerRadius, actualInnerRadius);
+                int i4 = 0;
+                while (i4 < 22) {
+                    Paint paint5 = paint3;
+                    RectF rectF2 = rectF;
+                    canvas.drawArc(rectF2, i4 * 16.35f, 10.2f, false, paint5);
+                    i4++;
+                    rectF = rectF2;
+                    paint3 = paint5;
                 }
-                i9++;
-                i2 = 100;
+                RectF rectF3 = rectF;
+                Paint paint6 = paint3;
+                float f20 = -actualOuterRadius;
+                rectF3.set(f20, f20, actualOuterRadius, actualOuterRadius);
+                while (i2 < 64) {
+                    canvas.drawArc(rectF3, 5.62f * i2, 3.6f, false, paint6);
+                    i2++;
+                }
             }
-            arrayList2.add(Float.valueOf(f7));
-            arrayList2.add(Float.valueOf(f8));
-            i3 = i6;
-            c = c4;
-            c2 = c5;
-            c3 = c6;
-            i = 5;
-            i2 = 100;
         }
-        arrayList2.add(Float.valueOf(fArr[c2]));
-        arrayList2.add(Float.valueOf(fArr[c3]));
-        this.f = new float[arrayList.size()];
-        int i10 = 0;
-        while (true) {
-            float[] fArr2 = this.f;
-            if (i10 >= fArr2.length) {
-                break;
-            }
-            fArr2[i10] = ((Float) arrayList.get(i10)).floatValue();
-            i10++;
-        }
-        int size = arrayList2.size();
-        float[] fArr3 = new float[size];
-        for (int i11 = 0; i11 < size; i11++) {
-            fArr3[i11] = ((Float) arrayList2.get(i11)).floatValue();
-        }
-        return fArr3;
+        canvas.drawCircle(0.0f, 0.0f, ul.M(8.0f), paint);
     }
 
-    public final boolean b() {
-        if (Math.abs(this.a - 0.0f) < 1.0E-5d && Math.abs(this.b - 25.0f) < 1.0E-5d && Math.abs(this.c - 50.0f) < 1.0E-5d && Math.abs(this.d - 75.0f) < 1.0E-5d && Math.abs(this.e - 100.0f) < 1.0E-5d) {
-            return true;
-        }
-        return false;
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hf8.onTouchEvent(android.view.MotionEvent):boolean");
     }
 
-    public final void c(NativeByteBuffer nativeByteBuffer) {
-        this.a = nativeByteBuffer.readFloat(true);
-        this.b = nativeByteBuffer.readFloat(true);
-        this.c = nativeByteBuffer.readFloat(true);
-        this.d = nativeByteBuffer.readFloat(true);
-        this.e = nativeByteBuffer.readFloat(true);
+    public void setDelegate(gf8 gf8Var) {
+        this.M = gf8Var;
     }
 
-    public final void d(NativeByteBuffer nativeByteBuffer) {
-        nativeByteBuffer.writeFloat(this.a);
-        nativeByteBuffer.writeFloat(this.b);
-        nativeByteBuffer.writeFloat(this.c);
-        nativeByteBuffer.writeFloat(this.d);
-        nativeByteBuffer.writeFloat(this.e);
+    public void setType(int i) {
+        this.I = i;
+        invalidate();
     }
 }

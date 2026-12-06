@@ -1,51 +1,97 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-public final class f44 extends aab {
-    public final byte H3;
-    public final g44 I3;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.ImageView;
+import org.telegram.messenger.Utilities;
+public final class f44 extends ImageView {
+    public int a;
+    public jm b;
+    public boolean c;
+    public um d;
+    public k34 e;
+    public final ur5[] f;
+    public float h;
+    public ValueAnimator n;
 
-    public f44(g44 g44Var, Context context, int i, hvb hvbVar, int i2) {
-        super(i, hvbVar, context);
-        this.I3 = g44Var;
-        this.H3 = i2;
+    public f44(Context context) {
+        super(context);
+        this.f = new ur5[2];
+        setScaleType(ImageView.ScaleType.CENTER);
+        int i = svb.i6;
+        kg0 Y = svb.Y(svb.x0(null, i, false), ul.M(2.0f), ul.M(2.0f));
+        mwb M = qwb.M(i);
+        setBackground(Y);
+        qwb.j(this, Y, null, M, null);
+    }
+
+    public final void a(ux3 ux3Var, boolean z) {
+        setImageDrawable(ux3Var);
+        this.c = z;
+    }
+
+    public um getSpan() {
+        return this.d;
     }
 
     @Override
-    public final boolean H1() {
-        return rc6.e(8200);
+    public final void onDraw(Canvas canvas) {
+        if (isPressed()) {
+            float f = this.h;
+            if (f != 1.0f) {
+                float min = (Math.min(40.0f, 1000.0f / ul.r) / 100.0f) + f;
+                this.h = min;
+                this.h = Utilities.i(min, 1.0f, 0.0f);
+                invalidate();
+            }
+        }
+        float f2 = ((1.0f - this.h) * 0.2f) + 0.8f;
+        canvas.save();
+        canvas.scale(f2, f2, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        super.onDraw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final void N1(int i) {
-        boolean z;
-        f24 f24Var;
-        x24 x24Var;
-        super.N1(i);
-        g44 g44Var = this.I3;
-        s44 s44Var = g44Var.H;
-        f44 f44Var = g44Var.r;
-        boolean z2 = true;
-        if (f44Var.getSelectedCategory() == null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        int i2 = s44.U2;
-        s44Var.M(z);
-        byte b = this.H3;
-        if (b == 1 && (x24Var = s44Var.J) != null) {
-            if (f44Var.getSelectedCategory() != null) {
-                z2 = false;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.view.View");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i));
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        if (isPressed() != z) {
+            super.setPressed(z);
+            invalidate();
+            if (z && (valueAnimator = this.n) != null) {
+                valueAnimator.removeAllListeners();
+                this.n.cancel();
             }
-            x24Var.n(z2);
-        } else if (b == 0 && (f24Var = s44Var.C0) != null) {
-            if (f44Var.getSelectedCategory() != null) {
-                z2 = false;
+            if (!z) {
+                float f = this.h;
+                if (f != 0.0f) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                    this.n = ofFloat;
+                    ofFloat.addUpdateListener(new lt1(this, (byte) 27));
+                    this.n.addListener(new ji2(this, (byte) 20));
+                    f10.o(5.0f, this.n);
+                    this.n.setDuration(350L);
+                    this.n.start();
+                }
             }
-            f24Var.p0 = z2;
-            f24Var.invalidate();
         }
-        g44Var.g(false);
+    }
+
+    public void setSpan(um umVar) {
+        this.d = umVar;
     }
 }

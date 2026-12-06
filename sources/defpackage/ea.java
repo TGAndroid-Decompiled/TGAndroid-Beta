@@ -1,112 +1,112 @@
 package defpackage;
 
+import android.net.Uri;
 import java.util.Arrays;
 public final class ea {
-    public static final ea c = new ea(new ca[0]);
-    public static final ca d;
-    public static final String e;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public static final String q;
+    public static final String r;
+    public static final String s;
     public final int a;
-    public final ca[] b;
+    public final Uri[] b;
+    public final tx6[] c;
+    public final int[] d;
+    public final long[] e;
+    public final String[] f;
+    public final fa[] g;
 
     static {
-        ca caVar = new ca(-1, new int[0], new nx6[0], new long[0], new String[0], new da[0]);
-        int[] iArr = caVar.d;
-        int length = iArr.length;
-        int max = Math.max(0, length);
-        int[] copyOf = Arrays.copyOf(iArr, max);
-        Arrays.fill(copyOf, length, max, 0);
-        long[] jArr = caVar.e;
-        int length2 = jArr.length;
-        int max2 = Math.max(0, length2);
-        long[] copyOf2 = Arrays.copyOf(jArr, max2);
-        Arrays.fill(copyOf2, length2, max2, -9223372036854775807L);
-        nx6[] nx6VarArr = (nx6[]) Arrays.copyOf(caVar.c, 0);
-        String[] strArr = (String[]) Arrays.copyOf(caVar.f, 0);
-        da[] daVarArr = caVar.g;
-        d = new ca(0, copyOf, nx6VarArr, copyOf2, strArr, (da[]) Arrays.copyOf(daVarArr, Math.max(0, daVarArr.length)));
-        String str = wjc.a;
-        e = "1";
+        String str = dkc.a;
+        h = "0";
+        i = "1";
+        j = "2";
+        k = "3";
+        l = "4";
+        m = "5";
+        n = "6";
+        o = "7";
+        p = "8";
+        q = "9";
+        r = "a";
+        s = "b";
     }
 
-    public ea(ca[] caVarArr) {
-        this.a = caVarArr.length;
-        this.b = caVarArr;
-    }
-
-    public final ca a(int i) {
-        if (i < 0) {
-            return d;
+    public ea(int i2, int[] iArr, tx6[] tx6VarArr, long[] jArr, String[] strArr, fa[] faVarArr) {
+        boolean z;
+        Uri uri;
+        int i3 = 0;
+        if (iArr.length == tx6VarArr.length) {
+            z = true;
+        } else {
+            z = false;
         }
-        return this.b[i];
+        u4f.f(z);
+        u4f.f(iArr.length == faVarArr.length);
+        this.a = i2;
+        this.d = iArr;
+        this.c = tx6VarArr;
+        this.e = jArr;
+        this.b = new Uri[tx6VarArr.length];
+        while (true) {
+            Uri[] uriArr = this.b;
+            if (i3 < uriArr.length) {
+                tx6 tx6Var = tx6VarArr[i3];
+                if (tx6Var == null) {
+                    uri = null;
+                } else {
+                    ox6 ox6Var = tx6Var.b;
+                    ox6Var.getClass();
+                    uri = ox6Var.a;
+                }
+                uriArr[i3] = uri;
+                i3++;
+            } else {
+                this.f = strArr;
+                this.g = faVarArr;
+                return;
+            }
+        }
+    }
+
+    public final int a(int i2) {
+        int i3;
+        int i4 = i2 + 1;
+        while (true) {
+            int[] iArr = this.d;
+            if (i4 >= iArr.length || (i3 = iArr[i4]) == 0 || i3 == 1) {
+                break;
+            }
+            i4++;
+        }
+        return i4;
     }
 
     public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && ea.class == obj.getClass()) {
-                ea eaVar = (ea) obj;
-                if (this.a == eaVar.a && Arrays.equals(this.b, eaVar.b)) {
-                    return true;
-                }
-                return false;
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ea.class == obj.getClass()) {
+            ea eaVar = (ea) obj;
+            if (this.a == eaVar.a && Arrays.equals(this.c, eaVar.c) && Arrays.equals(this.d, eaVar.d) && Arrays.equals(this.e, eaVar.e) && Arrays.equals(this.f, eaVar.f) && Arrays.equals(this.g, eaVar.g)) {
+                return true;
             }
             return false;
         }
-        return true;
+        return false;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(this.b) + (((this.a * 29791) + 1) * 961);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("AdPlaybackState(adsId=null, adResumePositionUs=0, adGroups=[");
-        int i = 0;
-        while (true) {
-            ca[] caVarArr = this.b;
-            if (i < caVarArr.length) {
-                sb.append("adGroup(timeUs=0, contentResumeOffsetUs=0, ads=[");
-                caVarArr[i].getClass();
-                caVarArr[i].getClass();
-                for (int i2 = 0; i2 < caVarArr[i].d.length; i2++) {
-                    sb.append("ad(state=");
-                    int i3 = caVarArr[i].d[i2];
-                    if (i3 != 0) {
-                        if (i3 != 1) {
-                            if (i3 != 2) {
-                                if (i3 != 3) {
-                                    if (i3 != 4) {
-                                        sb.append('?');
-                                    } else {
-                                        sb.append('!');
-                                    }
-                                } else {
-                                    sb.append('P');
-                                }
-                            } else {
-                                sb.append('S');
-                            }
-                        } else {
-                            sb.append('R');
-                        }
-                    } else {
-                        sb.append('_');
-                    }
-                    sb.append(", durationUs=");
-                    sb.append(caVarArr[i].e[i2]);
-                    sb.append(')');
-                    if (i2 < caVarArr[i].d.length - 1) {
-                        sb.append(", ");
-                    }
-                }
-                sb.append("])");
-                if (i < caVarArr.length - 1) {
-                    sb.append(", ");
-                }
-                i++;
-            } else {
-                sb.append("])");
-                return sb.toString();
-            }
-        }
+        int hashCode = Arrays.hashCode(this.c);
+        int hashCode2 = Arrays.hashCode(this.d);
+        int hashCode3 = Arrays.hashCode(this.e);
+        return (Arrays.hashCode(this.g) + ((((hashCode3 + ((hashCode2 + ((hashCode + (((this.a * 31) - 1) * 961)) * 31)) * 31)) * 29791) + Arrays.hashCode(this.f)) * 31)) * 31;
     }
 }

@@ -1,17 +1,32 @@
 package defpackage;
-public final class f2e implements gx7 {
-    public static final f2e a = new Object();
 
-    static {
-        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)), 3)));
+import java.util.Arrays;
+public final class f2e {
+    public final a6f a;
+    public final Boolean b;
+    public final naf c;
+
+    public f2e(g0e g0eVar) {
+        this.a = (a6f) g0eVar.b;
+        this.b = (Boolean) g0eVar.c;
+        this.c = (naf) g0eVar.d;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw new ClassCastException();
+        if (!(obj instanceof f2e)) {
+            return false;
+        }
+        f2e f2eVar = (f2e) obj;
+        if (o3f.a(this.a, f2eVar.a) && o3f.a(this.b, f2eVar.b) && o3f.a(null, null) && o3f.a(this.c, f2eVar.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
     }
 }

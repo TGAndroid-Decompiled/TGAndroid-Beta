@@ -1,22 +1,36 @@
 package defpackage;
+public final class cdd {
+    public final byte a;
+    public final long b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class cdd extends c4 {
-    public static final Parcelable.Creator<cdd> CREATOR = new u17((byte) 24);
-    public final ArrayList a;
-
-    public cdd(ArrayList arrayList) {
-        arrayList.getClass();
-        this.a = arrayList;
+    public cdd(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = q6f.r(parcel, 20293);
-        q6f.p(parcel, 1, this.a);
-        q6f.s(parcel, r);
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof cdd) {
+                cdd cddVar = (cdd) obj;
+                if (this.a == cddVar.a && this.b == cddVar.b) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        long j = this.b;
+        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
+        sb.append((int) this.a);
+        sb.append(", eventTimestamp=");
+        return ez6.p(sb, this.b, "}");
     }
 }

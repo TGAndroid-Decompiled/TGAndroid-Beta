@@ -1,4 +1,8 @@
 package defpackage;
-public interface ulb {
-    public static final vp8 A = new vp8((byte) 22);
+
+import java.io.Closeable;
+public interface ulb extends Closeable, t76, l08 {
+    @Override
+    @sy7(k76.ON_DESTROY)
+    void close();
 }

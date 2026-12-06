@@ -1,4 +1,5 @@
 package defpackage;
-public abstract class mmd extends acd implements and {
-    public static final int b = 0;
+public abstract class mmd {
+    private static boolean zzey = false;
+    protected int zzex;
 }

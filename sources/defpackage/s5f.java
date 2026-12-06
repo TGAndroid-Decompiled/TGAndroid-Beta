@@ -1,17 +1,12 @@
 package defpackage;
-public final class s5f implements gx7 {
-    public static final s5f a = new Object();
-
-    static {
-        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
+public abstract class s5f {
+    public static boolean a(float[] fArr) {
+        if (fArr != null && fArr.length == 8) {
+            float f = fArr[0];
+            if (f == fArr[1] && f == fArr[2] && f == fArr[3] && f == fArr[4] && f == fArr[5] && f == fArr[6] && f == fArr[7]) {
+                return true;
+            }
         }
-        throw new ClassCastException();
+        return false;
     }
 }

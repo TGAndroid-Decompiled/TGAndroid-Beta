@@ -1,31 +1,30 @@
 package defpackage;
 
-import org.webrtc.AudioTrack;
 import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-import org.webrtc.VideoTrack;
-public final class za8 implements NativeLifecycleLock.NativePointerCallable {
+import org.webrtc.PeerConnection;
+public final class za8 implements NativeLifecycleLock.NativeRunnable {
     public final byte a;
-    public final long b;
-    public final String c;
+    public final PeerConnection b;
+    public final boolean c;
 
-    public za8(long j, String str, byte b) {
+    public za8(PeerConnection peerConnection, boolean z, byte b) {
         this.a = b;
-        this.b = j;
-        this.c = str;
+        this.b = peerConnection;
+        this.c = z;
     }
 
     @Override
-    public final Object call(long j) {
-        AudioTrack lambda$createAudioTrack$6;
-        VideoTrack lambda$createVideoTrack$3;
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
             case 0:
-                lambda$createAudioTrack$6 = PeerConnectionFactory.lambda$createAudioTrack$6(this.b, this.c, j);
-                return lambda$createAudioTrack$6;
+                peerConnection.lambda$setAudioRecording$11(z);
+                return;
             default:
-                lambda$createVideoTrack$3 = PeerConnectionFactory.lambda$createVideoTrack$3(this.b, this.c, j);
-                return lambda$createVideoTrack$3;
+                peerConnection.lambda$setAudioPlayout$10(z);
+                return;
         }
     }
 }

@@ -1,31 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class byc extends View {
-    public final byte a;
-    public final pyc b;
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class byc implements TextWatcher {
+    public final String[] a;
+    public final bnc b;
+    public final Runnable[] c;
+    public final el0 d;
 
-    public byc(pyc pycVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = pycVar;
+    public byc(String[] strArr, bnc bncVar, Runnable[] runnableArr, el0 el0Var) {
+        this.a = strArr;
+        this.b = bncVar;
+        this.c = runnableArr;
+        this.d = el0Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        pyc pycVar = this.b;
-        switch (b) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i);
-                pycVar.f0.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, size - pl.M(24.0f)), 1073741824), 0);
-                setMeasuredDimension(size, pl.M(36.0f) + pycVar.f0.getMeasuredHeight());
-                return;
-            default:
-                pycVar.e.measure(i, 0);
-                setMeasuredDimension(View.MeasureSpec.getSize(i), pycVar.e.getMeasuredHeight());
-                return;
+    public final void afterTextChanged(Editable editable) {
+        this.a[0] = editable.toString();
+        this.b.run();
+        Runnable[] runnableArr = this.c;
+        Runnable runnable = runnableArr[0];
+        if (runnable != null) {
+            runnable.run();
+            runnableArr[0] = null;
         }
+        el0 el0Var = this.d;
+        ul.r(el0Var);
+        ul.f3(el0Var, 1000L);
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

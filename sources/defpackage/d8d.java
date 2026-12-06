@@ -1,11 +1,18 @@
 package defpackage;
+public final class d8d {
+    public CharSequence c;
+    public long a = 0;
+    public long b = 0;
+    public byte d = 2;
+    public float e = -3.4028235E38f;
+    public boolean f = true;
+    public int g = 0;
+    public float h = -3.4028235E38f;
+    public int i = Integer.MIN_VALUE;
+    public float j = 1.0f;
+    public int k = Integer.MIN_VALUE;
 
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-public interface d8d {
-    Bitmap canvasBitmap(int i);
-
-    Paint font(int i);
-
-    Bitmap image(int i);
+    public final defpackage.o63 a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d8d.a():o63");
+    }
 }

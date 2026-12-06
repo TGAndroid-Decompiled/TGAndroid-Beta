@@ -1,42 +1,33 @@
 package defpackage;
 
-import org.telegram.messenger.voip.Instance;
-import org.telegram.messenger.voip.NativeInstance;
 import org.telegram.messenger.voip.VoIPService;
-public final class ltc implements NativeInstance.AudioLevelsCallback, Instance.OnStateUpdatedListener, Instance.OnSignalBarsUpdatedListener, Instance.OnSignalingDataListener, Instance.OnRemoteMediaStateUpdatedListener, NativeInstance.BroadcastStateCallback {
-    public final VoIPService a;
+import org.telegram.tgnet.TLRPC;
+public final class ltc implements Runnable {
+    public final byte a;
+    public final VoIPService b;
+    public final TLRPC.TL_error c;
 
-    public ltc(VoIPService voIPService) {
-        this.a = voIPService;
+    public ltc(VoIPService voIPService, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = tL_error;
     }
 
     @Override
-    public final void onBroadcastStateChanged(boolean z, boolean z2) {
-        this.a.lambda$createGroupInstance$77(z, z2);
-    }
-
-    @Override
-    public final void onMediaStateUpdated(int i, int i2) {
-        this.a.lambda$initiateActualEncryptedCall$84(i, i2);
-    }
-
-    @Override
-    public final void onSignalBarsUpdated(int i) {
-        this.a.onSignalBarCountChanged(i);
-    }
-
-    @Override
-    public final void onSignalingData(byte[] bArr) {
-        this.a.onSignalingData(bArr);
-    }
-
-    @Override
-    public final void onStateUpdated(int i, boolean z) {
-        this.a.onConnectionStateChanged(i, z);
-    }
-
-    @Override
-    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
-        this.a.lambda$initiateActualEncryptedCall$82(iArr, fArr, zArr);
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startGroupCall$31(tL_error);
+                return;
+            case 1:
+                voIPService.lambda$startScreenCapture$62(tL_error);
+                return;
+            default:
+                voIPService.lambda$startGroupCall$25(tL_error);
+                return;
+        }
     }
 }

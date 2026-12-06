@@ -1,10 +1,7 @@
 package defpackage;
-public abstract class uqc implements tqc {
-    @Override
-    public void a() {
-    }
 
-    @Override
-    public void b() {
-    }
+import android.graphics.RectF;
+import android.view.View;
+public interface uqc {
+    void a(View view, RectF rectF);
 }

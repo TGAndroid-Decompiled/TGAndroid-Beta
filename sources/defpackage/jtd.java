@@ -1,18 +1,17 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class jtd {
-    public static final int a = 0;
+public final class jtd implements nx7 {
+    public static final jtd a = new Object();
 
     static {
-        jtd.class.getClassLoader();
+        pvb.y(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, new ijd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
         }
-        return (Parcelable) creator.createFromParcel(parcel);
+        throw new ClassCastException();
     }
 }

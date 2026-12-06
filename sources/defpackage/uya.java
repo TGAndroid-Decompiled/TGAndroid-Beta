@@ -1,47 +1,76 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
-public final class uya implements akc {
-    public final byte a;
-    public final d2b b;
+import android.content.Context;
+import android.graphics.Rect;
+public final class uya extends u35 implements wa4 {
+    public static final int w = 0;
+    public final xa4 f;
+    public final ax9 h;
+    public final t35[] n;
+    public final nvb r;
+    public int s;
 
-    public uya(d2b d2bVar, byte b) {
-        this.a = b;
-        this.b = d2bVar;
+    public uya(Context context, nvb nvbVar, ax9 ax9Var) {
+        super(context);
+        this.f = new xa4(0, this, n63.h, 1600L);
+        this.h = ax9Var;
+        this.r = nvbVar;
+        int i = svb.Ll;
+        int r1 = svb.r1(0.09411765f, svb.w0(i, nvbVar));
+        svb.r1(0.1254902f, svb.w0(i, nvbVar));
+        this.e.setColor(r1);
+        this.n = new t35[]{t35.c(context, nvbVar, s35.I, 2131749407), t35.c(context, nvbVar, s35.x, 2131749424), t35.c(context, nvbVar, s35.L, 2131749405)};
+        int i2 = 0;
+        while (true) {
+            t35[] t35VarArr = this.n;
+            if (i2 < t35VarArr.length) {
+                this.a.addView(t35VarArr[i2], n0f.l(1.0f, 0, -1));
+                this.n[i2].setOnClickListener(new w0(this, i2, (byte) 27));
+                i2++;
+            } else {
+                t35VarArr[0].f(true, false);
+                return;
+            }
+        }
+    }
+
+    public final void a(int i) {
+        int i2 = this.s;
+        if (i2 != i) {
+            t35[] t35VarArr = this.n;
+            t35VarArr[i2].f(false, true);
+            t35VarArr[i].f(true, true);
+            this.s = i;
+            this.f.a(i);
+            this.h.a(Integer.valueOf(i));
+        }
+    }
+
+    public final void b() {
+        float f = this.f.f;
+        int measuredHeight = getMeasuredHeight() - ul.M(8.0f);
+        Rect rect = this.c;
+        rect.set(ul.W1(f / 3.0f, ul.M(8.0f), getMeasuredWidth() - ul.M(8.0f)), ul.M(8.0f), ul.W1((f + 1.0f) / 3.0f, ul.M(8.0f), getMeasuredWidth() - ul.M(8.0f)), measuredHeight);
+        int M = ul.M(this.b * 7.0f);
+        Rect rect2 = this.d;
+        rect2.set(rect);
+        int i = -M;
+        rect2.inset(i, i);
     }
 
     @Override
-    public final void a(Object obj, Object obj2, Object obj3) {
-        switch (this.a) {
-            case 0:
-                boolean booleanValue = ((Boolean) obj3).booleanValue();
-                this.b.p2((View) obj2, (CharSequence) obj, booleanValue);
-                return;
-            default:
-                ArrayList arrayList = (ArrayList) obj;
-                yjc yjcVar = (yjc) obj2;
-                Runnable runnable = (Runnable) obj3;
-                d2b d2bVar = this.b;
-                ck9 ck9Var = d2bVar.N2;
-                if (ck9Var != null) {
-                    ck9Var.b();
-                    d2bVar.N2 = null;
-                }
-                TL_stars.craftStarGift craftstargift = new TL_stars.craftStarGift();
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj4 = arrayList.get(i);
-                    i++;
-                    TL_stars.TL_inputSavedStarGiftSlug tL_inputSavedStarGiftSlug = new TL_stars.TL_inputSavedStarGiftSlug();
-                    tL_inputSavedStarGiftSlug.slug = ((TL_stars.StarGift) obj4).slug;
-                    craftstargift.stargift.add(tL_inputSavedStarGiftSlug);
-                }
-                ConnectionsManager.getInstance(d2bVar.a).sendRequestTyped(craftstargift, new qc((byte) 0), new mv0(d2bVar, yjcVar, arrayList, runnable, (byte) 15));
-                return;
-        }
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        b();
+    }
+
+    @Override
+    public final void q(int i, float f, float f2, xa4 xa4Var) {
+        b();
+        invalidate();
+    }
+
+    @Override
+    public final void J(float f, int i) {
     }
 }

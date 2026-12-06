@@ -1,51 +1,158 @@
 package defpackage;
 
-import android.text.TextUtils;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
 import android.view.View;
-import java.util.ArrayList;
-public final class vk3 implements pj, rt4 {
-    public final rl3 a;
+import org.telegram.ui.ActionBar.e;
+public final class vk3 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final xl3 c;
 
-    public vk3(rl3 rl3Var) {
-        this.a = rl3Var;
-    }
-
-    public final void a(vk4 vk4Var) {
-        rl3 rl3Var = this.a;
-        if (!rl3Var.s3) {
-            return;
-        }
-        yk3 yk3Var = rl3Var.D0;
-        if (yk3Var != null) {
-            yk3Var.D0.remove(vk4Var);
-            yk3 yk3Var2 = rl3Var.D0;
-            String obj = rl3Var.k0.getSearchField().getText().toString();
-            View currentView = yk3Var2.getCurrentView();
-            boolean z = true;
-            boolean z2 = !yk3Var2.h0;
-            if (!TextUtils.isEmpty(yk3Var2.N0)) {
-                z = z2;
-            }
-            yk3Var2.N0 = obj;
-            yk3Var2.O(currentView, yk3Var2.getCurrentPosition(), obj, z);
-        }
-        rl3Var.t5(true, null, null, false, true);
-        rl3Var.Z.a.l(rl3Var.Y.r);
+    public vk3(xl3 xl3Var, boolean z, byte b) {
+        this.a = b;
+        this.c = xl3Var;
+        this.b = z;
     }
 
     @Override
-    public final void y(int i, int i2, boolean z) {
-        rl3 rl3Var = this.a;
-        ArrayList arrayList = rl3Var.K2;
-        rl3Var.M2 = i;
-        rl3Var.N2 = i2;
-        rl3Var.O2 = false;
-        if (rl3Var.E2 != null && !arrayList.isEmpty()) {
-            ArrayList arrayList2 = new ArrayList();
-            for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                arrayList2.add(zj7.a(((Long) rl3Var.K2.get(i3)).longValue(), 0L));
-            }
-            rl3Var.E2.r(rl3Var, arrayList2, rl3Var.D1.getFieldText(), false, z, i, i2, null);
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 0:
+                xl3 xl3Var = this.c;
+                xl3Var.r3.e();
+                if (xl3Var.y1 == animator) {
+                    wl3[] wl3VarArr = xl3Var.f0;
+                    if (this.b) {
+                        wl3VarArr[0].a.h1();
+                    } else {
+                        tl3 tl3Var = wl3VarArr[0].a;
+                        if (tl3Var.h1) {
+                            tl3Var.h1 = false;
+                            tl3Var.P0(false);
+                        }
+                    }
+                    xl3Var.y1 = null;
+                    return;
+                }
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        t7 t7Var;
+        byte b = this.a;
+        int i2 = 0;
+        float f = 0.0f;
+        boolean z = this.b;
+        xl3 xl3Var = this.c;
+        switch (b) {
+            case 0:
+                xl3Var.r3.e();
+                if (xl3Var.y1 == animator) {
+                    xl3Var.U4(false, true);
+                    if (z) {
+                        xl3Var.f0[0].a.h1();
+                        mk3 mk3Var = xl3Var.F0;
+                        if (mk3Var != null) {
+                            mk3Var.setVisibility(8);
+                        }
+                        xl3Var.t3 = true;
+                        Activity parentActivity = xl3Var.getParentActivity();
+                        i = ((e) xl3Var).classGuid;
+                        ul.X2(parentActivity, i);
+                        xl3Var.k0.setVisibility(8);
+                        pk3 pk3Var = xl3Var.H3;
+                        if (pk3Var != null) {
+                            pk3Var.setVisibility(8);
+                        }
+                    } else {
+                        xl3Var.u3 = false;
+                        el3 el3Var = xl3Var.D0;
+                        if (el3Var != null) {
+                            el3Var.setVisibility(8);
+                        }
+                        kl3 kl3Var = xl3Var.Y;
+                        if (kl3Var != null) {
+                            kl3Var.d();
+                        }
+                        el3 el3Var2 = xl3Var.D0;
+                        if (el3Var2 != null) {
+                            el3Var2.D0.clear();
+                            el3Var2.L();
+                        }
+                        tl3 tl3Var = xl3Var.f0[0].a;
+                        if (tl3Var.h1) {
+                            tl3Var.h1 = false;
+                            tl3Var.P0(false);
+                        }
+                        xl3Var.t3 = false;
+                        pk3 pk3Var2 = xl3Var.H3;
+                        if (pk3Var2 != null) {
+                            pk3Var2.setVisibility(0);
+                        }
+                    }
+                    View view = xl3Var.fragmentView;
+                    if (view != null) {
+                        view.requestLayout();
+                    }
+                    if (z) {
+                        f = 1.0f;
+                    }
+                    xl3Var.X4(f);
+                    xl3Var.f0[0].a.setVerticalScrollBarEnabled(true);
+                    el3 el3Var3 = xl3Var.D0;
+                    if (el3Var3 != null) {
+                        el3Var3.setBackground(null);
+                    }
+                    xl3Var.y1 = null;
+                    return;
+                }
+                return;
+            case 1:
+                xl3Var.V3 = null;
+                if (!z && (t7Var = xl3Var.n0) != null) {
+                    t7Var.setVisibility(8);
+                    return;
+                }
+                return;
+            default:
+                xl3Var.J = null;
+                xl3Var.L = z;
+                if (!z && !xl3Var.M) {
+                    xl3Var.F0.setVisibility(8);
+                }
+                if (!z) {
+                    xl3Var.W4(0.0f);
+                    xl3Var.A3 = ul.M(81.0f);
+                } else {
+                    xl3Var.A3 = -ul.M(81.0f);
+                    xl3Var.W4(-xl3Var.q3());
+                }
+                while (true) {
+                    wl3[] wl3VarArr = xl3Var.f0;
+                    if (i2 < wl3VarArr.length) {
+                        wl3 wl3Var = wl3VarArr[i2];
+                        if (wl3Var != null) {
+                            wl3Var.a.requestLayout();
+                        }
+                        i2++;
+                    } else {
+                        View view2 = xl3Var.fragmentView;
+                        if (view2 != null) {
+                            view2.requestLayout();
+                            return;
+                        }
+                        return;
+                    }
+                }
+                break;
         }
     }
 }

@@ -1,99 +1,331 @@
 package defpackage;
 
-import java.util.List;
-public final class nta implements ea4 {
-    public final int a;
-    public final int b;
-    public final String c;
-    public int d;
-    public byte e;
-    public ga4 f;
-    public j9c g;
+import androidx.media3.decoder.SimpleDecoderOutputBuffer;
+import java.util.ArrayDeque;
+import java.util.concurrent.Executor;
+public abstract class nta implements rb3 {
+    public final yg4 a;
+    public final wb3[] e;
+    public final yb3[] f;
+    public int g;
+    public int h;
+    public wb3 i;
+    public ub3 j;
+    public boolean k;
+    public boolean l;
+    public int m;
+    public Executor o;
+    public mta p;
+    public mta q;
+    public final Object b = new Object();
+    public long n = -9223372036854775807L;
+    public final ArrayDeque c = new ArrayDeque();
+    public final ArrayDeque d = new ArrayDeque();
 
-    public nta(int i, int i2, String str) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
+    public nta(wb3[] wb3VarArr, yb3[] yb3VarArr) {
+        this.e = wb3VarArr;
+        this.g = wb3VarArr.length;
+        for (int i = 0; i < this.g; i++) {
+            this.e[i] = f();
+        }
+        this.f = yb3VarArr;
+        this.h = yb3VarArr.length;
+        for (int i2 = 0; i2 < this.h; i2++) {
+            this.f[i2] = g();
+        }
+        yg4 yg4Var = new yg4(this);
+        this.a = yg4Var;
+        yg4Var.start();
     }
 
     @Override
-    public final int b(fa4 fa4Var, u21 u21Var) {
-        byte b = this.e;
-        if (b != 1) {
-            if (b == 2) {
-                return -1;
-            }
-            xob.b();
-            return 0;
-        }
-        j9c j9cVar = this.g;
-        j9cVar.getClass();
-        int f = j9cVar.f(fa4Var, 1024, true);
-        if (f == -1) {
-            this.e = (byte) 2;
-            this.g.a(0L, 1, this.d, 0, null);
-            this.d = 0;
-            return 0;
-        }
-        this.d += f;
-        return 0;
-    }
-
-    @Override
-    public final boolean c(fa4 fa4Var) {
+    public final void a(long j) {
         boolean z;
-        int i = this.b;
-        int i2 = this.a;
-        if (i2 != -1 && i != -1) {
+        synchronized (this.b) {
+            if (this.g != this.e.length && !this.k) {
+                z = false;
+            } else {
+                z = true;
+            }
+            u4f.p(z);
+            this.n = j;
+        }
+    }
+
+    @Override
+    public final Object d() {
+        boolean z;
+        wb3 wb3Var;
+        synchronized (this.b) {
+            ub3 ub3Var = this.j;
+            if (ub3Var == null) {
+                if (this.i == null) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                u4f.p(z);
+                int i = this.g;
+                if (i == 0) {
+                    wb3Var = null;
+                } else {
+                    wb3[] wb3VarArr = this.e;
+                    int i2 = i - 1;
+                    this.g = i2;
+                    wb3Var = wb3VarArr[i2];
+                }
+                this.i = wb3Var;
+            } else {
+                throw ub3Var;
+            }
+        }
+        return wb3Var;
+    }
+
+    public wb3 f() {
+        return new wb3(1, 0);
+    }
+
+    @Override
+    public final void flush() {
+        synchronized (this.b) {
+            this.k = true;
+            this.m = 0;
+            wb3 wb3Var = this.i;
+            if (wb3Var != null) {
+                n(wb3Var, false);
+                this.i = null;
+            }
+            while (!this.c.isEmpty()) {
+                n((wb3) this.c.removeFirst(), false);
+            }
+            while (!this.d.isEmpty()) {
+                ((yb3) this.d.removeFirst()).release();
+            }
+        }
+    }
+
+    public yb3 g() {
+        return new SimpleDecoderOutputBuffer(new ow3(this, (byte) 17));
+    }
+
+    public ub3 h(Throwable th) {
+        return new Exception("Unexpected decode error", th);
+    }
+
+    public abstract ub3 i(wb3 wb3Var, yb3 yb3Var, boolean z);
+
+    public final boolean j() {
+        ub3 h;
+        boolean z;
+        synchronized (this.b) {
+            while (!this.l) {
+                if (!this.c.isEmpty() && this.h > 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (z) {
+                    break;
+                }
+                this.b.wait();
+            }
+            if (this.l) {
+                return false;
+            }
+            wb3 wb3Var = (wb3) this.c.removeFirst();
+            yb3[] yb3VarArr = this.f;
+            int i = this.h - 1;
+            this.h = i;
+            yb3 yb3Var = yb3VarArr[i];
+            boolean z2 = this.k;
+            this.k = false;
+            if (wb3Var.isEndOfStream()) {
+                yb3Var.addFlag(4);
+            } else {
+                yb3Var.timeUs = wb3Var.e;
+                if (wb3Var.isFirstSample()) {
+                    yb3Var.addFlag(134217728);
+                }
+                if (!l(wb3Var.e)) {
+                    yb3Var.shouldBeSkipped = true;
+                }
+                try {
+                    h = i(wb3Var, yb3Var, z2);
+                } catch (OutOfMemoryError e) {
+                    h = h(e);
+                } catch (RuntimeException e2) {
+                    h = h(e2);
+                }
+                if (h != null) {
+                    synchronized (this.b) {
+                        this.j = h;
+                    }
+                    return false;
+                }
+            }
+            synchronized (this.b) {
+                if (this.k) {
+                    yb3Var.release();
+                } else {
+                    boolean z3 = yb3Var.shouldBeSkipped;
+                    int i2 = this.m;
+                    if (z3) {
+                        this.m = i2 + 1;
+                        yb3Var.release();
+                    } else {
+                        yb3Var.skippedOutputBufferCount = i2;
+                        this.m = 0;
+                        this.d.addLast(yb3Var);
+                        mta mtaVar = this.p;
+                        Executor executor = this.o;
+                        if (mtaVar != null && executor != null) {
+                            executor.execute(mtaVar);
+                        }
+                    }
+                }
+                n(wb3Var, true);
+            }
+            return true;
+        }
+    }
+
+    @Override
+    public final yb3 c() {
+        synchronized (this.b) {
+            ub3 ub3Var = this.j;
+            if (ub3Var == null) {
+                if (this.d.isEmpty()) {
+                    return null;
+                }
+                return (yb3) this.d.removeFirst();
+            }
+            throw ub3Var;
+        }
+    }
+
+    public final boolean l(long j) {
+        boolean z;
+        synchronized (this.b) {
+            long j2 = this.n;
+            if (j2 != -9223372036854775807L && j < j2) {
+                z = false;
+            } else {
+                z = true;
+            }
+        }
+        return z;
+    }
+
+    @Override
+    public final void e(wb3 wb3Var) {
+        boolean z;
+        synchronized (this.b) {
+            ub3 ub3Var = this.j;
+            if (ub3Var == null) {
+                if (wb3Var == this.i) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                u4f.f(z);
+                this.c.addLast(wb3Var);
+                if (!this.c.isEmpty() && this.h > 0) {
+                    this.b.notify();
+                }
+                this.i = null;
+            } else {
+                throw ub3Var;
+            }
+        }
+    }
+
+    public final void n(wb3 wb3Var, boolean z) {
+        wb3Var.clear();
+        int i = this.g;
+        this.g = i + 1;
+        this.e[i] = wb3Var;
+        mta mtaVar = this.q;
+        Executor executor = this.o;
+        if (z && mtaVar != null && executor != null) {
+            executor.execute(mtaVar);
+        }
+    }
+
+    public final void o(yb3 yb3Var) {
+        synchronized (this.b) {
+            yb3Var.clear();
+            yb3[] yb3VarArr = this.f;
+            int i = this.h;
+            this.h = i + 1;
+            yb3VarArr[i] = yb3Var;
+            if (!this.c.isEmpty() && this.h > 0) {
+                this.b.notify();
+            }
+        }
+    }
+
+    public final void p(final qb3 qb3Var, Executor executor) {
+        synchronized (this.b) {
+            this.o = executor;
+            this.p = new Runnable() {
+                @Override
+                public final void run() {
+                    byte b = r2;
+                    qb3 qb3Var2 = qb3Var;
+                    switch (b) {
+                        case 0:
+                            qb3Var2.a();
+                            return;
+                        default:
+                            qb3Var2.b();
+                            return;
+                    }
+                }
+            };
+            this.q = new Runnable() {
+                @Override
+                public final void run() {
+                    byte b = r2;
+                    qb3 qb3Var2 = qb3Var;
+                    switch (b) {
+                        case 0:
+                            qb3Var2.a();
+                            return;
+                        default:
+                            qb3Var2.b();
+                            return;
+                    }
+                }
+            };
+        }
+    }
+
+    public final void q(int i) {
+        boolean z;
+        int i2 = this.g;
+        wb3[] wb3VarArr = this.e;
+        if (i2 == wb3VarArr.length) {
             z = true;
         } else {
             z = false;
         }
-        q4f.p(z);
-        l48 l48Var = new l48(i);
-        ((bd3) fa4Var).d(l48Var.a, 0, i, false);
-        if (l48Var.H() == i2) {
-            return true;
+        u4f.p(z);
+        for (wb3 wb3Var : wb3VarArr) {
+            wb3Var.c(i);
         }
-        return false;
     }
 
     @Override
-    public final void d(long j, long j2) {
-        if (j != 0 && this.e != 1) {
-            return;
+    public void release() {
+        synchronized (this.b) {
+            this.l = true;
+            this.b.notify();
         }
-        this.e = (byte) 1;
-        this.d = 0;
-    }
-
-    @Override
-    public final List e() {
-        ps5 ps5Var = rs5.b;
-        return yf9.e;
-    }
-
-    @Override
-    public final void f(ga4 ga4Var) {
-        this.f = ga4Var;
-        j9c e0 = ga4Var.e0(1024, 4);
-        this.g = e0;
-        lr4 lr4Var = new lr4();
-        String str = this.c;
-        lr4Var.r = uk7.n(str);
-        lr4Var.s = uk7.n(str);
-        wub.w(lr4Var, e0);
-        this.f.B();
-        this.f.m0(new Object());
-        this.e = (byte) 1;
-    }
-
-    @Override
-    public final ea4 a() {
-        return this;
-    }
-
-    @Override
-    public final void release() {
+        try {
+            this.a.join();
+        } catch (InterruptedException unused) {
+            Thread.currentThread().interrupt();
+        }
     }
 }

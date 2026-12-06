@@ -1,130 +1,71 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.SpannableString;
-import android.text.style.CharacterStyle;
-import android.text.style.ClickableSpan;
-import android.view.MotionEvent;
-import android.view.ViewConfiguration;
-import android.widget.TextView;
-public final class zw3 extends ywa {
-    public final va6 V;
-    public za6 W;
-    public boolean a0;
-    public boolean b0;
-    public boolean c0;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+public final class zw3 extends vy5 {
+    public boolean e;
+    public final bx3 f;
 
-    public zw3(Context context) {
-        super(null, context, true);
-        this.V = new va6(this);
+    public zw3(bx3 bx3Var) {
+        this.f = bx3Var;
     }
 
     @Override
-    public final ClickableSpan a(int i, int i2) {
-        Layout layout = getLayout();
-        if (layout == null) {
-            return null;
-        }
-        int paddingLeft = i - getPaddingLeft();
-        int paddingTop = i2 - getPaddingTop();
-        int lineForVertical = layout.getLineForVertical(paddingTop);
-        float f = paddingLeft;
-        int offsetForHorizontal = layout.getOffsetForHorizontal(lineForVertical, f);
-        float lineLeft = getLayout().getLineLeft(lineForVertical);
-        if (lineLeft <= f && layout.getLineWidth(lineForVertical) + lineLeft >= f && paddingTop >= 0 && paddingTop <= layout.getHeight()) {
-            ClickableSpan[] clickableSpanArr = (ClickableSpan[]) new SpannableString(layout.getText()).getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
-            if (clickableSpanArr.length != 0 && !pl.C1()) {
-                return clickableSpanArr[0];
-            }
-        }
-        return null;
+    public final void a(RecyclerView recyclerView, ef9 ef9Var) {
+        super.a(recyclerView, ef9Var);
+        ef9Var.a.setPressed(false);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float paddingLeft;
-        canvas.save();
-        if (!this.a0) {
-            float f = 0.0f;
-            if (this.b0) {
-                paddingLeft = 0.0f;
+    public final boolean o(RecyclerView recyclerView, ef9 ef9Var, ef9 ef9Var2) {
+        boolean z;
+        boolean z2 = false;
+        if (ef9Var.f != ef9Var2.f) {
+            return false;
+        }
+        int b = ef9Var.b();
+        int b2 = ef9Var2.b();
+        bx3 bx3Var = this.f;
+        yw3 yw3Var = bx3Var.a;
+        bx3 bx3Var2 = yw3Var.f;
+        int i = bx3Var2.n;
+        ArrayList arrayList = bx3Var2.e;
+        int i2 = b - i;
+        int i3 = b2 - i;
+        int i4 = bx3Var2.r - i;
+        if (i2 >= 0 && i3 >= 0 && i2 < i4 && i3 < i4) {
+            arrayList.set(i2, (Long) arrayList.get(i3));
+            arrayList.set(i3, (Long) arrayList.get(i2));
+            yw3Var.j(b, b2);
+            jh5 jh5Var = (jh5) ef9Var.a;
+            if (b2 != bx3Var.r - 1) {
+                z = true;
             } else {
-                paddingLeft = getPaddingLeft();
+                z = false;
             }
-            if (!this.c0) {
-                f = getPaddingTop();
+            jh5Var.setDrawDivider(z);
+            jh5 jh5Var2 = (jh5) ef9Var2.a;
+            if (b != bx3Var.r - 1) {
+                z2 = true;
             }
-            canvas.translate(paddingLeft, f);
+            jh5Var2.setDrawDivider(z2);
+            this.e = true;
         }
-        if (this.V.g(canvas)) {
-            invalidate();
-        }
-        canvas.restore();
-        super.onDraw(canvas);
+        return true;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        CharacterStyle characterStyle;
-        va6 va6Var = this.V;
-        if (va6Var != null) {
-            Layout layout = getLayout();
-            ClickableSpan a = a((int) motionEvent.getX(), (int) motionEvent.getY());
-            if (a != null && motionEvent.getAction() == 0) {
-                za6 za6Var = new za6(a, null, motionEvent.getX(), motionEvent.getY(), 0);
-                this.W = za6Var;
-                va6Var.a(za6Var, null);
-                SpannableString spannableString = new SpannableString(layout.getText());
-                int spanStart = spannableString.getSpanStart(this.W.i);
-                int spanEnd = spannableString.getSpanEnd(this.W.i);
-                oa6 b = this.W.b();
-                b.d(layout, spanStart, getPaddingTop());
-                layout.getSelectionPath(spanStart, spanEnd, b);
-                pl.f3(new ho3(this, za6Var, a, (byte) 3), ViewConfiguration.getLongPressTimeout());
-                return true;
+    public final void q(ef9 ef9Var, int i) {
+        bx3 bx3Var = this.f;
+        if (i != 0) {
+            bx3Var.b.N0(false);
+            ef9Var.a.setPressed(true);
+        } else if (this.e) {
+            ax3 ax3Var = bx3Var.f;
+            if (ax3Var != null) {
+                ax3Var.a();
             }
-            if (motionEvent.getAction() == 1) {
-                va6Var.e(true);
-                za6 za6Var2 = this.W;
-                if (za6Var2 != null && (characterStyle = za6Var2.i) == a) {
-                    if (characterStyle != null) {
-                        ((ClickableSpan) characterStyle).onClick(this);
-                    }
-                    this.W = null;
-                    return true;
-                }
-                this.W = null;
-            }
-            if (motionEvent.getAction() == 3) {
-                va6Var.e(true);
-                this.W = null;
-            }
+            this.e = false;
         }
-        if (this.W != null || super.onTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public void setDisablePaddingsOffset(boolean z) {
-        this.a0 = z;
-    }
-
-    @Override
-    public void setDisablePaddingsOffsetX(boolean z) {
-        this.b0 = z;
-    }
-
-    @Override
-    public void setDisablePaddingsOffsetY(boolean z) {
-        this.c0 = z;
-    }
-
-    @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(ux3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
     }
 }

@@ -1,65 +1,128 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import org.telegram.messenger.a;
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraView;
-public final class z59 implements Runnable {
-    public final byte a;
-    public final d69 b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class z59 extends View {
+    public final int a;
+    public jm b;
+    public final Paint c;
+    public long d;
+    public TLRPC.Document e;
+    public String f;
+    public float h;
+    public float n;
+    public float r;
 
-    public z59(d69 d69Var, byte b) {
-        this.a = b;
-        this.b = d69Var;
+    public z59(Context context, int i) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.n = 1.0f;
+        this.r = 1.0f;
+        this.a = i;
+        paint.setColor(738197503);
+    }
+
+    public String getKey() {
+        return this.f;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        d69 d69Var = this.b;
-        switch (b) {
-            case 0:
-                d69Var.g();
-                d69Var.a.H(d69Var);
-                return;
-            case 1:
-                yf0 yf0Var = d69Var.j0;
-                if (yf0Var != null) {
-                    yf0Var.d();
-                    d69Var.j0 = null;
-                }
-                Bitmap bitmap = d69Var.l0;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    d69Var.l0 = null;
-                }
-                d69Var.g0.quitSafely();
-                return;
-            case 2:
-                try {
-                    Context context = a.b;
-                    ?? obj = new Object();
-                    obj.a = 256;
-                    d69Var.j0 = new yf0(new kod(context, (x4f) obj));
-                } catch (Throwable th) {
-                    ef4.g(th, true);
-                }
-                d69Var.k0 = new e59((byte) 0);
-                return;
-            default:
-                if (!d69Var.W && !d69Var.V && d69Var.b == null && CameraView.isCameraAllowed()) {
-                    CameraController.getInstance().initCamera(null);
-                    CameraView cameraView = new CameraView(d69Var.getContext(), false);
-                    cameraView.setUseMaxPreview(true);
-                    cameraView.setOptimizeForBarcode(true);
-                    cameraView.setAlpha(0.0f);
-                    cameraView.setDelegate(new ue8(d69Var, cameraView, (byte) 17));
-                    d69Var.b = cameraView;
-                    d69Var.addView(cameraView, 0, j0f.c(-1.0f, -1));
-                    return;
-                }
-                return;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        jm jmVar = this.b;
+        if (jmVar != null) {
+            jmVar.b(this);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        jm jmVar = this.b;
+        if (jmVar != null) {
+            jmVar.o(this);
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        am amVar;
+        if (isPressed()) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        float f2 = this.h;
+        if (f2 != f) {
+            if (Math.abs(f2 - f) >= 0.02f) {
+                float f3 = this.h;
+                f = xg4.A(f, f3, 0.35f, f3);
+            }
+            this.h = f;
+            invalidate();
+        }
+        float f4 = (1.0f - (this.h * 0.2f)) * this.n * this.r;
+        if (f4 > 0.01f) {
+            float width = getWidth() * 0.78f * f4;
+            float width2 = getWidth() / 2.0f;
+            float height = getHeight() / 2.0f;
+            jm jmVar = this.b;
+            if (jmVar == null || (amVar = jmVar.k) == null || !amVar.B()) {
+                canvas.drawCircle(width2, height, 0.42f * width, this.c);
+            }
+            jm jmVar2 = this.b;
+            if (jmVar2 != null) {
+                float f5 = width / 2.0f;
+                jmVar2.setBounds((int) (width2 - f5), (int) (height - f5), (int) (width2 + f5), (int) (height + f5));
+                f69.b(canvas, this.b);
+            }
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        setMeasuredDimension(size, size);
+    }
+
+    public void set(TLRPC.Document document) {
+        long j = document.id;
+        if (j == 0) {
+            if (this.b != null && isAttachedToWindow()) {
+                this.b.o(this);
+            }
+            this.b = null;
+            this.d = 0L;
+            this.e = document;
+            this.f = null;
+            invalidate();
+        } else if (j == this.d && this.b != null) {
+        } else {
+            if (this.b != null && isAttachedToWindow()) {
+                this.b.o(this);
+            }
+            this.d = document.id;
+            this.e = document;
+            this.f = "c:" + document.id;
+            this.b = jm.l(this.a, 2, document);
+            if (isAttachedToWindow()) {
+                this.b.b(this);
+            }
+            setContentDescription(document.id + "");
+            invalidate();
+        }
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        if (z != isPressed()) {
+            super.setPressed(z);
+            invalidate();
         }
     }
 }

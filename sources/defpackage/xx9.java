@@ -1,17 +1,17 @@
 package defpackage;
-public final class xx9 implements fkc {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public xx9(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class xx9 extends ViewOutlineProvider {
+    public final hy9 a;
+
+    public xx9(hy9 hy9Var) {
+        this.a = hy9Var;
     }
 
     @Override
-    public final void a(java.lang.Object r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xx9.a(java.lang.Object):void");
+    public final void getOutline(View view, Outline outline) {
+        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), (1.0f - this.a.U) * ul.M(12.0f));
     }
 }

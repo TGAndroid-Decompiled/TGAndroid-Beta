@@ -1,7 +1,29 @@
 package defpackage;
-public final class b00 extends tba {
+
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
+public final class b00 implements View.OnClickListener {
+    public final byte a;
+    public final dy0 b;
+
+    public b00(dy0 dy0Var, byte b) {
+        this.a = b;
+        this.b = dy0Var;
+    }
+
     @Override
-    public final c41 U0() {
-        return new c41(this.c, this.H0);
+    public final void onClick(View view) {
+        byte b = this.a;
+        dy0 dy0Var = this.b;
+        switch (b) {
+            case 0:
+                dy0Var.run();
+                return;
+            default:
+                RectF rectF = ProfileActivity.s7;
+                dy0Var.run();
+                return;
+        }
     }
 }

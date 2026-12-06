@@ -1,30 +1,18 @@
 package defpackage;
-public final class fxd extends khc {
-    public static final Object c = new Object();
-    public Object b;
 
-    public fxd(Object obj) {
-        super((byte) 10);
-        this.b = obj;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class fxd extends pp5 {
+    public final Boolean b;
+    public final TaskCompletionSource c;
+
+    public fxd(Boolean bool, TaskCompletionSource taskCompletionSource) {
+        this.b = bool;
+        this.c = taskCompletionSource;
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.b != c) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        Object obj = this.b;
-        Object obj2 = c;
-        if (obj != obj2) {
-            this.b = obj2;
-            return obj;
-        }
-        ea5.o();
-        return null;
+    public final void T(Status status) {
+        n8f.a(status, this.b, this.c);
     }
 }

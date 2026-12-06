@@ -1,17 +1,20 @@
 package defpackage;
-public final class z9f implements gx7 {
-    public static final z9f a = new Object();
+public interface z9f {
+    boolean a(Object obj);
 
-    static {
-        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
+    void b(Object obj);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, ynd yndVar);
+
+    void d(Object obj, sg9 sg9Var);
+
+    void e(p0f p0fVar, p0f p0fVar2);
+
+    boolean f(p0f p0fVar, p0f p0fVar2);
+
+    int g(p0f p0fVar);
+
+    Object zza();
+
+    int zzb(Object obj);
 }

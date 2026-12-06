@@ -1,27 +1,28 @@
 package defpackage;
-public final class ilb extends IllegalStateException {
-    public final byte a;
-    public final int b;
 
-    public ilb(int r3, int r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ilb.<init>(int, int):void");
+import java.io.IOException;
+public abstract class ilb extends Exception {
+    public final String a;
+
+    public ilb(String str, String str2) {
+        super(str, null);
+        this.a = str2;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && ilb.class == obj.getClass()) {
-                ilb ilbVar = (ilb) obj;
-                if (this.a == ilbVar.a && this.b == ilbVar.b) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    @Override
+    public final String toString() {
+        String str;
+        String str2 = this.a;
+        if (str2 != null) {
+            str = f10.i("; request-id: ", str2);
+        } else {
+            str = "";
         }
-        return true;
+        return f10.k(new StringBuilder(), super.toString(), str);
     }
 
-    public final int hashCode() {
-        return ((527 + this.a) * 31) + this.b;
+    public ilb(String str, String str2, IOException iOException) {
+        super(str, iOException);
+        this.a = str2;
     }
 }

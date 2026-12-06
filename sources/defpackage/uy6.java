@@ -1,165 +1,180 @@
 package defpackage;
 
-import android.widget.SeekBar;
-import j$.util.DesugarCollections;
-public final class uy6 extends m07 {
-    public final byte a;
-    public final qp b;
+import android.media.MediaRoute2Info;
+import android.media.MediaRouter2;
+import android.os.Bundle;
+import android.os.DeadObjectException;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
+import android.util.SparseArray;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class uy6 extends n07 {
+    public final String f;
+    public final MediaRouter2.RoutingController g;
+    public final Messenger h;
+    public final Messenger i;
+    public final Handler k;
+    public sz6 o;
+    public final yy6 p;
+    public final SparseArray j = new SparseArray();
+    public final AtomicInteger l = new AtomicInteger(1);
+    public final pa6 m = new pa6(this, (byte) 23);
+    public int n = -1;
 
-    public uy6(qp qpVar, byte b) {
-        this.a = b;
-        this.b = qpVar;
+    public uy6(yy6 yy6Var, MediaRouter2.RoutingController routingController, String str) {
+        Messenger messenger;
+        this.p = yy6Var;
+        this.g = routingController;
+        this.f = str;
+        Messenger n = yy6.n(routingController);
+        this.h = n;
+        if (n == null) {
+            messenger = null;
+        } else {
+            messenger = new Messenger(new d1(this));
+        }
+        this.i = messenger;
+        this.k = new Handler(Looper.getMainLooper());
     }
 
     @Override
-    public final void d(r07 r07Var) {
-        byte b = this.a;
-        qp qpVar = this.b;
-        switch (b) {
-            case 0:
-                ((xy6) qpVar).f();
+    public final void d() {
+        this.g.release();
+    }
+
+    @Override
+    public final void f(int i) {
+        MediaRouter2.RoutingController routingController = this.g;
+        if (routingController == null) {
+            return;
+        }
+        routingController.setVolume(i);
+        this.n = i;
+        Handler handler = this.k;
+        pa6 pa6Var = this.m;
+        handler.removeCallbacks(pa6Var);
+        handler.postDelayed(pa6Var, 1000L);
+    }
+
+    @Override
+    public final void i(int i) {
+        MediaRouter2.RoutingController routingController = this.g;
+        if (routingController == null) {
+            return;
+        }
+        int i2 = this.n;
+        if (i2 < 0) {
+            i2 = routingController.getVolume();
+        }
+        int max = Math.max(0, Math.min(i2 + i, this.g.getVolumeMax()));
+        this.n = max;
+        this.g.setVolume(max);
+        Handler handler = this.k;
+        pa6 pa6Var = this.m;
+        handler.removeCallbacks(pa6Var);
+        handler.postDelayed(pa6Var, 1000L);
+    }
+
+    @Override
+    public final void m(String str) {
+        if (str != null && !str.isEmpty()) {
+            MediaRoute2Info o = this.p.o(str);
+            if (o == null) {
+                Log.w("MR2Provider", "onAddMemberRoute: Specified route not found. routeId=".concat(str));
                 return;
-            case 1:
-            default:
+            } else {
+                this.g.selectRoute(o);
                 return;
-            case 2:
-                ((tz6) qpVar).e();
+            }
+        }
+        Log.w("MR2Provider", "onAddMemberRoute: Ignoring null or empty routeId.");
+    }
+
+    @Override
+    public final void n(String str) {
+        if (str != null && !str.isEmpty()) {
+            MediaRoute2Info o = this.p.o(str);
+            if (o == null) {
+                Log.w("MR2Provider", "onRemoveMemberRoute: Specified route not found. routeId=".concat(str));
                 return;
-            case 3:
-                ((e07) qpVar).n();
+            } else {
+                this.g.deselectRoute(o);
                 return;
+            }
+        }
+        Log.w("MR2Provider", "onRemoveMemberRoute: Ignoring null or empty routeId.");
+    }
+
+    @Override
+    public final void o(List list) {
+        if (list != null && !list.isEmpty()) {
+            String str = (String) list.get(0);
+            yy6 yy6Var = this.p;
+            MediaRoute2Info o = yy6Var.o(str);
+            if (o == null) {
+                Log.w("MR2Provider", "onUpdateMemberRoutes: Specified route not found. routeId=" + str);
+                return;
+            }
+            yy6Var.r.transferTo(o);
+            return;
+        }
+        Log.w("MR2Provider", "onUpdateMemberRoutes: Ignoring null or empty routeIds.");
+    }
+
+    public final String p() {
+        sz6 sz6Var = this.o;
+        if (sz6Var != null) {
+            return sz6Var.d();
+        }
+        return this.g.getId();
+    }
+
+    public final void q(int i, String str) {
+        Messenger messenger;
+        MediaRouter2.RoutingController routingController = this.g;
+        if (routingController != null && !routingController.isReleased() && (messenger = this.h) != null) {
+            int andIncrement = this.l.getAndIncrement();
+            Message obtain = Message.obtain();
+            obtain.what = 7;
+            obtain.arg1 = andIncrement;
+            Bundle bundle = new Bundle();
+            bundle.putInt("volume", i);
+            bundle.putString("routeId", str);
+            obtain.setData(bundle);
+            obtain.replyTo = this.i;
+            try {
+                messenger.send(obtain);
+            } catch (DeadObjectException unused) {
+            } catch (RemoteException e) {
+                Log.e("MR2Provider", "Could not send control request to service.", e);
+            }
         }
     }
 
-    @Override
-    public final void e(r07 r07Var) {
-        or3 b;
-        g07 g07Var;
-        byte b2 = this.a;
-        qp qpVar = this.b;
-        switch (b2) {
-            case 0:
-                ((xy6) qpVar).f();
-                return;
-            case 1:
-                ((jz6) qpVar).q(true);
-                return;
-            case 2:
-                ((tz6) qpVar).e();
-                return;
-            default:
-                e07 e07Var = (e07) qpVar;
-                if (r07Var == e07Var.r && r07.a() != null) {
-                    q07 q07Var = r07Var.a;
-                    t07.b();
-                    for (r07 r07Var2 : DesugarCollections.unmodifiableList(q07Var.b)) {
-                        if (!DesugarCollections.unmodifiableList(e07Var.r.v).contains(r07Var2) && (b = e07Var.r.b(r07Var2)) != null && (g07Var = (g07) b.a) != null && g07Var.d && !e07Var.w.contains(r07Var2)) {
-                            e07Var.o();
-                            e07Var.l();
-                            return;
-                        }
-                    }
-                }
-                e07Var.n();
-                return;
-        }
-    }
-
-    @Override
-    public final void f(r07 r07Var) {
-        byte b = this.a;
-        qp qpVar = this.b;
-        switch (b) {
-            case 0:
-                ((xy6) qpVar).f();
-                return;
-            case 1:
-            default:
-                return;
-            case 2:
-                ((tz6) qpVar).e();
-                return;
-            case 3:
-                ((e07) qpVar).n();
-                return;
-        }
-    }
-
-    @Override
-    public final void g(r07 r07Var) {
-        byte b = this.a;
-        qp qpVar = this.b;
-        switch (b) {
-            case 0:
-                ((xy6) qpVar).dismiss();
-                return;
-            case 1:
-            default:
-                return;
-            case 2:
-                ((tz6) qpVar).dismiss();
-                return;
-            case 3:
-                e07 e07Var = (e07) qpVar;
-                e07Var.r = r07Var;
-                e07Var.o();
-                e07Var.l();
-                return;
-        }
-    }
-
-    @Override
-    public final void i() {
-        byte b = this.a;
-        qp qpVar = this.b;
-        switch (b) {
-            case 1:
-                ((jz6) qpVar).q(false);
-                return;
-            case 2:
-            default:
-                return;
-            case 3:
-                ((e07) qpVar).n();
-                return;
-        }
-    }
-
-    @Override
-    public final void k(r07 r07Var) {
-        wz6 wz6Var;
-        boolean z;
-        byte b = this.a;
-        qp qpVar = this.b;
-        switch (b) {
-            case 1:
-                jz6 jz6Var = (jz6) qpVar;
-                SeekBar seekBar = (SeekBar) jz6Var.i0.get(r07Var);
-                int i = r07Var.p;
-                short s = jz6.G0;
-                if (seekBar != null && jz6Var.d0 != r07Var) {
-                    seekBar.setProgress(i);
-                    return;
-                }
-                return;
-            case 2:
-            default:
-                return;
-            case 3:
-                int i2 = e07.k0;
-                e07 e07Var = (e07) qpVar;
-                if (e07Var.N != r07Var && (wz6Var = (wz6) e07Var.M.get(r07Var.c)) != null) {
-                    int i3 = wz6Var.v.p;
-                    if (i3 == 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    wz6Var.u(z);
-                    wz6Var.x.setProgress(i3);
-                    return;
-                }
-                return;
+    public final void r(int i, String str) {
+        Messenger messenger;
+        MediaRouter2.RoutingController routingController = this.g;
+        if (routingController != null && !routingController.isReleased() && (messenger = this.h) != null) {
+            int andIncrement = this.l.getAndIncrement();
+            Message obtain = Message.obtain();
+            obtain.what = 8;
+            obtain.arg1 = andIncrement;
+            Bundle bundle = new Bundle();
+            bundle.putInt("volume", i);
+            bundle.putString("routeId", str);
+            obtain.setData(bundle);
+            obtain.replyTo = this.i;
+            try {
+                messenger.send(obtain);
+            } catch (DeadObjectException unused) {
+            } catch (RemoteException e) {
+                Log.e("MR2Provider", "Could not send control request to service.", e);
+            }
         }
     }
 }

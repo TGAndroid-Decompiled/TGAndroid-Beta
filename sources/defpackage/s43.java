@@ -1,36 +1,73 @@
 package defpackage;
-public final class s43 implements Runnable {
-    public final byte a;
-    public final u43 b;
 
-    public s43(u43 u43Var, byte b) {
-        this.a = b;
-        this.b = u43Var;
+import android.content.Intent;
+import android.os.Bundle;
+import android.os.CancellationSignal;
+import android.os.Parcel;
+import android.os.ResultReceiver;
+import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.Set;
+import java.util.concurrent.Executor;
+public abstract class s43 {
+    public static final n43 a = new Object();
+    public static final Set b;
+    public static final boolean c;
+    public static final int d = 0;
+
+    static {
+        Set set;
+        Integer[] numArr = {7, 20};
+        int length = numArr.length;
+        if (length != 0) {
+            if (length != 1) {
+                set = new LinkedHashSet(lp6.b(numArr.length));
+                for (Integer num : numArr) {
+                    set.add(num);
+                }
+            } else {
+                set = Collections.singleton(numArr[0]);
+                set.getClass();
+            }
+        } else {
+            set = i54.a;
+        }
+        b = set;
+        c = true;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        u43 u43Var = this.b;
-        switch (b) {
-            case 0:
-                f43 f43Var = u43Var.f;
-                if (f43Var != null) {
-                    f43Var.a(new r23("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
-                    return;
-                } else {
-                    yv5.e("callback");
-                    throw null;
-                }
-            default:
-                f43 f43Var2 = u43Var.f;
-                if (f43Var2 != null) {
-                    f43Var2.a(new p33(new i1((byte) 26), "Upon handling create public key credential response, fido module giving null bytes indicating internal error"));
-                    return;
-                } else {
-                    yv5.e("callback");
-                    throw null;
-                }
+    public static void a(ResultReceiver resultReceiver, Intent intent, String str) {
+        resultReceiver.getClass();
+        intent.putExtra("TYPE", str);
+        intent.putExtra("ACTIVITY_REQUEST_CODE", c ? 1 : 0);
+        intent.putExtra("RESULT_RECEIVER", c(resultReceiver));
+        intent.setFlags(65536);
+    }
+
+    public static boolean b(Bundle bundle, ov4 ov4Var, Executor executor, j43 j43Var, CancellationSignal cancellationSignal) {
+        executor.getClass();
+        j43Var.getClass();
+        if (!bundle.getBoolean("FAILURE_RESPONSE")) {
+            return false;
         }
+        Object invoke = ov4Var.invoke(bundle.getString("EXCEPTION_TYPE"), bundle.getString("EXCEPTION_MESSAGE"));
+        CredentialProviderPlayServicesImpl.Companion.getClass();
+        if (!g53.a(cancellationSignal)) {
+            executor.execute(new dx2(j43Var, invoke, (byte) 17));
+            return true;
+        }
+        return true;
+    }
+
+    public static ResultReceiver c(ResultReceiver resultReceiver) {
+        Parcel obtain = Parcel.obtain();
+        obtain.getClass();
+        resultReceiver.getClass();
+        resultReceiver.writeToParcel(obtain, 0);
+        obtain.setDataPosition(0);
+        ResultReceiver resultReceiver2 = (ResultReceiver) ResultReceiver.CREATOR.createFromParcel(obtain);
+        obtain.recycle();
+        return resultReceiver2;
     }
 }

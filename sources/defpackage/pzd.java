@@ -1,17 +1,9 @@
 package defpackage;
-public final class pzd implements gx7 {
-    public static final pzd a = new Object();
 
-    static {
-        wub.z(wub.o(fkd.class, new cjd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+public abstract class pzd {
+    public static Drawable a(Context context, int i) {
+        return xk9.d().g(context, i);
     }
 }

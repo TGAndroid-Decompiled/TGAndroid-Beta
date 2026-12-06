@@ -1,124 +1,96 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.graphics.PointF;
-import android.text.TextUtils;
-import android.util.SparseArray;
-import android.view.TextureView;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicReference;
-import org.telegram.messenger.Utilities;
-public final class f59 implements Runnable {
+import android.animation.ValueAnimator;
+public final class f59 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final hd1 b;
+    public final i59 b;
 
-    public f59(hd1 hd1Var, byte b) {
+    public f59(i59 i59Var, byte b) {
         this.a = b;
-        this.b = hd1Var;
+        this.b = i59Var;
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        yf0 yf0Var;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        g59 g59Var = null;
-        hd1 hd1Var = this.b;
+        i59 i59Var = this.b;
         switch (b) {
             case 0:
-                if (((AtomicReference) hd1Var.b).get() != null && ((gib) hd1Var.f) != null && !((AtomicBoolean) hd1Var.c).get()) {
-                    TextureView textureView = ((gib) hd1Var.f).getTextureView();
-                    if (textureView != null) {
-                        int width = textureView.getWidth();
-                        int height = textureView.getHeight();
-                        if (width > 720 || height > 720) {
-                            float f = width;
-                            float f2 = height;
-                            float min = Math.min(720.0f / f, 720.0f / f2);
-                            width = (int) (f * min);
-                            height = (int) (f2 * min);
-                        }
-                        boolean z2 = true;
-                        int max = Math.max(1, width);
-                        int max2 = Math.max(1, height);
-                        Bitmap bitmap = (Bitmap) hd1Var.g;
-                        if (bitmap == null || max != bitmap.getWidth() || max2 != ((Bitmap) hd1Var.g).getHeight()) {
-                            hd1Var.g = Bitmap.createBitmap(max, max2, Bitmap.Config.ARGB_8888);
-                        }
-                        textureView.getBitmap((Bitmap) hd1Var.g);
-                        Bitmap bitmap2 = (Bitmap) hd1Var.g;
-                        String str = (String) hd1Var.a;
-                        if (bitmap2 != null && (yf0Var = (yf0) ((AtomicReference) hd1Var.b).get()) != null && yf0Var.b.k()) {
-                            int width2 = bitmap2.getWidth();
-                            int height2 = bitmap2.getHeight();
-                            oo3 oo3Var = new oo3((byte) 4);
-                            int width3 = bitmap2.getWidth();
-                            int height3 = bitmap2.getHeight();
-                            oo3Var.d = bitmap2;
-                            pd0 pd0Var = (pd0) oo3Var.b;
-                            pd0Var.a = width3;
-                            pd0Var.b = height3;
-                            SparseArray h = yf0Var.h(oo3Var);
-                            for (int i = 0; i < h.size(); i++) {
-                                xf0 xf0Var = (xf0) h.valueAt(i);
-                                String str2 = xf0Var.b;
-                                Point[] pointArr = xf0Var.e;
-                                if (str2 != null) {
-                                    String trim = str2.trim();
-                                    if (!trim.startsWith(str)) {
-                                        if (!trim.startsWith("https://" + str)) {
-                                            if (!trim.startsWith("http://" + str)) {
-                                            }
-                                        }
-                                    }
-                                    PointF[] pointFArr = new PointF[pointArr.length];
-                                    for (int i2 = 0; i2 < pointArr.length; i2++) {
-                                        Point point = pointArr[i2];
-                                        pointFArr[i2] = new PointF(point.x / width2, point.y / height2);
-                                    }
-                                    g59Var = new g59(trim, pointFArr);
-                                }
-                            }
-                        }
-                        g59 g59Var2 = (g59) hd1Var.e;
-                        if (g59Var2 != null) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        if (g59Var == null) {
-                            z2 = false;
-                        }
-                        if (z == z2) {
-                            if (g59Var != null && g59Var2 != null) {
-                                PointF[] pointFArr2 = g59Var.b;
-                                PointF[] pointFArr3 = g59Var2.b;
-                                if (TextUtils.equals(g59Var.a, g59Var2.a)) {
-                                    if (pointFArr2 != pointFArr3) {
-                                        if (pointFArr2.length == pointFArr3.length) {
-                                            for (int i3 = 0; i3 < pointFArr2.length; i3++) {
-                                                if (Math.abs(pointFArr2[i3].x - pointFArr3[i3].x) <= 0.001f && Math.abs(pointFArr2[i3].y - pointFArr3[i3].y) <= 0.001f) {
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        hd1Var.e = g59Var;
-                        pl.e3(new qy8(hd1Var, g59Var, (byte) 6));
-                    }
-                    if (!((AtomicBoolean) hd1Var.c).get()) {
-                        Utilities.e.a((f59) hd1Var.h);
-                        Utilities.e.c((f59) hd1Var.h, hd1Var.d());
-                        return;
-                    }
+                i59Var.p = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sh3 sh3Var = i59Var.H;
+                if (sh3Var != null) {
+                    sh3Var.invalidate();
+                    return;
+                }
+                return;
+            case 1:
+                i59Var.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sh3 sh3Var2 = i59Var.H;
+                if (sh3Var2 != null) {
+                    sh3Var2.invalidate();
+                    return;
+                }
+                return;
+            case 2:
+                i59Var.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sh3 sh3Var3 = i59Var.H;
+                if (sh3Var3 != null) {
+                    sh3Var3.invalidate();
+                    return;
+                }
+                return;
+            case 3:
+                i59Var.getClass();
+                i59Var.e(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                sh3 sh3Var4 = i59Var.H;
+                if (sh3Var4 != null) {
+                    sh3Var4.invalidate();
+                    return;
+                }
+                return;
+            case 4:
+                i59Var.getClass();
+                i59Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                i59Var.F = true;
+                sh3 sh3Var5 = i59Var.H;
+                if (sh3Var5 != null) {
+                    sh3Var5.invalidate();
+                    return;
+                }
+                return;
+            case 5:
+                i59Var.getClass();
+                i59Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                i59Var.F = false;
+                sh3 sh3Var6 = i59Var.H;
+                if (sh3Var6 != null) {
+                    sh3Var6.invalidate();
+                    return;
+                }
+                return;
+            case 6:
+                i59Var.v = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sh3 sh3Var7 = i59Var.H;
+                if (sh3Var7 != null) {
+                    sh3Var7.invalidate();
+                }
+                vm0 vm0Var = i59Var.I;
+                if (vm0Var != null) {
+                    vm0Var.invalidate();
                     return;
                 }
                 return;
             default:
-                ((lhb) hd1Var.d).a(null);
+                i59Var.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sh3 sh3Var8 = i59Var.H;
+                if (sh3Var8 != null) {
+                    sh3Var8.invalidate();
+                }
+                vm0 vm0Var2 = i59Var.I;
+                if (vm0Var2 != null) {
+                    vm0Var2.invalidate();
+                    return;
+                }
                 return;
         }
     }

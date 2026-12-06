@@ -1,53 +1,33 @@
 package defpackage;
-public final class n32 implements tu3 {
-    public final byte a;
-    public final float b;
-    public final Object c;
+public final class n32 implements td, u32, ly4 {
+    public final w32 a;
 
-    public n32(Object obj, float f, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = f;
+    public n32(w32 w32Var) {
+        this.a = w32Var;
     }
 
     @Override
-    public final void a(axa axaVar, boolean z, float f, float f2) {
-        byte b = this.a;
-        float f3 = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                q32 q32Var = (q32) obj;
-                q32Var.w = null;
-                if (!z) {
-                    q32Var.f = f3;
-                    q32Var.c();
-                    return;
-                }
-                q32Var.h = f3;
-                return;
-            case 1:
-                vx9 vx9Var = (vx9) obj;
-                wx9 wx9Var = vx9Var.P;
-                if (wx9Var.l0 == axaVar) {
-                    wx9Var.l0 = null;
-                    if (!z) {
-                        vx9Var.k(f3);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                bjb bjbVar = (bjb) obj;
-                if (!z) {
-                    bjbVar.N0.setTranslationY(f3);
-                    bjbVar.N0.L = false;
-                    bjbVar.p2 = null;
-                    bjbVar.q2 = null;
-                    return;
-                }
-                return;
+    public final void e(boolean z) {
+        w32 w32Var = this.a;
+        if (!w32Var.c0()) {
+            w32Var.U.d(0.0f);
         }
+    }
+
+    @Override
+    public final Object l(Object obj) {
+        boolean z;
+        Void r1 = (Void) obj;
+        if (this.a.d.y2.getKeyboardHeight() >= ul.M(20.0f)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        return Boolean.valueOf(z);
+    }
+
+    @Override
+    public final void r(wd wdVar, int i) {
+        this.a.d.dismiss();
     }
 }

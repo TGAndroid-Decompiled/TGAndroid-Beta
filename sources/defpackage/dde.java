@@ -1,37 +1,17 @@
 package defpackage;
-
-import java.io.PrintStream;
-public abstract class dde {
-    public static final xef a;
+public final class dde implements nx7 {
+    public static final dde a = new Object();
 
     static {
-        xef xceVar;
-        Integer num = null;
-        try {
-            try {
-                num = (Integer) Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
-            } catch (Exception e) {
-                System.err.println("Failed to retrieve value from android.os.Build$VERSION.SDK_INT due to the following exception.");
-                e.printStackTrace(System.err);
-            }
-            if (num != null && num.intValue() >= 19) {
-                xceVar = new xce((byte) 1);
-            } else if (!Boolean.getBoolean("com.google.devtools.build.android.desugar.runtime.twr_disable_mimic")) {
-                xceVar = new tde();
-            } else {
-                xceVar = new xce((byte) 0);
-            }
-        } catch (Throwable th) {
-            PrintStream printStream = System.err;
-            String name = xce.class.getName();
-            StringBuilder sb = new StringBuilder(name.length() + 133);
-            sb.append("An error has occurred when initializing the try-with-resources desuguring strategy. The default strategy ");
-            sb.append(name);
-            sb.append("will be used. The error is: ");
-            printStream.println(sb.toString());
-            th.printStackTrace(System.err);
-            xceVar = new xce((byte) 0);
+        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
         }
-        a = xceVar;
+        throw new ClassCastException();
     }
 }

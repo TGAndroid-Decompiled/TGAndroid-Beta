@@ -1,17 +1,14 @@
 package defpackage;
-public final class xsd implements gx7 {
-    public static final xsd a = new Object();
+public abstract class xsd {
+    public static final osd a = new Object();
+    public static final osd b;
 
     static {
-        wub.z(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, new akd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
+        osd osdVar = null;
+        try {
+            osdVar = (osd) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        b = osdVar;
     }
 }

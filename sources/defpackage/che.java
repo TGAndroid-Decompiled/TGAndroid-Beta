@@ -1,17 +1,23 @@
 package defpackage;
-public final class che implements gx7 {
-    public static final che a = new Object();
+public enum che {
+    VOID(Void.class),
+    INT(Integer.class),
+    LONG(Long.class),
+    FLOAT(Float.class),
+    DOUBLE(Double.class),
+    BOOLEAN(Boolean.class),
+    STRING(String.class),
+    BYTE_STRING(c8e.class),
+    ENUM(Integer.class),
+    MESSAGE(Object.class);
+    
+    public final Class a;
 
     static {
-        wub.z(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, new bwd(1)), 2)), 3)));
+        c8e c8eVar = c8e.c;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    che(Class cls) {
+        this.a = cls;
     }
 }

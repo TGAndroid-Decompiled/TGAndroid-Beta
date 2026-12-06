@@ -1,4 +1,4 @@
 package defpackage;
-public abstract class on5 extends acd implements pn5 {
-    public static final int b = 0;
+public final class on5 {
+    public byte[] a;
 }

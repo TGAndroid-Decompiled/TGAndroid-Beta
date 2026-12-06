@@ -1,29 +1,32 @@
 package defpackage;
-public final class nf6 implements Runnable {
-    public final byte a;
-    public final yw5 b;
-    public final wf6 c;
 
-    public nf6(yw5 yw5Var, wf6 wf6Var, byte b) {
-        this.a = b;
-        this.b = yw5Var;
-        this.c = wf6Var;
+import j$.util.Objects;
+public final class nf6 {
+    public final long a;
+    public final float b;
+    public final long c;
+
+    public nf6(mf6 mf6Var) {
+        this.a = mf6Var.a;
+        this.b = mf6Var.b;
+        this.c = mf6Var.c;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        wf6 wf6Var = this.c;
-        yw5 yw5Var = this.b;
-        switch (b) {
-            case 0:
-                yw5Var.run();
-                wf6Var.a();
-                return;
-            default:
-                yw5Var.run();
-                wf6Var.a();
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof nf6)) {
+            return false;
+        }
+        nf6 nf6Var = (nf6) obj;
+        if (this.a == nf6Var.a && this.b == nf6Var.b && this.c == nf6Var.c) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Float.valueOf(this.b), Long.valueOf(this.c));
     }
 }

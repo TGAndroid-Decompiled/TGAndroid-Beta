@@ -1,66 +1,67 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stats;
-public final class ap8 extends mz0 {
-    public ahc O1;
-    public final o8b P1;
-    public boolean Q1;
-    public int R1;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
+public final class ap8 implements View.OnClickListener {
+    public final ua7 a;
+    public final gw1 b;
+    public final ce9 c;
+    public final LinearLayout d;
+    public final sy5 e;
+    public final sy5 f;
+    public final fp8 h;
 
-    public ap8(Activity activity, hvb hvbVar, TL_stats.TL_statsPollStats tL_statsPollStats) {
-        super(activity, null, true, false, 2, hvbVar);
-        o0(lvb.v0(lvb.a7, hvbVar));
-        this.w = true;
-        this.h = false;
-        this.B1 = false;
-        this.A1 = pl.M(12.0f);
-        this.P1 = c9b.g0(tL_statsPollStats.votes_graph, ag6.M0(2131746793, null), 2, false);
-        td9 td9Var = this.j1;
-        int i = this.s0;
-        td9Var.setPadding(i, 0, i, pl.n);
-        this.j1.setClipToPadding(false);
-        this.j1.setSections(true);
-        r6 w = this.k1.w();
-        w.a(-1, 2131231275);
-        w.setTranslationX(-pl.M(5.0f));
-        this.O1.O(false);
-    }
-
-    public static int T0(int i, long j, int i2, y0 y0Var) {
-        TL_stats.TL_statsGetPollStats tL_statsGetPollStats = new TL_stats.TL_statsGetPollStats();
-        tL_statsGetPollStats.peer = kh7.s1(i).j1(j);
-        tL_statsGetPollStats.msg_id = i2;
-        return ConnectionsManager.getInstance(i).sendRequestTyped(tL_statsGetPollStats, new qc((byte) 0), new zo8(y0Var, (byte) 1));
+    public ap8(fp8 fp8Var, ua7 ua7Var, gw1 gw1Var, ce9 ce9Var, LinearLayout linearLayout, sy5 sy5Var, sy5 sy5Var2) {
+        this.h = fp8Var;
+        this.a = ua7Var;
+        this.b = gw1Var;
+        this.c = ce9Var;
+        this.d = linearLayout;
+        this.e = sy5Var;
+        this.f = sy5Var2;
     }
 
     @Override
-    public final sd9 B0(td9 td9Var) {
-        ahc ahcVar = new ahc(td9Var, getContext(), this.a, 0, true, new zo8(this, (byte) 0), this.H0);
-        this.O1 = ahcVar;
-        ahcVar.r = false;
-        return ahcVar;
-    }
-
-    @Override
-    public final CharSequence E0() {
-        return ag6.M0(2131746794, null);
-    }
-
-    @Override
-    public final void l0() {
-        super.l0();
-        try {
-            int v0 = lvb.v0(lvb.a7, this.H0);
-            if (this.Q1 && v0 == this.R1) {
+    public final void onClick(View view) {
+        ua7 ua7Var = this.a;
+        ArrayList arrayList = ua7Var.b;
+        ArrayList arrayList2 = ua7Var.c;
+        if (!arrayList2.isEmpty()) {
+            int size = arrayList2.size();
+            fp8 fp8Var = this.h;
+            gw1 gw1Var = this.b;
+            if (size == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
+                TLObject tLObject = (TLObject) arrayList2.get(0);
+                if (tLObject == null) {
+                    return;
+                }
+                Bundle bundle = new Bundle();
+                if (tLObject instanceof TLRPC.User) {
+                    bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
+                } else if (tLObject instanceof TLRPC.Chat) {
+                    bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
+                }
+                gw1Var.presentFragment(new ProfileActivity(bundle, null));
+                fp8Var.b(false);
                 return;
             }
-            this.Q1 = true;
-            this.R1 = v0;
-            o0(v0);
-        } catch (Exception e) {
-            ef4.g(e, true);
+            if (fma.X0 > 0 && gw1Var.m1.getKeyboardHeight() < ul.M(20.0f)) {
+                z31 t = new h41(s21.a(fp8Var.getContext()), fp8Var.b).t(ul.U2(fg6.M0(2131748232, null)), null);
+                gw1Var.C1 = t;
+                t.j = 4000;
+                t.j();
+                fma.O(fma.X0 - 1);
+            }
+            ce9 ce9Var = this.c;
+            ce9Var.requestLayout();
+            this.d.requestLayout();
+            ce9Var.getAdapter().f();
+            this.e.N(this.f);
         }
     }
 }

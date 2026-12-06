@@ -1,31 +1,22 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class t9b implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final w9b b;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+public final class t9b extends BasePendingResult {
+    public final byte o;
 
-    public t9b(w9b w9bVar, byte b) {
-        this.a = b;
-        this.b = w9bVar;
+    public t9b(afd afdVar, byte b) {
+        super(afdVar);
+        this.o = b;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        w9b w9bVar = this.b;
-        switch (b) {
+    public final kl9 d(Status status) {
+        switch (this.o) {
             case 0:
-                w9bVar.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                w9bVar.invalidate();
-                return;
-            case 1:
-                w9bVar.m(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
+                return status;
             default:
-                w9bVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                w9bVar.invalidate();
-                return;
+                return new bqd(status, (byte) 0);
         }
     }
 }

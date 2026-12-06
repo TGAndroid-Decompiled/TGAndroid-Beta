@@ -1,18 +1,10 @@
 package defpackage;
+public final class y45 {
+    public final vn2 a;
+    public final pv2 b;
 
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.common.api.Status;
-public final class y45 implements zk9 {
-    public final Status a;
-    public final GoogleSignInAccount b;
-
-    public y45(GoogleSignInAccount googleSignInAccount, Status status) {
-        this.b = googleSignInAccount;
-        this.a = status;
-    }
-
-    @Override
-    public final Status a() {
-        return this.a;
+    public y45(vn2 vn2Var, pv2 pv2Var) {
+        this.a = vn2Var;
+        this.b = pv2Var;
     }
 }

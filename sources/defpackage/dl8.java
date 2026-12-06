@@ -1,23 +1,86 @@
 package defpackage;
 
 import android.graphics.Bitmap;
-public final class dl8 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public String e;
-    public cl8[] f;
-    public cl8[] g;
-    public cl8[] h;
-    public cl8[] i;
-    public Bitmap j;
-    public Bitmap k;
-    public Bitmap l;
-    public Bitmap m;
-    public Bitmap n;
-    public Bitmap o;
-    public int p;
-    public Bitmap q;
-    public String r;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.SurfaceTexture;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.LaunchActivity;
+public interface dl8 {
+    boolean A();
+
+    void A0(int i, ArrayList arrayList);
+
+    void E0(Canvas canvas, int i, int i2);
+
+    boolean H0();
+
+    boolean I();
+
+    boolean J(boolean z, float f, f6a f6aVar);
+
+    boolean K();
+
+    boolean K0();
+
+    void L0(int i);
+
+    void N(Rect rect);
+
+    View O(LaunchActivity launchActivity);
+
+    void P(View view);
+
+    void S(View view);
+
+    View T();
+
+    boolean U();
+
+    void V(hl8 hl8Var);
+
+    int W();
+
+    void Y();
+
+    int Z();
+
+    void a0(float f);
+
+    void b();
+
+    boolean d0();
+
+    boolean e0();
+
+    void f(long j);
+
+    boolean g();
+
+    long getDuration();
+
+    void i();
+
+    xm8 i0();
+
+    long k();
+
+    boolean k0();
+
+    void l(View view);
+
+    void m0();
+
+    int q();
+
+    void t(SurfaceTexture surfaceTexture, Bitmap bitmap);
+
+    void t0(View view);
+
+    void v0();
+
+    int x0();
+
+    float y0();
 }

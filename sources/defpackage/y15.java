@@ -1,7 +1,18 @@
 package defpackage;
-public final class y15 extends Exception {
-    public y15(String str, yf9 yf9Var) {
-        super(str);
-        rs5.q(yf9Var);
+
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class y15 extends FrameLayout {
+    public View a;
+    public TextView b;
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(80.0f), 1073741824));
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

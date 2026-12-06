@@ -1,44 +1,27 @@
 package defpackage;
 
-import android.util.Log;
-import j$.util.Objects;
-import java.util.regex.Pattern;
-public final class m5c {
-    public static final Pattern d = Pattern.compile("[a-zA-Z0-9-_.~%]{1,900}");
-    public final String a;
-    public final String b;
-    public final String c;
+import org.telegram.ui.ActionBar.e;
+public final class m5c implements Runnable {
+    public final byte a;
+    public final r5c b;
 
-    public m5c(String str, String str2) {
-        String str3;
-        if (str2 != null && str2.startsWith("/topics/")) {
-            Log.w("FirebaseMessaging", "Format /topics/topic-name is deprecated. Only 'topic-name' should be used in " + str + ".");
-            str3 = str2.substring(8);
-        } else {
-            str3 = str2;
-        }
-        if (str3 != null && d.matcher(str3).matches()) {
-            this.a = str3;
-            this.b = str;
-            this.c = tg4.q(str, "!", str2);
-            return;
-        }
-        zf6.i(wx6.o("Invalid topic name: ", str3, " does not match the allowed format [a-zA-Z0-9-_.~%]{1,900}."));
-        throw null;
+    public m5c(r5c r5cVar, byte b) {
+        this.a = b;
+        this.b = r5cVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof m5c) {
-            m5c m5cVar = (m5c) obj;
-            if (this.a.equals(m5cVar.a) && this.b.equals(m5cVar.b)) {
-                return true;
-            }
-            return false;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        r5c r5cVar = this.b;
+        switch (b) {
+            case 0:
+                new tr8((e) r5cVar, 11, false).show();
+                return;
+            default:
+                r5cVar.e.requestFocus();
+                ul.G3(r5cVar.e);
+                return;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.b, this.a);
     }
 }

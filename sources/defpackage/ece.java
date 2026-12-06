@@ -1,10 +1,17 @@
 package defpackage;
-public final class ece implements gx7 {
+public final class ece implements nx7 {
     public static final ece a = new Object();
-    public static final ud4 b = new ud4("identifiedLanguage", a10.n(wub.p(ild.class, new akd(1))));
+
+    static {
+        pvb.y(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, new gwd(1)), 2)), 3)));
+    }
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ((hx7) obj2).a(b, ((f0f) obj).a);
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

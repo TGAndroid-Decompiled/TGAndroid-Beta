@@ -1,94 +1,121 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.view.View;
-public final class z7b implements jd9, sa4 {
-    public final c9b a;
+import java.util.concurrent.atomic.AtomicReference;
+import sun.misc.Unsafe;
+public final class z7b implements qp4, bw4, rp4 {
+    public static final long e = wx.a.objectFieldOffset(z7b.class.getDeclaredField("_state$volatile"));
+    private volatile Object _state$volatile;
+    public a8b[] a;
+    public int b;
+    public int c;
+    public int d;
 
-    public z7b(c9b c9bVar) {
-        this.a = c9bVar;
+    public z7b(Object obj) {
+        this._state$volatile = obj;
     }
 
     @Override
-    public final void A(int i, float f, float f2, ta4 ta4Var) {
-        this.a.t0();
+    public final qp4 D(int i, b21 b21Var) {
+        if ((((i >= 0 && i < 2) || i == -2) && b21Var == b21.b) || ((i == 0 || i == -3) && b21Var == b21.a)) {
+            return this;
+        }
+        return new qj1(this, c54.a, i, b21Var, (byte) 1);
+    }
+
+    public final void a(a8b a8bVar) {
+        synchronized (this) {
+            int i = this.b - 1;
+            this.b = i;
+            if (i == 0) {
+                this.c = 0;
+            }
+            a8bVar.getClass();
+            a8bVar.a.set(null);
+        }
+    }
+
+    public final void b(Object obj) {
+        if (obj == null) {
+            obj = xod.a;
+        }
+        d(null, obj);
     }
 
     @Override
-    public final boolean c(int i, View view) {
-        final c9b c9bVar = this.a;
-        qd[] qdVarArr = c9bVar.h0;
-        h8b h8bVar = c9bVar.X;
-        int i2 = h8bVar.J;
-        if (i >= i2 && i <= h8bVar.K) {
-            final e97 e97Var = ((z8b) c9bVar.z0.get(i - i2)).b;
-            if (!e97Var.x4()) {
-                ny5 K = ny5.K(c9bVar, view);
-                K.b(2131232386, ag6.M0(2131743142, null), new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b = r3;
-                        e97 e97Var2 = e97Var;
-                        c9b c9bVar2 = c9bVar;
-                        switch (b) {
-                            case 0:
-                                c9bVar2.presentFragment(new nb7(e97Var2));
-                                return;
-                            default:
-                                Bundle bundle = new Bundle();
-                                bundle.putLong("chat_id", c9bVar2.b);
-                                bundle.putInt("message_id", e97Var2.f1());
-                                bundle.putBoolean("need_remove_previous_same_chat_activity", false);
-                                c9bVar2.presentFragment(new bw1(bundle), false);
-                                return;
+    public final Object c(Object obj, bz2 bz2Var) {
+        b(obj);
+        return chc.a;
+    }
+
+    public final boolean d(Object obj, Object obj2) {
+        int i;
+        a8b[] a8bVarArr;
+        xu5 xu5Var;
+        synchronized (this) {
+            Unsafe unsafe = wx.a;
+            long j = e;
+            Object objectVolatile = unsafe.getObjectVolatile(this, j);
+            if (obj != null && !dw5.a(objectVolatile, obj)) {
+                return false;
+            }
+            if (dw5.a(objectVolatile, obj2)) {
+                return true;
+            }
+            unsafe.putObjectVolatile(this, j, obj2);
+            int i2 = this.d;
+            if ((i2 & 1) == 0) {
+                int i3 = i2 + 1;
+                this.d = i3;
+                a8b[] a8bVarArr2 = this.a;
+                while (true) {
+                    if (a8bVarArr2 != null) {
+                        for (a8b a8bVar : a8bVarArr2) {
+                            if (a8bVar != null) {
+                                AtomicReference atomicReference = a8bVar.a;
+                                while (true) {
+                                    Object obj3 = atomicReference.get();
+                                    if (obj3 != null && obj3 != (xu5Var = pqd.b)) {
+                                        xu5 xu5Var2 = pqd.a;
+                                        if (obj3 == xu5Var2) {
+                                            while (!atomicReference.compareAndSet(obj3, xu5Var)) {
+                                                if (atomicReference.get() != obj3) {
+                                                    break;
+                                                }
+                                            }
+                                        } else {
+                                            while (!atomicReference.compareAndSet(obj3, xu5Var2)) {
+                                                if (atomicReference.get() != obj3) {
+                                                    break;
+                                                }
+                                            }
+                                            ((bc1) obj3).resumeWith(chc.a);
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
                         }
                     }
-                }, false);
-                K.b(2131232263, ag6.M0(2131743143, null), new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b = r3;
-                        e97 e97Var2 = e97Var;
-                        c9b c9bVar2 = c9bVar;
-                        switch (b) {
-                            case 0:
-                                c9bVar2.presentFragment(new nb7(e97Var2));
-                                return;
-                            default:
-                                Bundle bundle = new Bundle();
-                                bundle.putLong("chat_id", c9bVar2.b);
-                                bundle.putInt("message_id", e97Var2.f1());
-                                bundle.putBoolean("need_remove_previous_same_chat_activity", false);
-                                c9bVar2.presentFragment(new bw1(bundle), false);
-                                return;
+                    synchronized (this) {
+                        i = this.d;
+                        if (i == i3) {
+                            this.d = i3 + 1;
+                            return true;
                         }
+                        a8bVarArr = this.a;
                     }
-                }, false);
-                K.Z(c9bVar.T.Z0(view, false));
-                K.c0();
-                return true;
-            }
-        } else {
-            int i3 = h8bVar.V;
-            if (i >= i3 && i <= h8bVar.W) {
-                ((v8b) c9bVar.R.get(i - i3)).c(c9bVar.a, c9bVar, qdVarArr, true);
-                return true;
-            }
-            int i4 = h8bVar.S;
-            if (i >= i4 && i <= h8bVar.T) {
-                ((v8b) c9bVar.P.get(i - i4)).c(c9bVar.a, c9bVar, qdVarArr, true);
-                return true;
-            }
-            int i5 = h8bVar.Y;
-            if (i >= i5 && i <= h8bVar.Z) {
-                ((v8b) c9bVar.Q.get(i - i5)).c(c9bVar.a, c9bVar, qdVarArr, true);
+                    a8bVarArr2 = a8bVarArr;
+                    i3 = i;
+                }
+            } else {
+                this.d = i2 + 2;
                 return true;
             }
         }
-        return false;
     }
 
     @Override
-    public final void J(float f, int i) {
+    public final java.lang.Object j(defpackage.rp4 r14, defpackage.bz2 r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.z7b.j(rp4, bz2):java.lang.Object");
     }
 }

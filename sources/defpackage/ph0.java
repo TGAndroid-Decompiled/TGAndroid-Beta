@@ -1,33 +1,47 @@
 package defpackage;
-public abstract class ph0 implements rq6 {
-    public final long a;
-    public final long b;
-    public long c;
 
-    public ph0(long j, long j2) {
-        this.a = j;
-        this.b = j2;
-        this.c = j - 1;
-    }
+import java.util.Locale;
+import org.telegram.messenger.Utilities;
+public final class ph0 implements Runnable {
+    public final byte a;
+    public final nh6 b;
+    public final String c;
 
-    public final void b() {
-        long j = this.c;
-        if (j >= this.a && j <= this.b) {
-            return;
-        }
-        ea5.o();
+    public ph0(nh6 nh6Var, String str, byte b) {
+        this.a = b;
+        this.b = nh6Var;
+        this.c = str;
     }
 
     @Override
-    public final boolean next() {
-        boolean z;
-        long j = this.c + 1;
-        this.c = j;
-        if (j > this.b) {
-            z = true;
-        } else {
-            z = false;
+    public final void run() {
+        Locale locale;
+        switch (this.a) {
+            case 0:
+                nh6 nh6Var = this.b;
+                String str = this.c;
+                nh6Var.getClass();
+                ul.e3(new ph0(nh6Var, str, (byte) 1));
+                return;
+            default:
+                nh6 nh6Var2 = this.b;
+                String str2 = this.c;
+                Locale locale2 = null;
+                nh6Var2.r = null;
+                int i = nh6Var2.s + 1;
+                nh6Var2.s = i;
+                Locale locale3 = fg6.D0().y;
+                if (nh6Var2.d) {
+                    if (locale3.getLanguage().contains("en")) {
+                        locale = locale3;
+                        Utilities.e.b(new hc7(nh6Var2, locale3, str2, locale, i, (byte) 5));
+                        return;
+                    }
+                    locale2 = Locale.US;
+                }
+                locale = locale2;
+                Utilities.e.b(new hc7(nh6Var2, locale3, str2, locale, i, (byte) 5));
+                return;
         }
-        return !z;
     }
 }

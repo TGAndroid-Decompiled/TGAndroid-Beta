@@ -1,29 +1,33 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class u8c implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final w8c b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class u8c extends Drawable {
+    public Paint a;
+    public RectF b;
 
-    public u8c(w8c w8cVar, byte b) {
-        this.a = b;
-        this.b = w8cVar;
+    @Override
+    public final void draw(Canvas canvas) {
+        RectF rectF = this.b;
+        rectF.set(getBounds());
+        rectF.inset(ul.M(1.0f), (rectF.height() - ul.M(28.0f)) / 2.0f);
+        canvas.drawRoundRect(rectF, ul.M(14.0f), ul.M(14.0f), this.a);
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        w8c w8cVar = this.b;
-        switch (b) {
-            case 0:
-                w8cVar.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                w8cVar.h();
-                w8cVar.g();
-                return;
-            default:
-                w8cVar.M = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                w8cVar.h.invalidate();
-                return;
-        }
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

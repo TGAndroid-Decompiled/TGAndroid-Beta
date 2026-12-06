@@ -1,12 +1,7 @@
 package defpackage;
-
-import android.view.View;
-public abstract class toc {
-    public static int a(View view) {
-        return view.getImportantForAutofill();
-    }
-
-    public static void b(View view, int i) {
-        view.setImportantForAutofill(i);
+public final class toc implements ty7 {
+    @Override
+    public final dy2 a(dy2 dy2Var) {
+        return dy2Var;
     }
 }

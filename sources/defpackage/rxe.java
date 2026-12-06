@@ -1,14 +1,17 @@
 package defpackage;
+public final class rxe implements nx7 {
+    public static final rxe a = new Object();
 
-import java.io.Closeable;
-import java.io.IOException;
-public abstract class rxe {
-    public static void a(Closeable closeable) {
-        if (closeable != null) {
-            try {
-                closeable.close();
-            } catch (IOException unused) {
-            }
+    static {
+        pvb.y(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, new gwd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

@@ -1,19 +1,15 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.text.Layout;
-public interface wtb {
-    Layout a();
+import android.graphics.Path;
+public class wtb extends Path {
+    private Path a;
 
-    Rect c();
+    public wtb(Path path) {
+        this.a = path;
+    }
 
-    CharSequence getPrefix();
-
-    int getRow();
-
-    CharSequence getText();
-
-    int getX();
-
-    int getY();
+    @Override
+    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        this.a.addRect(f, f2, f3, f4, direction);
+    }
 }

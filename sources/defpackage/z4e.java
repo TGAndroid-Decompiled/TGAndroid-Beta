@@ -1,14 +1,19 @@
 package defpackage;
-
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 public abstract class z4e {
-    public static List a(List list) {
-        if (list == null) {
-            return Collections.EMPTY_LIST;
+    public static void a(Object obj, Object obj2) {
+        if (obj != null) {
+            if (obj2 != null) {
+                return;
+            }
+            throw new NullPointerException("null value in entry: " + obj + "=null");
         }
-        return DesugarCollections.unmodifiableList(new ArrayList(list));
+        throw new NullPointerException("null key in entry: null=" + obj2);
+    }
+
+    public static void b(int i, String str) {
+        if (i >= 0) {
+            return;
+        }
+        throw new IllegalArgumentException(str + " cannot be negative but was: " + i);
     }
 }

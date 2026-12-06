@@ -1,177 +1,228 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
+import android.graphics.RadialGradient;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.Components.RadialProgress2;
-public final class rz8 extends bf0 implements yta {
-    public final int H;
-    public RadialProgress2 I;
-    public ValueAnimator J;
-    public float K;
-    public long L;
-    public boolean M;
-    public final int N;
-    public final Paint O;
-    public Runnable P;
-    public final wz8 Q;
+import android.graphics.Shader;
+public final class rz8 implements l35, mm0, u25 {
+    public final qz8 a;
+    public final Paint b = new Paint(1);
+    public final Paint c = new Paint();
+    public RadialGradient d;
+    public int e;
+    public float f;
+    public final sz8 h;
 
-    public rz8(wz8 wz8Var, Context context, int i, Paint paint) {
-        super(context);
-        this.Q = wz8Var;
-        this.H = pl.M(64.0f);
-        this.L = -1L;
-        this.N = i;
-        this.O = paint;
-        setLayerNum(wz8Var.m1);
+    public rz8(sz8 sz8Var, qz8 qz8Var) {
+        this.h = sz8Var;
+        this.a = qz8Var;
     }
 
     @Override
-    public final void d(Runnable runnable) {
-        this.P = runnable;
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        wz8 wz8Var = this.Q;
-        if (wz8Var.h1) {
-            wz8Var.invalidate();
+    public final void B(float f, float f2, float f3, float f4, Canvas canvas) {
+        float f5;
+        qz8 qz8Var = this.a;
+        sz8 sz8Var = this.h;
+        if (qz8Var != null) {
+            f5 = sz8Var.n;
+        } else {
+            f5 = 0.0f;
         }
-        Runnable runnable = this.P;
-        if (runnable != null) {
-            runnable.run();
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        iq6 iq6Var;
-        long j;
-        wz8 wz8Var = this.Q;
-        float[] fArr = wz8Var.P0;
-        ArrayList arrayList = wz8Var.c1;
-        RectF rectF = wz8Var.O0;
-        qk8 qk8Var = wz8Var.i1;
-        if (qk8Var == null || !qk8Var.n) {
-            if (this.I != null) {
-                int k = wz8Var.E0.k(this.N);
-                if (wz8Var.j1) {
-                    k--;
-                }
-                Drawable t = getImageReceiver().t();
-                long j2 = 0;
-                if (k >= arrayList.size() || arrayList.get(k) == null ? !(t == null || (this.M && (!(t instanceof tm) || ((tm) t).d[4] <= 0))) : ((Float) arrayList.get(k)).floatValue() >= 1.0f) {
-                    if (this.J == null) {
-                        RadialProgress2 radialProgress2 = this.I;
-                        if (radialProgress2.c) {
-                            iq6Var = radialProgress2.j;
-                        } else {
-                            iq6Var = radialProgress2.i;
-                        }
-                        if (iq6Var.w < 1.0f) {
-                            radialProgress2.o(true, 1.0f);
-                            j2 = 100;
-                        }
-                        this.K = this.I.E;
-                        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                        this.J = ofFloat;
-                        ofFloat.setStartDelay(j2);
-                        this.J.setDuration(this.K * 250.0f);
-                        this.J.setInterpolator(j63.f);
-                        this.J.addUpdateListener(new pd6(this, (byte) 27));
-                        this.J.addListener(new qn(this, k, (byte) 7));
-                        this.J.start();
-                    }
-                } else {
-                    if (this.L < 0) {
-                        this.L = System.currentTimeMillis();
-                    } else {
-                        long currentTimeMillis = System.currentTimeMillis() - this.L;
-                        if (this.M) {
-                            j = 250;
-                        } else {
-                            j = 750;
-                        }
-                        if (currentTimeMillis <= 250 + j && currentTimeMillis > j) {
-                            this.I.E = j63.f.getInterpolation(((float) (currentTimeMillis - j)) / 250.0f);
-                        }
-                    }
-                    if (wz8Var.h1) {
-                        invalidate();
-                    } else {
-                        postInvalidateOnAnimation();
-                    }
-                    invalidate();
-                }
-                int i = wz8Var.n1;
-                Paint paint = this.O;
-                if (i == 0 && wz8Var.o1 == 0) {
-                    canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
-                } else if (i == wz8Var.o1) {
-                    rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-                    float f = wz8Var.n1;
-                    canvas.drawRoundRect(rectF, f, f, paint);
-                } else {
-                    wz8Var.N0.reset();
-                    rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-                    for (int i2 = 0; i2 < 4; i2++) {
-                        fArr[i2] = wz8Var.n1;
-                        fArr[i2 + 4] = wz8Var.o1;
-                    }
-                    wz8Var.N0.addRoundRect(rectF, fArr, Path.Direction.CW);
-                    canvas.drawPath(wz8Var.N0, paint);
-                }
-            }
-            super.onDraw(canvas);
-            RadialProgress2 radialProgress22 = this.I;
-            if (radialProgress22 != null && radialProgress22.E > 0.0f) {
-                radialProgress22.draw(canvas);
-            }
-        }
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        int i5;
-        super.onSizeChanged(i, i2, i3, i4);
-        if (this.I != null) {
-            if (this.Q.A0.getOccupyStatusBar()) {
-                i5 = pl.m;
+        int i = (f5 > 1.0f ? 1 : (f5 == 1.0f ? 0 : -1));
+        if (i < 0) {
+            if (sz8Var.b != null && canvas.isHardwareAccelerated()) {
+                sz8Var.b.B(f, f2, f3, f4, canvas);
             } else {
-                i5 = 0;
+                float f6 = sz8Var.m;
+                if (f6 > 0.0f) {
+                    int r1 = svb.r1(f6 * 0.5f, -16777216);
+                    Paint paint = this.c;
+                    paint.setColor(r1);
+                    canvas.drawRect(f, f2, f3, f4, paint);
+                }
             }
-            int currentActionBarHeight = a.getCurrentActionBarHeight() + i5;
-            int N = pl.N(80.0f);
-            RadialProgress2 radialProgress2 = this.I;
-            int i6 = this.H;
-            int i7 = (i2 - currentActionBarHeight) - N;
-            radialProgress2.p((i - i6) / 2, xq8.g(i7, i6, 2, currentActionBarHeight), (i + i6) / 2, ((i7 + i6) / 2) + currentActionBarHeight);
+            float f7 = 1.0f - sz8Var.m;
+            if (f7 > 0.0f) {
+                h(canvas, f, f2, f3, f4, f7, 0.0f);
+            }
+        }
+        if (f5 > 0.0f) {
+            if (i < 0) {
+                canvas.saveLayerAlpha(f, f2, f3, f4, (int) (f5 * 255.0f));
+            }
+            this.a.B(f, f2, f3, f4, canvas);
+            if (i < 0) {
+                canvas.restore();
+            }
         }
     }
 
     @Override
-    public final void invalidate(Rect rect) {
-        super.invalidate(rect);
-        Runnable runnable = this.P;
-        if (runnable != null) {
-            runnable.run();
+    public final int a() {
+        return i().a();
+    }
+
+    @Override
+    public final lm0 b() {
+        return new lm0(this, this, this);
+    }
+
+    @Override
+    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
+        float f3;
+        float f4;
+        int i2;
+        Canvas canvas2;
+        RectF rectF2;
+        qz8 qz8Var;
+        sz8 sz8Var = this.h;
+        qz8 qz8Var2 = this.a;
+        if (qz8Var2 != null) {
+            f3 = sz8Var.n;
+        } else {
+            f3 = 0.0f;
+        }
+        int i3 = (f3 > 1.0f ? 1 : (f3 == 1.0f ? 0 : -1));
+        if (i3 < 0) {
+            g25 g25Var = sz8Var.b;
+            if (g25Var == null) {
+                g25Var = null;
+            }
+            g25Var.d(f, f2, i, canvas, rectF);
+            i2 = i;
+            canvas2 = canvas;
+            rectF2 = rectF;
+            float f5 = 1.0f - sz8Var.m;
+            if (f5 > 0.0f) {
+                canvas2.save();
+                float f6 = 1.0f / i2;
+                canvas2.scale(f6, f6);
+                f4 = f;
+                canvas2.translate(-f4, -f2);
+                h(canvas2, rectF2.left, rectF2.top, rectF2.right, rectF2.bottom, f5, i2 << 1);
+                canvas2.restore();
+            } else {
+                f4 = f;
+            }
+        } else {
+            f4 = f;
+            i2 = i;
+            canvas2 = canvas;
+            rectF2 = rectF;
+        }
+        if (f3 > 0.0f) {
+            if (i3 < 0) {
+                canvas2.saveLayerAlpha(null, (int) (f3 * 255.0f));
+            }
+            if (er8.A(qz8Var2)) {
+                qz8Var = qz8Var2;
+            } else {
+                qz8Var = null;
+            }
+            qz8Var.d(f4, f2, i2, canvas2, rectF2);
+            if (i3 < 0) {
+                canvas.restore();
+            }
         }
     }
 
     @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        super.invalidate(i, i2, i3, i4);
-        Runnable runnable = this.P;
-        if (runnable != null) {
-            runnable.run();
+    public final int e() {
+        return i().e();
+    }
+
+    @Override
+    public final int f() {
+        return i().f();
+    }
+
+    @Override
+    public final boolean g() {
+        g25 g25Var = this.h.b;
+        qz8 qz8Var = null;
+        if (g25Var == null) {
+            g25Var = null;
         }
+        qz8 qz8Var2 = this.a;
+        if (er8.A(qz8Var2)) {
+            qz8Var = qz8Var2;
+        }
+        if (g25Var != null && g25Var.e() > 1) {
+            if (qz8Var2 == null || (qz8Var != null && qz8Var.g())) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final void h(Canvas canvas, float f, float f2, float f3, float f4, float f5, float f6) {
+        float f7;
+        float f8;
+        sz8 sz8Var = this.h;
+        boolean z = sz8Var.k;
+        Paint paint = this.b;
+        if (z) {
+            if (sz8Var.l != null) {
+                float f9 = f - f6;
+                float f10 = f2 - f6;
+                float f11 = f3 + f6;
+                float f12 = f4 + f6;
+                int i = (f5 > 1.0f ? 1 : (f5 == 1.0f ? 0 : -1));
+                if (i < 0) {
+                    canvas.saveLayerAlpha(f9, f10, f11, f12, (int) (f5 * 255.0f));
+                    f8 = f11;
+                    f7 = f12;
+                } else {
+                    f7 = f12;
+                    f8 = f11;
+                }
+                sz8Var.l.B(f9, f10, f8, f7, canvas);
+                if (i < 0) {
+                    canvas.restore();
+                    return;
+                }
+                return;
+            }
+            float f13 = f3 - f;
+            float max = Math.max(1.0f, 0.65f * f13);
+            if (this.d == null || this.e != sz8Var.j || this.f != max) {
+                this.e = sz8Var.j;
+                this.f = max;
+                this.d = new RadialGradient(0.0f, 0.0f, max, svb.r1(0.8f, sz8Var.j), sz8Var.j, Shader.TileMode.CLAMP);
+            }
+            canvas.save();
+            canvas.translate((f + f3) / 2.0f, (f2 + f4) / 2.0f);
+            paint.setShader(this.d);
+            paint.setColor(-16777216);
+            paint.setAlpha((int) (f5 * 255.0f));
+            canvas.drawRect(((f - f3) / 2.0f) - f6, ((f2 - f4) / 2.0f) - f6, (f13 / 2.0f) + f6, iq1.y(f4, f2, 2.0f, f6), paint);
+            canvas.restore();
+            return;
+        }
+        paint.setShader(null);
+        paint.setColor(svb.r1(f5, sz8Var.j));
+        canvas.drawRect(f - f6, f2 - f6, f3 + f6, f4 + f6, paint);
+    }
+
+    public final u25 i() {
+        g25 g25Var = this.h.b;
+        qz8 qz8Var = null;
+        if (g25Var == null) {
+            g25Var = null;
+        }
+        qz8 qz8Var2 = this.a;
+        if (er8.A(qz8Var2)) {
+            qz8Var = qz8Var2;
+        }
+        if (qz8Var != null && g25Var.e() >= qz8Var.e()) {
+            return qz8Var;
+        }
+        return g25Var;
+    }
+
+    @Override
+    public final void c(lm0 lm0Var) {
     }
 }

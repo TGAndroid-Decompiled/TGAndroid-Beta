@@ -1,90 +1,67 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.Build;
-import android.os.IBinder;
-import android.os.StrictMode;
-import java.util.HashMap;
-public final class eif implements ServiceConnection {
-    public final HashMap a = new HashMap();
-    public byte b = 2;
-    public boolean c;
-    public IBinder d;
-    public final uff e;
-    public ComponentName f;
-    public final gmf h;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class eif extends c4 {
+    public static final Parcelable.Creator<eif> CREATOR = new fdf((byte) 14);
+    public final String a;
+    public final String b;
+    public final bze c;
+    public final String d;
+    public final String e;
+    public final Float f;
+    public final zpf h;
 
-    public eif(gmf gmfVar, uff uffVar) {
-        this.h = gmfVar;
-        this.e = uffVar;
+    public eif(String str, String str2, bze bzeVar, String str3, String str4, Float f, zpf zpfVar) {
+        this.a = str;
+        this.b = str2;
+        this.c = bzeVar;
+        this.d = str3;
+        this.e = str4;
+        this.f = f;
+        this.h = zpfVar;
     }
 
-    public final su2 a(String str) {
-        try {
-            Intent a = yjd.a(this.h.b, this.e);
-            this.b = (byte) 3;
-            StrictMode.VmPolicy vmPolicy = StrictMode.getVmPolicy();
-            if (Build.VERSION.SDK_INT >= 31) {
-                StrictMode.setVmPolicy(gud.a(new StrictMode.VmPolicy.Builder(vmPolicy)).build());
-            }
-            try {
-                gmf gmfVar = this.h;
-                p35 p35Var = gmfVar.d;
-                Context context = gmfVar.b;
-                uff uffVar = this.e;
-                boolean S = p35Var.S(context, str, a, this, 4225);
-                this.c = S;
-                if (S) {
-                    gmfVar.c.sendMessageDelayed(gmfVar.c.obtainMessage(1, uffVar), gmfVar.f);
-                    return su2.f;
-                }
-                this.b = (byte) 2;
-                try {
-                    gmfVar.d.Q(gmfVar.b, this);
-                } catch (IllegalArgumentException unused) {
-                }
-                return new su2(16, null, null);
-            } finally {
-                StrictMode.setVmPolicy(vmPolicy);
-            }
-        } catch (njd e) {
-            return e.a;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && eif.class == obj.getClass()) {
+            eif eifVar = (eif) obj;
+            if (lhf.a(this.a, eifVar.a) && lhf.a(this.b, eifVar.b) && lhf.a(this.c, eifVar.c) && lhf.a(this.d, eifVar.d) && lhf.a(this.e, eifVar.e) && lhf.a(this.f, eifVar.f) && lhf.a(this.h, eifVar.h)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f, this.h});
+    }
+
+    public final String toString() {
+        String valueOf = String.valueOf(this.h);
+        String valueOf2 = String.valueOf(this.c);
+        StringBuilder l = pvb.l("AppParcelable{title='", this.b, "', developerName='", this.d, "', formattedPrice='");
+        l.append(this.e);
+        l.append("', starRating=");
+        l.append(this.f);
+        l.append(", wearDetails=");
+        ez6.u(l, valueOf, ", deepLinkUri='", this.a, "', icon=");
+        return f10.k(l, valueOf2, "}");
     }
 
     @Override
-    public final void onBindingDied(ComponentName componentName) {
-        onServiceDisconnected(componentName);
-    }
-
-    @Override
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        gmf gmfVar = this.h;
-        synchronized (gmfVar.a) {
-            gmfVar.c.removeMessages(1, this.e);
-            this.d = iBinder;
-            this.f = componentName;
-            for (ServiceConnection serviceConnection : this.a.values()) {
-                serviceConnection.onServiceConnected(componentName, iBinder);
-            }
-            this.b = (byte) 1;
-        }
-    }
-
-    @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-        gmf gmfVar = this.h;
-        synchronized (gmfVar.a) {
-            gmfVar.c.removeMessages(1, this.e);
-            this.d = null;
-            this.f = componentName;
-            for (ServiceConnection serviceConnection : this.a.values()) {
-                serviceConnection.onServiceDisconnected(componentName);
-            }
-            this.b = (byte) 2;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.l(parcel, 1, this.a);
+        u6f.l(parcel, 2, this.b);
+        u6f.k(parcel, 3, this.c, i);
+        u6f.l(parcel, 4, this.d);
+        u6f.l(parcel, 5, this.e);
+        u6f.e(parcel, 6, this.f);
+        u6f.k(parcel, 7, this.h, i);
+        u6f.s(parcel, r);
     }
 }

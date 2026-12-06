@@ -1,68 +1,78 @@
 package defpackage;
 
-import org.telegram.messenger.support.SparseLongArray;
-import org.telegram.ui.ActionBar.e;
-public final class f31 extends b31 implements nt7 {
-    public final c31 d;
-    public SparseLongArray e;
-    public final e f;
-    public final int h;
-    public u31 n;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.TextView;
+public final class f31 extends db6 {
+    public final byte M;
 
-    public f31(int i, e eVar) {
-        super(eVar.getContext(), eVar.getResourceProvider());
-        this.f = eVar;
-        this.h = i;
-        this.b.setLayoutParams(j0f.i(-2.0f, -2.0f, 8388659, 56.0f, 6.0f, 8.0f, 0.0f));
-        this.a.setLayoutParams(j0f.h(56.0f, 48.0f, 8388659));
-        c31 c31Var = new c31(this, eVar, getContext(), eVar.getCurrentAccount(), eVar.getResourceProvider());
-        this.d = c31Var;
-        c31Var.setPadding(pl.M(4.0f), pl.M(24.0f), pl.M(4.0f), pl.M(0.0f));
-        this.d.setDelegate(new e31(this));
-        this.d.setTop(true);
-        this.d.setClipChildren(false);
-        this.d.setClipToPadding(false);
-        this.d.setVisibility(0);
-        this.d.setBubbleOffset(-pl.M(80.0f));
-        this.d.setHint(ag6.M0(2131745547, null));
-        addView(this.d, j0f.d(-2, 92.5f, 1, 0.0f, 36.0f, 0.0f, 0.0f));
-        this.d.m(null, null, true);
+    public f31(Context context, nvb nvbVar, byte b) {
+        super(context, nvbVar);
+        this.M = b;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == rt7.n3) {
-            this.e = (SparseLongArray) objArr[0];
+    public final int a() {
+        switch (this.M) {
+            case 5:
+                return 3;
+            default:
+                return super.a();
         }
     }
 
     @Override
-    public int getMeasuredBackgroundHeight() {
-        return pl.M(30.0f) + this.b.getMeasuredHeight();
-    }
-
-    public final void j() {
-        if (this.d.getReactionsWindow() != null) {
-            this.d.b();
-            if (this.d.getReactionsWindow().a != null) {
-                this.d.getReactionsWindow().a.animate().alpha(0.0f).setDuration(180L).start();
-            }
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.M) {
+            case 3:
+                if (getAlpha() < 0.95f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            case 4:
+                if (getAlpha() < 0.95f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            case 5:
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+            case 6:
+                if (getAlpha() < 0.9f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
         }
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        rt7.f(nic.t0).b(this, rt7.n3);
+    public final void onMeasure(int i, int i2) {
+        switch (this.M) {
+            case 7:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        rt7.f(nic.t0).n(this, rt7.n3);
-    }
-
-    public void setBulletin(u31 u31Var) {
-        this.n = u31Var;
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        switch (this.M) {
+            case 0:
+                super.setText(yx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                return;
+            case 1:
+                super.setText(yx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                return;
+            case 2:
+                super.setText(yx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                return;
+            default:
+                super.setText(charSequence, bufferType);
+                return;
+        }
     }
 }

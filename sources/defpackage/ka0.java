@@ -1,42 +1,32 @@
 package defpackage;
-public final class ka0 extends v13 {
-    public final int a;
-    public final String b;
-    public final String c;
-    public final boolean d;
+public final class ka0 {
+    public ma0 a;
+    public String b;
+    public String c;
+    public long d;
+    public byte e;
 
-    public ka0(int i, String str, String str2, boolean z) {
-        this.a = i;
-        this.b = str;
-        this.c = str2;
-        this.d = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final la0 a() {
+        ma0 ma0Var;
+        String str;
+        String str2;
+        if (this.e == 1 && (ma0Var = this.a) != null && (str = this.b) != null && (str2 = this.c) != null) {
+            return new la0(ma0Var, str, str2, this.d);
         }
-        if (obj instanceof v13) {
-            ka0 ka0Var = (ka0) ((v13) obj);
-            if (this.a == ka0Var.a && this.b.equals(ka0Var.b) && this.c.equals(ka0Var.c) && this.d == ka0Var.d) {
-                return true;
-            }
+        StringBuilder sb = new StringBuilder();
+        if (this.a == null) {
+            sb.append(" rolloutVariant");
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i;
-        int hashCode = (((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003;
-        if (this.d) {
-            i = 1231;
-        } else {
-            i = 1237;
+        if (this.b == null) {
+            sb.append(" parameterKey");
         }
-        return hashCode ^ i;
-    }
-
-    public final String toString() {
-        return "OperatingSystem{platform=" + this.a + ", version=" + this.b + ", buildVersion=" + this.c + ", jailbroken=" + this.d + "}";
+        if (this.c == null) {
+            sb.append(" parameterValue");
+        }
+        if ((this.e & 1) == 0) {
+            sb.append(" templateVersion");
+        }
+        fpb.c(gu2.n("Missing required properties:", sb));
+        return null;
     }
 }

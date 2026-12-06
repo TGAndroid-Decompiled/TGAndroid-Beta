@@ -1,33 +1,60 @@
 package defpackage;
-public abstract class wk9 extends og0 implements tv4 {
+
+import android.content.Context;
+import android.content.res.Resources;
+import android.content.res.XmlResourceParser;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
+import android.util.Log;
+public final class wk9 {
     public final byte a;
 
-    public wk9(int i, wy2 wy2Var) {
-        super(wy2Var);
-        if (wy2Var != null && wy2Var.getContext() != y44.a) {
-            zf6.i("Coroutines with restricted suspension must have EmptyCoroutineContext");
-            throw null;
-        } else {
-            this.a = i;
+    public wk9(byte b) {
+        this.a = b;
+    }
+
+    public final Drawable a(Context context, XmlResourceParser xmlResourceParser, AttributeSet attributeSet, Resources.Theme theme) {
+        switch (this.a) {
+            case 0:
+                String classAttribute = attributeSet.getClassAttribute();
+                if (classAttribute == null) {
+                    return null;
+                }
+                try {
+                    Drawable drawable = (Drawable) wk9.class.getClassLoader().loadClass(classAttribute).asSubclass(Drawable.class).getDeclaredConstructor(null).newInstance(null);
+                    or2.c(drawable, context.getResources(), xmlResourceParser, attributeSet, theme);
+                    return drawable;
+                } catch (Exception e) {
+                    Log.e("DrawableDelegate", "Exception while inflating <drawable>", e);
+                    return null;
+                }
+            case 1:
+                try {
+                    return qn.c(context, context.getResources(), xmlResourceParser, attributeSet, theme);
+                } catch (Exception e2) {
+                    Log.e("AsldcInflateDelegate", "Exception while inflating <animated-selector>", e2);
+                    return null;
+                }
+            case 2:
+                try {
+                    Resources resources = context.getResources();
+                    fo foVar = new fo(context);
+                    foVar.inflate(resources, xmlResourceParser, attributeSet, theme);
+                    return foVar;
+                } catch (Exception e3) {
+                    Log.e("AvdcInflateDelegate", "Exception while inflating <animated-vector>", e3);
+                    return null;
+                }
+            default:
+                try {
+                    Resources resources2 = context.getResources();
+                    olc olcVar = new olc();
+                    olcVar.inflate(resources2, xmlResourceParser, attributeSet, theme);
+                    return olcVar;
+                } catch (Exception e4) {
+                    Log.e("VdcInflateDelegate", "Exception while inflating <vector>", e4);
+                    return null;
+                }
         }
-    }
-
-    @Override
-    public final int getArity() {
-        return this.a;
-    }
-
-    @Override
-    public final jz2 getContext() {
-        return y44.a;
-    }
-
-    @Override
-    public final String toString() {
-        if (getCompletion() == null) {
-            hf9.a.getClass();
-            return if9.a(this);
-        }
-        return super.toString();
     }
 }

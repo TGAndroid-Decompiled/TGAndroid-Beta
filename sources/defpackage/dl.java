@@ -1,28 +1,29 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-public final class dl extends AnimatorListenerAdapter {
+import android.view.PixelCopy;
+import java.util.concurrent.CountDownLatch;
+public final class dl implements PixelCopy.OnPixelCopyFinishedListener {
     public final byte a;
-    public final View b;
+    public final Object b;
 
-    public dl(View view, byte b) {
+    public dl(Object obj, byte b) {
         this.a = b;
-        this.b = view;
+        this.b = obj;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        switch (this.a) {
+    public final void onPixelCopyFinished(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                this.b.setTranslationX(0.0f);
+                ((CountDownLatch) obj).countDown();
                 return;
             case 1:
-                pl.D2(this.b);
+                ((CountDownLatch) obj).countDown();
                 return;
             default:
-                pl.D2(this.b);
+                ((Runnable) obj).run();
                 return;
         }
     }

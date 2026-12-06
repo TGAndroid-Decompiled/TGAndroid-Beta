@@ -1,108 +1,223 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.a;
-public final class qr8 {
-    public static qr8 j;
-    public final pr8 a;
-    public final Paint b;
-    public Paint c;
-    public final Drawable d;
-    public final Drawable e;
-    public or8 f;
-    public or8 g;
-    public final or8 h;
-    public int i;
+import android.view.KeyEvent;
+import java.util.ArrayList;
+public final class qr8 implements aqc {
+    public final byte a;
+    public final Object b;
+    public final KeyEvent.Callback c;
 
-    public qr8() {
-        pr8 pr8Var = new pr8(lvb.Ck, lvb.Dk, lvb.Ek, lvb.Fk, null);
-        this.a = pr8Var;
-        pr8 pr8Var2 = new pr8(lvb.Wk, lvb.Xk, -1, -1, null);
-        this.b = pr8Var.f;
-        this.e = a.b.getDrawable(2131232315).mutate();
-        this.f = c(a.b.getDrawable(2131232370), pr8Var);
-        this.h = c(a.b.getDrawable(2131232370), pr8Var2);
-        this.g = c(a.b.getDrawable(2131232317), pr8Var);
-        this.d = a.b.getDrawable(2131232315).mutate();
-        pr8Var.a();
-        b();
+    public qr8(KeyEvent.Callback callback, Object obj, byte b) {
+        this.a = b;
+        this.c = callback;
+        this.b = obj;
     }
 
-    public static or8 c(Drawable drawable, pr8 pr8Var) {
-        if (drawable == null) {
-            return null;
+    @Override
+    public final void a(int i) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.c;
+        switch (b) {
+            case 0:
+                tr8 tr8Var = (tr8) callback;
+                ArrayList arrayList = tr8Var.j1;
+                if (((ps8) arrayList.get(i)).a == 0) {
+                    tr8Var.D1.setTitle(fg6.M0(2131751307, null));
+                    tr8Var.D1.requestLayout();
+                } else if (((ps8) arrayList.get(i)).a == 14) {
+                    tr8Var.D1.setTitle(fg6.M0(2131743402, null));
+                    tr8Var.D1.requestLayout();
+                } else if (((ps8) arrayList.get(i)).a == 40) {
+                    tr8Var.D1.setTitle(fg6.M0(2131750795, null));
+                    tr8Var.D1.requestLayout();
+                } else if (((ps8) arrayList.get(i)).a == 28) {
+                    tr8Var.D1.setTitle(fg6.M0(2131743847, null));
+                    tr8Var.D1.requestLayout();
+                }
+                d();
+                return;
+            default:
+                dkb dkbVar = (dkb) this.b;
+                tjb tjbVar = (tjb) callback;
+                dd8 currentPeerView = tjbVar.getCurrentPeerView();
+                if (currentPeerView != null) {
+                    zc8 zc8Var = tjbVar.C0;
+                    ujb ujbVar = (ujb) zc8Var;
+                    ujbVar.a(currentPeerView.getSelectedPosition(), currentPeerView.getCurrentPeer());
+                    tjbVar.F();
+                    zjb zjbVar = dkbVar.u0;
+                    if (zjbVar != null) {
+                        if (i < 3) {
+                            zjbVar.h(false);
+                            return;
+                        } else if (i > tjbVar.A0.b() - 4) {
+                            dkbVar.u0.h(true);
+                            return;
+                        } else {
+                            return;
+                        }
+                    }
+                    return;
+                }
+                return;
         }
-        int intrinsicWidth = drawable.getIntrinsicWidth();
-        int minimumHeight = drawable.getMinimumHeight();
-        Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, minimumHeight, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        drawable.setBounds(0, 0, intrinsicWidth, minimumHeight);
-        drawable.draw(canvas);
-        pr8Var.f.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-        pr8Var.d(0, -intrinsicWidth, 0, intrinsicWidth, 0.0f, minimumHeight);
-        canvas.drawRect(0.0f, 0.0f, intrinsicWidth, minimumHeight, pr8Var.f);
-        pr8Var.f.setXfermode(null);
-        int[] iArr = pr8Var.l;
-        ?? bitmapDrawable = new BitmapDrawable(a.b.getResources(), createBitmap);
-        bitmapDrawable.b = drawable;
-        int[] iArr2 = new int[iArr.length];
-        bitmapDrawable.a = iArr2;
-        System.arraycopy(iArr, 0, iArr2, 0, iArr.length);
-        return bitmapDrawable;
     }
 
-    public static qr8 d() {
-        qr8 qr8Var = j;
-        if (qr8Var == null) {
-            qr8 qr8Var2 = new qr8();
-            j = qr8Var2;
-            return qr8Var2;
+    @Override
+    public final void b(float f, int i, int i2) {
+        int i3;
+        int i4;
+        byte b = this.a;
+        KeyEvent.Callback callback = this.c;
+        switch (b) {
+            case 0:
+                cy0 cy0Var = (cy0) this.b;
+                cy0Var.b = f;
+                cy0Var.c = i;
+                cy0Var.invalidate();
+                tr8 tr8Var = (tr8) callback;
+                tr8Var.w1 = i;
+                if (i2 > 0) {
+                    i3 = i + 1;
+                } else {
+                    i3 = i - 1;
+                }
+                tr8Var.x1 = i3;
+                tr8Var.y1 = f;
+                d();
+                return;
+            default:
+                tjb tjbVar = (tjb) callback;
+                tjbVar.J0 = i;
+                if (i2 > 0) {
+                    i4 = i + 1;
+                } else {
+                    i4 = i - 1;
+                }
+                tjbVar.K0 = i4;
+                tjbVar.L0 = f;
+                long j = uic.h(tjbVar.z0).n;
+                int i5 = tjbVar.J0;
+                if (i5 >= 0 && (tjbVar.y0 != null ? tjbVar.x0 == j : !(i5 >= tjbVar.B0.size() || ((Long) tjbVar.B0.get(tjbVar.J0)).longValue() != j))) {
+                    ((ujb) tjbVar.C0).d(1.0f - tjbVar.L0);
+                    return;
+                }
+                int i6 = tjbVar.K0;
+                if (i6 >= 0 && (tjbVar.y0 != null ? tjbVar.x0 == j : !(i6 >= tjbVar.B0.size() || ((Long) tjbVar.B0.get(tjbVar.K0)).longValue() != j))) {
+                    ((ujb) tjbVar.C0).d(tjbVar.L0);
+                    return;
+                }
+                ((ujb) tjbVar.C0).d(0.0f);
+                return;
         }
-        return qr8Var;
     }
 
-    public final or8 a(or8 or8Var) {
-        pr8 pr8Var = this.a;
-        int[] iArr = pr8Var.l;
-        int i = iArr[0];
-        int[] iArr2 = or8Var.a;
-        if (i == iArr2[0] && iArr[1] == iArr2[1] && iArr[2] == iArr2[2] && iArr[3] == iArr2[3]) {
-            return or8Var;
+    @Override
+    public final void c(int i) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                tjb tjbVar = (tjb) this.c;
+                ((ujb) tjbVar.C0).d.U();
+                Runnable runnable = tjbVar.H0;
+                if (runnable != null && i == 0) {
+                    runnable.run();
+                    tjbVar.H0 = null;
+                }
+                tjbVar.G0 = i;
+                dkb dkbVar = tjbVar.S0;
+                if (dkbVar.o0.G0 == 1) {
+                    ul.r(dkbVar.b1);
+                    return;
+                }
+                return;
         }
-        return c(or8Var.b, pr8Var);
     }
 
-    public final void b() {
-        int i = lvb.z9;
-        if (lvb.w0(null, i, false) != this.i) {
-            this.i = lvb.w0(null, i, false);
-            this.e.setColorFilter(new PorterDuffColorFilter(this.i, PorterDuff.Mode.MULTIPLY));
-        }
-        this.f = a(this.f);
-        this.g = a(this.g);
-    }
-
-    public final Paint e() {
-        if (kh7.s1(nic.t0).N3()) {
-            Paint paint = this.c;
-            if (paint == null) {
-                paint = new Paint(1);
-                this.c = paint;
+    public final void d() {
+        float f;
+        boolean z;
+        boolean z2;
+        byte b;
+        byte b2;
+        tr8 tr8Var = (tr8) this.c;
+        pr8 pr8Var = tr8Var.n1;
+        ArrayList arrayList = tr8Var.j1;
+        int i = 0;
+        while (true) {
+            f = 0.0f;
+            if (i >= pr8Var.getChildCount()) {
+                break;
             }
-            paint.setColor(lvb.w0(null, lvb.Fi, false));
-            return this.c;
+            sr8 sr8Var = (sr8) pr8Var.getChildAt(i);
+            if (!tr8Var.r1 || !(sr8Var.f instanceof hr8)) {
+                int i2 = sr8Var.a;
+                i18 i18Var = sr8Var.e;
+                if (i2 == tr8Var.w1) {
+                    f = (-sr8Var.getMeasuredWidth()) * tr8Var.y1;
+                    i18Var.setOffset(f);
+                } else if (i2 == tr8Var.x1) {
+                    f = ((-sr8Var.getMeasuredWidth()) * tr8Var.y1) + sr8Var.getMeasuredWidth();
+                    i18Var.setOffset(f);
+                } else {
+                    i18Var.setOffset(sr8Var.getMeasuredWidth());
+                }
+            }
+            if (sr8Var.f instanceof hr8) {
+                sr8Var.setTranslationX(-f);
+                sr8Var.b.setTranslationX(f);
+                sr8Var.c.setTranslationX(f);
+            }
+            i++;
         }
-        return this.b;
+        int i3 = tr8Var.w1;
+        if (i3 >= 0 && i3 < arrayList.size() && ((b2 = ((ps8) arrayList.get(tr8Var.w1)).a) == 0 || b2 == 14 || b2 == 28)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int i4 = tr8Var.x1;
+        if (i4 >= 0 && i4 < arrayList.size() && ((b = ((ps8) arrayList.get(tr8Var.x1)).a) == 0 || b == 14 || b == 28)) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z) {
+            if (z2) {
+                tr8Var.l1 = 1.0f;
+                float f2 = tr8Var.y1;
+                if (f2 == 0.0f) {
+                    f = 1.0f;
+                } else {
+                    f = f2;
+                }
+                tr8Var.k1 = f;
+                tr8Var.m1 = true;
+            } else {
+                f = 1.0f - tr8Var.y1;
+                tr8Var.k1 = f;
+                tr8Var.l1 = f;
+                tr8Var.m1 = true;
+            }
+        } else if (z2) {
+            f = tr8Var.y1;
+            tr8Var.k1 = f;
+            tr8Var.l1 = f;
+            tr8Var.m1 = false;
+        } else {
+            tr8Var.k1 = 0.0f;
+            tr8Var.l1 = 0.0f;
+            tr8Var.m1 = true;
+        }
+        int i5 = (int) ((1.0f - f) * 255.0f);
+        if (i5 != tr8Var.A1) {
+            tr8Var.A1 = i5;
+            tr8Var.o1.invalidate();
+            ul.e3(new dk8(this, (byte) 10));
+        }
     }
 
-    public final void f(float f, float f2, int i, int i2) {
-        this.a.d(0, f, 0, i, f2, i2);
+    private final void e(int i) {
     }
 }

@@ -1,20 +1,14 @@
 package defpackage;
-
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
 public abstract class i6f {
-    public static StaticLayout a;
+    public static final il9 a(Throwable th) {
+        th.getClass();
+        return new il9(th);
+    }
 
-    public static rl9 a(int i, int i2, int i3, int i4) {
-        Rect rect = new Rect(i, i2, i3, i4);
-        StaticLayout staticLayout = a;
-        if (staticLayout == null) {
-            StaticLayout staticLayout2 = new StaticLayout(" ", new TextPaint(), 1, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            a = staticLayout2;
-            staticLayout = staticLayout2;
+    public static final void b(Object obj) {
+        if (!(obj instanceof il9)) {
+            return;
         }
-        return new rl9(staticLayout, rect);
+        throw ((il9) obj).a;
     }
 }

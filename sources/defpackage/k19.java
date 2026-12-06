@@ -1,6 +1,12 @@
 package defpackage;
 
-import android.view.View;
-public abstract class k19 extends View {
-    public static final wq3 a = new wq3("profileBlurQueue", true);
+import android.graphics.Canvas;
+public interface k19 {
+    void a(float f);
+
+    void b(z58 z58Var, Canvas canvas);
+
+    void c(float f);
+
+    void d(int i, int i2);
 }

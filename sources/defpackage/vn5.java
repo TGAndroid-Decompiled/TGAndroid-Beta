@@ -1,3 +1,5 @@
 package defpackage;
-public interface vn5 {
+
+import android.os.IInterface;
+public interface vn5 extends IInterface {
 }

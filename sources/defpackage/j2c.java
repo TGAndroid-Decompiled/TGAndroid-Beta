@@ -1,11 +1,16 @@
 package defpackage;
-public enum j2c extends f4c {
+public enum j2c extends m4c {
     public j2c() {
-        super("ScriptDataDoubleEscapeStart", 27);
+        super("ScriptDataEscapeStartDash", 20);
     }
 
     @Override
-    public final void c(p1c p1cVar, jl1 jl1Var) {
-        f4c.a(p1cVar, jl1Var, f4c.S, f4c.L);
+    public final void c(w1c w1cVar, pl1 pl1Var) {
+        if (pl1Var.m('-')) {
+            w1cVar.f('-');
+            w1cVar.a(m4c.N);
+            return;
+        }
+        w1cVar.c = m4c.f;
     }
 }

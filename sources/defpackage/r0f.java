@@ -1,24 +1,17 @@
 package defpackage;
+public final class r0f implements nx7 {
+    public static final r0f a = new Object();
 
-import java.util.List;
-public abstract class r0f {
-    public static void a(rlb rlbVar, int i, kv2 kv2Var) {
-        long k = rlbVar.k(i);
-        List p = rlbVar.p(k);
-        if (!p.isEmpty()) {
-            if (i != rlbVar.y() - 1) {
-                long k2 = rlbVar.k(i + 1) - rlbVar.k(i);
-                if (k2 > 0) {
-                    kv2Var.accept(new o63(k, k2, p));
-                    return;
-                }
-                return;
-            }
-            xob.b();
-        }
+    static {
+        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 3)), 4)));
     }
 
-    public static void b(defpackage.rlb r12, defpackage.amb r13, defpackage.kv2 r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.r0f.b(rlb, amb, kv2):void");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

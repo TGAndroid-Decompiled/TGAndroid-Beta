@@ -1,24 +1,63 @@
 package defpackage;
-public final class j8e implements gx7 {
-    public static final j8e a = new Object();
-    public static final ud4 b = new ud4("durationMs", a10.n(wub.o(fkd.class, new cjd(1))));
-    public static final ud4 c = new ud4("imageSource", a10.n(wub.o(fkd.class, new cjd(2))));
-    public static final ud4 d = new ud4("imageFormat", a10.n(wub.o(fkd.class, new cjd(3))));
-    public static final ud4 e = new ud4("imageByteSize", a10.n(wub.o(fkd.class, new cjd(4))));
-    public static final ud4 f = new ud4("imageWidth", a10.n(wub.o(fkd.class, new cjd(5))));
-    public static final ud4 g = new ud4("imageHeight", a10.n(wub.o(fkd.class, new cjd(6))));
-    public static final ud4 h = new ud4("rotationDegrees", a10.n(wub.o(fkd.class, new cjd(7))));
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        vxe vxeVar = (vxe) obj;
-        hx7 hx7Var = (hx7) obj2;
-        hx7Var.a(b, vxeVar.a);
-        hx7Var.a(c, vxeVar.b);
-        hx7Var.a(d, vxeVar.c);
-        hx7Var.a(e, vxeVar.d);
-        hx7Var.a(f, vxeVar.e);
-        hx7Var.a(g, vxeVar.f);
-        hx7Var.a(h, vxeVar.g);
+import java.util.Arrays;
+public abstract class j8e {
+    public static final Class a;
+    public static final mbe b;
+    public static final mbe c;
+    public static final mbe d;
+
+    static {
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.google.protobuf.GeneratedMessage");
+        } catch (Throwable unused) {
+            cls = null;
+        }
+        a = cls;
+        b = b(false);
+        c = b(true);
+        d = new Object();
+    }
+
+    public static void a(mbe mbeVar, zvd zvdVar, zvd zvdVar2) {
+        mbeVar.getClass();
+        gbe gbeVar = zvdVar.zzjp;
+        gbe gbeVar2 = zvdVar2.zzjp;
+        if (!gbeVar2.equals(gbe.e)) {
+            int i = gbeVar.a + gbeVar2.a;
+            int[] copyOf = Arrays.copyOf(gbeVar.b, i);
+            System.arraycopy(gbeVar2.b, 0, copyOf, gbeVar.a, gbeVar2.a);
+            Object[] copyOf2 = Arrays.copyOf(gbeVar.c, i);
+            System.arraycopy(gbeVar2.c, 0, copyOf2, gbeVar.a, gbeVar2.a);
+            gbeVar = new gbe(i, copyOf, copyOf2, true);
+        }
+        zvdVar.zzjp = gbeVar;
+    }
+
+    public static mbe b(boolean z) {
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.google.protobuf.UnknownFieldSetSchema");
+        } catch (Throwable unused) {
+            cls = null;
+        }
+        if (cls != null) {
+            try {
+                return (mbe) cls.getConstructor(Boolean.TYPE).newInstance(Boolean.valueOf(z));
+            } catch (Throwable unused2) {
+            }
+        }
+        return null;
+    }
+
+    public static boolean c(Object obj, Object obj2) {
+        if (obj != obj2) {
+            if (obj == null || !obj.equals(obj2)) {
+                return false;
+            }
+            return true;
+        }
+        return true;
     }
 }

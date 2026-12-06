@@ -1,32 +1,39 @@
 package defpackage;
 
-import android.graphics.Path;
-import android.text.Layout;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Stack;
-public class nwa extends Path {
-    public final View a;
-    public final Layout b;
-    public final Stack c;
-    public final List d;
-    public final int e;
-    public final int f;
-    public final ArrayList g;
+import android.graphics.RectF;
+import org.telegram.messenger.Utilities;
+public final class nwa {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public long e;
+    public float f;
+    public final owa g;
 
-    public nwa(View view, Layout layout, Stack stack, List list, int i, int i2, ArrayList arrayList) {
-        this.a = view;
-        this.b = layout;
-        this.c = stack;
-        this.d = list;
-        this.e = i;
-        this.f = i2;
-        this.g = arrayList;
+    public nwa(owa owaVar) {
+        this.g = owaVar;
     }
 
-    @Override
-    public final void addRect(float r7, float r8, float r9, float r10, android.graphics.Path.Direction r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nwa.addRect(float, float, float, float, android.graphics.Path$Direction):void");
+    public final void a(long j, boolean z) {
+        RectF rectF;
+        owa owaVar = this.g;
+        RectF rectF2 = owaVar.a;
+        bcd bcdVar = Utilities.c;
+        this.e = j + 2000 + bcdVar.nextInt(1000);
+        if (z) {
+            rectF = owaVar.b;
+        } else {
+            rectF = rectF2;
+        }
+        float abs = Math.abs(((int) bcdVar.nextLong()) % rectF.width()) + rectF.left;
+        float f = rectF.top;
+        this.a = abs;
+        this.b = Math.abs(((int) bcdVar.nextLong()) % rectF.height()) + f;
+        double atan2 = Math.atan2(abs - rectF2.centerX(), this.b - rectF2.centerY());
+        this.c = (float) Math.sin(atan2);
+        this.d = (float) Math.cos(atan2);
+        bcdVar.nextInt(50);
+        this.f = 0.0f;
     }
 }

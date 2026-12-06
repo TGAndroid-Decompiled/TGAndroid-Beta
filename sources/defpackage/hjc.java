@@ -1,167 +1,73 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import java.util.HashSet;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.util.LruCache;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-public final class hjc implements id9, kd9 {
-    public final ijc a;
+public final class hjc {
+    public final int a;
+    public final LruCache b = new LruCache(100);
+    public final HashMap c = new HashMap();
 
-    public hjc(ijc ijcVar) {
-        this.a = ijcVar;
+    public hjc(int i) {
+        this.a = i;
     }
 
-    @Override
-    public final boolean e0(View view) {
-        return false;
-    }
-
-    @Override
-    public final void f(float f, float f2, int i, View view) {
-        long j;
-        float f3;
-        cjc cjcVar;
-        ijc ijcVar = this.a;
-        bs0 bs0Var = ijcVar.U1;
-        zm7 zm7Var = ijcVar.Q1;
-        HashSet hashSet = ijcVar.X1;
-        if (view instanceof dsb) {
-            aa5 aa5Var = ijcVar.n2;
-            if (aa5Var != null) {
-                aa5Var.run();
-                ijcVar.dismiss();
-            }
-        } else if (view instanceof w9a) {
-            w9a w9aVar = (w9a) view;
-            TLRPC.User user = w9aVar.getUser();
-            TLRPC.Chat chat = w9aVar.getChat();
-            if (user == null) {
-                if (chat != null) {
-                    j = -chat.id;
-                } else {
-                    return;
+    public final fjc a(String str, String str2, mkc mkcVar) {
+        TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername;
+        if (TextUtils.isEmpty(str2)) {
+            LruCache lruCache = this.b;
+            gjc gjcVar = (gjc) lruCache.get(str);
+            if (gjcVar != null) {
+                long j = gjcVar.a;
+                if (System.currentTimeMillis() - gjcVar.b < 3600000) {
+                    mkcVar.a(Long.valueOf(j));
+                    if4.b("resolve username from cache " + str + " " + j);
+                    return null;
                 }
-            } else {
-                j = user.id;
+                lruCache.remove(str);
             }
-            boolean z = false;
-            if (hashSet.isEmpty()) {
-                hashSet.add(Long.valueOf(j));
-                yjc yjcVar = ijcVar.p2;
-                if (yjcVar != null) {
-                    di2 di2Var = ijcVar.T1;
-                    if (di2Var != null && di2Var.a.q) {
-                        z = true;
-                    }
-                    yjcVar.a(Boolean.valueOf(z), hashSet);
-                    ijcVar.p2 = null;
-                }
-                ijcVar.dismiss();
-                return;
-            }
-            boolean z2 = !hashSet.isEmpty();
-            if (hashSet.contains(Long.valueOf(j))) {
-                hashSet.remove(Long.valueOf(j));
-            } else {
-                hashSet.add(Long.valueOf(j));
-                ijcVar.d2.put(Long.valueOf(j), user);
-            }
-            if (hashSet.size() == ijcVar.W0() + 1) {
-                hashSet.remove(Long.valueOf(j));
-                ijcVar.Y0();
-                return;
-            }
-            boolean isEmpty = hashSet.isEmpty();
-            boolean z3 = !isEmpty;
-            if (z2 != z3) {
-                bs0Var.setVisibility(0);
-                ViewPropertyAnimator animate = bs0Var.animate();
-                float f4 = 0.0f;
-                if (!isEmpty) {
-                    f3 = 1.0f;
-                } else {
-                    f3 = 0.0f;
-                }
-                ViewPropertyAnimator alpha = animate.alpha(f3);
-                if (isEmpty) {
-                    f4 = pl.M(12.0f);
-                }
-                ViewPropertyAnimator duration = alpha.translationY(f4).setInterpolator(j63.h).setDuration(320L);
-                if (isEmpty) {
-                    cjcVar = new cjc(ijcVar, (byte) 1);
-                } else {
-                    cjcVar = null;
-                }
-                duration.withEndAction(cjcVar).start();
-                f9a f9aVar = ijcVar.f2;
-                boolean z4 = !z3;
-                if (f9aVar.E != z4) {
-                    f9aVar.E = z4;
-                    pl.e0(f9aVar.f, new d9a(z4));
-                }
-            }
-            ijcVar.T0();
-            zm7Var.b(true, hashSet, new cjc(ijcVar, (byte) 2), null);
-            ijcVar.b1(true, true);
-            ijcVar.U0();
         }
-    }
-
-    public hjc(ijc ijcVar, v73 v73Var, int i) {
-        this.a = ijcVar;
-    }
-
-    @Override
-    public final void k() {
-    }
-
-    @Override
-    public final void l(float f) {
-    }
-
-    @Override
-    public final void H(View view, float f, float f2) {
-    }
-
-    @Override
-    public final boolean mo11f(float f, float f2, int i, View view) {
-        ijc ijcVar = this.a;
-        bs0 bs0Var = ijcVar.U1;
-        HashSet hashSet = ijcVar.X1;
-        if (view instanceof w9a) {
-            w9a w9aVar = (w9a) view;
-            TLRPC.User user = w9aVar.getUser();
-            long j = user != null ? user.id : -w9aVar.getChat().id;
-            boolean z = !hashSet.isEmpty();
-            if (hashSet.contains(Long.valueOf(j))) {
-                hashSet.remove(Long.valueOf(j));
-            } else {
-                hashSet.add(Long.valueOf(j));
-                ijcVar.d2.put(Long.valueOf(j), user);
-            }
-            if (hashSet.size() == ijcVar.W0() + 1) {
-                hashSet.remove(Long.valueOf(j));
-                ijcVar.Y0();
-                return true;
-            }
-            boolean isEmpty = hashSet.isEmpty();
-            boolean z2 = !isEmpty;
-            if (z != z2) {
-                bs0Var.setVisibility(0);
-                bs0Var.animate().alpha(!isEmpty ? 1.0f : 0.0f).translationY(isEmpty ? pl.M(12.0f) : 0.0f).setInterpolator(j63.h).setDuration(320L).withEndAction(isEmpty ? new cjc(ijcVar, (byte) 6) : null).start();
-                f9a f9aVar = ijcVar.f2;
-                boolean z3 = !z2;
-                if (f9aVar.E != z3) {
-                    f9aVar.E = z3;
-                    pl.e0(f9aVar.f, new d9a(z3));
-                }
-            }
-            ijcVar.T0();
-            ijcVar.Q1.b(true, hashSet, new cjc(ijcVar, (byte) 8), null);
-            ijcVar.b1(true, true);
-            ijcVar.U0();
-            return true;
+        HashMap hashMap = this.c;
+        ArrayList arrayList = (ArrayList) hashMap.get(str);
+        if (arrayList != null) {
+            arrayList.add(mkcVar);
+            return null;
         }
-        return false;
+        ArrayList arrayList2 = new ArrayList();
+        arrayList2.add(mkcVar);
+        hashMap.put(str, arrayList2);
+        Typeface typeface = ul.a;
+        try {
+            Double.parseDouble(str);
+            TLRPC.TL_contacts_resolvePhone tL_contacts_resolvePhone = new TLRPC.TL_contacts_resolvePhone();
+            tL_contacts_resolvePhone.phone = str;
+            tL_contacts_resolveUsername = tL_contacts_resolvePhone;
+        } catch (NumberFormatException unused) {
+            TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername2 = new TLRPC.TL_contacts_resolveUsername();
+            tL_contacts_resolveUsername2.username = str;
+            if (!TextUtils.isEmpty(str2)) {
+                tL_contacts_resolveUsername2.flags |= 1;
+                tL_contacts_resolveUsername2.referer = str2;
+            }
+            tL_contacts_resolveUsername = tL_contacts_resolveUsername2;
+        }
+        return new fjc(this, str, ConnectionsManager.getInstance(this.a).sendRequest(tL_contacts_resolveUsername, new xza(this, str, (byte) 21)));
+    }
+
+    public final void b(TLRPC.User user, TLRPC.User user2) {
+        String str;
+        if (user != null && user2 != null && (str = user.username) != null && !TextUtils.equals(str, user2.username)) {
+            String str2 = user.username;
+            LruCache lruCache = this.b;
+            lruCache.remove(str2);
+            String str3 = user2.username;
+            if (str3 != null) {
+                lruCache.put(str3, new gjc(user2.id));
+            }
+        }
     }
 }

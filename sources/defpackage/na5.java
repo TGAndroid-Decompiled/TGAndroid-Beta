@@ -1,47 +1,48 @@
 package defpackage;
-public final class na5 implements Runnable {
+
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class na5 implements RequestDelegate {
     public final byte a;
-    public final int b;
-    public final Object c;
+    public final boolean b;
+    public final int c;
     public final Object d;
 
-    public na5(int i, int[] iArr, oh5 oh5Var) {
-        this.a = (byte) 4;
-        this.b = i;
-        this.c = iArr;
-        this.d = oh5Var;
-    }
-
-    private final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.na5.a():void");
-    }
-
-    private final void b() {
-        my8 my8Var = (my8) this.c;
-        ue9 ue9Var = (ue9) this.d;
-        int b = ue9Var.b();
-        int i = this.b;
-        if (b == i && my8Var.e.V2 == i && ue9Var.f == 2) {
-            my8Var.t(ue9Var, i);
-        }
+    public na5(fg6 fg6Var, boolean z, int i) {
+        this.a = (byte) 1;
+        this.d = fg6Var;
+        this.b = z;
+        this.c = i;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.na5.run():void");
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                ul.e3(new vt1((td5) obj, tLObject, this.c, this.b, (byte) 5));
+                return;
+            case 1:
+                fg6 fg6Var = (fg6) obj;
+                if (tLObject instanceof Vector) {
+                    ul.e3(new vt1(fg6Var, (Vector) tLObject, this.b, this.c, (byte) 7));
+                    return;
+                }
+                return;
+            default:
+                ((VoIPService) obj).lambda$startGroupCall$32(this.c, this.b, tLObject, tL_error);
+                return;
+        }
     }
 
-    public na5(Object obj, int i, Object obj2, byte b) {
+    public na5(ut7 ut7Var, int i, boolean z, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
-    }
-
-    public na5(Object obj, Object obj2, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = i;
+        this.d = ut7Var;
+        this.c = i;
+        this.b = z;
     }
 }

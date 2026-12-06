@@ -2,108 +2,79 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.graphics.Rect;
+import android.graphics.Path;
 import android.graphics.RectF;
 import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
 import android.view.MotionEvent;
 import android.view.View;
 public final class fo2 extends View {
     public final Paint a;
     public final Paint b;
-    public final Paint c;
-    public float d;
-    public float e;
-    public final Drawable f;
-    public final float[] h;
-    public final ko2 n;
+    public float c;
+    public final oo2 d;
 
-    public fo2(ko2 ko2Var, Context context) {
+    public fo2(oo2 oo2Var, Context context) {
         super(context);
-        this.n = ko2Var;
+        this.d = oo2Var;
         this.a = new Paint(1);
-        this.b = new Paint(1);
         Paint paint = new Paint(1);
-        this.c = paint;
-        this.h = new float[3];
-        setPadding(pl.M(14.0f), pl.M(3.0f), pl.M(14.0f), pl.M(3.0f));
+        this.b = paint;
         paint.setColor(-1);
         paint.setStyle(Paint.Style.FILL_AND_STROKE);
-        paint.setStrokeWidth(pl.M(3.0f));
-        this.f = context.getDrawable(2131231606);
+        paint.setStrokeWidth(ul.M(3.0f));
     }
 
-    public final void a(MotionEvent motionEvent) {
-        float f;
-        this.d = (motionEvent.getX() - getPaddingLeft()) / ((getWidth() - getPaddingLeft()) - getPaddingRight());
-        float y = (motionEvent.getY() - getPaddingTop()) / ((getHeight() - getPaddingTop()) - getPaddingBottom());
-        this.e = y;
-        float[] fArr = this.h;
-        fArr[0] = y * 360.0f;
-        float f2 = this.d;
-        float f3 = 1.0f;
-        if (f2 > 0.22f) {
-            if (f2 >= 0.78f) {
-                f = (f2 - 0.78f) / 0.22000003f;
-            } else {
-                fArr[1] = 1.0f;
-                fArr[2] = 1.0f;
-                int HSVToColor = Color.HSVToColor(fArr);
-                ko2 ko2Var = this.n;
-                ko2Var.l1 = HSVToColor;
-                ko2Var.z0(HSVToColor, 0);
-                invalidate();
-            }
-        } else {
-            f = 1.0f - (f2 / 0.22f);
-        }
-        fArr[1] = pl.T1(1.0f, 0.0f, f);
-        float f4 = this.d;
-        if (f4 > 0.22f) {
-            f3 = pl.T1(1.0f, 0.0f, (f4 - 0.78f) / 0.22000003f);
-        }
-        fArr[2] = f3;
-        int HSVToColor2 = Color.HSVToColor(fArr);
-        ko2 ko2Var2 = this.n;
-        ko2Var2.l1 = HSVToColor2;
-        ko2Var2.z0(HSVToColor2, 0);
+    public final void a() {
+        this.a.setShader(new LinearGradient(0.0f, 0.0f, getWidth(), 0.0f, new int[]{0, this.d.l1}, (float[]) null, Shader.TileMode.CLAMP));
+    }
+
+    public final void b(float f) {
+        float M = ul.M(6.0f);
+        float a = t1f.a(((f - M) + (ul.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
+        this.c = a;
+        oo2 oo2Var = this.d;
+        oo2Var.z0(qo2.o(oo2Var.l1, (int) (a * 255.0f)), 1);
         invalidate();
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
+        Path path;
+        Path path2;
+        Path path3;
         super.onDraw(canvas);
-        RectF rectF = pl.P;
-        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-        canvas.drawRoundRect(rectF, pl.M(8.0f), pl.M(8.0f), this.a);
-        canvas.drawRoundRect(rectF, pl.M(8.0f), pl.M(8.0f), this.b);
-        float M = pl.M(13.0f);
-        Paint paint = this.c;
-        float M2 = pl.M(16.0f);
-        int width = (getWidth() - getPaddingLeft()) - getPaddingRight();
-        int height = (getHeight() - getPaddingTop()) - getPaddingBottom();
-        float f = width;
-        float a = p1f.a(this.d * f, M2, f - M2) + getPaddingLeft();
-        float f2 = height;
-        float a2 = p1f.a(this.e * f2, M2, f2 - M2) + getPaddingTop();
-        Rect rect = pl.Q;
-        Drawable drawable = this.f;
-        drawable.getPadding(rect);
-        float f3 = rect.bottom;
-        drawable.setBounds((int) ((a - M) - rect.left), (int) ((a2 - M) - rect.top), (int) (a + M + f3), (int) (a2 + M + f3));
-        drawable.draw(canvas);
-        canvas.drawCircle(a, a2, M, paint);
-        l18.G1(a, a2, M - (paint.getStrokeWidth() / 2.0f), mo2.o(this.n.l1, 255), canvas);
+        float height = getHeight() / 2.0f;
+        float M = ul.M(6.0f);
+        RectF rectF = ul.P;
+        float f = height - M;
+        float f2 = height + M;
+        rectF.set(M, f, getWidth() - M, f2);
+        canvas.save();
+        oo2 oo2Var = this.d;
+        path = oo2Var.k1;
+        path.rewind();
+        path2 = oo2Var.k1;
+        path2.addRoundRect(rectF, ul.M(16.0f), ul.M(16.0f), Path.Direction.CW);
+        path3 = oo2Var.k1;
+        canvas.clipPath(path3);
+        s18.G1(canvas, rectF, ul.M(6.0f));
+        canvas.restore();
+        rectF.set(M, f, getWidth() - M, f2);
+        canvas.drawRoundRect(rectF, ul.M(16.0f), ul.M(16.0f), this.a);
+        float M2 = ul.M(13.0f);
+        Paint paint = this.b;
+        float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
+        float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * this.c) + M) - strokeWidth);
+        canvas.drawCircle(max, height, M2, paint);
+        s18.H1(max, height, strokeWidth, qo2.o(oo2Var.l1, (int) (this.c * 255.0f)), canvas);
     }
 
     @Override
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
-        this.a.setShader(new LinearGradient(0.0f, getPaddingTop(), 0.0f, i2 - getPaddingBottom(), new int[]{-65536, -256, -16711936, -16711681, -16776961, -65281, -65536}, (float[]) null, Shader.TileMode.CLAMP));
-        this.b.setShader(new LinearGradient(getPaddingLeft(), 0.0f, i - getPaddingRight(), 0.0f, new int[]{-1, 0, 0, -16777216}, new float[]{0.06f, 0.22f, 0.78f, 0.94f}, Shader.TileMode.MIRROR));
+        a();
     }
 
     @Override
@@ -115,17 +86,15 @@ public final class fo2 extends View {
                     if (actionMasked == 3) {
                         getParent().requestDisallowInterceptTouchEvent(false);
                     }
-                } else {
-                    a(motionEvent);
                 }
             } else {
+                b(motionEvent.getX());
                 getParent().requestDisallowInterceptTouchEvent(false);
-                a(motionEvent);
             }
-        } else {
-            getParent().requestDisallowInterceptTouchEvent(true);
-            a(motionEvent);
+            return true;
         }
+        getParent().requestDisallowInterceptTouchEvent(true);
+        b(motionEvent.getX());
         return true;
     }
 }

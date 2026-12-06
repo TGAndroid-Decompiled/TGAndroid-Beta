@@ -1,4 +1,15 @@
 package defpackage;
-public final class dgc extends o7b {
-    public static final dgc b = new o7b(-1);
+
+import android.text.TextPaint;
+public final class dgc extends cgc {
+    public dgc(String str) {
+        super(str.replace((char) 8238, ' '), (jub) null);
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        textPaint.setTypeface(ul.o());
+        textPaint.setUnderlineText(false);
+    }
 }

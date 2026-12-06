@@ -1,72 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class k23 implements DialogInterface.OnDismissListener {
-    public final byte a = 0;
-    public final boolean[] b;
-    public final boolean[] c;
-    public final int d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
+import android.os.Looper;
+public final class k23 extends aw4 implements yu4 {
+    public final byte a;
 
-    public k23(boolean[] zArr, pt6 pt6Var, boolean[] zArr2, fkc fkcVar, int[] iArr, int i) {
-        this.b = zArr;
-        this.e = pt6Var;
-        this.c = zArr2;
-        this.f = fkcVar;
-        this.h = iArr;
-        this.d = i;
+    public k23(int i, Object obj, Class cls, String str, String str2, int i2, byte b) {
+        super(i, obj, cls, str, str2, i2);
+        this.a = b;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final Object invoke() {
         byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.f;
-        int i = this.d;
-        Object obj3 = this.e;
-        boolean[] zArr = this.c;
-        boolean[] zArr2 = this.b;
+        boolean z = false;
+        chc chcVar = chc.a;
         switch (b) {
             case 0:
-                fkc fkcVar = (fkc) obj2;
-                int[] iArr = (int[]) obj;
-                zArr2[0] = true;
-                ((pt6) obj3).run();
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    fkcVar.a(null);
+                ((l23) this.receiver).getClass();
+                String name = Thread.currentThread().getName();
+                name.getClass();
+                if (vkb.f(0, 2, name, "Firebase Background Thread #") >= 0) {
+                    z = true;
                 }
-                if (iArr[0] >= 0) {
-                    ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
-                    iArr[0] = -1;
-                    return;
+                return Boolean.valueOf(z);
+            case 1:
+                ((l23) this.receiver).getClass();
+                String name2 = Thread.currentThread().getName();
+                name2.getClass();
+                if (vkb.f(0, 2, name2, "Firebase Blocking Thread #") >= 0) {
+                    z = true;
                 }
-                return;
+                return Boolean.valueOf(z);
+            case 2:
+                ((l23) this.receiver).getClass();
+                return Boolean.valueOf(!Looper.getMainLooper().isCurrentThread());
+            case 3:
+                ((jy7) this.receiver).c();
+                return chcVar;
             default:
-                Context context = (Context) obj3;
-                TLRPC.User user = (TLRPC.User) obj2;
-                xu0 xu0Var = (xu0) obj;
-                if (!zArr2[0] && !zArr[0]) {
-                    zArr[0] = true;
-                    ija.e(context, i, user.id);
-                    xu0Var.a(Boolean.TRUE, "cancelled");
-                    return;
-                }
-                return;
+                ((jy7) this.receiver).c();
+                return chcVar;
         }
-    }
-
-    public k23(boolean[] zArr, boolean[] zArr2, Context context, int i, TLRPC.User user, xu0 xu0Var) {
-        this.b = zArr;
-        this.c = zArr2;
-        this.e = context;
-        this.d = i;
-        this.f = user;
-        this.h = xu0Var;
     }
 }

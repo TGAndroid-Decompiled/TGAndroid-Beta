@@ -1,59 +1,38 @@
 package defpackage;
+public final class ibf implements nx7 {
+    public static final ibf a = new Object();
+    public static final yd4 b = new yd4("appId", f10.n(pvb.p(kvd.class, new ftd(1))));
+    public static final yd4 c = new yd4("appVersion", f10.n(pvb.p(kvd.class, new ftd(2))));
+    public static final yd4 d = new yd4("firebaseProjectId", f10.n(pvb.p(kvd.class, new ftd(3))));
+    public static final yd4 e = new yd4("mlSdkVersion", f10.n(pvb.p(kvd.class, new ftd(4))));
+    public static final yd4 f = new yd4("tfliteSchemaVersion", f10.n(pvb.p(kvd.class, new ftd(5))));
+    public static final yd4 g = new yd4("gcmSenderId", f10.n(pvb.p(kvd.class, new ftd(6))));
+    public static final yd4 h = new yd4("apiKey", f10.n(pvb.p(kvd.class, new ftd(7))));
+    public static final yd4 i = new yd4("languages", f10.n(pvb.p(kvd.class, new ftd(8))));
+    public static final yd4 j = new yd4("mlSdkInstanceId", f10.n(pvb.p(kvd.class, new ftd(9))));
+    public static final yd4 k = new yd4("isClearcutClient", f10.n(pvb.p(kvd.class, new ftd(10))));
+    public static final yd4 l = new yd4("isStandaloneMlkit", f10.n(pvb.p(kvd.class, new ftd(11))));
+    public static final yd4 m = new yd4("isJsonLogging", f10.n(pvb.p(kvd.class, new ftd(12))));
+    public static final yd4 n = new yd4("buildLevel", f10.n(pvb.p(kvd.class, new ftd(13))));
+    public static final yd4 o = new yd4("optionalModuleVersion", f10.n(pvb.p(kvd.class, new ftd(14))));
 
-import java.nio.ByteBuffer;
-public abstract class ibf {
-    public static boolean a(int i, byte[] bArr) {
-        if (((bArr[i / 8] >> (7 - (i % 8))) & 1) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public static int b(byte[] bArr, int[] iArr) {
-        int i = 0;
-        if (a(0, bArr) && !a(1, bArr) && !a(2, bArr) && !a(3, bArr) && a(4, bArr) && !a(5, bArr) && !a(6, bArr)) {
-            int i2 = 271;
-            int i3 = 0;
-            while (i < 4) {
-                i3 = (i3 << 1) | (a(i2, bArr) ? 1 : 0);
-                i++;
-                i2++;
-            }
-            int i4 = i2 + (i3 << 3);
-            int i5 = i4 + 1;
-            if (a(i4, bArr)) {
-                int i6 = i4 + 2;
-                if (!a(i5, bArr)) {
-                    int i7 = i4 + 3;
-                    if (a(i6, bArr)) {
-                        i7 = i4 + 8;
-                    }
-                    int i8 = i7 + 1;
-                    if (a(i7, bArr)) {
-                        i8 = i7 + 3;
-                    }
-                    i5 = i8 + 3;
-                } else {
-                    i5 = i6;
-                }
-            }
-            if (a(i5, bArr) && iArr.length > 0) {
-                return iArr[iArr.length - 1];
-            }
-        }
-        return -1;
-    }
-
-    public static void c(int i, byte[] bArr) {
-        int i2 = i / 8;
-        bArr[i2] = (byte) (bArr[i2] | ((byte) (1 << (7 - (i % 8)))));
-    }
-
-    public static long d(int i, ByteBuffer byteBuffer) {
-        long j = 0;
-        for (int i2 = 0; i2 < i; i2++) {
-            j = (j << 8) | (byteBuffer.get() & 255);
-        }
-        return j;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        dqf dqfVar = (dqf) obj;
+        ox7 ox7Var = (ox7) obj2;
+        ox7Var.a(b, dqfVar.a);
+        ox7Var.a(c, dqfVar.b);
+        ox7Var.a(d, null);
+        ox7Var.a(e, dqfVar.c);
+        ox7Var.a(f, dqfVar.d);
+        ox7Var.a(g, null);
+        ox7Var.a(h, null);
+        ox7Var.a(i, dqfVar.e);
+        ox7Var.a(j, dqfVar.f);
+        ox7Var.a(k, dqfVar.g);
+        ox7Var.a(l, dqfVar.h);
+        ox7Var.a(m, dqfVar.i);
+        ox7Var.a(n, dqfVar.j);
+        ox7Var.a(o, dqfVar.k);
     }
 }

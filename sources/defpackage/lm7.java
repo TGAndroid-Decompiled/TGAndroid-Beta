@@ -1,36 +1,47 @@
 package defpackage;
-
-import j$.util.Objects;
 public final class lm7 {
-    public final b9c a;
-    public final k9c b;
-    public final j9c c;
-    public final tdc d;
-    public final boolean e;
-    public final boolean f;
-    public int g;
-    public mr4 h;
+    public final byte a;
+    public final byte b;
+    public final float c;
 
-    public lm7(b9c b9cVar, k9c k9cVar, j9c j9cVar) {
-        boolean z;
-        tdc tdcVar;
-        this.a = b9cVar;
-        this.b = k9cVar;
-        this.c = j9cVar;
-        int i = b9cVar.b;
-        mr4 mr4Var = b9cVar.g;
-        if (i == 2) {
-            z = true;
-        } else {
-            z = false;
+    public lm7(float f, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = f;
+    }
+
+    public static lm7 a(int i) {
+        int i2;
+        int i3 = (i >> 13) & 7;
+        if (i3 == 0) {
+            return null;
         }
-        this.e = z;
-        this.f = Objects.equals(mr4Var.t, "application/x-itut-t35");
-        if ("audio/true-hd".equals(mr4Var.t)) {
-            tdcVar = new tdc();
+        int i4 = (i >> 10) & 7;
+        int i5 = i & 511;
+        if ((i & 512) != 0) {
+            i2 = -1;
         } else {
-            tdcVar = null;
+            i2 = 1;
         }
-        this.d = tdcVar;
+        return new lm7((i5 * i2) / 10.0f, i3, i4);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof lm7) {
+            lm7 lm7Var = (lm7) obj;
+            if (this.a == lm7Var.a && this.b == lm7Var.b && Float.compare(this.c, lm7Var.c) == 0) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToIntBits(this.c) + (((this.a * 31) + this.b) * 31);
+    }
+
+    public final String toString() {
+        return "GainField{name=" + ((int) this.a) + ", originator=" + ((int) this.b) + ", gain=" + this.c + '}';
     }
 }

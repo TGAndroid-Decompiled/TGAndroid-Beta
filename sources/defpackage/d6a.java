@@ -1,69 +1,100 @@
 package defpackage;
+public final class d6a {
+    public static final d6a c;
+    public static final d6a d;
+    public static final d6a e;
+    public static final d6a f;
+    public final long a;
+    public final long b;
 
-import java.math.BigDecimal;
-import java.math.BigInteger;
-import java.math.RoundingMode;
-import java.util.ArrayList;
-public final class d6a extends b6a {
-    public final du9 j;
-    public final du9 k;
-    public final long l;
-
-    public d6a(g99 g99Var, long j, long j2, long j3, long j4, long j5, ArrayList arrayList, long j6, du9 du9Var, du9 du9Var2, long j7, long j8) {
-        super(g99Var, j, j2, j3, j5, arrayList, j6, j7, j8);
-        this.j = du9Var;
-        this.k = du9Var2;
-        this.l = j4;
+    static {
+        d6a d6aVar = new d6a(0L, 0L);
+        c = d6aVar;
+        d = new d6a(Long.MAX_VALUE, Long.MAX_VALUE);
+        e = new d6a(Long.MAX_VALUE, 0L);
+        new d6a(0L, Long.MAX_VALUE);
+        f = d6aVar;
     }
 
-    @Override
-    public final g6a a() {
-        return new d6a(this.a, this.b, 0L, this.d, this.l, this.e, this.f, this.i, this.j, this.k, this.g, this.h);
-    }
-
-    @Override
-    public final g99 b(li9 li9Var) {
-        du9 du9Var = this.j;
-        if (du9Var != null) {
-            mr4 mr4Var = li9Var.a;
-            return new g99(0L, -1L, du9Var.f(mr4Var.k, 0L, 0L, mr4Var.a));
-        }
-        return this.a;
-    }
-
-    @Override
-    public final long e(long j) {
-        ArrayList arrayList = this.f;
-        if (arrayList != null) {
-            return arrayList.size();
-        }
-        long j2 = this.l;
-        if (j2 != -1) {
-            return (j2 - this.d) + 1;
-        }
-        if (j == -9223372036854775807L) {
-            return -1L;
-        }
-        BigInteger multiply = BigInteger.valueOf(j).multiply(BigInteger.valueOf(this.b));
-        BigInteger multiply2 = BigInteger.valueOf(this.e).multiply(BigInteger.valueOf(1000000L));
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        int i = si0.a;
-        return new BigDecimal(multiply).divide(new BigDecimal(multiply2), 0, roundingMode).toBigIntegerExact().longValue();
-    }
-
-    @Override
-    public final g99 i(ji9 ji9Var, long j) {
-        long j2;
-        ArrayList arrayList = this.f;
-        long j3 = j - this.d;
-        if (arrayList != null) {
-            j2 = ((e6a) arrayList.get((int) j3)).a;
+    public d6a(long j, long j2) {
+        boolean z;
+        if (j >= 0) {
+            z = true;
         } else {
-            j2 = j3 * this.e;
+            z = false;
         }
-        long j4 = j2;
-        mr4 mr4Var = ji9Var.a;
-        String str = mr4Var.a;
-        return new g99(0L, -1L, this.k.f(mr4Var.k, j, j4, str));
+        u4f.f(z);
+        u4f.f(j2 >= 0);
+        this.a = j;
+        this.b = j2;
+    }
+
+    public final long a(long j, long j2, long j3) {
+        boolean z;
+        boolean z2;
+        long j4;
+        boolean z3;
+        long j5 = this.a;
+        int i = (j5 > 0L ? 1 : (j5 == 0L ? 0 : -1));
+        long j6 = this.b;
+        if (i == 0 && j6 == 0) {
+            return j;
+        }
+        String str = dkc.a;
+        long j7 = j - j5;
+        int i2 = ((j5 ^ j) > 0L ? 1 : ((j5 ^ j) == 0L ? 0 : -1));
+        boolean z4 = true;
+        if (i2 >= 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if ((j ^ j7) >= 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z | z2) {
+            j4 = j7;
+        } else {
+            j4 = ((j7 >>> 63) ^ 1) + Long.MAX_VALUE;
+        }
+        if ((j4 == Long.MIN_VALUE && j7 != Long.MIN_VALUE) || (j4 == Long.MAX_VALUE && j7 != Long.MAX_VALUE)) {
+            j4 = Long.MIN_VALUE;
+        }
+        long a = dkc.a(j, j6);
+        if (j4 <= j2 && j2 <= a) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        if (j4 > j3 || j3 > a) {
+            z4 = false;
+        }
+        if (z3) {
+            if (!z4 || Math.abs(j2 - j) <= Math.abs(j3 - j)) {
+                return j2;
+            }
+        } else if (!z4) {
+            return j4;
+        }
+        return j3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && d6a.class == obj.getClass()) {
+            d6a d6aVar = (d6a) obj;
+            if (this.a == d6aVar.a && this.b == d6aVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

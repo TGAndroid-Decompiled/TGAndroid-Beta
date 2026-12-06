@@ -1,39 +1,42 @@
 package defpackage;
-public enum r3c extends f4c {
+public enum r3c extends m4c {
     public r3c() {
-        super("AfterDoctypePublicIdentifier", 58);
+        super("BeforeDoctypeName", 51);
     }
 
     @Override
-    public final void c(p1c p1cVar, jl1 jl1Var) {
-        char d = jl1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    a2c a2cVar = f4c.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            p1cVar.m(this);
-                            p1cVar.c = f4c.D0;
-                            return;
-                        }
-                        p1cVar.l(this);
-                        p1cVar.j();
-                        p1cVar.c = a2cVar;
-                        return;
-                    }
-                    p1cVar.j();
-                    p1cVar.c = a2cVar;
-                    return;
-                }
-                p1cVar.m(this);
-                p1cVar.c = f4c.B0;
-                return;
-            }
-            p1cVar.m(this);
-            p1cVar.c = f4c.A0;
+    public final void c(w1c w1cVar, pl1 pl1Var) {
+        n1c n1cVar = w1cVar.m;
+        boolean o = pl1Var.o();
+        s3c s3cVar = m4c.q0;
+        if (o) {
+            n1cVar.s();
+            w1cVar.c = s3cVar;
             return;
         }
-        p1cVar.c = f4c.x0;
+        char d = pl1Var.d();
+        if (d != 0) {
+            if (d != ' ') {
+                if (d != 65535) {
+                    if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                        n1cVar.s();
+                        n1cVar.e.append(d);
+                        w1cVar.c = s3cVar;
+                        return;
+                    }
+                    return;
+                }
+                w1cVar.l(this);
+                n1cVar.s();
+                w1cVar.j();
+                w1cVar.c = m4c.a;
+                return;
+            }
+            return;
+        }
+        w1cVar.m(this);
+        n1cVar.s();
+        n1cVar.e.append((char) 65533);
+        w1cVar.c = s3cVar;
     }
 }

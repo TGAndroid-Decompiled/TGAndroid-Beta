@@ -1,17 +1,46 @@
 package defpackage;
-public final class kie implements gx7 {
-    public static final kie a = new Object();
 
-    static {
-        wub.z(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, new bwd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class kie extends c4 {
+    public static final Parcelable.Creator<kie> CREATOR = new tbe((byte) 5);
+    public final int a;
+    public final String b;
+    public final byte[] c;
+    public final String d;
+
+    public kie(int i, String str, String str2, byte[] bArr) {
+        this.a = i;
+        this.b = str;
+        this.c = bArr;
+        this.d = str2;
+    }
+
+    public final String toString() {
+        Object valueOf;
+        byte[] bArr = this.c;
+        if (bArr == null) {
+            valueOf = "null";
+        } else {
+            valueOf = Integer.valueOf(bArr.length);
+        }
+        String obj = valueOf.toString();
+        StringBuilder sb = new StringBuilder("MessageEventParcelable[");
+        sb.append(this.a);
+        sb.append(",");
+        sb.append(this.b);
+        sb.append(", size=");
+        return f10.k(sb, obj, "]");
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        u6f.l(parcel, 3, this.b);
+        u6f.c(parcel, 4, this.c);
+        u6f.l(parcel, 5, this.d);
+        u6f.s(parcel, r);
     }
 }

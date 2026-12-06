@@ -1,38 +1,34 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class nm3 implements ValueAnimator.AnimatorUpdateListener {
+import java.util.ArrayList;
+public final class nm3 implements Runnable {
     public final byte a;
-    public final pm3 b;
+    public final om3 b;
 
-    public nm3(pm3 pm3Var, byte b) {
+    public nm3(om3 om3Var, byte b) {
         this.a = b;
-        this.b = pm3Var;
+        this.b = om3Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        pm3 pm3Var = this.b;
+        om3 om3Var = this.b;
         switch (b) {
             case 0:
-                pm3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pm3Var.requestLayout();
-                lv2 lv2Var = pm3Var.c;
-                if (lv2Var != null) {
-                    lv2Var.accept(Float.valueOf(pm3Var.a));
+                om3Var.c = false;
+                om3Var.b.run();
+                ArrayList arrayList = om3Var.h;
+                if (arrayList.isEmpty() || System.currentTimeMillis() - om3Var.f > 3600000) {
+                    arrayList.clear();
+                    om3Var.e = false;
+                    om3Var.g = null;
+                    om3Var.a();
                     return;
                 }
                 return;
             default:
-                pm3Var.getClass();
-                pm3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pm3Var.requestLayout();
-                lv2 lv2Var2 = pm3Var.c;
-                if (lv2Var2 != null) {
-                    lv2Var2.accept(Float.valueOf(pm3Var.a));
-                    return;
-                }
+                om3Var.i = false;
                 return;
         }
     }

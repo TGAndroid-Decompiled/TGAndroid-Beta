@@ -1,9 +1,17 @@
 package defpackage;
+public final class xpe implements nx7 {
+    public static final xpe a = new Object();
 
-import android.content.Context;
-import java.io.File;
-public abstract class xpe {
-    public static final File a(Context context, String str) {
-        return new File(context.getApplicationContext().getFilesDir(), "datastore/".concat(str));
+    static {
+        pvb.y(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, new ijd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

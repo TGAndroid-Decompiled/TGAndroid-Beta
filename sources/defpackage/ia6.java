@@ -1,24 +1,11 @@
 package defpackage;
-public final class ia6 implements Runnable {
-    public final byte a;
-    public final na6 b;
 
-    public ia6(na6 na6Var, byte b) {
-        this.a = b;
-        this.b = na6Var;
-    }
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public interface ia6 {
+    void a(TLRPC.TL_chatInviteExported tL_chatInviteExported);
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        na6 na6Var = this.b;
-        switch (b) {
-            case 0:
-                na6Var.b();
-                return;
-            default:
-                na6Var.c();
-                return;
-        }
-    }
+    void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject);
+
+    void c(TLObject tLObject);
 }

@@ -1,3 +1,7 @@
 package defpackage;
-public enum dbd extends hbd {
+public abstract class dbd extends cbd {
+    @Override
+    public final void d() {
+        this.a.setSystemBarsBehavior(2);
+    }
 }

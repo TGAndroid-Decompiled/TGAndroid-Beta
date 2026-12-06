@@ -5,17 +5,19 @@ import android.util.Log;
 import java.io.IOException;
 import java.io.InputStream;
 public final class j5 {
-    public String a;
-    public String b;
+    public final byte a;
+    public final String b;
+    public final String c;
 
-    public j5(aj2 aj2Var) {
-        Context context = (Context) aj2Var.b;
-        int e = zo2.e(context, "com.google.firebase.crashlytics.unity_version", "string");
+    public j5(fj2 fj2Var) {
+        this.a = (byte) 1;
+        Context context = (Context) fj2Var.b;
+        int e = dp2.e(context, "com.google.firebase.crashlytics.unity_version", "string");
         if (e != 0) {
-            this.a = "Unity";
+            this.b = "Unity";
             String string = context.getResources().getString(e);
-            this.b = string;
-            String i = a10.i("Unity Editor version is: ", string);
+            this.c = string;
+            String i = f10.i("Unity Editor version is: ", string);
             if (Log.isLoggable("FirebaseCrashlytics", 2)) {
                 Log.v("FirebaseCrashlytics", i, null);
                 return;
@@ -28,8 +30,8 @@ public final class j5 {
                 if (open != null) {
                     open.close();
                 }
-                this.a = "Flutter";
-                this.b = null;
+                this.b = "Flutter";
+                this.c = null;
                 if (Log.isLoggable("FirebaseCrashlytics", 2)) {
                     Log.v("FirebaseCrashlytics", "Development platform is: Flutter", null);
                     return;
@@ -38,28 +40,22 @@ public final class j5 {
             } catch (IOException unused) {
             }
         }
-        this.a = null;
         this.b = null;
+        this.c = null;
     }
 
-    public final d79 a() {
-        if (!"first_party".equals(this.b)) {
-            if (this.a != null) {
-                if (this.b != null) {
-                    return new d79(this);
-                }
-                zf6.i("Product type must be provided.");
-                return null;
-            }
-            zf6.i("Product id must be provided.");
-            return null;
+    public final String toString() {
+        switch (this.a) {
+            case 3:
+                return this.b + ", " + this.c;
+            default:
+                return super.toString();
         }
-        zf6.i("Serialized doc id must be provided for first party products.");
-        return null;
     }
 
-    public j5(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public j5(String str, String str2, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = str2;
     }
 }

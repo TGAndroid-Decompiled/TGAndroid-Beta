@@ -1,73 +1,56 @@
 package defpackage;
+
+import android.os.Bundle;
+import org.json.JSONObject;
 public abstract class nne {
-    public static s23 a(String str, String str2) {
-        Exception a;
+    public static f33 a(String str, Bundle bundle) {
+        str.getClass();
+        bundle.getClass();
         try {
-            p33 p33Var = new p33(new i1((byte) 26), null);
-            if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_ABORT_ERROR")) {
-                a = nre.a(new i1((byte) 0), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_CONSTRAINT_ERROR")) {
-                a = nre.a(new i1((byte) 1), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_DATA_CLONE_ERROR")) {
-                a = nre.a(new i1((byte) 2), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_DATA_ERROR")) {
-                a = nre.a(new i1((byte) 3), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_ENCODING_ERROR")) {
-                a = nre.a(new i1((byte) 4), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_HIERARCHY_REQUEST_ERROR")) {
-                a = nre.a(new i1((byte) 5), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_IN_USE_ATTRIBUTE_ERROR")) {
-                a = nre.a(new i1((byte) 6), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_CHARACTER_ERROR")) {
-                a = nre.a(new i1((byte) 7), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_MODIFICATION_ERROR")) {
-                a = nre.a(new i1((byte) 8), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_NODE_TYPE_ERROR")) {
-                a = nre.a(new i1((byte) 9), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_STATE_ERROR")) {
-                a = nre.a(new i1((byte) 10), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NAMESPACE_ERROR")) {
-                a = nre.a(new i1((byte) 11), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NETWORK_ERROR")) {
-                a = nre.a(new i1((byte) 12), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NO_MODIFICATION_ALLOWED_ERROR")) {
-                a = nre.a(new i1((byte) 13), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_ALLOWED_ERROR")) {
-                a = nre.a(new i1((byte) 14), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_FOUND_ERROR")) {
-                a = nre.a(new i1((byte) 15), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_READABLE_ERROR")) {
-                a = nre.a(new i1((byte) 16), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_SUPPORTED_ERROR")) {
-                a = nre.a(new i1((byte) 17), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_OPERATION_ERROR")) {
-                a = nre.a(new i1((byte) 18), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_OPT_OUT_ERROR")) {
-                a = nre.a(new i1((byte) 19), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_QUOTA_EXCEEDED_ERROR")) {
-                a = nre.a(new i1((byte) 20), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_READ_ONLY_ERROR")) {
-                a = nre.a(new i1((byte) 21), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_SECURITY_ERROR")) {
-                a = nre.a(new i1((byte) 22), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_SYNTAX_ERROR")) {
-                a = nre.a(new i1((byte) 23), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_TIMEOUT_ERROR")) {
-                a = nre.a(new i1((byte) 24), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_TRANSACTION_INACTIVE_ERROR")) {
-                a = nre.a(new i1((byte) 25), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_UNKNOWN_ERROR")) {
-                a = nre.a(new i1((byte) 26), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_VERSION_ERROR")) {
-                a = nre.a(new i1((byte) 27), str2, p33Var);
-            } else if (str.equals("androidx.credentials.TYPE_CREATE_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_WRONG_DOCUMENT_ERROR")) {
-                a = nre.a(new i1((byte) 28), str2, p33Var);
-            } else {
+            int hashCode = str.hashCode();
+            if (hashCode != -1678407252) {
+                if (hashCode != -543568185) {
+                    if (hashCode == -95037569 && str.equals("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL")) {
+                        try {
+                            String string = bundle.getString("androidx.credentials.BUNDLE_KEY_REGISTRATION_RESPONSE_JSON");
+                            string.getClass();
+                            return new w33(string, bundle);
+                        } catch (Exception unused) {
+                            throw new Exception();
+                        }
+                    }
+                } else if (str.equals("android.credentials.TYPE_PASSWORD_CREDENTIAL")) {
+                    return new f33("android.credentials.TYPE_PASSWORD_CREDENTIAL", bundle);
+                }
                 throw new Exception();
             }
-            return (s23) a;
-        } catch (ou4 unused) {
-            return new r23(str2, str);
+            if (str.equals("androidx.credentials.TYPE_DIGITAL_CREDENTIAL")) {
+                try {
+                    String string2 = bundle.getString("androidx.credentials.BUNDLE_KEY_RESPONSE_JSON");
+                    string2.getClass();
+                    Bundle bundle2 = new Bundle();
+                    bundle2.putString("androidx.credentials.BUNDLE_KEY_RESPONSE_JSON", string2);
+                    f33 f33Var = new f33("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", bundle2);
+                    if (string2.length() != 0) {
+                        try {
+                            new JSONObject(string2);
+                            return f33Var;
+                        } catch (Exception unused2) {
+                        }
+                    }
+                    throw new IllegalArgumentException("responseJson must not be empty, and must be a valid JSON");
+                } catch (Exception unused3) {
+                    throw new Exception();
+                }
+            }
+            throw new Exception();
+        } catch (su4 unused4) {
+            f33 f33Var2 = new f33(str, bundle);
+            if (str.length() > 0) {
+                return f33Var2;
+            }
+            eg6.i("type should not be empty");
+            return null;
         }
     }
 }

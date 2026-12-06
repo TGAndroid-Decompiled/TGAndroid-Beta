@@ -1,12 +1,19 @@
 package defpackage;
-public final class cfd {
-    public final ufd a;
-    public final int b;
-    public final a45 c;
 
-    public cfd(ufd ufdVar, int i, a45 a45Var) {
-        this.a = ufdVar;
-        this.b = i;
-        this.c = a45Var;
-    }
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+public interface cfd {
+    void a();
+
+    boolean b(zgd zgdVar);
+
+    mh0 c(mh0 mh0Var);
+
+    void d();
+
+    void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr);
+
+    void f();
+
+    boolean g();
 }

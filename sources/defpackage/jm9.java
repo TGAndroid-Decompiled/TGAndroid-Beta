@@ -1,43 +1,22 @@
 package defpackage;
+public interface jm9 {
+    ttb D0();
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import java.util.HashSet;
-public final class jm9 extends View implements evb {
-    public final hvb a;
-    public final Paint b;
-    public kl0 c;
+    void I0(CharSequence charSequence);
 
-    public jm9(Context context, hvb hvbVar) {
-        super(context);
-        this.b = new Paint();
-        this.a = hvbVar;
-        updateColors();
-    }
+    stb L0();
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(lvb.wl));
-    }
+    ql0 U0();
 
-    public kl0 getRow() {
-        return this.c;
-    }
+    boolean Z0();
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, pl.M(6.0f), getMeasuredWidth(), pl.M(6.0f) + 1, this.b);
-    }
+    void d(en9 en9Var);
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), pl.M(6.0f) + 1);
-    }
+    void e2();
 
-    @Override
-    public final void updateColors() {
-        this.b.setColor(lvb.v0(lvb.wl, this.a));
-    }
+    void g1(int i, int i2);
+
+    void o();
+
+    void r1();
 }

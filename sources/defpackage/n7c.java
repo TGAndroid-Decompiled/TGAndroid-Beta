@@ -1,23 +1,24 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-public final class n7c implements fkc {
-    public final byte a;
+import org.telegram.tgnet.TLRPC;
+public final class n7c implements z19 {
+    public final TLRPC.TL_forumTopic a;
+    public final o7c b;
+
+    public n7c(o7c o7cVar, TLRPC.TL_forumTopic tL_forumTopic) {
+        this.b = o7cVar;
+        this.a = tL_forumTopic;
+    }
 
     @Override
-    public final void a(Object obj) {
-        switch (this.a) {
-            case 0:
-                View view = (View) obj;
-                if (view instanceof x7c) {
-                    ((x7c) view).a(true);
-                    return;
-                }
-                return;
-            default:
-                ArrayList arrayList = (ArrayList) obj;
-                return;
-        }
+    public final void h() {
+        r7c r7cVar = this.b.a;
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        r7cVar.Z(tL_forumTopic.id);
+        ul.f3(new x0c(this, tL_forumTopic, (byte) 4), 300L);
+    }
+
+    @Override
+    public final void g(kw7 kw7Var) {
     }
 }

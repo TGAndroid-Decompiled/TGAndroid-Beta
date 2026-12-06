@@ -1,49 +1,104 @@
 package defpackage;
 
+import java.io.Serializable;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class w57 implements Runnable {
-    public final TLRPC.Chat a;
-    public final String b;
-    public final long c;
-    public final ArrayList d;
-    public final lm6 e;
-    public final kh7 f;
-    public final a67 h;
+public final class w57 implements RequestDelegate {
+    public final byte a = 0;
+    public final boolean b;
+    public final ut7 c;
+    public final Serializable d;
+    public final Object e;
+    public final Serializable f;
+    public final Object g;
+    public final Object h;
 
-    public w57(a67 a67Var, TLRPC.Chat chat, String str, long j, ArrayList arrayList, lm6 lm6Var, kh7 kh7Var) {
-        this.h = a67Var;
-        this.a = chat;
-        this.b = str;
-        this.c = j;
-        this.d = arrayList;
-        this.e = lm6Var;
-        this.f = kh7Var;
+    public w57(g67 g67Var, String str, boolean z, TLRPC.User user, String str2, gk7 gk7Var, String str3) {
+        this.c = g67Var;
+        this.d = str;
+        this.b = z;
+        this.g = user;
+        this.e = str2;
+        this.h = gk7Var;
+        this.f = str3;
     }
 
     @Override
-    public final void run() {
-        a67 a67Var = this.h;
-        if (a67Var.F != this) {
-            return;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        boolean z;
+        boolean[] zArr;
+        Object obj;
+        byte b = this.a;
+        Object obj2 = this.h;
+        Object obj3 = this.g;
+        Serializable serializable = this.f;
+        Object obj4 = this.e;
+        Serializable serializable2 = this.d;
+        ut7 ut7Var = this.c;
+        switch (b) {
+            case 0:
+                ul.e3(new cv6((g67) ut7Var, (String) serializable2, this.b, tLObject, (TLRPC.User) obj3, (String) obj4, (gk7) obj2, (String) serializable, (byte) 4));
+                return;
+            default:
+                vea veaVar = (vea) ut7Var;
+                ArrayList arrayList = (ArrayList) serializable2;
+                TLObject tLObject2 = (TLObject) obj4;
+                ArrayList arrayList2 = (ArrayList) serializable;
+                ArrayList arrayList3 = (ArrayList) obj3;
+                hea heaVar = (hea) obj2;
+                boolean z2 = this.b;
+                if (tL_error != null && eg4.r(tL_error.text)) {
+                    int c = eg4.c(tL_error.text);
+                    if (arrayList != null) {
+                        ArrayList arrayList4 = new ArrayList(arrayList);
+                        if (c >= 0) {
+                            for (int i = 0; i < arrayList4.size(); i++) {
+                                if (c == i) {
+                                    obj = arrayList4.get(i);
+                                } else {
+                                    obj = null;
+                                }
+                                arrayList4.set(i, obj);
+                            }
+                        }
+                        veaVar.getFileRefController().u(new Object[]{tLObject2, arrayList2, arrayList3, arrayList4, heaVar, Boolean.valueOf(z2)}, arrayList4);
+                        return;
+                    } else if (heaVar != null) {
+                        if (c >= 0 && (zArr = heaVar.s) != null && c < zArr.length) {
+                            z = zArr[c];
+                        } else {
+                            z = heaVar.r;
+                        }
+                        if (!z) {
+                            if (c < 0) {
+                                heaVar.r = true;
+                            } else {
+                                boolean[] zArr2 = heaVar.s;
+                                if (zArr2 == null) {
+                                    zArr2 = new boolean[heaVar.x.size()];
+                                    heaVar.s = zArr2;
+                                }
+                                zArr2[c] = true;
+                            }
+                            ul.e3(new p65(veaVar, tLObject2, c, heaVar, arrayList2, z2, (byte) 4));
+                            return;
+                        }
+                    }
+                }
+                ul.e3(new hda(veaVar, tL_error, tLObject, z2, arrayList2, arrayList3, tLObject2));
+                return;
         }
-        TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
-        tL_channels_getParticipants.channel = kh7.i1(this.a);
-        tL_channels_getParticipants.limit = 20;
-        tL_channels_getParticipants.offset = 0;
-        TLRPC.TL_channelParticipantsMentions tL_channelParticipantsMentions = new TLRPC.TL_channelParticipantsMentions();
-        int i = tL_channelParticipantsMentions.flags;
-        tL_channelParticipantsMentions.flags = i | 1;
-        tL_channelParticipantsMentions.q = this.b;
-        long j = this.c;
-        if (j != 0) {
-            tL_channelParticipantsMentions.flags = i | 3;
-            tL_channelParticipantsMentions.top_msg_id = (int) j;
-        }
-        tL_channels_getParticipants.filter = tL_channelParticipantsMentions;
-        int i2 = a67Var.j0 + 1;
-        a67Var.j0 = i2;
-        a67Var.k0 = ConnectionsManager.getInstance(a67Var.f).sendRequest(tL_channels_getParticipants, new dv0(this, i2, this.d, this.e, this.f, (byte) 8));
+    }
+
+    public w57(vea veaVar, ArrayList arrayList, TLObject tLObject, ArrayList arrayList2, ArrayList arrayList3, hea heaVar, boolean z) {
+        this.c = veaVar;
+        this.d = arrayList;
+        this.e = tLObject;
+        this.f = arrayList2;
+        this.g = arrayList3;
+        this.h = heaVar;
+        this.b = z;
     }
 }

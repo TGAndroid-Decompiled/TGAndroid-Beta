@@ -1,32 +1,66 @@
 package defpackage;
 
-import java.util.function.ToDoubleFunction;
+import android.net.Uri;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class uv7 implements ToDoubleFunction {
-    public final byte a;
+public final class uv7 {
+    public final int a;
+    public final long b;
+    public final boolean c;
+    public final String d;
+    public final TLRPC.User e;
+    public final TLRPC.Chat f;
+    public final lu7 g;
+    public final long h;
+    public final String i;
+    public final long[] j;
+    public final int k;
+    public final Uri l;
+    public final byte m;
+    public final boolean n;
+    public final boolean o;
+    public final boolean p;
+    public final byte q;
+    public final xv7 r;
 
-    public uv7(byte b) {
-        this.a = b;
+    public uv7(xv7 xv7Var, int i, long j, boolean z, String str, TLRPC.User user, TLRPC.Chat chat, lu7 lu7Var, long j2, String str2, long[] jArr, int i2, Uri uri, int i3, boolean z2, boolean z3, boolean z4, int i4) {
+        this.r = xv7Var;
+        this.h = j2;
+        this.i = str2;
+        this.j = jArr;
+        this.k = i2;
+        this.l = uri;
+        this.m = i3;
+        this.n = z2;
+        this.o = z3;
+        this.p = z4;
+        this.q = i4;
+        this.a = i;
+        this.d = str;
+        this.e = user;
+        this.f = chat;
+        this.g = lu7Var;
+        this.b = j;
+        this.c = z;
     }
 
-    @Override
-    public final double applyAsDouble(Object obj) {
-        switch (this.a) {
-            case 0:
-                return ((TLRPC.TL_topPeer) obj).rating;
-            case 1:
-                return ((TLRPC.TL_topPeer) obj).rating;
-            case 2:
-                return ((TLRPC.TL_topPeer) obj).rating;
-            case 3:
-                return mya.U0((TL_stars.starGiftAttributeBackdrop) obj);
-            case 4:
-                return mya.U0((TL_stars.starGiftAttributePattern) obj);
-            case 5:
-                return mya.U0((TL_stars.starGiftAttributeModel) obj);
-            default:
-                return ((tnc) obj).a;
+    public final void a() {
+        lu7 lu7Var = this.g;
+        boolean z = j21.a;
+        int i = this.a;
+        if (z) {
+            StringBuilder m = to9.m(i, "show dialog notification with id ", " ");
+            m.append(this.b);
+            m.append(" user=");
+            m.append(this.e);
+            m.append(" chat=");
+            m.append(this.f);
+            if4.l(m.toString());
+        }
+        try {
+            xv7.m0.e(null, i, lu7Var.b());
+        } catch (SecurityException e) {
+            if4.g(e, true);
+            this.r.P(lu7Var, this.b, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q);
         }
     }
 }

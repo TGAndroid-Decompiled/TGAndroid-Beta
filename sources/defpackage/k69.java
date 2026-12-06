@@ -1,32 +1,42 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class k69 extends ViewOutlineProvider {
-    public final byte a;
-    public final l69 b;
+import org.telegram.ui.ActionBar.e;
+public final class k69 implements Runnable {
+    public final byte a = 1;
+    public final String b;
+    public final mkc c;
+    public final e d;
 
-    public k69(l69 l69Var, byte b) {
-        this.a = b;
-        this.b = l69Var;
+    public k69(String str, mkc mkcVar, e eVar) {
+        this.b = str;
+        this.c = mkcVar;
+        this.d = eVar;
     }
 
     @Override
-    public final void getOutline(View view, Outline outline) {
+    public final void run() {
         byte b = this.a;
-        l69 l69Var = this.b;
+        e eVar = this.d;
+        mkc mkcVar = this.c;
+        String str = this.b;
         switch (b) {
             case 0:
-                float translationY = view.getTranslationY() + view.getTop();
-                float translationX = view.getTranslationX() + view.getLeft();
-                outline.setRoundRect(Math.round(l69Var.n - translationX), Math.round(l69Var.r - translationY), Math.round(l69Var.s - translationX), Math.round(l69Var.w - translationY), l69Var.x);
+                m69.p(eVar, 0, new k69(str, mkcVar, eVar));
                 return;
             default:
-                int height = view.getHeight();
-                int i = l69Var.c0;
-                outline.setRoundRect(l69Var.b0, i, view.getWidth() - l69Var.b0, view.getHeight() - l69Var.d0, ((height - i) - l69Var.d0) / 2.0f);
-                return;
+                if (str != null) {
+                    mkcVar.a(str);
+                    return;
+                } else {
+                    h41.b0(eVar).N(fg6.M0(2131745534, null), fg6.M0(2131751063, null)).j();
+                    return;
+                }
         }
+    }
+
+    public k69(e eVar, String str, mkc mkcVar) {
+        this.d = eVar;
+        this.b = str;
+        this.c = mkcVar;
     }
 }

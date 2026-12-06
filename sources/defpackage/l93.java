@@ -2,18 +2,14 @@ package defpackage;
 
 import android.net.Uri;
 import java.util.Map;
-public final class l93 {
-    public Uri a;
-    public byte b;
-    public byte[] c;
-    public Map d;
-    public long e;
-    public long f;
-    public String g;
-    public byte h;
+public interface l93 extends d93 {
+    void addTransferListener(nac nacVar);
 
-    public final m93 a() {
-        q4f.l(this.a, "The uri must be set.");
-        return new m93(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h);
-    }
+    void close();
+
+    Map getResponseHeaders();
+
+    Uri getUri();
+
+    long open(r93 r93Var);
 }

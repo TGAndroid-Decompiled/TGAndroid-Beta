@@ -1,35 +1,16 @@
 package defpackage;
 public final class eb0 {
-    public final long a;
-    public final rb0 b;
-    public final pa0 c;
+    public Object a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object g;
+    public Object h;
+    public Object i;
 
-    public eb0(long j, rb0 rb0Var, pa0 pa0Var) {
-        this.a = j;
-        this.b = rb0Var;
-        this.c = pa0Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof eb0) {
-                eb0 eb0Var = (eb0) obj;
-                if (this.a == eb0Var.a && this.b.equals(eb0Var.b) && this.c.equals(eb0Var.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        return ((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
-    }
-
-    public final String toString() {
-        return "PersistedEvent{id=" + this.a + ", transportContext=" + this.b + ", event=" + this.c + "}";
+    public final void a(defpackage.wb0 r46, int r47) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.eb0.a(wb0, int):void");
     }
 }

@@ -1,174 +1,142 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.SystemClock;
-import android.view.MotionEvent;
-import android.view.ScaleGestureDetector;
-import android.view.VelocityTracker;
-import android.view.ViewConfiguration;
-public final class m53 {
-    public final ScaleGestureDetector a;
-    public a63 b;
-    public float c;
-    public float d;
-    public final float f;
-    public VelocityTracker g;
-    public boolean h;
-    public long k;
-    public boolean l;
-    public final float e = pl.M(1.0f);
-    public int i = -1;
-    public int j = 0;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import org.telegram.ui.PhotoViewer;
+public final class m53 implements v53 {
+    public final byte a;
+    public final FrameLayout b;
 
-    public m53(Context context) {
-        this.f = ViewConfiguration.get(context).getScaledMinimumFlingVelocity();
-        this.a = new ScaleGestureDetector(context, new l53(this, (byte) 0));
+    public m53(FrameLayout frameLayout, byte b) {
+        this.a = b;
+        this.b = frameLayout;
     }
 
-    public final void a(MotionEvent motionEvent) {
-        float x;
-        float y;
-        float x2;
-        float y2;
-        float x3;
-        float y3;
-        z53 z53Var;
-        int i;
-        this.a.onTouchEvent(motionEvent);
-        int action = motionEvent.getAction() & 255;
-        boolean z = true;
-        if (action != 0) {
-            if (action != 1 && action != 3) {
-                if (action == 6) {
-                    int action2 = (motionEvent.getAction() & 65280) >> 8;
-                    if (motionEvent.getPointerId(action2) == this.i) {
-                        if (action2 == 0) {
-                            i = 1;
-                        } else {
-                            i = 0;
-                        }
-                        this.i = motionEvent.getPointerId(i);
-                        this.c = motionEvent.getX(i);
-                        this.d = motionEvent.getY(i);
-                    }
+    @Override
+    public final boolean a() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                o53 o53Var = (o53) frameLayout;
+                o53Var.d.invalidate();
+                return o53Var.f.j();
+            case 1:
+                t53 t53Var = (t53) frameLayout;
+                t53Var.e.invalidate();
+                return t53Var.h.j();
+            default:
+                ye8 ye8Var = ((ze8) frameLayout).a;
+                if (ye8Var != null) {
+                    PhotoViewer photoViewer = ((kh8) ye8Var).a;
+                    Drawable[] drawableArr = PhotoViewer.e9;
+                    return photoViewer.K();
                 }
-            } else {
-                if (!this.h && SystemClock.elapsedRealtime() - this.k < 800 && (z53Var = this.b.N) != null) {
-                    z53Var.v0();
+                return false;
+        }
+    }
+
+    @Override
+    public final void b() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((o53) frameLayout).f.o();
+                return;
+            case 1:
+                ((t53) frameLayout).h.o();
+                return;
+            default:
+                ((ze8) frameLayout).b.o();
+                return;
+        }
+    }
+
+    @Override
+    public final void c() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((o53) frameLayout).f.a.g(1, true);
+                return;
+            case 1:
+                ((t53) frameLayout).h.a.g(1, true);
+                return;
+            default:
+                ((ze8) frameLayout).b.a.g(1, true);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean d() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                o53 o53Var = (o53) frameLayout;
+                l53 l53Var = o53Var.f;
+                boolean m = l53Var.m(-90.0f);
+                l53Var.i();
+                o53Var.d.invalidate();
+                return m;
+            case 1:
+                t53 t53Var = (t53) frameLayout;
+                l53 l53Var2 = t53Var.h;
+                boolean m2 = l53Var2.m(-90.0f);
+                l53Var2.i();
+                t53Var.e.invalidate();
+                return m2;
+            default:
+                ye8 ye8Var = ((ze8) frameLayout).a;
+                if (ye8Var == null) {
+                    return false;
                 }
-                this.i = -1;
-            }
-        } else {
-            this.i = motionEvent.getPointerId(0);
-            this.k = SystemClock.elapsedRealtime();
+                PhotoViewer photoViewer = ((kh8) ye8Var).a;
+                Drawable[] drawableArr = PhotoViewer.e9;
+                return photoViewer.L(-90.0f, false, null);
         }
-        int i2 = this.i;
-        if (i2 == -1) {
-            i2 = 0;
+    }
+
+    @Override
+    public final void e() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((o53) frameLayout).f.k();
+                return;
+            case 1:
+                ((t53) frameLayout).h.k();
+                return;
+            default:
+                ((ze8) frameLayout).b.k();
+                return;
         }
-        this.j = motionEvent.findPointerIndex(i2);
-        int action3 = motionEvent.getAction();
-        if (action3 != 0) {
-            if (action3 != 1) {
-                if (action3 != 2) {
-                    if (action3 == 3) {
-                        VelocityTracker velocityTracker = this.g;
-                        if (velocityTracker != null) {
-                            velocityTracker.recycle();
-                            this.g = null;
-                        }
-                        this.l = false;
-                        this.h = false;
-                        return;
-                    }
+    }
+
+    @Override
+    public final void f(float f) {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((o53) frameLayout).f.setRotation(f);
+                return;
+            case 1:
+                ((t53) frameLayout).h.setRotation(f);
+                return;
+            default:
+                ze8 ze8Var = (ze8) frameLayout;
+                ze8Var.b.setRotation(f);
+                ye8 ye8Var = ze8Var.a;
+                if (ye8Var != null) {
+                    ((kh8) ye8Var).b(false);
                     return;
                 }
-            } else {
-                if (this.h) {
-                    if (this.g != null) {
-                        try {
-                            x3 = motionEvent.getX(this.j);
-                        } catch (Exception unused) {
-                            x3 = motionEvent.getX();
-                        }
-                        this.c = x3;
-                        try {
-                            y3 = motionEvent.getY(this.j);
-                        } catch (Exception unused2) {
-                            y3 = motionEvent.getY();
-                        }
-                        this.d = y3;
-                        this.g.addMovement(motionEvent);
-                        this.g.computeCurrentVelocity(1000);
-                        if (Math.max(Math.abs(this.g.getXVelocity()), Math.abs(this.g.getYVelocity())) >= this.f) {
-                            this.b.getClass();
-                        }
-                    }
-                    this.h = false;
-                }
-                VelocityTracker velocityTracker2 = this.g;
-                if (velocityTracker2 != null) {
-                    velocityTracker2.recycle();
-                    this.g = null;
-                }
-                this.l = false;
                 return;
-            }
-        }
-        if (!this.l) {
-            VelocityTracker obtain = VelocityTracker.obtain();
-            this.g = obtain;
-            if (obtain != null) {
-                obtain.addMovement(motionEvent);
-            }
-            try {
-                x2 = motionEvent.getX(this.j);
-            } catch (Exception unused3) {
-                x2 = motionEvent.getX();
-            }
-            this.c = x2;
-            try {
-                y2 = motionEvent.getY(this.j);
-            } catch (Exception unused4) {
-                y2 = motionEvent.getY();
-            }
-            this.d = y2;
-            this.h = false;
-            this.l = true;
-            return;
-        }
-        try {
-            x = motionEvent.getX(this.j);
-        } catch (Exception unused5) {
-            x = motionEvent.getX();
-        }
-        try {
-            y = motionEvent.getY(this.j);
-        } catch (Exception unused6) {
-            y = motionEvent.getY();
-        }
-        float f = x - this.c;
-        float f2 = y - this.d;
-        boolean z2 = this.h;
-        if (!z2) {
-            if (((float) Math.sqrt((f2 * f2) + (f * f))) < this.e) {
-                z = false;
-            }
-            this.h = z;
-            z2 = z;
-        }
-        if (z2) {
-            a63 a63Var = this.b;
-            if (!a63Var.G) {
-                a63Var.M.g(f, f2);
-                a63Var.r(false);
-            }
-            this.c = x;
-            this.d = y;
-            VelocityTracker velocityTracker3 = this.g;
-            if (velocityTracker3 != null) {
-                velocityTracker3.addMovement(motionEvent);
-            }
         }
     }
 }

@@ -1,56 +1,16 @@
 package defpackage;
 
-import android.content.ActivityNotFoundException;
-import android.content.DialogInterface;
-import android.content.Intent;
-import android.os.Build;
-import android.util.Log;
-import com.google.android.gms.common.api.GoogleApiActivity;
-public final class qfd implements DialogInterface.OnClickListener {
-    public final byte a;
-    public final Intent b;
-    public final Object c;
+import com.google.android.gms.common.api.Scope;
+public abstract class qfd {
+    public static final aw5 a;
+    public static final so b;
 
-    public qfd(Intent intent, Object obj, byte b) {
-        this.a = b;
-        this.b = intent;
-        this.c = obj;
-    }
-
-    public final void a() {
-        byte b = this.a;
-        Object obj = this.c;
-        Intent intent = this.b;
-        switch (b) {
-            case 0:
-                if (intent != null) {
-                    ((GoogleApiActivity) obj).startActivityForResult(intent, 2);
-                    return;
-                }
-                return;
-            default:
-                if (intent != null) {
-                    ((n76) obj).startActivityForResult(intent, 2);
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        try {
-            try {
-                a();
-            } catch (ActivityNotFoundException e) {
-                String str = "Failed to start resolution intent.";
-                if (true == Build.FINGERPRINT.contains("generic")) {
-                    str = "Failed to start resolution intent. This may occur when resolving Google Play services connection issues on emulators with Google APIs but not Google Play Store.";
-                }
-                Log.e("DialogRedirect", str, e);
-            }
-        } finally {
-            dialogInterface.dismiss();
-        }
+    static {
+        ?? obj = new Object();
+        aw5 aw5Var = new aw5((byte) 2);
+        a = aw5Var;
+        new Scope(1, "profile");
+        new Scope(1, "email");
+        b = new so("SignIn.API", aw5Var, obj);
     }
 }

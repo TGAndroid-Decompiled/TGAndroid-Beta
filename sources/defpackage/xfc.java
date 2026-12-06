@@ -1,41 +1,57 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
+import android.content.Context;
+import android.util.LongSparseArray;
 import android.view.View;
-import org.telegram.ui.LaunchActivity;
-public final class xfc extends URLSpan {
-    public final cub a;
-    public boolean b;
+import java.util.HashMap;
+public abstract class xfc {
+    public final int a;
 
-    public xfc(String str, cub cubVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = cubVar;
+    public xfc() {
+        int i = yfc.K;
+        yfc.K = i + 1;
+        this.a = i;
     }
 
-    @Override
-    public final void onClick(View view) {
-        if (this.b && (view.getContext() instanceof LaunchActivity)) {
-            ((LaunchActivity) view.getContext()).X0 = true;
+    public static void h(xfc xfcVar) {
+        if (yfc.M == null) {
+            yfc.M = new HashMap();
         }
-        l11.r(view.getContext(), Uri.parse(getURL()), true, true);
+        if (yfc.L == null) {
+            yfc.L = new LongSparseArray();
+        }
+        Class<?> cls = xfcVar.getClass();
+        if (!yfc.M.containsKey(cls)) {
+            yfc.M.put(cls, xfcVar);
+            yfc.L.put(xfcVar.a, xfcVar);
+        }
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        boolean z;
-        int color = textPaint.getColor();
-        super.updateDrawState(textPaint);
-        cub cubVar = this.a;
-        if (cubVar != null) {
-            cubVar.a(textPaint);
-            if (textPaint.linkColor == color) {
-                z = true;
-            } else {
-                z = false;
-            }
-            textPaint.setUnderlineText(z);
-        }
+    public boolean c(yfc yfcVar, yfc yfcVar2) {
+        return yfcVar.J(yfcVar2);
+    }
+
+    public View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
+        o5 o5Var = new o5(i, nvbVar, context);
+        o5Var.setLayoutParams(n0f.c(-2.0f, -1));
+        return o5Var;
+    }
+
+    public boolean e(yfc yfcVar, yfc yfcVar2) {
+        return yfcVar.K(yfcVar2);
+    }
+
+    public boolean f() {
+        return !(this instanceof xq9);
+    }
+
+    public boolean g() {
+        return this instanceof j32;
+    }
+
+    public void a(ce9 ce9Var, View view, yfc yfcVar) {
+    }
+
+    public void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
     }
 }

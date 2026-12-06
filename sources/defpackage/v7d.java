@@ -1,15 +1,15 @@
 package defpackage;
-public final class v7d implements Comparable {
-    public final int a;
-    public final r7d b;
 
-    public v7d(int i, r7d r7dVar) {
-        this.a = i;
-        this.b = r7dVar;
+import android.webkit.JavascriptInterface;
+public final class v7d {
+    public final w7d a;
+
+    public v7d(w7d w7dVar) {
+        this.a = w7dVar;
     }
 
-    @Override
-    public final int compareTo(Object obj) {
-        return Integer.compare(this.a, ((v7d) obj).a);
+    @JavascriptInterface
+    public void postEvent(String str, String str2) {
+        ul.e3(new pxc(this, str, (byte) 26));
     }
 }

@@ -1,17 +1,28 @@
 package defpackage;
-public final class d6f implements gx7 {
-    public static final d6f a = new Object();
+public final class d6f {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final vuf e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-    static {
-        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public d6f(r5f r5fVar) {
+        this.a = r5fVar.a;
+        this.b = r5fVar.b;
+        this.c = r5fVar.c;
+        this.d = r5fVar.d;
+        this.e = (vuf) r5fVar.k;
+        this.f = r5fVar.e;
+        this.g = r5fVar.f;
+        this.h = r5fVar.g;
+        this.i = r5fVar.h;
+        this.j = r5fVar.i;
+        this.k = r5fVar.j;
     }
 }

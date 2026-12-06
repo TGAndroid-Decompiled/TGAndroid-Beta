@@ -1,3 +1,8 @@
 package defpackage;
-public abstract class tk7 {
+public final class tk7 extends wb3 {
+    public long r;
+
+    public tk7() {
+        super(1, 0);
+    }
 }

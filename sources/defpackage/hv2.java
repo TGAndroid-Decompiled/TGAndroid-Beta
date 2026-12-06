@@ -1,21 +1,39 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicReference;
-public final class hv2 implements zea {
-    public final AtomicReference a;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class hv2 implements Runnable {
+    public final byte a;
+    public final fkc b;
+    public final TLObject c;
+    public final TLRPC.TL_error d;
 
-    public hv2(ffa ffaVar) {
-        this.a = new AtomicReference(ffaVar);
+    public hv2(fkc fkcVar, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = fkcVar;
+        this.c = tLObject;
+        this.d = tL_error;
     }
 
     @Override
-    public final Iterator iterator() {
-        zea zeaVar = (zea) this.a.getAndSet(null);
-        if (zeaVar != null) {
-            return zeaVar.iterator();
+    public final void run() {
+        TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus;
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.d;
+        TLObject tLObject = this.c;
+        fkc fkcVar = this.b;
+        switch (b) {
+            case 0:
+                fkcVar.a(tLObject, tL_error);
+                return;
+            default:
+                if (tLObject instanceof TLRPC.TL_payments_starsRevenueStats) {
+                    tL_starsRevenueStatus = ((TLRPC.TL_payments_starsRevenueStats) tLObject).status;
+                } else {
+                    tL_starsRevenueStatus = null;
+                }
+                fkcVar.a(tL_starsRevenueStatus, tL_error);
+                return;
         }
-        xob.c("This sequence can be consumed only once.");
-        return null;
     }
 }

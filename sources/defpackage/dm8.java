@@ -1,13 +1,12 @@
 package defpackage;
 
-import android.media.session.PlaybackState;
-import android.os.Bundle;
-public abstract class dm8 {
-    public static Bundle a(PlaybackState playbackState) {
-        return playbackState.getExtras();
-    }
+import android.media.MediaRouter;
+public final class dm8 {
+    public final x07 a;
+    public final MediaRouter.UserRouteInfo b;
 
-    public static void b(PlaybackState.Builder builder, Bundle bundle) {
-        builder.setExtras(bundle);
+    public dm8(x07 x07Var, MediaRouter.UserRouteInfo userRouteInfo) {
+        this.a = x07Var;
+        this.b = userRouteInfo;
     }
 }

@@ -1,40 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class yi3 implements Runnable {
-    public final byte a = 0;
-    public final rl3 b;
-    public final ArrayList c;
-    public final int d;
-    public final boolean e;
-    public final HashSet f;
+import android.animation.ValueAnimator;
+public final class yi3 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final xl3 b;
 
-    public yi3(rl3 rl3Var, int i, ArrayList arrayList, boolean z, HashSet hashSet) {
-        this.b = rl3Var;
-        this.d = i;
-        this.c = arrayList;
-        this.e = z;
-        this.f = hashSet;
+    public yi3(xl3 xl3Var, byte b) {
+        this.a = b;
+        this.b = xl3Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        xl3 xl3Var = this.b;
+        switch (b) {
             case 0:
-                this.b.Y3(this.d, this.c, this.e, this.f);
+                xl3Var.T4(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 1:
+                xl3Var.Z4(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
             default:
-                this.b.K4(this.c, this.d, false, this.e, this.f);
+                xl3Var.X4(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
         }
-    }
-
-    public yi3(rl3 rl3Var, ArrayList arrayList, int i, boolean z, HashSet hashSet) {
-        this.b = rl3Var;
-        this.c = arrayList;
-        this.d = i;
-        this.e = z;
-        this.f = hashSet;
     }
 }

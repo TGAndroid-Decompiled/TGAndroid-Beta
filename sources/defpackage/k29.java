@@ -1,73 +1,73 @@
 package defpackage;
 
 import j$.util.Objects;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 public final class k29 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final String e;
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
 
-    public k29(String str, String str2, String str3, String str4, String str5) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = str5;
+    public k29(int i, int i2, long j, long j2) {
+        this.a = i;
+        this.b = i2;
+        this.c = j;
+        this.d = j2;
+    }
+
+    public static k29 a(File file) {
+        DataInputStream dataInputStream = new DataInputStream(new FileInputStream(file));
+        try {
+            k29 k29Var = new k29(dataInputStream.readInt(), dataInputStream.readInt(), dataInputStream.readLong(), dataInputStream.readLong());
+            dataInputStream.close();
+            return k29Var;
+        } catch (Throwable th) {
+            try {
+                dataInputStream.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
+        }
+    }
+
+    public final void b(File file) {
+        file.delete();
+        DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(file));
+        try {
+            dataOutputStream.writeInt(this.a);
+            dataOutputStream.writeInt(this.b);
+            dataOutputStream.writeLong(this.c);
+            dataOutputStream.writeLong(this.d);
+            dataOutputStream.close();
+        } catch (Throwable th) {
+            try {
+                dataOutputStream.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
+        }
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (!(obj instanceof k29)) {
-            return false;
-        }
-        k29 k29Var = (k29) obj;
-        if (Objects.equals(this.a, k29Var.a) && Objects.equals(this.b, k29Var.b) && Objects.equals(this.c, k29Var.c) && Objects.equals(this.d, k29Var.d) && Objects.equals(this.e, k29Var.e)) {
-            return true;
+        if (obj != null && (obj instanceof k29)) {
+            k29 k29Var = (k29) obj;
+            if (this.b == k29Var.b && this.c == k29Var.c && this.a == k29Var.a && this.d == k29Var.d) {
+                return true;
+            }
         }
         return false;
     }
 
     public final int hashCode() {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5 = 0;
-        String str = this.a;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        int i6 = (527 + i) * 31;
-        String str2 = this.b;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        } else {
-            i2 = 0;
-        }
-        int i7 = (i6 + i2) * 31;
-        String str3 = this.c;
-        if (str3 != null) {
-            i3 = str3.hashCode();
-        } else {
-            i3 = 0;
-        }
-        int i8 = (i7 + i3) * 31;
-        String str4 = this.d;
-        if (str4 != null) {
-            i4 = str4.hashCode();
-        } else {
-            i4 = 0;
-        }
-        int i9 = (i8 + i4) * 31;
-        String str5 = this.e;
-        if (str5 != null) {
-            i5 = str5.hashCode();
-        }
-        return i9 + i5;
+        return Objects.hash(Integer.valueOf(this.b), Long.valueOf(this.c), Integer.valueOf(this.a), Long.valueOf(this.d));
     }
 }

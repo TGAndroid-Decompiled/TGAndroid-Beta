@@ -1,39 +1,39 @@
 package defpackage;
 
 import java.io.Serializable;
-public final class jl9 extends k08 implements Serializable {
-    public final k08 a;
+public final class jl9 implements Serializable {
+    public final Object a;
 
-    public jl9(k08 k08Var) {
-        this.a = k08Var;
-    }
-
-    @Override
-    public final k08 a() {
-        return this.a;
-    }
-
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj2, obj);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public static final Throwable a(Object obj) {
+        if (obj instanceof il9) {
+            return ((il9) obj).a;
         }
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
         if (obj instanceof jl9) {
-            return this.a.equals(((jl9) obj).a);
+            if (!dw5.a(this.a, ((jl9) obj).a)) {
+                return false;
+            }
+            return true;
         }
         return false;
     }
 
     public final int hashCode() {
-        return -this.a.hashCode();
+        Object obj = this.a;
+        if (obj == null) {
+            return 0;
+        }
+        return obj.hashCode();
     }
 
     public final String toString() {
-        return this.a + ".reverse()";
+        Object obj = this.a;
+        if (obj instanceof il9) {
+            return ((il9) obj).toString();
+        }
+        return "Success(" + obj + ')';
     }
 }

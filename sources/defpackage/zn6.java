@@ -1,175 +1,161 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class zn6 implements RequestDelegate {
-    public final byte a;
-    public final no6 b;
-    public final TLRPC.TL_chatInviteExported c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public class zn6 extends FrameLayout {
+    public final tta a;
+    public final tta b;
+    public final ImageView c;
+    public boolean d;
+    public int e;
+    public int f;
+    public final nvb h;
 
-    public zn6(no6 no6Var, TLRPC.TL_chatInviteExported tL_chatInviteExported, byte b) {
-        this.a = b;
-        this.b = no6Var;
-        this.c = tL_chatInviteExported;
+    public zn6(Context context, nvb nvbVar) {
+        super(context);
+        int i;
+        this.e = 0;
+        this.f = 71;
+        this.h = nvbVar;
+        tta ttaVar = new tta(context);
+        this.a = ttaVar;
+        qwb.W(ttaVar, svb.G6, nvbVar);
+        ttaVar.setTextSize(16);
+        if (fg6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        ttaVar.setGravity(i);
+        addView(ttaVar);
+        tta ttaVar2 = new tta(context);
+        this.b = ttaVar2;
+        qwb.W(ttaVar2, svb.I6, nvbVar);
+        ttaVar2.setTextSize(16);
+        ttaVar2.setGravity(fg6.a0 ? 3 : 5);
+        addView(ttaVar2);
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        qwb.s(imageView, svb.m6, nvbVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView);
+    }
+
+    public final void a(int i, int i2) {
+        tta ttaVar = this.a;
+        nvb nvbVar = this.h;
+        qwb.W(ttaVar, i2, nvbVar);
+        ttaVar.setTag(Integer.valueOf(i2));
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        ImageView imageView = this.c;
+        qwb.s(imageView, i, nvbVar, mode);
+        imageView.setTag(Integer.valueOf(i));
+    }
+
+    public final void b(int i, int i2, String str, boolean z) {
+        this.a.l(str, false);
+        this.b.setVisibility(4);
+        int M = ul.M(i2);
+        ImageView imageView = this.c;
+        imageView.setPadding(0, M, 0, 0);
+        imageView.setImageResource(i);
+        this.d = z;
+        setWillNotDraw(!z);
+    }
+
+    public int getFullHeight() {
+        return ul.M(56.0f);
+    }
+
+    public tta getTextView() {
+        return this.a;
+    }
+
+    public tta getValueTextView() {
+        return this.b;
     }
 
     @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                final no6 no6Var = this.b;
-                no6Var.getClass();
-                final TLRPC.TL_chatInviteExported tL_chatInviteExported = this.c;
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b = r5;
-                        TLRPC.TL_chatInviteExported tL_chatInviteExported2 = tL_chatInviteExported;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        no6 no6Var2 = no6Var;
-                        switch (b) {
-                            case 0:
-                                no6Var2.getClass();
-                                if (tL_error2 == null) {
-                                    TLRPC.TL_chatInviteExported tL_chatInviteExported3 = (TLRPC.TL_chatInviteExported) tLObject2;
-                                    no6Var2.e = tL_chatInviteExported3;
-                                    TLRPC.ChatFull chatFull = no6Var2.d;
-                                    if (chatFull != null) {
-                                        chatFull.exported_invite = tL_chatInviteExported3;
-                                    }
-                                    if (no6Var2.getParentActivity() != null) {
-                                        tL_chatInviteExported2.revoked = true;
-                                        fo6 l0 = no6Var2.l0();
-                                        no6Var2.k0.add(0, tL_chatInviteExported2);
-                                        no6Var2.n0(l0);
-                                        zt2.u(null, 2131748863, c41.b0(no6Var2), 2131624080, 36);
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                            default:
-                                ArrayList arrayList = no6Var2.j0;
-                                if (tL_error2 == null) {
-                                    if (tLObject2 instanceof TLRPC.TL_messages_exportedChatInviteReplaced) {
-                                        TLRPC.TL_messages_exportedChatInviteReplaced tL_messages_exportedChatInviteReplaced = (TLRPC.TL_messages_exportedChatInviteReplaced) tLObject2;
-                                        if (!no6Var2.p0) {
-                                            no6Var2.e = (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInviteReplaced.new_invite;
-                                        }
-                                        tL_chatInviteExported2.revoked = true;
-                                        fo6 l02 = no6Var2.l0();
-                                        if (no6Var2.p0 && no6Var2.f == nic.h(no6Var2.getAccountInstance().a).e()) {
-                                            arrayList.remove(tL_chatInviteExported2);
-                                            arrayList.add(0, (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInviteReplaced.new_invite);
-                                        } else if (no6Var2.e != null) {
-                                            no6Var2.e = (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInviteReplaced.new_invite;
-                                        }
-                                        no6Var2.k0.add(0, tL_chatInviteExported2);
-                                        no6Var2.n0(l02);
-                                    } else {
-                                        no6Var2.t0.b(tL_chatInviteExported2, tLObject2);
-                                        TLRPC.ChatFull chatFull2 = no6Var2.d;
-                                        if (chatFull2 != null) {
-                                            int i = chatFull2.invitesCount - 1;
-                                            chatFull2.invitesCount = i;
-                                            if (i < 0) {
-                                                chatFull2.invitesCount = 0;
-                                            }
-                                            no6Var2.getMessagesStorage().y1(no6Var2.d.invitesCount, no6Var2.n);
-                                        }
-                                    }
-                                    if (no6Var2.getParentActivity() != null) {
-                                        zt2.u(null, 2131748863, c41.b0(no6Var2), 2131624080, 36);
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-                return;
-            case 1:
-                final no6 no6Var2 = this.b;
-                final TLRPC.TL_chatInviteExported tL_chatInviteExported2 = this.c;
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b = r5;
-                        TLRPC.TL_chatInviteExported tL_chatInviteExported22 = tL_chatInviteExported2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        no6 no6Var22 = no6Var2;
-                        switch (b) {
-                            case 0:
-                                no6Var22.getClass();
-                                if (tL_error2 == null) {
-                                    TLRPC.TL_chatInviteExported tL_chatInviteExported3 = (TLRPC.TL_chatInviteExported) tLObject2;
-                                    no6Var22.e = tL_chatInviteExported3;
-                                    TLRPC.ChatFull chatFull = no6Var22.d;
-                                    if (chatFull != null) {
-                                        chatFull.exported_invite = tL_chatInviteExported3;
-                                    }
-                                    if (no6Var22.getParentActivity() != null) {
-                                        tL_chatInviteExported22.revoked = true;
-                                        fo6 l0 = no6Var22.l0();
-                                        no6Var22.k0.add(0, tL_chatInviteExported22);
-                                        no6Var22.n0(l0);
-                                        zt2.u(null, 2131748863, c41.b0(no6Var22), 2131624080, 36);
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                            default:
-                                ArrayList arrayList = no6Var22.j0;
-                                if (tL_error2 == null) {
-                                    if (tLObject2 instanceof TLRPC.TL_messages_exportedChatInviteReplaced) {
-                                        TLRPC.TL_messages_exportedChatInviteReplaced tL_messages_exportedChatInviteReplaced = (TLRPC.TL_messages_exportedChatInviteReplaced) tLObject2;
-                                        if (!no6Var22.p0) {
-                                            no6Var22.e = (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInviteReplaced.new_invite;
-                                        }
-                                        tL_chatInviteExported22.revoked = true;
-                                        fo6 l02 = no6Var22.l0();
-                                        if (no6Var22.p0 && no6Var22.f == nic.h(no6Var22.getAccountInstance().a).e()) {
-                                            arrayList.remove(tL_chatInviteExported22);
-                                            arrayList.add(0, (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInviteReplaced.new_invite);
-                                        } else if (no6Var22.e != null) {
-                                            no6Var22.e = (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInviteReplaced.new_invite;
-                                        }
-                                        no6Var22.k0.add(0, tL_chatInviteExported22);
-                                        no6Var22.n0(l02);
-                                    } else {
-                                        no6Var22.t0.b(tL_chatInviteExported22, tLObject2);
-                                        TLRPC.ChatFull chatFull2 = no6Var22.d;
-                                        if (chatFull2 != null) {
-                                            int i = chatFull2.invitesCount - 1;
-                                            chatFull2.invitesCount = i;
-                                            if (i < 0) {
-                                                chatFull2.invitesCount = 0;
-                                            }
-                                            no6Var22.getMessagesStorage().y1(no6Var22.d.invitesCount, no6Var22.n);
-                                        }
-                                    }
-                                    if (no6Var22.getParentActivity() != null) {
-                                        zt2.u(null, 2131748863, c41.b0(no6Var22), 2131624080, 36);
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                no6 no6Var3 = this.b;
-                no6Var3.getClass();
-                pl.e3(new ll6(no6Var3, tL_error, this.c, (byte) 2));
-                return;
+    public final void onDraw(Canvas canvas) {
+        Paint V0;
+        if (this.d) {
+            int i = this.e;
+            nvb nvbVar = this.h;
+            if (i != 0) {
+                svb.k0.setColor(svb.w0(i, nvbVar));
+            }
+            float M = ul.M(this.f);
+            float measuredHeight = getMeasuredHeight() - 1;
+            float measuredWidth = getMeasuredWidth();
+            float measuredHeight2 = getMeasuredHeight() - 1;
+            if (this.e != 0) {
+                V0 = svb.k0;
+            } else {
+                V0 = svb.V0("paintDivider", nvbVar);
+            }
+            canvas.drawLine(M, measuredHeight, measuredWidth, measuredHeight2, V0);
         }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        int M;
+        int measuredWidth;
+        int i6 = i4 - i2;
+        int i7 = i3 - i;
+        tta ttaVar = this.b;
+        int textHeight = (i6 - ttaVar.getTextHeight()) / 2;
+        if (fg6.a0) {
+            i5 = ul.M(24.0f);
+        } else {
+            i5 = 0;
+        }
+        ttaVar.layout(i5, textHeight, ttaVar.getMeasuredWidth() + i5, ttaVar.getMeasuredHeight() + textHeight);
+        tta ttaVar2 = this.a;
+        int textHeight2 = (i6 - ttaVar2.getTextHeight()) / 2;
+        if (!fg6.a0) {
+            M = ul.M(this.f);
+        } else {
+            M = ul.M(24.0f);
+        }
+        ttaVar2.layout(M, textHeight2, ttaVar2.getMeasuredWidth() + M, ttaVar2.getMeasuredHeight() + textHeight2);
+        int M2 = ul.M(9.0f);
+        boolean z2 = fg6.a0;
+        ImageView imageView = this.c;
+        if (!z2) {
+            measuredWidth = ul.M(21.0f);
+        } else {
+            measuredWidth = (i7 - imageView.getMeasuredWidth()) - ul.M(21.0f);
+        }
+        imageView.layout(measuredWidth, M2, imageView.getMeasuredWidth() + measuredWidth, imageView.getMeasuredHeight() + M2);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int M = ul.M(48.0f);
+        this.b.measure(er8.f(24.0f, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(ul.M(20.0f), 1073741824));
+        this.a.measure(er8.f(this.f + 24, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(ul.M(20.0f), 1073741824));
+        this.c.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE));
+        setMeasuredDimension(size, getFullHeight() + (this.d ? 1 : 0));
+    }
+
+    public void setDividerColor(int i) {
+        this.e = i;
+    }
+
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
+    }
+
+    public void setTextLeft(int i) {
+        this.f = i;
+        requestLayout();
     }
 }

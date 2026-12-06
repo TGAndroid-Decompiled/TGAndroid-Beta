@@ -1,17 +1,6 @@
 package defpackage;
-public final class xqe implements gx7 {
-    public static final xqe a = new Object();
-
-    static {
-        wub.z(wub.r(jxd.class, wub.v(wub.r(jxd.class, new bwd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public final class xqe extends RuntimeException {
+    public xqe() {
+        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 }

@@ -1,63 +1,30 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.RectF;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class jqc extends View {
-    public iqc a;
-    public int b;
-    public final RectF c;
-    public CharSequence d;
-    public asb e;
-    public boolean f;
-    public nja h;
-    public final um n;
-    public final lqc r;
+public final class jqc extends AnimatorListenerAdapter {
+    public boolean a;
+    public final View b;
+    public final float c;
+    public final tqc d;
 
-    public jqc(lqc lqcVar, Context context) {
-        super(context);
-        this.r = lqcVar;
-        this.c = new RectF();
-        this.n = new um(360L, this, j63.h);
+    public jqc(tqc tqcVar, View view, float f) {
+        this.d = tqcVar;
+        this.b = view;
+        this.c = f;
     }
 
     @Override
-    public int getId() {
-        return this.a.a;
+    public final void onAnimationCancel(Animator animator) {
+        super.onAnimationCancel(animator);
+        this.a = true;
     }
 
     @Override
-    public final void onDraw(android.graphics.Canvas r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jqc.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        boolean z;
-        int i;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        iqc iqcVar = this.a;
-        if (iqcVar != null && (i = this.r.H) != -1 && iqcVar.a == i) {
-            z = true;
-        } else {
-            z = false;
+    public final void onAnimationEnd(Animator animator) {
+        if (!this.a) {
+            this.d.F(this.b, this.c);
         }
-        accessibilityNodeInfo.setSelected(z);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        iqc iqcVar = this.a;
-        lqc lqcVar = this.r;
-        setMeasuredDimension(pl.M(lqcVar.r << 1) + iqcVar.a(lqcVar.c) + lqcVar.J, View.MeasureSpec.getSize(i2));
-    }
-
-    public void setReordering(boolean z) {
-        if (this.f == z) {
-            return;
-        }
-        this.f = z;
-        invalidate();
     }
 }

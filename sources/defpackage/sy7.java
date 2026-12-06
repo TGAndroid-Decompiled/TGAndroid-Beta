@@ -1,9 +1,8 @@
 package defpackage;
 
-import android.view.MotionEvent;
-public final class sy7 extends k15 {
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+@Retention(RetentionPolicy.RUNTIME)
+public @interface sy7 {
+    k76 value();
 }

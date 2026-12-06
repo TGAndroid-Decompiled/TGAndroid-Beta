@@ -1,64 +1,56 @@
 package defpackage;
-public final class vee extends l0f {
-    private static final vee zzi;
-    private static volatile a9f zzj;
+public final class vee extends p0f {
+    private static final vee zzj;
+    private static volatile f9f zzk;
     private int zzc;
-    private cee zzd;
-    private qee zze;
-    private mee zzf;
-    private int zzg;
-    private boolean zzh;
+    private long zze;
+    private bee zzf;
+    private oee zzh;
+    private dee zzi;
+    private String zzd = "";
+    private String zzg = "";
 
     static {
-        ?? l0fVar = new l0f();
-        zzi = l0fVar;
-        l0f.g(vee.class, l0fVar);
-    }
-
-    public static uee k() {
-        return (uee) ((h0f) zzi.d(5));
+        vee veeVar = new vee();
+        zzj = veeVar;
+        p0f.g(vee.class, veeVar);
     }
 
     @Override
     public final Object d(int i) {
-        a9f a9fVar;
-        switch (jfe.a[i - 1]) {
+        f9f f9fVar;
+        switch (ofe.a[i - 1]) {
             case 1:
-                return new l0f();
+                return new vee();
             case 2:
-                return new h0f(zzi);
+                return new l0f(zzj);
             case 3:
-                return new p9f(zzi, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003ဉ\u0002\u0004င\u0003\u0005ဇ\u0004", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh"});
+                return new u9f(zzj, "\u0001\u0006\u0000\u0001\u0001\u0011\u0006\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဉ\u0002\u0006ဈ\u0003\u0010ဉ\u0004\u0011ဉ\u0005", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
             case 4:
-                return zzi;
+                return zzj;
             case 5:
-                a9f a9fVar2 = zzj;
-                if (a9fVar2 == null) {
+                f9f f9fVar2 = zzk;
+                if (f9fVar2 == null) {
                     synchronized (vee.class) {
-                        a9f a9fVar3 = zzj;
-                        a9fVar = a9fVar3;
-                        if (a9fVar3 == null) {
+                        f9f f9fVar3 = zzk;
+                        f9fVar = f9fVar3;
+                        if (f9fVar3 == null) {
                             ?? obj = new Object();
-                            zzj = obj;
-                            a9fVar = obj;
+                            zzk = obj;
+                            f9fVar = obj;
                         }
                     }
-                    return a9fVar;
+                    return f9fVar;
                 }
-                return a9fVar2;
+                return f9fVar2;
             case 6:
                 return (byte) 1;
             case 7:
                 break;
             default:
-                b8d.b();
+                i8d.b();
                 break;
         }
         return null;
-    }
-
-    public final void j(mee meeVar) {
-        this.zzf = meeVar;
-        this.zzc |= 4;
     }
 }

@@ -1,34 +1,25 @@
 package defpackage;
 
-import android.view.View;
-public final class ur0 implements View.OnClickListener {
-    public final byte a;
-    public final es0 b;
+import android.location.Location;
+import android.location.LocationListener;
+import android.location.LocationManager;
+public final class ur0 implements LocationListener {
+    public final LocationManager a;
+    public final LocationListener[] b;
+    public final mkc c;
+    public final wr0 d;
 
-    public ur0(es0 es0Var, byte b) {
-        this.a = b;
-        this.b = es0Var;
+    public ur0(wr0 wr0Var, LocationManager locationManager, LocationListener[] locationListenerArr, mkc mkcVar) {
+        this.d = wr0Var;
+        this.a = locationManager;
+        this.b = locationListenerArr;
+        this.c = mkcVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        String str;
-        byte b = this.a;
-        es0 es0Var = this.b;
-        switch (b) {
-            case 0:
-                zma zmaVar = es0Var.a0;
-                zcb zcbVar = es0Var.a;
-                if (zcbVar == null) {
-                    str = "";
-                } else {
-                    str = zcbVar.E;
-                }
-                zmaVar.a(str);
-                return;
-            default:
-                es0Var.a0.b(es0Var.a.E);
-                return;
-        }
+    public final void onLocationChanged(Location location) {
+        this.a.removeUpdates(this.b[0]);
+        this.d.getClass();
+        this.c.a(wr0.g(location));
     }
 }

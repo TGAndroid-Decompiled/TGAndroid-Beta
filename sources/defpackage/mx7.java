@@ -1,179 +1,83 @@
 package defpackage;
 
+import java.lang.reflect.Modifier;
 import java.nio.ByteBuffer;
-public final class mx7 {
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final int f;
-    public final int g;
-    public final boolean h;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public abstract class mx7 {
+    public static final Logger a = Logger.getLogger(mx7.class.getName());
+    public static final HashMap b = new HashMap();
 
-    public mx7(lx7 lx7Var) {
-        boolean z;
-        boolean z2;
-        boolean e;
-        boolean z3;
-        boolean z4;
-        byte b;
-        byte b2;
-        byte b3;
-        byte b4 = lx7Var.a;
-        ByteBuffer byteBuffer = lx7Var.b;
-        boolean z5 = true;
-        if (b4 == 1) {
-            z = true;
+    static {
+        HashSet hashSet = new HashSet();
+        hashSet.add(bc3.class);
+        hashSet.add(bz9.class);
+        hashSet.add(wg0.class);
+        hashSet.add(x94.class);
+        hashSet.add(lx7.class);
+        hashSet.add(q19.class);
+        hashSet.add(b50.class);
+        hashSet.add(y94.class);
+        hashSet.add(iv3.class);
+        hashSet.add(sb3.class);
+        Iterator it = hashSet.iterator();
+        while (it.hasNext()) {
+            Class cls = (Class) it.next();
+            xg3 xg3Var = (xg3) cls.getAnnotation(xg3.class);
+            int[] tags = xg3Var.tags();
+            int objectTypeIndication = xg3Var.objectTypeIndication();
+            Map map = (Map) b.get(Integer.valueOf(objectTypeIndication));
+            if (map == null) {
+                map = new HashMap();
+            }
+            for (int i : tags) {
+                map.put(Integer.valueOf(i), cls);
+            }
+            b.put(Integer.valueOf(objectTypeIndication), map);
+        }
+    }
+
+    public static wg0 a(int i, ByteBuffer byteBuffer) {
+        wg0 wg0Var;
+        int i2 = pye.i(byteBuffer);
+        Integer valueOf = Integer.valueOf(i);
+        HashMap hashMap = b;
+        Map map = (Map) hashMap.get(valueOf);
+        if (map == null) {
+            map = (Map) hashMap.get(-1);
+        }
+        Class cls = (Class) map.get(Integer.valueOf(i2));
+        Logger logger = a;
+        if (cls != null && !cls.isInterface() && !Modifier.isAbstract(cls.getModifiers())) {
+            try {
+                wg0Var = (wg0) cls.newInstance();
+            } catch (Exception e) {
+                logger.log(Level.SEVERE, "Couldn't instantiate BaseDescriptor class " + cls + " for objectTypeIndication " + i + " and tag " + i2, (Throwable) e);
+                fpb.d(e);
+                return null;
+            }
         } else {
-            z = false;
+            logger.warning("No ObjectDescriptor found for objectTypeIndication " + Integer.toHexString(i) + " and tag " + Integer.toHexString(i2) + " found: " + cls);
+            wg0Var = new Object();
         }
-        q4f.f(z);
-        int remaining = byteBuffer.remaining();
-        byte[] bArr = new byte[remaining];
-        byteBuffer.asReadOnlyBuffer().get(bArr);
-        af1 af1Var = new af1(remaining, bArr);
-        this.g = af1Var.f(3);
-        af1Var.m();
-        boolean e2 = af1Var.e();
-        this.a = e2;
-        if (e2) {
-            af1Var.f(5);
-            this.b = false;
-            this.h = false;
-        } else {
-            if (af1Var.e()) {
-                af1Var.n(64);
-                if (af1Var.e()) {
-                    int i = 0;
-                    while (!af1Var.e()) {
-                        i++;
-                    }
-                    if (i < 32) {
-                        af1Var.n(i);
-                    }
-                }
-                boolean e3 = af1Var.e();
-                this.b = e3;
-                if (e3) {
-                    af1Var.n(47);
-                }
-            } else {
-                this.b = false;
-            }
-            this.h = af1Var.e();
-            int f = af1Var.f(5);
-            for (int i2 = 0; i2 <= f; i2++) {
-                af1Var.n(12);
-                if (i2 == 0) {
-                    if (af1Var.f(5) > 7) {
-                        af1Var.e();
-                    }
-                } else if (af1Var.f(5) > 7) {
-                    af1Var.m();
-                }
-                if (this.b) {
-                    af1Var.m();
-                }
-                if (this.h && af1Var.e()) {
-                    if (i2 == 0) {
-                        af1Var.f(4);
-                    } else {
-                        af1Var.n(4);
-                    }
-                }
-            }
+        wg0Var.a = i2;
+        int a2 = pye.a(byteBuffer.get());
+        wg0Var.b = a2 & 127;
+        int i3 = 1;
+        while ((a2 >>> 7) == 1) {
+            a2 = pye.a(byteBuffer.get());
+            i3++;
+            wg0Var.b = (wg0Var.b << 7) | (a2 & 127);
         }
-        int f2 = af1Var.f(4);
-        int f3 = af1Var.f(4);
-        af1Var.n(f2 + 1);
-        af1Var.n(f3 + 1);
-        if (!this.a) {
-            z2 = af1Var.e();
-            this.c = z2;
-        } else {
-            this.c = false;
-            z2 = false;
-        }
-        if (z2) {
-            af1Var.n(4);
-            af1Var.n(3);
-        }
-        af1Var.n(3);
-        if (this.a) {
-            this.e = true;
-            this.d = true;
-            this.f = 0;
-        } else {
-            af1Var.n(4);
-            boolean e4 = af1Var.e();
-            if (e4) {
-                af1Var.n(2);
-            }
-            if (af1Var.e()) {
-                this.d = true;
-                e = true;
-            } else {
-                e = af1Var.e();
-                this.d = e;
-            }
-            if (e) {
-                if (af1Var.e()) {
-                    this.e = true;
-                } else {
-                    this.e = af1Var.e();
-                }
-            } else {
-                this.e = true;
-            }
-            if (e4) {
-                this.f = af1Var.f(3) + 1;
-            } else {
-                this.f = 0;
-            }
-        }
-        af1Var.n(3);
-        boolean e5 = af1Var.e();
-        if (this.g == 2 && e5) {
-            z3 = af1Var.e();
-        } else {
-            z3 = false;
-        }
-        if (this.g != 1) {
-            z4 = af1Var.e();
-        } else {
-            z4 = false;
-        }
-        if (af1Var.e()) {
-            b2 = (byte) af1Var.f(8);
-            b3 = (byte) af1Var.f(8);
-            b = (byte) af1Var.f(8);
-        } else {
-            b = 0;
-            b2 = 0;
-            b3 = 0;
-        }
-        if (z4) {
-            af1Var.m();
-        } else if (b2 != 1 || b3 != 13 || b != 0) {
-            af1Var.m();
-            int i3 = this.g;
-            if (i3 == 0) {
-                r1 = true;
-            } else if (i3 == 1) {
-                z5 = false;
-            } else if (z3) {
-                boolean e6 = af1Var.e();
-                z5 = e6 ? af1Var.e() : false;
-                r1 = e6;
-            } else {
-                z5 = false;
-                r1 = true;
-            }
-            if (r1 && z5) {
-                af1Var.f(2);
-            }
-        }
-        af1Var.m();
+        wg0Var.c = i3;
+        ByteBuffer slice = byteBuffer.slice();
+        slice.limit(wg0Var.b);
+        wg0Var.b(slice);
+        byteBuffer.position(byteBuffer.position() + wg0Var.b);
+        return wg0Var;
     }
 }

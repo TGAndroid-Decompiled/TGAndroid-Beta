@@ -1,113 +1,125 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import android.os.SystemClock;
-import android.util.Log;
-import org.telegram.utils.twidget.n;
-import org.telegram.utils.twidget.o;
-import org.telegram.utils.twidget.x;
-public final class w8d implements ServiceConnection, IBinder.DeathRecipient {
-    public final x E;
-    public final int a;
-    public final boolean b;
-    public final boolean c;
-    public volatile mp5 d;
-    public int e;
-    public int f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
+public final class w8d {
+    public long A;
+    public boolean B;
+    public boolean C;
+    public int D;
+    public int E;
+    public int F;
+    public int G;
+    public double H;
+    public double I;
+    public double J;
+    public long K;
+    public boolean L;
+    public int M;
+    public boolean N;
+    public final Runnable O;
+    public final String a;
+    public final int b;
+    public final long c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
+    public final boolean h;
+    public final boolean i;
+    public final boolean j;
+    public final boolean k;
+    public final long l;
+    public final String m;
+    public final long n;
+    public final boolean o;
+    public vs0 p;
+    public String q;
+    public String r;
     public long s;
-    public volatile int w;
-    public final long x = SystemClock.uptimeMillis();
-    public final i5d y = new i5d(this, (byte) 7);
+    public TLRPC.TL_messageMediaWidget t;
+    public String u;
+    public f9d v;
+    public nt9 w;
+    public final ArrayList x;
+    public nt9 y;
+    public int z;
 
-    public w8d(x xVar, int i, boolean z, boolean z2) {
-        this.E = xVar;
-        this.a = i;
-        this.b = z;
-        this.c = z2;
-    }
-
-    @Override
-    public final void binderDied() {
-        this.E.r(this, "died");
-    }
-
-    @Override
-    public final void onBindingDied(ComponentName componentName) {
-        this.E.r(this, "died");
-    }
-
-    @Override
-    public final void onNullBinding(ComponentName componentName) {
-        this.E.r(this, "no binding");
-    }
-
-    @Override
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        mp5 mp5Var;
-        String str;
-        synchronized (this.E.a) {
-            if (this.n) {
-                return;
-            }
-            try {
-                iBinder.linkToDeath(this, 0);
-                int i = n.b;
-                IInterface queryLocalInterface = iBinder.queryLocalInterface("org.telegram.utils.twidget.IWidgetEngine");
-                if (queryLocalInterface != null && (queryLocalInterface instanceof mp5)) {
-                    mp5Var = (mp5) queryLocalInterface;
-                } else {
-                    ?? obj = new Object();
-                    obj.a = iBinder;
-                    mp5Var = obj;
+    public w8d(String str, int i, long j, int i2, long j2, TLRPC.TL_messageMediaWidget tL_messageMediaWidget, boolean z) {
+        boolean z2;
+        boolean z3;
+        this.x = new ArrayList();
+        this.O = new p5d(this, (byte) 5);
+        this.a = str;
+        this.b = i;
+        this.c = j;
+        this.d = i2;
+        this.n = j2;
+        this.e = Math.max(0, tL_messageMediaWidget.width);
+        this.f = Math.max(0, tL_messageMediaWidget.height);
+        this.g = tL_messageMediaWidget.payload;
+        this.k = z;
+        boolean z4 = true;
+        if (!z && tL_messageMediaWidget.is_copy) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.h = z2;
+        if (!z && tL_messageMediaWidget.can_query && i2 > 0) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        this.i = z3;
+        this.j = (z || !tL_messageMediaWidget.background_query || i2 <= 0) ? false : z4;
+        this.l = tL_messageMediaWidget.widget_id;
+        String str2 = null;
+        if (!z && !z2) {
+            if (ai3.D(j)) {
+                str2 = "private";
+            } else {
+                TLRPC.Chat M0 = qh7.s1(i).M0(Long.valueOf(-j));
+                if (M0 != null) {
+                    str2 = !se2.T(M0) ? "group" : M0.megagroup ? "supergroup" : "channel";
                 }
-                try {
-                    try {
-                        mp5Var.v(o.b());
-                        this.d = mp5Var;
-                        if (e21.a) {
-                            StringBuilder sb = new StringBuilder("process ");
-                            sb.append(this.a);
-                            sb.append(" up in ");
-                            sb.append(SystemClock.uptimeMillis() - this.x);
-                            sb.append(" ms");
-                            if (this.b) {
-                                str = " (app zygote)";
-                            } else {
-                                str = "";
-                            }
-                            sb.append(str);
-                            Log.d("WidgetEngine", sb.toString());
-                        }
-                        if (this.r) {
-                            try {
-                                mp5Var.L();
-                            } catch (RemoteException unused) {
-                            }
-                        }
-                        this.E.a.notifyAll();
-                    } catch (RuntimeException e) {
-                        String message = e.getMessage();
-                        if (message != null && message.startsWith("Widget engine: libtwidget did not load")) {
-                            this.E.t("Widget engine: libtwidget did not load", message);
-                        }
-                        this.E.p(this);
-                    }
-                } catch (RemoteException unused2) {
-                }
-            } catch (RemoteException unused3) {
             }
         }
+        this.m = str2;
+        this.t = tL_messageMediaWidget;
+        this.q = z8d.D(tL_messageMediaWidget.chat_data);
+        this.r = z8d.D(tL_messageMediaWidget.public_data);
+        this.s = tL_messageMediaWidget.public_data_hash;
+        this.o = false;
     }
 
-    @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-        this.E.r(this, "died");
+    public final String a() {
+        long j = this.c;
+        return z8d.C(this.b, this.d, j);
+    }
+
+    public w8d(String str, int i, long j, TL_bots.TL_botProfileWidget tL_botProfileWidget) {
+        this.x = new ArrayList();
+        this.O = new p5d(this, (byte) 5);
+        this.a = str;
+        this.b = i;
+        this.c = j;
+        this.d = 0;
+        this.n = j;
+        this.e = 0;
+        this.f = 0;
+        this.g = tL_botProfileWidget.payload;
+        this.k = false;
+        this.h = false;
+        this.i = tL_botProfileWidget.can_query;
+        this.j = tL_botProfileWidget.background_query;
+        this.l = 0L;
+        this.m = null;
+        this.t = null;
+        this.q = z8d.D(tL_botProfileWidget.chat_data);
+        this.r = z8d.D(tL_botProfileWidget.public_data);
+        this.s = tL_botProfileWidget.public_data_hash;
+        this.o = true;
     }
 }

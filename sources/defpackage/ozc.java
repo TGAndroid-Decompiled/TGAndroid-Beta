@@ -1,26 +1,26 @@
 package defpackage;
 
-import android.opengl.EGL14;
-import android.opengl.EGLSurface;
-import android.view.Surface;
-public final class ozc {
-    public final pzc a;
-    public final Surface b;
-    public volatile boolean d;
-    public volatile nzc e;
-    public int f;
-    public int g;
-    public boolean i;
-    public boolean j;
-    public volatile boolean c = true;
-    public EGLSurface h = EGL14.EGL_NO_SURFACE;
-    public int k = -1;
-    public float l = -1.0f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+public final class ozc extends FrameLayout {
+    public final rzc a;
 
-    public ozc(pzc pzcVar, Surface surface, int i) {
-        this.a = pzcVar;
-        this.b = surface;
-        this.g = i;
-        this.f = i;
+    public ozc(rzc rzcVar, Context context) {
+        super(context);
+        this.a = rzcVar;
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(-getLeft(), -getTop());
+        g2d g2dVar = this.a.j;
+        g2dVar.c(canvas);
+        canvas.restore();
+        super.dispatchDraw(canvas);
+        if (g2dVar.d()) {
+            postInvalidateOnAnimation();
+        }
     }
 }

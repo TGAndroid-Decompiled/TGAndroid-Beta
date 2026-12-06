@@ -1,10 +1,19 @@
 package defpackage;
-public interface ph1 {
-    void a(ord ordVar);
 
-    void b(ord ordVar);
+import android.os.Bundle;
+public final class ph1 extends gw1 {
+    public final qy0 Vd;
 
-    void c(ord ordVar);
+    public ph1(Bundle bundle, qy0 qy0Var) {
+        super(bundle);
+        this.Vd = qy0Var;
+    }
 
-    void d(ord ordVar);
+    @Override
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        qy0 qy0Var = this.Vd;
+        qy0Var.U(null);
+        qy0Var.show();
+    }
 }

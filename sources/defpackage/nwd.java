@@ -1,17 +1,20 @@
 package defpackage;
-public final class nwd implements gx7 {
-    public static final nwd a = new Object();
+public final class nwd implements Runnable {
+    public final w1e a;
+    public final b0e b;
 
-    static {
-        wub.z(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, new akd(1)), 2)), 3)), 4)));
+    public nwd(w1e w1eVar, b0e b0eVar) {
+        this.a = w1eVar;
+        this.b = b0eVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
+    public final void run() {
+        if (this.a.a == this) {
+            b0e b0eVar = this.b;
+            if (exd.h.f(this.a, this, w1e.h(b0eVar))) {
+                w1e.j(this.a);
+            }
         }
-        throw new ClassCastException();
     }
 }

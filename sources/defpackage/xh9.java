@@ -1,33 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-public final class xh9 implements zh9 {
-    public final Runnable a;
-    public final c41 b;
-    public final Context c;
-    public final hvb d;
-    public final Runnable e;
+import android.view.animation.Interpolator;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
+public final class xh9 implements Iterable {
+    public final pb6 a;
 
-    public xh9(Runnable runnable, c41 c41Var, Context context, hvb hvbVar, Runnable runnable2) {
-        this.a = runnable;
-        this.b = c41Var;
-        this.c = context;
-        this.d = hvbVar;
-        this.e = runnable2;
+    public xh9(wh9 wh9Var, Interpolator interpolator, long j) {
+        this.a = new pb6(new xp4(this, wh9Var, false, (byte) 21), interpolator, j);
+    }
+
+    public final void h(Object obj, boolean z) {
+        List list;
+        if (obj != null) {
+            list = Collections.singletonList(obj);
+        } else {
+            list = null;
+        }
+        this.a.m(list, z);
     }
 
     @Override
-    public final void d() {
-        pl.f3(new vh9(this.a, this.b, this.c, this.d, (byte) 2), 200L);
-    }
-
-    @Override
-    public final void f() {
-        pl.f3(new qy8(this.a, this.b, (byte) 28), 200L);
-    }
-
-    @Override
-    public final void n() {
-        this.e.run();
+    public final Iterator iterator() {
+        return this.a.b.iterator();
     }
 }

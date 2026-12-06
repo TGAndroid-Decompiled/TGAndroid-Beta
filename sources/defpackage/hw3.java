@@ -1,177 +1,195 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.io.File;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
-import org.telegram.messenger.video.MediaCodecVideoConvertor;
-public final class hw3 implements Runnable {
-    public final byte a;
-    public Object b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public class hw3 extends FrameLayout implements kvb {
+    public boolean E;
+    public final nvb a;
+    public int b;
+    public boolean c;
+    public final gw3 d;
+    public final int e;
+    public boolean f;
+    public int h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
+    public final yl w;
+    public int x;
+    public final zn y;
 
-    public hw3() {
-        this.a = (byte) 27;
+    public hw3(Context context, String str, boolean z, boolean z2, int i, nvb nvbVar) {
+        super(context);
+        int i2;
+        int i3;
+        this.h = -1;
+        this.w = new yl(this);
+        zn znVar = new zn(false, true, true);
+        this.y = znVar;
+        znVar.n(0.2f, 160L, n63.h);
+        znVar.w(ul.M(15.33f));
+        znVar.b = 5;
+        this.e = i;
+        gw3 gw3Var = new gw3(this, context, nvbVar, i, nvbVar, z2);
+        this.d = gw3Var;
+        znVar.setCallback(gw3Var);
+        gw3Var.setTextSize(1, 17.0f);
+        qwb.D(gw3Var, svb.H6, nvbVar);
+        int i4 = svb.G6;
+        qwb.X(gw3Var, i4, nvbVar);
+        gw3Var.setBackground(null);
+        if (z) {
+            gw3Var.setMaxLines(5);
+            gw3Var.setSingleLine(false);
+        } else {
+            gw3Var.setMaxLines(1);
+            gw3Var.setSingleLine(true);
+        }
+        int M = ul.M(21.0f);
+        int M2 = ul.M(15.0f);
+        if (i > 0) {
+            i2 = 42;
+        } else {
+            i2 = 0;
+        }
+        gw3Var.setPadding(M, M2, ul.M(i2 + 21), ul.M(15.0f));
+        gw3Var.setGravity((fg6.a0 ? 5 : 3) | 48);
+        if (z) {
+            i3 = 131072;
+        } else {
+            i3 = 0;
+        }
+        gw3Var.setInputType(i3 | 573441);
+        gw3Var.setRawInputType((z ? 131072 : 0) | 573441);
+        gw3Var.setHint(str);
+        this.a = nvbVar;
+        int w0 = svb.w0(i4, nvbVar);
+        this.b = w0;
+        gw3Var.setCursorColor(w0);
+        gw3Var.setCursorSize(ul.M(19.0f));
+        gw3Var.setCursorWidth(1.5f);
+        gw3Var.addTextChangedListener(new ui(this, i, z));
+        gw3Var.setOnFocusChangeListener(new vv3(this, (byte) 1));
+        addView(gw3Var, n0f.e(-1, -1, 48));
+        c();
     }
 
-    private final void a() {
-        boolean z;
-        File file;
+    public final void c() {
         int i;
-        String str;
-        int i2;
-        String str2;
-        int i3;
-        int i4;
-        long j;
-        boolean z2;
-        boolean z3;
-        MediaController z4 = MediaController.z();
-        bt6 bt6Var = (bt6) this.b;
-        e97 e97Var = bt6Var.a;
-        emc emcVar = bt6Var.b;
-        if (e97Var != null && emcVar != null) {
-            String str3 = emcVar.o;
-            long j2 = emcVar.p;
-            long j3 = emcVar.a;
-            long j4 = emcVar.c;
-            long j5 = emcVar.b;
-            int i5 = emcVar.k;
-            int i6 = emcVar.l;
-            int i7 = emcVar.g;
-            int i8 = emcVar.h;
-            int i9 = emcVar.i;
-            int i10 = emcVar.n;
-            int i11 = emcVar.m;
-            int i12 = emcVar.j;
-            if (!uh3.B(e97.B0(e97Var.k)) && !emcVar.U) {
-                z = false;
-            } else {
-                z = true;
-            }
-            File file2 = new File(e97Var.k.attachPath);
-            if (file2.exists()) {
-                file2.delete();
-            }
-            if (e21.a) {
-                file = file2;
-                StringBuilder sb = new StringBuilder("begin convert ");
-                sb.append(str3);
-                sb.append(" startTime = ");
-                sb.append(j3);
-                sb.append(" avatarStartTime = ");
-                sb.append(j4);
-                sb.append(" endTime ");
-                sb.append(j5);
-                sb.append(" rWidth = ");
-                sb.append(i5);
-                sb.append(" rHeight = ");
-                sb.append(i6);
-                sb.append(" rotation = ");
-                sb.append(i7);
-                sb.append(" oWidth = ");
-                sb.append(i8);
-                sb.append(" oHeight = ");
-                sb.append(i9);
-                sb.append(" framerate = ");
-                sb.append(i10);
-                sb.append(" bitrate = ");
-                i = i11;
-                sb.append(i);
-                str = str3;
-                sb.append(" originalBitrate = ");
-                i2 = i12;
-                sb.append(i2);
-                ef4.b(sb.toString());
-            } else {
-                file = file2;
-                i = i11;
-                str = str3;
-                i2 = i12;
-            }
-            if (str == null) {
-                str2 = "";
-            } else {
-                str2 = str;
-            }
-            int i13 = (j3 > 0L ? 1 : (j3 == 0L ? 0 : -1));
-            if (i13 > 0 && j5 > 0) {
-                j = j5 - j3;
-                i3 = i2;
-                i4 = i;
-            } else {
-                i3 = i2;
-                if (j5 > 0) {
-                    i4 = i;
-                    j = j5;
-                } else {
-                    i4 = i;
-                    long j6 = emcVar.v;
-                    if (i13 > 0) {
-                        j6 -= j3;
-                    }
-                    j = j6;
-                }
-            }
-            if (i10 == 0) {
-                i10 = 25;
-            } else if (i10 > 59) {
-                i10 = 59;
-            }
-            if (i7 == 90 || i7 == 270) {
-                i6 = i5;
-                i5 = i6;
-            }
-            if (!emcVar.Y && i10 > 40 && Math.min(i6, i5) <= 480) {
-                i10 = 30;
-            }
-            if (j4 == -1 && emcVar.H == null && emcVar.G == null && emcVar.B == null && emcVar.A == null && i5 == i8 && i6 == i9 && i7 == 0 && !emcVar.s && j3 == -1 && emcVar.a0.isEmpty()) {
-                z2 = false;
-            } else {
-                z2 = true;
-            }
-            SharedPreferences sharedPreferences = a.b.getSharedPreferences("videoconvert", 0);
-            long currentTimeMillis = System.currentTimeMillis();
-            File file3 = file;
-            y70 y70Var = new y70(z4, emcVar, file3, bt6Var);
-            emcVar.W = true;
-            MediaCodecVideoConvertor mediaCodecVideoConvertor = new MediaCodecVideoConvertor();
-            MediaCodecVideoConvertor.ConvertVideoParams of = MediaCodecVideoConvertor.ConvertVideoParams.of(str2, file3, j2, i7, z, i8, i9, i5, i6, i10, i4, i3, j3, j5, j4, z2, j, y70Var, emcVar);
-            of.soundInfos.addAll(emcVar.a0);
-            boolean convertVideo = mediaCodecVideoConvertor.convertVideo(of);
-            boolean z5 = emcVar.V;
-            if (!z5) {
-                synchronized (z4.b) {
-                    z5 = emcVar.V;
-                }
-            }
-            if (e21.a) {
-                ef4.b("time=" + (System.currentTimeMillis() - currentTimeMillis) + " canceled=" + z5);
-            }
-            sharedPreferences.edit().putBoolean("isPreviousOk", true).apply();
-            long lastFrameTimestamp = mediaCodecVideoConvertor.getLastFrameTimestamp();
-            boolean z6 = z5;
-            long length = file3.length();
-            if (!convertVideo && !z6) {
-                z3 = false;
-            } else {
-                z3 = true;
-            }
-            emc emcVar2 = bt6Var.b;
-            boolean z7 = emcVar2.W;
-            if (z7) {
-                emcVar2.W = false;
-            }
-            pl.e3(new yr6(z4, z3, true, bt6Var, file3, 1.0f, lastFrameTimestamp, z7, length));
+        String valueOf;
+        if (this.d == null) {
+            return;
         }
+        this.x = this.e - getText().length();
+        if ((TextUtils.isEmpty(getText()) && !this.f) || ((this.n && (!this.s || this.r)) || ((i = this.h) != -1 && this.x > i))) {
+            valueOf = "";
+        } else {
+            valueOf = String.valueOf(this.x);
+        }
+        this.y.t(valueOf, true, true);
+    }
+
+    public CharSequence getText() {
+        return this.d.getText();
+    }
+
+    public TLRPC.TL_textWithEntities getTextWithEntities() {
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        CharSequence[] charSequenceArr = {getText()};
+        tL_textWithEntities.entities = yw6.d0(uic.t0).Y(charSequenceArr, true, true);
+        tL_textWithEntities.text = charSequenceArr[0].toString();
+        return tL_textWithEntities;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hw3.run():void");
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        super.onDraw(canvas);
+        if (this.E) {
+            if (fg6.a0) {
+                M = 0.0f;
+            } else {
+                M = ul.M(22.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (fg6.a0) {
+                i = ul.M(22.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, svb.j0);
+        }
     }
 
-    public hw3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public void setDivider(boolean z) {
+        this.E = z;
+        setWillNotDraw(!z);
+    }
+
+    public void setShowLimitOnFocus(boolean z) {
+        this.n = z;
+    }
+
+    public void setShowLimitWhenEmpty(boolean z) {
+        this.f = z;
+        if (z) {
+            c();
+        }
+    }
+
+    public void setShowLimitWhenNear(int i) {
+        this.h = i;
+        c();
+    }
+
+    public void setText(TLRPC.TL_textWithEntities tL_textWithEntities) {
+        this.c = true;
+        CharSequence h0 = k97.h0(tL_textWithEntities, false);
+        gw3 gw3Var = this.d;
+        gw3Var.setText(h0);
+        gw3Var.setSelection(gw3Var.getText().length());
+        this.c = false;
+    }
+
+    @Override
+    public final void updateColors() {
+        gw3 gw3Var = this.d;
+        if (gw3Var != null) {
+            try {
+                int w0 = svb.w0(svb.G6, this.a);
+                if (w0 != this.b) {
+                    this.b = w0;
+                    gw3Var.setCursorColor(w0);
+                }
+            } catch (Exception e) {
+                if4.g(e, true);
+            }
+        }
+    }
+
+    public void a(boolean z) {
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public void b(Editable editable) {
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.c = true;
+        gw3 gw3Var = this.d;
+        gw3Var.setText(charSequence);
+        gw3Var.setSelection(gw3Var.getText().length());
+        this.c = false;
     }
 }

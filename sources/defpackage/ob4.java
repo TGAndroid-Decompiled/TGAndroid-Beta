@@ -1,21 +1,20 @@
 package defpackage;
-
-import android.graphics.RectF;
 public final class ob4 {
-    public float f;
-    public float g;
-    public float i;
-    public float j;
-    public float k;
-    public float l;
-    public float m;
-    public float n;
-    public float o;
-    public int p;
-    public final RectF a = new RectF();
-    public final RectF b = new RectF();
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
-    public RectF[] e = new RectF[0];
-    public float h = 1.0f;
+    public final byte a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public final byte e;
+
+    public ob4(int i, int i2, String str, String str2) {
+        this.a = (byte) 1;
+        this.b = i;
+        this.c = str;
+        this.d = str2;
+        this.e = i2;
+    }
+
+    public ob4(int i) {
+        this.a = i;
+    }
 }

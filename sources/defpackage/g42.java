@@ -1,29 +1,32 @@
 package defpackage;
-public final class g42 implements Runnable {
-    public final byte a;
-    public final i42 b;
 
-    public g42(i42 i42Var, byte b) {
+import java.util.ArrayList;
+public final class g42 implements m42 {
+    public final byte a;
+    public final kx2 b;
+
+    public g42(kx2 kx2Var, byte b) {
         this.a = b;
-        this.b = i42Var;
+        this.b = kx2Var;
     }
 
     @Override
-    public final void run() {
+    public final String run() {
         byte b = this.a;
-        i42 i42Var = this.b;
+        kx2 kx2Var = this.b;
         switch (b) {
             case 0:
-                if (i42Var.f != null) {
-                    i42Var.w = wub.l(new StringBuilder("+"), i42Var.f.phone, nd8.g());
-                    i42Var.s = i42Var.f;
-                    pl.e3(new g42(i42Var, (byte) 1));
-                    return;
+                ArrayList arrayList = kx2Var.e;
+                if (arrayList.isEmpty()) {
+                    return "";
                 }
-                return;
+                return ud8.g().f((String) arrayList.get(0));
             default:
-                i42Var.c.l(i42Var.w, false);
-                return;
+                ArrayList arrayList2 = kx2Var.e;
+                if (arrayList2.isEmpty()) {
+                    return "";
+                }
+                return ud8.g().f((String) arrayList2.get(0));
         }
     }
 }

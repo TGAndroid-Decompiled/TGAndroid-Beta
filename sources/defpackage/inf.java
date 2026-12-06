@@ -1,17 +1,17 @@
 package defpackage;
-public final class inf extends rrf {
+public final class inf extends xrf {
     private static final inf zzb;
     private int zzd;
-    private String zze = "";
+    private egf zze;
 
     static {
-        inf infVar = new inf();
-        zzb = infVar;
-        rrf.e(inf.class, infVar);
+        ?? xrfVar = new xrf();
+        zzb = xrfVar;
+        xrf.e(inf.class, xrfVar);
     }
 
     @Override
-    public final Object h(int i, rrf rrfVar) {
+    public final Object h(int i, xrf xrfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -22,11 +22,11 @@ public final class inf extends rrf {
                         }
                         return zzb;
                     }
-                    return new qrf(zzb);
+                    return new wrf(zzb);
                 }
-                return new inf();
+                return new xrf();
             }
-            return new otf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
+            return new utf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဉ\u0000", new Object[]{"zzd", "zze"});
         }
         return (byte) 1;
     }

@@ -1,20 +1,34 @@
 package defpackage;
-public final class mgf extends rrf {
+public final class mgf extends xrf {
     private static final mgf zzb;
     private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
+    private String zze = "";
+    private String zzf = "";
 
     static {
-        ?? rrfVar = new rrf();
-        zzb = rrfVar;
-        rrf.e(mgf.class, rrfVar);
+        mgf mgfVar = new mgf();
+        zzb = mgfVar;
+        xrf.e(mgf.class, mgfVar);
+    }
+
+    public static jgf l() {
+        return (jgf) zzb.j();
+    }
+
+    public static void m(mgf mgfVar, String str) {
+        str.getClass();
+        mgfVar.zzd |= 1;
+        mgfVar.zze = str;
+    }
+
+    public static void n(mgf mgfVar, String str) {
+        str.getClass();
+        mgfVar.zzd |= 2;
+        mgfVar.zzf = str;
     }
 
     @Override
-    public final Object h(int i, rrf rrfVar) {
+    public final Object h(int i, xrf xrfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -25,11 +39,11 @@ public final class mgf extends rrf {
                         }
                         return zzb;
                     }
-                    return new qrf(zzb);
+                    return new wrf(zzb);
                 }
-                return new rrf();
+                return new mgf();
             }
-            return new otf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဋ\u0000\u0002ဋ\u0001\u0003᠌\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", gl2.s, "zzh"});
+            return new utf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
         return (byte) 1;
     }

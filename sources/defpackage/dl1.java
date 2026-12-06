@@ -1,47 +1,54 @@
 package defpackage;
-public final class dl1 extends cl1 {
+
+import java.util.Arrays;
+public final class dl1 {
     public final byte a;
-    public final char b;
+    public char[] b;
+    public int c;
 
-    public dl1(char c, byte b) {
-        this.a = b;
-        this.b = c;
-    }
-
-    @Override
-    public final boolean b(char c) {
-        switch (this.a) {
-            case 0:
-                if (c == this.b) {
-                    return true;
-                }
-                return false;
-            default:
-                if (c != this.b) {
-                    return true;
-                }
-                return false;
+    public final void a(int i, int i2) {
+        int i3 = i2 + i;
+        char[] cArr = this.b;
+        if (cArr.length <= i3) {
+            int i4 = i << 1;
+            if (i3 < i4) {
+                i3 = i4;
+            }
+            this.b = Arrays.copyOf(cArr, i3);
         }
     }
 
-    @Override
-    public final gl1 c() {
-        switch (this.a) {
-            case 0:
-                return new dl1(this.b, (byte) 1);
-            default:
-                return new dl1(this.b, (byte) 0);
+    public final void b() {
+        cl1 cl1Var = cl1.c;
+        char[] cArr = this.b;
+        cl1Var.getClass();
+        cArr.getClass();
+        synchronized (cl1Var) {
+            int i = cl1Var.b;
+            if (cArr.length + i < jt.a) {
+                cl1Var.b = i + cArr.length;
+                cl1Var.a.addLast(cArr);
+            }
         }
+    }
+
+    public final void c(String str) {
+        str.getClass();
+        int length = str.length();
+        if (length == 0) {
+            return;
+        }
+        a(this.c, length);
+        str.getChars(0, str.length(), this.b, this.c);
+        this.c += length;
     }
 
     public final String toString() {
-        byte b = this.a;
-        char c = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                return "CharMatcher.is('" + gl1.d(c) + "')";
+                return new String(this.b, 0, this.c);
             default:
-                return "CharMatcher.isNot('" + gl1.d(c) + "')";
+                return new String(this.b, 0, this.c);
         }
     }
 }

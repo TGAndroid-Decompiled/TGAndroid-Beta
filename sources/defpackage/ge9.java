@@ -1,63 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.util.AttributeSet;
-import android.view.ViewGroup;
-public class ge9 extends ViewGroup.MarginLayoutParams {
-    public ue9 a;
-    public final Rect b;
-    public boolean c;
-    public boolean d;
+import androidx.recyclerview.widget.RecyclerView;
+public final class ge9 implements Runnable {
+    public final byte a;
+    public final RecyclerView b;
 
-    public ge9(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
+    public ge9(RecyclerView recyclerView, byte b) {
+        this.a = b;
+        this.b = recyclerView;
     }
 
-    public final int a() {
-        ue9 ue9Var = this.a;
-        if (ue9Var == null) {
-            return -1;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        RecyclerView recyclerView = this.b;
+        switch (b) {
+            case 0:
+                if (recyclerView.J && !recyclerView.isLayoutRequested()) {
+                    if (!recyclerView.H) {
+                        recyclerView.requestLayout();
+                        return;
+                    } else if (recyclerView.M) {
+                        recyclerView.L = true;
+                        return;
+                    } else {
+                        recyclerView.q();
+                        return;
+                    }
+                }
+                return;
+            default:
+                ne9 ne9Var = recyclerView.d0;
+                if (ne9Var != null) {
+                    ne9Var.m();
+                }
+                recyclerView.B0 = false;
+                return;
         }
-        return ue9Var.b();
-    }
-
-    public final int b() {
-        ue9 ue9Var = this.a;
-        if (ue9Var == null) {
-            return -1;
-        }
-        return ue9Var.c();
-    }
-
-    public ge9(int i, int i2) {
-        super(i, i2);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
-    }
-
-    public ge9(ViewGroup.MarginLayoutParams marginLayoutParams) {
-        super(marginLayoutParams);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
-    }
-
-    public ge9(ViewGroup.LayoutParams layoutParams) {
-        super(layoutParams);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
-    }
-
-    public ge9(ge9 ge9Var) {
-        super((ViewGroup.LayoutParams) ge9Var);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
     }
 }

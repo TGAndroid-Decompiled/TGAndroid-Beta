@@ -1,30 +1,44 @@
 package defpackage;
 
 import android.app.Activity;
-import android.app.Fragment;
-import android.app.FragmentManager;
-import android.os.Build;
-import defpackage.gi9;
-public abstract class ei9 {
-    public static void a(Activity activity, f76 f76Var) {
-        f76Var.getClass();
-        if (activity instanceof p76) {
-            r76 m = ((p76) activity).m();
-            if (xq8.A(m)) {
-                m.e(f76Var);
-            }
-        }
+public final class ei9 implements Runnable {
+    public final byte a;
+    public final gw1 b;
+    public final Activity c;
+    public final nvb d;
+    public final k97 e;
+
+    public ei9(gw1 gw1Var, Activity activity, nvb nvbVar, k97 k97Var, byte b) {
+        this.a = b;
+        this.b = gw1Var;
+        this.c = activity;
+        this.d = nvbVar;
+        this.e = k97Var;
     }
 
-    public static void b(Activity activity) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            gi9.a.Companion.getClass();
-            fi9.a(activity);
-        }
-        FragmentManager fragmentManager = activity.getFragmentManager();
-        if (fragmentManager.findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag") == null) {
-            fragmentManager.beginTransaction().add(new Fragment(), "androidx.lifecycle.LifecycleDispatcher.report_fragment_tag").commit();
-            fragmentManager.executePendingTransactions();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        k97 k97Var = this.e;
+        nvb nvbVar = this.d;
+        Activity activity = this.c;
+        gw1 gw1Var = this.b;
+        switch (b) {
+            case 0:
+                h41.b0(gw1Var).c(ul.P2(fg6.M0(2131754480, null), -1, 2, new o9(activity, (byte) 3), nvbVar)).j();
+                gw1Var.ab(k97Var);
+                gw1Var.cb(k97Var);
+                return;
+            case 1:
+                h41.b0(gw1Var).c(ul.P2(fg6.M0(2131754480, null), -1, 2, new o9(activity, (byte) 2), nvbVar)).j();
+                gw1Var.ab(k97Var);
+                gw1Var.cb(k97Var);
+                return;
+            default:
+                h41.b0(gw1Var).c(ul.P2(fg6.M0(2131754480, null), -1, 2, new o9(activity, (byte) 4), nvbVar)).j();
+                gw1Var.ab(k97Var);
+                gw1Var.cb(k97Var);
+                return;
         }
     }
 }

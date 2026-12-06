@@ -1,113 +1,113 @@
 package defpackage;
 
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-public final class z15 {
-    public final RenderNode e;
-    public final RenderNode f;
-    public final RenderNode g;
-    public final RenderNode h;
-    public final RenderNode i;
-    public ColorMatrixColorFilter j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public byte o;
-    public byte p;
-    public float s;
-    public float t;
-    public int u;
-    public int v;
-    public int w;
-    public int x;
-    public final RectF a = new RectF();
-    public final Rect b = new Rect();
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
-    public int q = 1;
-    public final RectF r = new RectF();
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
+public abstract class z15 extends qy0 {
+    public static final int h1 = 0;
 
-    public z15(int i) {
-        wl1.p();
-        RenderNode renderNode = new RenderNode("cap-" + i);
-        this.e = renderNode;
-        renderNode.setUseCompositingLayer(true, null);
-        wl1.p();
-        RenderNode renderNode2 = new RenderNode("glass-" + i);
-        this.f = renderNode2;
-        renderNode2.setRenderEffect(vy.o());
-        wl1.p();
-        this.g = new RenderNode("glass-frosted-" + i);
-        wl1.p();
-        RenderNode renderNode3 = new RenderNode("filtered-" + i);
-        this.h = renderNode3;
-        renderNode3.setRenderEffect(RenderEffect.createColorFilterEffect(b25.v));
-        wl1.p();
-        this.i = new RenderNode("frosted-filtered-" + i);
-    }
-
-    public final RenderNode a(int i) {
-        int F = xq8.F(i);
-        if (F != 0) {
-            if (F != 1) {
-                if (F != 2) {
-                    if (F == 3) {
-                        return this.i;
-                    }
-                    zf6.i("Unknown source index: ".concat(tg4.B(i)));
-                    return null;
+    public z15(Activity activity, e eVar) {
+        super(activity, true);
+        int i;
+        int i2 = 0;
+        this.u0 = false;
+        this.t0 = false;
+        LinearLayout l = gu2.l(activity, 1);
+        this.N = l;
+        ?? imageView = new ImageView(activity);
+        imageView.setAutoRepeat(true);
+        imageView.f(2131624321, 120, 120, null);
+        imageView.d();
+        l.addView((View) imageView, n0f.t(160, 160, 49, 17, 30, 17, 0));
+        TextView textView = new TextView(activity);
+        er8.v(textView, 1, 24.0f);
+        er8.x(textView, svb.j5, null, null, 2131749318);
+        l.addView(textView, n0f.t(-2, -2, 49, 17, 18, 17, 0));
+        LinearLayout linearLayout = new LinearLayout(activity);
+        linearLayout.setOrientation(1);
+        l.addView(linearLayout, n0f.t(-2, -2, 1, 0, 12, 0, 0));
+        int i3 = 0;
+        while (true) {
+            if (i3 < 3) {
+                LinearLayout l2 = gu2.l(activity, i2);
+                if (fg6.a0) {
+                    i = 5;
+                } else {
+                    i = 3;
                 }
-                return this.g;
-            }
-            return this.f;
-        }
-        return this.e;
-    }
-
-    public final void b(int i, int i2, int i3) {
-        float max;
-        float f = 0.0f;
-        if (this.o != i) {
-            this.o = i;
-            float O = pl.O(7.0f);
-            if (O <= 0.0f) {
-                max = 0.0f;
+                linearLayout.addView(l2, n0f.t(-2, -2, i, 0, 8, 0, 0));
+                ImageView imageView2 = new ImageView(activity);
+                int i4 = svb.r5;
+                qwb.s(imageView2, i4, null, PorterDuff.Mode.MULTIPLY);
+                imageView2.setImageResource(2131231630);
+                TextView textView2 = new TextView(activity);
+                int i5 = i2;
+                textView2.setTextSize(1, 15.0f);
+                qwb.X(textView2, i4, null);
+                textView2.setGravity((fg6.a0 ? 5 : 3) | 16);
+                textView2.setMaxWidth(ul.M(260.0f));
+                if (i3 != 0) {
+                    if (i3 != 1) {
+                        if (i3 == 2) {
+                            textView2.setText(fg6.M0(2131749320, null));
+                        }
+                    } else {
+                        textView2.setText(fg6.M0(2131749321, null));
+                    }
+                } else {
+                    textView2.setText(fg6.M0(2131749322, null));
+                }
+                if (fg6.a0) {
+                    l2.addView(textView2, n0f.o(-2, -2));
+                    l2.addView(imageView2, n0f.k(8.0f, 7.0f, 0.0f, 0.0f, -2, -2));
+                } else {
+                    l2.addView(imageView2, n0f.k(0.0f, 8.0f, 8.0f, 0.0f, -2, -2));
+                    l2.addView(textView2, n0f.o(-2, -2));
+                }
+                i3++;
+                i2 = i5;
             } else {
-                max = Math.max(0.0f, ((((O * 0.57735f) + 0.5f) / i) - 0.5f) / 0.57735f);
+                int i6 = i2;
+                ?? frameLayout = new FrameLayout(activity);
+                View view = new View(activity);
+                frameLayout.a = view;
+                int i7 = svb.Di;
+                float[] fArr = new float[1];
+                fArr[i6] = 4.0f;
+                view.setBackground(jvb.f(i7, fArr));
+                frameLayout.addView(view, n0f.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+                TextView textView3 = new TextView(activity);
+                frameLayout.b = textView3;
+                textView3.setLines(1);
+                textView3.setSingleLine(true);
+                textView3.setGravity(1);
+                textView3.setEllipsize(TextUtils.TruncateAt.END);
+                textView3.setGravity(17);
+                xg4.w(textView3, svb.Hi, null, 1, 14.0f);
+                frameLayout.addView(textView3, n0f.e(-2, -2, 17));
+                frameLayout.setBackground(null);
+                frameLayout.setText(fg6.M0(2131749319, null));
+                view.setOnClickListener(new j05(this, activity, eVar, (byte) 2));
+                l.addView((View) frameLayout, n0f.t(-1, 50, 51, 0, 29, 0, 0));
+                TextView textView4 = new TextView(activity);
+                textView4.setTextSize(1, 14.0f);
+                er8.x(textView4, svb.n5, null, null, 2131749324);
+                textView4.setGravity(17);
+                l.addView(textView4, n0f.t(-2, 48, 49, 17, 0, 17, 16));
+                textView4.setOnClickListener(new qj3(this, (byte) 26));
+                return;
             }
-            this.s = max;
-            this.e.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
         }
-        if (this.p != i2) {
-            this.p = i2;
-            float O2 = pl.O(36.0f);
-            if (O2 > 0.0f) {
-                f = Math.max(0.0f, ((((O2 * 0.57735f) + 0.5f) / i2) - 0.5f) / 0.57735f);
-            }
-            this.t = f;
-            RenderNode renderNode = this.g;
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            renderNode.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
-            RenderNode renderNode2 = this.i;
-            float f2 = this.t;
-            renderNode2.setRenderEffect(RenderEffect.createBlurEffect(f2, f2, tileMode));
-        }
-        this.q = i3;
     }
 
-    public final void c(ColorMatrixColorFilter colorMatrixColorFilter) {
-        if (this.j != colorMatrixColorFilter) {
-            this.j = colorMatrixColorFilter;
-            RenderNode renderNode = this.h;
-            if (colorMatrixColorFilter == null) {
-                colorMatrixColorFilter = b25.v;
-            }
-            renderNode.setRenderEffect(RenderEffect.createColorFilterEffect(colorMatrixColorFilter));
-        }
+    public abstract void z0();
+
+    public void y0() {
     }
 }

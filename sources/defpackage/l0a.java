@@ -1,6 +1,23 @@
 package defpackage;
+public abstract class l0a {
+    public boolean a;
+    public boolean b;
+    public long c = 104857600;
 
-import android.os.Bundle;
-public interface l0a {
-    Bundle c();
+    public final boolean a() {
+        if (!this.a && !this.b) {
+            return false;
+        }
+        return true;
+    }
+
+    public void b() {
+        if (a()) {
+            this.b = false;
+            this.a = false;
+            return;
+        }
+        this.a = true;
+        this.b = true;
+    }
 }

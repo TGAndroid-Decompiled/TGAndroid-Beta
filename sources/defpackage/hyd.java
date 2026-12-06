@@ -1,13 +1,17 @@
 package defpackage;
-public abstract class hyd {
-    public static void a(int i, int i2, int i3) {
-        if (i >= 0 && i2 <= i3) {
-            if (i <= i2) {
-                return;
-            }
-            zf6.i(a10.h(i, i2, "fromIndex: ", " > toIndex: "));
-            return;
+public final class hyd implements nx7 {
+    public static final hyd a = new Object();
+
+    static {
+        pvb.y(pvb.o(nld.class, new gkd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
         }
-        zf6.g(i3, zt2.o("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
+        throw new ClassCastException();
     }
 }

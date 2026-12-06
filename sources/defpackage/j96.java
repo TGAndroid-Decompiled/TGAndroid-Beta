@@ -1,68 +1,68 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class j96 implements Iterator {
-    public final CharSequence a;
-    public byte b;
+import android.view.View;
+import java.util.List;
+public final class j96 {
+    public boolean a;
+    public int b;
     public int c;
     public int d;
     public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public List k;
+    public boolean l;
 
-    public j96(CharSequence charSequence) {
-        this.a = charSequence;
+    public final void a(View view) {
+        int b;
+        int size = this.k.size();
+        View view2 = null;
+        int i = Integer.MAX_VALUE;
+        for (int i2 = 0; i2 < size; i2++) {
+            View view3 = ((ef9) this.k.get(i2)).a;
+            qe9 qe9Var = (qe9) view3.getLayoutParams();
+            if (view3 != view && !qe9Var.a.j() && (b = (qe9Var.b() - this.d) * this.e) >= 0 && b < i) {
+                view2 = view3;
+                if (b == 0) {
+                    break;
+                }
+                i = b;
+            }
+        }
+        if (view2 == null) {
+            this.d = -1;
+        } else {
+            this.d = ((qe9) view2.getLayoutParams()).b();
+        }
     }
 
-    @Override
-    public final boolean hasNext() {
-        int i;
-        byte b = this.b;
-        if (b != 0) {
-            if (b != 1) {
-                return false;
-            }
+    public final boolean b(bf9 bf9Var) {
+        int i = this.d;
+        if (i >= 0 && i < bf9Var.b()) {
             return true;
         }
-        int i2 = 2;
-        if (this.e < 0) {
-            this.b = (byte) 2;
-            return false;
-        }
-        CharSequence charSequence = this.a;
-        int length = charSequence.length();
-        int length2 = charSequence.length();
-        for (int i3 = this.c; i3 < length2; i3++) {
-            char charAt = charSequence.charAt(i3);
-            if (charAt == '\n' || charAt == '\r') {
-                i2 = (charAt == '\r' && (i = i3 + 1) < charSequence.length() && charSequence.charAt(i) == '\n') ? 1 : 1;
-                length = i3;
-                this.b = (byte) 1;
-                this.e = i2;
-                this.d = length;
-                return true;
+        return false;
+    }
+
+    public final View c(ij2 ij2Var) {
+        List list = this.k;
+        if (list != null) {
+            int size = list.size();
+            for (int i = 0; i < size; i++) {
+                View view = ((ef9) this.k.get(i)).a;
+                qe9 qe9Var = (qe9) view.getLayoutParams();
+                if (!qe9Var.a.j() && this.d == qe9Var.b()) {
+                    a(view);
+                    return view;
+                }
             }
+            return null;
         }
-        i2 = -1;
-        this.b = (byte) 1;
-        this.e = i2;
-        this.d = length;
-        return true;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            this.b = (byte) 0;
-            int i = this.d;
-            int i2 = this.c;
-            this.c = this.e + i;
-            return this.a.subSequence(i2, i).toString();
-        }
-        ea5.o();
-        return null;
-    }
-
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+        View view2 = ij2Var.k(this.d, Long.MAX_VALUE).a;
+        this.d += this.e;
+        return view2;
     }
 }

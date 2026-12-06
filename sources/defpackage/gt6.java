@@ -1,22 +1,64 @@
 package defpackage;
 
-import android.content.Context;
-import android.media.session.MediaController;
-import java.util.ArrayList;
 import java.util.HashMap;
-public class gt6 {
-    public final MediaController a;
-    public final Object b = new Object();
-    public final ArrayList c = new ArrayList();
-    public final HashMap d = new HashMap();
-    public final x17 e;
+import org.telegram.tgnet.TLRPC;
+public final class gt6 extends vs6 {
+    public String B;
+    public String C;
+    public String D;
+    public int E;
+    public int F;
+    public int G;
+    public boolean H;
+    public CharSequence I;
+    public TLRPC.Document J;
+    public TLRPC.Photo K;
+    public TLRPC.PhotoSize L;
+    public TLRPC.PhotoSize M;
+    public TLRPC.BotInlineResult N;
+    public HashMap O;
 
-    public gt6(Context context, x17 x17Var) {
-        this.e = x17Var;
-        MediaController mediaController = new MediaController(context, x17Var.b);
-        this.a = mediaController;
-        if (x17Var.a() == null) {
-            mediaController.sendCommand("android.support.v4.media.session.command.GET_EXTRA_BINDER", null, new n33(this));
+    @Override
+    public final String a() {
+        if (this.L != null) {
+            df4.H(uic.t0);
+            return df4.L(this.L, null, true, true).getAbsolutePath();
+        } else if (this.J != null) {
+            df4.H(uic.t0);
+            return df4.L(this.J, null, true, true).getAbsolutePath();
+        } else {
+            return rr5.w(this.C).getAbsolutePath();
+        }
+    }
+
+    public final gt6 clone() {
+        ?? obj = new Object();
+        obj.B = this.B;
+        obj.C = this.C;
+        obj.D = this.D;
+        obj.E = this.E;
+        obj.F = this.F;
+        obj.G = this.G;
+        obj.H = this.H;
+        obj.I = this.I;
+        obj.J = this.J;
+        obj.K = this.K;
+        obj.L = this.L;
+        obj.M = this.M;
+        obj.N = this.N;
+        obj.O = this.O;
+        return obj;
+    }
+
+    public final String g() {
+        if (this.L != null) {
+            df4.H(uic.t0);
+            return df4.L(this.L, null, true, true).getAbsolutePath();
+        } else if (this.J != null) {
+            df4.H(uic.t0);
+            return df4.L(this.J, null, true, true).getAbsolutePath();
+        } else {
+            return this.C;
         }
     }
 }

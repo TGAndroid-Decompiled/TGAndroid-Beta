@@ -1,290 +1,84 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.IntentFilter;
-import android.content.pm.PackageManager;
-import android.hardware.SensorManager;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.SystemClock;
-import android.text.method.LinkMovementMethod;
-import android.widget.Button;
-import android.widget.LinearLayout;
-import android.widget.ListAdapter;
-import android.widget.ListView;
-import android.widget.ProgressBar;
-import android.widget.RelativeLayout;
-import android.widget.TextView;
+import android.media.MediaRoute2Info;
+import android.media.MediaRouter2;
+import android.media.MediaRouter2$TransferCallback;
+import android.text.TextUtils;
+import android.util.Log;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-public final class xy6 extends qp {
-    public TextView E;
-    public LinearLayout F;
-    public Button G;
-    public ProgressBar H;
-    public ListView I;
-    public vy6 J;
-    public final ik K;
-    public boolean L;
-    public long M;
-    public final d1 N;
-    public final t07 f;
-    public final uy6 h;
-    public l07 n;
-    public ArrayList r;
-    public TextView s;
-    public TextView w;
-    public RelativeLayout x;
-    public TextView y;
+public final class xy6 extends MediaRouter2$TransferCallback {
+    public final yy6 a;
 
-    public xy6(android.content.Context r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xy6.<init>(android.content.Context):void");
+    public xy6(yy6 yy6Var) {
+        this.a = yy6Var;
     }
 
-    @Override
-    public final void dismiss() {
-        try {
-            getContext().unregisterReceiver(this.K);
-        } catch (IllegalArgumentException unused) {
-        }
-        super.dismiss();
-    }
-
-    public final void e(List list) {
-        this.M = SystemClock.uptimeMillis();
-        this.r.clear();
-        this.r.addAll(list);
-        this.J.notifyDataSetChanged();
-        d1 d1Var = this.N;
-        d1Var.removeMessages(3);
-        d1Var.removeMessages(2);
-        if (list.isEmpty()) {
-            i(0);
-            d1Var.sendMessageDelayed(d1Var.obtainMessage(2), 5000L);
-            return;
-        }
-        i(1);
-    }
-
-    public final void f() {
-        if (this.L) {
-            this.f.getClass();
-            t07.b();
-            ArrayList arrayList = new ArrayList(t07.c().j);
-            int size = arrayList.size();
-            while (true) {
-                int i = size - 1;
-                if (size <= 0) {
-                    break;
-                }
-                r07 r07Var = (r07) arrayList.get(i);
-                if (r07Var.d() || !r07Var.g || !r07Var.h(this.n)) {
-                    arrayList.remove(i);
-                }
-                size = i;
-            }
-            Collections.sort(arrayList, wy6.b);
-            if (SystemClock.uptimeMillis() - this.M >= 300) {
-                e(arrayList);
-                return;
-            }
-            d1 d1Var = this.N;
-            d1Var.removeMessages(1);
-            d1Var.sendMessageAtTime(d1Var.obtainMessage(1, arrayList), this.M + 300);
-        }
-    }
-
-    public final void h(l07 l07Var) {
-        if (l07Var != null) {
-            if (!this.n.equals(l07Var)) {
-                this.n = l07Var;
-                if (this.L) {
-                    t07 t07Var = this.f;
-                    uy6 uy6Var = this.h;
-                    t07Var.h(uy6Var);
-                    t07Var.a(l07Var, uy6Var, 1);
-                }
-                f();
-                return;
-            }
-            return;
-        }
-        zf6.i("selector must not be null");
-    }
-
-    public final void i(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        return;
-                    }
-                    setTitle(2131689649);
-                    this.I.setVisibility(8);
-                    this.w.setVisibility(8);
-                    this.H.setVisibility(8);
-                    this.F.setVisibility(0);
-                    this.G.setVisibility(0);
-                    this.E.setVisibility(0);
-                    this.x.setVisibility(0);
+    public final void onStop(MediaRouter2.RoutingController routingController) {
+        yy6 yy6Var = this.a;
+        o07 o07Var = (o07) yy6Var.w.remove(routingController);
+        if (o07Var != null) {
+            z35 z35Var = (z35) yy6Var.s.b;
+            if (o07Var == z35Var.e) {
+                x07 c = z35Var.c();
+                if (z35Var.e() != c) {
+                    z35Var.j(c, 2);
                     return;
                 }
-                setTitle(2131689641);
-                this.I.setVisibility(8);
-                this.w.setVisibility(8);
-                this.H.setVisibility(0);
-                this.F.setVisibility(8);
-                this.G.setVisibility(8);
-                this.E.setVisibility(4);
-                this.x.setVisibility(0);
                 return;
             }
-            setTitle(2131689641);
-            this.I.setVisibility(0);
-            this.w.setVisibility(8);
-            this.H.setVisibility(8);
-            this.F.setVisibility(8);
-            this.G.setVisibility(8);
-            this.E.setVisibility(8);
-            this.x.setVisibility(8);
+            int i = z35.F;
             return;
         }
-        setTitle(2131689641);
-        this.I.setVisibility(8);
-        this.w.setVisibility(0);
-        this.H.setVisibility(0);
-        this.F.setVisibility(8);
-        this.G.setVisibility(8);
-        this.E.setVisibility(8);
-        this.x.setVisibility(8);
+        Log.w("MR2Provider", "onStop: No matching routeController found. routingController=" + routingController);
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.L = true;
-        this.f.a(this.n, this.h, 1);
-        f();
-        d1 d1Var = this.N;
-        d1Var.removeMessages(2);
-        d1Var.removeMessages(3);
-        d1Var.removeMessages(1);
-        d1Var.sendMessageDelayed(d1Var.obtainMessage(2), 5000L);
-    }
-
-    @Override
-    public final void onCreate(Bundle bundle) {
-        String string;
-        boolean z;
-        super.onCreate(bundle);
-        setContentView(2131492928);
-        this.r = new ArrayList();
-        this.J = new vy6(getContext(), this.r);
-        this.s = (TextView) findViewById(2131296548);
-        this.w = (TextView) findViewById(2131296547);
-        this.x = (RelativeLayout) findViewById(2131296551);
-        this.y = (TextView) findViewById(2131296552);
-        this.E = (TextView) findViewById(2131296549);
-        this.F = (LinearLayout) findViewById(2131296541);
-        this.G = (Button) findViewById(2131296540);
-        this.H = (ProgressBar) findViewById(2131296546);
-        Context context = getContext();
-        Boolean bool = wqe.a;
-        boolean z2 = false;
-        if (bool == null) {
-            if (!wqe.c(context)) {
-                PackageManager packageManager = context.getPackageManager();
-                Boolean bool2 = wqe.e;
-                if (bool2 == null) {
-                    bool2 = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
-                    wqe.e = bool2;
-                }
-                if (!bool2.booleanValue() && !wqe.a(context) && !wqe.d(context)) {
-                    z = true;
-                    bool = Boolean.valueOf(z);
-                    wqe.a = bool;
-                }
+    public final void onTransfer(MediaRouter2.RoutingController routingController, MediaRouter2.RoutingController routingController2) {
+        x07 x07Var;
+        yy6 yy6Var = this.a;
+        yy6Var.w.remove(routingController);
+        if (routingController2 == yy6Var.r.getSystemController()) {
+            z35 z35Var = (z35) yy6Var.s.b;
+            x07 c = z35Var.c();
+            if (z35Var.e() != c) {
+                z35Var.j(c, 3);
+                return;
             }
-            z = false;
-            bool = Boolean.valueOf(z);
-            wqe.a = bool;
+            return;
         }
-        if (!bool.booleanValue()) {
-            Boolean bool3 = wqe.c;
-            if (bool3 == null) {
-                SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
-                if (Build.VERSION.SDK_INT >= 30 && sensorManager != null && sensorManager.getDefaultSensor(36) != null) {
-                    z2 = true;
+        List<MediaRoute2Info> selectedRoutes = routingController2.getSelectedRoutes();
+        if (selectedRoutes.isEmpty()) {
+            Log.w("MR2Provider", "Selected routes are empty. This shouldn't happen.");
+            return;
+        }
+        int i = 0;
+        String id = eg6.f(selectedRoutes.get(0)).getId();
+        yy6Var.w.put(routingController2, new uy6(yy6Var, routingController2, id));
+        z35 z35Var2 = (z35) yy6Var.s.b;
+        ArrayList arrayList = z35Var2.j;
+        int size = arrayList.size();
+        while (true) {
+            if (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                x07Var = (x07) obj;
+                if (x07Var.c() == z35Var2.r && TextUtils.equals(id, x07Var.b)) {
+                    break;
                 }
-                bool3 = Boolean.valueOf(z2);
-                wqe.c = bool3;
-            }
-            if (!bool3.booleanValue()) {
-                if (!wqe.c(context) && !wqe.b(context.getResources())) {
-                    if (wqe.d(context)) {
-                        string = context.getString(2131689646);
-                    } else {
-                        PackageManager packageManager2 = context.getPackageManager();
-                        Boolean bool4 = wqe.e;
-                        if (bool4 == null) {
-                            bool4 = Boolean.valueOf(packageManager2.hasSystemFeature("android.hardware.type.watch"));
-                            wqe.e = bool4;
-                        }
-                        if (bool4.booleanValue()) {
-                            string = context.getString(2131689648);
-                        } else if (wqe.a(context)) {
-                            string = context.getString(2131689643);
-                        } else {
-                            string = context.getString(2131689647);
-                        }
-                    }
-                } else {
-                    string = context.getString(2131689645);
-                }
-                this.y.setText(string);
-                this.E.setMovementMethod(LinkMovementMethod.getInstance());
-                this.G.setOnClickListener(new ve5(this, (byte) 26));
-                ListView listView = (ListView) findViewById(2131296539);
-                this.I = listView;
-                listView.setAdapter((ListAdapter) this.J);
-                this.I.setOnItemClickListener(this.J);
-                this.I.setEmptyView(findViewById(16908292));
-                getWindow().setLayout(y1f.a(getContext()), -2);
-                getContext().registerReceiver(this.K, new IntentFilter("android.intent.action.SCREEN_OFF"));
+            } else {
+                x07Var = null;
+                break;
             }
         }
-        string = context.getString(2131689644);
-        this.y.setText(string);
-        this.E.setMovementMethod(LinkMovementMethod.getInstance());
-        this.G.setOnClickListener(new ve5(this, (byte) 26));
-        ListView listView2 = (ListView) findViewById(2131296539);
-        this.I = listView2;
-        listView2.setAdapter((ListAdapter) this.J);
-        this.I.setOnItemClickListener(this.J);
-        this.I.setEmptyView(findViewById(16908292));
-        getWindow().setLayout(y1f.a(getContext()), -2);
-        getContext().registerReceiver(this.K, new IntentFilter("android.intent.action.SCREEN_OFF"));
+        if (x07Var == null) {
+            Log.w("GlobalMediaRouter", "onSelectRoute: The target RouteInfo is not found for descriptorId=" + id);
+        } else {
+            z35Var2.j(x07Var, 3);
+        }
+        yy6Var.r(routingController2);
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        this.L = false;
-        this.f.h(this.h);
-        d1 d1Var = this.N;
-        d1Var.removeMessages(1);
-        d1Var.removeMessages(2);
-        d1Var.removeMessages(3);
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public final void setTitle(CharSequence charSequence) {
-        this.s.setText(charSequence);
-    }
-
-    @Override
-    public final void setTitle(int i) {
-        this.s.setText(i);
+    public final void onTransferFailure(MediaRoute2Info mediaRoute2Info) {
+        Log.w("MR2Provider", "Transfer failed. requestedRoute=" + mediaRoute2Info);
     }
 }

@@ -1,44 +1,21 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class tu0 implements TextWatcher {
-    public boolean a;
-    public final EditTextBoldCursor b;
-    public final int c;
-    public final q08 d;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class tu0 extends FrameLayout {
+    public TextView a;
 
-    public tu0(EditTextBoldCursor editTextBoldCursor, int i, q08 q08Var) {
-        this.b = editTextBoldCursor;
-        this.c = i;
-        this.d = q08Var;
+    public TextView getTextView() {
+        return this.a;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        CharSequence text = editTextBoldCursor.getText();
-        if (!this.a) {
-            int length = text.length();
-            int i = this.c;
-            if (length > i) {
-                this.a = true;
-                text = text.subSequence(0, i);
-                editTextBoldCursor.setText(text);
-                editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                this.a = false;
-            }
-        }
-        this.d.c(editTextBoldCursor.isFocused(), !TextUtils.isEmpty(text));
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(36.0f), 1073741824));
     }
 
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public void setText(String str) {
+        this.a.setText(str);
     }
 }

@@ -1,47 +1,26 @@
 package defpackage;
 
-import java.util.HashMap;
-public final class wld implements q54 {
-    public final byte a;
-    public final HashMap b;
-    public final HashMap c;
-
-    public wld(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                return;
-            case 2:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                return;
-            default:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                return;
+import android.content.Context;
+public final class wld implements os2, cv3 {
+    @Override
+    public final ud0 a(Context context, String str, bv3 bv3Var) {
+        ud0 ud0Var = new ud0();
+        int a = bv3Var.a(context, str, true);
+        ud0Var.b = a;
+        if (a != 0) {
+            ud0Var.c = 1;
+            return ud0Var;
         }
+        int b = bv3Var.b(context, str);
+        ud0Var.a = b;
+        if (b != 0) {
+            ud0Var.c = -1;
+        }
+        return ud0Var;
     }
 
     @Override
-    public final q54 a(Class cls, gx7 gx7Var) {
-        byte b = this.a;
-        HashMap hashMap = this.c;
-        HashMap hashMap2 = this.b;
-        switch (b) {
-            case 0:
-                hashMap2.put(cls, gx7Var);
-                hashMap.remove(cls);
-                return this;
-            case 1:
-                hashMap2.put(cls, gx7Var);
-                hashMap.remove(cls);
-                return this;
-            default:
-                hashMap2.put(cls, gx7Var);
-                hashMap.remove(cls);
-                return this;
-        }
+    public final Object d0(vn2 vn2Var) {
+        return new v74(vn2Var.e(il7.class));
     }
 }

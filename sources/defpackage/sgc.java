@@ -1,38 +1,80 @@
 package defpackage;
 
-import android.text.Selection;
-import android.text.Spannable;
-import android.text.method.LinkMovementMethod;
-import android.text.style.CharacterStyle;
-import android.view.MotionEvent;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.widget.TextView;
-import org.telegram.ui.Components.UndoView;
-public final class sgc extends LinkMovementMethod {
-    public final UndoView a;
+public final class sgc extends TextView {
+    public boolean a;
+    public final zm b;
+    public xj2 c;
 
-    public sgc(UndoView undoView) {
-        this.a = undoView;
+    public sgc(Activity activity) {
+        super(activity);
+        this.b = new zm(this, 0L, 350L, n63.h);
+    }
+
+    public final void a(boolean z, boolean z2) {
+        this.a = z;
+        boolean z3 = true;
+        if (!z2) {
+            this.b.f(z, true);
+        }
+        if (!isPressed() && !z) {
+            z3 = false;
+        }
+        super.setPressed(z3);
+        invalidate();
     }
 
     @Override
-    public final boolean onTouchEvent(TextView textView, Spannable spannable, MotionEvent motionEvent) {
-        CharacterStyle[] characterStyleArr;
-        try {
-            if (motionEvent.getAction() == 0 && ((characterStyleArr = (CharacterStyle[]) spannable.getSpans(textView.getSelectionStart(), textView.getSelectionEnd(), CharacterStyle.class)) == null || characterStyleArr.length == 0)) {
-                return false;
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.b.d(this.a);
+        if (d > 0.0f) {
+            if (d < 1.0f) {
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
+                float f = 1.0f - (0.2f * d);
+                canvas2.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
+                canvas2.translate(0.0f, ul.M(-12.0f) * d);
+                super.onDraw(canvas2);
+                canvas2.restore();
+            } else {
+                canvas2 = canvas;
             }
-            if (motionEvent.getAction() == 1) {
-                CharacterStyle[] characterStyleArr2 = (CharacterStyle[]) spannable.getSpans(textView.getSelectionStart(), textView.getSelectionEnd(), CharacterStyle.class);
-                if (characterStyleArr2 != null && characterStyleArr2.length > 0) {
-                    this.a.b(characterStyleArr2[0]);
-                }
-                Selection.removeSelection(spannable);
-                return true;
+            if (this.c == null) {
+                xj2 xj2Var = new xj2(ul.M(16.0f), ul.M(2.0f), getCurrentTextColor());
+                this.c = xj2Var;
+                xj2Var.setCallback(this);
             }
-            return super.onTouchEvent(textView, spannable, motionEvent);
-        } catch (Exception e) {
-            ef4.g(e, true);
+            this.c.b(getCurrentTextColor());
+            float f2 = 1.0f - d;
+            this.c.setBounds(getWidth() / 2, (getHeight() / 2) + ((int) (ul.M(12.0f) * f2)), getWidth() / 2, (getHeight() / 2) + ((int) (f2 * ul.M(12.0f))));
+            this.c.setAlpha((int) (d * 255.0f));
+            this.c.draw(canvas2);
+            invalidate();
+            return;
+        }
+        super.onDraw(canvas);
+    }
+
+    @Override
+    public final void setPressed(boolean z) {
+        boolean z2;
+        if (!z && !this.a) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        super.setPressed(z2);
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (this.c != drawable && !super.verifyDrawable(drawable)) {
             return false;
         }
+        return true;
     }
 }

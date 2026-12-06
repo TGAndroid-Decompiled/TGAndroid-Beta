@@ -1,11 +1,13 @@
 package defpackage;
 
-import android.graphics.Bitmap;
+import android.graphics.Matrix;
+import android.graphics.RectF;
 public final class s3d {
-    public Bitmap a;
-    public Bitmap b;
-    public int c;
-    public int d;
-    public int e;
-    public boolean f;
+    public final RectF a;
+    public final Matrix b;
+
+    public s3d(RectF rectF, Matrix matrix) {
+        this.a = rectF;
+        this.b = matrix;
+    }
 }

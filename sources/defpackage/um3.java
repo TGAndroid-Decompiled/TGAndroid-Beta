@@ -2,80 +2,40 @@ package defpackage;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
 public final class um3 extends AnimatorListenerAdapter {
-    public final byte a = 1;
-    public final ue9 b;
-    public final View c;
-    public final ViewPropertyAnimator d;
-    public final qj3 e;
+    public final byte a;
+    public final vm3 b;
 
-    public um3(qj3 qj3Var, ue9 ue9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
-        this.e = qj3Var;
-        this.b = ue9Var;
-        this.d = viewPropertyAnimator;
-        this.c = view;
-    }
-
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 1:
-                this.c.setAlpha(1.0f);
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
-        }
+    public um3(vm3 vm3Var, byte b) {
+        this.a = b;
+        this.b = vm3Var;
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        ue9 ue9Var = this.b;
-        qj3 qj3Var = this.e;
-        ViewPropertyAnimator viewPropertyAnimator = this.d;
+        vm3 vm3Var = this.b;
         switch (b) {
             case 0:
-                viewPropertyAnimator.setListener(null);
-                this.c.setAlpha(1.0f);
-                qj3Var.d(ue9Var);
-                qj3Var.x.remove(ue9Var);
-                qj3Var.A();
+                Runnable runnable = vm3Var.b;
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (animator == vm3Var.e) {
+                    vm3Var.e = null;
+                    return;
+                }
                 return;
             default:
-                viewPropertyAnimator.setListener(null);
-                qj3Var.u(ue9Var);
-                qj3Var.v.remove(ue9Var);
-                qj3Var.A();
-                View view = ue9Var.a;
-                if (view instanceof mh3) {
-                    ((mh3) view).setMoving(false);
+                Runnable runnable2 = vm3Var.b;
+                if (runnable2 != null) {
+                    runnable2.run();
+                }
+                if (animator == vm3Var.e) {
+                    vm3Var.e = null;
                     return;
                 }
                 return;
         }
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                this.e.y();
-                return;
-            default:
-                return;
-        }
-    }
-
-    public um3(qj3 qj3Var, ue9 ue9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
-        this.e = qj3Var;
-        this.b = ue9Var;
-        this.c = view;
-        this.d = viewPropertyAnimator;
-    }
-
-    private final void a(Animator animator) {
     }
 }

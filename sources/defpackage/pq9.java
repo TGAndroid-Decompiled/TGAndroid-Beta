@@ -1,12 +1,15 @@
 package defpackage;
+public final class pq9 implements Runnable {
+    public final byte a;
+    public final rq9 b;
 
-import org.telegram.tgnet.tl.TL_iv;
-public final class pq9 {
-    public final TL_iv.RichText a;
-    public final int b;
+    public pq9(rq9 rq9Var, byte b) {
+        this.a = b;
+        this.b = rq9Var;
+    }
 
-    public pq9(TL_iv.RichText richText, int i) {
-        this.a = richText;
-        this.b = i;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pq9.run():void");
     }
 }

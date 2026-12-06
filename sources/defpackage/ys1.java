@@ -1,16 +1,16 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-public final class ys1 extends yx3 {
-    public final bw1 O;
+import android.content.Context;
+public final class ys1 extends uhc {
+    public final gw1 d0;
 
-    public ys1(bw1 bw1Var, bw1 bw1Var2, FrameLayout frameLayout, wr1 wr1Var, int i, long j, long j2) {
-        super(bw1Var2, frameLayout, wr1Var, i, j, j2);
-        this.O = bw1Var;
+    public ys1(gw1 gw1Var, Context context) {
+        super(context);
+        this.d0 = gw1Var;
     }
 
     @Override
-    public final void h() {
-        this.O.dd();
+    public final nvb getResourceProvider() {
+        return this.d0.Da;
     }
 }

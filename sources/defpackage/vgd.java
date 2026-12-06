@@ -1,37 +1,62 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class vgd implements ko {
-    public static final vgd c;
-    public final boolean a;
-    public final String b;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+public final class vgd extends c45 {
+    public final Bundle F;
 
-    static {
-        dkb dkbVar = new dkb((byte) 12, false);
-        dkbVar.b = Boolean.FALSE;
-        c = new vgd(dkbVar);
+    public vgd(ng4 ng4Var, j45 j45Var, k45 k45Var, Context context, Looper looper) {
+        super(212, ng4Var, j45Var, k45Var, context, looper);
+        this.F = new Bundle();
     }
 
-    public vgd(dkb dkbVar) {
-        this.a = ((Boolean) dkbVar.b).booleanValue();
-        this.b = (String) dkbVar.c;
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.identity.internal.ISignInService");
+        if (queryLocalInterface instanceof phd) {
+            return (phd) queryLocalInterface;
+        }
+        return new hcd(iBinder, "com.google.android.gms.auth.api.identity.internal.ISignInService", (byte) 2);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof vgd)) {
-            return false;
-        }
-        vgd vgdVar = (vgd) obj;
-        if (k3f.a(null, null) && this.a == vgdVar.a && k3f.a(this.b, vgdVar.b)) {
-            return true;
-        }
-        return false;
+    @Override
+    public final eb4[] f() {
+        return jrd.b;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, Boolean.valueOf(this.a), this.b});
+    @Override
+    public final Bundle h() {
+        return this.F;
+    }
+
+    @Override
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.auth.api.identity.internal.ISignInService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.auth.api.identity.service.signin.START";
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

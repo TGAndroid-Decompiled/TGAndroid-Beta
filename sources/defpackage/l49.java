@@ -1,44 +1,27 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.UUID;
-public final class l49 {
-    public final short a;
-    public final byte[] b;
-    public final Object c;
-    public final Object d;
+import android.content.ClipboardManager;
+import org.telegram.ui.ActionBar.e;
+public final class l49 implements ClipboardManager.OnPrimaryClipChangedListener {
+    public final byte a;
+    public final e b;
 
-    public l49(int i, String str, int i2, ArrayList arrayList, byte[] bArr) {
-        List unmodifiableList;
-        this.c = str;
-        this.a = i2;
-        if (arrayList == null) {
-            unmodifiableList = Collections.EMPTY_LIST;
-        } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(arrayList);
-        }
-        this.d = unmodifiableList;
-        this.b = bArr;
+    public l49(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
     }
 
-    public final int a() {
-        short s = this.a;
-        if (s != 2) {
-            if (s != 3) {
-                return 0;
-            }
-            return 512;
+    @Override
+    public final void onPrimaryClipChanged() {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                ((q49) eVar).c0();
+                return;
+            default:
+                ((m2d) eVar).k0(true);
+                return;
         }
-        return 2048;
-    }
-
-    public l49(UUID uuid, int i, byte[] bArr, UUID[] uuidArr) {
-        this.c = uuid;
-        this.a = i;
-        this.b = bArr;
-        this.d = uuidArr;
     }
 }

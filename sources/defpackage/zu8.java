@@ -1,44 +1,39 @@
 package defpackage;
-public final class zu8 {
-    public static final yu8 Companion = new Object();
-    public final int a;
-    public final String b;
 
-    public zu8(int i, int i2, String str) {
-        if (3 == (i & 3)) {
-            this.a = i2;
-            this.b = str;
-            return;
-        }
-        l4f.a(i, 3, xu8.a.d());
-        throw null;
+import android.animation.ValueAnimator;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+public final class zu8 extends GestureDetector.SimpleOnGestureListener {
+    public boolean a;
+    public boolean b;
+    public final gsc c;
+
+    public zu8(gsc gscVar) {
+        this.c = gscVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof zu8)) {
-            return false;
-        }
-        zu8 zu8Var = (zu8) obj;
-        if (this.a == zu8Var.a && yv5.a(this.b, zu8Var.b)) {
-            return true;
-        }
-        return false;
+    @Override
+    public final boolean onDown(MotionEvent motionEvent) {
+        this.a = true;
+        return super.onDown(motionEvent);
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a * 31);
-    }
-
-    public final String toString() {
-        return "ProcessData(pid=" + this.a + ", uuid=" + this.b + ')';
-    }
-
-    public zu8(int i, String str) {
-        str.getClass();
-        this.a = i;
-        this.b = str;
+    @Override
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        float x = motionEvent.getX() - motionEvent2.getX();
+        float y = motionEvent.getY() - motionEvent2.getY();
+        if (Math.abs(x) > ul.b1(true, 0.4f) && Math.abs(x) / 3.0f > y && this.a && !this.b) {
+            this.a = false;
+            au auVar = new au(this, x, (byte) 3);
+            gsc gscVar = this.c;
+            ValueAnimator valueAnimator = gscVar.V;
+            if (valueAnimator != null) {
+                this.b = true;
+                ul.f3(auVar, (valueAnimator.getDuration() - gscVar.V.getCurrentPlayTime()) + 50);
+            } else {
+                auVar.run();
+            }
+        }
+        return super.onScroll(motionEvent, motionEvent2, f, f2);
     }
 }

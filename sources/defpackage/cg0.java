@@ -1,121 +1,52 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-public abstract class cg0 implements n30 {
-    public j30 b;
-    public j30 c;
-    public j30 d;
-    public j30 e;
-    public ByteBuffer f;
-    public ByteBuffer g;
-    public boolean h;
-
-    public cg0() {
-        ByteBuffer byteBuffer = n30.a;
-        this.f = byteBuffer;
-        this.g = byteBuffer;
-        j30 j30Var = j30.e;
-        this.d = j30Var;
-        this.e = j30Var;
-        this.b = j30Var;
-        this.c = j30Var;
-    }
-
-    @Override
-    public boolean a() {
-        if (this.h && this.g == n30.a) {
-            return true;
-        }
-        return false;
-    }
+import android.graphics.Point;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class cg0 extends c4 {
+    public static final Parcelable.Creator<cg0> CREATOR = new pmd((byte) 14);
+    public uf0 E;
+    public byte[] F;
+    public boolean G;
+    public int a;
+    public String b;
+    public String c;
+    public int d;
+    public Point[] e;
+    public vf0 f;
+    public yf0 h;
+    public zf0 n;
+    public bg0 r;
+    public ag0 s;
+    public wf0 w;
+    public sf0 x;
+    public tf0 y;
 
     @Override
-    public ByteBuffer b() {
-        ByteBuffer byteBuffer = this.g;
-        this.g = n30.a;
-        return byteBuffer;
-    }
-
-    @Override
-    public final void c(l30 l30Var) {
-        this.g = n30.a;
-        this.h = false;
-        this.b = this.d;
-        this.c = this.e;
-        i();
-    }
-
-    @Override
-    public final j30 e(j30 j30Var) {
-        this.d = j30Var;
-        this.e = h(j30Var);
-        if (isActive()) {
-            return this.e;
-        }
-        return j30.e;
-    }
-
-    @Override
-    public final void f() {
-        this.h = true;
-        j();
-    }
-
-    public j30 h(j30 j30Var) {
-        if (j30Var.c == 2) {
-            if (j30Var.a == -1) {
-                return j30.e;
-            }
-            return j30Var;
-        }
-        throw new m30(j30Var);
-    }
-
-    @Override
-    public boolean isActive() {
-        if (this.e != j30.e) {
-            return true;
-        }
-        return false;
-    }
-
-    public final ByteBuffer l(int i) {
-        if (this.f.capacity() < i) {
-            this.f = ByteBuffer.allocateDirect(i).order(ByteOrder.nativeOrder());
-        } else {
-            this.f.clear();
-        }
-        ByteBuffer byteBuffer = this.f;
-        this.g = byteBuffer;
-        return byteBuffer;
-    }
-
-    @Override
-    public final void reset() {
-        ByteBuffer byteBuffer = n30.a;
-        this.g = byteBuffer;
-        this.h = false;
-        this.f = byteBuffer;
-        j30 j30Var = j30.e;
-        this.d = j30Var;
-        this.e = j30Var;
-        this.b = j30Var;
-        this.c = j30Var;
-        k();
-    }
-
-    public void i() {
-    }
-
-    public void j() {
-    }
-
-    public void k() {
-    }
-
-    @Override
-    public long g(long j) {
-        return j;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        int i2 = this.a;
+        u6f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        u6f.l(parcel, 3, this.b);
+        u6f.l(parcel, 4, this.c);
+        int i3 = this.d;
+        u6f.q(parcel, 5, 4);
+        parcel.writeInt(i3);
+        u6f.o(parcel, 6, this.e, i);
+        u6f.k(parcel, 7, this.f, i);
+        u6f.k(parcel, 8, this.h, i);
+        u6f.k(parcel, 9, this.n, i);
+        u6f.k(parcel, 10, this.r, i);
+        u6f.k(parcel, 11, this.s, i);
+        u6f.k(parcel, 12, this.w, i);
+        u6f.k(parcel, 13, this.x, i);
+        u6f.k(parcel, 14, this.y, i);
+        u6f.k(parcel, 15, this.E, i);
+        u6f.c(parcel, 16, this.F);
+        boolean z = this.G;
+        u6f.q(parcel, 17, 4);
+        parcel.writeInt(z ? 1 : 0);
+        u6f.s(parcel, r);
     }
 }

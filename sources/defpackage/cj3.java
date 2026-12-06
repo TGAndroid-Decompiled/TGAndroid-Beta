@@ -1,141 +1,161 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class cj3 implements Runnable {
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Process;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.ui.Components.UndoView;
+public final class cj3 implements rd9, sd9, wj4, td, p25, by7, q25, yla, fd9 {
     public final byte a;
-    public final long b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
-    public final Object r;
+    public final xl3 b;
 
-    public cj3(rl3 rl3Var, qd qdVar, TLObject tLObject, TLRPC.User user, TLRPC.Chat chat, long j, TLRPC.TL_error tL_error, TLRPC.TL_messages_checkHistoryImportPeer tL_messages_checkHistoryImportPeer) {
-        this.a = (byte) 0;
-        this.c = rl3Var;
-        this.d = qdVar;
-        this.e = tLObject;
-        this.f = user;
-        this.h = chat;
-        this.b = j;
-        this.n = tL_error;
-        this.r = tL_messages_checkHistoryImportPeer;
+    public cj3(xl3 xl3Var, byte b) {
+        this.a = b;
+        this.b = xl3Var;
     }
 
     @Override
-    public final void run() {
+    public final void Q(View view, float f, float f2) {
         byte b = this.a;
-        Object obj = this.r;
-        Object obj2 = this.n;
-        Object obj3 = this.h;
-        Object obj4 = this.f;
-        Object obj5 = this.e;
-        Object obj6 = this.d;
-        Object obj7 = this.c;
-        switch (b) {
-            case 0:
-                ((rl3) obj7).S3((qd) obj6, (TLObject) obj5, (TLRPC.User) obj4, (TLRPC.Chat) obj3, this.b, (TLRPC.TL_error) obj2, (TLRPC.TL_messages_checkHistoryImportPeer) obj);
-                return;
-            case 1:
-                Context context = (Context) obj6;
-                hvb hvbVar = (hvb) obj5;
-                di9 di9Var = new di9(context, hvbVar, this.b, (byte[]) obj4);
-                di9Var.D0((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) obj7);
-                di9Var.q1 = new xh9((Runnable) obj3, (c41) obj2, context, hvbVar, (Runnable) obj);
-                di9Var.show();
-                return;
-            case 2:
-                d2b d2bVar = (d2b) obj7;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                CharSequence charSequence = (CharSequence) obj;
-                d2bVar.getClass();
-                boolean z = false;
-                ((k11) obj4).c(false);
-                ((qd) obj6).dismiss();
-                if (((TLObject) obj5) instanceof TLRPC.TL_payments_paymentResult) {
-                    int i = 0;
-                    while (i < tL_starGiftUnique.attributes.size()) {
-                        if (tL_starGiftUnique.attributes.get(i) instanceof TL_stars.starGiftAttributeOriginalDetails) {
-                            tL_starGiftUnique.attributes.remove(i);
-                            i--;
-                        }
-                        i++;
-                    }
-                    TL_stars.SavedStarGift savedStarGift = d2bVar.w2;
-                    if (savedStarGift != null) {
-                        z = savedStarGift.refunded;
-                    }
-                    d2bVar.j2(tL_starGiftUnique, z, null, null);
-                    pl.e3(new pza(d2bVar, tL_starGiftUnique, (byte) 5));
-                    return;
-                } else if (tL_error != null) {
-                    if ("BALANCE_TOO_LOW".equalsIgnoreCase(tL_error.text)) {
-                        new h6b(d2bVar.getContext(), d2bVar.H0, this.b, 16, null, new pza(d2bVar, charSequence, (byte) 6), 0L).show();
-                        return;
-                    }
-                    d2bVar.j().g0(tL_error, false);
-                    return;
-                } else {
-                    return;
-                }
-            case 3:
-                ncc nccVar = (ncc) obj7;
-                e97 e97Var = (e97) obj6;
-                u21 u21Var = (u21) obj2;
-                nccVar.getClass();
-                TLRPC.Message message = e97Var.k;
-                message.translatedToLanguage = (String) obj5;
-                message.translatedText = dbc.H0((TLRPC.TL_textWithEntities) obj4, (TLRPC.TL_textWithEntities) obj3);
-                nccVar.getMessagesStorage().a2(u21Var.a, e97Var.k);
-                nccVar.N.remove(u21Var);
-                pl.f3((xg8) obj, Math.max(0L, 400 - (System.currentTimeMillis() - this.b)));
-                return;
-            default:
-                ((WalletEngine2) obj7).lambda$prepareSend$53((byte[]) obj6, (String) obj5, this.b, (byte[]) obj4, (byte[]) obj3, (String) obj2, (akc) obj);
-                return;
+    }
+
+    @Override
+    public final void c(float r5, float r6, int r7, android.view.View r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cj3.c(float, float, int, android.view.View):void");
+    }
+
+    @Override
+    public final boolean d(int i, View view) {
+        this.b.N3(i);
+        return false;
+    }
+
+    @Override
+    public final void e() {
+        xl3 xl3Var = this.b;
+        xl3Var.R = true;
+        xl3Var.fragmentView.invalidate();
+    }
+
+    public final void g(int i) {
+        fk3 fk3Var = this.b.D1;
+        if (fk3Var == null) {
+            return;
+        }
+        if (i == 0) {
+            fk3Var.Q0(true);
+        } else {
+            fk3Var.l2(true, false);
         }
     }
 
-    public cj3(d2b d2bVar, k11 k11Var, qd qdVar, TLObject tLObject, TL_stars.TL_starGiftUnique tL_starGiftUnique, TLRPC.TL_error tL_error, long j, CharSequence charSequence) {
-        this.a = (byte) 2;
-        this.c = d2bVar;
-        this.f = k11Var;
-        this.d = qdVar;
-        this.e = tLObject;
-        this.h = tL_starGiftUnique;
-        this.n = tL_error;
-        this.b = j;
-        this.r = charSequence;
+    public final void h(boolean z, ArrayList arrayList, ArrayList arrayList2, boolean z2) {
+        this.b.t5(z, arrayList, arrayList2, z2, true);
     }
 
-    public cj3(ncc nccVar, e97 e97Var, String str, TLRPC.TL_textWithEntities tL_textWithEntities, TLRPC.TL_textWithEntities tL_textWithEntities2, u21 u21Var, xg8 xg8Var, long j) {
-        this.a = (byte) 3;
-        this.c = nccVar;
-        this.d = e97Var;
-        this.e = str;
-        this.f = tL_textWithEntities;
-        this.h = tL_textWithEntities2;
-        this.n = u21Var;
-        this.r = xg8Var;
-        this.b = j;
+    @Override
+    public final int i() {
+        return this.b.getThemedColor(svb.d6);
     }
 
-    public cj3(Object obj, Object obj2, Object obj3, long j, byte[] bArr, Object obj4, Object obj5, Object obj6, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = j;
-        this.f = bArr;
-        this.h = obj4;
-        this.n = obj5;
-        this.r = obj6;
+    @Override
+    public final void j(int i) {
+        this.b.C3(i);
+    }
+
+    @Override
+    public final boolean o0(View view) {
+        byte b = this.a;
+        return false;
+    }
+
+    @Override
+    public final void r(wd wdVar, int i) {
+        byte b = this.a;
+        xl3 xl3Var = this.b;
+        switch (b) {
+            case 5:
+                xl3Var.g4();
+                return;
+            case 6:
+            case 7:
+            default:
+                xl3Var.getMessagesController().g2();
+                xl3Var.z3(false);
+                return;
+            case 8:
+                Intent intent = new Intent("miui.intent.action.APP_PERM_EDITOR");
+                intent.setPackage("com.miui.securitycenter");
+                intent.putExtra("extra_package_uid", Process.myUid());
+                intent.putExtra("extra_pkgname", a.b.getPackageName());
+                try {
+                    try {
+                        xl3Var.getParentActivity().startActivity(intent);
+                        return;
+                    } catch (Exception unused) {
+                        Intent intent2 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                        intent2.setData(Uri.parse("package:" + a.b.getPackageName()));
+                        xl3Var.getParentActivity().startActivity(intent2);
+                        return;
+                    }
+                } catch (Exception e) {
+                    if4.g(e, true);
+                    return;
+                }
+            case 9:
+                Intent intent3 = new Intent("android.settings.MANAGE_APP_USE_FULL_SCREEN_INTENT");
+                intent3.setData(Uri.parse("package:" + a.b.getPackageName()));
+                try {
+                    xl3Var.getParentActivity().startActivity(intent3);
+                    return;
+                } catch (Exception e2) {
+                    if4.g(e2, true);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final zad w0(View view, zad zadVar) {
+        UndoView[] undoViewArr;
+        xl3 xl3Var = this.b;
+        xl3Var.w.j(zadVar);
+        uu5 I0 = ul.I0(zadVar, false);
+        xl3Var.l4 = I0.b;
+        xl3Var.m4 = I0.d;
+        int i = zadVar.a.f(8).d;
+        if (xl3Var.n4 != i) {
+            xl3Var.n4 = i;
+            xl3Var.fragmentView.requestLayout();
+        }
+        xl3Var.G0.setPadding(0, xl3Var.l4, 0, 0);
+        xl3Var.u5();
+        for (UndoView undoView : xl3Var.z0) {
+            if (undoView != null) {
+                int i2 = xl3Var.m4 + xl3Var.o4;
+                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) undoView.getLayoutParams();
+                if (marginLayoutParams != null && marginLayoutParams.bottomMargin != i2) {
+                    marginLayoutParams.bottomMargin = i2;
+                    undoView.setLayoutParams(marginLayoutParams);
+                }
+            }
+        }
+        pk3 pk3Var = xl3Var.H3;
+        if (pk3Var != null) {
+            gpc.b(pk3Var, zadVar);
+        }
+        return zad.b;
+    }
+
+    private final void a(View view, float f, float f2) {
+    }
+
+    private final void b(View view, float f, float f2) {
+    }
+
+    private final void f(View view, float f, float f2) {
     }
 }

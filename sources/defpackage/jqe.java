@@ -1,20 +1,17 @@
 package defpackage;
+public final class jqe implements nx7 {
+    public static final jqe a = new Object();
 
-import android.content.Intent;
-import android.os.Bundle;
-import android.view.KeyEvent;
-public abstract class jqe {
-    public static KeyEvent a(Intent intent) {
-        Bundle extras = intent.getExtras();
-        if (extras != null) {
-            try {
-                if (extras.containsKey("android.intent.extra.KEY_EVENT")) {
-                    return (KeyEvent) extras.getParcelable("android.intent.extra.KEY_EVENT");
-                }
-            } catch (RuntimeException e) {
-                qnd.g("DefaultActionFactory", "Failed to get parcelable key event", e);
-            }
+    static {
+        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
         }
-        return null;
+        throw new ClassCastException();
     }
 }

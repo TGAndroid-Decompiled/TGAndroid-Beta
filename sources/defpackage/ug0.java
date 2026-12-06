@@ -1,27 +1,88 @@
 package defpackage;
-public final class ug0 extends vg0 {
-    public ug0(java.lang.String r2, java.lang.String r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ug0.<init>(java.lang.String, java.lang.String):void");
+
+import org.telegram.tgnet.ConnectionsManager;
+public abstract class ug0 {
+    protected final int currentAccount;
+    private k5 parentAccountInstance;
+
+    public ug0(int i) {
+        this.parentAccountInstance = k5.a(i);
+        this.currentAccount = i;
     }
 
-    @Override
-    public final void b(StringBuilder sb, byte[] bArr, int i) {
-        int i2 = 0;
-        q4f.n(0, i, bArr.length);
-        for (int i3 = i; i3 >= 3; i3 -= 3) {
-            int i4 = i2 + 2;
-            i2 += 3;
-            int i5 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8) | (bArr[i4] & 255);
-            sg0 sg0Var = this.a;
-            char[] cArr = sg0Var.b;
-            char[] cArr2 = sg0Var.b;
-            sb.append(cArr[i5 >>> 18]);
-            sb.append(cArr2[(i5 >>> 12) & 63]);
-            sb.append(cArr2[(i5 >>> 6) & 63]);
-            sb.append(cArr2[i5 & 63]);
-        }
-        if (i2 < i) {
-            a(i2, i - i2, sb, bArr);
-        }
+    public final k5 getAccountInstance() {
+        return this.parentAccountInstance;
+    }
+
+    public final yr getAppGlobalConfig() {
+        return getMessagesController().n4;
+    }
+
+    public final pd8 getColorPalette() {
+        return pd8.e(this.parentAccountInstance.a);
+    }
+
+    public final ConnectionsManager getConnectionsManager() {
+        return ConnectionsManager.getInstance(this.parentAccountInstance.a);
+    }
+
+    public final nx2 getContactsController() {
+        return nx2.r(this.parentAccountInstance.a);
+    }
+
+    public final ss3 getDownloadController() {
+        return ss3.q(this.parentAccountInstance.a);
+    }
+
+    public final df4 getFileLoader() {
+        return df4.H(this.parentAccountInstance.a);
+    }
+
+    public final eg4 getFileRefController() {
+        return eg4.n(this.parentAccountInstance.a);
+    }
+
+    public final zh6 getLocationController() {
+        return zh6.f(this.parentAccountInstance.a);
+    }
+
+    public final yw6 getMediaDataController() {
+        return yw6.d0(this.parentAccountInstance.a);
+    }
+
+    public final j57 getMemberRequestsController() {
+        return j57.a(this.parentAccountInstance.a);
+    }
+
+    public final qh7 getMessagesController() {
+        return qh7.s1(this.parentAccountInstance.a);
+    }
+
+    public final gk7 getMessagesStorage() {
+        return gk7.a0(this.parentAccountInstance.a);
+    }
+
+    public final yt7 getNotificationCenter() {
+        return yt7.f(this.parentAccountInstance.a);
+    }
+
+    public final xv7 getNotificationsController() {
+        return xv7.n(this.parentAccountInstance.a);
+    }
+
+    public final z4a getSecretChatHelper() {
+        return z4a.i(this.parentAccountInstance.a);
+    }
+
+    public final vea getSendMessagesHelper() {
+        return vea.B(this.parentAccountInstance.a);
+    }
+
+    public final p9b getStatsController() {
+        return p9b.c(this.parentAccountInstance.a);
+    }
+
+    public final uic getUserConfig() {
+        return uic.h(this.parentAccountInstance.a);
     }
 }

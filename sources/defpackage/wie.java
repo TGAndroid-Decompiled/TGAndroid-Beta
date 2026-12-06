@@ -1,5 +1,8 @@
 package defpackage;
+public abstract class wie {
+    public static final int a = 0;
 
-import android.os.IInterface;
-public interface wie extends IInterface {
+    static {
+        lne lneVar = lne.c;
+    }
 }

@@ -1,28 +1,26 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-public abstract class zdf {
-    public static boolean a(zha zhaVar, Collection collection) {
-        collection.getClass();
-        if (collection instanceof yrd) {
-            collection = ((yrd) collection).zza();
+import android.content.Context;
+import java.util.ArrayList;
+public final class zdf implements sdf {
+    public final ArrayList a;
+
+    public zdf(Context context, ndf ndfVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        ndfVar.getClass();
+        arrayList.add(new wef(context, ndfVar));
+    }
+
+    @Override
+    public final void a(bec becVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((sdf) obj).a(becVar);
         }
-        boolean z = false;
-        if ((collection instanceof Set) && collection.size() > zhaVar.size()) {
-            Iterator<E> it = zhaVar.iterator();
-            while (it.hasNext()) {
-                if (collection.contains(it.next())) {
-                    it.remove();
-                    z = true;
-                }
-            }
-            return z;
-        }
-        for (Object obj : collection) {
-            z |= zhaVar.remove(obj);
-        }
-        return z;
     }
 }

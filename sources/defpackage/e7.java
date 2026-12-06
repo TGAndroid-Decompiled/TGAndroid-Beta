@@ -1,51 +1,152 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-public final class e7 extends hl2 {
-    public final byte h;
-    public final Object i;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.ImageView;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.Components.p;
+import org.telegram.ui.PhotoViewer;
+public final class e7 extends ImageView {
+    public final byte a;
+    public final Object b;
 
-    public e7(g44 g44Var) {
-        super(1.25f);
-        this.h = (byte) 2;
-        this.i = g44Var;
-        this.f = pl.M(7.0f);
+    public e7(byte b, Context context, Object obj) {
+        super(context);
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final int a() {
-        byte b = this.h;
-        Object obj = this.i;
-        switch (b) {
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
             case 0:
-                return ((s7) obj).c.b.s0;
-            case 1:
-                return lvb.v0(lvb.Bf, (hvb) obj);
-            case 2:
-                return lvb.v0(lvb.Bf, ((g44) obj).H.a2);
-            case 3:
-                return lvb.v0(lvb.Q5, ((t2a) obj).e);
+                getBackground().draw(canvas);
+                super.draw(canvas);
+                return;
             default:
-                return lvb.v0(lvb.Bf, ((x6a) obj).G.a1);
+                super.draw(canvas);
+                return;
         }
     }
 
-    public e7(FrameLayout frameLayout, byte b) {
-        this.h = b;
-        this.i = frameLayout;
+    @Override
+    public final void invalidate() {
+        switch (this.a) {
+            case 2:
+                super.invalidate();
+                ob5 ob5Var = (ob5) this.b;
+                ob5Var.g0.invalidate();
+                ob5Var.invalidate();
+                return;
+            default:
+                super.invalidate();
+                return;
+        }
     }
 
-    public e7(hvb hvbVar) {
-        super(1.25f);
-        this.h = (byte) 1;
-        this.i = hvbVar;
-        this.f = pl.M(7.0f);
+    @Override
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 0:
+                super.onDetachedFromWindow();
+                clearAnimation();
+                Object tag = getTag();
+                t7 t7Var = (t7) this.b;
+                e7 e7Var = t7Var.s;
+                if (tag == null) {
+                    e7Var.setVisibility(4);
+                    t7Var.s.setAlpha(0.0f);
+                    t7Var.s.setRotation(45.0f);
+                    t7Var.s.setScaleX(0.0f);
+                    t7Var.s.setScaleY(0.0f);
+                    return;
+                }
+                e7Var.setAlpha(1.0f);
+                t7Var.s.setRotation(0.0f);
+                t7Var.s.setScaleX(1.0f);
+                t7Var.s.setScaleY(1.0f);
+                return;
+            default:
+                super.onDetachedFromWindow();
+                return;
+        }
     }
 
-    public e7(x6a x6aVar) {
-        super(1.25f);
-        this.h = (byte) 4;
-        this.i = x6aVar;
-        this.f = pl.M(7.0f);
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
+            case 4:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                boolean z = true;
+                accessibilityNodeInfo.setCheckable(true);
+                if (((lfc) this.b).n.getTransformationMethod() != null) {
+                    z = false;
+                }
+                accessibilityNodeInfo.setChecked(z);
+                return;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        switch (this.a) {
+            case 1:
+                super.setAlpha(f);
+                ((p) this.b).y.invalidate();
+                return;
+            default:
+                super.setAlpha(f);
+                return;
+        }
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        switch (this.a) {
+            case 3:
+                super.setTranslationY(f);
+                PhotoViewer photoViewer = (PhotoViewer) this.b;
+                ArrayList arrayList = photoViewer.i1;
+                if (arrayList != null) {
+                    int size = arrayList.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        ((uk5) obj).setTranslationY(f);
+                    }
+                }
+                di8 di8Var = photoViewer.h1;
+                if (di8Var != null) {
+                    di8Var.setTranslationY(f);
+                }
+                je6 je6Var = photoViewer.g1;
+                if (je6Var != null) {
+                    je6Var.setTranslationY(f);
+                    return;
+                }
+                return;
+            default:
+                super.setTranslationY(f);
+                return;
+        }
     }
 }

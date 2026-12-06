@@ -1,27 +1,19 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Shader;
-public final class ic extends ec {
-    public final kja n;
-    public int r;
-
-    public ic(String str) {
-        super(str);
-        this.n = new kja(Shader.TileMode.CLAMP);
-        this.r = -1;
-    }
+public final class ic extends gc {
+    public int n;
+    public boolean r;
 
     @Override
-    public final void D(Canvas canvas, j3d j3dVar) {
-        d(j3dVar);
-        c("shaderGradient", this.n, j3dVar.h, j3dVar.c, b(j3dVar));
-        int alpha = Color.alpha(j3dVar.l);
-        if (alpha != this.r) {
-            this.r = alpha;
-            this.b.setFloatUniform("strength", alpha / 255.0f);
+    public final void B(Canvas canvas, q3d q3dVar) {
+        d(q3dVar);
+        int b = q3dVar.b();
+        if (!this.r || this.n != b) {
+            this.r = true;
+            this.n = b;
+            this.b.setColorUniform("color", b);
         }
-        a(canvas, j3dVar);
+        a(canvas, q3dVar);
     }
 }

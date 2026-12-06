@@ -1,130 +1,33 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.os.Build;
-import android.view.Surface;
-import android.view.TextureView;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.List;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.o;
-public final class rw extends ij8 {
-    public final int[] a = new int[2];
-    public final List b;
-    public final o c;
-
-    public rw(o oVar, List list) {
-        this.c = oVar;
-        this.b = list;
-    }
-
+import android.text.TextUtils;
+import org.telegram.ui.l;
+import org.telegram.ui.m;
+public final class rw extends bz0 {
     @Override
-    public final void C() {
-        this.c.k();
-    }
-
-    @Override
-    public final pj8 M(e97 e97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        if (i >= 0) {
-            List list = this.b;
-            if (i < list.size()) {
-                o oVar = this.c;
-                int[] iArr = this.a;
-                ImageReceiver e0 = e0(oVar.v0[0].b, (TL_iv.PageBlock) list.get(i), iArr);
-                if (e0 != null) {
-                    pj8 pj8Var = new pj8();
-                    pj8Var.b = iArr[0];
-                    pj8Var.c = iArr[1];
-                    pj8Var.d = oVar.v0[0].b;
-                    pj8Var.a = e0;
-                    pj8Var.e = e0.p();
-                    pj8Var.h = e0.z();
-                    pj8Var.j = oVar.K0;
-                    return pj8Var;
-                }
-                return null;
-            }
-            return null;
+    public final String b() {
+        qw0 qw0Var = this.b;
+        if (qw0Var != null && !TextUtils.isEmpty(qw0Var.getTitle())) {
+            return this.b.getTitle();
         }
-        return null;
+        return super.b();
     }
 
-    @Override
-    public final void Z(int r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rw.Z(int):void");
-    }
-
-    public final ImageReceiver e0(ViewGroup viewGroup, TL_iv.PageBlock pageBlock, int[] iArr) {
-        int childCount = viewGroup.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            ImageReceiver f0 = f0(viewGroup.getChildAt(i), pageBlock, iArr);
-            if (f0 != null) {
-                return f0;
+    public final void c(m mVar) {
+        if (mVar != null) {
+            l lVar = mVar.f;
+            lVar.J();
+            this.b = lVar.getWebView();
+            this.d = lVar.getProxy();
+            qw0 qw0Var = this.b;
+            if (qw0Var != null) {
+                qw0Var.onPause();
+                this.E = this.b.getTitle();
+                this.F = this.b.getFavicon();
+                this.x = this.b.getUrl();
+                this.q = mVar.x;
+                this.r = mVar.y;
             }
-        }
-        return null;
-    }
-
-    public final ImageReceiver f0(View view, TL_iv.PageBlock pageBlock, int[] iArr) {
-        dd9 dd9Var;
-        ImageReceiver f0;
-        ImageReceiver f02;
-        VideoPlayerHolderBase videoPlayerHolderBase;
-        if (view instanceof pv) {
-            pv pvVar = (pv) view;
-            if (pvVar.O == pageBlock) {
-                view.getLocationInWindow(iArr);
-                return pvVar.e;
-            }
-            return null;
-        } else if (view instanceof kw) {
-            kw kwVar = (kw) view;
-            ImageReceiver imageReceiver = kwVar.e;
-            TextureView textureView = kwVar.n;
-            if (kwVar.M == pageBlock) {
-                view.getLocationInWindow(iArr);
-                o oVar = this.c;
-                if (kwVar == oVar.y && (videoPlayerHolderBase = oVar.x) != null && videoPlayerHolderBase.firstFrameRendered && textureView.getSurfaceTexture() != null) {
-                    if (Build.VERSION.SDK_INT >= 24) {
-                        Surface surface = new Surface(textureView.getSurfaceTexture());
-                        Bitmap createBitmap = Bitmap.createBitmap(textureView.getMeasuredWidth(), textureView.getMeasuredHeight(), Bitmap.Config.ARGB_8888);
-                        pl.y0(surface, createBitmap);
-                        surface.release();
-                        imageReceiver.f0(createBitmap);
-                    } else {
-                        imageReceiver.f0(textureView.getBitmap());
-                    }
-                    textureView.setAlpha(0.0f);
-                }
-                return imageReceiver;
-            }
-            return null;
-        } else if (view instanceof zu) {
-            ImageReceiver e0 = e0(((zu) view).a, pageBlock, iArr);
-            if (e0 != null) {
-                return e0;
-            }
-            return null;
-        } else if (view instanceof cw) {
-            ImageReceiver e02 = e0(((cw) view).b, pageBlock, iArr);
-            if (e02 != null) {
-                return e02;
-            }
-            return null;
-        } else if (view instanceof kv) {
-            dd9 dd9Var2 = ((kv) view).d;
-            if (dd9Var2 != null && (f02 = f0(dd9Var2.a, pageBlock, iArr)) != null) {
-                return f02;
-            }
-            return null;
-        } else if ((view instanceof nv) && (dd9Var = ((nv) view).d) != null && (f0 = f0(dd9Var.a, pageBlock, iArr)) != null) {
-            return f0;
-        } else {
-            return null;
         }
     }
 }

@@ -1,45 +1,55 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class di0 extends c4 {
-    public static final Parcelable.Creator<di0> CREATOR = new ydd((byte) 20);
-    public final boolean a;
-    public final String b;
+import java.nio.ByteBuffer;
+public final class di0 extends wb3 {
+    public long r;
+    public int s;
+    public byte w;
 
-    public di0(String str, boolean z) {
-        if (z) {
-            n4f.h(str);
-        }
-        this.a = z;
-        this.b = str;
+    @Override
+    public final void clear() {
+        super.clear();
+        this.s = 0;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final boolean h(wb3 wb3Var) {
+        ByteBuffer byteBuffer;
+        u4f.f(!wb3Var.getFlag(1073741824));
+        u4f.f(!wb3Var.hasSupplementalData());
+        u4f.f(!wb3Var.isEndOfStream());
+        if (i()) {
+            if (this.s < this.w) {
+                ByteBuffer byteBuffer2 = wb3Var.c;
+                if (byteBuffer2 != null && (byteBuffer = this.c) != null) {
+                    if (byteBuffer2.remaining() + byteBuffer.position() > 3072000) {
+                        return false;
+                    }
+                }
+            } else {
+                return false;
+            }
         }
-        if (!(obj instanceof di0)) {
-            return false;
+        int i = this.s;
+        this.s = i + 1;
+        if (i == 0) {
+            this.e = wb3Var.e;
+            if (wb3Var.isKeyFrame()) {
+                setFlags(1);
+            }
         }
-        di0 di0Var = (di0) obj;
-        if (this.a == di0Var.a && k3f.a(this.b, di0Var.b)) {
+        ByteBuffer byteBuffer3 = wb3Var.c;
+        if (byteBuffer3 != null) {
+            c(byteBuffer3.remaining());
+            this.c.put(byteBuffer3);
+        }
+        this.r = wb3Var.e;
+        return true;
+    }
+
+    public final boolean i() {
+        if (this.s > 0) {
             return true;
         }
         return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        q6f.l(parcel, 2, this.b);
-        q6f.s(parcel, r);
     }
 }

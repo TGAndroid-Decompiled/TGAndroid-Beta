@@ -1,26 +1,27 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class uo4 implements tu3 {
-    public final ArrayList a;
-    public final l53 b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class uo4 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ap4 b;
 
-    public uo4(l53 l53Var, ArrayList arrayList) {
-        this.b = l53Var;
-        this.a = arrayList;
+    public uo4(ap4 ap4Var, byte b) {
+        this.a = b;
+        this.b = ap4Var;
     }
 
     @Override
-    public final void a(axa axaVar, boolean z, float f, float f2) {
-        ArrayList arrayList = axaVar.k;
-        int indexOf = arrayList.indexOf(this);
-        if (indexOf >= 0) {
-            arrayList.set(indexOf, null);
-        }
-        ArrayList arrayList2 = this.a;
-        arrayList2.add(axaVar);
-        if (arrayList2.size() == 2) {
-            this.b.b();
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ap4 ap4Var = this.b;
+        switch (b) {
+            case 0:
+                ap4Var.a.c(false, true);
+                return;
+            default:
+                ap4Var.y = null;
+                return;
         }
     }
 }

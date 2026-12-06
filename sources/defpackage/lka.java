@@ -1,52 +1,51 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-public final class lka implements TextWatcher {
+import android.os.Build;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.WindowInsets;
+public final class lka implements p25, by7, m8, q25 {
     public final byte a;
-    public final fla b;
+    public final qla b;
 
-    public lka(fla flaVar, byte b) {
+    public lka(qla qlaVar, byte b) {
         this.a = b;
-        this.b = flaVar;
+        this.b = qlaVar;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        switch (this.a) {
-            case 0:
-                pl.e3(new ax9(this, (byte) 27));
+    public final int i() {
+        return svb.w0(svb.d6, this.b.H0);
+    }
+
+    @Override
+    public final void j(int i) {
+        qla qlaVar = this.b;
+        at3 at3Var = qlaVar.F2;
+        if (Build.VERSION.SDK_INT >= 31 && at3Var != null) {
+            if (v1e.a(i, 4)) {
+                at3Var.h(qlaVar.V0.e());
+            }
+            at3Var.e(qlaVar.K2, qlaVar.b.getWidth(), qlaVar.b.getHeight());
+        }
+    }
+
+    @Override
+    public final void l(KeyEvent keyEvent) {
+        o8 o8Var;
+        o8 o8Var2;
+        byte b = this.a;
+        qla qlaVar = this.b;
+        switch (b) {
+            case 2:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = qlaVar.A2) != null && o8Var.isShowing()) {
+                    qlaVar.A2.d(true);
+                    return;
+                }
                 return;
             default:
-                fla flaVar = this.b;
-                yka ykaVar = flaVar.B1;
-                gab gabVar = flaVar.H1;
-                st4 st4Var = flaVar.p2;
-                if (!TextUtils.isEmpty(st4Var.r.getText())) {
-                    flaVar.y0(false);
-                }
-                if (flaVar.r2) {
-                    String obj = st4Var.r.getText().toString();
-                    if (obj.length() != 0) {
-                        if (gabVar != null) {
-                            gabVar.d.setText(ag6.M0(2131747845, null));
-                        }
-                    } else if (flaVar.w1.getAdapter() != ykaVar) {
-                        int C0 = flaVar.C0();
-                        gabVar.d.setText(ag6.M0(2131747845, null));
-                        gabVar.e(false, true);
-                        flaVar.y0(false);
-                        ykaVar.f();
-                        if (C0 > 0) {
-                            flaVar.y1.g1(0, -C0);
-                        }
-                    }
-                    cla claVar = flaVar.D1;
-                    if (claVar != null) {
-                        claVar.E(obj);
-                        return;
-                    }
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var2 = qlaVar.A2) != null && o8Var2.isShowing()) {
+                    qlaVar.A2.d(true);
                     return;
                 }
                 return;
@@ -54,24 +53,15 @@ public final class lka implements TextWatcher {
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    public final zad w0(View view, zad zadVar) {
+        WindowInsets g = zadVar.g();
+        qla qlaVar = this.b;
+        qlaVar.m0(g);
+        uu5 f = zadVar.a.f(519);
+        if (!qlaVar.x2.equals(f)) {
+            qlaVar.x2 = f;
+            qlaVar.c.requestLayout();
+        }
+        return zad.b;
     }
 }

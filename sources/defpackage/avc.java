@@ -1,24 +1,28 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-public final class avc extends CharacterStyle implements UpdateAppearance {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class avc extends AnimatorListenerAdapter {
     public final byte a;
+    public final cvc b;
+
+    public avc(cvc cvcVar, byte b) {
+        this.a = b;
+        this.b = cvcVar;
+    }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        cvc cvcVar = this.b;
+        switch (b) {
             case 0:
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(dvc.L3);
-                textPaint.setAlpha((int) (alpha * 1.0f));
+                cvcVar.r = 0;
+                cvcVar.invalidate();
                 return;
             default:
-                int alpha2 = textPaint.getAlpha();
-                textPaint.setColor(ovc.b2);
-                textPaint.setAlpha(alpha2 / 2);
-                textPaint.clearShadowLayer();
+                cvcVar.s = 0;
+                cvcVar.invalidate();
                 return;
         }
     }

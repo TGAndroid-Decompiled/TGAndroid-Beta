@@ -4,30 +4,64 @@ import android.text.TextPaint;
 import android.text.style.ClickableSpan;
 import android.view.View;
 public final class jl extends ClickableSpan {
-    public final boolean a;
-    public final int b;
-    public final hvb c;
-    public final Runnable d;
+    public final byte a;
+    public final Runnable b;
 
-    public jl(boolean z, int i, hvb hvbVar, Runnable runnable) {
-        this.a = z;
-        this.b = i;
-        this.c = hvbVar;
-        this.d = runnable;
+    public jl(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
     }
 
     @Override
     public final void onClick(View view) {
-        this.d.run();
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 0:
+                runnable.run();
+                return;
+            case 1:
+                runnable.run();
+                return;
+            case 2:
+                runnable.run();
+                return;
+            case 3:
+                runnable.run();
+                return;
+            case 4:
+                runnable.run();
+                return;
+            default:
+                runnable.run();
+                return;
+        }
     }
 
     @Override
     public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        textPaint.setUnderlineText(false);
-        if (this.a) {
-            textPaint.setTypeface(pl.o());
+        switch (this.a) {
+            case 0:
+                textPaint.setUnderlineText(false);
+                textPaint.setColor(textPaint.linkColor);
+                return;
+            case 1:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                return;
+            case 2:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                return;
+            case 3:
+                textPaint.setUnderlineText(false);
+                return;
+            case 4:
+                textPaint.setUnderlineText(false);
+                return;
+            default:
+                textPaint.setUnderlineText(false);
+                return;
         }
-        textPaint.setColor(lvb.v0(this.b, this.c));
     }
 }

@@ -1,13 +1,32 @@
 package defpackage;
-public final class jna extends ij8 {
-    public final bqa a;
 
-    public jna(bqa bqaVar) {
-        this.a = bqaVar;
+import android.content.Context;
+public final class jna extends lqa {
+    public final oqa H;
+
+    public jna(oqa oqaVar, Context context) {
+        super(oqaVar, context, 0, true);
+        this.H = oqaVar;
     }
 
     @Override
-    public final defpackage.pj8 M(defpackage.e97 r18, org.telegram.tgnet.TLRPC.FileLocation r19, int r20, boolean r21, boolean r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jna.M(e97, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):pj8");
+    public final void f() {
+        boolean z;
+        super.f();
+        oqa oqaVar = this.H;
+        jpa R = oqaVar.R(9);
+        if (R != null && R.n.getVisibility() == 0) {
+            oqaVar.i0.f();
+        }
+        if (R != null) {
+            foa foaVar = R.w;
+            odb odbVar = this.s;
+            if (odbVar != null && (odbVar.k() || (oqaVar.f0() && this.s.g() > 0))) {
+                z = true;
+            } else {
+                z = false;
+            }
+            foaVar.e(z, true);
+        }
     }
 }

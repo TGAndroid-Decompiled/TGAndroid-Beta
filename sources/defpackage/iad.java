@@ -1,19 +1,44 @@
 package defpackage;
-public final class iad extends had {
-    public iad() {
+
+import android.view.WindowInsetsAnimation;
+import android.widget.FrameLayout;
+public final class iad extends jad {
+    public final WindowInsetsAnimation e;
+
+    public iad(WindowInsetsAnimation windowInsetsAnimation) {
+        super(0, null, 0L);
+        this.e = windowInsetsAnimation;
+    }
+
+    public static uu5 e(WindowInsetsAnimation.Bounds bounds) {
+        return uu5.c(bounds.getUpperBound());
+    }
+
+    public static uu5 f(WindowInsetsAnimation.Bounds bounds) {
+        return uu5.c(bounds.getLowerBound());
+    }
+
+    public static void g(FrameLayout frameLayout, x9d x9dVar) {
+        frameLayout.setWindowInsetsAnimationCallback(new had(x9dVar));
     }
 
     @Override
-    public void c(int i, nu5 nu5Var) {
-        this.c.setInsets(sad.a(i), nu5Var.d());
+    public final long a() {
+        return this.e.getDurationMillis();
     }
 
     @Override
-    public void i(int i, boolean z) {
-        this.c.setVisible(sad.a(i), z);
+    public final float b() {
+        return this.e.getInterpolatedFraction();
     }
 
-    public iad(tad tadVar) {
-        super(tadVar);
+    @Override
+    public final int c() {
+        return this.e.getTypeMask();
+    }
+
+    @Override
+    public final void d(float f) {
+        this.e.setFraction(f);
     }
 }

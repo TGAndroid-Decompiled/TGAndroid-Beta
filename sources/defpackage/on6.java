@@ -1,61 +1,99 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
-public final class on6 extends ReplacementSpan {
-    public final String a;
-    public final boolean b;
-    public final TextPaint c;
-    public final Paint d;
-    public final float e;
-    public final qn6 f;
+import java.io.DataInputStream;
+import java.io.EOFException;
+public final class on6 extends pn6 {
+    public final byte g;
 
-    public on6(qn6 qn6Var, int i, boolean z) {
-        this.f = qn6Var;
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        this.d = new Paint(1);
-        String valueOf = String.valueOf(i);
-        this.a = valueOf;
-        this.b = z;
-        textPaint.setTextSize(pl.O(11.0f));
-        textPaint.setTypeface(pl.o());
-        this.e = Math.max(pl.M(7.333f), textPaint.measureText(valueOf)) + pl.M(10.0f);
+    public on6(m61 m61Var, pn6 pn6Var, String str, byte b) {
+        super(m61Var, pn6Var, str);
+        this.g = b;
     }
 
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int i6;
-        float M = f + pl.M(5.0f);
-        float M2 = ((i3 + i5) / 2.0f) + pl.M(1.0f);
-        float M3 = pl.M(17.333f) / 2.0f;
-        if (this.b) {
-            i6 = lvb.Fi;
-        } else {
-            i6 = lvb.U9;
+    public static void h(StringBuffer stringBuffer, pn6 pn6Var) {
+        pn6 pn6Var2 = (pn6) pn6Var.c;
+        if (pn6Var2 != null) {
+            h(stringBuffer, pn6Var2);
+            stringBuffer.append("/");
         }
-        qn6 qn6Var = this.f;
-        int themedColor = qn6Var.getThemedColor(i6);
-        Paint paint2 = this.d;
-        paint2.setColor(themedColor);
-        int themedColor2 = qn6Var.getThemedColor(lvb.s8);
-        TextPaint textPaint = this.c;
-        textPaint.setColor(themedColor2);
-        RectF rectF = pl.P;
-        float f2 = this.e;
-        rectF.set(M, M2 - M3, M + f2, M2 + M3);
-        canvas.drawRoundRect(rectF, M3, M3, paint2);
-        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
-        float A = zt2.A(fontMetrics.ascent, fontMetrics.descent, 2.0f, M2);
-        String str = this.a;
-        canvas.drawText(str, ((f2 - textPaint.measureText(str)) / 2.0f) + M, A, textPaint);
+        stringBuffer.append((String) pn6Var.d);
+    }
+
+    public final long i() {
+        return ((o99) ((m61) this.b)).e();
+    }
+
+    public final boolean j() {
+        long j;
+        on6 on6Var = (on6) this.f;
+        if (on6Var != null) {
+            j = on6Var.i();
+        } else {
+            j = 0;
+        }
+        if (j < i()) {
+            return true;
+        }
+        return false;
+    }
+
+    public final on6 k(String str) {
+        while (i() > 0) {
+            on6 c = c();
+            if (((String) c.d).matches(str)) {
+                return c;
+            }
+        }
+        du3.d("atom type mismatch, not found: ".concat(str));
+        return null;
+    }
+
+    public final short l() {
+        return ((DataInputStream) this.e).readShort();
+    }
+
+    public final String m() {
+        byte[] bArr = new byte[(int) i()];
+        ((DataInputStream) this.e).readFully(bArr);
+        String str = new String(bArr, "UTF-8");
+        int indexOf = str.indexOf(0);
+        if (indexOf < 0) {
+            return str;
+        }
+        return str.substring(0, indexOf);
+    }
+
+    public final void n(int i) {
+        int i2 = 0;
+        while (i2 < i) {
+            int skipBytes = ((DataInputStream) this.e).skipBytes(i - i2);
+            if (skipBytes > 0) {
+                i2 += skipBytes;
+            } else {
+                throw new EOFException();
+            }
+        }
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) Math.ceil(pl.M(5.0f) + this.e);
+    public final String toString() {
+        switch (this.g) {
+            case 0:
+                StringBuffer stringBuffer = new StringBuffer();
+                h(stringBuffer, this);
+                stringBuffer.append("[off=");
+                long j = ((m61) ((pn6) this.c).b).b;
+                m61 m61Var = (m61) this.b;
+                stringBuffer.append(j - m61Var.b);
+                stringBuffer.append(",pos=");
+                stringBuffer.append(m61Var.b);
+                stringBuffer.append(",len=");
+                o99 o99Var = (o99) m61Var;
+                stringBuffer.append(o99Var.e() + o99Var.b);
+                stringBuffer.append("]");
+                return stringBuffer.toString();
+            default:
+                return ez6.p(new StringBuilder("mp4[pos="), ((m61) this.b).b, "]");
+        }
     }
 }

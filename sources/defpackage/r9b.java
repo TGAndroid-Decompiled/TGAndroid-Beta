@@ -1,58 +1,71 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.Handler;
-import java.util.Collections;
-import java.util.Map;
-import java.util.TreeMap;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 public final class r9b {
-    public final x35 a;
-    public final ct8 b = new ct8(this, (byte) 17);
-    public final gob c = new gob(new Handler(wjc.z(), null));
-    public Uri d;
-    public or3 e;
-    public xp f;
-    public p9b g;
-    public gob h;
-    public z17 i;
-    public boolean j;
+    public final hm a;
+    public uo2 b;
 
-    public r9b(x35 x35Var) {
-        this.a = x35Var;
+    public r9b(int i, View view) {
+        this.a = new hm(ul.M(i), view);
     }
 
-    public static ue6 a(q48 q48Var, long j, long j2) {
-        te6 te6Var = new te6(q48Var.a, q48Var.b, j);
-        h9b h9bVar = q48Var.d;
-        te6Var.d = h9bVar.c;
-        te6Var.e = h9bVar.d;
-        te6Var.f = j2;
-        te6Var.g = h9bVar.b;
-        return new ue6(te6Var);
-    }
-
-    public final void b() {
-        q4f.p(this.j);
-        Uri uri = this.d;
-        uri.getClass();
-        Uri.Builder buildUpon = uri.buildUpon();
-        or3 or3Var = this.e;
-        or3Var.getClass();
-        xk5 xk5Var = (xk5) or3Var.a;
-        q4f.p(xk5Var.k);
-        String str = xk5Var.l;
-        String valueOf = String.valueOf(xk5Var.c.b());
-        u4e.a("_HLS_pathway", str);
-        u4e.a("_HLS_throughput", valueOf);
-        for (Map.Entry entry : new TreeMap(dg9.g(2, new Object[]{"_HLS_pathway", str, "_HLS_throughput", valueOf}, null)).entrySet()) {
-            buildUpon.appendQueryParameter((String) entry.getKey(), (String) entry.getValue());
+    public final hm a(TLObject tLObject, int i, boolean z) {
+        if (tLObject instanceof TLRPC.User) {
+            return b((TLRPC.User) tLObject, null, i, z);
         }
-        Map map = Collections.EMPTY_MAP;
-        Uri build = buildUpon.build();
-        build.getClass();
-        q48 q48Var = new q48(this.a.createDataSource(), new m93(build, 1, null, map, 0L, -1L, null, 0), 8, new fff((byte) 26));
-        z17 z17Var = this.i;
-        z17Var.getClass();
-        z17Var.y0(q48Var, this.b, 0);
+        if (tLObject instanceof TLRPC.Chat) {
+            return b(null, (TLRPC.Chat) tLObject, i, z);
+        }
+        return b(null, null, i, z);
+    }
+
+    public final hm b(TLRPC.User user, TLRPC.Chat chat, int i, boolean z) {
+        hm hmVar = this.a;
+        if (chat != null) {
+            if (chat.verified) {
+                uo2 uo2Var = this.b;
+                if (uo2Var == null) {
+                    uo2Var = new uo2(svb.e1, svb.i1);
+                }
+                this.b = uo2Var;
+                hmVar.g(uo2Var, z);
+                hmVar.k(null);
+                return hmVar;
+            } else if (ai3.f(chat.emoji_status) != 0) {
+                hmVar.j(ai3.f(chat.emoji_status), z);
+                hmVar.k(Integer.valueOf(i));
+                return hmVar;
+            }
+        }
+        if (user != null) {
+            if (user.verified) {
+                uo2 uo2Var2 = this.b;
+                if (uo2Var2 == null) {
+                    uo2Var2 = new uo2(svb.e1, svb.i1);
+                }
+                this.b = uo2Var2;
+                hmVar.g(uo2Var2, z);
+                hmVar.k(null);
+                return hmVar;
+            } else if (ai3.f(user.emoji_status) != 0) {
+                hmVar.j(ai3.f(user.emoji_status), z);
+                hmVar.k(Integer.valueOf(i));
+                return hmVar;
+            } else if (user.premium) {
+                hmVar.g(xr8.d().e, z);
+                hmVar.k(Integer.valueOf(i));
+                return hmVar;
+            }
+        }
+        hmVar.g(null, z);
+        hmVar.k(null);
+        return hmVar;
+    }
+
+    public r9b(FrameLayout frameLayout) {
+        this(18, frameLayout);
     }
 }

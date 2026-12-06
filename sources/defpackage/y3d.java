@@ -1,21 +1,20 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.WallpapersListActivity;
-public final class y3d implements nd, byb {
-    public final WallpapersListActivity a;
+import android.graphics.Bitmap;
+public final class y3d {
+    public final zkc a;
+    public int b;
+    public Bitmap c;
 
-    public y3d(WallpapersListActivity wallpapersListActivity) {
-        this.a = wallpapersListActivity;
-    }
-
-    @Override
-    public final void a(TLRPC.WallPaper wallPaper) {
-        this.a.removeSelfFromStack();
-    }
-
-    @Override
-    public final void n(qd qdVar, int i) {
-        this.a.C0();
+    public y3d(byte b) {
+        switch (b) {
+            case 1:
+                this.a = new Object();
+                return;
+            default:
+                this.a = new Object();
+                this.b = -1;
+                return;
+        }
     }
 }

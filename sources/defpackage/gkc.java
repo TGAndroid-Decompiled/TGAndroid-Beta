@@ -1,4 +1,4 @@
 package defpackage;
 public interface gkc {
-    Object a(Object obj);
+    Object f(Integer num, Object obj);
 }

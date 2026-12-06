@@ -1,63 +1,60 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.Window;
-public final class k8b extends AnimatorListenerAdapter {
-    public final byte a;
-    public final m8b b;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class k8b extends kqc {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final FrameLayout d;
+    public final l9b e;
 
-    public k8b(m8b m8bVar, byte b) {
-        this.a = b;
-        this.b = m8bVar;
+    public k8b(l9b l9bVar, boolean z, boolean z2, boolean z3, FrameLayout frameLayout) {
+        this.e = l9bVar;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = frameLayout;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        m8b m8bVar = this.b;
-        switch (b) {
-            case 0:
-                ng0 ng0Var = m8bVar.b;
-                ng0Var.setVisibility(4);
-                ng0Var.K = false;
-                ng0 ng0Var2 = m8bVar.c;
-                ng0Var2.K = true;
-                ng0Var.z0 = (byte) 0;
-                ng0Var2.z0 = (byte) 0;
-                Window window = m8bVar.a;
-                if (window != null) {
-                    window.clearFlags(16);
-                    return;
-                }
-                return;
-            case 1:
-                ng0 ng0Var3 = m8bVar.c;
-                ng0Var3.setVisibility(4);
-                ng0 ng0Var4 = m8bVar.b;
-                ng0Var4.z0 = (byte) 0;
-                ng0Var3.z0 = (byte) 0;
-                ng0Var4.K = true;
-                ng0Var3.K = false;
-                if (!(ng0Var4 instanceof oxa)) {
-                    ng0Var4.v0 = true;
-                    ng0Var4.x((ng0Var4.H0 * ng0Var4.h0.k) - ng0.l1);
-                    ng0Var4.c(true);
-                    ng0Var4.invalidate();
-                } else {
-                    ng0Var4.v0 = false;
-                    ng0Var4.d();
-                }
-                Window window2 = m8bVar.a;
-                if (window2 != null) {
-                    window2.clearFlags(16);
-                    return;
-                }
-                return;
-            default:
-                m8bVar.b.z0 = (byte) 0;
-                m8bVar.e.setVisibility(8);
-                return;
+    public final View d(int i) {
+        l9b l9bVar = this.e;
+        if (l9bVar.o0) {
+            return l9bVar.j0;
         }
+        if (this.a) {
+            if (i != 0) {
+                i--;
+            }
+            return this.d;
+        }
+        if (this.b) {
+            if (i == 0) {
+                return l9bVar.j0;
+            }
+            i--;
+        }
+        if (this.c && i == 0) {
+            return l9bVar.k0;
+        }
+        return this.d;
+    }
+
+    @Override
+    public final int e() {
+        if (this.e.o0) {
+            return 1;
+        }
+        return (this.a ? 1 : 0) + (this.b ? 1 : 0) + (this.c ? 1 : 0);
+    }
+
+    @Override
+    public final int h(int i) {
+        return i;
+    }
+
+    @Override
+    public final void b(View view, int i, int i2) {
     }
 }

@@ -1,161 +1,189 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
-import sun.misc.Unsafe;
-public final class ki6 {
-    public static final ct8 e;
-    public static final long f;
-    public static final long g;
-    private volatile Object _next$volatile;
-    private volatile long _state$volatile;
-    public final int a;
-    public final boolean b;
-    public final int c;
-    public final AtomicReferenceArray d;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class ki6 extends n64 {
+    public final ci6 s0;
+    public boolean t0;
+    public int u0;
+    public int v0;
+    public TLRPC.MessageMedia w0;
+    public TL_stories.MediaArea x0;
 
-    static {
-        Unsafe unsafe = rx.a;
-        f = unsafe.objectFieldOffset(ki6.class.getDeclaredField("_next$volatile"));
-        g = unsafe.objectFieldOffset(ki6.class.getDeclaredField("_state$volatile"));
-        e = new ct8("REMOVE_FROZEN", (byte) 19);
+    public ki6(Context context, PointF pointF, int i, TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea, float f, int i2) {
+        super(context, pointF);
+        ci6 ci6Var = new ci6(context, f);
+        this.s0 = ci6Var;
+        ci6Var.setMaxWidth(i2);
+        r(i, messageMedia, mediaArea);
+        ci6Var.e(0, this.u0);
+        addView(ci6Var, n0f.e(-2, -2, 51));
+        setClipChildren(false);
+        setClipToPadding(false);
+        k();
     }
 
-    public ki6(int i, boolean z) {
-        this.a = i;
-        this.b = z;
-        int i2 = i - 1;
-        this.c = i2;
-        this.d = new AtomicReferenceArray(i);
-        if (i2 <= 1073741823) {
-            if ((i & i2) == 0) {
-                return;
-            }
-            xob.c("Check failed.");
-            throw null;
+    public static String q(double d) {
+        String str;
+        String str2;
+        String str3;
+        double abs = Math.abs(d);
+        double floor = Math.floor(abs);
+        String str4 = "";
+        String l = to9.l(new StringBuilder(""), (int) floor, "°");
+        double floor2 = Math.floor((abs - floor) * 60.0d);
+        StringBuilder sb = new StringBuilder(l);
+        if (floor2 > 0.0d) {
+            str = "";
+        } else {
+            str = "0";
         }
-        xob.c("Check failed.");
-        throw null;
+        sb.append(str);
+        if (floor2 >= 10.0d) {
+            str2 = "";
+        } else {
+            str2 = "0";
+        }
+        sb.append(str2);
+        String l2 = to9.l(sb, (int) floor2, "'");
+        double floor3 = Math.floor(Math.floor(floor2) * 60.0d);
+        StringBuilder sb2 = new StringBuilder(l2);
+        if (floor3 > 0.0d) {
+            str3 = "";
+        } else {
+            str3 = "0";
+        }
+        sb2.append(str3);
+        if (floor3 < 10.0d) {
+            str4 = "0";
+        }
+        sb2.append(str4);
+        return to9.l(sb2, (int) floor3, "\"");
     }
 
-    public final int a(Runnable runnable) {
-        ki6 ki6Var = this;
-        while (true) {
-            Unsafe unsafe = rx.a;
-            long j = g;
-            long longVolatile = unsafe.getLongVolatile(ki6Var, j);
-            if ((3458764513820540928L & longVolatile) != 0) {
-                if ((longVolatile & 2305843009213693952L) != 0) {
-                    return 2;
-                }
-                return 1;
-            }
-            int i = (int) (1073741823 & longVolatile);
-            int i2 = (int) ((1152921503533105152L & longVolatile) >> 30);
-            int i3 = ki6Var.c;
-            if (((i2 + 2) & i3) != (i & i3)) {
-                boolean z = ki6Var.b;
-                AtomicReferenceArray atomicReferenceArray = ki6Var.d;
-                if (!z && atomicReferenceArray.get(i2 & i3) != null) {
-                    int i4 = ki6Var.a;
-                    if (i4 < 1024 || ((i2 - i) & 1073741823) > (i4 >> 1)) {
-                        return 1;
-                    }
-                } else {
-                    if (unsafe.compareAndSwapLong(ki6Var, g, longVolatile, ((-1152921503533105153L) & longVolatile) | (((i2 + 1) & 1073741823) << 30))) {
-                        atomicReferenceArray.set(i3 & i2, runnable);
-                        ki6 ki6Var2 = this;
-                        while ((rx.a.getLongVolatile(ki6Var2, j) & 1152921504606846976L) != 0) {
-                            ki6Var2 = ki6Var2.c();
-                            AtomicReferenceArray atomicReferenceArray2 = ki6Var2.d;
-                            int i5 = ki6Var2.c & i2;
-                            Object obj = atomicReferenceArray2.get(i5);
-                            if ((obj instanceof ji6) && ((ji6) obj).a == i2) {
-                                atomicReferenceArray2.set(i5, runnable);
-                                continue;
-                            } else {
-                                ki6Var2 = null;
-                                continue;
-                            }
-                            if (ki6Var2 == null) {
-                                return 0;
-                            }
-                        }
-                        return 0;
-                    }
-                    ki6Var = this;
-                }
+    @Override
+    public final m64 a() {
+        return new ji6(this, getContext());
+    }
+
+    public int getColor() {
+        return this.u0;
+    }
+
+    @Override
+    public float getMaxScale() {
+        return 1.5f;
+    }
+
+    @Override
+    public zc9 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new Object();
+        }
+        float scaleX = viewGroup.getScaleX();
+        float scale = getScale();
+        float M = (ul.M(64.0f) / scaleX) + (scale * getMeasuredWidth());
+        float scale2 = getScale();
+        float M2 = (ul.M(64.0f) / scaleX) + (scale2 * getMeasuredHeight());
+        float e = to9.e(M, 2.0f, getPositionX(), scaleX);
+        return new zc9(e, to9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
+    }
+
+    @Override
+    public float getStickyPaddingBottom() {
+        return this.s0.K;
+    }
+
+    @Override
+    public float getStickyPaddingLeft() {
+        return this.s0.J;
+    }
+
+    @Override
+    public float getStickyPaddingRight() {
+        return this.s0.J;
+    }
+
+    @Override
+    public float getStickyPaddingTop() {
+        return this.s0.K;
+    }
+
+    public int getType() {
+        return this.v0;
+    }
+
+    public int getTypesCount() {
+        return this.s0.getTypesCount() - (!this.t0 ? 1 : 0);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        k();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        k();
+    }
+
+    public final void r(int i, TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea) {
+        String str;
+        String str2;
+        String str3;
+        this.w0 = messageMedia;
+        this.x0 = mediaArea;
+        String str4 = null;
+        if (messageMedia instanceof TLRPC.TL_messageMediaGeo) {
+            TLRPC.GeoPoint geoPoint = messageMedia.geo;
+            double d = geoPoint.lat;
+            double d2 = geoPoint._long;
+            StringBuilder sb = new StringBuilder(q(d));
+            if (d > 0.0d) {
+                str2 = "N";
             } else {
-                return 1;
+                str2 = "S";
             }
+            sb.append(str2);
+            sb.append(" ");
+            sb.append(q(d2));
+            if (d2 > 0.0d) {
+                str3 = "E";
+            } else {
+                str3 = "W";
+            }
+            sb.append(str3);
+            str = sb.toString();
+        } else if (messageMedia instanceof TLRPC.TL_messageMediaVenue) {
+            String upperCase = messageMedia.title.toUpperCase();
+            str4 = ((TLRPC.TL_messageMediaVenue) messageMedia).emoji;
+            str = upperCase;
+        } else {
+            str = "";
         }
+        ci6 ci6Var = this.s0;
+        ci6Var.d(i, str4);
+        ci6Var.setText(str);
+        m();
     }
 
-    public final boolean b() {
-        while (true) {
-            long longVolatile = rx.a.getLongVolatile(this, g);
-            if ((longVolatile & 2305843009213693952L) != 0) {
-                return true;
-            }
-            if ((1152921504606846976L & longVolatile) != 0) {
-                return false;
-            }
-            ki6 ki6Var = this;
-            if (rx.a.compareAndSwapLong(ki6Var, g, longVolatile, longVolatile | 2305843009213693952L)) {
-                return true;
-            }
-            this = ki6Var;
-        }
+    public void setColor(int i) {
+        this.t0 = true;
+        this.u0 = i;
     }
 
-    public final ki6 c() {
-        long j;
-        Unsafe unsafe;
-        while (true) {
-            Unsafe unsafe2 = rx.a;
-            long j2 = g;
-            long longVolatile = unsafe2.getLongVolatile(this, j2);
-            if ((longVolatile & 1152921504606846976L) != 0) {
-                j = longVolatile;
-                break;
-            }
-            j = 1152921504606846976L | longVolatile;
-            if (unsafe2.compareAndSwapLong(this, j2, longVolatile, j)) {
-                break;
-            }
-        }
-        while (true) {
-            Unsafe unsafe3 = rx.a;
-            long j3 = f;
-            ki6 ki6Var = (ki6) unsafe3.getObjectVolatile(this, j3);
-            if (ki6Var != null) {
-                return ki6Var;
-            }
-            ki6 ki6Var2 = new ki6(this.a << 1, this.b);
-            int i = (int) (1073741823 & j);
-            int i2 = (int) ((1152921503533105152L & j) >> 30);
-            while (true) {
-                int i3 = this.c;
-                int i4 = i & i3;
-                if (i4 == (i3 & i2)) {
-                    break;
-                }
-                Object obj = this.d.get(i4);
-                if (obj == null) {
-                    obj = new ji6(i);
-                }
-                ki6Var2.d.set(ki6Var2.c & i, obj);
-                i++;
-            }
-            rx.a.putLongVolatile(ki6Var2, g, j & (-1152921504606846977L));
-            do {
-                unsafe = rx.a;
-                if (!unsafe.compareAndSwapObject(this, f, (Object) null, ki6Var2)) {
-                }
-            } while (unsafe.getObjectVolatile(this, j3) == null);
-        }
+    public void setMaxWidth(int i) {
+        this.s0.setMaxWidth(i);
     }
 
-    public final java.lang.Object d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ki6.d():java.lang.Object");
+    public void setType(int i) {
+        this.v0 = i;
+        this.s0.e(i, this.u0);
     }
 }

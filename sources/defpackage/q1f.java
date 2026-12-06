@@ -1,17 +1,16 @@
 package defpackage;
-public final class q1f implements gx7 {
-    public static final q1f a = new Object();
-
-    static {
-        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)));
+public abstract class q1f {
+    public static void a(long j, String str) {
+        if (j >= 0) {
+            return;
+        }
+        throw new IllegalArgumentException(str + " (" + j + ") must be >= 0");
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
+    public static void b(boolean z) {
+        if (z) {
+            return;
         }
-        throw new ClassCastException();
+        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
     }
 }

@@ -1,18 +1,15 @@
 package defpackage;
+public final class ai8 extends cub {
+    public final byte q0;
 
-import android.view.ContextThemeWrapper;
-import org.telegram.ui.PhotoViewer;
-public final class ai8 extends iab {
-    public final PhotoViewer c;
-
-    public ai8(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper) {
-        super(contextThemeWrapper);
-        this.c = photoViewer;
+    public ai8(yeb yebVar, b83 b83Var, byte b) {
+        super(yebVar, b83Var);
+        this.q0 = b;
     }
 
     @Override
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
-        this.c.h0.invalidate();
+    public final int n() {
+        byte b = this.q0;
+        return 0;
     }
 }

@@ -1,8 +1,49 @@
 package defpackage;
-public abstract class qy4 extends Exception {
-    public static final int a = 0;
 
-    public qy4(java.lang.CharSequence r1, java.lang.String r2) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qy4.<init>(java.lang.CharSequence, java.lang.String):void");
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.ViewConfiguration;
+public final class qy4 {
+    public static final int w = ViewConfiguration.getTapTimeout();
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final ry4 f;
+    public final ry4 g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public MotionEvent m;
+    public MotionEvent n;
+    public boolean o;
+    public float p;
+    public float q;
+    public float r;
+    public float s;
+    public boolean t;
+    public VelocityTracker v;
+    public long u = ViewConfiguration.getLongPressTimeout();
+    public final d1 e = new d1(this, (byte) 5);
+
+    public qy4(Context context, ry4 ry4Var) {
+        this.f = ry4Var;
+        this.g = ry4Var;
+        if (context != null) {
+            this.t = true;
+            ViewConfiguration viewConfiguration = ViewConfiguration.get(context);
+            int scaledTouchSlop = viewConfiguration.getScaledTouchSlop();
+            int scaledDoubleTapSlop = viewConfiguration.getScaledDoubleTapSlop();
+            this.c = viewConfiguration.getScaledMinimumFlingVelocity();
+            this.d = viewConfiguration.getScaledMaximumFlingVelocity();
+            this.a = scaledTouchSlop * scaledTouchSlop;
+            this.b = scaledDoubleTapSlop * scaledDoubleTapSlop;
+            return;
+        }
+        eg6.i("Context must not be null");
+        throw null;
     }
 }

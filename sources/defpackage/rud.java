@@ -1,17 +1,54 @@
 package defpackage;
-public final class rud implements gx7 {
-    public static final rud a = new Object();
 
-    static {
-        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)), 3)));
+import j$.util.Objects;
+public final class rud extends jsd {
+    public static final rud e = new rud(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
+
+    public rud(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        pdf.a(i, this.d);
+        Object obj = this.c[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        Object[] objArr2 = this.c;
+        int i = this.d;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int i() {
+        return this.d;
+    }
+
+    @Override
+    public final int j() {
+        return 0;
+    }
+
+    @Override
+    public final boolean l() {
+        return false;
+    }
+
+    @Override
+    public final Object[] m() {
+        return this.c;
+    }
+
+    @Override
+    public final int size() {
+        return this.d;
     }
 }

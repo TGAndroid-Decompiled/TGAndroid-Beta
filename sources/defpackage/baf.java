@@ -1,17 +1,26 @@
 package defpackage;
-public final class baf implements gx7 {
-    public static final baf a = new Object();
 
-    static {
-        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)), 5)));
+import android.content.Context;
+import java.util.ArrayList;
+public final class baf implements saf {
+    public final ArrayList a;
+
+    public baf(Context context, j9f j9fVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        j9fVar.getClass();
+        arrayList.add(new wbf(context, j9fVar));
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
+    public final void a(jy jyVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((saf) obj).a(jyVar);
         }
-        throw new ClassCastException();
     }
 }

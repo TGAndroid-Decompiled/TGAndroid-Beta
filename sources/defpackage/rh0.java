@@ -1,33 +1,43 @@
 package defpackage;
 
-import android.os.Message;
-import android.util.Log;
-import android.util.Pair;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-public final class rh0 extends qf9 {
-    @Override
-    public final void handleMessage(Message message) {
-        int i = message.what;
-        if (i != 1) {
-            if (i != 2) {
-                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 34);
-                sb.append("Don't know how to handle message: ");
-                sb.append(i);
-                Log.wtf("BasePendingResult", sb.toString(), new Exception());
-                return;
-            }
-            ((BasePendingResult) message.obj).e(Status.n);
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public abstract class rh0 extends na {
+    public final boolean d;
+    public final boolean e;
+    public final ArrayList f = new ArrayList();
+    public String h;
+    public qh0 n;
+    public ph0 r;
+    public int s;
+    public boolean w;
+
+    public rh0(boolean z, boolean z2) {
+        this.d = z;
+        this.e = z2;
+    }
+
+    public final void F() {
+        if (this.r != null) {
+            Utilities.g.a(this.r);
+            this.r = null;
+        }
+        this.s++;
+    }
+
+    public final void G(String str) {
+        F();
+        if (TextUtils.isEmpty(str)) {
+            this.f.clear();
+            this.w = false;
+            f();
             return;
         }
-        Pair pair = (Pair) message.obj;
-        hif hifVar = (hif) pair.first;
-        zk9 zk9Var = (zk9) pair.second;
-        try {
-            hifVar.a(zk9Var);
-        } catch (RuntimeException e) {
-            BasePendingResult.m(zk9Var);
-            throw e;
-        }
+        this.w = true;
+        ar3 ar3Var = Utilities.g;
+        ph0 ph0Var = new ph0((nh6) this, str, (byte) 0);
+        this.r = ph0Var;
+        ar3Var.c(ph0Var, 400L);
     }
 }

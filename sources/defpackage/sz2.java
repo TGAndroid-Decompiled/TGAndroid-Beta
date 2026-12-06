@@ -1,19 +1,19 @@
 package defpackage;
-public final class sz2 {
-    public static final sz2 a;
-    public static final sz2[] b;
+
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.ServiceConfigurationError;
+public abstract class sz2 {
+    public static final Collection a;
 
     static {
-        ?? r0 = new Enum("COROUTINE_SUSPENDED", 0);
-        a = r0;
-        b = new sz2[]{r0, new Enum("UNDECIDED", 1), new Enum("RESUMED", 2)};
-    }
-
-    public static sz2 valueOf(String str) {
-        return (sz2) Enum.valueOf(sz2.class, str);
-    }
-
-    public static sz2[] values() {
-        return (sz2[]) b.clone();
+        try {
+            Iterator it = Arrays.asList(new sk()).iterator();
+            it.getClass();
+            a = pfa.a(new lv2(new qfa(it, (byte) 1)));
+        } catch (Throwable th) {
+            throw new ServiceConfigurationError(th.getMessage(), th);
+        }
     }
 }

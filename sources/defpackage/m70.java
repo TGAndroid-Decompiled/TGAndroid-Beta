@@ -1,14 +1,19 @@
 package defpackage;
-public final class m70 implements gx7 {
+public final class m70 implements nx7 {
     public static final m70 a = new Object();
-    public static final ud4 b = ud4.c("rolloutId");
-    public static final ud4 c = ud4.c("variantId");
+    public static final yd4 b = yd4.c("processName");
+    public static final yd4 c = yd4.c("pid");
+    public static final yd4 d = yd4.c("importance");
+    public static final yd4 e = yd4.c("defaultProcess");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        r13 r13Var = (r13) obj;
-        hx7 hx7Var = (hx7) obj2;
-        hx7Var.a(b, ((ha0) r13Var).a);
-        hx7Var.a(c, ((ha0) r13Var).b);
+        s13 s13Var = (s13) obj;
+        ox7 ox7Var = (ox7) obj2;
+        ox7Var.a(b, ((ga0) s13Var).a);
+        ga0 ga0Var = (ga0) s13Var;
+        ox7Var.e(c, ga0Var.b);
+        ox7Var.e(d, ga0Var.c);
+        ox7Var.d(e, ga0Var.d);
     }
 }

@@ -1,66 +1,30 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class qb implements RequestDelegate {
+public final class qb implements mkc {
     public final byte a;
-    public final cc b;
-    public final qd c;
+    public final ec b;
 
-    public qb(cc ccVar, qd qdVar, byte b) {
+    public qb(ec ecVar, byte b) {
         this.a = b;
-        this.b = ccVar;
-        this.c = qdVar;
+        this.b = ecVar;
     }
 
     @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    public final void a(Object obj) {
+        byte b = this.a;
+        ec ecVar = this.b;
+        switch (b) {
             case 0:
-                final cc ccVar = this.b;
-                ccVar.getClass();
-                final qd qdVar = this.c;
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b = r5;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        TLObject tLObject2 = tLObject;
-                        qd qdVar2 = qdVar;
-                        cc ccVar2 = ccVar;
-                        switch (b) {
-                            case 0:
-                                ccVar2.F0(qdVar2, tLObject2, tL_error2);
-                                return;
-                            default:
-                                ccVar2.I0(qdVar2, tLObject2, tL_error2);
-                                return;
-                        }
-                    }
-                });
+                ul.e3(new qg2(ecVar, (TLRPC.UserFull) obj, (byte) 22));
+                return;
+            case 1:
+                ecVar.b0.commission_permille = ((Integer) obj).intValue();
+                ecVar.L0();
                 return;
             default:
-                final cc ccVar2 = this.b;
-                final qd qdVar2 = this.c;
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b = r5;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        TLObject tLObject2 = tLObject;
-                        qd qdVar22 = qdVar2;
-                        cc ccVar22 = ccVar2;
-                        switch (b) {
-                            case 0:
-                                ccVar22.F0(qdVar22, tLObject2, tL_error2);
-                                return;
-                            default:
-                                ccVar22.I0(qdVar22, tLObject2, tL_error2);
-                                return;
-                        }
-                    }
-                });
+                ecVar.b0.duration_months = ((Integer) ecVar.d0.get(((Integer) obj).intValue())).intValue();
+                ecVar.L0();
                 return;
         }
     }

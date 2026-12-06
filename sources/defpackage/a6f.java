@@ -1,52 +1,62 @@
 package defpackage;
+public enum a6f implements cxd {
+    NO_ERROR(0),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(1),
+    INCOMPATIBLE_OUTPUT(2),
+    INCOMPATIBLE_TFLITE_VERSION(3),
+    MISSING_OP(4),
+    DATA_TYPE_ERROR(6),
+    TFLITE_INTERNAL_ERROR(7),
+    TFLITE_UNKNOWN_ERROR(8),
+    REMOTE_MODEL_INVALID(9),
+    TIME_OUT_FETCHING_MODEL_METADATA(5),
+    MODEL_NOT_DOWNLOADED(100),
+    URI_EXPIRED(101),
+    NO_NETWORK_CONNECTION(102),
+    METERED_NETWORK(103),
+    DOWNLOAD_FAILED(104),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(105),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(106),
+    REMOTE_MODEL_INVALID(107),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(108),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(109),
+    REMOTE_MODEL_INVALID(110),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(111),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(112),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(113),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(114),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(115),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(116),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(201),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(202),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(203),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(204),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(205),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(206),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(207),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(301),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(302),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(303),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(304),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(305),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(400),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(401),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(402),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(403),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(404),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(405),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(406),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(407),
+    UNKNOWN_ERROR(9999);
+    
+    public final short a;
 
-import android.util.Log;
-import android.util.LongSparseArray;
-import java.lang.reflect.Field;
-public abstract class a6f {
-    public static Field a;
-    public static boolean b;
-    public static Class c;
-    public static boolean d;
-    public static Field e;
-    public static boolean f;
-    public static Field g;
-    public static boolean h;
+    a6f(int i) {
+        this.a = i;
+    }
 
-    public static void a(Object obj) {
-        LongSparseArray longSparseArray;
-        if (!d) {
-            try {
-                c = Class.forName("android.content.res.ThemedResourceCache");
-            } catch (ClassNotFoundException e2) {
-                Log.e("ResourcesFlusher", "Could not find ThemedResourceCache class", e2);
-            }
-            d = true;
-        }
-        Class cls = c;
-        if (cls != null) {
-            if (!f) {
-                try {
-                    Field declaredField = cls.getDeclaredField("mUnthemedEntries");
-                    e = declaredField;
-                    declaredField.setAccessible(true);
-                } catch (NoSuchFieldException e3) {
-                    Log.e("ResourcesFlusher", "Could not retrieve ThemedResourceCache#mUnthemedEntries field", e3);
-                }
-                f = true;
-            }
-            Field field = e;
-            if (field != null) {
-                try {
-                    longSparseArray = (LongSparseArray) field.get(obj);
-                } catch (IllegalAccessException e4) {
-                    Log.e("ResourcesFlusher", "Could not retrieve value from ThemedResourceCache#mUnthemedEntries", e4);
-                    longSparseArray = null;
-                }
-                if (longSparseArray != null) {
-                    qk9.a(longSparseArray);
-                }
-            }
-        }
+    @Override
+    public final int zza() {
+        return this.a;
     }
 }

@@ -1,50 +1,97 @@
 package defpackage;
-public final class al1 extends cl1 {
-    public static final al1 c = new al1("CharMatcher.any()", (byte) 0);
-    public static final al1 d = new al1("CharMatcher.ascii()", (byte) 1);
-    public static final al1 e = new al1("CharMatcher.javaIsoControl()", (byte) 2);
-    public static final al1 f = new al1("CharMatcher.none()", (byte) 3);
-    public final String a;
-    public final byte b;
 
-    public al1(String str, byte b) {
-        this.b = b;
-        this.a = str;
+import j$.util.Objects;
+public final class al1 implements yk1 {
+    public final long a;
+    public final long b;
+    public final boolean c;
+    public final j36 d;
+
+    public al1(long j, long j2, boolean z, j36 j36Var) {
+        boolean z2;
+        if (j != -9223372036854775807L && j2 != -9223372036854775807L && j > j2) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        u4f.f(z2);
+        this.a = j;
+        this.b = j2;
+        this.c = z;
+        this.d = j36Var;
     }
 
     @Override
-    public final boolean b(char c2) {
-        switch (this.b) {
-            case 0:
-                return true;
-            case 1:
-                if (c2 <= 127) {
+    public final or4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && al1.class == obj.getClass()) {
+                al1 al1Var = (al1) obj;
+                if (this.a == al1Var.a && this.b == al1Var.b && this.c == al1Var.c && Objects.equals(this.d, al1Var.d)) {
                     return true;
                 }
                 return false;
-            case 2:
-                if (c2 > 31 && (c2 < 127 || c2 > 159)) {
-                    return false;
-                }
-                return true;
-            default:
-                return false;
+            }
+            return false;
         }
+        return true;
     }
 
-    @Override
-    public final gl1 c() {
-        switch (this.b) {
-            case 0:
-                return f;
-            case 3:
-                return c;
-            default:
-                return super.c();
+    public final int hashCode() {
+        int i;
+        int b = (((l1f.b(this.b) + ((l1f.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
+        j36 j36Var = this.d;
+        if (j36Var != null) {
+            i = j36Var.hashCode();
+        } else {
+            i = 0;
         }
+        return b + i;
     }
 
     public final String toString() {
-        return this.a;
+        Object valueOf;
+        String n;
+        String str;
+        StringBuilder sb = new StringBuilder("Chapter: startTimeMs=");
+        long j = this.a;
+        if (j == -9223372036854775807L) {
+            valueOf = "UNSET";
+        } else {
+            valueOf = Long.valueOf(j);
+        }
+        sb.append(valueOf);
+        long j2 = this.b;
+        String str2 = "";
+        if (j2 == -9223372036854775807L) {
+            n = "";
+        } else {
+            n = ez6.n(j2, ", endTimeMs=");
+        }
+        sb.append(n);
+        if (!this.c) {
+            str = "";
+        } else {
+            str = ", hidden";
+        }
+        sb.append(str);
+        j36 j36Var = this.d;
+        if (j36Var != null) {
+            str2 = ", title=" + j36Var;
+        }
+        sb.append(str2);
+        return sb.toString();
+    }
+
+    @Override
+    public final void b(zx6 zx6Var) {
     }
 }

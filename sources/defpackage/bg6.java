@@ -1,11 +1,18 @@
 package defpackage;
 
-import java.util.Locale;
-public abstract class bg6 {
-    public static final int a = 0;
+import java.util.ArrayList;
+public final class bg6 {
+    public boolean a;
+    public long b;
+    public int c;
+    public int d;
+    public ArrayList e;
 
-    static {
-        new Locale("en", "XA");
-        new Locale("ar", "XB");
+    public final void a() {
+        ArrayList arrayList = this.e;
+        this.e = new ArrayList();
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((Runnable) arrayList.get(i)).run();
+        }
     }
 }

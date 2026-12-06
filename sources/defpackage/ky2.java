@@ -1,13 +1,22 @@
 package defpackage;
-public final class ky2 implements Runnable {
-    public final oy2 a;
 
-    public ky2(oy2 oy2Var) {
-        this.a = oy2Var;
+import android.view.ViewGroup;
+public final class ky2 extends o8 {
+    public final py2 p;
+
+    public ky2(py2 py2Var, ViewGroup viewGroup) {
+        super(viewGroup, -2, -2);
+        this.p = py2Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ky2.run():void");
+    public final void dismiss() {
+        d(true);
+        ty2 ty2Var = this.p.a;
+        ty2Var.k = null;
+        ty2Var.K = false;
+        if (ty2Var.R) {
+            ty2Var.b();
+        }
     }
 }

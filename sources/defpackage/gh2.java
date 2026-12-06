@@ -1,62 +1,46 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class gh2 implements kh2 {
-    public final rh2 a;
+public final class gh2 implements if2 {
+    public final TLObject a;
+    public final long b;
+    public final boolean c;
+    public final wh2 d;
 
-    public gh2(rh2 rh2Var) {
-        this.a = rh2Var;
-    }
-
-    @Override
-    public final void c(long j, TLObject tLObject) {
-        rh2 rh2Var = this.a;
-        lm6 lm6Var = rh2Var.K;
-        ArrayList arrayList = rh2Var.F;
-        if (lm6Var.f(j) == null) {
-            lh2 A0 = rh2Var.A0();
-            arrayList.add(tLObject);
-            rh2Var.K.k(j, tLObject);
-            Collections.sort(arrayList, new xg2(rh2Var, rh2Var.getConnectionsManager().getCurrentTime(), (byte) 0));
-            rh2Var.D0(A0);
-        }
-    }
-
-    @Override
-    public final void d(long j) {
-        rh2 rh2Var = this.a;
-        lm6 lm6Var = rh2Var.K;
-        ArrayList arrayList = rh2Var.F;
-        if (lm6Var.f(j) == null) {
-            lh2 A0 = rh2Var.A0();
-            TLRPC.TL_channelParticipantBanned tL_channelParticipantBanned = new TLRPC.TL_channelParticipantBanned();
-            if (j > 0) {
-                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-                tL_channelParticipantBanned.peer = tL_peerUser;
-                tL_peerUser.user_id = j;
-            } else {
-                TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
-                tL_channelParticipantBanned.peer = tL_peerChannel;
-                tL_peerChannel.channel_id = -j;
-            }
-            tL_channelParticipantBanned.date = rh2Var.getConnectionsManager().getCurrentTime();
-            tL_channelParticipantBanned.kicked_by = nic.h(rh2Var.getAccountInstance().a).n;
-            rh2Var.r.kicked_count++;
-            arrayList.add(tL_channelParticipantBanned);
-            rh2Var.K.k(j, tL_channelParticipantBanned);
-            Collections.sort(arrayList, new xg2(rh2Var, rh2Var.getConnectionsManager().getCurrentTime(), (byte) 0));
-            rh2Var.D0(A0);
-        }
+    public gh2(wh2 wh2Var, TLObject tLObject, long j, boolean z) {
+        this.d = wh2Var;
+        this.a = tLObject;
+        this.b = j;
+        this.c = z;
     }
 
     @Override
     public final void a(TLRPC.User user) {
+        this.d.w0(user);
     }
 
     @Override
-    public final void b(long j) {
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLObject tLObject = this.a;
+        if (tLObject instanceof TLRPC.ChannelParticipant) {
+            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
+            channelParticipant.admin_rights = tL_chatAdminRights;
+            channelParticipant.banned_rights = tL_chatBannedRights;
+            channelParticipant.rank = str;
+        }
+        wh2 wh2Var = this.d;
+        ph2 ph2Var = wh2Var.m1;
+        if (ph2Var != null) {
+            long j = this.b;
+            if (i == 1) {
+                ph2Var.b(j);
+            } else {
+                ph2Var.c(j, tLObject);
+            }
+        }
+        if (this.c) {
+            wh2Var.removeSelfFromStack();
+        }
     }
 }

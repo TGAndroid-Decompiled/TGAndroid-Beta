@@ -1,33 +1,36 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.Bundle;
-public final class js1 extends jw1 {
-    public final byte f;
-    public boolean h;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class js1 extends v5c {
+    public final gw1 e;
 
-    public js1(Context context, zo5 zo5Var, Bundle bundle, byte b) {
-        super(context, zo5Var, bundle);
-        this.f = b;
+    public js1(gw1 gw1Var, Context context, int i, nvb nvbVar) {
+        super(i, nvbVar, context);
+        this.e = gw1Var;
     }
 
     @Override
-    public final void a() {
-        switch (this.f) {
-            case 0:
-                if (!this.h) {
-                    this.h = true;
-                    super.a();
-                    return;
-                }
-                return;
-            default:
-                if (!this.h) {
-                    this.h = true;
-                    super.a();
-                    return;
-                }
-                return;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        if (getAlpha() != 0.0f) {
+            gw1 gw1Var = this.e;
+            aVar = ((e) gw1Var).actionBar;
+            if (!aVar.C() && !gw1Var.b8()) {
+                return super.onTouchEvent(motionEvent);
+            }
+            return false;
         }
+        return false;
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            invalidate();
+        }
+        super.setTranslationY(f);
     }
 }

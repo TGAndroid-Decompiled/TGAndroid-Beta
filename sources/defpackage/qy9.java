@@ -1,29 +1,11 @@
 package defpackage;
-
-import java.nio.ByteBuffer;
-public final class qy9 extends rg0 {
-    public int d;
-
+public final class qy9 extends br6 {
     @Override
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = lye.a(byteBuffer.get());
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final ac3 M(er6 er6Var, or4 or4Var, or4 or4Var2, boolean z) {
+        ac3 M = super.M(er6Var, or4Var, or4Var2, z);
+        if (M.d == 1) {
+            return new ac3(er6Var.a, or4Var, or4Var2, 3, 0);
         }
-        if (obj != null && qy9.class == obj.getClass() && this.d == ((qy9) obj).d) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.d;
-    }
-
-    public final String toString() {
-        return "SLConfigDescriptor{predefined=" + this.d + '}';
+        return M;
     }
 }

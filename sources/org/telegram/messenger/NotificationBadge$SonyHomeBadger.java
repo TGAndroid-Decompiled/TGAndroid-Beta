@@ -6,8 +6,8 @@ import android.content.Intent;
 import android.net.Uri;
 import java.util.Arrays;
 import java.util.List;
-public class NotificationBadge$SonyHomeBadger implements ft7 {
-    public static gt7 b;
+public class NotificationBadge$SonyHomeBadger implements mt7 {
+    public static nt7 b;
     public final Uri a = Uri.parse("content://com.sonymobile.home.resourceprovider/badge");
 
     @Override
@@ -20,8 +20,8 @@ public class NotificationBadge$SonyHomeBadger implements ft7 {
             if (b == null) {
                 b = new AsyncQueryHandler(a.b.getApplicationContext().getContentResolver());
             }
-            String packageName = ht7.d.getPackageName();
-            String className = ht7.d.getClassName();
+            String packageName = ot7.d.getPackageName();
+            String className = ot7.d.getClassName();
             ContentValues contentValues = new ContentValues();
             contentValues.put("badge_count", Integer.valueOf(i));
             contentValues.put("package_name", packageName);
@@ -30,14 +30,14 @@ public class NotificationBadge$SonyHomeBadger implements ft7 {
             return;
         }
         Intent intent = new Intent("com.sonyericsson.home.action.UPDATE_BADGE");
-        intent.putExtra("com.sonyericsson.home.intent.extra.badge.PACKAGE_NAME", ht7.d.getPackageName());
-        intent.putExtra("com.sonyericsson.home.intent.extra.badge.ACTIVITY_NAME", ht7.d.getClassName());
+        intent.putExtra("com.sonyericsson.home.intent.extra.badge.PACKAGE_NAME", ot7.d.getPackageName());
+        intent.putExtra("com.sonyericsson.home.intent.extra.badge.ACTIVITY_NAME", ot7.d.getClassName());
         intent.putExtra("com.sonyericsson.home.intent.extra.badge.MESSAGE", String.valueOf(i));
         if (i > 0) {
             z = true;
         }
         intent.putExtra("com.sonyericsson.home.intent.extra.badge.SHOW_MESSAGE", z);
-        pl.e3(new pk(intent, (byte) 5));
+        ul.e3(new vk(intent, (byte) 5));
     }
 
     @Override

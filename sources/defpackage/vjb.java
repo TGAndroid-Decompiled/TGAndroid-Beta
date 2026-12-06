@@ -1,11 +1,20 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-public abstract class vjb {
-    public abstract void a(Canvas canvas, float f);
+import android.content.Context;
+public final class vjb extends dn5 {
+    public final dkb a;
 
-    public abstract void b(boolean z);
+    public vjb(dkb dkbVar, Context context) {
+        super(context);
+        this.a = dkbVar;
+    }
 
-    public abstract void c(View view);
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        f40 f40Var = this.a.G0;
+        if (f40Var != null) {
+            f40Var.m();
+        }
+    }
 }

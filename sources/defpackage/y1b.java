@@ -1,32 +1,79 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_stars;
-public final class y1b extends AnimatorListenerAdapter {
-    public final z1b a;
+public final class y1b {
+    public final i2b a;
+    public d2b b;
+    public d2b c;
+    public d2b d;
+    public u1b h;
+    public u1b i;
+    public u1b j;
+    public u1b k;
+    public TL_stars.TL_starGiftUnique l;
+    public long m;
+    public yya r;
+    public yya s;
+    public float t;
+    public boolean u;
+    public boolean v;
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final ArrayList g = new ArrayList();
+    public float n = 0.0f;
+    public boolean o = false;
+    public boolean p = false;
+    public boolean q = false;
 
-    public y1b(z1b z1bVar) {
-        this.a = z1bVar;
+    public y1b(i2b i2bVar) {
+        this.a = i2bVar;
+        i2bVar.c.addOnAttachStateChangeListener(new jd(this, (byte) 21));
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        z1b z1bVar = this.a;
-        yma ymaVar = z1bVar.p0;
-        z1bVar.z0 = z1bVar.y0;
-        z1bVar.d(z1bVar.b0);
-        TL_stars.starGiftAttributeModel[] stargiftattributemodelArr = z1bVar.e;
-        int i = 2 - z1bVar.y0;
-        stargiftattributemodelArr[i] = (TL_stars.starGiftAttributeModel) z1bVar.d0.f;
-        t6b.e1(z1bVar.d[i].getImageReceiver(), stargiftattributemodelArr[2 - z1bVar.y0].document, 160);
-        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) z1bVar.e0.f;
-        if (stargiftattributepattern != null) {
-            em l = em.l(nic.t0, 7, stargiftattributepattern.document);
-            l.m = true;
-            l.u();
+    public final void a() {
+        this.o = false;
+        this.a.c.c();
+        u1b u1bVar = this.h;
+        if (u1bVar != null) {
+            u1bVar.a();
         }
-        pl.r(ymaVar);
-        pl.f3(ymaVar, 2500L);
+        u1b u1bVar2 = this.i;
+        if (u1bVar2 != null) {
+            u1bVar2.a();
+        }
+        u1b u1bVar3 = this.j;
+        if (u1bVar3 != null) {
+            u1bVar3.a();
+        }
+        u1b u1bVar4 = this.k;
+        if (u1bVar4 != null) {
+            u1bVar4.a();
+        }
+        c();
+    }
+
+    public final void b() {
+        if (this.o && !this.v) {
+            this.v = true;
+            ul.e3(new s1b(this, (byte) 1));
+        }
+    }
+
+    public final void c() {
+        if (this.o) {
+            return;
+        }
+        ArrayList arrayList = this.e;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((w1b) obj).a();
+        }
+        arrayList.clear();
+        this.f.clear();
+        this.g.clear();
     }
 }

@@ -7,7 +7,7 @@ public abstract class pdf {
         }
         if (i >= 0) {
             if (i2 < 0) {
-                zf6.i(io9.j(i2, "negative size: "));
+                eg6.i(to9.k(i2, "negative size: "));
                 return;
             }
             a = qdf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
@@ -17,31 +17,38 @@ public abstract class pdf {
         throw new IndexOutOfBoundsException(a);
     }
 
-    public static void b(int i, int i2, int i3) {
-        String c;
+    public static void b(int i, int i2) {
+        if (i >= 0 && i <= i2) {
+            return;
+        }
+        du3.g(d(i, i2, "index"));
+    }
+
+    public static void c(int i, int i2, int i3) {
+        String d;
         if (i >= 0 && i2 >= i && i2 <= i3) {
             return;
         }
         if (i >= 0 && i <= i3) {
             if (i2 >= 0 && i2 <= i3) {
-                c = qdf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+                d = qdf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
             } else {
-                c = c(i2, i3, "end index");
+                d = d(i2, i3, "end index");
             }
         } else {
-            c = c(i, i3, "start index");
+            d = d(i, i3, "start index");
         }
-        throw new IndexOutOfBoundsException(c);
+        throw new IndexOutOfBoundsException(d);
     }
 
-    public static String c(int i, int i2, String str) {
+    public static String d(int i, int i2, String str) {
         if (i < 0) {
             return qdf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
         if (i2 >= 0) {
             return qdf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
         }
-        zf6.i(io9.j(i2, "negative size: "));
+        eg6.i(to9.k(i2, "negative size: "));
         return null;
     }
 }

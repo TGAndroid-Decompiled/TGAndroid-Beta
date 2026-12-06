@@ -1,95 +1,52 @@
 package defpackage;
-public abstract class v3e {
-    public static void a(long j, l48 l48Var, j9c[] j9cVarArr) {
-        int i;
-        int i2;
-        boolean z;
-        while (true) {
-            boolean z2 = true;
-            if (l48Var.a() > 1) {
-                int i3 = 0;
-                while (true) {
-                    if (l48Var.a() == 0) {
-                        i = -1;
-                        break;
-                    }
-                    int A = l48Var.A();
-                    i3 += A;
-                    if (A != 255) {
-                        i = i3;
-                        break;
-                    }
-                }
-                int i4 = 0;
-                while (true) {
-                    if (l48Var.a() == 0) {
-                        i4 = -1;
-                        break;
-                    }
-                    int A2 = l48Var.A();
-                    i4 += A2;
-                    if (A2 != 255) {
-                        break;
-                    }
-                }
-                int i5 = l48Var.b + i4;
-                if (i4 != -1 && i4 <= l48Var.a()) {
-                    if (i == 4 && i4 >= 8) {
-                        int A3 = l48Var.A();
-                        int H = l48Var.H();
-                        if (H == 49) {
-                            i2 = l48Var.m();
-                        } else {
-                            i2 = 0;
-                        }
-                        int A4 = l48Var.A();
-                        if (H == 47) {
-                            l48Var.O(1);
-                        }
-                        if (A3 == 181 && ((H == 49 || H == 47) && A4 == 3)) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        if (H == 49) {
-                            if (i2 != 1195456820) {
-                                z2 = false;
-                            }
-                            z &= z2;
-                        }
-                        if (z) {
-                            b(j, l48Var, j9cVarArr);
-                        }
-                    }
-                } else {
-                    qnd.f("CeaUtil", "Skipping remainder of malformed SEI NAL unit.");
-                    i5 = l48Var.c;
-                }
-                l48Var.N(i5);
-            } else {
-                return;
-            }
-        }
-    }
 
-    public static void b(long j, l48 l48Var, j9c[] j9cVarArr) {
-        boolean z;
-        int A = l48Var.A();
-        if ((A & 64) != 0) {
-            l48Var.O(1);
-            int i = (A & 31) * 3;
-            int i2 = l48Var.b;
-            for (j9c j9cVar : j9cVarArr) {
-                l48Var.N(i2);
-                j9cVar.e(i, l48Var);
-                if (j != -9223372036854775807L) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                q4f.p(z);
-                j9cVar.a(j, 1, i, 0, null);
+import sun.misc.Unsafe;
+public abstract class v3e {
+    public static final bc1 a(bz2 bz2Var) {
+        Unsafe unsafe;
+        bc1 bc1Var;
+        bc1 bc1Var2;
+        if (!(bz2Var instanceof fr3)) {
+            return new bc1(1, bz2Var);
+        }
+        fr3 fr3Var = (fr3) bz2Var;
+        long j = fr3.n;
+        loop0: while (true) {
+            unsafe = wx.a;
+            Object objectVolatile = unsafe.getObjectVolatile(fr3Var, j);
+            bc1Var = null;
+            xu5 xu5Var = nfc.b;
+            if (objectVolatile == null) {
+                unsafe.putObjectVolatile(fr3Var, j, xu5Var);
+                bc1Var2 = null;
+                break;
+            } else if (objectVolatile instanceof bc1) {
+                do {
+                    unsafe = wx.a;
+                    if (unsafe.compareAndSwapObject(fr3Var, fr3.n, objectVolatile, xu5Var)) {
+                        bc1Var2 = (bc1) objectVolatile;
+                        break loop0;
+                    }
+                } while (unsafe.getObjectVolatile(fr3Var, j) == objectVolatile);
+            } else if (objectVolatile != xu5Var && !(objectVolatile instanceof Throwable)) {
+                ka5.i(objectVolatile, "Inconsistent state ");
+                return null;
             }
         }
+        if (bc1Var2 != null) {
+            long j2 = bc1.n;
+            Object objectVolatile2 = unsafe.getObjectVolatile(bc1Var2, j2);
+            if ((objectVolatile2 instanceof rr2) && ((rr2) objectVolatile2).d != null) {
+                bc1Var2.n();
+            } else {
+                unsafe.putIntVolatile(bc1Var2, bc1.f, 536870911);
+                unsafe.putObjectVolatile(bc1Var2, j2, j9.a);
+                bc1Var = bc1Var2;
+            }
+            if (bc1Var != null) {
+                return bc1Var;
+            }
+        }
+        return new bc1(2, bz2Var);
     }
 }

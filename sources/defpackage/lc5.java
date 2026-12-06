@@ -4,25 +4,32 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 public final class lc5 extends AnimatorListenerAdapter {
     public final byte a;
-    public final nd5 b;
+    public final te5 b;
+    public final td5 c;
 
-    public lc5(nd5 nd5Var, byte b) {
+    public lc5(td5 td5Var, te5 te5Var, byte b) {
         this.a = b;
-        this.b = nd5Var;
+        this.c = td5Var;
+        this.b = te5Var;
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        nd5 nd5Var = this.b;
+        td5 td5Var = this.c;
+        te5 te5Var = this.b;
         switch (b) {
             case 0:
-                nd5Var.K1.setVisibility(4);
-                nd5Var.L1.setVisibility(4);
-                nd5Var.J1.setVisibility(4);
+                if (te5Var.getParent() != null) {
+                    td5Var.b.removeView(te5Var);
+                    return;
+                }
                 return;
             default:
-                nd5Var.W1 = null;
+                if (te5Var.getParent() != null) {
+                    td5Var.b.removeView(te5Var);
+                    return;
+                }
                 return;
         }
     }

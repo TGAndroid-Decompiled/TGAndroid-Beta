@@ -1,60 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-public final class m0d extends View {
-    public final t0d a;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class m0d implements Runnable {
+    public final byte a;
+    public final AtomicBoolean b;
+    public final FutureTask c;
 
-    public m0d(t0d t0dVar, Context context) {
-        super(context);
-        this.a = t0dVar;
+    public m0d(AtomicBoolean atomicBoolean, FutureTask futureTask, byte b) {
+        this.a = b;
+        this.b = atomicBoolean;
+        this.c = futureTask;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float pow;
-        float f;
-        Canvas canvas2;
-        float f2;
-        float f3;
-        t0d t0dVar = this.a;
-        if (t0dVar.Z0 > 0.0f) {
-            boolean z = t0dVar.Y0;
-            float f4 = t0dVar.V0;
-            if (z) {
-                pow = wub.B(f4, 2.0f, 3.0f, f4 * f4);
-            } else {
-                pow = 1.0f - ((float) Math.pow(1.0f - f4, 4.0d));
-            }
-            boolean z2 = t0dVar.Y0;
-            if (!z2 && pow < 1.0f) {
-                f = t0dVar.Z0 * 1.2f * pow;
-            } else {
-                f = -1.0f;
-            }
-            float f5 = f;
-            s0d s0dVar = t0dVar.T0;
-            if (s0dVar != null && pow < 1.0f) {
-                if (z2) {
-                    f3 = 1.0f - pow;
-                } else {
-                    f3 = 1.0f;
-                }
-                canvas2 = canvas;
-                t0dVar.t(canvas2, s0dVar, f3, f5, true);
-            } else {
-                canvas2 = canvas;
-            }
-            s0d s0dVar2 = t0dVar.U0;
-            if (s0dVar2 != null) {
-                if (t0dVar.Y0) {
-                    f2 = pow;
-                } else {
-                    f2 = 1.0f;
-                }
-                t0dVar.t(canvas2, s0dVar2, f2, f5, false);
-            }
+    public final void run() {
+        byte b = this.a;
+        FutureTask futureTask = this.c;
+        AtomicBoolean atomicBoolean = this.b;
+        switch (b) {
+            case 0:
+                WalletEngine2.lambda$emulateSend$21(atomicBoolean, futureTask);
+                return;
+            default:
+                WalletEngine2.lambda$emulateSendNFT$26(atomicBoolean, futureTask);
+                return;
         }
     }
 }

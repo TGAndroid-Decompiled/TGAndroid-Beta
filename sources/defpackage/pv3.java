@@ -1,104 +1,93 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.ActionMode;
-import android.view.Menu;
-public final class pv3 extends pw3 {
-    public final hvb d0;
-    public final boolean e0;
-    public final sv3 f0;
+import android.os.Build;
+import android.widget.EdgeEffect;
+import androidx.recyclerview.widget.RecyclerView;
+public final class pv3 extends EdgeEffect {
+    public final byte a;
+    public final ov3 b;
+    public final RecyclerView c;
+    public final hf3 d;
+    public boolean e;
+    public boolean f;
 
-    public pv3(sv3 sv3Var, Context context, bua buaVar, hvb hvbVar, boolean z) {
-        super(context, buaVar, null, 4, true, null);
-        this.f0 = sv3Var;
-        this.d0 = hvbVar;
-        this.e0 = z;
+    public pv3(RecyclerView recyclerView, int i, ov3 ov3Var) {
+        super(recyclerView.getContext());
+        this.d = new hf3(this, (byte) 19);
+        this.c = recyclerView;
+        this.a = i;
+        this.b = ov3Var;
     }
 
-    @Override
-    public final boolean a() {
-        if (this.f0.r && super.a()) {
-            return true;
+    public final void a() {
+        boolean b;
+        if (!this.f && this.e != (b = b())) {
+            this.e = b;
+            ov3 ov3Var = this.b;
+            if (ov3Var != null) {
+                ov3Var.a(this.a, b);
+            }
+        }
+    }
+
+    public final boolean b() {
+        if (!isFinished()) {
+            if (Build.VERSION.SDK_INT < 31 || getDistance() != 0.0f) {
+                return true;
+            }
+            return false;
         }
         return false;
     }
 
     @Override
-    public final boolean b() {
-        return this.f0.s;
+    public final boolean draw(Canvas canvas) {
+        boolean draw = super.draw(canvas);
+        this.c.postOnAnimation(this.d);
+        return draw;
     }
 
     @Override
-    public final int i() {
-        return this.f0.a();
+    public final void finish() {
+        super.finish();
+        a();
     }
 
     @Override
-    public final void j(ActionMode actionMode, Menu menu) {
-        if (menu.findItem(2131296493) != null) {
-            return;
-        }
-        menu.removeItem(16908341);
-        menu.add(2131296498, 2131296510, 6, ag6.M0(2131744860, null));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ag6.M0(2131753656, null));
-        spannableStringBuilder.setSpan(new ofc(pl.o()), 0, spannableStringBuilder.length(), 33);
-        menu.add(2131296498, 2131296493, 7, spannableStringBuilder);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ag6.M0(2131748833, null));
-        spannableStringBuilder2.setSpan(new ofc(pl.p1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
-        menu.add(2131296498, 2131296499, 8, spannableStringBuilder2);
-        SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(ag6.M0(2131744031, null));
-        ?? obj = new Object();
-        obj.a |= 8;
-        spannableStringBuilder3.setSpan(new dub(obj, 0), 0, spannableStringBuilder3.length(), 33);
-        menu.add(2131296498, 2131296511, 9, spannableStringBuilder3);
-        menu.add(2131296498, 2131296505, 10, ag6.M0(2131746011, null));
+    public final void onAbsorb(int i) {
+        super.onAbsorb(i);
+        a();
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        int i;
-        canvas.save();
-        int i2 = 0;
-        canvas.clipRect(getPaddingLeft() + getScrollX(), 0, (getWidth() + getScrollX()) - getPaddingRight(), getHeight());
-        super.onDraw(canvas);
-        canvas.restore();
-        sv3 sv3Var = this.f0;
-        un unVar = sv3Var.y;
-        tl tlVar = sv3Var.w;
-        if (tlVar != null) {
-            if (sv3Var.x <= 0) {
-                i = lvb.p7;
-            } else {
-                i = lvb.P5;
-            }
-            unVar.u(tlVar.a(lvb.v0(i, this.d0), false));
-        }
-        int min = Math.min(pl.M(48.0f), getHeight());
-        boolean z = this.e0;
-        if (z) {
-            f = 0.0f;
-        } else {
-            f = -pl.M(1.0f);
-        }
-        float scrollX = getScrollX();
-        float height = (getHeight() + f) - min;
-        int width = getWidth() + getScrollX();
-        if (!z) {
-            i2 = 44;
-        }
-        unVar.o(scrollX, height, width - pl.M(i2 + 12), f + getHeight());
-        unVar.draw(canvas);
+    public final void onPull(float f) {
+        super.onPull(f);
+        a();
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.f0.y && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+    public final float onPullDistance(float f, float f2) {
+        float onPullDistance = super.onPullDistance(f, f2);
+        a();
+        return onPullDistance;
+    }
+
+    @Override
+    public final void onRelease() {
+        super.onRelease();
+        a();
+    }
+
+    @Override
+    public final void setSize(int i, int i2) {
+        super.setSize(i, i2);
+        a();
+    }
+
+    @Override
+    public final void onPull(float f, float f2) {
+        super.onPull(f, f2);
+        a();
     }
 }

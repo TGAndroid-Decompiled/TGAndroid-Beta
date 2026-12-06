@@ -1,64 +1,201 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
 import android.view.View;
-import android.view.animation.LinearInterpolator;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-public final class f18 {
-    public final long a;
-    public final float b;
-    public final float c;
-    public final u89 d;
-    public final Paint e;
-    public final ImageReceiver f;
-    public final asb g;
-    public boolean h;
-    public final um i;
-    public final um j;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.WeakHashMap;
+public final class f18 extends ke9 {
+    public final byte a;
+    public final Object b;
 
-    public f18(g18 g18Var, View view, int i, long j, int i2, boolean z) {
-        Paint paint = new Paint(1);
-        this.e = paint;
-        this.a = j;
-        vbd vbdVar = Utilities.c;
-        this.b = Utilities.l(vbdVar.nextFloat());
-        this.c = Utilities.l(vbdVar.nextFloat());
-        if (z) {
-            int[] iArr = g18Var.f;
-            u89 u89Var = new u89(iArr[vbdVar.nextInt(iArr.length)], pl.M(70.0f), pl.M(70.0f));
-            this.d = u89Var;
-            u89Var.N(view);
-            u89Var.F(true);
-            u89Var.G(0);
-            u89Var.start();
+    public f18(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final void a() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((g18) obj).f();
+                return;
+            case 1:
+                ce9 ce9Var = (ce9) obj;
+                ce9Var.P0(true);
+                if (ce9Var.r2) {
+                    ce9Var.r1 = -1;
+                    if (ce9Var.U1 == null) {
+                        ce9Var.F1.setEmpty();
+                    }
+                }
+                ce9Var.invalidate();
+                return;
+            default:
+                RecyclerView recyclerView = (RecyclerView) obj;
+                recyclerView.l(null);
+                recyclerView.v0.f = true;
+                boolean z = j21.a;
+                recyclerView.d.h("notifyDataSetChanged()");
+                recyclerView.q0(true);
+                if (!recyclerView.d.g()) {
+                    recyclerView.requestLayout();
+                    return;
+                }
+                return;
         }
-        TLObject b2 = kh7.s1(i).b2(j);
-        pc0 pc0Var = new pc0((hvb) null);
-        pc0Var.k(b2);
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.f = imageReceiver;
-        imageReceiver.i0(pl.M(2.0f), pl.M(2.0f), pl.M(14.0f), pl.M(14.0f));
-        imageReceiver.q0(pl.M(7.0f));
-        imageReceiver.U(b2, pc0Var, null);
-        view.addOnAttachStateChangeListener(new fd(this, (byte) 12));
-        if (view.isAttachedToWindow()) {
-            imageReceiver.I();
+    }
+
+    @Override
+    public final void b(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                ((g18) this.b).m(i + 1, i2);
+                return;
+            default:
+                return;
         }
-        paint.setColor(-1135603);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("⭐️");
-        no2 no2Var = new no2(2131232779, 0);
-        no2Var.H = 0.875f;
-        spannableStringBuilder.setSpan(no2Var, 0, spannableStringBuilder.length(), 33);
-        spannableStringBuilder.append((CharSequence) " ");
-        spannableStringBuilder.append((CharSequence) ag6.E(i2, ','));
-        this.g = new asb(spannableStringBuilder, 10.0f, pl.p1("fonts/num.otf"));
-        um umVar = new um(2000L, view, new LinearInterpolator());
-        this.i = umVar;
-        umVar.e(true, 0.0f);
-        umVar.e(false, 1.0f);
-        this.j = new um(view, 350L, 240L, j63.h);
+    }
+
+    @Override
+    public final void c(int i, int i2, Object obj) {
+        switch (this.a) {
+            case 2:
+                RecyclerView recyclerView = (RecyclerView) this.b;
+                recyclerView.l(null);
+                ka kaVar = recyclerView.d;
+                ArrayList arrayList = (ArrayList) kaVar.d;
+                if (i2 >= 1) {
+                    boolean z = j21.a;
+                    StringBuilder o = gu2.o("onItemRangeChanged(", i, ", ", i2, ", ");
+                    o.append(obj);
+                    o.append(")");
+                    kaVar.h(o.toString());
+                    arrayList.add(kaVar.i(obj, 4, i, i2));
+                    kaVar.b |= 4;
+                    if (arrayList.size() == 1) {
+                        g();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                super.c(i, i2, obj);
+                return;
+        }
+    }
+
+    @Override
+    public final void d(int i, int i2) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((g18) obj).p(i + 1, i2);
+                return;
+            case 1:
+                ce9 ce9Var = (ce9) obj;
+                ce9Var.P0(true);
+                View view = ce9Var.q1;
+                if (view != null && view.getAlpha() == 0.0f) {
+                    ce9Var.r1 = -1;
+                    ce9Var.m1();
+                    return;
+                }
+                return;
+            default:
+                RecyclerView recyclerView = (RecyclerView) obj;
+                recyclerView.l(null);
+                ka kaVar = recyclerView.d;
+                ArrayList arrayList = (ArrayList) kaVar.d;
+                if (i2 >= 1) {
+                    boolean z = j21.a;
+                    kaVar.h("onItemRangeInserted(" + i + ", " + i2 + ")");
+                    arrayList.add(kaVar.i(null, 1, i, i2));
+                    kaVar.b = kaVar.b | 1;
+                    if (arrayList.size() == 1) {
+                        g();
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void e(int i, int i2) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((g18) obj).m(i + 1, i2 + 2);
+                return;
+            case 1:
+            default:
+                return;
+            case 2:
+                RecyclerView recyclerView = (RecyclerView) obj;
+                recyclerView.l(null);
+                ka kaVar = recyclerView.d;
+                ArrayList arrayList = (ArrayList) kaVar.d;
+                if (i != i2) {
+                    boolean z = j21.a;
+                    kaVar.h("onItemRangeMoved(" + i + ", " + i2 + ", 1)");
+                    arrayList.add(kaVar.i(null, 8, i, i2));
+                    kaVar.b = kaVar.b | 8;
+                    if (arrayList.size() == 1) {
+                        g();
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void f(int i, int i2) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((g18) obj).q(i + 1, i2);
+                return;
+            case 1:
+                ((ce9) obj).P0(true);
+                return;
+            default:
+                RecyclerView recyclerView = (RecyclerView) obj;
+                recyclerView.l(null);
+                ka kaVar = recyclerView.d;
+                ArrayList arrayList = (ArrayList) kaVar.d;
+                if (i2 >= 1) {
+                    boolean z = j21.a;
+                    kaVar.h("onItemRangeRemoved(" + i + ", " + i2 + ")");
+                    arrayList.add(kaVar.i(null, 2, i, i2));
+                    kaVar.b = kaVar.b | 2;
+                    if (arrayList.size() == 1) {
+                        g();
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
+    }
+
+    public final void g() {
+        int[] iArr = RecyclerView.R0;
+        RecyclerView recyclerView = (RecyclerView) this.b;
+        if (recyclerView.I && recyclerView.H) {
+            ge9 ge9Var = recyclerView.n;
+            WeakHashMap weakHashMap = gpc.a;
+            recyclerView.postOnAnimation(ge9Var);
+            return;
+        }
+        recyclerView.requestLayout();
     }
 }

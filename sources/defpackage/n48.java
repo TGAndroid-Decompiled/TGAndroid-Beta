@@ -1,3 +1,7 @@
 package defpackage;
-public interface n48 {
+public final class n48 extends ll0 {
+    @Override
+    public final void a(vyd vydVar) {
+        vydVar.n(this);
+    }
 }

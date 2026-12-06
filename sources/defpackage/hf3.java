@@ -1,142 +1,220 @@
 package defpackage;
-public final class hf3 extends jf3 implements Comparable {
-    public final boolean E;
-    public final boolean e;
-    public final boolean f;
-    public final boolean h;
-    public final boolean n;
-    public final int r;
-    public final int s;
-    public final int w;
-    public final int x;
-    public final int y;
 
-    public hf3(int i, f9c f9cVar, int i2, gf3 gf3Var, int i3, String str, String str2) {
-        super(i, f9cVar, i2);
-        boolean z;
-        boolean z2;
-        yf9 yf9Var;
-        int i4;
-        int i5;
-        int bitCount;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        boolean z6 = false;
-        this.f = wx6.c(i3, false);
-        int i6 = this.d.e;
-        int i7 = gf3Var.C;
-        yf9 yf9Var2 = gf3Var.y;
-        int i8 = i6 & (~i7);
-        if ((i8 & 1) != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.h = z;
-        if ((i8 & 2) != 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.n = z2;
-        if (str2 != null) {
-            yf9Var = rs5.u(str2);
-        } else if (yf9Var2.isEmpty()) {
-            yf9Var = rs5.u("");
-        } else {
-            yf9Var = yf9Var2;
-        }
-        int i9 = 0;
-        while (true) {
-            if (i9 < yf9Var.d) {
-                i4 = lf3.g(this.d, (String) yf9Var.get(i9), gf3Var.D);
-                if (i4 > 0) {
-                    break;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.Choreographer;
+import android.widget.ImageView;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+import org.webrtc.EglBase;
+import org.webrtc.EglBase10Impl;
+import org.webrtc.EglBase14Impl;
+import org.webrtc.EglRenderer;
+public final class hf3 implements Runnable {
+    public final byte a;
+    public final Object b;
+
+    public hf3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final void run() {
+        awa awaVar;
+        h94 h94Var;
+        in0 in0Var;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                rf3 rf3Var = (rf3) obj;
+                if (rf3Var.g.A0 && Build.VERSION.SDK_INT >= 32 && (awaVar = rf3Var.i) != null && awaVar.b && (h94Var = rf3Var.a) != null) {
+                    h94Var.h.c(10, null).b();
+                    return;
                 }
-                i9++;
-            } else {
-                i4 = 0;
-                i9 = Integer.MAX_VALUE;
-                break;
-            }
+                return;
+            case 1:
+                ((vf3) obj).i.B();
+                return;
+            case 2:
+                qy0[] qy0VarArr = (qy0[]) obj;
+                qy0 qy0Var = qy0VarArr[0];
+                if (qy0Var != null) {
+                    qy0Var.dismiss();
+                    qy0VarArr[0] = null;
+                    return;
+                }
+                return;
+            case 3:
+                ss3 q = ss3.q(((k5) obj).a);
+                q.getMessagesStorage().a.b(new os3(q, (byte) 0));
+                return;
+            case 4:
+                ((wm3) obj).updateColors();
+                return;
+            case 5:
+                ((tgc) obj).updateColors();
+                return;
+            case 6:
+                ((n9) obj).updateColors();
+                return;
+            case 7:
+                ((xl3) ((jp2) obj).b).g0.setAlpha(1.0f);
+                return;
+            case 8:
+                Bundle bundle = new Bundle();
+                xl3 xl3Var = ((il3) obj).a;
+                bundle.putLong("user_id", uic.h(xl3.E0(xl3Var)).e());
+                bundle.putBoolean("my_profile", true);
+                xl3Var.presentFragment(new ProfileActivity(bundle, null));
+                return;
+            case 9:
+                xl3 xl3Var2 = ((ll3) obj).I0;
+                xl3Var2.showDialog(new tr8((e) xl3Var2, 9, true));
+                xl3Var2.A0.setIsEditing(false);
+                xl3Var2.d5(false);
+                return;
+            case 10:
+                xl3 xl3Var3 = ((ol3) obj).b;
+                xl3Var3.A0.setIsEditing(true);
+                xl3Var3.d5(true);
+                return;
+            case 11:
+                yl3 yl3Var = (yl3) obj;
+                yl3Var.a.a(!in0Var.f, true);
+                ul.f3(yl3Var.f, 3000L);
+                return;
+            case 12:
+                ((l4a) obj).W(false);
+                return;
+            case 13:
+                j4a j4aVar = (j4a) obj;
+                wj4 wj4Var = j4aVar.B0;
+                if (wj4Var != null) {
+                    ((cj3) wj4Var).h(false, null, j4aVar.z0, j4aVar.A0);
+                    return;
+                }
+                return;
+            case 14:
+                wn3 wn3Var = (wn3) obj;
+                wn3Var.c = tn3.d;
+                wn3Var.J.clear();
+                int i = wn3Var.G0;
+                if (i >= 0 && i < wn3Var.b()) {
+                    wn3Var.g(wn3Var.G0);
+                }
+                wn3Var.P();
+                return;
+            case 15:
+                co3 co3Var = ((ao3) obj).d;
+                co3Var.s = false;
+                co3Var.w = null;
+                Choreographer.getInstance().removeFrameCallback(co3Var);
+                co3Var.G = 0L;
+                b0d b0dVar = (b0d) co3Var;
+                c0d c0dVar = b0dVar.M;
+                if (c0dVar.d == b0dVar) {
+                    c0dVar.h();
+                    return;
+                }
+                return;
+            case 16:
+                ((eo3) obj).d(null, null);
+                return;
+            case 17:
+                ul.G3((az1) obj);
+                return;
+            case 18:
+                ((ct3) obj).a(false);
+                return;
+            case 19:
+                ((pv3) obj).a();
+                return;
+            case 20:
+                ul.v1(((zba) obj).b.getEditText());
+                return;
+            case 21:
+                ((tw3) obj).e();
+                return;
+            case 22:
+                ((bx3) obj).removeSelfFromStack();
+                return;
+            case 23:
+                EglBase10Impl.EglConnection.b((EglBase10Impl.EglConnection) obj);
+                return;
+            case 24:
+                EglBase14Impl.EglConnection.a((EglBase14Impl.EglConnection) obj);
+                return;
+            case 25:
+                EglRenderer.h((EglRenderer) obj);
+                return;
+            case 26:
+                ((EglBase.EglConnection) obj).release();
+                return;
+            case 27:
+                q11.u(((rx3) ((kv) obj).b).getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
+                return;
+            case 28:
+                rx3 rx3Var = ((qx3) obj).a;
+                rx3Var.n1.setVisibility(4);
+                rx3Var.m1.setVisibility(4);
+                ImageView imageView = rx3Var.s1;
+                imageView.setEnabled(true);
+                imageView.setAlpha(1.0f);
+                return;
+            default:
+                cy3 cy3Var = (cy3) obj;
+                ArrayList arrayList = cy3Var.y;
+                ArrayList arrayList2 = cy3Var.x;
+                if (cy3Var.r != 0) {
+                    TLRPC.TL_sendMessageEmojiInteraction tL_sendMessageEmojiInteraction = new TLRPC.TL_sendMessageEmojiInteraction();
+                    tL_sendMessageEmojiInteraction.msg_id = cy3Var.r;
+                    tL_sendMessageEmojiInteraction.emoticon = cy3Var.w;
+                    tL_sendMessageEmojiInteraction.interaction = new TLRPC.TL_dataJSON();
+                    JSONObject jSONObject = new JSONObject();
+                    try {
+                        jSONObject.put("v", 1);
+                        JSONArray jSONArray = new JSONArray();
+                        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                            JSONObject jSONObject2 = new JSONObject();
+                            jSONObject2.put("i", ((Integer) arrayList.get(i2)).intValue() + 1);
+                            jSONObject2.put("t", ((float) ((Long) arrayList2.get(i2)).longValue()) / 1000.0f);
+                            jSONArray.put(i2, jSONObject2);
+                        }
+                        jSONObject.put("a", jSONArray);
+                        tL_sendMessageEmojiInteraction.interaction.data = jSONObject.toString();
+                        TLRPC.TL_messages_setTyping tL_messages_setTyping = new TLRPC.TL_messages_setTyping();
+                        long j = cy3Var.K;
+                        if (j != 0) {
+                            tL_messages_setTyping.top_msg_id = (int) j;
+                            tL_messages_setTyping.flags |= 1;
+                        }
+                        tL_messages_setTyping.action = tL_sendMessageEmojiInteraction;
+                        tL_messages_setTyping.peer = qh7.s1(cy3Var.b).j1(cy3Var.J);
+                        ConnectionsManager.getInstance(cy3Var.b).sendRequest(tL_messages_setTyping, null);
+                        cy3Var.r = 0;
+                        cy3Var.w = null;
+                        cy3Var.s = 0L;
+                        arrayList2.clear();
+                        arrayList.clear();
+                    } catch (JSONException e) {
+                        cy3Var.r = 0;
+                        cy3Var.w = null;
+                        cy3Var.s = 0L;
+                        arrayList2.clear();
+                        arrayList.clear();
+                        if4.g(e, true);
+                    }
+                }
+                cy3Var.E = null;
+                return;
         }
-        this.r = i9;
-        this.s = i4;
-        if (str2 != null) {
-            i5 = 1088;
-        } else {
-            i5 = gf3Var.A;
-        }
-        int i10 = this.d.f;
-        k08 k08Var = lf3.l;
-        if (i10 != 0 && i10 == i5) {
-            bitCount = Integer.MAX_VALUE;
-        } else {
-            bitCount = Integer.bitCount(i10 & i5);
-        }
-        this.w = bitCount;
-        mr4 mr4Var = this.d;
-        if ((mr4Var.f & 1088) != 0) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        this.E = z3;
-        int f = lf3.f(mr4Var, gf3Var.z);
-        this.x = f;
-        if (lf3.h(str) == null) {
-            z4 = true;
-        } else {
-            z4 = false;
-        }
-        int g = lf3.g(this.d, str, z4);
-        this.y = g;
-        if (i4 <= 0 && ((!yf9Var2.isEmpty() || bitCount <= 0) && ((!yf9Var2.isEmpty() || f == Integer.MAX_VALUE) && !this.h && ((!this.n || g <= 0) && !gf3Var.x)))) {
-            z5 = false;
-        } else {
-            z5 = true;
-        }
-        if (wx6.c(i3, gf3Var.B0) && z5) {
-            z6 = true;
-        }
-        this.e = z6;
-    }
-
-    @Override
-    public final int a() {
-        return this.e ? 1 : 0;
-    }
-
-    @Override
-    public final boolean b(jf3 jf3Var) {
-        hf3 hf3Var = (hf3) jf3Var;
-        return false;
-    }
-
-    @Override
-    public final int compareTo(hf3 hf3Var) {
-        gr2 c = gr2.a.c(this.f, hf3Var.f);
-        Integer valueOf = Integer.valueOf(this.r);
-        Integer valueOf2 = Integer.valueOf(hf3Var.r);
-        dp7 dp7Var = dp7.b;
-        dp7 dp7Var2 = dp7.c;
-        gr2 b = c.b(valueOf, valueOf2, dp7Var2);
-        int i = hf3Var.s;
-        int i2 = this.s;
-        gr2 a = b.a(i2, i);
-        int i3 = hf3Var.w;
-        int i4 = this.w;
-        gr2 c2 = a.a(i4, i3).b(Integer.valueOf(this.x), Integer.valueOf(hf3Var.x), dp7Var2).c(this.h, hf3Var.h);
-        Boolean valueOf3 = Boolean.valueOf(this.n);
-        Boolean valueOf4 = Boolean.valueOf(hf3Var.n);
-        if (i2 != 0) {
-            dp7Var = dp7Var2;
-        }
-        gr2 a2 = c2.b(valueOf3, valueOf4, dp7Var).a(this.y, hf3Var.y);
-        if (i4 == 0) {
-            a2 = a2.d(this.E, hf3Var.E);
-        }
-        return a2.e();
     }
 }

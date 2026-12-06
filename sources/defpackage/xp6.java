@@ -1,60 +1,157 @@
 package defpackage;
 
-import android.graphics.Bitmap;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-public final class xp6 extends ReplacementSpan {
-    public static final int h = 0;
-    public final String a;
-    public final Bitmap b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final Paint f;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import android.view.View;
+import android.widget.TextView;
+public final class xp6 extends TextView {
+    public final Matrix a;
+    public LinearGradient b;
+    public int c;
+    public boolean d;
+    public boolean e;
+    public float f;
+    public long h;
+    public final pa6 n;
+    public boolean r;
+    public int s;
 
-    public xp6(String str, Bitmap bitmap, int i, int i2, int i3, int i4) {
-        Paint paint = new Paint(3);
-        this.f = paint;
-        this.a = str;
-        this.b = bitmap;
-        this.c = i;
-        this.d = i2;
-        this.e = i4;
-        paint.setColor(i3);
+    public xp6(Context context) {
+        super(context);
+        this.a = new Matrix();
+        this.n = new pa6(this, (byte) 17);
     }
 
-    public static xp6 a(String str, int i, float f) {
-        x36 a;
-        if (str != null && !str.isEmpty() && (a = x36.a(str, f, true)) != null) {
-            return new xp6(str, a.a, a.b, a.c, i, a.d);
+    public final void a() {
+        float min = Math.min(ul.M(10.0f) / this.c, 0.49f);
+        int currentTextColor = getCurrentTextColor();
+        int i = 1048575 & currentTextColor;
+        this.b = new LinearGradient(0.0f, 0.0f, this.c, 0.0f, new int[]{i, currentTextColor, currentTextColor, i}, new float[]{0.0f, min, 1.0f - min, 1.0f}, Shader.TileMode.CLAMP);
+        if (this.d) {
+            getPaint().setShader(this.b);
+        } else {
+            getPaint().setShader(null);
         }
-        return null;
-    }
-
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        Bitmap bitmap = this.b;
-        if (bitmap == null) {
-            return;
-        }
-        int color = paint.getColor();
-        Paint paint2 = this.f;
-        paint2.setColor(color);
-        canvas.drawBitmap(bitmap, f, i4 - (this.d - this.e), paint2);
+        this.b.setLocalMatrix(this.a);
+        invalidate();
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            int i3 = this.d;
-            int i4 = this.e;
-            int i5 = -(i3 - i4);
-            fontMetricsInt.ascent = i5;
-            fontMetricsInt.top = i5;
-            fontMetricsInt.descent = i4;
-            fontMetricsInt.bottom = i4;
+    public final void onDraw(Canvas canvas) {
+        float f;
+        boolean z;
+        long j;
+        boolean z2;
+        int measuredWidth = getMeasuredWidth();
+        int M = ul.M(40.0f);
+        float f2 = this.f;
+        float f3 = measuredWidth;
+        if (f2 < f3) {
+            f = t1f.a(f2 / ul.M(10.0f), 0.0f, 1.0f);
+        } else {
+            f = 0.0f;
         }
-        return this.c;
+        Matrix matrix = this.a;
+        matrix.reset();
+        float f4 = this.c;
+        matrix.postScale(xg4.A(1.0f, f, ul.M(10.0f) / f4, 1.0f), 1.0f, f4, 0.0f);
+        matrix.postScale(1.0f - (this.s / this.c), 1.0f, 0.0f, 0.0f);
+        matrix.postTranslate(this.f, 0.0f);
+        this.b.setLocalMatrix(matrix);
+        canvas.save();
+        canvas.translate(-this.f, 0.0f);
+        super.onDraw(canvas);
+        canvas.restore();
+        if (measuredWidth > 0) {
+            float f5 = this.f;
+            if (f5 > 0.0f && f5 + getWidth() > f3 && this.d && this.e) {
+                float f6 = -this.f;
+                float f7 = M;
+                matrix.postTranslate(f6 - ((f6 + f3) + f7), 0.0f);
+                this.b.setLocalMatrix(matrix);
+                canvas.save();
+                canvas.translate((-this.f) + f3 + f7, 0.0f);
+                super.onDraw(canvas);
+                canvas.restore();
+            }
+        }
+        if (this.f < 1.0E-4d) {
+            z = true;
+        } else {
+            z = false;
+        }
+        long uptimeMillis = SystemClock.uptimeMillis();
+        long j2 = this.h;
+        if (j2 != 0 && !z) {
+            j = Math.min(uptimeMillis - j2, 120L);
+        } else {
+            j = 16;
+        }
+        this.h = uptimeMillis;
+        boolean z3 = this.d;
+        pa6 pa6Var = this.n;
+        if ((z3 && this.e) || !z) {
+            float B = f10.B((float) j, 1000.0f, ul.M(60.0f), this.f);
+            this.f = B;
+            if (B > measuredWidth + M) {
+                ul.r(pa6Var);
+                this.r = false;
+                this.e = false;
+                this.f = 0.0f;
+            }
+            invalidate();
+        }
+        if (this.d && !this.e && !(z2 = this.r) && !z2) {
+            this.r = true;
+            ul.f3(pa6Var, 1500L);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        boolean z = false;
+        super.onMeasure(0, i2);
+        this.c = View.MeasureSpec.getSize(i);
+        if (getMeasuredWidth() > this.c - this.s) {
+            z = true;
+        }
+        this.d = z;
+        a();
+    }
+
+    public void setCustomPaddingRight(int i) {
+        boolean z;
+        this.s = i;
+        if (getMeasuredWidth() > this.c - this.s) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.d = z;
+        if (z) {
+            getPaint().setShader(this.b);
+        } else {
+            getPaint().setShader(null);
+        }
+        invalidate();
+    }
+
+    @Override
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(charSequence, bufferType);
+        ul.r(this.n);
+        this.r = false;
+        this.e = false;
+        this.f = 0.0f;
+    }
+
+    @Override
+    public void setTextColor(int i) {
+        super.setTextColor(i);
+        a();
     }
 }

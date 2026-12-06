@@ -1,17 +1,17 @@
 package defpackage;
-public final class pfe implements gx7 {
-    public static final pfe a = new Object();
 
-    static {
-        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)));
+import com.google.android.gms.common.api.Status;
+public final class pfe implements kl9 {
+    public final Status a;
+    public final int b;
+
+    public pfe(Status status, int i) {
+        this.a = status;
+        this.b = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Status a() {
+        return this.a;
     }
 }

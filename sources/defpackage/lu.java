@@ -1,47 +1,49 @@
 package defpackage;
 
 import org.telegram.ui.o;
-public final class lu extends o8f {
+public final class lu extends g2e {
     public final byte a;
-    public final o b;
+    public final Object b;
 
-    public lu(o oVar, byte b) {
+    public lu(Object obj, byte b) {
         this.a = b;
-        this.b = oVar;
+        this.b = obj;
     }
 
     @Override
-    public final void a(boolean z) {
+    public final void a() {
+        switch (this.a) {
+            case 3:
+                ((qla) this.b).P1 = true;
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final boolean b() {
+        boolean z;
         byte b = this.a;
-        o oVar = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                if (z) {
-                    oVar.i0.h(false);
-                    return;
+                o oVar = (o) obj;
+                ttb ttbVar = oVar.R0;
+                if (ttbVar == null || !ttbVar.w()) {
+                    return true;
                 }
-                return;
+                oVar.R0.e(false);
+                return false;
+            case 1:
+                z = ((d95) obj).m;
+                break;
+            case 2:
+                z = ((u95) obj).d;
+                break;
             default:
-                ly0 ly0Var = oVar.J;
-                if (ly0Var != null) {
-                    ly0Var.C0 = z;
-                    return;
-                }
-                return;
+                return super.b();
         }
-    }
-
-    @Override
-    public final void b() {
-        switch (this.a) {
-            case 0:
-                if (pl.E3()) {
-                    new c41(this.b.h0, null).i(ag6.M0(2131743788, null)).j();
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
+        return !z;
     }
 }

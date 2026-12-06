@@ -1,13 +1,91 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import java.util.ArrayList;
-public final class mb4 extends kh0 {
-    public final ArrayList d;
-    public final Bitmap e;
-    public final boolean f;
+import android.content.Context;
+public final class mb4 extends ow4 {
+    public final byte j0;
 
-    public mb4(int r22, defpackage.hvb r23, android.content.Context r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mb4.<init>(int, hvb, android.content.Context):void");
+    public mb4(os8 os8Var, Context context, int i, int i2, Context context2) {
+        super(context, i, i2);
+        this.j0 = (byte) 4;
+    }
+
+    @Override
+    public final void g() {
+        switch (this.j0) {
+            case 4:
+                boolean z = j21.a;
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void n() {
+        switch (this.j0) {
+            case 5:
+                return;
+            default:
+                super.n();
+                return;
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        switch (this.j0) {
+            case 0:
+                super.onAttachedToWindow();
+                setPaused(false);
+                return;
+            case 1:
+                super.onAttachedToWindow();
+                setPaused(false);
+                return;
+            case 2:
+                super.onAttachedToWindow();
+                setPaused(false);
+                return;
+            case 3:
+                super.onAttachedToWindow();
+                setPaused(false);
+                return;
+            default:
+                super.onAttachedToWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        switch (this.j0) {
+            case 0:
+                super.onDetachedFromWindow();
+                setPaused(true);
+                return;
+            case 1:
+                super.onDetachedFromWindow();
+                setPaused(true);
+                return;
+            case 2:
+                super.onDetachedFromWindow();
+                setPaused(true);
+                return;
+            case 3:
+                super.onDetachedFromWindow();
+                setPaused(true);
+                return;
+            default:
+                super.onDetachedFromWindow();
+                return;
+        }
+    }
+
+    public mb4(Context context, int i, int i2, byte b) {
+        super(context, i, i2);
+        this.j0 = b;
+    }
+
+    private final void p() {
     }
 }

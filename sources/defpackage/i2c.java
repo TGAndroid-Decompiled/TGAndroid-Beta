@@ -1,11 +1,16 @@
 package defpackage;
-public enum i2c extends f4c {
+public enum i2c extends m4c {
     public i2c() {
-        super("ScriptDataEscapedEndTagName", 26);
+        super("ScriptDataEscapeStart", 19);
     }
 
     @Override
-    public final void c(p1c p1cVar, jl1 jl1Var) {
-        f4c.b(p1cVar, jl1Var, f4c.L);
+    public final void c(w1c w1cVar, pl1 pl1Var) {
+        if (pl1Var.m('-')) {
+            w1cVar.f('-');
+            w1cVar.a(m4c.K);
+            return;
+        }
+        w1cVar.c = m4c.f;
     }
 }

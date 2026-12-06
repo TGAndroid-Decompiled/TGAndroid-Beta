@@ -1,21 +1,17 @@
 package defpackage;
+public final class i8f implements nx7 {
+    public static final i8f a = new Object();
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public abstract class i8f {
-    public static void a(Status status, Object obj, TaskCompletionSource taskCompletionSource) {
-        if (status.b()) {
-            taskCompletionSource.setResult(obj);
-        } else {
-            taskCompletionSource.setException(gzd.a(status));
-        }
+    static {
+        pvb.y(pvb.p(kvd.class, new ftd(1)));
     }
 
-    public static void b(Status status, Object obj, TaskCompletionSource taskCompletionSource) {
-        if (status.b()) {
-            taskCompletionSource.trySetResult(obj);
-        } else {
-            taskCompletionSource.trySetException(gzd.a(status));
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

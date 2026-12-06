@@ -1,38 +1,40 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.widget.FrameLayout;
-public final class w1b implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final z1b b;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.tl.TL_stars;
+public final class w1b extends t1b {
+    public final boolean c;
+    public final ImageReceiver d;
 
-    public w1b(z1b z1bVar, byte b) {
-        this.a = b;
-        this.b = z1bVar;
+    public w1b(View view, TL_stars.starGiftAttributeModel stargiftattributemodel) {
+        this.a = stargiftattributemodel.name;
+        this.b = stargiftattributemodel.getRarityPermille();
+        this.c = true;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.d = imageReceiver;
+        c7b.e1(imageReceiver, stargiftattributemodel.document, 160);
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        z1b z1bVar = this.b;
-        switch (b) {
-            case 0:
-                z1bVar.z0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                z1bVar.d(z1bVar.b0);
-                return;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float x = a10.x((float) Math.pow((floatValue * 2.0f) - 2.0f, 2.0d), 0.075f, floatValue, 1.0f);
-                z1bVar.A0 = x;
-                FrameLayout frameLayout = z1bVar.b;
-                frameLayout.setScaleX(x);
-                frameLayout.setScaleY(z1bVar.A0);
-                z1bVar.invalidate();
-                return;
-            default:
-                z1bVar.z0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                z1bVar.d(z1bVar.b0);
-                return;
+    public final void a() {
+        if (this.c) {
+            this.d.K();
         }
+    }
+
+    @Override
+    public final boolean b() {
+        if (this.d.y() != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public w1b(gf0 gf0Var, TL_stars.starGiftAttributeModel stargiftattributemodel) {
+        this.a = stargiftattributemodel.name;
+        this.b = stargiftattributemodel.getRarityPermille();
+        this.c = false;
+        this.d = gf0Var.getImageReceiver();
     }
 }

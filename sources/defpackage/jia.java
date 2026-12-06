@@ -1,82 +1,54 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class jia extends qfc {
-    static {
-        qfc.h(new qfc());
-    }
-
-    public static rfc i(int i, int i2, int i3, int i4, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3) {
-        rfc L = rfc.L(jia.class);
-        L.d = i;
-        L.k = i4;
-        L.m = charSequence;
-        L.n = charSequence2;
-        L.o = charSequence3;
-        L.C = (i3 << 32) | (i2 & 4294967295L);
-        return L;
+import java.util.Comparator;
+import java.util.Iterator;
+import java.util.SortedSet;
+public final class jia extends iia implements SortedSet {
+    @Override
+    public final Comparator comparator() {
+        return ((SortedSet) this.a).comparator();
     }
 
     @Override
-    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
-        boolean z2;
-        int i;
-        float f;
-        long j = rfcVar.C;
-        int i2 = (int) j;
-        int i3 = (int) (j >>> 32);
-        kia kiaVar = (kia) view;
-        int i4 = rfcVar.k;
-        CharSequence charSequence = rfcVar.m;
-        CharSequence charSequence2 = rfcVar.n;
-        CharSequence charSequence3 = rfcVar.o;
-        TextView textView = kiaVar.e;
-        TextView textView2 = kiaVar.f;
-        int i5 = 0;
-        if (i2 == 0 && i3 == 0) {
-            z2 = false;
-        } else {
-            z2 = true;
+    public final Object first() {
+        Iterator it = this.a.iterator();
+        it.getClass();
+        lq8 lq8Var = this.b;
+        lq8Var.getClass();
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (lq8Var.apply(next)) {
+                return next;
+            }
         }
-        kiaVar.n = z2;
-        FrameLayout frameLayout = kiaVar.c;
-        if (i4 != 0) {
-            i = 0;
-        } else {
-            i = 8;
-        }
-        frameLayout.setVisibility(i);
-        float f2 = 0.0f;
-        if (i4 == 0) {
-            f = pl.M(2.0f);
-        } else {
-            f = 0.0f;
-        }
-        textView.setTranslationX(f);
-        if (i4 == 0) {
-            f2 = pl.M(2.0f);
-        }
-        textView2.setTranslationX(f2);
-        kiaVar.b.b(i2, i3);
-        kiaVar.d.setImageResource(i4);
-        textView.setText(charSequence);
-        boolean isEmpty = TextUtils.isEmpty(charSequence2);
-        kiaVar.r = !isEmpty;
-        if (isEmpty) {
-            i5 = 8;
-        }
-        textView2.setVisibility(i5);
-        textView2.setText(charSequence2);
-        kiaVar.setValue(charSequence3);
-        kiaVar.updateColors();
+        ka5.n();
+        return null;
     }
 
     @Override
-    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
-        return new kia(context, hvbVar);
+    public final SortedSet headSet(Object obj) {
+        return new iia(((SortedSet) this.a).headSet(obj), this.b);
+    }
+
+    @Override
+    public final Object last() {
+        SortedSet sortedSet = (SortedSet) this.a;
+        while (true) {
+            Object last = sortedSet.last();
+            if (this.b.apply(last)) {
+                return last;
+            }
+            sortedSet = sortedSet.headSet(last);
+        }
+    }
+
+    @Override
+    public final SortedSet subSet(Object obj, Object obj2) {
+        return new iia(((SortedSet) this.a).subSet(obj, obj2), this.b);
+    }
+
+    @Override
+    public final SortedSet tailSet(Object obj) {
+        return new iia(((SortedSet) this.a).tailSet(obj), this.b);
     }
 }

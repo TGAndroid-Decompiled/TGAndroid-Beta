@@ -1,17 +1,11 @@
 package defpackage;
-public final class jbf implements gx7 {
-    public static final jbf a = new Object();
 
-    static {
-        wub.z(wub.q(fvd.class, new atd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
+import org.telegram.ui.Dictation.DictationAsr;
+public abstract class jbf {
+    public static boolean a() {
+        if (qh7.e1().getBoolean("asr_live_text", true) && DictationAsr.N()) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
     }
 }

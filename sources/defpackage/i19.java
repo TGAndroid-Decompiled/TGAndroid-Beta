@@ -1,162 +1,139 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.ColorMatrixColorFilter;
 import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class i19 extends LinearLayout implements evb {
-    public final hvb a;
-    public final gf6 b;
-    public final ImageReceiver c;
-    public final TextView d;
-    public boolean e;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import org.telegram.messenger.Utilities;
+public final class i19 implements k19 {
+    public Bitmap a;
+    public Canvas b;
+    public final Paint c;
+    public final Paint d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public final l19 i;
 
-    public i19(Context context, hvb hvbVar) {
-        super(context);
+    public i19(l19 l19Var) {
+        this.i = l19Var;
+        Paint paint = new Paint();
+        this.c = paint;
+        Paint paint2 = new Paint();
+        this.d = paint2;
+        paint.setFlags(7);
+        paint.setFilterBitmap(true);
+        paint2.setFlags(7);
+        paint2.setFilterBitmap(true);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP));
+        paint.setColorFilter(new ColorMatrixColorFilter(new float[]{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 60.0f, -7500.0f}));
+    }
+
+    @Override
+    public final void b(z58 z58Var, Canvas canvas) {
+        Canvas canvas2;
         int i;
         int i2;
-        int i3;
-        int i4;
-        int i5;
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.c = imageReceiver;
-        this.a = hvbVar;
-        setOrientation(1);
-        gf6 gf6Var = new gf6();
-        this.b = gf6Var;
-        int i6 = lvb.G6;
-        int v0 = lvb.v0(i6, hvbVar);
-        gf6Var.g(lvb.p1(0.05f, v0), lvb.p1(0.15f, v0), lvb.p1(0.1f, v0), lvb.p1(0.3f, v0));
-        gf6Var.j(4.0f);
-        gf6Var.x.setStrokeWidth(pl.M(1.0f));
-        imageReceiver.q0(pl.M(4.0f));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        if (ag6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        textView.setGravity(i);
-        jwb.X(textView, i6, hvbVar);
-        textView.setTextSize(1, 16.0f);
-        boolean z = ag6.a0;
-        if (z) {
-            i2 = 70;
-        } else {
-            i2 = 18;
-        }
-        if (z) {
-            i3 = 18;
-        } else {
-            i3 = 70;
-        }
-        addView(textView, j0f.t(-1, -2, 55, i2, 10, i3, 4));
-        TextView textView2 = new TextView(context);
-        textView2.setGravity(ag6.a0 ? 5 : 3);
-        xq8.x(textView2, lvb.z6, hvbVar, null, 2131752662);
-        textView2.setTextSize(1, 13.0f);
-        boolean z2 = ag6.a0;
-        if (z2) {
-            i4 = 70;
-        } else {
-            i4 = 18;
-        }
-        if (z2) {
-            i5 = 18;
-        } else {
-            i5 = 70;
-        }
-        addView(textView2, j0f.t(-1, -2, 55, i4, 0, i5, 8));
-        setWillNotDraw(false);
-    }
-
-    public final void a(TLRPC.TL_businessLocation tL_businessLocation, boolean z) {
-        if (tL_businessLocation != null) {
-            this.d.setText(tL_businessLocation.address);
-            TLRPC.GeoPoint geoPoint = tL_businessLocation.geo_point;
-            ImageReceiver imageReceiver = this.c;
-            if (geoPoint != null) {
-                imageReceiver.c0(lr5.p(q5d.b(tL_businessLocation.geo_point, pl.M(44.0f), pl.M(44.0f), 15, Math.min(2, (int) Math.ceil(pl.p)))), "44_44", this.b, 0L, null, null, 0);
+        l19 l19Var = (l19) z58Var.b;
+        l19 l19Var2 = this.i;
+        Paint paint = l19Var2.a;
+        Bitmap bitmap = this.a;
+        if (bitmap != null && !bitmap.isRecycled()) {
+            int a = (int) ((1.0f - ((t1f.a(l19Var2.f, 0.2f, 0.3f) - 0.2f) / 0.10000001f)) * 255.0f);
+            float width = (l19Var2.getWidth() - this.f) / 2.0f;
+            canvas.save();
+            canvas.translate(0.0f, -ul.M(32.0f));
+            if (a != 255) {
+                this.a.eraseColor(0);
+                this.b.save();
+                this.b.scale(this.a.getWidth() / this.g, this.a.getHeight() / this.h);
+                float f = -width;
+                this.b.translate(f, 0.0f);
+                l19Var.b(this.b);
+                this.b.restore();
+                this.b.save();
+                this.b.scale(this.a.getWidth() / this.g, this.a.getHeight() / this.h);
+                jt7 jt7Var = l19Var2.n;
+                Canvas canvas3 = this.b;
+                if (jt7Var != null) {
+                    canvas3.save();
+                    this.b.translate(f, ul.M(32.0f));
+                    jt7 jt7Var2 = l19Var2.n;
+                    if (jt7Var2.c) {
+                        Canvas canvas4 = this.b;
+                        float centerX = l19Var2.n.e.centerX();
+                        RectF rectF = l19Var2.n.e;
+                        canvas4.drawCircle(centerX, rectF.bottom - (rectF.width() / 2.0f), Math.min(jt7Var2.e.width(), l19Var2.n.e.height()) / 2.0f, paint);
+                    } else if (jt7Var2.b) {
+                        this.b.drawPath(jt7Var2.d, paint);
+                    } else {
+                        float max = Math.max(jt7Var2.e.width(), l19Var2.n.e.height()) / 2.0f;
+                        this.b.drawRoundRect(l19Var2.n.e, max, max, paint);
+                    }
+                    this.b.restore();
+                } else {
+                    canvas3.drawRect(0.0f, 0.0f, this.f, ul.M(32.0f), paint);
+                }
+                this.b.restore();
+                Utilities.stackBlurBitmap(this.a, (int) ((l19Var2.d * 2.0f) / 6.0f));
+                canvas.save();
+                canvas.translate(width, 0.0f);
+                i = 255;
+                canvas2 = canvas;
+                canvas2.saveLayer(0.0f, 0.0f, this.g, this.h, null);
+                canvas2.scale(this.g / this.a.getWidth(), this.h / this.a.getHeight());
+                canvas2.drawBitmap(this.a, 0.0f, 0.0f, this.c);
+                canvas2.drawBitmap(this.a, 0.0f, 0.0f, this.d);
+                canvas2.restore();
+                canvas2.restore();
             } else {
-                imageReceiver.g0(null);
+                canvas2 = canvas;
+                i = 255;
             }
-        }
-        this.e = z;
-        setPadding(0, 0, 0, z ? 1 : 0);
-        invalidate();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int width;
-        float f;
-        if (ag6.a0) {
-            width = pl.M(16.0f);
-        } else {
-            width = getWidth() - pl.M(60.0f);
-        }
-        float f2 = width;
-        ImageReceiver imageReceiver = this.c;
-        imageReceiver.i0(f2, pl.M(8.0f), pl.M(44.0f), pl.M(44.0f));
-        imageReceiver.h(canvas, null);
-        super.onDraw(canvas);
-        if (this.e) {
-            Paint U0 = lvb.U0("paintDivider", this.a);
-            if (U0 == null) {
-                U0 = lvb.j0;
+            if (a != 0) {
+                if (a != i) {
+                    Canvas canvas5 = canvas2;
+                    i2 = a;
+                    canvas5.saveLayerAlpha(width, 0.0f, width + this.f, this.e, i2);
+                    canvas2 = canvas5;
+                } else {
+                    i2 = a;
+                }
+                l19Var.b(canvas2);
+                if (i2 != i) {
+                    canvas2.restore();
+                }
             }
-            Paint paint = U0;
-            float f3 = 21.33f;
-            if (ag6.a0) {
-                f = 0.0f;
-            } else {
-                f = 21.33f;
-            }
-            float M = pl.M(f);
-            float measuredHeight = getMeasuredHeight() - 1;
-            int width2 = getWidth();
-            if (!ag6.a0) {
-                f3 = 0.0f;
-            }
-            canvas.drawRect(M, measuredHeight, width2 - pl.M(f3), getMeasuredHeight(), paint);
+            canvas2.restore();
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
-
-    @Override
-    public final void updateColors() {
-        gf6 gf6Var = this.b;
-        if (gf6Var != null) {
-            try {
-                int v0 = lvb.v0(lvb.G6, this.a);
-                gf6Var.g(lvb.p1(0.05f, v0), lvb.p1(0.15f, v0), lvb.p1(0.1f, v0), lvb.p1(0.3f, v0));
-                invalidate();
-            } catch (Exception e) {
-                ef4.g(e, true);
-            }
+    public final void d(int i, int i2) {
+        Bitmap bitmap = this.a;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.a = null;
         }
+        this.f = Math.min(ul.M(120.0f), i);
+        int min = Math.min(ul.M(220.0f), i2);
+        this.e = min;
+        this.g = this.f;
+        int M = ul.M(32.0f) + min;
+        this.h = M;
+        this.a = Bitmap.createBitmap((int) (this.g / 6.0f), (int) (M / 6.0f), Bitmap.Config.ARGB_8888);
+        this.b = new Canvas(this.a);
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.b && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+    public final void a(float f) {
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void c(float f) {
     }
 }

@@ -1,25 +1,26 @@
 package defpackage;
-
-import android.view.View;
-public final class f85 implements View.OnClickListener {
+public final class f85 implements Runnable {
     public final byte a;
-    public final xp7 b;
+    public final j75 b;
+    public final String c;
 
-    public f85(xp7 xp7Var, byte b) {
+    public f85(j75 j75Var, String str, byte b) {
         this.a = b;
-        this.b = xp7Var;
+        this.b = j75Var;
+        this.c = str;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        xp7 xp7Var = this.b;
+        String str = this.c;
+        j75 j75Var = this.b;
         switch (b) {
             case 0:
-                xp7Var.dismiss();
+                j75Var.a(str);
                 return;
             default:
-                xp7Var.dismiss();
+                j75Var.a(str);
                 return;
         }
     }

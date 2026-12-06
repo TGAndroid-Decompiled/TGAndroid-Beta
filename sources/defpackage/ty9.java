@@ -1,10 +1,10 @@
 package defpackage;
-public final class ty9 {
-    public final String a;
-    public final String b;
 
-    public ty9(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
+import android.view.Surface;
+public interface ty9 {
+    void a(int i, int i2);
+
+    boolean b();
+
+    Surface getSurface();
 }

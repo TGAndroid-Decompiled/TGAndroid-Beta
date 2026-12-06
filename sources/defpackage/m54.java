@@ -1,63 +1,76 @@
 package defpackage;
-public final class m54 {
-    public static final m54 E;
-    public static final m54[] F;
-    public static final m54 a;
-    public static final m54 b;
-    public static final m54 c;
-    public static final m54 d;
-    public static final m54 e;
-    public static final m54 f;
-    public static final m54 h;
-    public static final m54 n;
-    public static final m54 r;
-    public static final m54 s;
-    public static final m54 w;
-    public static final m54 x;
-    public static final m54 y;
 
-    static {
-        ?? r0 = new Enum("ERROR_CORRECTION", 0);
-        a = r0;
-        ?? r1 = new Enum("CHARACTER_SET", 1);
-        b = r1;
-        Enum r3 = new Enum("DATA_MATRIX_SHAPE", 2);
-        Enum r5 = new Enum("DATA_MATRIX_COMPACT", 3);
-        Enum r7 = new Enum("MIN_SIZE", 4);
-        Enum r9 = new Enum("MAX_SIZE", 5);
-        ?? r11 = new Enum("MARGIN", 6);
-        c = r11;
-        ?? r13 = new Enum("PDF417_COMPACT", 7);
-        d = r13;
-        ?? r15 = new Enum("PDF417_COMPACTION", 8);
-        e = r15;
-        ?? r2 = new Enum("PDF417_DIMENSIONS", 9);
-        f = r2;
-        ?? r4 = new Enum("PDF417_AUTO_ECI", 10);
-        h = r4;
-        ?? r6 = new Enum("AZTEC_LAYERS", 11);
-        n = r6;
-        ?? r8 = new Enum("QR_VERSION", 12);
-        r = r8;
-        ?? r10 = new Enum("QR_MASK_PATTERN", 13);
-        s = r10;
-        ?? r12 = new Enum("QR_COMPACT", 14);
-        w = r12;
-        ?? r14 = new Enum("GS1_FORMAT", 15);
-        x = r14;
-        ?? r02 = new Enum("FORCE_CODE_SET", 16);
-        y = r02;
-        Enum r16 = new Enum("FORCE_C40", 17);
-        ?? r22 = new Enum("CODE128_COMPACT", 18);
-        E = r22;
-        F = new m54[]{r0, r1, r3, r5, r7, r9, r11, r13, r15, r2, r4, r6, r8, r10, r12, r14, r02, r16, r22};
+import android.animation.ValueAnimator;
+import android.view.ViewGroup;
+import java.io.Serializable;
+public final class m54 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
+
+    public m54(qoa qoaVar, int i, tna tnaVar) {
+        this.a = (byte) 3;
+        this.c = qoaVar;
+        this.b = i;
+        this.d = tnaVar;
     }
 
-    public static m54 valueOf(String str) {
-        return (m54) Enum.valueOf(m54.class, str);
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float f;
+        byte b = this.a;
+        Object obj = this.d;
+        int i = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                o54 o54Var = (o54) obj2;
+                float[] fArr = (float[]) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                for (int i2 = 0; i2 < 3; i2++) {
+                    float[] fArr2 = o54Var.f;
+                    float f2 = fArr[i2];
+                    if (i2 == i) {
+                        f = 1.0f;
+                    } else {
+                        f = 0.0f;
+                    }
+                    fArr2[i2] = ul.T1(f2, f, floatValue);
+                }
+                o54Var.a();
+                return;
+            case 1:
+                i36 i36Var = (i36) obj2;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                i36Var.k1.a = qo2.f(floatValue2, ((Integer) obj).intValue(), i);
+                e36 e36Var = i36Var.C0;
+                if (e36Var != null) {
+                    e36Var.invalidate();
+                    return;
+                }
+                return;
+            case 2:
+                q38 q38Var = (q38) obj2;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                q38Var.a1.a = qo2.f(floatValue3, ((Integer) obj).intValue(), i);
+                m38 m38Var = q38Var.t0;
+                if (m38Var != null) {
+                    m38Var.invalidate();
+                    return;
+                }
+                return;
+            default:
+                ((qoa) obj2).e.U1.put(i, (Float) valueAnimator.getAnimatedValue());
+                ((tna) obj).invalidate();
+                return;
+        }
     }
 
-    public static m54[] values() {
-        return (m54[]) F.clone();
+    public m54(ViewGroup viewGroup, Serializable serializable, int i, byte b) {
+        this.a = b;
+        this.c = viewGroup;
+        this.d = serializable;
+        this.b = i;
     }
 }

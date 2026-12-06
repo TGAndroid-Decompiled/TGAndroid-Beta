@@ -1,190 +1,122 @@
 package defpackage;
 
-import android.net.Uri;
-import android.util.Base64;
-import android.util.SparseArray;
-import org.telegram.tgnet.TLRPC;
-public final class vn8 {
-    public final SparseArray a = new SparseArray();
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import org.telegram.ui.Components.RadialProgress2;
+public final class vn8 extends Drawable {
+    public final TextPaint a;
+    public final TextPaint b;
+    public RadialProgress2 c;
+    public boolean d;
+    public StaticLayout g;
+    public StaticLayout h;
+    public String e = "";
+    public CharSequence f = "";
+    public int m = -1;
+    public final int i = ul.M(64.0f);
+    public final int j = ul.M(10.66f);
+    public final int k = ul.M(12.0f);
+    public final int l = ul.M(4.0f);
 
-    public static int a(TLRPC.TL_inputMediaPoll tL_inputMediaPoll, TLRPC.InputMedia inputMedia) {
-        if (tL_inputMediaPoll.attached_media == inputMedia) {
-            return -2;
+    public vn8() {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        textPaint.setTextSize(ul.M(15.0f));
+        textPaint.setTypeface(ul.o());
+        TextPaint textPaint2 = new TextPaint(1);
+        this.b = textPaint2;
+        textPaint2.setTextSize(ul.M(13.0f));
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        boolean z = this.d;
+        TextPaint textPaint = this.b;
+        TextPaint textPaint2 = this.a;
+        if (z) {
+            int alpha = textPaint2.getAlpha();
+            int alpha2 = textPaint.getAlpha();
+            textPaint2.setColor(svb.x0(null, svb.G6, false));
+            textPaint2.setAlpha(alpha);
+            textPaint.setColor(svb.x0(null, svb.y6, false));
+            textPaint.setAlpha(alpha2);
         }
-        if (tL_inputMediaPoll.solution_media == inputMedia) {
-            return -3;
-        }
-        int size = tL_inputMediaPoll.poll.answers.size();
-        for (int i = 0; i < size; i++) {
-            if (tL_inputMediaPoll.poll.answers.get(i).input_media == inputMedia) {
-                return i;
+        int width = getBounds().width();
+        int i = this.i;
+        if (width > 0 && (width != this.m || this.g == null || this.h == null)) {
+            this.m = width;
+            int i2 = (width - i) - this.k;
+            if (i2 <= 0) {
+                this.g = null;
+                this.h = null;
+            } else {
+                float f = i2;
+                CharSequence ellipsize = TextUtils.ellipsize(this.e, textPaint2, f, TextUtils.TruncateAt.MIDDLE);
+                CharSequence ellipsize2 = TextUtils.ellipsize(this.f, textPaint, f, TextUtils.TruncateAt.END);
+                Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+                this.g = new StaticLayout(ellipsize, textPaint2, i2, alignment, 1.0f, 0.0f, false);
+                this.h = new StaticLayout(ellipsize2, textPaint, i2, alignment, 1.0f, 0.0f, false);
             }
         }
-        return -1;
-    }
-
-    public static String c(int i, TLRPC.Message message) {
-        SparseArray<String> sparseArray;
-        if (message != null && (sparseArray = message.pollMediaAttachPaths) != null) {
-            return sparseArray.get(i);
-        }
-        return null;
-    }
-
-    public static TLRPC.InputMedia d(TLRPC.TL_inputMediaPoll tL_inputMediaPoll) {
-        TLRPC.InputMedia inputMedia = tL_inputMediaPoll.attached_media;
-        if (inputMedia != null) {
-            return inputMedia;
-        }
-        TLRPC.InputMedia inputMedia2 = tL_inputMediaPoll.solution_media;
-        if (inputMedia2 != null) {
-            return inputMedia2;
-        }
-        int size = tL_inputMediaPoll.poll.answers.size();
-        for (int i = 0; i < size; i++) {
-            TLRPC.InputMedia inputMedia3 = tL_inputMediaPoll.poll.answers.get(i).input_media;
-            if (inputMedia3 != null) {
-                return inputMedia3;
-            }
-        }
-        return null;
-    }
-
-    public static TLRPC.InputMedia e(TLRPC.TL_inputMediaPoll tL_inputMediaPoll, int i) {
-        TLRPC.PollAnswer pollAnswer;
-        if (i == -2) {
-            return tL_inputMediaPoll.attached_media;
-        }
-        if (i == -3) {
-            return tL_inputMediaPoll.solution_media;
-        }
-        if (i < 0 || i >= tL_inputMediaPoll.poll.answers.size() || (pollAnswer = tL_inputMediaPoll.poll.answers.get(i)) == null) {
-            return null;
-        }
-        return pollAnswer.input_media;
-    }
-
-    public static TLRPC.MessageMedia f(TLRPC.TL_messageMediaPoll tL_messageMediaPoll, int i) {
-        TLRPC.PollAnswer pollAnswer;
-        if (i == -2) {
-            return tL_messageMediaPoll.attached_media;
-        }
-        if (i == -3) {
-            return tL_messageMediaPoll.results.solution_media;
-        }
-        if (i < 0 || i >= tL_messageMediaPoll.poll.answers.size() || (pollAnswer = tL_messageMediaPoll.poll.answers.get(i)) == null) {
-            return null;
-        }
-        return pollAnswer.media;
-    }
-
-    public static byte[] g(Uri uri) {
-        try {
-            String queryParameter = uri.getQueryParameter("option");
-            if (queryParameter != null) {
-                return Base64.decode(queryParameter, 9);
-            }
-            return null;
-        } catch (Throwable unused) {
-            return null;
+        if (this.g != null && this.h != null) {
+            Rect bounds = getBounds();
+            float f2 = bounds.left + i;
+            float f3 = bounds.top + this.j;
+            this.c.p(ul.M(10.0f) + bounds.left, ul.M(9.0f) + bounds.top, ul.M(42.0f) + ul.M(10.0f) + bounds.left, ul.M(42.0f) + ul.M(9.0f) + bounds.top);
+            canvas.save();
+            canvas.translate(f2, f3);
+            this.g.draw(canvas);
+            canvas.restore();
+            canvas.save();
+            canvas.translate(f2, this.g.getHeight() + f3 + this.l);
+            this.h.draw(canvas);
+            canvas.restore();
+            this.c.draw(canvas);
         }
     }
 
-    public static void i(TLRPC.TL_inputMediaPoll tL_inputMediaPoll, int i) {
-        TLRPC.PollAnswer pollAnswer;
-        if (i == -2) {
-            tL_inputMediaPoll.attached_media = null;
-        } else if (i == -3) {
-            tL_inputMediaPoll.solution_media = null;
-        } else if (i >= 0 && i < tL_inputMediaPoll.poll.answers.size() && (pollAnswer = tL_inputMediaPoll.poll.answers.get(i)) != null) {
-            pollAnswer.input_media = null;
-        }
+    @Override
+    public final int getIntrinsicHeight() {
+        Paint.FontMetricsInt fontMetricsInt = this.a.getFontMetricsInt();
+        int i = fontMetricsInt.descent - fontMetricsInt.ascent;
+        int i2 = this.j;
+        int i3 = i + i2 + this.l;
+        Paint.FontMetricsInt fontMetricsInt2 = this.b.getFontMetricsInt();
+        return (fontMetricsInt2.descent - fontMetricsInt2.ascent) + i3 + i2;
     }
 
-    public static void j(TLRPC.Message message, String str, int i) {
-        if (message == null) {
-            return;
-        }
-        SparseArray<String> sparseArray = message.pollMediaAttachPaths;
-        if (sparseArray == null) {
-            sparseArray = new SparseArray<>();
-            message.pollMediaAttachPaths = sparseArray;
-        }
-        sparseArray.put(i, str);
+    @Override
+    public final int getOpacity() {
+        return -3;
     }
 
-    public static void k(TLRPC.TL_inputMediaPoll tL_inputMediaPoll, int i, TLRPC.InputMedia inputMedia) {
-        if (i == -2) {
-            tL_inputMediaPoll.attached_media = inputMedia;
-        } else if (i == -3) {
-            tL_inputMediaPoll.solution_media = inputMedia;
-        } else if (i >= 0 && i < tL_inputMediaPoll.poll.answers.size()) {
-            TLRPC.PollAnswer pollAnswer = tL_inputMediaPoll.poll.answers.get(i);
-            if (pollAnswer instanceof TLRPC.TL_inputPollAnswer) {
-                pollAnswer.input_media = inputMedia;
-                return;
-            }
-            TLRPC.TL_inputPollAnswer tL_inputPollAnswer = new TLRPC.TL_inputPollAnswer();
-            tL_inputPollAnswer.input_media = inputMedia;
-            tL_inputPollAnswer.text = pollAnswer.text;
-            tL_inputPollAnswer.media = pollAnswer.media;
-            tL_inputPollAnswer.option = pollAnswer.option;
-            tL_inputMediaPoll.poll.answers.set(i, tL_inputPollAnswer);
-        }
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.m = -1;
+        this.g = null;
+        this.h = null;
     }
 
-    public static void l(TLRPC.TL_messageMediaPoll tL_messageMediaPoll, int i, TLRPC.MessageMedia messageMedia) {
-        if (i == -2) {
-            tL_messageMediaPoll.attached_media = messageMedia;
-        } else if (i == -3) {
-            tL_messageMediaPoll.results.solution_media = messageMedia;
-        } else if (i >= 0 && i < tL_messageMediaPoll.poll.answers.size()) {
-            TLRPC.PollAnswer pollAnswer = tL_messageMediaPoll.poll.answers.get(i);
-            if (pollAnswer instanceof TLRPC.TL_inputPollAnswer) {
-                TLRPC.TL_pollAnswer tL_pollAnswer = new TLRPC.TL_pollAnswer();
-                tL_pollAnswer.text = pollAnswer.text;
-                tL_pollAnswer.option = r0;
-                byte[] bArr = {(byte) (i + 48)};
-                tL_pollAnswer.media = messageMedia;
-                tL_messageMediaPoll.poll.answers.set(i, tL_pollAnswer);
-                return;
-            }
-            pollAnswer.media = messageMedia;
-            TLRPC.TL_inputPollAnswer tL_inputPollAnswer = new TLRPC.TL_inputPollAnswer();
-            tL_inputPollAnswer.text = pollAnswer.text;
-            tL_inputPollAnswer.media = pollAnswer.media;
-            tL_inputPollAnswer.option = pollAnswer.option;
-        }
+    @Override
+    public final void setAlpha(int i) {
+        this.c.E = i / 255.0f;
+        this.a.setAlpha(i);
+        this.b.setAlpha(i);
+        invalidateSelf();
     }
 
-    public final mn8 b(int i) {
-        return (mn8) this.a.get(i);
-    }
-
-    public final void h(int i) {
-        SparseArray sparseArray = this.a;
-        int size = sparseArray.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            if (sparseArray.keyAt(i2) > i) {
-                if (i >= 0) {
-                    SparseArray clone = sparseArray.clone();
-                    sparseArray.clear();
-                    int size2 = clone.size();
-                    for (int i3 = 0; i3 < size2; i3++) {
-                        int keyAt = clone.keyAt(i3);
-                        mn8 mn8Var = (mn8) clone.valueAt(i3);
-                        if (keyAt < i) {
-                            sparseArray.put(keyAt, mn8Var);
-                        }
-                        if (keyAt > i) {
-                            sparseArray.put(keyAt - 1, mn8Var);
-                        }
-                    }
-                    return;
-                }
-                return;
-            }
-        }
-        sparseArray.remove(i);
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+        this.b.setColorFilter(colorFilter);
+        invalidateSelf();
     }
 }

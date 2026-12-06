@@ -2,12 +2,8 @@ package defpackage;
 
 import android.content.ClipData;
 import android.view.ContentInfo;
-public interface xx2 {
-    int a();
-
-    ClipData b();
-
-    ContentInfo e();
-
-    int f();
+public abstract class xx2 {
+    public static ContentInfo.Builder a(ClipData clipData, int i) {
+        return new ContentInfo.Builder(clipData, i);
+    }
 }

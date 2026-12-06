@@ -1,62 +1,22 @@
 package defpackage;
+public final class dk2 {
+    public static final dk2 a;
+    public static final dk2[] b;
+    dk2 EF0;
 
-import java.io.FilterInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-public final class dk2 extends FilterInputStream {
-    public int a;
-    public int b;
-
-    public dk2(InputStream inputStream) {
-        super(inputStream);
-        this.a = -1;
-        this.b = -1;
+    static {
+        Enum r0 = new Enum("NONE", 0);
+        Enum r1 = new Enum("ALL_JSON_OBJECTS", 1);
+        ?? r3 = new Enum("POLYMORPHIC", 2);
+        a = r3;
+        b = new dk2[]{r0, r1, r3};
     }
 
-    @Override
-    public final boolean markSupported() {
-        return false;
+    public static dk2 valueOf(String str) {
+        return (dk2) Enum.valueOf(dk2.class, str);
     }
 
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        bArr.getClass();
-        if (i >= 0 && i2 >= 0 && i2 <= bArr.length - i) {
-            if (i2 == 0) {
-                return 0;
-            }
-            int read = read();
-            if (read == -1) {
-                return -1;
-            }
-            bArr[i] = (byte) read;
-            int i3 = 1;
-            while (i3 < i2) {
-                try {
-                    int read2 = read();
-                    if (read2 == -1) {
-                        break;
-                    }
-                    bArr[i + i3] = (byte) read2;
-                    i3++;
-                } catch (IOException unused) {
-                }
-            }
-            return i3;
-        }
-        throw new IndexOutOfBoundsException();
-    }
-
-    @Override
-    public final int read() {
-        int read = super.read();
-        if (read == 3 && this.a == 0 && this.b == 0) {
-            this.a = -1;
-            this.b = -1;
-            read = super.read();
-        }
-        this.a = this.b;
-        this.b = read;
-        return read;
+    public static dk2[] values() {
+        return (dk2[]) b.clone();
     }
 }

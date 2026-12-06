@@ -1,47 +1,62 @@
 package defpackage;
+public enum due implements cld {
+    NO_ERROR(0),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(1),
+    INCOMPATIBLE_OUTPUT(2),
+    INCOMPATIBLE_TFLITE_VERSION(3),
+    MISSING_OP(4),
+    DATA_TYPE_ERROR(6),
+    TFLITE_INTERNAL_ERROR(7),
+    TFLITE_UNKNOWN_ERROR(8),
+    REMOTE_MODEL_INVALID(9),
+    TIME_OUT_FETCHING_MODEL_METADATA(5),
+    MODEL_NOT_DOWNLOADED(100),
+    URI_EXPIRED(101),
+    NO_NETWORK_CONNECTION(102),
+    METERED_NETWORK(103),
+    DOWNLOAD_FAILED(104),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(105),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(106),
+    REMOTE_MODEL_INVALID(107),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(108),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(109),
+    REMOTE_MODEL_INVALID(110),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(111),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(112),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(113),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(114),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(115),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(116),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(201),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(202),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(203),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(204),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(205),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(206),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(207),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(301),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(302),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(303),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(304),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(305),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(400),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(401),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(402),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(403),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(404),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(405),
+    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(406),
+    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(407),
+    UNKNOWN_ERROR(9999);
+    
+    public final short a;
 
-import java.util.Arrays;
-public abstract class due {
-    public static lk7 a(bd3 bd3Var, boolean z, boolean z2) {
-        ea5 ea5Var;
-        if (!z) {
-            ea5Var = yp5.b;
-        } else if (z2) {
-            ea5Var = yp5.c;
-        } else {
-            ea5Var = null;
-        }
-        lk7 S = new ap3((byte) 12).S(bd3Var, ea5Var, 0);
-        if (S == null || S.a.length == 0) {
-            return null;
-        }
-        return S;
+    due(int i) {
+        this.a = i;
     }
 
-    public static y17 b(l48 l48Var) {
-        l48Var.O(1);
-        int D = l48Var.D();
-        long j = l48Var.b + D;
-        int i = D / 18;
-        long[] jArr = new long[i];
-        long[] jArr2 = new long[i];
-        int i2 = 0;
-        while (true) {
-            if (i2 >= i) {
-                break;
-            }
-            long u = l48Var.u();
-            if (u == -1) {
-                jArr = Arrays.copyOf(jArr, i2);
-                jArr2 = Arrays.copyOf(jArr2, i2);
-                break;
-            }
-            jArr[i2] = u;
-            jArr2[i2] = l48Var.u();
-            l48Var.O(2);
-            i2++;
-        }
-        l48Var.O((int) (j - l48Var.b));
-        return new y17(jArr, jArr2, false, (byte) 28);
+    @Override
+    public final int zza() {
+        return this.a;
     }
 }

@@ -1,40 +1,22 @@
 package defpackage;
+public final class una extends ba5 {
+    public final oqa Q;
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-public final class una extends qla {
-    public final bqa m0;
-
-    public una(bqa bqaVar, Context context) {
-        super(context);
-        this.m0 = bqaVar;
+    public una(oqa oqaVar) {
+        super(3);
+        this.Q = oqaVar;
     }
 
     @Override
-    public final boolean d(e97 e97Var) {
-        ArrayList arrayList;
-        long playlistTopicId;
-        bqa bqaVar = this.m0;
-        qpa[] qpaVarArr = bqaVar.w1;
-        if (!e97.R4(e97Var.k) && !e97Var.h4()) {
-            if (!e97Var.J3()) {
-                return false;
-            }
-            MediaController z = MediaController.z();
-            ArrayList arrayList2 = qpaVarArr[4].a;
-            long j = bqaVar.f1;
-            playlistTopicId = bqaVar.getPlaylistTopicId();
-            return z.q0(arrayList2, e97Var, j, true, null, playlistTopicId);
+    public final int n0(int i, ij2 ij2Var, bf9 bf9Var) {
+        if (this.Q.r1) {
+            i = 0;
         }
-        boolean V = MediaController.z().V(e97Var);
-        MediaController z2 = MediaController.z();
-        if (V) {
-            arrayList = qpaVarArr[4].a;
-        } else {
-            arrayList = null;
-        }
-        z2.u0(arrayList, false);
-        return V;
+        return super.n0(i, ij2Var, bf9Var);
+    }
+
+    @Override
+    public final boolean x0() {
+        return false;
     }
 }

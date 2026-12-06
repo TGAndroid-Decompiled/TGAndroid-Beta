@@ -3,14 +3,14 @@ package org.telegram.messenger;
 import android.content.Intent;
 import java.util.Arrays;
 import java.util.List;
-public class NotificationBadge$DefaultBadger implements ft7 {
+public class NotificationBadge$DefaultBadger implements mt7 {
     @Override
     public final void a(int i) {
         Intent intent = new Intent("android.intent.action.BADGE_COUNT_UPDATE");
         intent.putExtra("badge_count", i);
-        intent.putExtra("badge_count_package_name", ht7.d.getPackageName());
-        intent.putExtra("badge_count_class_name", ht7.d.getClassName());
-        pl.e3(new pk(intent, (byte) 4));
+        intent.putExtra("badge_count_package_name", ot7.d.getPackageName());
+        intent.putExtra("badge_count_class_name", ot7.d.getClassName());
+        ul.e3(new vk(intent, (byte) 4));
     }
 
     @Override

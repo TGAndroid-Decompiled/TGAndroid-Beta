@@ -1,13 +1,12 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-public final class gyc extends CharacterStyle implements UpdateAppearance {
-    public int a;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class gyc {
+    public final TL_wallet.nftItem a;
+    public final wyc b;
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(this.a);
+    public gyc(wyc wycVar, TL_wallet.nftItem nftitem) {
+        this.b = wycVar;
+        this.a = nftitem;
     }
 }

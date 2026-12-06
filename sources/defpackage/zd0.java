@@ -1,135 +1,44 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.view.View;
-import java.io.Serializable;
-public final class zd0 implements dkc, nd {
-    public final byte a;
-    public final be0 b;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+public final class zd0 extends vz5 {
+    public static final long n = wx.a.objectFieldOffset(zd0.class.getDeclaredField("_disposer$volatile"));
+    private volatile Object _disposer$volatile;
+    public final bc1 e;
+    public lr3 f;
+    public final be0 h;
 
-    public zd0(be0 be0Var, byte b) {
-        this.a = b;
-        this.b = be0Var;
+    public zd0(be0 be0Var, bc1 bc1Var) {
+        this.h = be0Var;
+        this.e = bc1Var;
     }
 
     @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        rfc rfcVar = (rfc) obj;
-        final View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        final be0 be0Var = this.b;
-        if (!be0Var.c.h(rfcVar)) {
-            int i = rfcVar.d;
-            if (i != 2 && rfcVar.a != 17) {
-                if (i == 1) {
-                    be0Var.r = !be0Var.r;
-                    be0Var.b.g3.O(true);
-                    be0Var.Z(true);
-                    return;
-                } else if (i == 6) {
-                    t51 t51Var = be0Var.c;
-                    be0Var.s = true;
-                    t51Var.h = true;
-                    be0Var.b.g3.O(true);
-                    be0Var.Z(true);
-                    return;
-                } else if (i == 7) {
-                    t51 t51Var2 = be0Var.c;
-                    be0Var.s = false;
-                    t51Var2.h = false;
-                    be0Var.b.g3.O(true);
-                    be0Var.Z(true);
-                    return;
-                } else if (i == 3) {
-                    be0Var.x = (byte) 0;
-                    be0Var.b.g3.O(true);
-                    be0Var.Z(true);
-                    return;
-                } else if (i == 4) {
-                    be0Var.x = (byte) 1;
-                    be0Var.b.g3.O(true);
-                    be0Var.Z(true);
-                    return;
-                } else if (i == 5) {
-                    be0Var.x = (byte) 2;
-                    be0Var.b.g3.O(true);
-                    be0Var.Z(true);
-                    return;
-                } else if (i == 8) {
-                    rj.x(be0Var.getParentActivity(), ag6.M0(2131752796, null), ag6.M0(2131752798, null), be0Var.F, new pj() {
-                        @Override
-                        public final void y(int i2, int i3, boolean z) {
-                            byte b = r3;
-                            View view2 = view;
-                            be0 be0Var2 = be0Var;
-                            switch (b) {
-                                case 0:
-                                    be0Var2.F = i2;
-                                    ((dsb) view2).w(ag6.Q(i2), true);
-                                    be0Var2.Z(true);
-                                    return;
-                                default:
-                                    be0Var2.G = i2;
-                                    ((dsb) view2).w(ag6.Q(i2), true);
-                                    be0Var2.Z(true);
-                                    return;
-                            }
-                        }
-                    });
-                    return;
-                } else if (i == 9) {
-                    rj.x(be0Var.getParentActivity(), ag6.M0(2131752799, null), ag6.M0(2131752798, null), be0Var.G, new pj() {
-                        @Override
-                        public final void y(int i2, int i3, boolean z) {
-                            byte b = r3;
-                            View view2 = view;
-                            be0 be0Var2 = be0Var;
-                            switch (b) {
-                                case 0:
-                                    be0Var2.F = i2;
-                                    ((dsb) view2).w(ag6.Q(i2), true);
-                                    be0Var2.Z(true);
-                                    return;
-                                default:
-                                    be0Var2.G = i2;
-                                    ((dsb) view2).w(ag6.Q(i2), true);
-                                    be0Var2.Z(true);
-                                    return;
-                            }
-                        }
-                    });
-                    return;
-                } else if (i == 10) {
-                    boolean z = !be0Var.w;
-                    be0Var.w = z;
-                    ((hsb) view).setChecked(z);
-                    be0Var.Z(true);
-                    return;
-                } else {
+    public final void l(Throwable th) {
+        bc1 bc1Var = this.e;
+        if (th != null) {
+            xu5 E = bc1Var.E(new tr2(th, false), null);
+            if (E != null) {
+                bc1Var.e(E);
+                ae0 ae0Var = (ae0) wx.a.getObjectVolatile(this, n);
+                if (ae0Var != null) {
+                    ae0Var.b();
                     return;
                 }
+                return;
             }
-            Bundle bundle = new Bundle();
-            bundle.putLong("user_id", be0Var.getUserConfig().e());
-            bundle.putInt("chatMode", 5);
-            bundle.putString("quick_reply", "away");
-            be0Var.presentFragment(new bw1(bundle));
+            return;
         }
-    }
-
-    @Override
-    public final void n(qd qdVar, int i) {
-        byte b = this.a;
-        be0 be0Var = this.b;
-        switch (b) {
-            case 1:
-                be0Var.c0();
-                return;
-            default:
-                be0Var.finishFragment();
-                return;
+        AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = be0.b;
+        be0 be0Var = this.h;
+        if (atomicIntegerFieldUpdater.decrementAndGet(be0Var) == 0) {
+            xf3[] xf3VarArr = be0Var.a;
+            ArrayList arrayList = new ArrayList(xf3VarArr.length);
+            for (xf3 xf3Var : xf3VarArr) {
+                arrayList.add(xf3Var.getCompleted());
+            }
+            bc1Var.resumeWith(arrayList);
         }
     }
 }

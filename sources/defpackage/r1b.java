@@ -1,396 +1,271 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PointF;
-import android.graphics.RadialGradient;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
+import android.content.Context;
 import android.text.Layout;
-import android.view.View;
-import java.lang.reflect.Array;
+import android.text.TextUtils;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-public final class r1b extends ir2 {
-    public un E;
-    public final float F;
-    public yz2 G;
-    public int H;
-    public int I;
-    public final Paint J;
-    public int K;
-    public byte L;
-    private final Path c;
-    public final RectF d;
-    public final e7b e;
-    public final short f;
-    public final View h;
-    public final ImageReceiver n;
-    public final cm r;
-    public RadialGradient s;
-    public final Matrix w;
-    public final asb x;
-    public final asb y;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class r1b {
+    public final TL_stars.TL_starGiftUnique a;
+    public final Context b;
+    public final int c;
+    public final long d;
+    public final String e;
+    public final boolean f;
+    public final nvb g;
+    public final wd h;
+    public final im5 i;
+    public final TextView j;
+    public yt0 k;
+    public lf0 l;
+    public TextView m;
+    public FrameLayout n;
+    public p11 o;
+    public TLRPC.TL_textWithEntities p;
+    public boolean q = true;
+    public final HashMap r;
+    public final HashSet s;
+    public dk t;
+    public uk5 u;
 
-    public r1b(View view, TL_stars.StarGift starGift, int i, float f) {
-        super(view);
-        float f2;
-        String G;
-        int i2;
-        float f3;
-        int i3;
-        float f4;
-        vbd vbdVar;
-        int i4;
-        PointF pointF;
-        this.c = new Path();
-        this.d = new RectF();
-        this.w = new Matrix();
-        this.J = new Paint(1);
-        this.K = pl.M(16.0f);
-        this.L = (byte) 0;
-        this.h = view;
-        this.F = f;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.n = imageReceiver;
-        if (i > 180) {
-            f2 = 24.0f;
+    public r1b(Context context, nvb nvbVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, p1b p1bVar, int i, long j, String str, boolean z, fkc fkcVar) {
+        TLObject M0;
+        HashMap hashMap = new HashMap();
+        this.r = hashMap;
+        this.s = new HashSet();
+        this.b = context;
+        this.a = tL_starGiftUnique;
+        this.d = j;
+        this.c = i;
+        dk dkVar = p1bVar.a;
+        this.t = dkVar;
+        hashMap.put(dkVar, p1bVar);
+        this.g = nvbVar;
+        this.e = str;
+        boolean z2 = tL_starGiftUnique.resale_ton_only;
+        this.f = !z2;
+        if (j >= 0) {
+            M0 = qh7.s1(i).X1(Long.valueOf(j));
         } else {
-            f2 = 18.0f;
+            M0 = qh7.s1(i).M0(Long.valueOf(-j));
         }
-        cm cmVar = new cm(pl.M(f2), view, false);
-        this.r = cmVar;
-        this.f = i;
-        if (starGift instanceof TL_stars.TL_starGift) {
-            float f5 = i;
-            t6b.e1(imageReceiver, starGift.sticker, (int) (0.75f * f5));
-            String str = starGift.title;
-            asb asbVar = new asb(str == null ? "Gift" : str, 16.0f, pl.o());
-            this.x = asbVar;
-            asbVar.m(-1);
-            float f6 = i - 30;
-            asbVar.o(pl.M(f6));
-            Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-            asbVar.a();
-            asbVar.l(1);
-            if (starGift.sold_out) {
-                G = ag6.M0(2131749905, null);
-            } else {
-                G = ag6.G(starGift.availability_total, "Gift2SoldAuctionPreviewGifts", new Object[0]);
-            }
-            asb asbVar2 = new asb(G, 13.0f, null);
-            this.y = asbVar2;
-            asbVar2.o(pl.M(f6));
-            asbVar2.a();
-            asbVar2.l(1);
-            e7b e7bVar = new e7b(1, 40);
-            this.e = e7bVar;
-            float f7 = 0.45f * f5;
-            e7bVar.f(-pl.M(f7), -pl.M(f7), pl.M(f7), pl.M(f5 * 0.25f));
-            float M = pl.M(30.0f);
-            RectF rectF = e7bVar.c;
-            int width = (int) rectF.width();
-            int height = (int) rectF.height();
+        LinearLayout j2 = to9.j(context, 1);
+        q1b q1bVar = new q1b(this, context);
+        q1bVar.addView(j2, n0f.c(-2.0f, -1));
+        if (!z2) {
+            im5 im5Var = new im5(context, nvbVar);
+            this.i = im5Var;
             ArrayList arrayList = new ArrayList();
-            ArrayList arrayList2 = new ArrayList();
-            vbd vbdVar2 = Utilities.c;
-            PointF pointF2 = new PointF(pl.W1(vbdVar2.nextFloat(), 0, width), pl.W1(vbdVar2.nextFloat(), 0, height));
-            float floor = (float) Math.floor(M / 1.4142135623730951d);
-            int i5 = 0;
-            int ceil = (int) Math.ceil(width / floor);
-            int i6 = ceil + 1;
-            int ceil2 = (int) Math.ceil(height / floor);
-            int i7 = ceil2 + 1;
-            PointF[][] pointFArr = (PointF[][]) Array.newInstance(PointF.class, i6, i7);
-            for (int i8 = 0; i8 < i6; i8++) {
-                for (int i9 = 0; i9 < i7; i9++) {
-                    pointFArr[i8][i9] = null;
-                }
-            }
-            pointFArr[(int) Math.floor(pointF2.x / floor)][(int) Math.floor(pointF2.y / floor)] = pointF2;
-            arrayList.add(pointF2);
-            arrayList2.add(pointF2);
-            while (!arrayList2.isEmpty()) {
-                if (arrayList2.size() > 1) {
-                    i2 = Utilities.c.nextInt(arrayList2.size() - 1);
-                } else {
-                    i2 = i5;
-                }
-                PointF pointF3 = (PointF) arrayList2.get(i2);
-                int i10 = i5;
-                while (true) {
-                    if (i10 < 15) {
-                        f4 = floor;
-                        int i11 = i10;
-                        double W1 = pl.W1(vbdVar.nextFloat(), 1, 2) * M;
-                        double W12 = pl.W1(Utilities.c.nextFloat(), i5, 360);
-                        PointF pointF4 = new PointF((float) ((Math.cos(Math.toRadians(W12)) * W1) + pointF3.x), (float) ((Math.sin(Math.toRadians(W12)) * W1) + pointF3.y));
-                        int M2 = pl.M(15.0f) / 2;
-                        float f8 = pointF4.x;
-                        float f9 = M2;
-                        if (f8 >= f9 && f8 < width - M2) {
-                            float f10 = pointF4.y;
-                            if (f10 >= f9 && f10 < height - M2) {
-                                int floor2 = (int) Math.floor(f8 / f4);
-                                int floor3 = (int) Math.floor(pointF4.y / f4);
-                                int min = Math.min(floor2 + 1, ceil);
-                                f3 = M;
-                                int max = Math.max(floor3 - 1, 0);
-                                int min2 = Math.min(floor3 + 1, ceil2);
-                                for (int max2 = Math.max(floor2 - 1, 0); max2 <= min; max2++) {
-                                    int i12 = max;
-                                    while (i12 <= min2) {
-                                        int i13 = min;
-                                        PointF pointF5 = pointFArr[max2][i12];
-                                        int i14 = max;
-                                        if (pointF5 != null) {
-                                            i4 = ceil;
-                                            pointF = pointF3;
-                                            if (o1f.a(pointF5.x, pointF5.y, pointF4.x, pointF4.y) < f3) {
-                                                break;
-                                            }
-                                        } else {
-                                            i4 = ceil;
-                                            pointF = pointF3;
-                                        }
-                                        i12++;
-                                        max = i14;
-                                        min = i13;
-                                        ceil = i4;
-                                        pointF3 = pointF;
-                                    }
-                                }
-                                i3 = ceil;
-                                arrayList.add(pointF4);
-                                pointFArr[(int) Math.floor(pointF4.x / f4)][(int) Math.floor(pointF4.y / f4)] = pointF4;
-                                arrayList2.add(pointF4);
-                                break;
-                            }
-                        }
-                        f3 = M;
-                        i4 = ceil;
-                        pointF = pointF3;
-                        i10 = i11 + 1;
-                        floor = f4;
-                        M = f3;
-                        ceil = i4;
-                        pointF3 = pointF;
-                        i5 = 0;
-                    } else {
-                        f3 = M;
-                        i3 = ceil;
-                        f4 = floor;
-                        arrayList2.remove(i2);
-                        break;
-                    }
-                }
-                floor = f4;
-                M = f3;
-                ceil = i3;
-                i5 = 0;
-            }
-            int size = arrayList.size();
-            ArrayList arrayList3 = e7bVar.b;
-            int size2 = size - arrayList3.size();
-            for (int i15 = 0; i15 < size2; i15++) {
-                arrayList3.add(new d7b(e7bVar));
-            }
-            int size3 = arrayList.size();
-            e7bVar.j = size3;
-            if (e7bVar.l != null) {
-                p9c p9cVar = new p9c(size3);
-                e7bVar.l = p9cVar;
-                Bitmap bitmap = e7bVar.d;
-                float width2 = bitmap.getWidth();
-                float height2 = bitmap.getHeight();
-                int i16 = 0;
-                while (i16 < p9cVar.b) {
-                    int i17 = i16;
-                    p9c.d((float[]) p9cVar.d, i17, 0.0f, 0.0f, width2, height2);
-                    i16 = i17 + 1;
-                }
-            }
-            long currentTimeMillis = System.currentTimeMillis();
-            for (int i18 = 0; i18 < e7bVar.j; i18++) {
-                d7b d7bVar = (d7b) arrayList3.get(i18);
-                PointF pointF6 = (PointF) arrayList.get(i18);
-                e7bVar.c(d7bVar, currentTimeMillis, true);
-                d7bVar.a = pointF6.x + rectF.left;
-                d7bVar.b = pointF6.y + rectF.top;
-                d7bVar.h = pl.T1(0.4f, 1.0f, Utilities.c.nextFloat());
-                d7bVar.e *= 1.25f;
-            }
-        } else if (starGift != null) {
-            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) o4b.i(starGift.attributes, TL_stars.starGiftAttributeBackdrop.class);
-            TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) o4b.i(starGift.attributes, TL_stars.starGiftAttributePattern.class);
-            TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) o4b.i(starGift.attributes, TL_stars.starGiftAttributeModel.class);
-            if (stargiftattributepattern != null) {
-                cmVar.i(stargiftattributepattern.document, false);
-            }
-            if (stargiftattributebackdrop != null) {
-                this.s = new RadialGradient(0.0f, 0.0f, pl.O(i) / 2.0f, new int[]{stargiftattributebackdrop.center_color | (-16777216), stargiftattributebackdrop.edge_color | (-16777216)}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                cmVar.k(Integer.valueOf(stargiftattributebackdrop.pattern_color | (-16777216)));
-            }
-            if (stargiftattributemodel != null) {
-                t6b.e1(imageReceiver, stargiftattributemodel.document, (int) (i * 0.75f));
-            }
-        }
-        ((Paint) this.b).setShader(this.s);
-        if (view.isAttachedToWindow()) {
-            a();
-        }
-    }
-
-    @Override
-    public final void a() {
-        this.r.a();
-        this.n.I();
-        if (this.G != null) {
-            int currentTime = ConnectionsManager.getInstance(nic.t0).getCurrentTime();
-            int i = this.I;
-            if (currentTime >= i) {
-                i = this.H;
-            }
-            this.G.a(i - currentTime);
-        }
-    }
-
-    @Override
-    public final void b() {
-        this.r.b();
-        this.n.K();
-        yz2 yz2Var = this.G;
-        if (yz2Var != null) {
-            yz2Var.b();
-        }
-    }
-
-    public final void c(int i) {
-        asb asbVar = this.y;
-        if (asbVar != null) {
-            asbVar.m(i | (-16777216));
-        }
-    }
-
-    public final void d(int i, int i2) {
-        int i3;
-        this.I = i;
-        this.H = i2;
-        if (this.G == null) {
-            this.G = new yz2(new eqa(this, (byte) 4));
-        }
-        int currentTime = ConnectionsManager.getInstance(nic.t0).getCurrentTime();
-        if (currentTime < i) {
-            i3 = i - currentTime;
+            arrayList.add(fg6.M0(2131750231, null));
+            arrayList.add(fg6.M0(2131750230, null));
+            im5Var.b(arrayList, new gg1(this, (byte) 6));
+            j2.addView(im5Var, n0f.t(-2, -2, 1, 18, 0, 18, 12));
         } else {
-            i3 = i2 - currentTime;
+            this.i = null;
+            TextView textView = new TextView(context);
+            qwb.X(textView, svb.y6, nvbVar);
+            gu2.q(14.0f, 1, 2131750229, textView, null);
+            textView.setGravity(17);
+            j2.addView(textView, n0f.t(-2, -2, 17, 24, 4, 24, 4));
         }
-        this.G.a(i3);
-        if (this.E == null) {
-            un unVar = new un(false, false, false);
-            this.E = unVar;
-            unVar.u(-1);
-            this.E.w(pl.M(12.0f));
-            this.E.setCallback(new wn(this, (byte) 11));
-        }
-        f();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        asb asbVar;
-        Paint paint = (Paint) this.b;
-        Rect bounds = getBounds();
-        RectF rectF = this.d;
-        rectF.set(bounds);
-        canvas.save();
-        this.c.rewind();
-        Path path = this.c;
-        float f = this.K;
-        path.addRoundRect(rectF, f, f, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        if (this.s != null) {
-            Matrix matrix = this.w;
-            matrix.reset();
-            matrix.postTranslate(rectF.centerX(), rectF.centerY());
-            this.s.setLocalMatrix(matrix);
-            paint.setShader(this.s);
-        }
-        canvas.drawPaint(paint);
-        canvas.save();
-        canvas.translate(rectF.centerX(), rectF.centerY());
-        cya.a(canvas, this.L, this.r, rectF.width(), rectF.height(), 1.0f, this.F);
-        e7b e7bVar = this.e;
-        if (e7bVar != null) {
-            e7bVar.b(canvas, -1, 1.0f);
-        }
-        canvas.restore();
-        asb asbVar2 = this.x;
-        ImageReceiver imageReceiver = this.n;
-        if (asbVar2 != null && (asbVar = this.y) != null) {
-            if (this.E != null) {
-                Paint paint2 = this.J;
-                paint2.setColor(1342177280);
-                canvas.drawRoundRect(rectF.left + pl.M(6.0f), pl.M(6.0f) + rectF.top, rectF.left + pl.M(20.0f) + Math.max(this.E.c(), pl.M(3.0f)), rectF.top + pl.M(23.0f), pl.M(8.5f), pl.M(8.5f), paint2);
-                canvas.save();
-                canvas.translate(rectF.left + pl.M(13.0f), rectF.top + pl.M(14.0f));
-                this.E.draw(canvas);
-                canvas.restore();
+        j2.addView(new n1b(context, tL_starGiftUnique, M0), n0f.t(-1, -2, 48, 0, -4, 0, 0));
+        TextView textView2 = new TextView(context);
+        this.j = textView2;
+        qwb.X(textView2, svb.j5, nvbVar);
+        textView2.setTextSize(1, 16.0f);
+        j2.addView(textView2, n0f.t(-1, -2, 48, 24, 4, 24, 4));
+        if (z) {
+            zqb zqbVar = new zqb(context, nvbVar);
+            m2b.U0(zqbVar, x4b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeModel.class));
+            m2b.U0(zqbVar, x4b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class));
+            m2b.U0(zqbVar, x4b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributePattern.class));
+            if (!TextUtils.isEmpty(tL_starGiftUnique.slug) && (tL_starGiftUnique.flags & 256) != 0) {
+                gj0.h();
+                zqbVar.g(fg6.M0(2131749355, null), f10.i("~", gj0.f(tL_starGiftUnique.value_currency, gj0.h().g(tL_starGiftUnique.value_currency), tL_starGiftUnique.value_amount, true)), null, null);
             }
-            float min = Math.min(rectF.width(), rectF.height()) * 0.6f;
-            imageReceiver.i0(rectF.centerX() - (min / 2.0f), (rectF.height() * 0.12f) + rectF.top, min, min);
-            imageReceiver.h(canvas, null);
-            asbVar2.e(canvas, rectF.centerX() - (asbVar2.j() / 2.0f), rectF.bottom - pl.M(50.0f));
-            asbVar.e(canvas, rectF.centerX() - (asbVar.j() / 2.0f), rectF.bottom - pl.M(30.0f));
-        } else {
-            float min2 = Math.min(rectF.width(), rectF.height()) * 0.75f;
-            float f2 = min2 / 2.0f;
-            imageReceiver.i0(rectF.centerX() - f2, rectF.centerY() - f2, min2, min2);
-            imageReceiver.h(canvas, null);
+            j2.addView(zqbVar, n0f.t(-1, -2, 48, 23, 16, 23, 4));
         }
-        canvas.restore();
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, nvbVar, context);
+        alertDialog$Builder.n(q1bVar);
+        alertDialog$Builder.j("_", new sg(this, context, i, nvbVar, fkcVar));
+        alertDialog$Builder.g(fg6.M0(2131752563, null), null);
+        this.h = alertDialog$Builder.a;
     }
 
-    public final void e(int i, int i2) {
-        RadialGradient radialGradient = new RadialGradient(0.0f, 0.0f, pl.O(this.f) / 2.0f, new int[]{i | (-16777216), i2 | (-16777216)}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        this.s = radialGradient;
-        ((Paint) this.b).setShader(radialGradient);
-    }
-
-    public final void f() {
-        asb asbVar;
-        int currentTime = ConnectionsManager.getInstance(nic.t0).getCurrentTime();
-        int i = this.H;
-        if (currentTime > i) {
-            this.E.t(ag6.M0(2131750319, null), true, true);
+    public final void a(boolean z) {
+        boolean z2;
+        p1b p1bVar;
+        float f;
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        boolean z6;
+        String a0;
+        String K;
+        boolean z7;
+        String a02;
+        uk5 uk5Var;
+        int i;
+        dk dkVar = this.t;
+        yt0 yt0Var = this.k;
+        dk dkVar2 = dk.b;
+        if (yt0Var != null && dkVar == dkVar2) {
+            z2 = true;
         } else {
-            int i2 = this.I;
-            un unVar = this.E;
-            if (currentTime < i2) {
-                unVar.t(ag6.a0(null, null, 2131750318, pl.h0(i2 - currentTime, true, false)), true, true);
+            z2 = false;
+        }
+        if (z2) {
+            p1bVar = null;
+        } else {
+            p1bVar = (p1b) this.r.get(dkVar);
+        }
+        TextView textView = this.j;
+        ViewPropertyAnimator animate = textView.animate();
+        if (p1bVar == null && !z2) {
+            f = 0.25f;
+        } else {
+            f = 1.0f;
+        }
+        animate.alpha(f).start();
+        if (p1bVar == null && !z2) {
+            z3 = false;
+        } else {
+            z3 = true;
+        }
+        textView.setEnabled(z3);
+        TextView textView2 = this.m;
+        if (p1bVar == null && !z2) {
+            z4 = false;
+        } else {
+            z4 = true;
+        }
+        textView2.setEnabled(z4);
+        lf0 lf0Var = this.l;
+        if (this.k != null) {
+            z5 = true;
+        } else {
+            z5 = false;
+        }
+        if (lf0Var.n != z5) {
+            lf0Var.n = z5;
+            lf0Var.b();
+        }
+        lf0 lf0Var2 = this.l;
+        if (lf0Var2.e != dkVar) {
+            lf0Var2.e = dkVar;
+            lf0Var2.b();
+        }
+        im5 im5Var = this.i;
+        if (im5Var != null) {
+            if (dkVar == dkVar2) {
+                i = 1;
             } else {
-                unVar.t(pl.h0(i - currentTime, true, false), true, true);
+                i = 0;
+            }
+            im5Var.a(i, z);
+        }
+        if (dkVar == dkVar2 && (uk5Var = this.u) != null && uk5Var.W) {
+            uk5Var.f(true);
+        }
+        lf0 lf0Var3 = this.l;
+        dk dkVar3 = dk.a;
+        if (lf0Var3 != null) {
+            if (dkVar == dkVar3) {
+                lf0Var3.setOnClickListener(new mya(this, (byte) 3));
+            } else {
+                lf0Var3.setOnClickListener(new b20((byte) 1));
             }
         }
-        if (currentTime > this.H && (asbVar = this.y) != null) {
-            asbVar.p(ag6.M0(2131749905, null));
+        p11 p11Var = this.o;
+        if (p11Var != null) {
+            p11Var.a(false);
+            this.o = null;
+        }
+        int i2 = this.c;
+        String str = this.e;
+        long j = this.d;
+        if (z2) {
+            String d = this.a.getResellAmount(dkVar2).d();
+            if (j == uic.h(i2).e()) {
+                z7 = true;
+            } else {
+                z7 = false;
+            }
+            this.m.setText(c7b.V0(fg6.a0(null, null, 2131750234, d), true));
+            if (z7) {
+                a02 = fg6.a0(null, null, 2131750226, d, str);
+            } else {
+                a02 = fg6.a0(null, null, 2131750222, d, str, ai3.s(j));
+            }
+            textView.setText(ul.U2(a02));
+        } else if (p1bVar != null) {
+            dk dkVar4 = p1bVar.a;
+            ck ckVar = p1bVar.c;
+            if (j == uic.h(i2).e()) {
+                z6 = true;
+            } else {
+                z6 = false;
+            }
+            if (dkVar4 == dkVar3) {
+                this.m.setText(c7b.T0(fg6.H(',', "Gift2BuyDoPrice2", (int) ckVar.a())));
+                if (z6) {
+                    K = fg6.K("Gift2BuyPriceSelfText", (int) ckVar.a(), ',', str);
+                } else {
+                    K = fg6.K("Gift2BuyPriceText", (int) ckVar.a(), ',', str, ai3.s(j));
+                }
+                textView.setText(ul.U2(K));
+            }
+            if (dkVar4 == dkVar2) {
+                this.m.setText(c7b.V0(fg6.a0(null, null, 2131750234, ckVar.d()), true));
+                if (z6) {
+                    a0 = fg6.a0(null, null, 2131750226, ckVar.d(), str);
+                } else {
+                    a0 = fg6.a0(null, null, 2131750222, ckVar.d(), str, ai3.s(j));
+                }
+                textView.setText(ul.U2(a0));
+            }
+        } else {
+            p11 j2 = this.h.j(-1, false, false);
+            this.o = j2;
+            j2.d();
+            if (this.s.add(dkVar)) {
+                x4b.u(i2, dkVar).E(this.a, this.d, this.p, this.q, new iy9(this, dkVar, (byte) 12));
+            }
         }
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return pl.M(this.f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return pl.M(this.f);
+    public final void b() {
+        wd wdVar = this.h;
+        wdVar.V0 = true;
+        wdVar.show();
+        this.m = (TextView) wdVar.f(-1);
+        this.l = wdVar.X0;
+        this.n = wdVar.W0;
+        im5 im5Var = this.i;
+        if (im5Var != null && this.k == null) {
+            im5Var.setVisibility(8);
+            this.t = dk.a;
+        }
+        if (this.n != null && this.f && this.k != null) {
+            uk5 uk5Var = new uk5(this.b, 3);
+            uk5Var.q(true);
+            uk5Var.L = Layout.Alignment.ALIGN_NORMAL;
+            uk5Var.d = 5000L;
+            uk5Var.u(fg6.M0(2131750228, null));
+            uk5Var.w();
+            this.u = uk5Var;
+            uk5Var.setPadding(ul.M(7.33f), 0, ul.M(7.33f), 0);
+            this.n.addView(this.u, n0f.d(-2, 100.0f, 48, 0.0f, 26.0f, 0.0f, 0.0f));
+        }
+        a(false);
     }
 }

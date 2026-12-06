@@ -1,196 +1,169 @@
 package defpackage;
 
+import android.accounts.Account;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.net.Uri;
+import android.text.TextUtils;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.Scope;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class qcb implements RequestDelegate {
-    public final byte a;
-    public final mdb b;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.concurrent.locks.ReentrantLock;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class qcb {
+    public static final ReentrantLock c = new ReentrantLock();
+    public static qcb d;
+    public final ReentrantLock a = new ReentrantLock();
+    public final SharedPreferences b;
 
-    public qcb(mdb mdbVar, byte b) {
-        this.a = b;
-        this.b = mdbVar;
+    public qcb(Context context) {
+        this.b = context.getSharedPreferences("com.google.android.gms.signin", 0);
     }
 
-    @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final mdb mdbVar = this.b;
-        switch (b) {
-            case 0:
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        boolean z = true;
-                        TLObject tLObject2 = tLObject;
-                        mdb mdbVar2 = mdbVar;
-                        switch (b2) {
-                            case 0:
-                                HashSet hashSet = mdbVar2.L;
-                                int i = mdbVar2.a;
-                                if (tLObject2 instanceof TLRPC.TL_contacts_blocked) {
-                                    TLRPC.TL_contacts_blocked tL_contacts_blocked = (TLRPC.TL_contacts_blocked) tLObject2;
-                                    kh7.s1(i).k4(tL_contacts_blocked.users, false);
-                                    kh7.s1(i).d4(tL_contacts_blocked.chats, false);
-                                    hashSet.clear();
-                                    ArrayList<TLRPC.TL_peerBlocked> arrayList = tL_contacts_blocked.blocked;
-                                    int size = arrayList.size();
-                                    int i2 = 0;
-                                    while (i2 < size) {
-                                        TLRPC.TL_peerBlocked tL_peerBlocked = arrayList.get(i2);
-                                        i2++;
-                                        hashSet.add(Long.valueOf(uh3.n(tL_peerBlocked.peer_id)));
-                                    }
-                                    mdbVar2.N = Math.max(hashSet.size(), tL_contacts_blocked.count);
-                                    mdbVar2.O = true;
-                                } else if (tLObject2 instanceof TLRPC.TL_contacts_blockedSlice) {
-                                    TLRPC.TL_contacts_blockedSlice tL_contacts_blockedSlice = (TLRPC.TL_contacts_blockedSlice) tLObject2;
-                                    kh7.s1(i).k4(tL_contacts_blockedSlice.users, false);
-                                    kh7.s1(i).d4(tL_contacts_blockedSlice.chats, false);
-                                    ArrayList<TLRPC.TL_peerBlocked> arrayList2 = tL_contacts_blockedSlice.blocked;
-                                    int size2 = arrayList2.size();
-                                    int i3 = 0;
-                                    while (i3 < size2) {
-                                        TLRPC.TL_peerBlocked tL_peerBlocked2 = arrayList2.get(i3);
-                                        i3++;
-                                        hashSet.add(Long.valueOf(uh3.n(tL_peerBlocked2.peer_id)));
-                                    }
-                                    mdbVar2.N = tL_contacts_blockedSlice.count;
-                                    if (hashSet.size() < mdbVar2.N) {
-                                        z = false;
-                                    }
-                                    mdbVar2.O = z;
-                                } else {
-                                    return;
-                                }
-                                rt7.f(i).k(200, new Object[0]);
-                                mdbVar2.P = false;
-                                mdbVar2.Q = System.currentTimeMillis();
-                                return;
-                            default:
-                                int i4 = mdbVar2.a;
-                                ArrayList arrayList3 = mdbVar2.T;
-                                arrayList3.clear();
-                                arrayList3.add(new TLRPC.TL_inputPeerSelf());
-                                if (tLObject2 instanceof TLRPC.TL_messages_chats) {
-                                    ArrayList<TLRPC.Chat> arrayList4 = ((TLRPC.TL_messages_chats) tLObject2).chats;
-                                    kh7.s1(i4).d4(arrayList4, false);
-                                    int size3 = arrayList4.size();
-                                    int i5 = 0;
-                                    while (i5 < size3) {
-                                        TLRPC.Chat chat = arrayList4.get(i5);
-                                        i5++;
-                                        arrayList3.add(kh7.l1(chat));
-                                    }
-                                }
-                                mdbVar2.U = false;
-                                mdbVar2.V = true;
-                                rt7.f(i4).k(202, new Object[0]);
-                                return;
-                        }
-                    }
-                });
-                return;
-            case 1:
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        boolean z = true;
-                        TLObject tLObject2 = tLObject;
-                        mdb mdbVar2 = mdbVar;
-                        switch (b2) {
-                            case 0:
-                                HashSet hashSet = mdbVar2.L;
-                                int i = mdbVar2.a;
-                                if (tLObject2 instanceof TLRPC.TL_contacts_blocked) {
-                                    TLRPC.TL_contacts_blocked tL_contacts_blocked = (TLRPC.TL_contacts_blocked) tLObject2;
-                                    kh7.s1(i).k4(tL_contacts_blocked.users, false);
-                                    kh7.s1(i).d4(tL_contacts_blocked.chats, false);
-                                    hashSet.clear();
-                                    ArrayList<TLRPC.TL_peerBlocked> arrayList = tL_contacts_blocked.blocked;
-                                    int size = arrayList.size();
-                                    int i2 = 0;
-                                    while (i2 < size) {
-                                        TLRPC.TL_peerBlocked tL_peerBlocked = arrayList.get(i2);
-                                        i2++;
-                                        hashSet.add(Long.valueOf(uh3.n(tL_peerBlocked.peer_id)));
-                                    }
-                                    mdbVar2.N = Math.max(hashSet.size(), tL_contacts_blocked.count);
-                                    mdbVar2.O = true;
-                                } else if (tLObject2 instanceof TLRPC.TL_contacts_blockedSlice) {
-                                    TLRPC.TL_contacts_blockedSlice tL_contacts_blockedSlice = (TLRPC.TL_contacts_blockedSlice) tLObject2;
-                                    kh7.s1(i).k4(tL_contacts_blockedSlice.users, false);
-                                    kh7.s1(i).d4(tL_contacts_blockedSlice.chats, false);
-                                    ArrayList<TLRPC.TL_peerBlocked> arrayList2 = tL_contacts_blockedSlice.blocked;
-                                    int size2 = arrayList2.size();
-                                    int i3 = 0;
-                                    while (i3 < size2) {
-                                        TLRPC.TL_peerBlocked tL_peerBlocked2 = arrayList2.get(i3);
-                                        i3++;
-                                        hashSet.add(Long.valueOf(uh3.n(tL_peerBlocked2.peer_id)));
-                                    }
-                                    mdbVar2.N = tL_contacts_blockedSlice.count;
-                                    if (hashSet.size() < mdbVar2.N) {
-                                        z = false;
-                                    }
-                                    mdbVar2.O = z;
-                                } else {
-                                    return;
-                                }
-                                rt7.f(i).k(200, new Object[0]);
-                                mdbVar2.P = false;
-                                mdbVar2.Q = System.currentTimeMillis();
-                                return;
-                            default:
-                                int i4 = mdbVar2.a;
-                                ArrayList arrayList3 = mdbVar2.T;
-                                arrayList3.clear();
-                                arrayList3.add(new TLRPC.TL_inputPeerSelf());
-                                if (tLObject2 instanceof TLRPC.TL_messages_chats) {
-                                    ArrayList<TLRPC.Chat> arrayList4 = ((TLRPC.TL_messages_chats) tLObject2).chats;
-                                    kh7.s1(i4).d4(arrayList4, false);
-                                    int size3 = arrayList4.size();
-                                    int i5 = 0;
-                                    while (i5 < size3) {
-                                        TLRPC.Chat chat = arrayList4.get(i5);
-                                        i5++;
-                                        arrayList3.add(kh7.l1(chat));
-                                    }
-                                }
-                                mdbVar2.U = false;
-                                mdbVar2.V = true;
-                                rt7.f(i4).k(202, new Object[0]);
-                                return;
-                        }
-                    }
-                });
-                return;
-            case 2:
-                mdbVar.getClass();
-                pl.e3(new pcb(mdbVar, (byte) 1));
-                return;
-            case 3:
-                mdbVar.getClass();
-                if (tL_error == null) {
-                    pl.e3(new pcb(mdbVar, (byte) 1));
-                    return;
+    public static qcb a(Context context) {
+        r4f.h(context);
+        ReentrantLock reentrantLock = c;
+        reentrantLock.lock();
+        try {
+            qcb qcbVar = d;
+            if (qcbVar == null) {
+                qcbVar = new qcb(context.getApplicationContext());
+                d = qcbVar;
+            }
+            return qcbVar;
+        } finally {
+            reentrantLock.unlock();
+        }
+    }
+
+    public static final String f(String str, String str2) {
+        return ez6.o(str, ":", str2, new StringBuilder(str.length() + 1 + String.valueOf(str2).length()));
+    }
+
+    public final GoogleSignInAccount b() {
+        String e;
+        String e2 = e("defaultGoogleSignInAccount");
+        if (!TextUtils.isEmpty(e2) && (e = e(f("googleSignInAccount", e2))) != null) {
+            try {
+                return GoogleSignInAccount.b(e);
+            } catch (JSONException unused) {
+            }
+        }
+        return null;
+    }
+
+    public final void c(GoogleSignInAccount googleSignInAccount, GoogleSignInOptions googleSignInOptions) {
+        r4f.h(googleSignInAccount);
+        r4f.h(googleSignInOptions);
+        String str = googleSignInAccount.n;
+        d("defaultGoogleSignInAccount", str);
+        String f = f("googleSignInAccount", str);
+        JSONObject jSONObject = new JSONObject();
+        try {
+            String str2 = googleSignInAccount.a;
+            if (str2 != null) {
+                jSONObject.put("id", str2);
+            }
+            String str3 = googleSignInAccount.b;
+            if (str3 != null) {
+                jSONObject.put("tokenId", str3);
+            }
+            String str4 = googleSignInAccount.c;
+            if (str4 != null) {
+                jSONObject.put("email", str4);
+            }
+            String str5 = googleSignInAccount.d;
+            if (str5 != null) {
+                jSONObject.put("displayName", str5);
+            }
+            String str6 = googleSignInAccount.s;
+            if (str6 != null) {
+                jSONObject.put("givenName", str6);
+            }
+            String str7 = googleSignInAccount.w;
+            if (str7 != null) {
+                jSONObject.put("familyName", str7);
+            }
+            Uri uri = googleSignInAccount.e;
+            if (uri != null) {
+                jSONObject.put("photoUrl", uri.toString());
+            }
+            String str8 = googleSignInAccount.f;
+            if (str8 != null) {
+                jSONObject.put("serverAuthCode", str8);
+            }
+            jSONObject.put("expirationTime", googleSignInAccount.h);
+            jSONObject.put("obfuscatedIdentifier", str);
+            JSONArray jSONArray = new JSONArray();
+            ArrayList arrayList = googleSignInAccount.r;
+            Scope[] scopeArr = (Scope[]) arrayList.toArray(new Scope[arrayList.size()]);
+            Arrays.sort(scopeArr, bz6.f);
+            int i = 0;
+            for (Scope scope : scopeArr) {
+                jSONArray.put(scope.b);
+            }
+            jSONObject.put("grantedScopes", jSONArray);
+            jSONObject.remove("serverAuthCode");
+            d(f, jSONObject.toString());
+            String f2 = f("googleSignInOptions", str);
+            String str9 = googleSignInOptions.n;
+            String str10 = googleSignInOptions.h;
+            JSONObject jSONObject2 = new JSONObject();
+            try {
+                JSONArray jSONArray2 = new JSONArray();
+                ArrayList arrayList2 = googleSignInOptions.b;
+                Collections.sort(arrayList2, GoogleSignInOptions.G);
+                int size = arrayList2.size();
+                while (i < size) {
+                    Object obj = arrayList2.get(i);
+                    i++;
+                    jSONArray2.put(((Scope) obj).b);
                 }
-                return;
-            case 4:
-                TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                if (updates != null) {
-                    kh7.s1(mdbVar.a).Y3(updates.updates, updates.users, updates.chats, false, updates.date);
-                    pl.e3(new pcb(mdbVar, (byte) 0));
-                    return;
+                jSONObject2.put("scopes", jSONArray2);
+                Account account = googleSignInOptions.c;
+                if (account != null) {
+                    jSONObject2.put("accountName", account.name);
                 }
-                return;
-            default:
-                pl.e3(new mza(mdbVar, tLObject, tL_error, (byte) 16));
-                return;
+                jSONObject2.put("idTokenRequested", googleSignInOptions.d);
+                jSONObject2.put("forceCodeForRefreshToken", googleSignInOptions.f);
+                jSONObject2.put("serverAuthRequested", googleSignInOptions.e);
+                if (!TextUtils.isEmpty(str10)) {
+                    jSONObject2.put("serverClientId", str10);
+                }
+                if (!TextUtils.isEmpty(str9)) {
+                    jSONObject2.put("hostedDomain", str9);
+                }
+                d(f2, jSONObject2.toString());
+            } catch (JSONException e) {
+                fpb.d(e);
+            }
+        } catch (JSONException e2) {
+            fpb.d(e2);
+        }
+    }
+
+    public final void d(String str, String str2) {
+        ReentrantLock reentrantLock = this.a;
+        reentrantLock.lock();
+        try {
+            this.b.edit().putString(str, str2).apply();
+        } finally {
+            reentrantLock.unlock();
+        }
+    }
+
+    public final String e(String str) {
+        ReentrantLock reentrantLock = this.a;
+        reentrantLock.lock();
+        try {
+            return this.b.getString(str, null);
+        } finally {
+            reentrantLock.unlock();
         }
     }
 }

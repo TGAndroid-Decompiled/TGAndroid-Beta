@@ -1,123 +1,93 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.RemoteException;
-public final class drd implements Runnable {
-    public final byte a;
-    public final trd b;
-    public final int c;
+import android.os.Looper;
+import j$.util.DesugarCollections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+public final class drd {
+    public static final zi6 i = new zi6("SessionTransController", null);
+    public final re1 a;
+    public gha f;
+    public za1 g;
+    public mha h;
+    public final Set b = DesugarCollections.synchronizedSet(new HashSet());
+    public byte e = 0;
+    public final ag9 c = new ag9(Looper.getMainLooper(), (byte) 3);
+    public final oqd d = new oqd(this, (byte) 0);
 
-    public drd(trd trdVar, int i, byte b) {
-        this.a = b;
-        this.b = trdVar;
-        this.c = i;
+    public drd(re1 re1Var) {
+        this.a = re1Var;
     }
 
-    private final void a() {
-        trd trdVar = this.b;
-        asd asdVar = trdVar.c;
-        asdVar.y = -1;
-        asdVar.z = -1;
-        asdVar.u = null;
-        asdVar.v = null;
-        asdVar.w = 0.0d;
-        asdVar.j();
-        asdVar.x = false;
-        asdVar.A = null;
-        asd asdVar2 = trdVar.c;
-        asdVar2.G = (byte) 1;
-        int i = this.c;
-        synchronized (asdVar2.F) {
-            for (iid iidVar : trdVar.c.F) {
-                fld fldVar = iidVar.a.e;
-                if (fldVar != null) {
-                    try {
-                        su2 su2Var = new su2(i, null, null);
-                        ukd ukdVar = (ukd) fldVar;
-                        Parcel R = ukdVar.R();
-                        itd.c(R, su2Var);
-                        ukdVar.V(R, 3);
-                    } catch (RemoteException e) {
-                        ne1.m.a(e, "Unable to call %s on %s.", "onDisconnected", fld.class.getSimpleName());
-                    }
-                }
-            }
+    public final vg9 a() {
+        gha ghaVar = this.f;
+        zi6 zi6Var = i;
+        if (ghaVar == null) {
+            zi6Var.b("skip transferring as SessionManager is null", new Object[0]);
+            return null;
         }
-        trdVar.c.h();
-        asd asdVar3 = trdVar.c;
-        hc6 hc6Var = ap3.u(asdVar3.g, asdVar3.l, "castDeviceControllerListenerKey").b;
-        n4f.i(hc6Var, "Key must not be null");
-        asdVar3.c(hc6Var, 8415);
+        se1 c = ghaVar.c();
+        if (c == null) {
+            zi6Var.b("skip transferring as CastSession is null", new Object[0]);
+            return null;
+        }
+        r4f.e("Must be called from the main thread.");
+        return c.j;
     }
 
-    private final void b() {
-        trd trdVar = this.b;
-        int i = this.c;
-        asd asdVar = trdVar.c;
-        if (i == 0) {
-            asdVar.G = (byte) 2;
-            asdVar.n = true;
-            asdVar.o = true;
-            synchronized (asdVar.F) {
-                for (iid iidVar : trdVar.c.F) {
-                    iidVar.a();
-                }
+    public final void b(int i2) {
+        boolean z;
+        za1 za1Var = this.g;
+        if (za1Var != null) {
+            za1Var.d = true;
+            bb1 bb1Var = za1Var.b;
+            if (bb1Var != null && bb1Var.b.cancel(true)) {
+                za1Var.a = null;
+                za1Var.b = null;
+                za1Var.c = null;
             }
-            return;
         }
-        asdVar.G = (byte) 1;
-        synchronized (asdVar.F) {
-            for (iid iidVar2 : trdVar.c.F) {
-                fld fldVar = iidVar2.a.e;
-                if (fldVar != null) {
-                    try {
-                        su2 su2Var = new su2(i, null, null);
-                        ukd ukdVar = (ukd) fldVar;
-                        Parcel R = ukdVar.R();
-                        itd.c(R, su2Var);
-                        ukdVar.V(R, 3);
-                    } catch (RemoteException e) {
-                        ne1.m.a(e, "Unable to call %s on %s.", "onConnectionFailed", fld.class.getSimpleName());
+        i.b("notify failed transfer with type = %d, reason = %d", Integer.valueOf(this.e), Integer.valueOf(i2));
+        Iterator it = new HashSet(this.b).iterator();
+        while (it.hasNext()) {
+            a0f a0fVar = (a0f) it.next();
+            byte b = this.e;
+            switch (a0fVar.a) {
+                case 0:
+                    g5f.j.b("onTransferFailed with type = %d and reason = %d", Integer.valueOf(b), Integer.valueOf(i2));
+                    g5f g5fVar = (g5f) a0fVar.b;
+                    g5fVar.c();
+                    ahf b2 = g5fVar.c.b(g5fVar.g);
+                    ogf m = pgf.m(b2.d());
+                    m.c();
+                    pgf.v((pgf) m.b, b);
+                    m.c();
+                    pgf.w((pgf) m.b, i2);
+                    b2.e((pgf) m.a());
+                    g5fVar.a.a((chf) b2.a(), 232);
+                    g5fVar.i = false;
+                    break;
+                default:
+                    jl8 jl8Var = new jl8(11);
+                    jl8Var.b = Integer.valueOf(i2);
+                    vn2 vn2Var = (vn2) a0fVar.b;
+                    if (((ujd) vn2Var.c).c == 2) {
+                        z = true;
+                    } else {
+                        z = false;
                     }
-                }
+                    jl8Var.c = Boolean.valueOf(z);
+                    vn2.L(vn2Var, new avf(jl8Var));
+                    break;
             }
         }
-        trdVar.c.h();
+        c();
     }
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                a();
-                return;
-            case 1:
-                b();
-                return;
-            case 2:
-                this.b.c.E.b(this.c);
-                return;
-            default:
-                trd trdVar = this.b;
-                asd asdVar = trdVar.c;
-                asdVar.G = (byte) 3;
-                int i = this.c;
-                synchronized (asdVar.F) {
-                    for (iid iidVar : trdVar.c.F) {
-                        fld fldVar = iidVar.a.e;
-                        if (fldVar != null) {
-                            try {
-                                ukd ukdVar = (ukd) fldVar;
-                                Parcel R = ukdVar.R();
-                                R.writeInt(i);
-                                ukdVar.V(R, 2);
-                            } catch (RemoteException e) {
-                                ne1.m.a(e, "Unable to call %s on %s.", "onConnectionSuspended", fld.class.getSimpleName());
-                            }
-                        }
-                    }
-                }
-                return;
-        }
+    public final void c() {
+        this.c.removeCallbacks(this.d);
+        this.e = (byte) 0;
+        this.h = null;
     }
 }

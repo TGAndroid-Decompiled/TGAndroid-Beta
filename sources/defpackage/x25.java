@@ -1,105 +1,175 @@
 package defpackage;
 
+import android.graphics.BlendMode;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RecordingCanvas;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import java.util.ArrayList;
-public final class x25 {
-    public final ArrayList a = new ArrayList();
-    public int b;
+import android.graphics.RenderNode;
+public final class x25 extends jwe {
+    public final RenderNode a = new RenderNode("glass-fade-content");
+    public final RenderNode b = new RenderNode("glass-fade-overlay");
+    public final Paint c;
+    public final Paint d;
+    public final Matrix e;
+    public LinearGradient f;
+    public int g;
+    public int h;
+    public int i;
+    public final z25 j;
 
-    public final RectF a(float f, float f2, float f3, float f4) {
-        RectF rectF;
-        int i = this.b;
-        ArrayList arrayList = this.a;
-        if (i < arrayList.size()) {
-            rectF = (RectF) arrayList.get(this.b);
-            rectF.set(f, f2, f3, f4);
-        } else {
-            rectF = new RectF(f, f2, f3, f4);
-            arrayList.add(rectF);
-        }
-        this.b++;
-        return rectF;
+    public x25(z25 z25Var) {
+        BlendMode blendMode;
+        this.j = z25Var;
+        Paint paint = new Paint();
+        this.c = paint;
+        this.d = new Paint(1);
+        this.e = new Matrix();
+        this.g = -1;
+        this.h = -1;
+        blendMode = BlendMode.DST_IN;
+        paint.setBlendMode(blendMode);
     }
 
-    public final void b(float f, float f2, float f3) {
-        int i = 0;
-        while (i < this.b) {
-            RectF rectF = (RectF) this.a.get(i);
-            float f4 = rectF.right;
-            if (f4 > 0.0f) {
-                float f5 = rectF.bottom;
-                if (f5 > f) {
-                    float f6 = rectF.left;
-                    if (f6 < f2) {
-                        float f7 = rectF.top;
-                        if (f7 < f3) {
-                            if (f6 < 0.0f) {
-                                rectF.left = 0.0f;
-                            }
-                            if (f7 < f) {
-                                rectF.top = f;
-                            }
-                            if (f4 > f2) {
-                                rectF.right = f2;
-                            }
-                            if (f5 > f3) {
-                                rectF.bottom = f3;
-                            }
-                            i++;
-                        }
-                    }
-                }
-            }
-            d(i);
-        }
-    }
-
-    public final RectF c(int i) {
-        if (i >= 0 && i < this.b) {
-            return (RectF) this.a.get(i);
-        }
-        zf6.g(this.b, io9.l(i, "index=", ", size="));
-        return null;
-    }
-
-    public final void d(int i) {
+    @Override
+    public final void a(Rect rect, RectF rectF) {
+        int i;
+        float f;
+        float f2;
         int i2;
-        if (i >= 0 && i < (i2 = this.b)) {
-            int i3 = i2 - 1;
-            ArrayList arrayList = this.a;
-            RectF rectF = (RectF) arrayList.get(i);
-            if (i != i3) {
-                arrayList.set(i, (RectF) arrayList.get(i3));
-                arrayList.set(i3, rectF);
-            }
-            this.b = i3;
-            return;
+        int height;
+        int i3;
+        float f3;
+        int i4;
+        int i5;
+        float f4;
+        float f5;
+        z25 z25Var = this.j;
+        u25 u25Var = z25Var.h;
+        if (u25Var != null && u25Var.g() && u25Var.e() > 0) {
+            i = 1;
+        } else {
+            i = 0;
         }
-        zf6.g(this.b, io9.l(i, "index=", ", size="));
+        if (i != 0) {
+            int e = u25Var.e();
+            float f6 = i * e;
+            f = z25.k(rectF.left, u25Var.f(), e) - f6;
+            f2 = z25.k(rectF.top, u25Var.a(), e) - f6;
+            i2 = e;
+        } else {
+            f = rectF.left;
+            f2 = rectF.top;
+            i2 = 1;
+        }
+        float f7 = f - rectF.left;
+        float f8 = f2 - rectF.top;
+        float f9 = i2;
+        int ceil = ((int) Math.ceil((rectF.right - f) / f9)) + i;
+        int ceil2 = ((int) Math.ceil((rectF.bottom - f2) / f9)) + i;
+        int ceil3 = (int) Math.ceil(rect.width() / f9);
+        int ceil4 = (int) Math.ceil(rect.height() / f9);
+        boolean z = z25Var.w;
+        Paint paint = this.c;
+        if (!z && this.g == rect.width() && this.h == rect.height() && this.i == i2) {
+            f3 = f2;
+            i3 = i;
+            f4 = f;
+            i5 = ceil;
+            i4 = ceil2;
+            f5 = 0.0f;
+        } else {
+            int i6 = z25Var.y;
+            if (i6 != 1 && i6 != 4) {
+                height = rect.width();
+            } else {
+                height = rect.height();
+            }
+            float f10 = height;
+            a35 a35Var = z25Var.E;
+            a35Var.getClass();
+            i3 = i;
+            f3 = f2;
+            i4 = ceil2;
+            i5 = ceil;
+            f4 = f;
+            f5 = 0.0f;
+            LinearGradient l = z25Var.l(a35Var, f10, 0.0f, -1, i2);
+            this.f = l;
+            paint.setShader(l);
+            a35 a35Var2 = z25Var.F;
+            a35Var2.getClass();
+            LinearGradient l2 = z25Var.l(a35Var2, f10, 0.0f, z25Var.I, i2);
+            this.b.setPosition(0, 0, ceil3, ceil4);
+            this.b.setPivotX(0.0f);
+            this.b.setPivotY(0.0f);
+            this.b.setScaleX(f9);
+            this.b.setScaleY(f9);
+            Paint paint2 = this.d;
+            paint2.setShader(l2);
+            this.b.beginRecording().drawRect(0.0f, 0.0f, ceil3, ceil4, paint2);
+            this.b.endRecording();
+            paint2.setShader(null);
+            this.g = rect.width();
+            this.h = rect.height();
+            this.i = i2;
+        }
+        Matrix matrix = this.e;
+        matrix.setTranslate((-f7) / f9, (-f8) / f9);
+        this.f.setLocalMatrix(matrix);
+        this.a.setPosition(0, 0, i5, i4);
+        this.a.setPivotX(f5);
+        this.a.setPivotY(f5);
+        this.a.setScaleX(f9);
+        this.a.setScaleY(f9);
+        this.a.setTranslationX(f7);
+        this.a.setTranslationY(f8);
+        RecordingCanvas beginRecording = this.a.beginRecording();
+        float f11 = i5;
+        float f12 = i4;
+        beginRecording.saveLayer(0.0f, 0.0f, f11, f12, null);
+        beginRecording.drawColor((z25Var.I & 16777215) | (-16777216));
+        if (i3 != 0) {
+            z25Var.h.d(f4, f3, i2, beginRecording, rectF);
+        } else {
+            beginRecording.save();
+            beginRecording.translate(-rectF.left, -rectF.top);
+            z25Var.f.B(rectF.left, rectF.top, rectF.right, rectF.bottom, beginRecording);
+            beginRecording.restore();
+        }
+        beginRecording.drawRect(0.0f, 0.0f, f11, f12, paint);
+        beginRecording.restore();
+        this.a.endRecording();
+        z25Var.w = false;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof x25) {
-                x25 x25Var = (x25) obj;
-                if (this.b == x25Var.b) {
-                    for (int i = 0; i < this.b; i++) {
-                        if (((RectF) this.a.get(i)).equals(x25Var.a.get(i))) {
-                        }
-                    }
-                    return true;
-                }
-            }
-            return false;
-        }
-        return true;
+    @Override
+    public final void b() {
+        this.a.discardDisplayList();
+        this.b.discardDisplayList();
+        this.g = -1;
     }
 
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.b; i2++) {
-            i = (i * 31) + ((RectF) this.a.get(i2)).hashCode();
+    @Override
+    public final void c(Canvas canvas) {
+        canvas.drawRenderNode(this.a);
+        canvas.drawRenderNode(this.b);
+    }
+
+    @Override
+    public final boolean d() {
+        if (this.a.hasDisplayList() && this.b.hasDisplayList()) {
+            return true;
         }
-        return i;
+        return false;
+    }
+
+    @Override
+    public final void e(float f) {
+        this.a.setAlpha(f);
+        this.b.setAlpha(f);
     }
 }

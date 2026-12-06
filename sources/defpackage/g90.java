@@ -1,32 +1,28 @@
 package defpackage;
 
-import java.util.List;
-public final class g90 extends b13 {
-    public final List a;
+import java.io.File;
+public final class g90 {
+    public final f90 a;
     public final String b;
+    public final File c;
 
-    public g90(String str, List list) {
-        this.a = list;
-        this.b = str;
+    public g90(f90 f90Var, String str, File file) {
+        this.a = f90Var;
+        if (str != null) {
+            this.b = str;
+            this.c = file;
+            return;
+        }
+        i8d.i("Null sessionId");
+        throw null;
     }
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof b13) {
-                g90 g90Var = (g90) ((b13) obj);
-                if (this.a.equals(g90Var.a)) {
-                    String str = g90Var.b;
-                    String str2 = this.b;
-                    if (str2 == null) {
-                        if (str == null) {
-                            return true;
-                        }
-                        return false;
-                    } else if (str2.equals(str)) {
-                        return true;
-                    } else {
-                        return false;
-                    }
+            if (obj instanceof g90) {
+                g90 g90Var = (g90) obj;
+                if (this.a.equals(g90Var.a) && this.b.equals(g90Var.b) && this.c.equals(g90Var.c)) {
+                    return true;
                 }
                 return false;
             }
@@ -36,21 +32,10 @@ public final class g90 extends b13 {
     }
 
     public final int hashCode() {
-        int hashCode;
-        int hashCode2 = (this.a.hashCode() ^ 1000003) * 1000003;
-        String str = this.b;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
-        }
-        return hashCode2 ^ hashCode;
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("FilesPayload{files=");
-        sb.append(this.a);
-        sb.append(", orgId=");
-        return a10.k(sb, this.b, "}");
+        return "CrashlyticsReportWithSessionId{report=" + this.a + ", sessionId=" + this.b + ", reportFile=" + this.c + "}";
     }
 }

@@ -1,291 +1,64 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.SpannableStringBuilder;
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-public final class pva extends SpannableStringBuilder {
-    public final Class a;
-    public final ArrayList b;
-
-    public pva(Class cls, CharSequence charSequence) {
-        super(charSequence);
-        this.b = new ArrayList();
-        s4f.a(cls, "watcherClass cannot be null");
-        this.a = cls;
-    }
-
-    public final void a() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                ((ova) arrayList.get(i)).b.incrementAndGet();
-                i++;
-            } else {
-                return;
-            }
-        }
-    }
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.view.inputmethod.InputMethodManager;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class pva extends sg9 {
+    public View c;
 
     @Override
-    public final Editable append(CharSequence charSequence) {
-        super.append(charSequence);
-        return this;
-    }
-
-    public final void b() {
-        e();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                ((ova) arrayList.get(i)).onTextChanged(this, 0, length(), length());
-                i++;
-            } else {
-                return;
-            }
-        }
-    }
-
-    public final ova c(Object obj) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                ova ovaVar = (ova) arrayList.get(i);
-                if (ovaVar.a == obj) {
-                    return ovaVar;
-                }
-                i++;
-            } else {
-                return null;
-            }
-        }
-    }
-
-    public final boolean d(Object obj) {
-        if (obj != null) {
-            if (this.a == obj.getClass()) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final Editable delete(int i, int i2) {
-        super.delete(i, i2);
-        return this;
-    }
-
-    public final void e() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                ((ova) arrayList.get(i)).b.decrementAndGet();
-                i++;
-            } else {
-                return;
-            }
-        }
-    }
-
-    @Override
-    public final int getSpanEnd(Object obj) {
-        ova c;
-        if (d(obj) && (c = c(obj)) != null) {
-            obj = c;
-        }
-        return super.getSpanEnd(obj);
-    }
-
-    @Override
-    public final int getSpanFlags(Object obj) {
-        ova c;
-        if (d(obj) && (c = c(obj)) != null) {
-            obj = c;
-        }
-        return super.getSpanFlags(obj);
-    }
-
-    @Override
-    public final int getSpanStart(Object obj) {
-        ova c;
-        if (d(obj) && (c = c(obj)) != null) {
-            obj = c;
-        }
-        return super.getSpanStart(obj);
-    }
-
-    @Override
-    public final Object[] getSpans(int i, int i2, Class cls) {
-        if (this.a == cls) {
-            ova[] ovaVarArr = (ova[]) super.getSpans(i, i2, ova.class);
-            Object[] objArr = (Object[]) Array.newInstance(cls, ovaVarArr.length);
-            for (int i3 = 0; i3 < ovaVarArr.length; i3++) {
-                objArr[i3] = ovaVarArr[i3].a;
-            }
-            return objArr;
-        }
-        return super.getSpans(i, i2, cls);
-    }
-
-    @Override
-    public final Editable insert(int i, CharSequence charSequence) {
-        super.insert(i, charSequence);
-        return this;
-    }
-
-    @Override
-    public final int nextSpanTransition(int i, int i2, Class cls) {
-        return super.nextSpanTransition(i, i2, (cls == null || this.a == cls) ? ova.class : ova.class);
-    }
-
-    @Override
-    public final void removeSpan(Object obj) {
-        ova ovaVar;
-        if (d(obj)) {
-            ovaVar = c(obj);
-            if (ovaVar != null) {
-                obj = ovaVar;
-            }
+    public final void k() {
+        WindowInsetsController windowInsetsController;
+        View view = this.c;
+        if (view != null) {
+            windowInsetsController = view.getWindowInsetsController();
         } else {
-            ovaVar = null;
+            windowInsetsController = null;
         }
-        super.removeSpan(obj);
-        if (ovaVar != null) {
-            this.b.remove(ovaVar);
+        if (windowInsetsController != null) {
+            final AtomicBoolean atomicBoolean = new AtomicBoolean(false);
+            WindowInsetsController.OnControllableInsetsChangedListener onControllableInsetsChangedListener = new WindowInsetsController.OnControllableInsetsChangedListener() {
+                @Override
+                public final void onControllableInsetsChanged(WindowInsetsController windowInsetsController2, int i) {
+                    boolean z;
+                    AtomicBoolean atomicBoolean2 = atomicBoolean;
+                    if ((i & 8) != 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    atomicBoolean2.set(z);
+                }
+            };
+            windowInsetsController.addOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
+            if (!atomicBoolean.get() && view != null) {
+                ((InputMethodManager) view.getContext().getSystemService("input_method")).hideSoftInputFromWindow(view.getWindowToken(), 0);
+            }
+            windowInsetsController.removeOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
+            windowInsetsController.hide(WindowInsets.Type.ime());
+            return;
         }
+        super.k();
     }
 
     @Override
-    public final SpannableStringBuilder replace(int i, int i2, CharSequence charSequence) {
-        a();
-        super.replace(i, i2, charSequence);
-        e();
-        return this;
-    }
-
-    @Override
-    public final void setSpan(Object obj, int i, int i2, int i3) {
-        if (d(obj)) {
-            ova ovaVar = new ova(obj);
-            this.b.add(ovaVar);
-            obj = ovaVar;
+    public final void m() {
+        WindowInsetsController windowInsetsController;
+        View view = this.c;
+        if (view != null && Build.VERSION.SDK_INT < 33) {
+            ((InputMethodManager) view.getContext().getSystemService("input_method")).isActive();
         }
-        super.setSpan(obj, i, i2, i3);
-    }
-
-    @Override
-    public final CharSequence subSequence(int i, int i2) {
-        return new pva(this.a, this, i, i2);
-    }
-
-    @Override
-    public final SpannableStringBuilder append(CharSequence charSequence) {
-        super.append(charSequence);
-        return this;
-    }
-
-    @Override
-    public final SpannableStringBuilder delete(int i, int i2) {
-        super.delete(i, i2);
-        return this;
-    }
-
-    @Override
-    public final SpannableStringBuilder insert(int i, CharSequence charSequence) {
-        super.insert(i, charSequence);
-        return this;
-    }
-
-    @Override
-    public final Appendable append(CharSequence charSequence) {
-        super.append(charSequence);
-        return this;
-    }
-
-    @Override
-    public final Editable insert(int i, CharSequence charSequence, int i2, int i3) {
-        super.insert(i, charSequence, i2, i3);
-        return this;
-    }
-
-    @Override
-    public final Editable append(char c) {
-        super.append(c);
-        return this;
-    }
-
-    @Override
-    public final SpannableStringBuilder insert(int i, CharSequence charSequence, int i2, int i3) {
-        super.insert(i, charSequence, i2, i3);
-        return this;
-    }
-
-    @Override
-    public final SpannableStringBuilder append(char c) {
-        super.append(c);
-        return this;
-    }
-
-    @Override
-    public final Appendable append(char c) {
-        super.append(c);
-        return this;
-    }
-
-    @Override
-    public final Editable append(CharSequence charSequence, int i, int i2) {
-        super.append(charSequence, i, i2);
-        return this;
-    }
-
-    @Override
-    public final SpannableStringBuilder append(CharSequence charSequence, int i, int i2) {
-        super.append(charSequence, i, i2);
-        return this;
-    }
-
-    @Override
-    public final Editable replace(int i, int i2, CharSequence charSequence, int i3, int i4) {
-        replace(i, i2, charSequence, i3, i4);
-        return this;
-    }
-
-    @Override
-    public final Appendable append(CharSequence charSequence, int i, int i2) {
-        super.append(charSequence, i, i2);
-        return this;
-    }
-
-    @Override
-    public final Editable replace(int i, int i2, CharSequence charSequence) {
-        replace(i, i2, charSequence);
-        return this;
-    }
-
-    @Override
-    public final SpannableStringBuilder append(CharSequence charSequence, Object obj, int i) {
-        super.append(charSequence, obj, i);
-        return this;
-    }
-
-    @Override
-    public final SpannableStringBuilder replace(int i, int i2, CharSequence charSequence, int i3, int i4) {
-        a();
-        super.replace(i, i2, charSequence, i3, i4);
-        e();
-        return this;
-    }
-
-    public pva(Class cls, pva pvaVar, int i, int i2) {
-        super(pvaVar, i, i2);
-        this.b = new ArrayList();
-        s4f.a(cls, "watcherClass cannot be null");
-        this.a = cls;
+        if (view != null) {
+            windowInsetsController = view.getWindowInsetsController();
+        } else {
+            windowInsetsController = null;
+        }
+        if (windowInsetsController != null) {
+            windowInsetsController.show(WindowInsets.Type.ime());
+        }
+        super.m();
     }
 }

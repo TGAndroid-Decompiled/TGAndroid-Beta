@@ -1,57 +1,29 @@
 package defpackage;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public abstract class yif {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String j;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
-            }
-            Object obj = objArr[i2];
-            if (obj == null) {
-                j = "null";
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public final class yif extends hcd implements djf {
+    public final wif Z(px7 px7Var, ljf ljfVar) {
+        wif hcdVar;
+        Parcel R = R();
+        int i = ztd.a;
+        R.writeStrongBinder(px7Var);
+        R.writeInt(1);
+        ljfVar.writeToParcel(R, 0);
+        Parcel T = T(R, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
+        if (readStrongBinder == null) {
+            hcdVar = 0;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.mlkit.vision.label.aidls.IImageLabeler");
+            if (queryLocalInterface instanceof wif) {
+                hcdVar = (wif) queryLocalInterface;
             } else {
-                try {
-                    j = obj.toString();
-                } catch (Exception e) {
-                    String o = wx6.o(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(o), (Throwable) e);
-                    j = a10.j("<", o, " threw ", e.getClass().getName(), ">");
-                }
+                hcdVar = new hcd(readStrongBinder, "com.google.mlkit.vision.label.aidls.IImageLabeler", (byte) 7);
             }
-            objArr[i2] = j;
-            i2++;
         }
-        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
-                break;
-            }
-            sb.append((CharSequence) str, i3, indexOf);
-            sb.append(objArr[i]);
-            i++;
-            i3 = indexOf + 2;
-        }
-        sb.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb.append(" [");
-            sb.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb.append(", ");
-                sb.append(objArr[i4]);
-            }
-            sb.append(']');
-        }
-        return sb.toString();
+        T.recycle();
+        return hcdVar;
     }
 }

@@ -1,124 +1,115 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-public final class mf1 implements Runnable {
-    public final byte a = 1;
-    public final boolean b;
-    public final boolean c;
-    public final int d;
-    public final Object e;
-    public final Serializable f;
-    public final TLObject h;
-    public final Object n;
-    public final Object r;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.View;
+public final class mf1 {
+    public final Paint a;
+    public LinearGradient b;
+    public final Paint c;
+    public LinearGradient d;
+    public final int e;
+    public int f;
+    public float g;
+    public long h;
+    public final Matrix i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public float m;
+    public float n;
+    public xnc o;
+    public dk8 p;
 
-    public mf1(nf1 nf1Var, String str, TLObject tLObject, int i, boolean z, TLRPC.TL_error tL_error, TLRPC.TL_username tL_username, boolean z2) {
-        this.e = nf1Var;
-        this.f = str;
-        this.h = tLObject;
-        this.d = i;
-        this.b = z;
-        this.n = tL_error;
-        this.r = tL_username;
-        this.c = z2;
+    public mf1(int i, int i2, int i3) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        this.i = new Matrix();
+        this.j = true;
+        this.k = true;
+        this.l = false;
+        this.m = 1.2f;
+        this.n = 1.0f;
+        int M = ul.M(i3);
+        this.e = M;
+        float f = M;
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        this.b = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, qo2.o(-1, i), 0}, (float[]) null, tileMode);
+        this.d = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, qo2.o(-1, i2), 0}, (float[]) null, tileMode);
+        paint.setShader(this.b);
+        paint2.setShader(this.d);
+        paint2.setStyle(Paint.Style.STROKE);
+        paint2.setStrokeWidth(ul.M(2.0f));
     }
 
-    @Override
-    public final void run() {
-        int i;
-        byte b = this.a;
-        Object obj = this.r;
-        Object obj2 = this.n;
-        TLObject tLObject = this.h;
-        Serializable serializable = this.f;
-        Object obj3 = this.e;
-        switch (b) {
-            case 0:
-                nf1 nf1Var = (nf1) obj3;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                TLRPC.TL_username tL_username = (TLRPC.TL_username) obj;
-                wf1 wf1Var = nf1Var.a;
-                ArrayList arrayList = wf1Var.x;
-                ArrayList arrayList2 = wf1Var.w;
-                arrayList.remove((String) serializable);
-                boolean z = tLObject instanceof TLRPC.TL_boolTrue;
-                int i2 = this.d;
-                boolean z2 = this.b;
-                TLRPC.TL_username tL_username2 = null;
-                if (z) {
-                    wf1Var.n0(i2, z2, false);
-                } else {
-                    boolean z3 = this.c;
-                    if (tL_error != null && "USERNAMES_ACTIVE_TOO_MUCH".equals(tL_error.text)) {
-                        tL_username.active = z2;
-                        wf1Var.n0(i2, z2, false);
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wf1Var.getResourceProvider(), wf1Var.getParentActivity());
-                        String M0 = ag6.M0(2131743268, null);
-                        qd qdVar = alertDialog$Builder.a;
-                        qdVar.S = M0;
-                        qdVar.U = ag6.M0(2131743269, null);
-                        alertDialog$Builder.j(ag6.M0(2131747505, null), new jh(nf1Var, tL_username, z3, (byte) 4));
-                        alertDialog$Builder.o();
-                    } else {
-                        wf1Var.o0(tL_username, z3, true);
-                    }
-                }
-                i = ((e) wf1Var).currentAccount;
-                TLRPC.User X1 = kh7.s1(i).X1(Long.valueOf(wf1Var.f0()));
-                wf1Var.getMessagesController().J5(tL_username.username, X1, tL_username.active);
-                if (wf1Var.y != 0 && arrayList2 != null) {
-                    int size = arrayList2.size();
-                    int i3 = 0;
-                    while (i3 < size) {
-                        Object obj4 = arrayList2.get(i3);
-                        i3++;
-                        if (((TLRPC.TL_username) obj4).active) {
-                            return;
-                        }
-                    }
-                    int size2 = arrayList2.size();
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 < size2) {
-                            Object obj5 = arrayList2.get(i4);
-                            i4++;
-                            TLRPC.TL_username tL_username3 = (TLRPC.TL_username) obj5;
-                            if (tL_username3.editable) {
-                                tL_username2 = tL_username3;
-                            }
-                        }
-                    }
-                    if (tL_username2 != null) {
-                        wf1Var.o0(tL_username2, true, false);
-                        wf1Var.getMessagesController().J5(tL_username2.username, X1, tL_username2.active);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                kea keaVar = (kea) obj3;
-                ak7 messagesStorage = keaVar.getMessagesStorage();
-                boolean z4 = this.b;
-                messagesStorage.l1((ArrayList) serializable, true, false, false, 0, false, !z4 ? 1 : 0, 0L);
-                pl.e3(new kv9(keaVar, this.c, (TLRPC.Message) tLObject, (ArrayList) obj2, z4, (ArrayList) obj, this.d));
-                return;
+    public final void a(float f, Canvas canvas, RectF rectF, View view) {
+        c(view);
+        canvas.drawRoundRect(rectF, f, f, this.a);
+        if (this.k) {
+            boolean z = this.l;
+            Paint paint = this.c;
+            if (z) {
+                rectF.inset(paint.getStrokeWidth() / 2.0f, paint.getStrokeWidth() / 2.0f);
+            }
+            canvas.drawRoundRect(rectF, f, f, paint);
         }
     }
 
-    public mf1(kea keaVar, ArrayList arrayList, boolean z, boolean z2, TLRPC.Message message, ArrayList arrayList2, ArrayList arrayList3, int i) {
-        this.e = keaVar;
-        this.f = arrayList;
-        this.b = z;
-        this.c = z2;
-        this.h = message;
-        this.n = arrayList2;
-        this.r = arrayList3;
-        this.d = i;
+    public final void b(int i, int i2) {
+        float f = this.e;
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        this.b = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, qo2.o(i, i2), 0}, (float[]) null, tileMode);
+        this.d = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, qo2.o(i, 204), 0}, (float[]) null, tileMode);
+        this.a.setShader(this.b);
+        this.c.setShader(this.d);
+    }
+
+    public final void c(View view) {
+        if (this.j || this.g < 1.0f) {
+            if (view != null) {
+                view.invalidate();
+            }
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = this.h;
+            if (j != 0) {
+                long j2 = currentTimeMillis - j;
+                if (j2 > 10) {
+                    float f = ((((float) j2) / 1200.0f) * this.n) + this.g;
+                    this.g = f;
+                    if (f > this.m) {
+                        this.g = 0.0f;
+                        dk8 dk8Var = this.p;
+                        if (dk8Var != null) {
+                            dk8Var.run();
+                        }
+                    }
+                    this.h = currentTimeMillis;
+                }
+            } else {
+                this.h = currentTimeMillis;
+            }
+        }
+        int i = this.f;
+        int i2 = this.e;
+        float f2 = ((i + (i2 << 1)) * this.g) - i2;
+        Matrix matrix = this.i;
+        matrix.reset();
+        matrix.setTranslate(f2, 0.0f);
+        this.b.setLocalMatrix(matrix);
+        this.d.setLocalMatrix(matrix);
+    }
+
+    public mf1(int i, int i2) {
+        this(i, i2, 160);
+    }
+
+    public mf1() {
+        this(64, 204, 160);
     }
 }

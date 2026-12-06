@@ -1,8 +1,54 @@
 package defpackage;
-public interface tz0 {
-    int a();
 
-    int b();
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.Proxy;
+import java.nio.BufferUnderflowException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+public abstract class tz0 {
+    public static final byte[] a = {-75, 0, 60, 0, 1, 4};
 
-    int c();
+    public static Object a(Class cls, InvocationHandler invocationHandler) {
+        if (invocationHandler == null) {
+            return null;
+        }
+        return cls.cast(Proxy.newProxyInstance(tz0.class.getClassLoader(), new Class[]{cls}, invocationHandler));
+    }
+
+    public static void b(ByteBuffer byteBuffer, boolean z) {
+        boolean z2;
+        ArrayList b = s3f.b(byteBuffer.asReadOnlyBuffer());
+        int size = b.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = b.get(i);
+            i++;
+            sx7 sx7Var = (sx7) obj;
+            byte b2 = sx7Var.a;
+            ByteBuffer byteBuffer2 = sx7Var.b;
+            if (b2 == 5) {
+                if (b2 == 5) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                try {
+                    u4f.f(z2);
+                    ByteBuffer asReadOnlyBuffer = byteBuffer2.asReadOnlyBuffer();
+                    if (s3f.a(asReadOnlyBuffer) == 4) {
+                        if (z && asReadOnlyBuffer.remaining() >= 6) {
+                            int position = asReadOnlyBuffer.position();
+                            for (int i2 = 0; i2 < 6; i2++) {
+                                if (asReadOnlyBuffer.get(position + i2) == a[i2]) {
+                                }
+                            }
+                        }
+                        byteBuffer.put(byteBuffer2.position(), (byte) 31);
+                        break;
+                    }
+                } catch (BufferUnderflowException unused) {
+                }
+            }
+        }
+    }
 }

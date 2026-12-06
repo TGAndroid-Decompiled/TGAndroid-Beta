@@ -1,8 +1,4 @@
 package defpackage;
-
-import android.content.Context;
 public interface xu3 {
-    int a(Context context, String str, boolean z);
-
-    int b(Context context, String str);
+    void a(jxa jxaVar, boolean z, float f, float f2);
 }

@@ -1,30 +1,51 @@
 package defpackage;
+public final class le6 implements Runnable {
+    public final byte a;
+    public final ne6 b;
 
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
-public final class le6 implements VideoSink {
-    public volatile VideoSink a;
-    public volatile int b;
-    public volatile int c;
-    public final ka6 d = new ka6(this, (byte) 4);
-    public final me6 e;
-
-    public le6(me6 me6Var) {
-        this.e = me6Var;
+    public le6(ne6 ne6Var, byte b) {
+        this.a = b;
+        this.b = ne6Var;
     }
 
     @Override
-    public final void onFrame(VideoFrame videoFrame) {
-        int rotatedWidth = videoFrame.getRotatedWidth();
-        int rotatedHeight = videoFrame.getRotatedHeight();
-        if (rotatedWidth != this.b || rotatedHeight != this.c) {
-            this.b = rotatedWidth;
-            this.c = rotatedHeight;
-            pl.e3(this.d);
-        }
-        VideoSink videoSink = this.a;
-        if (videoSink != null) {
-            videoSink.onFrame(videoFrame);
+    public final void run() {
+        byte b = this.a;
+        ne6 ne6Var = this.b;
+        switch (b) {
+            case 0:
+                ne6Var.u();
+                yt7.f(ne6Var.e).k(178, Long.valueOf(ne6Var.s.id));
+                ne6Var.E(true);
+                return;
+            case 1:
+                ne6Var.A();
+                return;
+            case 2:
+                ne6Var.B();
+                return;
+            case 3:
+                yt7.f(ne6Var.e).k(178, Long.valueOf(ne6Var.j()));
+                return;
+            case 4:
+            case 7:
+                ne6Var.G();
+                return;
+            case 5:
+                ne6Var.B();
+                return;
+            case 6:
+                if (!ne6Var.w) {
+                    ne6Var.x();
+                    return;
+                }
+                return;
+            case 8:
+                ne6Var.A();
+                return;
+            default:
+                ne6Var.f();
+                return;
         }
     }
 }

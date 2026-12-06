@@ -1,194 +1,239 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-public class r94 extends v95 {
-    public final boolean Q;
-    public final SparseIntArray R;
-    public final SparseIntArray S;
-    public int T;
-    public int U;
-    public int V;
-    public int W;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewParent;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityManager;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.ArrayList;
+import java.util.WeakHashMap;
+public abstract class r94 extends r4 {
+    public static final Rect n = new Rect(Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE);
+    public final AccessibilityManager h;
+    public final View i;
+    public q94 j;
+    public final Rect d = new Rect();
+    public final Rect e = new Rect();
+    public final Rect f = new Rect();
+    public final int[] g = new int[2];
+    public int k = Integer.MIN_VALUE;
+    public int l = Integer.MIN_VALUE;
+    public int m = Integer.MIN_VALUE;
 
-    public r94(int i, boolean z) {
-        super(i);
-        this.R = new SparseIntArray();
-        this.S = new SparseIntArray();
-        this.Q = z;
+    public r94(View view) {
+        this.i = view;
+        this.h = (AccessibilityManager) view.getContext().getSystemService("accessibility");
+        view.setFocusable(true);
+        WeakHashMap weakHashMap = gpc.a;
+        if (view.getImportantForAccessibility() == 0) {
+            view.setImportantForAccessibility(1);
+        }
     }
 
-    public static sta A1(sta staVar) {
-        if (staVar == null) {
-            return null;
+    @Override
+    public final in6 a(View view) {
+        q94 q94Var = this.j;
+        if (q94Var == null) {
+            q94 q94Var2 = new q94(this);
+            this.j = q94Var2;
+            return q94Var2;
         }
-        float f = staVar.a;
-        float f2 = 100.0f;
-        if (f == 0.0f) {
-            staVar.a = 100.0f;
-            f = 100.0f;
-        }
-        float f3 = staVar.b;
-        if (f3 == 0.0f) {
-            staVar.b = 100.0f;
-        } else {
-            f2 = f3;
-        }
-        float f4 = f / f2;
-        if (f4 <= 4.0f && f4 >= 0.2f) {
-            return staVar;
-        }
-        float max = Math.max(f, f2);
-        staVar.a = max;
-        staVar.b = max;
-        return staVar;
+        return q94Var;
     }
 
-    public sta B1(int i) {
-        return new sta(100.0f, 100.0f);
+    @Override
+    public final void c(View view, v4 v4Var) {
+        this.a.onInitializeAccessibilityNodeInfo(view, v4Var.a);
     }
 
-    public final boolean C1(int i) {
-        z1();
-        if (this.S.get(i, Integer.MAX_VALUE) != Integer.MAX_VALUE) {
+    public final AccessibilityEvent e(int i, int i2) {
+        View view = this.i;
+        if (i != -1) {
+            AccessibilityEvent obtain = AccessibilityEvent.obtain(i2);
+            v4 j = j(i);
+            obtain.getText().add(j.g());
+            AccessibilityNodeInfo accessibilityNodeInfo = j.a;
+            obtain.setContentDescription(accessibilityNodeInfo.getContentDescription());
+            obtain.setScrollable(accessibilityNodeInfo.isScrollable());
+            obtain.setPassword(accessibilityNodeInfo.isPassword());
+            obtain.setEnabled(accessibilityNodeInfo.isEnabled());
+            obtain.setChecked(accessibilityNodeInfo.isChecked());
+            if (obtain.getText().isEmpty() && obtain.getContentDescription() == null) {
+                ql4.i("Callbacks must add text or a content description in populateEventForVirtualViewId()");
+                return null;
+            }
+            obtain.setClassName(accessibilityNodeInfo.getClassName());
+            obtain.setSource(view, i);
+            obtain.setPackageName(view.getContext().getPackageName());
+            return obtain;
+        }
+        AccessibilityEvent obtain2 = AccessibilityEvent.obtain(i2);
+        view.onInitializeAccessibilityEvent(obtain2);
+        return obtain2;
+    }
+
+    public final boolean f(MotionEvent motionEvent) {
+        int i;
+        AccessibilityManager accessibilityManager = this.h;
+        if (accessibilityManager.isEnabled() && accessibilityManager.isTouchExplorationEnabled()) {
+            int action = motionEvent.getAction();
+            if (action != 7 && action != 9) {
+                if (action == 10 && (i = this.m) != Integer.MIN_VALUE) {
+                    if (i != Integer.MIN_VALUE) {
+                        this.m = Integer.MIN_VALUE;
+                        m(Integer.MIN_VALUE, 128);
+                        m(i, 256);
+                        return true;
+                    }
+                } else {
+                    return false;
+                }
+            } else {
+                int g = g(motionEvent.getX(), motionEvent.getY());
+                int i2 = this.m;
+                if (i2 != g) {
+                    this.m = g;
+                    m(g, 128);
+                    m(i2, 256);
+                }
+                if (g == Integer.MIN_VALUE) {
+                    return false;
+                }
+            }
             return true;
         }
         return false;
     }
 
-    @Override
-    public final int H(dj2 dj2Var, re9 re9Var) {
-        return re9Var.b();
+    public abstract int g(float f, float f2);
+
+    public abstract void h(ArrayList arrayList);
+
+    public final void i() {
+        View view;
+        ViewParent parent;
+        if (this.h.isEnabled() && (parent = (view = this.i).getParent()) != null) {
+            AccessibilityEvent e = e(-1, 2048);
+            e.setContentChangeTypes(1);
+            parent.requestSendAccessibilityEvent(view, e);
+        }
     }
 
-    @Override
-    public final int u(dj2 dj2Var, re9 re9Var) {
-        return 1;
+    public final v4 j(int i) {
+        boolean z;
+        View view = this.i;
+        if (i == -1) {
+            AccessibilityNodeInfo obtain = AccessibilityNodeInfo.obtain(view);
+            v4 v4Var = new v4(obtain);
+            WeakHashMap weakHashMap = gpc.a;
+            view.onInitializeAccessibilityNodeInfo(obtain);
+            ArrayList arrayList = new ArrayList();
+            h(arrayList);
+            if (obtain.getChildCount() > 0 && arrayList.size() > 0) {
+                ql4.i("Views cannot have both real and virtual children");
+                return null;
+            }
+            int size = arrayList.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                v4Var.a.addChild(view, ((Integer) arrayList.get(i2)).intValue());
+            }
+            return v4Var;
+        }
+        AccessibilityNodeInfo obtain2 = AccessibilityNodeInfo.obtain();
+        v4 v4Var2 = new v4(obtain2);
+        obtain2.setEnabled(true);
+        obtain2.setFocusable(true);
+        v4Var2.i("android.view.View");
+        Rect rect = n;
+        v4Var2.h(rect);
+        obtain2.setBoundsInScreen(rect);
+        obtain2.setParent(view);
+        l(i, v4Var2);
+        if (v4Var2.g() == null && obtain2.getContentDescription() == null) {
+            ql4.i("Callbacks must add text or a content description in populateNodeForVirtualViewId()");
+            return null;
+        }
+        Rect rect2 = this.e;
+        obtain2.getBoundsInParent(rect2);
+        if (!rect2.equals(rect)) {
+            int actions = obtain2.getActions();
+            if ((actions & 64) == 0) {
+                if ((actions & 128) == 0) {
+                    obtain2.setPackageName(view.getContext().getPackageName());
+                    v4Var2.b = i;
+                    obtain2.setSource(view, i);
+                    if (this.k == i) {
+                        obtain2.setAccessibilityFocused(true);
+                        v4Var2.a(128);
+                    } else {
+                        obtain2.setAccessibilityFocused(false);
+                        v4Var2.a(64);
+                    }
+                    if (this.l == i) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    if (z) {
+                        v4Var2.a(2);
+                    } else if (obtain2.isFocusable()) {
+                        v4Var2.a(1);
+                    }
+                    obtain2.setFocused(z);
+                    int[] iArr = this.g;
+                    view.getLocationOnScreen(iArr);
+                    Rect rect3 = this.d;
+                    obtain2.getBoundsInScreen(rect3);
+                    if (rect3.equals(rect)) {
+                        obtain2.getBoundsInParent(rect3);
+                        rect3.offset(iArr[0] - view.getScrollX(), iArr[1] - view.getScrollY());
+                    }
+                    Rect rect4 = this.f;
+                    if (view.getLocalVisibleRect(rect4)) {
+                        rect4.offset(iArr[0] - view.getScrollX(), iArr[1] - view.getScrollY());
+                        if (rect3.intersect(rect4)) {
+                            obtain2.setBoundsInScreen(rect3);
+                            if (!rect3.isEmpty() && view.getWindowVisibility() == 0) {
+                                ViewParent parent = view.getParent();
+                                while (true) {
+                                    if (parent instanceof View) {
+                                        View view2 = (View) parent;
+                                        if (view2.getAlpha() <= 0.0f || view2.getVisibility() != 0) {
+                                            break;
+                                        }
+                                        parent = view2.getParent();
+                                    } else if (parent != null) {
+                                        v4Var2.p(true);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    return v4Var2;
+                }
+                ql4.i("Callbacks must not add ACTION_CLEAR_ACCESSIBILITY_FOCUS in populateNodeForVirtualViewId()");
+                return null;
+            }
+            ql4.i("Callbacks must not add ACTION_ACCESSIBILITY_FOCUS in populateNodeForVirtualViewId()");
+            return null;
+        }
+        ql4.i("Callbacks must set parent bounds in populateNodeForVirtualViewId()");
+        return null;
     }
 
-    @Override
-    public final boolean x0() {
+    public boolean k(int i, int i2) {
         return false;
     }
 
-    public final void z1() {
-        sta staVar;
-        int i;
-        int min;
-        boolean z;
-        boolean z2;
-        float f;
-        SparseIntArray sparseIntArray = this.R;
-        if (sparseIntArray.size() != z() || this.W != this.m || this.T != this.J) {
-            int i2 = this.m;
-            this.W = i2;
-            float f2 = i2;
-            if (f2 == 0.0f) {
-                f2 = 100.0f;
-            }
-            sparseIntArray.clear();
-            SparseIntArray sparseIntArray2 = this.S;
-            sparseIntArray2.clear();
-            boolean z3 = false;
-            this.V = 0;
-            this.U = 0;
-            int z4 = z();
-            this.T = z4;
-            if (z4 == 0) {
-                return;
-            }
-            int M = pl.M(100.0f);
-            int i3 = this.J;
-            boolean z5 = this.Q;
-            int i4 = z4 + (z5 ? 1 : 0);
-            int i5 = 0;
-            int i6 = 0;
-            int i7 = i3;
-            while (i5 < i4) {
-                if (i5 < z4) {
-                    staVar = A1(B1(i5));
-                } else {
-                    staVar = null;
-                }
-                if (staVar == null) {
-                    if (i6 != 0) {
-                        z2 = true;
-                    } else {
-                        z2 = z3;
-                    }
-                    i = M;
-                    min = i3;
-                } else {
-                    i = M;
-                    min = Math.min(i3, (int) Math.floor((((staVar.a / staVar.b) * M) / f2) * i3));
-                    if (i7 >= min && (min <= 33 || i7 >= min - 15)) {
-                        z = false;
-                    } else {
-                        z = true;
-                    }
-                    if (staVar.c) {
-                        sparseIntArray.put(i5, i7);
-                        this.V++;
-                        f = f2;
-                        i7 = i3;
-                        i6 = 0;
-                        i5++;
-                        M = i;
-                        f2 = f;
-                        z3 = false;
-                    } else {
-                        z2 = z;
-                    }
-                }
-                if (z2) {
-                    if (i7 != 0 && i6 != 0) {
-                        int i8 = i7 / i6;
-                        int i9 = i5 - i6;
-                        f = f2;
-                        int i10 = i9;
-                        while (true) {
-                            int i11 = i9 + i6;
-                            if (i10 >= i11) {
-                                break;
-                            }
-                            if (i10 == i11 - 1) {
-                                sparseIntArray.put(i10, sparseIntArray.get(i10) + i7);
-                            } else {
-                                sparseIntArray.put(i10, sparseIntArray.get(i10) + i8);
-                            }
-                            i7 -= i8;
-                            i10++;
-                        }
-                        sparseIntArray2.put(i5 - 1, this.V);
-                    } else {
-                        f = f2;
-                    }
-                    if (i5 == z4) {
-                        break;
-                    }
-                    this.V++;
-                    i7 = i3;
-                    i6 = 0;
-                } else {
-                    f = f2;
-                    if (i7 < min) {
-                        min = i7;
-                    }
-                }
-                if (this.V == 0) {
-                    this.U = Math.max(this.U, i5);
-                }
-                if (i5 == z4 - 1 && !z5) {
-                    sparseIntArray2.put(i5, this.V);
-                }
-                i6++;
-                i7 -= min;
-                sparseIntArray.put(i5, min);
-                i5++;
-                M = i;
-                f2 = f;
-                z3 = false;
-            }
-            this.V++;
+    public abstract void l(int i, v4 v4Var);
+
+    public final void m(int i, int i2) {
+        View view;
+        ViewParent parent;
+        if (i != Integer.MIN_VALUE && this.h.isEnabled() && (parent = (view = this.i).getParent()) != null) {
+            parent.requestSendAccessibilityEvent(view, e(i, i2));
         }
     }
 }

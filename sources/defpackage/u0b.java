@@ -1,22 +1,24 @@
 package defpackage;
-public final class u0b {
-    public final int a;
-    public final float b;
-    public final float c;
-    public final byte d;
-    public final int e;
-    public final float f;
-    public final a1b g;
-    public final a69 h;
 
-    public u0b(int i, float f, float f2, int i2, int i3, float f3, a1b a1bVar, a69 a69Var) {
-        this.a = i;
-        this.b = f;
-        this.c = f2;
-        this.d = i2;
-        this.e = i3;
-        this.f = f3;
-        this.g = a1bVar;
-        this.h = a69Var;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class u0b extends ClickableSpan {
+    public final long a;
+    public final m2b b;
+
+    public u0b(m2b m2bVar, long j) {
+        this.b = m2bVar;
+        this.a = j;
+    }
+
+    @Override
+    public final void onClick(View view) {
+        this.b.T1(this.a);
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(textPaint.linkColor);
     }
 }

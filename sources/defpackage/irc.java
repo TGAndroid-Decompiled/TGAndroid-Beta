@@ -1,191 +1,157 @@
 package defpackage;
 
-import android.graphics.Matrix;
-import android.graphics.SurfaceTexture;
-import android.os.HandlerThread;
+import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.view.View;
+import android.view.animation.LinearInterpolator;
 import java.util.ArrayList;
-import java.util.Iterator;
-import org.webrtc.EglBase;
-import org.webrtc.GlTextureFrameBuffer;
-import org.webrtc.Logging;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
-public abstract class irc implements VideoSink {
-    public VideoFrame E;
-    public final Object F;
-    public float G;
-    public boolean H;
-    public int I;
-    public final GlTextureFrameBuffer J;
-    public final hrc K;
-    public final hrc L;
-    public boolean a;
-    public final String b;
-    public final Object c;
-    public d1 d;
-    public final ArrayList e;
-    public final Object f;
-    public long h;
-    public long n;
-    public erc r;
-    public final fuc s;
-    public fsc w;
-    public final Matrix x;
-    public final Object y;
+public final class irc {
+    public final wp a;
+    public final wp b;
+    public wp c;
+    public wp d;
+    public boolean e;
+    public int f;
+    public int g;
+    public int h;
+    public boolean i;
+    public final Paint j;
+    public final Paint k;
+    public final Paint l;
+    public final ArrayList m;
 
-    public irc(String str) {
-        fuc fucVar = new fuc();
-        this.c = new Object();
-        this.e = new ArrayList();
-        this.f = new Object();
-        this.x = new Matrix();
-        this.y = new Object();
-        this.F = new Object();
-        this.J = new GlTextureFrameBuffer(6408);
-        this.K = new hrc(this, false);
-        this.L = new hrc(this, true);
-        this.b = str;
-        this.s = fucVar;
+    public irc() {
+        wp wpVar = new wp(80, 80);
+        this.a = wpVar;
+        wp wpVar2 = new wp(80, 80);
+        this.b = wpVar2;
+        this.f = 0;
+        this.g = 0;
+        Paint paint = new Paint(1);
+        this.j = paint;
+        Paint paint2 = new Paint(1);
+        this.k = paint2;
+        Paint paint3 = new Paint(1);
+        this.l = paint3;
+        this.m = new ArrayList();
+        wpVar2.j(0.0f, 0.0f, 80.0f, 80.0f);
+        wpVar.j(0.0f, 0.0f, 80.0f, 80.0f);
+        paint.setColor(-1);
+        paint.setAlpha(35);
+        paint2.setColor(-16777216);
+        paint2.setAlpha(102);
+        paint3.setColor(-16777216);
+        paint3.setAlpha(35);
+        ((Paint) wpVar2.a).setAlpha(180);
     }
 
-    public final void a(SurfaceTexture surfaceTexture, boolean z) {
-        if (z) {
-            this.L.a(surfaceTexture);
-            synchronized (this.c) {
-                d1 d1Var = this.d;
-                if (d1Var != null) {
-                    d1Var.post(this.L);
-                } else {
-                    ef4.b("can't create background surface. render thread is null");
+    public final void a(View view) {
+        this.m.add(view);
+    }
+
+    public final Paint b() {
+        if (this.i) {
+            return this.k;
+        }
+        return (Paint) this.b.a;
+    }
+
+    public final void c() {
+        ArrayList arrayList = this.m;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((View) obj).invalidate();
+        }
+    }
+
+    public final void d(float f, float f2) {
+        float f3 = this.g * 1.12f;
+        wp wpVar = this.b;
+        float f4 = -f;
+        float f5 = -f2;
+        wpVar.l(f4 - ((f3 - this.f) / 2.0f), f5 - ((f3 - this.g) / 2.0f), f3 / ((Bitmap) wpVar.c).getHeight(), this.h);
+        this.d.j(f4, f5, this.f - f, this.g - f2);
+    }
+
+    public final void e(boolean z) {
+        if (this.i && !z) {
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
+            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+                public final irc b;
+
+                {
+                    this.b = this;
                 }
-            }
-            return;
-        }
-        this.K.a(surfaceTexture);
-        e(this.K);
-    }
 
-    public final void b(EglBase.Context context, int[] iArr, fsc fscVar) {
-        synchronized (this.c) {
-            if (this.d == null) {
-                c("Initializing VoIPEglRenderer");
-                this.w = fscVar;
-                this.a = false;
-                HandlerThread handlerThread = new HandlerThread(this.b + "VoIPEglRenderer");
-                handlerThread.start();
-                d1 d1Var = new d1(handlerThread.getLooper(), new grc((lub) this), (byte) 14);
-                this.d = d1Var;
-                d1Var.post(new hyb((lub) this, context, iArr, (byte) 22));
-                this.d.post(this.K);
-            } else {
-                throw new IllegalStateException(this.b + "Already initialized");
-            }
-        }
-    }
-
-    public final void c(String str) {
-        Logging.d("VoIPEglRenderer", this.b + str);
-    }
-
-    public final void d(boolean z) {
-        float f;
-        ArrayList arrayList = this.e;
-        if (!arrayList.isEmpty()) {
-            Matrix matrix = this.x;
-            matrix.reset();
-            matrix.preTranslate(0.5f, 0.5f);
-            matrix.preRotate(this.I);
-            if (this.H) {
-                f = -1.0f;
-            } else {
-                f = 1.0f;
-            }
-            matrix.preScale(f, 1.0f);
-            matrix.preScale(1.0f, -1.0f);
-            matrix.preTranslate(-0.5f, -0.5f);
-            Iterator it = arrayList.iterator();
-            if (it.hasNext()) {
-                if (it.next() == null) {
-                    if (!z) {
-                        throw null;
+                @Override
+                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                    byte b = r2;
+                    irc ircVar = this.b;
+                    ircVar.getClass();
+                    switch (b) {
+                        case 0:
+                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                            int i = (int) (35.0f * floatValue);
+                            ircVar.l.setAlpha(i);
+                            ircVar.k.setAlpha((int) (floatValue * 102.0f));
+                            ircVar.j.setAlpha(i);
+                            ircVar.c();
+                            return;
+                        default:
+                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                            ((Paint) ircVar.b.a).setAlpha((int) (180.0f * floatValue2));
+                            ((Paint) ircVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
+                            ircVar.c();
+                            return;
                     }
-                    it.remove();
-                    throw null;
                 }
-                ucc.d();
-            }
-        }
-    }
+            });
+            ofFloat.setInterpolator(new LinearInterpolator());
+            ofFloat.setDuration(80L);
+            ofFloat.addListener(new tcb(this, (byte) 23));
+            ofFloat.start();
+            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+                public final irc b;
 
-    public final void e(Runnable runnable) {
-        synchronized (this.c) {
-            d1 d1Var = this.d;
-            if (d1Var != null) {
-                d1Var.post(runnable);
-            }
-        }
-    }
-
-    public final void f(op3 op3Var, boolean z) {
-        this.K.a(null);
-        synchronized (this.c) {
-            d1 d1Var = this.d;
-            if (d1Var != null) {
-                d1Var.removeCallbacks(this.K);
-                this.d.postAtFrontOfQueue(new dw6(this, z, op3Var, (byte) 29));
-            } else if (op3Var != null) {
-                op3Var.run();
-            }
-        }
-    }
-
-    public void g(float f) {
-        long j;
-        c("setFpsReduction: " + f);
-        synchronized (this.f) {
-            long j2 = this.n;
-            if (f <= 0.0f) {
-                j = Long.MAX_VALUE;
-                this.n = Long.MAX_VALUE;
-            } else {
-                j = 1.0E9f / f;
-                this.n = j;
-            }
-            if (j != j2) {
-                this.h = System.nanoTime();
-            }
-        }
-    }
-
-    public final void h(boolean z) {
-        c("setMirrorHorizontally: " + z);
-        synchronized (this.F) {
-            this.H = z;
-        }
-    }
-
-    public final void i(int i) {
-        synchronized (this.F) {
-            this.I = i;
-        }
-    }
-
-    @Override
-    public void onFrame(VideoFrame videoFrame) {
-        synchronized (this.c) {
-            if (this.d == null) {
-                c("Dropping frame - Not initialized or already released.");
-                return;
-            }
-            synchronized (this.y) {
-                VideoFrame videoFrame2 = this.E;
-                if (videoFrame2 != null) {
-                    videoFrame2.release();
+                {
+                    this.b = this;
                 }
-                this.E = videoFrame;
-                videoFrame.retain();
-                this.d.post(new frc(this, (byte) 0));
-            }
+
+                @Override
+                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                    byte b = r2;
+                    irc ircVar = this.b;
+                    ircVar.getClass();
+                    switch (b) {
+                        case 0:
+                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                            int i = (int) (35.0f * floatValue);
+                            ircVar.l.setAlpha(i);
+                            ircVar.k.setAlpha((int) (floatValue * 102.0f));
+                            ircVar.j.setAlpha(i);
+                            ircVar.c();
+                            return;
+                        default:
+                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                            ((Paint) ircVar.b.a).setAlpha((int) (180.0f * floatValue2));
+                            ((Paint) ircVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
+                            ircVar.c();
+                            return;
+                    }
+                }
+            });
+            ofFloat2.setInterpolator(new LinearInterpolator());
+            ofFloat2.setStartDelay(80L);
+            ofFloat2.setDuration(80L);
+            ofFloat2.start();
+        } else {
+            this.i = z;
         }
+        c();
     }
 }

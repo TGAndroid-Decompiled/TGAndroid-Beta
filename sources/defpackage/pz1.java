@@ -1,55 +1,93 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class pz1 implements pj, nd {
-    public final String a;
-    public final boolean b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class pz1 extends AnimatorListenerAdapter {
+    public final boolean a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final ChatActivityEnterView f;
 
-    public pz1(sz1 sz1Var, View view, Object obj, String str, Object obj2, ws6 ws6Var, boolean z) {
-        this.c = sz1Var;
-        this.d = view;
-        this.e = obj;
-        this.a = str;
-        this.f = obj2;
-        this.h = ws6Var;
-        this.b = z;
+    public pz1(ChatActivityEnterView chatActivityEnterView, boolean z, float f, float f2, float f3, float f4) {
+        this.f = chatActivityEnterView;
+        this.a = z;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = f4;
     }
 
     @Override
-    public final void n(qd qdVar, int i) {
-        rh2 rh2Var = (rh2) this.c;
-        TLObject tLObject = (TLObject) this.e;
-        TLRPC.TL_chatAdminRights tL_chatAdminRights = (TLRPC.TL_chatAdminRights) this.f;
-        TLRPC.TL_chatBannedRights tL_chatBannedRights = (TLRPC.TL_chatBannedRights) this.h;
-        rh2Var.getClass();
-        long j = ((TLRPC.User) this.d).id;
-        int i2 = 1;
-        if (rh2Var.e1 == 1) {
-            i2 = 0;
+    public final void onAnimationCancel(Animator animator) {
+        float f;
+        int i;
+        ChatActivityEnterView chatActivityEnterView = this.f;
+        boolean z = this.a;
+        if (z) {
+            int i2 = ChatActivityEnterView.W7;
+            chatActivityEnterView.i0();
         }
-        rh2Var.x0(j, tLObject, tL_chatAdminRights, tL_chatBannedRights, this.a, this.b, i2, false);
+        hfa hfaVar = chatActivityEnterView.q0;
+        if (hfaVar != null) {
+            if (z) {
+                i = 0;
+            } else {
+                i = 8;
+            }
+            hfaVar.setVisibility(i);
+            chatActivityEnterView.q0.setAlpha(this.d);
+            chatActivityEnterView.q0.setTranslationX(this.e);
+            f = chatActivityEnterView.q0.getTranslationX();
+        } else {
+            f = 0.0f;
+        }
+        chatActivityEnterView.R0.setTranslationX(f);
+        chatActivityEnterView.H = f;
+        chatActivityEnterView.z2();
+        chatActivityEnterView.requestLayout();
     }
 
     @Override
-    public final void y(int i, int i2, boolean z) {
-        boolean z2 = this.b;
-        ((sz1) this.c).B((View) this.d, this.e, this.a, this.f, z, i, i2, (ws6) this.h, z2);
+    public final void onAnimationEnd(Animator animator) {
+        if (!this.a) {
+            ChatActivityEnterView chatActivityEnterView = this.f;
+            hfa hfaVar = chatActivityEnterView.q0;
+            if (hfaVar != null) {
+                hfaVar.setVisibility(8);
+            }
+            chatActivityEnterView.R0.setTranslationX(0.0f);
+            chatActivityEnterView.H = 0.0f;
+            chatActivityEnterView.z2();
+        }
     }
 
-    public pz1(rh2 rh2Var, TLRPC.User user, TLObject tLObject, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z) {
-        this.c = rh2Var;
-        this.d = user;
-        this.e = tLObject;
-        this.f = tL_chatAdminRights;
-        this.h = tL_chatBannedRights;
-        this.a = str;
-        this.b = z;
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        float f;
+        boolean z = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.f;
+        if (z) {
+            int i = ChatActivityEnterView.W7;
+            chatActivityEnterView.i0();
+            chatActivityEnterView.q0.setVisibility(0);
+        }
+        hfa hfaVar = chatActivityEnterView.q0;
+        if (hfaVar != null) {
+            hfaVar.setAlpha(this.b);
+            chatActivityEnterView.q0.setTranslationX(this.c);
+            f = chatActivityEnterView.q0.getTranslationX();
+        } else {
+            f = 0.0f;
+        }
+        chatActivityEnterView.R0.setTranslationX(f);
+        chatActivityEnterView.H = f;
+        chatActivityEnterView.z2();
+        hq0 hq0Var = chatActivityEnterView.m0;
+        if (hq0Var != null && hq0Var.getTag() == null) {
+            chatActivityEnterView.C0.clear();
+        }
     }
 }

@@ -1,268 +1,85 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ShapeDrawable;
-import android.util.Property;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public class pk5 extends FrameLayout {
-    public final xb a;
-    public final ImageView b;
-    public View c;
-    public AnimatorSet d;
-    public Runnable e;
-    public final byte f;
-    public final boolean h;
-    public float n;
-    public float r;
-    public int s;
-    public long w;
-    public boolean x;
-    Path y;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.text.TextPaint;
+import android.util.TypedValue;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public class pk5 extends EditTextBoldCursor {
+    public final TextPaint N1;
+    public String O1;
+    public final Rect P1;
 
-    public pk5(int i, hvb hvbVar, Context context, boolean z) {
+    public pk5(Context context) {
         super(context);
-        int i2;
-        float f;
-        float f2;
-        float f3;
-        int i3;
-        int i4;
-        float f4;
-        float f5;
-        this.w = 2000L;
-        this.f = i;
-        this.h = z;
-        xb xbVar = new xb(context, (byte) 18);
-        this.a = xbVar;
-        int i5 = lvb.gg;
-        jwb.X(xbVar, i5, hvbVar);
-        xbVar.setTextSize(1, 14.0f);
-        xbVar.setMaxLines(2);
-        if (i != 7 && i != 8 && i != 9) {
-            if (i == 4) {
-                xbVar.setMaxWidth(pl.M(280.0f));
-            } else {
-                xbVar.setMaxWidth(pl.M(250.0f));
-            }
-        } else {
-            xbVar.setMaxWidth(pl.M(310.0f));
-        }
-        if (i == 3) {
-            xbVar.setGravity(19);
-            int M = pl.M(5.0f);
-            i2 = lvb.hg;
-            ShapeDrawable b0 = lvb.b0(M, lvb.v0(i2, hvbVar));
-            fwb M2 = jwb.M(i2);
-            xbVar.setBackground(b0);
-            jwb.j(xbVar, b0, M2, null, hvbVar);
-            xbVar.setPadding(pl.M(10.0f), 0, pl.M(10.0f), 0);
-            if (z) {
-                f4 = 6.0f;
-            } else {
-                f4 = 0.0f;
-            }
-            if (z) {
-                f5 = 0.0f;
-            } else {
-                f5 = 6.0f;
-            }
-            addView(xbVar, j0f.d(-2, 30.0f, 51, 0.0f, f4, 0.0f, f5));
-        } else {
-            xbVar.setGravity(51);
-            int M3 = pl.M(10.0f);
-            i2 = lvb.hg;
-            ShapeDrawable b02 = lvb.b0(M3, lvb.v0(i2, hvbVar));
-            fwb M4 = jwb.M(i2);
-            xbVar.setBackground(b02);
-            jwb.j(xbVar, b02, M4, null, hvbVar);
-            if (i == 0) {
-                f = 54.0f;
-            } else {
-                f = 12.0f;
-            }
-            xbVar.setPadding(pl.M(f), pl.M(9.0f), pl.M(12.0f), pl.M(10.0f));
-            if (z) {
-                f2 = 6.0f;
-            } else {
-                f2 = 0.0f;
-            }
-            if (z) {
-                f3 = 0.0f;
-            } else {
-                f3 = 6.0f;
-            }
-            addView(xbVar, j0f.d(-2, -2.0f, 51, 0.0f, f2, 0.0f, f3));
-        }
-        if (i == 0) {
-            xbVar.setText(ag6.M0(2131753747, null));
-            ImageView imageView = new ImageView(context);
-            imageView.setImageResource(2131232819);
-            imageView.setScaleType(ImageView.ScaleType.CENTER);
-            jwb.s(imageView, i5, hvbVar, PorterDuff.Mode.MULTIPLY);
-            addView(imageView, j0f.d(38, 34.0f, 51, 7.0f, 7.0f, 0.0f, 0.0f));
-        }
-        ImageView imageView2 = new ImageView(context);
-        this.b = imageView2;
-        if (z) {
-            i3 = 2131232816;
-        } else {
-            i3 = 2131232815;
-        }
-        imageView2.setImageResource(i3);
-        jwb.s(imageView2, i2, hvbVar, PorterDuff.Mode.MULTIPLY);
-        if (z) {
-            i4 = 48;
-        } else {
-            i4 = 80;
-        }
-        addView(imageView2, j0f.d(14, 6.0f, i4 | 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        TextPaint textPaint = new TextPaint(1);
+        this.N1 = textPaint;
+        this.P1 = new Rect();
+        textPaint.setColor(svb.x0(null, svb.H6, false));
     }
 
-    public final void a() {
-        if (getTag() == null) {
-            return;
-        }
-        setTag(null);
-        Runnable runnable = this.e;
-        if (runnable != null) {
-            pl.r(runnable);
-            this.e = null;
-        }
-        AnimatorSet animatorSet = this.d;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            this.d = null;
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.d = animatorSet2;
-        boolean z = this.x;
-        Property property = View.ALPHA;
-        if (z) {
-            animatorSet2.playTogether(ObjectAnimator.ofFloat(this, property, 1.0f, 0.0f), ObjectAnimator.ofFloat(this, View.SCALE_Y, 1.0f, 0.5f), ObjectAnimator.ofFloat(this, View.SCALE_X, 1.0f, 0.5f));
-            this.d.setDuration(150L);
-            this.d.setInterpolator(j63.f);
-        } else {
-            animatorSet2.playTogether(ObjectAnimator.ofFloat(this, property, 0.0f));
-            this.d.setDuration(300L);
-        }
-        this.d.addListener(new lk5(this, (byte) 1));
-        this.d.start();
-    }
-
-    public final void b() {
-        float f;
-        xb xbVar = this.a;
-        jwb.q(xbVar);
-        ImageView imageView = this.b;
-        jwb.q(imageView);
-        xbVar.setTextColor(-1);
-        imageView.setColorFilter(new PorterDuffColorFilter(-366530760, PorterDuff.Mode.MULTIPLY));
-        byte b = this.f;
-        if (b != 7 && b != 8) {
-            f = 3.0f;
-        } else {
-            f = 6.0f;
-        }
-        xbVar.setBackground(lvb.b0(pl.M(f), -366530760));
-    }
-
-    public final void c(View view) {
-        if (this.c != view && getTag() == null) {
-            Runnable runnable = this.e;
-            if (runnable != null) {
-                pl.r(runnable);
-                this.e = null;
-            }
-            d(view);
-            this.c = view;
-            AnimatorSet animatorSet = this.d;
-            if (animatorSet != null) {
-                animatorSet.cancel();
-                this.d = null;
-            }
-            setTag(1);
-            setVisibility(0);
-            AnimatorSet animatorSet2 = new AnimatorSet();
-            this.d = animatorSet2;
-            boolean z = this.x;
-            Property property = View.ALPHA;
-            if (z) {
-                ImageView imageView = this.b;
-                setPivotX((imageView.getMeasuredWidth() / 2.0f) + imageView.getX());
-                setPivotY((imageView.getMeasuredHeight() / 2.0f) + imageView.getY());
-                this.d.playTogether(ObjectAnimator.ofFloat(this, property, 0.0f, 1.0f), ObjectAnimator.ofFloat(this, View.SCALE_Y, 0.5f, 1.0f), ObjectAnimator.ofFloat(this, View.SCALE_X, 0.5f, 1.0f));
-                this.d.setDuration(350L);
-                this.d.setInterpolator(j63.h);
-            } else {
-                animatorSet2.playTogether(ObjectAnimator.ofFloat(this, property, 0.0f, 1.0f));
-                this.d.setDuration(300L);
-            }
-            this.d.addListener(new lk5(this, (byte) 0));
-            this.d.start();
-        } else if (getTag() != null) {
-            d(view);
-        }
-    }
-
-    public final void d(android.view.View r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pk5.d(android.view.View):void");
+    public String getHintText() {
+        return this.O1;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-    }
-
-    public float getBaseTranslationY() {
-        return this.n;
-    }
-
-    public ld2 getMessageCell() {
-        return null;
+    public void onDraw(Canvas canvas) {
+        float measureText;
+        Rect rect;
+        Canvas canvas2;
+        if (this.O1 != null && length() < this.O1.length()) {
+            int i = 0;
+            float f = 0.0f;
+            while (i < this.O1.length()) {
+                int length = length();
+                TextPaint textPaint = this.N1;
+                if (i < length) {
+                    measureText = getPaint().measureText(getText(), i, i + 1);
+                } else {
+                    measureText = textPaint.measureText(this.O1, i, i + 1);
+                }
+                if (i < length()) {
+                    f += measureText;
+                    canvas2 = canvas;
+                } else {
+                    int color = textPaint.getColor();
+                    canvas.save();
+                    String str = this.O1;
+                    textPaint.getTextBounds(str, 0, str.length(), this.P1);
+                    B(i);
+                    canvas2 = canvas;
+                    canvas2.drawText(this.O1, i, i + 1, f, (rect.height() + getHeight()) / 2.0f, (Paint) textPaint);
+                    f += measureText;
+                    canvas2.restore();
+                    textPaint.setColor(color);
+                }
+                i++;
+                canvas = canvas2;
+            }
+        }
+        super.onDraw(canvas);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        invalidate();
     }
 
-    public void setBottomOffset(int i) {
-        this.s = i;
+    public void setHintText(String str) {
+        this.O1 = str;
+        invalidate();
+        setText(getText());
     }
 
-    public void setExtraTranslationY(float f) {
-        this.r = f;
-        setTranslationY(f + this.n);
+    @Override
+    public void setTextSize(int i, float f) {
+        super.setTextSize(i, f);
+        this.N1.setTextSize(TypedValue.applyDimension(i, f, getResources().getDisplayMetrics()));
     }
 
-    public void setOverrideText(String str) {
-        this.a.setText(str);
-    }
-
-    public void setShowingDuration(long j) {
-        this.w = j;
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.a.setText(charSequence);
-    }
-
-    public void setUseScale(boolean z) {
-        this.x = z;
-    }
-
-    public void setVisibleListener(mk5 mk5Var) {
-    }
-
-    public pk5(Context context, int i) {
-        this(i, null, context, false);
+    public void B(int i) {
     }
 }

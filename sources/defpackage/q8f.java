@@ -1,3 +1,17 @@
 package defpackage;
-public final class q8f {
+public final class q8f implements nx7 {
+    public static final q8f a = new Object();
+
+    static {
+        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

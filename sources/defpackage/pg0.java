@@ -1,88 +1,36 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-public abstract class pg0 {
-    protected final int currentAccount;
-    private k5 parentAccountInstance;
+import android.animation.ValueAnimator;
+public final class pg0 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final sg0 b;
 
-    public pg0(int i) {
-        this.parentAccountInstance = k5.a(i);
-        this.currentAccount = i;
+    public pg0(sg0 sg0Var, byte b) {
+        this.a = b;
+        this.b = sg0Var;
     }
 
-    public final k5 getAccountInstance() {
-        return this.parentAccountInstance;
-    }
-
-    public final tr getAppGlobalConfig() {
-        return getMessagesController().n4;
-    }
-
-    public final id8 getColorPalette() {
-        return id8.e(this.parentAccountInstance.a);
-    }
-
-    public final ConnectionsManager getConnectionsManager() {
-        return ConnectionsManager.getInstance(this.parentAccountInstance.a);
-    }
-
-    public final ix2 getContactsController() {
-        return ix2.r(this.parentAccountInstance.a);
-    }
-
-    public final os3 getDownloadController() {
-        return os3.q(this.parentAccountInstance.a);
-    }
-
-    public final ze4 getFileLoader() {
-        return ze4.H(this.parentAccountInstance.a);
-    }
-
-    public final ag4 getFileRefController() {
-        return ag4.n(this.parentAccountInstance.a);
-    }
-
-    public final uh6 getLocationController() {
-        return uh6.f(this.parentAccountInstance.a);
-    }
-
-    public final sw6 getMediaDataController() {
-        return sw6.d0(this.parentAccountInstance.a);
-    }
-
-    public final d57 getMemberRequestsController() {
-        return d57.a(this.parentAccountInstance.a);
-    }
-
-    public final kh7 getMessagesController() {
-        return kh7.s1(this.parentAccountInstance.a);
-    }
-
-    public final ak7 getMessagesStorage() {
-        return ak7.a0(this.parentAccountInstance.a);
-    }
-
-    public final rt7 getNotificationCenter() {
-        return rt7.f(this.parentAccountInstance.a);
-    }
-
-    public final qv7 getNotificationsController() {
-        return qv7.n(this.parentAccountInstance.a);
-    }
-
-    public final p4a getSecretChatHelper() {
-        return p4a.i(this.parentAccountInstance.a);
-    }
-
-    public final kea getSendMessagesHelper() {
-        return kea.B(this.parentAccountInstance.a);
-    }
-
-    public final g9b getStatsController() {
-        return g9b.c(this.parentAccountInstance.a);
-    }
-
-    public final nic getUserConfig() {
-        return nic.h(this.parentAccountInstance.a);
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        sg0 sg0Var = this.b;
+        switch (b) {
+            case 0:
+                sg0Var.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sg0Var.I = true;
+                sg0Var.invalidate();
+                return;
+            case 1:
+                sg0Var.l0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sg0Var.I = true;
+                sg0Var.invalidate();
+                return;
+            default:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sg0Var.w0 = floatValue;
+                sg0Var.u0.setAlpha(floatValue);
+                sg0Var.invalidate();
+                return;
+        }
     }
 }

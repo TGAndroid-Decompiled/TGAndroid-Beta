@@ -1,45 +1,38 @@
 package defpackage;
 
-import java.util.concurrent.CountDownLatch;
-public final class zo0 implements Runnable {
-    public final byte a;
-    public final jp0 b;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class zo0 implements mkc {
+    public final dp0 a;
+    public final TL_stories.TL_prepaidStarsGiveaway b;
+    public final long c;
+    public final long d;
+    public final TL_stories.PrepaidGiveaway e;
 
-    public zo0(jp0 jp0Var, byte b) {
-        this.a = b;
-        this.b = jp0Var;
+    public zo0(dp0 dp0Var, TL_stories.TL_prepaidStarsGiveaway tL_prepaidStarsGiveaway, long j, long j2, TL_stories.PrepaidGiveaway prepaidGiveaway) {
+        this.a = dp0Var;
+        this.b = tL_prepaidStarsGiveaway;
+        this.c = j;
+        this.d = j2;
+        this.e = prepaidGiveaway;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        jp0 jp0Var = this.b;
-        switch (b) {
-            case 0:
-                jp0Var.h0 = false;
-                jp0Var.J0(true);
+    public final void a(Object obj) {
+        Void r6 = (Void) obj;
+        dp0 dp0Var = this.a;
+        dp0Var.dismiss();
+        if (this.b != null) {
+            e S = LaunchActivity.S();
+            if (S != null) {
+                gw1 ga = gw1.ga(this.c);
+                ga.whenFullyVisible(new ap0(ga, this.d, (byte) 0));
+                S.presentFragment(ga);
                 return;
-            case 1:
-                CountDownLatch countDownLatch = new CountDownLatch(2);
-                jp0Var.F0(countDownLatch, null);
-                jp0Var.G0(countDownLatch, null);
-                try {
-                    countDownLatch.await();
-                } catch (InterruptedException unused) {
-                }
-                rt7.f(jp0Var.T).d(new zo0(jp0Var, (byte) 4));
-                return;
-            case 2:
-                jp0Var.h0 = false;
-                jp0Var.J0(true);
-                return;
-            case 3:
-                jp0Var.h0 = false;
-                jp0Var.J0(true);
-                return;
-            default:
-                pl.e3(new zo0(jp0Var, (byte) 0));
-                return;
+            }
+            return;
         }
+        ul.f3(new c40(dp0Var, this.e, (byte) 13), 220L);
     }
 }

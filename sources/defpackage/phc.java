@@ -1,127 +1,64 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class phc extends rhc {
-    public final byte b;
-
-    public phc(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
-    }
-
-    @Override
-    public final boolean a(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (shc.g) {
-                    return shc.e(j, obj);
-                }
-                if (((byte) ((shc.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
-                    return true;
-                }
-                return false;
-            default:
-                if (shc.g) {
-                    return shc.e(j, obj);
-                }
-                if (((byte) ((shc.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
-                    return true;
-                }
-                return false;
+import java.io.IOException;
+public final class phc {
+    public static ohc a(Object obj) {
+        hy4 hy4Var = (hy4) obj;
+        ohc ohcVar = hy4Var.unknownFields;
+        if (ohcVar == ohc.f) {
+            ohc ohcVar2 = new ohc(0, new int[8], new Object[8], true);
+            hy4Var.unknownFields = ohcVar2;
+            return ohcVar2;
         }
+        return ohcVar;
     }
 
-    @Override
-    public final double b(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-        }
-    }
-
-    @Override
-    public final float c(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-        }
-    }
-
-    @Override
-    public final void d(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (shc.g) {
-                    shc.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    shc.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
+    public static boolean b(int i, fg0 fg0Var, Object obj) {
+        qm2 qm2Var = (qm2) fg0Var.d;
+        int i2 = fg0Var.a;
+        int i3 = i2 >>> 3;
+        int i4 = i2 & 7;
+        if (i4 != 0) {
+            if (i4 != 1) {
+                if (i4 != 2) {
+                    if (i4 != 3) {
+                        if (i4 == 4) {
+                            return false;
+                        }
+                        if (i4 == 5) {
+                            fg0Var.B(5);
+                            ((ohc) obj).c((i3 << 3) | 5, Integer.valueOf(qm2Var.j()));
+                            return true;
+                        }
+                        throw kw5.b();
+                    }
+                    ohc ohcVar = new ohc(0, new int[8], new Object[8], true);
+                    int i5 = i3 << 3;
+                    int i6 = i5 | 4;
+                    int i7 = i + 1;
+                    if (i7 < 100) {
+                        while (fg0Var.c() != Integer.MAX_VALUE && b(i7, fg0Var, ohcVar)) {
+                        }
+                        if (i6 == fg0Var.a) {
+                            if (ohcVar.e) {
+                                ohcVar.e = false;
+                            }
+                            ((ohc) obj).c(i5 | 3, ohcVar);
+                            return true;
+                        }
+                        throw new IOException("Protocol message end-group tag did not match expected tag.");
+                    }
+                    throw new IOException("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
                 }
-            default:
-                if (shc.g) {
-                    shc.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    shc.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
+                ((ohc) obj).c((i3 << 3) | 2, fg0Var.h());
+                return true;
+            }
+            fg0Var.B(1);
+            ((ohc) obj).c((i3 << 3) | 1, Long.valueOf(qm2Var.k()));
+            return true;
         }
-    }
-
-    @Override
-    public final void e(long j, Object obj, byte b) {
-        switch (this.b) {
-            case 0:
-                if (shc.g) {
-                    shc.k(j, obj, b);
-                    return;
-                } else {
-                    shc.l(j, obj, b);
-                    return;
-                }
-            default:
-                if (shc.g) {
-                    shc.k(j, obj, b);
-                    return;
-                } else {
-                    shc.l(j, obj, b);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void f(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-        }
-    }
-
-    @Override
-    public final void g(Object obj, long j, float f) {
-        switch (this.b) {
-            case 0:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-        }
-    }
-
-    @Override
-    public final boolean i() {
-        byte b = this.b;
-        return false;
+        fg0Var.B(0);
+        ((ohc) obj).c(i3 << 3, Long.valueOf(qm2Var.n()));
+        return true;
     }
 }

@@ -1,33 +1,30 @@
 package defpackage;
-public final class a69 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
 
-    public a69(int i, Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = obj;
-        this.d = obj2;
-    }
+import android.graphics.Canvas;
+public final class a69 extends ce9 {
+    public w03 g3;
+    public o69 h3;
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a69.run():void");
-    }
-
-    public a69(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
-    }
-
-    public a69(Object obj, Object obj2, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = i;
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        int i;
+        if (this.h3 != null) {
+            canvas2 = canvas;
+            i = canvas2.saveLayer(0.0f, 0.0f, getWidth(), getHeight(), null);
+        } else {
+            canvas2 = canvas;
+            i = -1;
+        }
+        w03 w03Var = this.g3;
+        if (w03Var != null) {
+            w03Var.accept(canvas2);
+        }
+        super.dispatchDraw(canvas2);
+        o69 o69Var = this.h3;
+        if (o69Var != null) {
+            o69Var.accept(canvas2);
+            canvas2.restoreToCount(i);
+        }
     }
 }

@@ -1,47 +1,79 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class g38 extends FrameLayout {
-    Path a;
-    public final h38 b;
+import android.app.Activity;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class g38 extends gw1 {
+    public final fkc Vd;
+    public final q38 Wd;
 
-    public g38(h38 h38Var, Context context) {
-        super(context);
-        this.b = h38Var;
-        this.a = new Path();
+    public g38(q38 q38Var, fkc fkcVar) {
+        super(null);
+        this.Wd = q38Var;
+        this.Vd = fkcVar;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        float f;
-        h38 h38Var = this.b;
-        if (h38Var.h != null) {
-            if (h38Var.f) {
-                if (view == h38Var.d) {
-                    f = h38Var.e;
-                    canvas.save();
-                    this.a.rewind();
-                    this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                    canvas.clipPath(this.a);
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restore();
-                    return drawChild;
+    public final boolean X7() {
+        return false;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint;
+        TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint2;
+        if (messageMedia instanceof TLRPC.TL_messageMediaGeo) {
+            tL_mediaAreaGeoPoint2 = new TL_stories.TL_mediaAreaGeoPoint();
+            tL_mediaAreaGeoPoint2.geo = messageMedia.geo;
+        } else if (messageMedia instanceof TLRPC.TL_messageMediaVenue) {
+            TLRPC.TL_messageMediaVenue tL_messageMediaVenue = (TLRPC.TL_messageMediaVenue) messageMedia;
+            long j2 = tL_messageMediaVenue.query_id;
+            if (j2 != -1 && j2 != -2) {
+                TL_stories.TL_inputMediaAreaVenue tL_inputMediaAreaVenue = new TL_stories.TL_inputMediaAreaVenue();
+                tL_inputMediaAreaVenue.query_id = tL_messageMediaVenue.query_id;
+                tL_inputMediaAreaVenue.result_id = tL_messageMediaVenue.result_id;
+                tL_mediaAreaGeoPoint = tL_inputMediaAreaVenue;
+            } else {
+                TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint3 = new TL_stories.TL_mediaAreaGeoPoint();
+                tL_mediaAreaGeoPoint3.geo = messageMedia.geo;
+                TL_stories.TL_geoPointAddress tL_geoPointAddress = tL_messageMediaVenue.geoAddress;
+                tL_mediaAreaGeoPoint3.address = tL_geoPointAddress;
+                if (tL_geoPointAddress != null) {
+                    tL_mediaAreaGeoPoint3.flags |= 1;
                 }
-            } else if (view == h38Var.c) {
-                f = 1.0f - h38Var.e;
-                canvas.save();
-                this.a.rewind();
-                this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                canvas.clipPath(this.a);
-                boolean drawChild2 = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild2;
+                Utilities.e.b(new sj7(messageMedia, tL_mediaAreaGeoPoint3, (byte) 28));
+                tL_mediaAreaGeoPoint = tL_mediaAreaGeoPoint3;
             }
+            tL_mediaAreaGeoPoint2 = tL_mediaAreaGeoPoint;
+        } else {
+            return;
         }
-        return super.drawChild(canvas, view, j);
+        this.Vd.a(messageMedia, tL_mediaAreaGeoPoint2);
+    }
+
+    @Override
+    public final Activity getParentActivity() {
+        return ul.X(this.Wd.getContext());
+    }
+
+    @Override
+    public final nvb getResourceProvider() {
+        return this.Wd.g1;
+    }
+
+    @Override
+    public final TLRPC.User i() {
+        return uic.h(this.currentAccount).f();
+    }
+
+    @Override
+    public final boolean isLightStatusBar() {
+        return false;
     }
 }

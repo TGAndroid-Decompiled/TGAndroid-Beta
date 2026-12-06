@@ -1,131 +1,77 @@
 package defpackage;
 
-import android.media.AudioAttributes;
-import android.os.Build;
-import android.os.Bundle;
-public final class o00 {
-    public static final o00 i = new o00(0, 0, 1, 1, false, 0, true);
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public static final String p;
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final boolean f;
-    public final boolean g;
-    public AudioAttributes h;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class o00 extends q15 {
+    Path A0;
+    public final r00 B0;
+    public final RectF y0;
+    public final RectF z0;
 
-    static {
-        String str = wjc.a;
-        j = "0";
-        k = "1";
-        l = "2";
-        m = "3";
-        n = "4";
-        o = "5";
-        p = "6";
+    public o00(r00 r00Var, Context context, int i, nvb nvbVar) {
+        super(i, nvbVar, context);
+        this.B0 = r00Var;
+        this.y0 = new RectF();
+        this.z0 = new RectF();
+        this.A0 = new Path();
     }
 
-    public o00(int i2, int i3, int i4, int i5, boolean z, int i6, boolean z2) {
-        this.a = i2;
-        this.b = i3;
-        this.c = i4;
-        this.d = i5;
-        this.e = i6;
-        this.f = z;
-        this.g = z2;
-    }
-
-    public static o00 a(Bundle bundle) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        String str = j;
-        boolean z = false;
-        if (bundle.containsKey(str)) {
-            i2 = bundle.getInt(str);
-        } else {
-            i2 = 0;
-        }
-        String str2 = k;
-        if (bundle.containsKey(str2)) {
-            i3 = bundle.getInt(str2);
-        } else {
-            i3 = 0;
-        }
-        String str3 = l;
-        boolean z2 = true;
-        if (bundle.containsKey(str3)) {
-            i4 = bundle.getInt(str3);
-        } else {
-            i4 = 1;
-        }
-        String str4 = m;
-        if (bundle.containsKey(str4)) {
-            i5 = bundle.getInt(str4);
-        } else {
-            i5 = 1;
-        }
-        String str5 = n;
-        if (bundle.containsKey(str5)) {
-            i6 = bundle.getInt(str5);
-        } else {
-            i6 = 0;
-        }
-        String str6 = o;
-        if (bundle.containsKey(str6)) {
-            z = bundle.getBoolean(str6);
-        }
-        boolean z3 = z;
-        String str7 = p;
-        if (bundle.containsKey(str7)) {
-            z2 = bundle.getBoolean(str7);
-        }
-        return new o00(i2, i3, i4, i5, z3, i6, z2);
-    }
-
-    public final AudioAttributes b() {
-        AudioAttributes audioAttributes = this.h;
-        if (audioAttributes == null) {
-            AudioAttributes.Builder usage = new AudioAttributes.Builder().setContentType(this.a).setFlags(this.b).setUsage(this.c);
-            int i2 = Build.VERSION.SDK_INT;
-            if (i2 >= 29) {
-                es.p(usage, this.d);
-                es.t(usage, this.g);
-            }
-            if (i2 >= 32) {
-                n00.b(usage, this.e);
-                n00.a(usage, this.f);
-            }
-            AudioAttributes build = usage.build();
-            this.h = build;
-            return build;
-        }
-        return audioAttributes;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && o00.class == obj.getClass()) {
-            o00 o00Var = (o00) obj;
-            if (this.a == o00Var.a && this.b == o00Var.b && this.c == o00Var.c && this.d == o00Var.d && this.e == o00Var.e && this.f == o00Var.f && this.g == o00Var.g) {
-                return true;
-            }
-        }
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         return false;
     }
 
-    public final int hashCode() {
-        return ((((((((((((527 + this.a) * 31) + this.b) * 31) + this.c) * 31) + this.d) * 31) + this.e) * 31) + (this.f ? 1 : 0)) * 31) + (this.g ? 1 : 0);
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        r00 r00Var = this.B0;
+        m00 m00Var = r00Var.R1;
+        boolean drawChild = super.drawChild(canvas, view, j);
+        FrameLayout frameLayout = this.d;
+        if (view == frameLayout) {
+            FrameLayout frameLayout2 = m00Var.b;
+            l00 l00Var = r00Var.P1;
+            RectF rectF = this.y0;
+            if (wqc.c(frameLayout2, l00Var, rectF)) {
+                RectF rectF2 = this.z0;
+                if (!wqc.c(frameLayout, this, rectF2)) {
+                    return true;
+                }
+                float centerX = rectF2.centerX() - ul.M(40.0f);
+                float centerY = rectF2.centerY() - ul.M(40.0f);
+                if (!rectF.isEmpty()) {
+                    canvas.save();
+                    canvas.clipPath(this.A0);
+                    canvas.scale(0.6f, 0.6f, rectF2.centerX(), rectF2.centerY());
+                    float centerX2 = rectF2.centerX() - (m00Var.getWidth() / 2.0f);
+                    to9.n(m00Var.getHeight(), 2.0f, rectF2.centerY(), centerX2, canvas);
+                    m00Var.b(m00Var.getWidth() / 2.0f, ul.M(104.0f), m00Var.getWidth(), m00Var.getHeight(), canvas);
+                    m00Var.c(m00Var.getWidth() / 2.0f, ul.M(104.0f), m00Var.getWidth(), m00Var.getHeight(), canvas);
+                    canvas.restore();
+                    canvas.save();
+                    canvas.translate(centerX, centerY);
+                    canvas.scale(ul.M(80.0f) / rectF.width(), ul.M(80.0f) / rectF.height());
+                    m00Var.b.draw(canvas);
+                    canvas.restore();
+                }
+            } else {
+                return true;
+            }
+        }
+        return drawChild;
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.A0.rewind();
+        RectF rectF = this.y0;
+        rectF.set(0.0f, 0.0f, i, i2);
+        rectF.inset(ul.M(3.33f), ul.M(4.0f));
+        this.A0.addRoundRect(rectF, ul.M(11.0f), ul.M(11.0f), Path.Direction.CW);
     }
 }

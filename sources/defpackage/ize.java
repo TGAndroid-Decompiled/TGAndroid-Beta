@@ -1,17 +1,19 @@
 package defpackage;
-public final class ize implements gx7 {
-    public static final ize a = new Object();
-
-    static {
-        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
+public abstract class ize {
+    public static lpc a(Class cls) {
+        try {
+            Object newInstance = cls.getDeclaredConstructor(null).newInstance(null);
+            newInstance.getClass();
+            return (lpc) newInstance;
+        } catch (IllegalAccessException e) {
+            kw9.f("Cannot create an instance of ", cls, e);
+            return null;
+        } catch (InstantiationException e2) {
+            kw9.f("Cannot create an instance of ", cls, e2);
+            return null;
+        } catch (NoSuchMethodException e3) {
+            kw9.f("Cannot create an instance of ", cls, e3);
+            return null;
         }
-        throw new ClassCastException();
     }
 }

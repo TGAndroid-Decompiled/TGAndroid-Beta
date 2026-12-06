@@ -1,87 +1,108 @@
 package defpackage;
 
-import java.util.concurrent.CancellationException;
-import sun.misc.Unsafe;
-public final class jv8 extends c2 implements yf1, hba {
-    public final y11 e;
+import android.app.ActivityManager;
+import android.app.Application;
+import android.content.Context;
+import android.os.Build;
+import android.os.Process;
+import java.util.ArrayList;
+import java.util.List;
+public final class jv8 {
+    public static final jv8 a = new Object();
 
-    public jv8(jz2 jz2Var, y11 y11Var) {
-        super(jz2Var, true);
-        this.e = y11Var;
-    }
-
-    @Override
-    public final void P(Throwable th, boolean z) {
-        if (!this.e.c(th, false) && !z) {
-            ome.a(this.d, th);
+    public static ArrayList a(Context context) {
+        ActivityManager activityManager;
+        List<ActivityManager.RunningAppProcessInfo> list;
+        context.getClass();
+        int i = context.getApplicationInfo().uid;
+        String str = context.getApplicationInfo().processName;
+        Object systemService = context.getSystemService("activity");
+        if (systemService instanceof ActivityManager) {
+            activityManager = (ActivityManager) systemService;
+        } else {
+            activityManager = null;
         }
-    }
-
-    @Override
-    public final void Q(Object obj) {
-        vgc vgcVar = (vgc) obj;
-        this.e.c(null, false);
-    }
-
-    public final void S(d43 d43Var) {
-        Unsafe unsafe;
-        Unsafe unsafe2;
-        y11 y11Var = this.e;
-        y11Var.getClass();
-        long j = y11.s;
-        do {
-            unsafe = rx.a;
-            if (unsafe.compareAndSwapObject(y11Var, y11.s, (Object) null, d43Var)) {
-                return;
+        if (activityManager == null || (list = activityManager.getRunningAppProcesses()) == null) {
+            list = f54.a;
+        }
+        ArrayList arrayList = new ArrayList();
+        for (Object obj : list) {
+            if (obj != null) {
+                arrayList.add(obj);
             }
-        } while (unsafe.getObjectVolatile(y11Var, j) == null);
-        while (true) {
-            Object objectVolatile = rx.a.getObjectVolatile(y11Var, j);
-            ct8 ct8Var = a21.q;
-            if (objectVolatile == ct8Var) {
-                ct8 ct8Var2 = a21.r;
-                do {
-                    unsafe2 = rx.a;
-                    if (unsafe2.compareAndSwapObject(y11Var, y11.s, ct8Var, ct8Var2)) {
-                        d43Var.invoke(y11Var.k());
-                        return;
-                    }
-                } while (unsafe2.getObjectVolatile(y11Var, j) == ct8Var);
-            } else if (objectVolatile == a21.r) {
-                xob.c("Another handler was already registered and successfully invoked");
-                return;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i2 = 0;
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj2 = arrayList.get(i3);
+            i3++;
+            if (((ActivityManager.RunningAppProcessInfo) obj2).uid == i) {
+                arrayList2.add(obj2);
+            }
+        }
+        ArrayList arrayList3 = new ArrayList(pn2.c(arrayList2, 10));
+        int size2 = arrayList2.size();
+        while (i2 < size2) {
+            Object obj3 = arrayList2.get(i2);
+            i2++;
+            ActivityManager.RunningAppProcessInfo runningAppProcessInfo = (ActivityManager.RunningAppProcessInfo) obj3;
+            ?? obj4 = new Object();
+            String str2 = runningAppProcessInfo.processName;
+            if (str2 != null) {
+                obj4.e = str2;
+                obj4.a = runningAppProcessInfo.pid;
+                obj4.b = runningAppProcessInfo.importance;
+                obj4.d = (byte) (((byte) (obj4.d | 1)) | 2);
+                obj4.c = dw5.a(str2, str);
+                obj4.d = (byte) (obj4.d | 4);
+                arrayList3.add(obj4.a());
             } else {
-                ea5.i(objectVolatile, "Another handler is already registered: ");
-                return;
+                i8d.i("Null processName");
+                return null;
             }
         }
+        return arrayList3;
     }
 
-    @Override
-    public final Object a(wy2 wy2Var, Object obj) {
-        return this.e.a(wy2Var, obj);
-    }
-
-    @Override
-    public final void cancel(CancellationException cancellationException) {
-        if (isCancelled()) {
-            return;
+    public final s13 b(Context context) {
+        Object obj;
+        String str;
+        context.getClass();
+        int myPid = Process.myPid();
+        ArrayList a2 = a(context);
+        int size = a2.size();
+        int i = 0;
+        while (true) {
+            if (i < size) {
+                obj = a2.get(i);
+                i++;
+                if (((ga0) ((s13) obj)).b == myPid) {
+                    break;
+                }
+            } else {
+                obj = null;
+                break;
+            }
         }
-        if (cancellationException == null) {
-            cancellationException = new nz5(l(), null, this);
+        s13 s13Var = (s13) obj;
+        if (s13Var == null) {
+            int i2 = Build.VERSION.SDK_INT;
+            if (i2 > 33) {
+                str = Process.myProcessName();
+                str.getClass();
+            } else if (i2 < 28 || (str = Application.getProcessName()) == null) {
+                str = "";
+            }
+            ?? obj2 = new Object();
+            obj2.e = str;
+            obj2.a = myPid;
+            obj2.b = 0;
+            obj2.c = false;
+            obj2.d = (byte) (((byte) (((byte) (obj2.d | 1)) | 2)) | 4);
+            return obj2.a();
         }
-        j(cancellationException);
-    }
-
-    @Override
-    public final Object d(Object obj) {
-        return this.e.d(vgc.a);
-    }
-
-    @Override
-    public final void j(CancellationException cancellationException) {
-        CancellationException M = a06.M(this, cancellationException);
-        this.e.c(M, true);
-        i(M);
+        return s13Var;
     }
 }

@@ -1,26 +1,17 @@
 package defpackage;
-public final class onf extends rrf {
+public final class onf extends xrf {
     private static final onf zzb;
     private int zzd;
-    private int zze;
-    private zrf zzf;
-    private zrf zzg;
-    private int zzh;
+    private String zze = "";
 
     static {
         onf onfVar = new onf();
         zzb = onfVar;
-        rrf.e(onf.class, onfVar);
-    }
-
-    public onf() {
-        ntf ntfVar = ntf.d;
-        this.zzf = ntfVar;
-        this.zzg = ntfVar;
+        xrf.e(onf.class, onfVar);
     }
 
     @Override
-    public final Object h(int i, rrf rrfVar) {
+    public final Object h(int i, xrf xrfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -31,11 +22,11 @@ public final class onf extends rrf {
                         }
                         return zzb;
                     }
-                    return new qrf(zzb);
+                    return new wrf(zzb);
                 }
                 return new onf();
             }
-            return new otf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001᠌\u0000\u0002\u001b\u0003\u001b\u0004င\u0001", new Object[]{"zzd", "zze", arf.x, "zzf", ulf.class, "zzg", ulf.class, "zzh"});
+            return new utf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
         }
         return (byte) 1;
     }

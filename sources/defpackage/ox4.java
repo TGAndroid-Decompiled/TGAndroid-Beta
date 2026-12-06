@@ -1,22 +1,22 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
-public final class ox4 implements qx4 {
-    public final WeakReference a;
-    public final px4 b;
+import org.telegram.ui.Wallet.c;
+public final class ox4 implements fkc {
+    public final byte a;
+    public final Object b;
 
-    public ox4(WeakReference weakReference, px4 px4Var) {
-        this.a = weakReference;
-        this.b = px4Var;
+    public ox4(c cVar, p pVar) {
+        this.a = (byte) 5;
+        this.b = pVar;
     }
 
     @Override
-    public final void a(nx4 nx4Var, int[] iArr) {
-        Object obj = this.a.get();
-        if (obj == null) {
-            rx4.a().c(this);
-        } else {
-            this.b.b(obj, nx4Var, iArr);
-        }
+    public final void a(java.lang.Object r23, java.lang.Object r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ox4.a(java.lang.Object, java.lang.Object):void");
+    }
+
+    public ox4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

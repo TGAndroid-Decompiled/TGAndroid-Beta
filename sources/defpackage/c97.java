@@ -1,73 +1,33 @@
 package defpackage;
-
-import java.util.ArrayList;
 public final class c97 {
-    public final CharSequence a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public float e;
-    public final ArrayList f = new ArrayList();
-    public final boolean g;
-    public final boolean h;
-    public final boolean i;
-    public final boolean j;
-    public final boolean k;
-    public final boolean l;
+    public byte a;
+    public byte b;
+    public byte c;
+    public byte d;
+    public int e;
+    public float f;
+    public float g;
+    public boolean h;
+    public int i;
+    public int j;
+    public boolean k;
+    public int l;
+    public float[] m;
+    public float n;
+    public float o;
+    public float p;
+    public float q;
+    public float r;
+    public float s;
 
-    public c97(defpackage.e97 r35, java.lang.CharSequence r36, android.text.TextPaint r37, int r38) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c97.<init>(e97, java.lang.CharSequence, android.text.TextPaint, int):void");
-    }
-
-    public final void a(c97 c97Var) {
-        if (c97Var != null) {
-            ArrayList arrayList = c97Var.f;
-            int i = 0;
-            while (true) {
-                ArrayList arrayList2 = this.f;
-                if (i < Math.min(arrayList2.size(), arrayList.size())) {
-                    ((b97) arrayList2.get(i)).H = ((b97) arrayList.get(i)).H;
-                    i++;
-                } else {
-                    return;
-                }
-            }
-        }
-    }
-
-    public final int b() {
-        int i;
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = this.f;
-            if (i2 < arrayList.size()) {
-                int i4 = ((b97) arrayList.get(i2)).f;
-                b97 b97Var = (b97) arrayList.get(i2);
-                if (b97Var.K && b97Var.h()) {
-                    i = b97Var.G;
-                } else {
-                    i = b97Var.w;
-                }
-                i3 += i + i4 + ((b97) arrayList.get(i2)).h;
-                i2++;
-            } else {
-                return i3;
-            }
-        }
-    }
-
-    public final int c(sd2 sd2Var) {
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.f;
-            if (i < arrayList.size()) {
-                i2 += ((b97) arrayList.get(i)).l(sd2Var) + ((b97) arrayList.get(i)).f + ((b97) arrayList.get(i)).h;
-                i++;
-            } else {
-                return i2;
-            }
-        }
+    public final void a(float f, int i, int i2, int i3, int i4, int i5, int i6) {
+        this.a = (byte) i;
+        this.b = (byte) i2;
+        this.c = (byte) i3;
+        this.d = (byte) i4;
+        this.e = i5;
+        this.i = i5;
+        this.f = f;
+        this.l = (byte) i6;
     }
 }

@@ -1,24 +1,44 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class p96 extends hd0 {
-    public final b91 e;
+import android.view.KeyEvent;
+public final class p96 implements td, m8 {
+    public final byte a;
+    public final w96 b;
 
-    public p96(b91 b91Var, Context context) {
-        super(context, false);
-        this.e = b91Var;
+    public p96(w96 w96Var, byte b) {
+        this.a = b;
+        this.b = w96Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int min = Math.min(3, ((r96) this.e.d).x);
-        if (min == 0) {
-            i3 = 0;
-        } else {
-            i3 = cq1.i(min, 1, 20, 32);
+    public final void l(KeyEvent keyEvent) {
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
+            w96 w96Var = this.b;
+            if (w96Var.s.isShowing()) {
+                w96Var.s.d(true);
+            }
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(pl.M(i3), 1073741824), i2);
+    }
+
+    @Override
+    public final void r(wd wdVar, int i) {
+        byte b = this.a;
+        w96 w96Var = this.b;
+        switch (b) {
+            case 0:
+                v96 v96Var = w96Var.r;
+                if (v96Var != null) {
+                    v96Var.h();
+                    return;
+                }
+                return;
+            default:
+                v96 v96Var2 = w96Var.r;
+                if (v96Var2 != null) {
+                    v96Var2.e();
+                    return;
+                }
+                return;
+        }
     }
 }

@@ -1,6 +1,8 @@
 package defpackage;
-public interface dr {
-    void a(int i);
 
-    void p0(int i);
+import java.util.Locale;
+public abstract class dr {
+    public static Locale a(String str) {
+        return Locale.forLanguageTag(str);
+    }
 }

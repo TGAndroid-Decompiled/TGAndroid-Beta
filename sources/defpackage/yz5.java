@@ -1,14 +1,114 @@
 package defpackage;
-public final class yz5 extends vv4 implements lv4 {
-    public static final yz5 a = new vv4(3, a06.class, "onAwaitInternalProcessResFunc", "onAwaitInternalProcessResFunc(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", 0);
+
+import java.util.ArrayList;
+import sun.misc.Unsafe;
+public final class yz5 implements qt5 {
+    public static final long b;
+    public static final long c;
+    public static final long d;
+    private volatile Object _exceptionsHolder$volatile;
+    private volatile int _isCompleting$volatile = 0;
+    private volatile Object _rootCause$volatile;
+    public final ft7 a;
+
+    static {
+        Unsafe unsafe = wx.a;
+        c = unsafe.objectFieldOffset(yz5.class.getDeclaredField("_isCompleting$volatile"));
+        d = unsafe.objectFieldOffset(yz5.class.getDeclaredField("_rootCause$volatile"));
+        b = unsafe.objectFieldOffset(yz5.class.getDeclaredField("_exceptionsHolder$volatile"));
+    }
+
+    public yz5(ft7 ft7Var, Throwable th) {
+        this.a = ft7Var;
+        this._rootCause$volatile = th;
+    }
+
+    public final void a(Throwable th) {
+        Throwable c2 = c();
+        if (c2 == null) {
+            wx.a.putObjectVolatile(this, d, th);
+        } else if (th != c2) {
+            Unsafe unsafe = wx.a;
+            long j = b;
+            Object objectVolatile = unsafe.getObjectVolatile(this, j);
+            if (objectVolatile == null) {
+                unsafe.putObjectVolatile(this, j, th);
+            } else if (objectVolatile instanceof Throwable) {
+                if (th == objectVolatile) {
+                    return;
+                }
+                ArrayList arrayList = new ArrayList(4);
+                arrayList.add(objectVolatile);
+                arrayList.add(th);
+                unsafe.putObjectVolatile(this, j, arrayList);
+            } else if (objectVolatile instanceof ArrayList) {
+                ((ArrayList) objectVolatile).add(th);
+            } else {
+                ka5.i(objectVolatile, "State is ");
+            }
+        }
+    }
 
     @Override
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        int i = a06.c;
-        ((a06) obj).getClass();
-        if (!(obj3 instanceof pr2)) {
-            return obj3;
+    public final ft7 b() {
+        return this.a;
+    }
+
+    public final Throwable c() {
+        return (Throwable) wx.a.getObjectVolatile(this, d);
+    }
+
+    public final boolean d() {
+        if (c() != null) {
+            return true;
         }
-        throw ((pr2) obj3).a;
+        return false;
+    }
+
+    public final boolean e() {
+        if (wx.a.getIntVolatile(this, c) != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final ArrayList f(Throwable th) {
+        ArrayList arrayList;
+        Unsafe unsafe = wx.a;
+        long j = b;
+        Object objectVolatile = unsafe.getObjectVolatile(this, j);
+        if (objectVolatile == null) {
+            arrayList = new ArrayList(4);
+        } else if (objectVolatile instanceof Throwable) {
+            ArrayList arrayList2 = new ArrayList(4);
+            arrayList2.add(objectVolatile);
+            arrayList = arrayList2;
+        } else if (objectVolatile instanceof ArrayList) {
+            arrayList = (ArrayList) objectVolatile;
+        } else {
+            ka5.i(objectVolatile, "State is ");
+            return null;
+        }
+        Throwable c2 = c();
+        if (c2 != null) {
+            arrayList.add(0, c2);
+        }
+        if (th != null && !th.equals(c2)) {
+            arrayList.add(th);
+        }
+        unsafe.putObjectVolatile(this, j, qnd.e);
+        return arrayList;
+    }
+
+    @Override
+    public final boolean isActive() {
+        if (c() == null) {
+            return true;
+        }
+        return false;
+    }
+
+    public final String toString() {
+        return "Finishing[cancelling=" + d() + ", completing=" + e() + ", rootCause=" + c() + ", exceptions=" + wx.a.getObjectVolatile(this, b) + ", list=" + this.a + ']';
     }
 }

@@ -1,15 +1,30 @@
 package defpackage;
+public final class o7d extends vo {
+    public final byte e;
 
-import android.webkit.JavascriptInterface;
-public final class o7d {
-    public final p7d a;
-
-    public o7d(p7d p7dVar) {
-        this.a = p7dVar;
+    public o7d(String str, String str2, byte b) {
+        super(str, str2, (byte) 2);
+        this.e = b;
     }
 
-    @JavascriptInterface
-    public void postEvent(String str, String str2) {
-        pl.e3(new ixc(this, str, (byte) 26));
+    @Override
+    public final boolean b() {
+        switch (this.e) {
+            case 0:
+                if (!super.b() || !p7d.a("MULTI_PROCESS")) {
+                    return false;
+                }
+                boolean z = m7d.a;
+                if (p7d.b.b()) {
+                    return q7d.a.getStatics().isMultiProcessEnabled();
+                }
+                lec.f("This method is not supported by the current version of the framework and the current WebView APK");
+                return false;
+            default:
+                if (!p7d.a("MULTI_PROFILE")) {
+                    return false;
+                }
+                return super.b();
+        }
     }
 }

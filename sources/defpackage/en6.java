@@ -1,28 +1,37 @@
 package defpackage;
-public final class en6 {
-    public short a;
 
-    public final void a(byte b) {
-        boolean z;
-        int i = 128;
-        do {
-            short s = this.a;
-            boolean z2 = false;
-            if ((32768 & s) == 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if ((b & i) == 0) {
-                z2 = true;
-            }
-            short s2 = (short) (s << 1);
-            if (z ^ z2) {
-                this.a = (short) (s2 ^ 32773);
-            } else {
-                this.a = s2;
-            }
-            i >>>= 1;
-        } while (i != 0);
+import android.util.Base64InputStream;
+import java.io.BufferedInputStream;
+import java.io.File;
+import java.io.FilterInputStream;
+import java.util.HashMap;
+public final class en6 {
+    public final HashMap a = new HashMap();
+    public File b;
+    public long c;
+    public long d;
+
+    public final FilterInputStream a() {
+        String str;
+        BufferedInputStream bufferedInputStream = new BufferedInputStream(new dn6(this.c, this.d, this.b));
+        HashMap hashMap = this.a;
+        fn6 fn6Var = (fn6) hashMap.get("content-transfer-encoding");
+        String str2 = null;
+        if (fn6Var == null) {
+            str = null;
+        } else {
+            str = fn6Var.a;
+        }
+        if ("base64".equals(str)) {
+            return new Base64InputStream(bufferedInputStream, 0);
+        }
+        fn6 fn6Var2 = (fn6) hashMap.get("content-transfer-encoding");
+        if (fn6Var2 != null) {
+            str2 = fn6Var2.a;
+        }
+        if ("quoted-printable".equalsIgnoreCase(str2)) {
+            return new gn6(bufferedInputStream, (byte) 0);
+        }
+        return bufferedInputStream;
     }
 }

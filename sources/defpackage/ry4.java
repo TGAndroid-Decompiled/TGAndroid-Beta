@@ -1,6 +1,6 @@
 package defpackage;
-public final class ry4 extends qy4 {
-    public ry4(CharSequence charSequence) {
-        super(charSequence, "android.credentials.GetCredentialException.TYPE_INTERRUPTED");
-    }
+
+import android.view.GestureDetector;
+public abstract class ry4 extends GestureDetector.SimpleOnGestureListener {
+    public abstract boolean a();
 }

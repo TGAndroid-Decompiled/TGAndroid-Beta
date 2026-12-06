@@ -1,8 +1,3 @@
 package defpackage;
-
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import androidx.recyclerview.widget.RecyclerView;
-public interface sra {
-    void a(Canvas canvas, RectF rectF, RecyclerView recyclerView);
+public final class sra extends tra {
 }

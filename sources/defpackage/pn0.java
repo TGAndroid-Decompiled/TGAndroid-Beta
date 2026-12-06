@@ -1,180 +1,100 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.scilab.forge.jlatexmath.ParseException;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.voip.CallAudioDevice;
-import org.webrtc.CallSessionFileRotatingLogSink;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.audio.JavaAudioDeviceModule;
-public final class pn0 implements lw7, nd, ekc, bta, cta, k01, dua, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, tg9, rra, gd9, nqc, lm0, pj, qr5 {
-    public final byte a;
+public final class pn0 extends View {
+    public final zn a;
+    public float b;
+    public ValueAnimator c;
+    public int d;
+    public final Paint e;
 
-    public static RenderNode g(Object obj) {
-        return (RenderNode) obj;
+    public pn0(Context context) {
+        super(context);
+        this.b = 1.0f;
+        zn znVar = new zn(false, false, true);
+        this.a = znVar;
+        znVar.n(0.3f, 250L, n63.h);
+        znVar.setCallback(this);
+        znVar.w(ul.M(11.5f));
+        znVar.x(ul.o());
+        znVar.u(-1);
+        znVar.t("", true, true);
+        znVar.b = 17;
+        Paint paint = new Paint(1);
+        this.e = paint;
+        paint.setColor(-6915073);
+        setVisibility(8);
     }
 
-    public static Shader.TileMode i() {
-        return Shader.TileMode.DECAL;
-    }
-
-    public static void j(String str) {
-        throw new ParseException(str);
-    }
-
-    @Override
-    public final void a(View view, RectF rectF) {
-        view.invalidate();
-    }
-
-    @Override
-    public final float b(RecyclerView recyclerView) {
-        return tra.j(recyclerView);
-    }
-
-    @Override
-    public final void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        Drawable t = imageReceiver.t();
-        if (t instanceof u89) {
-            u89 u89Var = (u89) t;
-            u89Var.L(0);
-            u89Var.stop();
-            u89Var.P(false, 0.0f);
+    public final void a(int i, boolean z) {
+        if (!ro0.k()) {
+            i = 0;
+        }
+        if (i > 0) {
+            setVisibility(0);
+        }
+        zn znVar = this.a;
+        if (z) {
+            znVar.a();
+            if (i != this.d && i > 0) {
+                ValueAnimator valueAnimator = this.c;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    this.c = null;
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                this.c = ofFloat;
+                ofFloat.addUpdateListener(new g0(this, (byte) 16));
+                this.c.addListener(new h0(this, (byte) 22));
+                f10.o(2.0f, this.c);
+                this.c.setDuration(200L);
+                this.c.start();
+            }
+        }
+        this.d = i;
+        int length = znVar.i.length();
+        znVar.t("x" + i, z, true);
+        int length2 = znVar.i.length();
+        invalidate();
+        if (length != length2) {
+            requestLayout();
         }
     }
 
     @Override
-    public final String c(int i) {
-        return String.format("%02d", Integer.valueOf(i * 5));
-    }
-
-    @Override
-    public final void mo25call() {
-        throw null;
-    }
-
-    @Override
-    public final void d(Object obj, float f) {
-        vx0 vx0Var = (vx0) obj;
-        vx0Var.c = f;
-        vx0Var.f.invalidate();
-        vx0Var.Y.setAlpha(f);
-        vx0Var.J();
-        vx0Var.H();
-    }
-
-    @Override
-    public final void dispose(long j) {
-        CallSessionFileRotatingLogSink.lambda$dispose$0(j);
-    }
-
-    @Override
-    public final Boolean e(rfc rfcVar, View view, Integer num, Float f, Float f2) {
-        byte b = this.a;
-        return Boolean.FALSE;
-    }
-
-    @Override
-    public final float get(Object obj) {
-        return ((vx0) obj).c;
-    }
-
-    @Override
-    public final RecyclerView h(View view) {
-        return ((dk1) view).a;
-    }
-
-    @Override
-    public final int k(hvb hvbVar, boolean z) {
-        return Integer.MIN_VALUE;
-    }
-
-    @Override
-    public final void l(int i) {
-        if (i == 0) {
-            tla.z(3);
-        } else if (i == 1) {
-            tla.z(0);
-        } else if (i == 2) {
-            tla.z(1);
-        } else if (i == 3) {
-            tla.z(2);
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        canvas.translate(ul.M(3.0f), ul.M(3.0f));
+        Rect rect = ul.Q;
+        int M = ul.M(8.0f);
+        zn znVar = this.a;
+        rect.set(0, 0, M + ((int) znVar.c()), ul.M(20.0f));
+        RectF rectF = ul.P;
+        rectF.set(rect);
+        if (this.b != 1.0f) {
+            canvas.save();
+            float f = this.b;
+            canvas.scale(f, f, rect.centerX(), rect.centerY());
         }
-    }
-
-    @Override
-    public final void n(qd qdVar, int i) {
-        switch (this.a) {
-            case 1:
-                qdVar.dismiss();
-                return;
-            case 2:
-                qdVar.dismiss();
-                return;
-            case 6:
-                qdVar.dismiss();
-                return;
-            case 7:
-                qdVar.dismiss();
-                return;
-            case 14:
-                qdVar.dismiss();
-                return;
-            default:
-                qdVar.dismiss();
-                return;
+        canvas.drawRoundRect(rectF, ul.M(10.0f), ul.M(10.0f), this.e);
+        rect.set(0, 0, (int) rectF.width(), ul.M(19.0f));
+        znVar.setBounds(rect);
+        znVar.draw(canvas);
+        if (this.b != 1.0f) {
+            canvas.restore();
         }
+        canvas.restore();
     }
 
     @Override
-    public final void onWebRtcAudioRecordSamplesReady(JavaAudioDeviceModule.AudioSamples audioSamples) {
-        CallAudioDevice.lambda$createJavaModule$0(audioSamples);
-    }
-
-    @Override
-    public final void q(RecyclerView recyclerView) {
-        io9.d(recyclerView);
-    }
-
-    @Override
-    public final void y(int i, int i2, boolean z) {
-        switch (this.a) {
-            case 27:
-                MediaController.z().F0(1, i, z, false);
-                return;
-            default:
-                MediaController.z().F0(1, i, z, false);
-                return;
-        }
-    }
-
-    public pn0(byte b) {
-        this.a = b;
-    }
-
-    public pn0(Object obj, byte b) {
-        this.a = b;
-    }
-
-    @Override
-    public final void L(ImageReceiver imageReceiver) {
-    }
-
-    @Override
-    public final void cancel() {
-    }
-
-    @Override
-    public final void p() {
-    }
-
-    @Override
-    public final void z0(int i, Drawable drawable) {
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (this.a.e() + ul.M(15.0f)), 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(26.0f), 1073741824));
     }
 }

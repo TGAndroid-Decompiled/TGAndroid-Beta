@@ -1,11 +1,13 @@
 package defpackage;
-public final class sta {
-    public float a;
-    public float b;
-    public boolean c;
+public final class sta extends gmb {
+    public final jg3 c;
 
-    public sta(float f, float f2) {
-        this.a = f;
-        this.b = f2;
+    public sta(jg3 jg3Var) {
+        this.c = jg3Var;
+    }
+
+    @Override
+    public final void release() {
+        this.c.o(this);
     }
 }

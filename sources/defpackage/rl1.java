@@ -1,151 +1,17 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-public class rl1 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final TextView c;
-    public final TextView d;
-    public boolean e;
-    public boolean f;
-    public final Drawable h;
-    public final int n;
-    public final hvb r;
+import java.nio.charset.Charset;
+public abstract class rl1 {
+    public static final Charset a;
 
-    public rl1(Context context, hvb hvbVar) {
-        super(context);
-        this.e = true;
-        new SimpleDateFormat("d MMM yyyy");
-        this.r = hvbVar;
-        TextPaint textPaint = new TextPaint();
-        textPaint.setTextSize(14.0f);
-        textPaint.setTypeface(pl.o());
-        int measureText = (int) textPaint.measureText("00 MMM 0000 - 00 MMM 000");
-        this.n = measureText;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        zt2.s(textView, 1, 15.0f);
-        addView(textView, j0f.d(-2, -2.0f, 8388627, 16.0f, 0.0f, measureText, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 15.0f);
-        textView2.setTypeface(Typeface.DEFAULT_BOLD);
-        textView2.setGravity(8388627);
-        addView(textView2, j0f.d(-2, -2.0f, 8388627, 8.0f, 0.0f, 8.0f, 0.0f));
-        TextView textView3 = new TextView(context);
-        this.b = textView3;
-        textView3.setTextSize(1, 13.0f);
-        textView3.setTypeface(pl.o());
-        textView3.setGravity(8388629);
-        addView(textView3, j0f.d(-2, -2.0f, 8388629, 16.0f, 0.0f, 16.0f, 0.0f));
-        TextView textView4 = new TextView(context);
-        this.c = textView4;
-        textView4.setTextSize(1, 13.0f);
-        textView4.setTypeface(pl.o());
-        textView4.setGravity(8388629);
-        addView(textView4, j0f.d(-2, -2.0f, 8388629, 16.0f, 0.0f, 16.0f, 0.0f));
-        textView4.setVisibility(8);
-        textView2.setVisibility(8);
-        textView2.setText(ag6.M0(2131742286, null));
-        Drawable drawable = getContext().getDrawable(2131232448);
-        this.h = drawable;
-        textView2.setCompoundDrawablesWithIntrinsicBounds(drawable, (Drawable) null, (Drawable) null, (Drawable) null);
-        textView2.setCompoundDrawablePadding(pl.M(4.0f));
-        textView2.setPadding(pl.M(8.0f), pl.M(4.0f), pl.M(8.0f), pl.M(4.0f));
-        textView2.setBackground(lvb.H0(pl.M(3.0f), lvb.v0(lvb.Ii, hvbVar)));
-        textView4.addOnLayoutChangeListener(new ql1(this, (byte) 0));
-        a();
-    }
-
-    public final void a() {
-        int i = lvb.j5;
-        TextView textView = this.a;
-        hvb hvbVar = this.r;
-        jwb.X(textView, i, hvbVar);
-        jwb.X(this.b, i, hvbVar);
-        jwb.X(this.c, i, hvbVar);
-        int i2 = lvb.Wj;
-        jwb.X(this.d, i2, hvbVar);
-        jwb.x(this, this.h, i2, hvbVar, PorterDuff.Mode.SRC_IN);
-    }
-
-    public final void b(long j, long j2) {
-        String format;
-        boolean z = this.e;
-        TextView textView = this.b;
-        if (!z) {
-            textView.setVisibility(8);
-            this.c.setVisibility(8);
-            return;
-        }
-        if (this.f) {
-            j2 += 604800000;
-        }
-        if (j2 - j >= 86400000) {
-            format = ag6.D0().B0().format(new Date(j)) + " — " + ag6.D0().B0().format(new Date(j2));
-        } else {
-            format = ag6.D0().B0().format(new Date(j));
-        }
-        textView.setText(format);
-        textView.setVisibility(0);
-    }
-
-    public final void c(boolean z) {
-        this.e = z;
-        TextView textView = this.a;
-        if (!z) {
-            this.c.setVisibility(8);
-            this.b.setVisibility(8);
-            textView.setLayoutParams(j0f.d(-2, -2.0f, 8388627, 16.0f, 0.0f, 16.0f, 0.0f));
-            textView.requestLayout();
-            return;
-        }
-        textView.setLayoutParams(j0f.d(-2, -2.0f, 8388627, 16.0f, 0.0f, this.n, 0.0f));
-    }
-
-    public final void d(long j, boolean z) {
-        b(j, j);
-        TextView textView = this.d;
-        textView.setVisibility(0);
-        TextView textView2 = this.a;
-        if (z) {
-            textView.setAlpha(0.0f);
-            textView.setScaleX(0.3f);
-            textView.setScaleY(0.3f);
-            textView.setPivotX(0.0f);
-            textView.setPivotY(pl.M(40.0f));
-            textView.animate().alpha(1.0f).scaleY(1.0f).scaleX(1.0f).setDuration(200L).start();
-            textView2.setAlpha(1.0f);
-            textView2.setTranslationX(0.0f);
-            textView2.setTranslationY(0.0f);
-            textView2.setScaleX(1.0f);
-            textView2.setScaleY(1.0f);
-            textView2.setPivotX(0.0f);
-            textView2.setPivotY(0.0f);
-            textView2.animate().alpha(0.0f).scaleY(0.3f).scaleX(0.3f).setDuration(200L).start();
-            return;
-        }
-        textView.setAlpha(1.0f);
-        textView.setTranslationX(0.0f);
-        textView.setTranslationY(0.0f);
-        textView.setScaleX(1.0f);
-        textView.setScaleY(1.0f);
-        textView2.setAlpha(0.0f);
-    }
-
-    public void setTitle(String str) {
-        this.a.setText(str);
-    }
-
-    public void setUseWeekInterval(boolean z) {
-        this.f = z;
+    static {
+        Charset forName = Charset.forName("UTF-8");
+        forName.getClass();
+        a = forName;
+        Charset.forName("UTF-16").getClass();
+        Charset.forName("UTF-16BE").getClass();
+        Charset.forName("UTF-16LE").getClass();
+        Charset.forName("US-ASCII").getClass();
+        Charset.forName("ISO-8859-1").getClass();
     }
 }

@@ -1,63 +1,109 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.List;
-public final class i9a implements fkc {
-    public final byte a;
-    public final l9a b;
+import org.telegram.tgnet.TLObject;
+public final class i9a implements Runnable {
+    public final byte a = 1;
+    public final c8 b;
+    public final c8 c;
+    public final c8 d;
+    public final c8 e;
+    public final c8 f;
+    public final boolean h;
+    public final c8 n;
+    public final c8 r;
+    public final Object s;
 
-    public i9a(l9a l9aVar, byte b) {
-        this.a = b;
-        this.b = l9aVar;
+    public i9a(c8 c8Var, o4b o4bVar, c8 c8Var2, c8 c8Var3, c8 c8Var4, c8 c8Var5, boolean z, c8 c8Var6, c8 c8Var7) {
+        this.b = c8Var;
+        this.s = o4bVar;
+        this.c = c8Var2;
+        this.d = c8Var3;
+        this.e = c8Var4;
+        this.f = c8Var5;
+        this.h = z;
+        this.n = c8Var6;
+        this.r = c8Var7;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
+        int i;
+        int i2;
+        int i3;
+        int i4;
         byte b = this.a;
-        l9a l9aVar = this.b;
+        c8 c8Var = this.r;
+        c8 c8Var2 = this.n;
+        boolean z = this.h;
+        c8 c8Var3 = this.f;
+        c8 c8Var4 = this.e;
+        c8 c8Var5 = this.d;
+        c8 c8Var6 = this.c;
+        Object obj = this.s;
+        c8 c8Var7 = this.b;
         switch (b) {
             case 0:
-                String str = (String) obj;
-                ArrayList arrayList = l9aVar.X1;
-                k97 k97Var = l9aVar.m2;
-                l9aVar.e2 = str;
-                byte b2 = l9aVar.i2;
-                if (b2 != 1) {
-                    if (b2 != 2) {
-                        if (b2 == 3) {
-                            l9aVar.c1(false, true);
-                            l9aVar.Z0(true);
-                            return;
-                        }
-                        return;
-                    } else if (TextUtils.isEmpty(str)) {
-                        pl.r(k97Var);
-                        arrayList.clear();
-                        arrayList.addAll(mo0.f(l9aVar.h2.id));
-                        l9aVar.c1(false, true);
-                        l9aVar.Z0(true);
-                        return;
-                    } else {
-                        pl.r(k97Var);
-                        pl.f3(k97Var, 350L);
-                        return;
-                    }
+                o4b o4bVar = ((j9a) obj).c.P1;
+                if (o4bVar.e) {
+                    i = 2131750149;
+                } else {
+                    i = 2131750150;
                 }
-                pl.r(k97Var);
-                pl.f3(k97Var, 350L);
+                String M0 = fg6.M0(i, null);
+                if (o4bVar.e) {
+                    i2 = 2131231897;
+                } else {
+                    i2 = 2131231895;
+                }
+                c8Var7.k(M0, i2, null);
+                c8Var6.setChecked(TLObject.hasFlag(o4bVar.g, 1));
+                c8Var5.setChecked(TLObject.hasFlag(o4bVar.g, 2));
+                c8Var4.setChecked(TLObject.hasFlag(o4bVar.g, 4));
+                c8Var3.setChecked(TLObject.hasFlag(o4bVar.g, 8));
+                if (z) {
+                    c8Var2.setChecked(TLObject.hasFlag(o4bVar.g, 256));
+                    c8Var.setChecked(TLObject.hasFlag(o4bVar.g, 512));
+                    return;
+                }
                 return;
             default:
-                List list = (List) obj;
-                ArrayList arrayList2 = l9aVar.X1;
-                if (!TextUtils.isEmpty(l9aVar.e2)) {
-                    arrayList2.clear();
-                    arrayList2.addAll(list);
-                    l9aVar.d1(true, true);
-                    l9aVar.Z0(true);
+                o4b o4bVar2 = (o4b) obj;
+                if (c8Var7 != null) {
+                    if (o4bVar2.e) {
+                        i3 = 2131750149;
+                    } else {
+                        i3 = 2131750150;
+                    }
+                    String M02 = fg6.M0(i3, null);
+                    if (o4bVar2.e) {
+                        i4 = 2131231897;
+                    } else {
+                        i4 = 2131231895;
+                    }
+                    c8Var7.k(M02, i4, null);
+                }
+                c8Var6.setChecked(TLObject.hasFlag(o4bVar2.g, 1));
+                c8Var5.setChecked(TLObject.hasFlag(o4bVar2.g, 2));
+                c8Var4.setChecked(TLObject.hasFlag(o4bVar2.g, 4));
+                c8Var3.setChecked(TLObject.hasFlag(o4bVar2.g, 8));
+                if (z) {
+                    c8Var2.setChecked(TLObject.hasFlag(o4bVar2.g, 256));
+                    c8Var.setChecked(TLObject.hasFlag(o4bVar2.g, 512));
                     return;
                 }
                 return;
         }
+    }
+
+    public i9a(j9a j9aVar, c8 c8Var, c8 c8Var2, c8 c8Var3, c8 c8Var4, c8 c8Var5, boolean z, c8 c8Var6, c8 c8Var7) {
+        this.s = j9aVar;
+        this.b = c8Var;
+        this.c = c8Var2;
+        this.d = c8Var3;
+        this.e = c8Var4;
+        this.f = c8Var5;
+        this.h = z;
+        this.n = c8Var6;
+        this.r = c8Var7;
     }
 }

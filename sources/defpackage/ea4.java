@@ -1,18 +1,35 @@
 package defpackage;
 
-import java.util.List;
-public interface ea4 {
-    ea4 a();
+import android.content.DialogInterface;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ExternalActionActivity;
+import org.telegram.ui.LaunchActivity;
+public final class ea4 implements DialogInterface.OnCancelListener {
+    public final byte a;
+    public final int b;
+    public final int[] c;
 
-    int b(fa4 fa4Var, u21 u21Var);
+    public ea4(byte b, int i, int[] iArr) {
+        this.a = b;
+        this.b = i;
+        this.c = iArr;
+    }
 
-    boolean c(fa4 fa4Var);
-
-    void d(long j, long j2);
-
-    List e();
-
-    void f(ga4 ga4Var);
-
-    void release();
+    @Override
+    public final void onCancel(DialogInterface dialogInterface) {
+        byte b = this.a;
+        int[] iArr = this.c;
+        int i = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = ExternalActionActivity.y;
+                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
+                return;
+            default:
+                String str = LaunchActivity.C1;
+                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
+                return;
+        }
+    }
 }

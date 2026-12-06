@@ -1,6 +1,8 @@
 package defpackage;
+public abstract class eie {
+    public static final int a = 0;
 
-import java.util.List;
-public interface eie extends List {
-    Object zza();
+    static {
+        System.currentTimeMillis();
+    }
 }

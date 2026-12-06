@@ -1,202 +1,193 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
+import android.view.KeyEvent;
 import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.TextView;
 import java.util.ArrayList;
+import java.util.Calendar;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.Switch;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.p;
 public final class lg implements View.OnClickListener {
     public final byte a;
-    public final Object b;
-    public final long c;
+    public final KeyEvent.Callback b;
+    public final Object c;
     public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public lg(Object obj, Object obj2, long j, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = obj2;
-        this.c = j;
+    public lg(Calendar calendar, ww7 ww7Var, zn0 zn0Var, ao0 ao0Var, vo0 vo0Var, in6 in6Var) {
+        this.a = (byte) 3;
+        this.c = calendar;
+        this.b = ww7Var;
+        this.e = zn0Var;
+        this.f = ao0Var;
+        this.h = vo0Var;
+        this.d = in6Var;
     }
 
     @Override
     public final void onClick(View view) {
-        Activity X;
+        boolean z;
         byte b = this.a;
-        long j = this.c;
         Object obj = this.d;
-        Object obj2 = this.b;
+        Object obj2 = this.h;
+        Object obj3 = this.c;
+        Object obj4 = this.f;
+        Object obj5 = this.e;
+        KeyEvent.Callback callback = this.b;
         switch (b) {
             case 0:
-                ((qd[]) obj2)[0].dismiss();
-                ((gg3) obj).run(-j);
+                ww7 ww7Var = (ww7) callback;
+                ti tiVar = (ti) obj5;
+                vi viVar = (vi) obj4;
+                Calendar calendar = (Calendar) obj3;
+                vj vjVar = (vj) obj2;
+                in6 in6Var = (in6) obj;
+                boolean g = xj.g(null, null, 0L, 0L, 0, ww7Var, tiVar, viVar);
+                calendar.setTimeInMillis(System.currentTimeMillis());
+                calendar.add(6, ww7Var.getValue());
+                calendar.set(11, tiVar.getValue());
+                calendar.set(12, viVar.getValue());
+                if (g) {
+                    calendar.set(13, 0);
+                    calendar.set(14, 0);
+                }
+                vjVar.B((int) (calendar.getTimeInMillis() / 1000), 0, true);
+                ((qy0) in6Var.a).w0.run();
                 return;
             case 1:
-                ((qd[]) obj2)[0].dismiss();
-                ((gg3) obj).run(-j);
+                ww7 ww7Var2 = (ww7) callback;
+                cj cjVar = (cj) obj5;
+                dj djVar = (dj) obj4;
+                Calendar calendar2 = (Calendar) obj3;
+                b7a b7aVar = (b7a) obj2;
+                in6 in6Var2 = (in6) obj;
+                boolean g2 = xj.g(null, null, 0L, 0L, 0, ww7Var2, cjVar, djVar);
+                calendar2.setTimeInMillis(System.currentTimeMillis());
+                calendar2.add(6, ww7Var2.getValue());
+                calendar2.set(11, cjVar.getValue());
+                calendar2.set(12, djVar.getValue());
+                if (g2) {
+                    calendar2.set(13, 0);
+                    calendar2.set(14, 0);
+                }
+                ((boolean[]) b7aVar.c)[0] = true;
+                ((g7a) b7aVar.b).c(Integer.valueOf((int) (calendar2.getTimeInMillis() / 1000)));
+                ((qy0) in6Var2.a).w0.run();
                 return;
             case 2:
-                final ua2 ua2Var = (ua2) obj2;
-                final boolean[] zArr = (boolean[]) obj;
-                if (!zArr[0]) {
-                    final qd qdVar = new qd(3, null, ua2Var.getParentActivity());
-                    qdVar.q(400L);
-                    zArr[0] = true;
-                    final boolean z = !ua2Var.N.d();
-                    if (ua2Var.N.getCheckBox().G == null) {
-                        ua2Var.N.setChecked(z);
-                    }
-                    yh1 G0 = ua2Var.getMessagesController().G0();
-                    final long j2 = this.c;
-                    G0.a(j2, new fkc() {
-                        @Override
-                        public final void a(Object obj3) {
-                            int i;
-                            TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj3;
-                            ua2 ua2Var2 = ua2.this;
-                            TLRPC.Chat chat = ua2Var2.x0;
-                            int i2 = chat.level;
-                            int i3 = tL_premium_boostsStatus.level;
-                            if (i2 != i3) {
-                                chat.level = i3;
-                                ua2Var2.getMessagesController().b4(ua2Var2.x0, false);
-                            }
-                            Switch checkBox = ua2Var2.N.getCheckBox();
-                            if (tL_premium_boostsStatus.level < ua2Var2.getMessagesController().n4.f2.f()) {
-                                i = 2131232537;
-                            } else {
-                                i = 0;
-                            }
-                            checkBox.setIcon(i);
-                            boolean z2 = z;
-                            boolean[] zArr2 = zArr;
-                            qd qdVar2 = qdVar;
-                            if (z2 && tL_premium_boostsStatus.level < ua2Var2.getMessagesController().n4.f2.f()) {
-                                ua2Var2.N.setChecked(false);
-                                zArr2[0] = false;
-                                yh1 G02 = ua2Var2.getMessagesController().G0();
-                                long j3 = j2;
-                                G02.b(j3, tL_premium_boostsStatus, new dcc(ua2Var2, qdVar2, tL_premium_boostsStatus, j3, (byte) 1));
-                                return;
-                            }
-                            TLRPC.TL_channels_toggleAutotranslation tL_channels_toggleAutotranslation = new TLRPC.TL_channels_toggleAutotranslation();
-                            ua2Var2.getMessagesController();
-                            tL_channels_toggleAutotranslation.channel = kh7.i1(ua2Var2.x0);
-                            tL_channels_toggleAutotranslation.enabled = z2;
-                            ua2Var2.N.setChecked(z2);
-                            zArr2[0] = false;
-                            qdVar2.dismiss();
-                            ua2Var2.getConnectionsManager().sendRequest(tL_channels_toggleAutotranslation, new r91((byte) 2, ua2Var2, z2), 64);
-                        }
-                    });
-                    return;
-                }
+                ww7 ww7Var3 = (ww7) callback;
+                ww7 ww7Var4 = (ww7) obj5;
+                ww7 ww7Var5 = (ww7) obj4;
+                Calendar calendar3 = (Calendar) obj3;
+                xj.b(ww7Var3, ww7Var4, ww7Var5);
+                calendar3.set(1, ww7Var5.getValue());
+                calendar3.set(2, ww7Var4.getValue());
+                calendar3.set(5, ww7Var3.getValue());
+                calendar3.set(12, 0);
+                calendar3.set(11, 0);
+                calendar3.set(13, 0);
+                ((zj7) obj2).a((int) (calendar3.getTimeInMillis() / 1000));
+                ((qy0) ((in6) obj).a).w0.run();
                 return;
             case 3:
-                rl3 rl3Var = (rl3) obj2;
-                boolean hasUnread = ((mh3) obj).getHasUnread();
-                long j3 = this.c;
-                if (hasUnread) {
-                    rl3Var.y4(j3);
-                } else {
-                    rl3Var.getMessagesController().s3(j3, null, 0L);
-                }
-                rl3Var.finishPreviewFragment();
+                Calendar calendar4 = (Calendar) obj3;
+                calendar4.setTimeInMillis((((ww7) callback).getValue() * 86400000) + System.currentTimeMillis());
+                calendar4.set(11, ((zn0) obj5).getValue());
+                calendar4.set(12, ((ao0) obj4).getValue() * 5);
+                ((vo0) obj2).B((int) (calendar4.getTimeInMillis() / 1000), 0, true);
+                ((qy0) ((in6) obj).a).w0.run();
                 return;
             case 4:
-                qx5 qx5Var = (qx5) obj2;
-                Context context = (Context) obj;
-                lm6 lm6Var = qx5Var.V1;
-                if ((qx5Var.c2 != null || !lm6Var.i()) && (X = pl.X(context)) != null) {
-                    if (qx5Var.c2 != null) {
-                        ArrayList arrayList = new ArrayList();
-                        for (int i = 0; i < lm6Var.m(); i++) {
-                            arrayList.add(Long.valueOf(lm6Var.j(i)));
+                icb icbVar = (icb) callback;
+                int[] iArr = (int[]) obj5;
+                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj4;
+                TextView textView = (TextView) obj3;
+                TextView textView2 = (TextView) obj2;
+                AlertDialog$Builder alertDialog$Builder = (AlertDialog$Builder) obj;
+                int i = iArr[0];
+                if (i != 1) {
+                    if (i == 0) {
+                        iArr[0] = 1;
+                        TLRPC.TL_stickers_suggestShortName tL_stickers_suggestShortName = new TLRPC.TL_stickers_suggestShortName();
+                        String obj6 = editTextBoldCursor.getText().toString();
+                        icbVar.h2 = obj6;
+                        tL_stickers_suggestShortName.title = obj6;
+                        ConnectionsManager.getInstance(icbVar.a).sendRequest(tL_stickers_suggestShortName, new lo0(icbVar, editTextBoldCursor, textView, textView2, iArr, (byte) 19));
+                        return;
+                    } else if (i == 2) {
+                        iArr[0] = 3;
+                        if (!icbVar.g2) {
+                            ul.B3(editTextBoldCursor);
+                            try {
+                                editTextBoldCursor.performHapticFeedback(3, 2);
+                            } catch (Exception unused) {
+                            }
                         }
-                        xw3 xw3Var = (xw3) qx5Var.c2.b;
-                        ArrayList arrayList2 = xw3Var.e;
-                        arrayList2.clear();
-                        arrayList2.addAll(arrayList);
-                        xw3Var.e0();
-                        ww3 ww3Var = xw3Var.f;
-                        if (ww3Var != null) {
-                            ww3Var.a();
+                        ul.v1(editTextBoldCursor);
+                        vea B = vea.B(icbVar.a);
+                        String str = icbVar.h2;
+                        String str2 = icbVar.e2;
+                        String str3 = icbVar.Q1;
+                        ArrayList arrayList = icbVar.O1;
+                        ubb ubbVar = new ubb(icbVar);
+                        if (B.G.get(str2) != null) {
+                            ubbVar.a(null);
+                        } else {
+                            new Thread(new w4a(B, str, str2, str3, arrayList, ubbVar, (byte) 2)).start();
                         }
-                        qx5Var.dismiss();
+                        alertDialog$Builder.a.J0.run();
+                        icbVar.dismiss();
+                        return;
+                    } else {
                         return;
                     }
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(X);
-                    String G = ag6.G(lm6Var.m(), "AddManyMembersAlertTitle", new Object[0]);
-                    qd qdVar2 = alertDialog$Builder.a;
-                    qdVar2.S = G;
-                    StringBuilder sb = new StringBuilder();
-                    for (int i2 = 0; i2 < lm6Var.m(); i2++) {
-                        TLRPC.User X1 = kh7.s1(qx5Var.a).X1(Long.valueOf(lm6Var.j(i2)));
-                        if (X1 != null) {
-                            if (sb.length() > 0) {
-                                sb.append(", ");
-                            }
-                            sb.append("**");
-                            sb.append(ix2.m(0, X1.first_name, X1.last_name));
-                            sb.append("**");
-                        }
-                    }
-                    TLRPC.Chat M0 = kh7.s1(qx5Var.a).M0(Long.valueOf(j));
-                    if (lm6Var.m() > 5) {
-                        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(pl.U2(ag6.G(lm6Var.m(), "AddManyMembersAlertNamesText", M0.title)));
-                        String format = String.format("%d", Integer.valueOf(lm6Var.m()));
-                        int indexOf = TextUtils.indexOf(spannableStringBuilder, format);
-                        if (indexOf >= 0) {
-                            spannableStringBuilder.setSpan(new ofc(pl.o()), indexOf, format.length() + indexOf, 33);
-                        }
-                        qdVar2.U = spannableStringBuilder;
-                    } else {
-                        qdVar2.U = pl.U2(ag6.a0("AddMembersAlertNamesText", null, 2131754392, sb, M0.title));
-                    }
-                    alertDialog$Builder.j(ag6.M0(2131754479, null), new x35(qx5Var, (byte) 14));
-                    alertDialog$Builder.g(ag6.M0(2131752562, null), null);
-                    alertDialog$Builder.o();
-                    return;
                 }
-                return;
-            case 5:
-                p pVar = (p) obj2;
-                long longValue = ((Long) ((TextView) obj).getTag()).longValue();
-                Long l = pVar.I0;
-                if (l != null && longValue == l.longValue()) {
-                    pVar.n0 = true;
-                    pVar.f[0].setText("");
-                    pVar.n0 = false;
-                    pVar.I0 = 0L;
-                    pVar.R0();
-                } else {
-                    pVar.f[0].setText(ag6.D0().q(this.c, false, true, true, pVar.D0.invoice.currency));
-                }
-                EditTextBoldCursor editTextBoldCursor = pVar.f[0];
-                editTextBoldCursor.setSelection(editTextBoldCursor.length());
                 return;
             default:
-                d2b d2bVar = (d2b) obj2;
-                String str = (String) obj;
-                e Q = LaunchActivity.Q();
-                if (Q != 0) {
-                    ?? obj3 = new Object();
-                    obj3.a = true;
-                    ek9 ek9Var = new ek9(d2bVar.O1, str, this.c, d2bVar.H0);
-                    ek9Var.f = new sya(d2bVar, (byte) 1);
-                    Q.showAsSheet(ek9Var, obj3);
-                    return;
+                qy0 qy0Var = (qy0) callback;
+                ArrayList arrayList2 = (ArrayList) obj4;
+                int[] iArr2 = (int[]) obj3;
+                uc0 uc0Var = (uc0) obj2;
+                gf0 gf0Var = (gf0) obj;
+                sy5 I = sy5.I(qy0Var.c, qy0Var.H0, (FrameLayout) obj5);
+                int size = arrayList2.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj7 = arrayList2.get(i2);
+                    i2++;
+                    int intValue = ((Integer) obj7).intValue();
+                    TLRPC.User f = uic.h(intValue).f();
+                    if (f != null) {
+                        if (iArr2[0] == intValue) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        I.d(intValue, z, new srb(iArr2, intValue, uc0Var, f, gf0Var, (byte) 2));
+                    }
                 }
+                I.t = false;
+                I.q0 = true;
+                I.s = (short) 0;
+                I.i = (byte) 3;
+                I.d0(-ul.M(8.0f), -ul.M(8.0f));
+                I.c0();
                 return;
         }
+    }
+
+    public lg(KeyEvent.Callback callback, Object obj, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
+        this.a = b;
+        this.b = callback;
+        this.e = obj;
+        this.f = obj2;
+        this.c = obj3;
+        this.h = obj4;
+        this.d = obj5;
     }
 }

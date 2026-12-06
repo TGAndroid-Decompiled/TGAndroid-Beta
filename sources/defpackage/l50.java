@@ -1,160 +1,23 @@
 package defpackage;
 
 import android.media.AudioTrack;
-import android.os.Build;
-import android.os.SystemClock;
-import java.lang.reflect.Method;
-import java.math.RoundingMode;
-public final class l50 {
-    public boolean A;
-    public long B;
-    public final p35 a;
-    public final eob b;
-    public final long[] c;
-    public final AudioTrack d;
-    public final int e;
-    public final long f;
-    public final boolean g;
-    public final z40 h;
-    public float i;
-    public long j;
-    public long k;
-    public long l;
-    public Method m;
-    public long n;
-    public long o;
-    public long p;
-    public long q;
-    public long r;
-    public int s;
-    public int t;
-    public long u;
-    public long v;
-    public long w;
-    public long x;
-    public long y;
-    public long z;
+import android.media.AudioTrack$StreamEventCallback;
+public final class l50 extends AudioTrack$StreamEventCallback {
+    public final m50 a;
 
-    public l50(p35 p35Var, eob eobVar, AudioTrack audioTrack, int i, int i2, int i3) {
-        long j;
-        this.a = p35Var;
-        this.b = eobVar;
-        this.d = audioTrack;
-        try {
-            this.m = AudioTrack.class.getMethod("getLatency", null);
-        } catch (NoSuchMethodException unused) {
-        }
-        this.c = new long[10];
-        this.z = -9223372036854775807L;
-        this.y = -9223372036854775807L;
-        this.h = new z40(audioTrack, p35Var);
-        int sampleRate = audioTrack.getSampleRate();
-        this.e = sampleRate;
-        boolean N = wjc.N(i);
-        this.g = N;
-        if (N) {
-            j = wjc.Z(sampleRate, i3 / i2);
-        } else {
-            j = -9223372036854775807L;
-        }
-        this.f = j;
-        this.q = 0L;
-        this.r = 0L;
-        this.A = false;
-        this.B = 0L;
-        this.u = -9223372036854775807L;
-        this.v = -9223372036854775807L;
-        this.o = 0L;
-        this.n = 0L;
-        this.i = 1.0f;
-        this.j = -9223372036854775807L;
+    public l50(m50 m50Var) {
+        this.a = m50Var;
     }
 
-    public final long a() {
-        AudioTrack audioTrack;
-        if (this.u != -9223372036854775807L) {
-            return Math.min(this.x, c());
-        }
-        this.b.getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (elapsedRealtime - this.p >= 5) {
-            int playState = this.d.getPlayState();
-            if (playState != 1) {
-                long playbackHeadPosition = audioTrack.getPlaybackHeadPosition() & 4294967295L;
-                if (Build.VERSION.SDK_INT <= 29) {
-                    if (playbackHeadPosition == 0 && this.q > 0 && playState == 3) {
-                        if (this.v == -9223372036854775807L) {
-                            this.v = elapsedRealtime;
-                        }
-                    } else {
-                        this.v = -9223372036854775807L;
-                    }
-                }
-                long j = this.q;
-                if (j > playbackHeadPosition) {
-                    if (this.A) {
-                        this.B += j;
-                        this.A = false;
-                    } else {
-                        this.r++;
-                    }
-                }
-                this.q = playbackHeadPosition;
-            }
-            this.p = elapsedRealtime;
-        }
-        return this.q + this.B + (this.r << 32);
+    public final void onDataRequest(AudioTrack audioTrack, int i) {
+        this.a.c.i.e(-1, new b10((byte) 4));
     }
 
-    public final long b(long j) {
-        long D;
-        int i = this.t;
-        int i2 = this.e;
-        if (i == 0) {
-            if (this.u != -9223372036854775807L) {
-                D = wjc.Z(i2, c());
-            } else {
-                D = wjc.Z(i2, a());
-            }
-        } else {
-            D = wjc.D(j + this.k, this.i);
-        }
-        long max = Math.max(0L, D - this.n);
-        if (this.u != -9223372036854775807L) {
-            return Math.min(wjc.Z(i2, this.x), max);
-        }
-        return max;
+    public final void onPresentationEnded(AudioTrack audioTrack) {
+        this.a.c.i.e(-1, new b10((byte) 5));
     }
 
-    public final long c() {
-        if (this.d.getPlayState() == 2) {
-            return this.w;
-        }
-        this.b.getClass();
-        return this.w + wjc.b0(wjc.D(wjc.T(SystemClock.elapsedRealtime()) - this.u, this.i), this.e, 1000000L, RoundingMode.UP);
-    }
-
-    public final void d(long j) {
-        long j2 = this.j;
-        if (j2 != -9223372036854775807L && j >= j2) {
-            long H = wjc.H(j - j2, this.i);
-            this.b.getClass();
-            long currentTimeMillis = System.currentTimeMillis() - wjc.i0(H);
-            this.j = -9223372036854775807L;
-            nc6 nc6Var = ((i50) this.a.a).i;
-            nc6Var.getClass();
-            if (Thread.currentThread() == nc6Var.a) {
-                nc6Var.e(-1, new e50((byte) 0, currentTimeMillis));
-            }
-        }
-    }
-
-    public final void e() {
-        this.k = 0L;
-        this.t = 0;
-        this.s = 0;
-        this.l = 0L;
-        this.y = -9223372036854775807L;
-        this.z = -9223372036854775807L;
+    public final void onTearDown(AudioTrack audioTrack) {
+        this.a.c.i.e(-1, new b10((byte) 4));
     }
 }

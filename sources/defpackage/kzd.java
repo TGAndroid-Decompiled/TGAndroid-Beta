@@ -1,15 +1,11 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewParent;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-import android.widget.TextView;
+import com.google.android.gms.common.api.Status;
 public abstract class kzd {
-    public static void a(EditorInfo editorInfo, InputConnection inputConnection, TextView textView) {
-        if (inputConnection != null && editorInfo.hintText == null) {
-            for (ViewParent parent = textView.getParent(); parent instanceof View; parent = parent.getParent()) {
-            }
+    public static to a(Status status) {
+        if (status.c != null) {
+            return new to(status);
         }
+        return new to(status);
     }
 }

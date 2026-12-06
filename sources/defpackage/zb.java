@@ -1,124 +1,187 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.text.Layout;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
+import android.widget.Button;
 import android.widget.TextView;
-public final class zb extends FrameLayout {
-    public final hvb a;
-    public final ImageView b;
-    public final FrameLayout.LayoutParams c;
-    public final FrameLayout.LayoutParams d;
-    public final TextView e;
-    public final TextView f;
-    public final TextView h;
+import org.telegram.ui.o;
+public final class zb extends TextView {
+    public final byte a;
 
-    public zb(Context context, hvb hvbVar) {
+    public zb(Context context, byte b) {
         super(context);
-        this.a = hvbVar;
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        imageView.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        FrameLayout.LayoutParams d = j0f.d(28, 28.0f, 51, 17.0f, 14.33f, 0.0f, 0.0f);
-        this.c = d;
-        addView(imageView, d);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        FrameLayout.LayoutParams d2 = j0f.d(-1, -2.0f, 55, 62.0f, 10.0f, 40.0f, 8.66f);
-        this.d = d2;
-        addView(linearLayout, d2);
-        TextView textView = new TextView(context);
-        this.e = textView;
-        xq8.v(textView, 1, 15.0f);
-        jwb.X(textView, lvb.G6, hvbVar);
-        TextView m = xq8.m(linearLayout, textView, j0f.t(-1, -2, 55, 0, 0, 0, 0), context);
-        this.f = m;
-        m.setTextSize(1, 14.0f);
-        jwb.X(m, lvb.z6, hvbVar);
-        linearLayout.addView(m, j0f.t(-1, -2, 55, 0, 3, 0, 0));
-        ImageView imageView2 = new ImageView(context);
-        jwb.s(imageView2, lvb.M6, hvbVar, mode);
-        imageView2.setImageResource(2131232067);
-        imageView2.setScaleType(scaleType);
-        addView(imageView2, j0f.d(24, 24.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.h = textView2;
-        textView2.setTextColor(-1);
-        int M = pl.M(4.0f);
-        int i = lvb.lk;
-        ShapeDrawable b0 = lvb.b0(M, lvb.v0(i, hvbVar));
-        fwb M2 = jwb.M(i);
-        textView2.setBackground(b0);
-        jwb.j(textView2, b0, M2, null, hvbVar);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setTypeface(pl.o());
-        textView2.setPadding(pl.M(5.0f), 0, pl.M(4.0f), 0);
-        textView2.setGravity(17);
-        textView2.setVisibility(8);
-        addView(textView2, j0f.d(-2, 18.0f, 21, 0.0f, 0.0f, 35.33f, 0.0f));
+        this.a = b;
     }
 
-    public final void a(int i, int i2, CharSequence charSequence, CharSequence charSequence2) {
-        ImageView imageView = this.b;
-        imageView.setImageResource(i2);
-        ShapeDrawable b0 = lvb.b0(pl.M(9.0f), i);
-        int i3 = lvb.lk;
-        hvb hvbVar = this.a;
-        if (i == lvb.v0(i3, hvbVar)) {
-            jwb.B(imageView, b0, jwb.M(i3), hvbVar);
-        } else {
-            imageView.setBackground(b0);
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                super.dispatchDraw(canvas);
+                canvas.drawCircle(ul.M(3.5f), ul.M(11.5f), ul.M(2.5f), getPaint());
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
         }
-        TextView textView = this.e;
-        textView.setText(charSequence);
-        boolean isEmpty = TextUtils.isEmpty(charSequence2);
-        TextView textView2 = this.f;
-        FrameLayout.LayoutParams layoutParams = this.c;
-        FrameLayout.LayoutParams layoutParams2 = this.d;
-        if (isEmpty) {
-            layoutParams.topMargin = pl.M(10.0f);
-            layoutParams.bottomMargin = pl.M(10.0f);
-            textView.setTypeface(null);
-            textView.setTextSize(1, 16.0f);
-            layoutParams2.topMargin = 0;
-            layoutParams2.bottomMargin = 0;
-            layoutParams2.gravity = 23;
-            textView2.setVisibility(8);
-            return;
+    }
+
+    @Override
+    public final CharSequence getAccessibilityClassName() {
+        switch (this.a) {
+            case 1:
+                return Button.class.getName();
+            case 2:
+                return Button.class.getName();
+            case 3:
+                return Button.class.getName();
+            case 4:
+                return Button.class.getName();
+            case 5:
+                return Button.class.getName();
+            case 6:
+                return Button.class.getName();
+            case 7:
+                return Button.class.getName();
+            case 8:
+                return Button.class.getName();
+            case 9:
+                return Button.class.getName();
+            case 10:
+            case 11:
+            default:
+                return super.getAccessibilityClassName();
+            case 12:
+                return Button.class.getName();
         }
-        layoutParams.topMargin = pl.M(14.33f);
-        layoutParams.bottomMargin = pl.M(10.0f);
-        textView.setTypeface(pl.o());
-        textView.setTextSize(1, 15.0f);
-        layoutParams2.topMargin = pl.M(10.0f);
-        layoutParams2.bottomMargin = pl.M(8.66f);
-        layoutParams2.gravity = 55;
-        textView2.setText(charSequence2);
-        textView2.setVisibility(0);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 11:
+                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, o.t1);
+                super.onDraw(canvas);
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+        int i3 = 0;
+        switch (this.a) {
+            case 14:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), ul.M(220.0f)), View.MeasureSpec.getMode(i)), i2);
+                return;
+            case 15:
+                if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE && getLayout() != null) {
+                    Layout layout = getLayout();
+                    int i4 = 0;
+                    while (i3 < layout.getLineCount()) {
+                        i4 = Math.max(i4, (int) Math.ceil(layout.getLineWidth(i3)));
+                        i3++;
+                    }
+                    i = View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + i4, 1073741824);
+                }
+                super.onMeasure(i, i2);
+                return;
+            case 16:
+                if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE && getLayout() != null) {
+                    Layout layout2 = getLayout();
+                    int i5 = 0;
+                    while (i3 < layout2.getLineCount()) {
+                        i5 = Math.max(i5, (int) Math.ceil(layout2.getLineWidth(i3)));
+                        i3++;
+                    }
+                    i = View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + i5, 1073741824);
+                }
+                super.onMeasure(i, i2);
+                return;
+            case 17:
+                if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE && getLayout() != null) {
+                    Layout layout3 = getLayout();
+                    int i6 = 0;
+                    while (i3 < layout3.getLineCount()) {
+                        i6 = Math.max(i6, (int) Math.ceil(layout3.getLineWidth(i3)));
+                        i3++;
+                    }
+                    i = View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + i6, 1073741824);
+                }
+                super.onMeasure(i, i2);
+                return;
+            case 18:
+                super.onMeasure(i, i2);
+                try {
+                    Layout layout4 = getLayout();
+                    if (layout4.getLineCount() > 1) {
+                        for (int lineCount = layout4.getLineCount() - 1; lineCount >= 0; lineCount--) {
+                            i3 = Math.max(i3, Math.round(layout4.getPaint().measureText(getText(), layout4.getLineStart(lineCount), layout4.getLineEnd(lineCount))));
+                        }
+                        super.onMeasure(Math.min(i3 + getPaddingLeft() + getPaddingRight(), getMeasuredWidth()) | 1073741824, getMeasuredHeight() | 1073741824);
+                        return;
+                    }
+                    return;
+                } catch (Exception unused) {
+                    return;
+                }
+            case 19:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - ul.M(8.0f)) / 2, 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(42.0f), 1073741824));
+                return;
+            case 20:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - ul.M(8.0f)) / 2, 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(42.0f), 1073741824));
+                return;
+            case 21:
+            case 26:
+            default:
+                super.onMeasure(i, i2);
+                return;
+            case 22:
+                super.onMeasure(i, i2);
+                return;
+            case 23:
+                if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+                    i = er8.f(52.0f, View.MeasureSpec.getSize(i), Integer.MIN_VALUE);
+                }
+                super.onMeasure(i, i2);
+                return;
+            case 24:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(100.0f), Integer.MIN_VALUE));
+                return;
+            case 25:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(View.MeasureSpec.getSize(i2), ul.M(100.0f)), Integer.MIN_VALUE));
+                return;
+            case 27:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(100.0f), Integer.MIN_VALUE));
+                return;
+            case 28:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(100.0f), Integer.MIN_VALUE));
+                return;
+        }
     }
 
-    public void setPercent(CharSequence charSequence) {
-        boolean isEmpty = TextUtils.isEmpty(charSequence);
-        TextView textView = this.h;
-        if (isEmpty) {
-            textView.setVisibility(8);
-            return;
+    @Override
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        switch (this.a) {
+            case 10:
+                super.setText(yx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                return;
+            case 13:
+                super.setText(yx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                return;
+            case 21:
+                super.setText(yx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                return;
+            case 26:
+                super.setText(yx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                return;
+            default:
+                super.setText(charSequence, bufferType);
+                return;
         }
-        textView.setVisibility(0);
-        textView.setText(charSequence);
     }
 }

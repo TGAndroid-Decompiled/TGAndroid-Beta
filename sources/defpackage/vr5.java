@@ -1,196 +1,59 @@
 package defpackage;
 
 import android.graphics.Bitmap;
-import android.os.Trace;
-import java.util.ArrayDeque;
-public final class vr5 extends th0 {
-    public final uk0 K;
-    public final rb3 L;
-    public final ArrayDeque M;
-    public boolean N;
-    public boolean O;
-    public ur5 P;
-    public long Q;
-    public long R;
-    public byte S;
-    public int T;
-    public mr4 U;
-    public vk0 V;
-    public rb3 W;
-    public w84 X;
-    public Bitmap Y;
-    public boolean Z;
-    public te1 a0;
-    public te1 b0;
-    public int c0;
-    public boolean d0;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+public final class vr5 {
+    public String a;
+    public final boolean b;
+    public Bitmap c;
+    public Drawable d;
+    public int e;
 
-    public vr5(uk0 uk0Var) {
-        super(4);
-        this.K = uk0Var;
-        this.L = new rb3(0, 0);
-        this.P = ur5.c;
-        this.M = new ArrayDeque();
-        this.R = -9223372036854775807L;
-        this.Q = -9223372036854775807L;
-        this.S = (byte) 0;
-        this.T = 1;
+    public vr5(Bitmap bitmap, String str, int i) {
+        this.c = bitmap;
+        this.a = str;
+        this.e = i;
+        if (str != null) {
+            rr5.z().D(this.a);
+        }
     }
 
-    @Override
-    public final void B(long j, long j2) {
-        if (!this.O) {
-            if (this.U == null) {
-                nm4 nm4Var = this.c;
-                nm4Var.i();
-                rb3 rb3Var = this.L;
-                rb3Var.clear();
-                int A = A(nm4Var, rb3Var, 2);
-                if (A == -5) {
-                    mr4 mr4Var = (mr4) nm4Var.c;
-                    mr4Var.getClass();
-                    this.U = mr4Var;
-                    this.d0 = true;
-                } else if (A == -4) {
-                    q4f.p(rb3Var.isEndOfStream());
-                    this.N = true;
-                    this.O = true;
-                    return;
-                } else {
-                    return;
+    public final void a() {
+        Bitmap bitmap;
+        if (this.a == null) {
+            if (this.b && (bitmap = this.c) != null) {
+                bitmap.recycle();
+            }
+            this.c = null;
+            this.d = null;
+            return;
+        }
+        boolean l = rr5.z().l(this.a);
+        if (!rr5.z().F(this.a, false) && l) {
+            Bitmap bitmap2 = this.c;
+            if (bitmap2 != null) {
+                bitmap2.recycle();
+            } else {
+                Drawable drawable = this.d;
+                if (drawable != null) {
+                    if (drawable instanceof d99) {
+                        ((d99) drawable).y(false);
+                    } else if (drawable instanceof ym) {
+                        ((ym) drawable).u();
+                    } else if (drawable instanceof BitmapDrawable) {
+                        ((BitmapDrawable) drawable).getBitmap().recycle();
+                    }
                 }
             }
-            if (this.V == null) {
-                M();
-            }
-            try {
-                Trace.beginSection("drainAndFeedDecoder");
-                do {
-                } while (K(j));
-                do {
-                } while (L(j));
-                Trace.endSection();
-            } catch (hq5 e) {
-                throw e(e, null, false, 4003);
-            }
         }
+        this.a = null;
+        this.c = null;
+        this.d = null;
     }
 
-    @Override
-    public final int G(mr4 mr4Var) {
-        return uk0.d(mr4Var);
-    }
-
-    public final boolean K(long r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vr5.K(long):boolean");
-    }
-
-    public final boolean L(long r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vr5.L(long):boolean");
-    }
-
-    public final void M() {
-        if (!this.d0) {
-            return;
-        }
-        mr4 mr4Var = this.U;
-        mr4Var.getClass();
-        int d = uk0.d(mr4Var);
-        if (d != wx6.a(4, 0, 0, 0) && d != wx6.a(3, 0, 0, 0)) {
-            throw e(new Exception("Provided decoder factory can't create decoder for format."), this.U, false, 4005);
-        }
-        vk0 vk0Var = this.V;
-        if (vk0Var != null) {
-            vk0Var.release();
-        }
-        this.V = new vk0(this.K.a);
-        this.d0 = false;
-    }
-
-    public final void N() {
-        this.W = null;
-        this.S = (byte) 0;
-        this.R = -9223372036854775807L;
-        vk0 vk0Var = this.V;
-        if (vk0Var != null) {
-            vk0Var.release();
-            this.V = null;
-        }
-    }
-
-    @Override
-    public final void d(int i, Object obj) {
-        if (i == 15 || i != 23) {
-            return;
-        }
-        this.X = (w84) obj;
-    }
-
-    @Override
-    public final String l() {
-        return "ImageRenderer";
-    }
-
-    @Override
-    public final boolean n() {
-        return this.O;
-    }
-
-    @Override
-    public final boolean o() {
-        int i = this.T;
-        if (i != 3) {
-            if (i != 0 || !this.Z) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    @Override
-    public final void q() {
-        this.U = null;
-        this.P = ur5.c;
-        this.M.clear();
-        N();
-    }
-
-    @Override
-    public final void r(boolean z, boolean z2) {
-        this.T = z2 ? 1 : 0;
-    }
-
-    @Override
-    public final void s(long j, boolean z, boolean z2) {
-        this.T = Math.min(this.T, 1);
-        this.O = false;
-        this.N = false;
-        this.Y = null;
-        this.a0 = null;
-        this.b0 = null;
-        this.Z = false;
-        this.W = null;
-        vk0 vk0Var = this.V;
-        if (vk0Var != null) {
-            vk0Var.flush();
-        }
-        this.M.clear();
-    }
-
-    @Override
-    public final void t() {
-        N();
-    }
-
-    @Override
-    public final void v() {
-        N();
-        this.T = Math.min(this.T, 1);
-    }
-
-    @Override
-    public final void y(defpackage.mr4[] r5, long r6, long r8, defpackage.d47 r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vr5.y(mr4[], long, long, d47):void");
+    public vr5(Bitmap bitmap) {
+        this.c = bitmap;
+        this.b = true;
     }
 }

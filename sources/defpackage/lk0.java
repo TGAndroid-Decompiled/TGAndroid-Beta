@@ -1,64 +1,40 @@
 package defpackage;
 
-import android.os.Looper;
-import java.util.concurrent.Executor;
-public class lk0 extends epc {
-    public Executor b;
-    public l1e c;
-    public hk0 d;
-    public gk0 e;
-    public t50 f;
-    public aj2 g;
-    public kk0 h;
-    public String i;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
-    public do7 p;
-    public do7 q;
-    public do7 r;
-    public do7 s;
-    public do7 t;
-    public do7 v;
-    public do7 x;
-    public do7 y;
-    public byte j = 0;
-    public boolean u = true;
-    public int w = 0;
+import android.security.identity.IdentityCredential;
+import java.security.Signature;
+import javax.crypto.Cipher;
+import javax.crypto.Mac;
+public final class lk0 {
+    public final Signature a;
+    public final Cipher b;
+    public final Mac c;
+    public final IdentityCredential d;
 
-    public static void f(do7 do7Var, Object obj) {
-        if (Thread.currentThread() == Looper.getMainLooper().getThread()) {
-            do7Var.i(obj);
-        } else {
-            do7Var.g(obj);
-        }
+    public lk0(Signature signature) {
+        this.a = signature;
+        this.b = null;
+        this.c = null;
+        this.d = null;
     }
 
-    public final int c() {
-        hk0 hk0Var = this.d;
-        if (hk0Var != null) {
-            return t0e.a(hk0Var, this.e);
-        }
-        return 0;
+    public lk0(Cipher cipher) {
+        this.a = null;
+        this.b = cipher;
+        this.c = null;
+        this.d = null;
     }
 
-    public final void d(int i) {
-        do7 do7Var = this.x;
-        if (do7Var == null) {
-            do7Var = new do7();
-            this.x = do7Var;
-        }
-        f(do7Var, Integer.valueOf(i));
+    public lk0(Mac mac) {
+        this.a = null;
+        this.b = null;
+        this.c = mac;
+        this.d = null;
     }
 
-    public final void e(boolean z) {
-        do7 do7Var = this.t;
-        if (do7Var == null) {
-            do7Var = new do7();
-            this.t = do7Var;
-        }
-        f(do7Var, Boolean.valueOf(z));
+    public lk0(IdentityCredential identityCredential) {
+        this.a = null;
+        this.b = null;
+        this.c = null;
+        this.d = identityCredential;
     }
 }

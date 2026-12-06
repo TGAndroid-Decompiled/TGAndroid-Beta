@@ -1,24 +1,37 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.widget.TextView;
-import org.telegram.ui.LaunchActivity;
-public final class ur extends p21 {
-    public ur(LaunchActivity launchActivity, n66 n66Var) {
-        super(launchActivity, null);
-        zr zrVar = new zr(getContext());
-        TextView textView = new TextView(getContext());
-        addView(zrVar, j0f.i(30.0f, 30.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
-        textView.setGravity(8388611);
-        textView.setPadding(0, pl.M(8.0f), 0, pl.M(8.0f));
-        jwb.X(textView, lvb.yj, null);
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(Typeface.SANS_SERIF);
-        addView(textView, j0f.i(-1.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
-        zrVar.setImageDrawable(launchActivity.getDrawable(n66Var.b));
-        zrVar.setOuterPadding(pl.M(8.0f));
-        zrVar.setBackgroundOuterPadding(pl.M(24.0f));
-        zrVar.setForeground(n66Var.c);
-        io9.q(null, null, 2131754223, new Object[]{ag6.M0(n66Var.d, null)}, textView);
+import android.content.Context;
+import android.util.AttributeSet;
+import android.view.View;
+import java.lang.reflect.Constructor;
+public final class ur {
+    public static final Class[] b = {Context.class, AttributeSet.class};
+    public static final int[] c = {16843375};
+    public static final int[] d = {16844160};
+    public static final int[] e = {16844156};
+    public static final int[] f = {16844148};
+    public static final String[] g = {"android.widget.", "android.view.", "android.webkit."};
+    public static final kta h = new kta(0);
+    public final Object[] a = new Object[2];
+
+    public final View a(Context context, String str, String str2) {
+        String concat;
+        kta ktaVar = h;
+        Constructor constructor = (Constructor) ktaVar.get(str);
+        if (constructor == null) {
+            if (str2 != null) {
+                try {
+                    concat = str2.concat(str);
+                } catch (Exception unused) {
+                    return null;
+                }
+            } else {
+                concat = str;
+            }
+            constructor = Class.forName(concat, false, context.getClassLoader()).asSubclass(View.class).getConstructor(b);
+            ktaVar.put(str, constructor);
+        }
+        constructor.setAccessible(true);
+        return (View) constructor.newInstance(this.a);
     }
 }

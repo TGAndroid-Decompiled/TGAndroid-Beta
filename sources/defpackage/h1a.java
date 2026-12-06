@@ -1,15 +1,20 @@
 package defpackage;
+public interface h1a {
+    hy4 a();
 
-import android.os.Build;
-import androidx.core.widget.NestedScrollView;
-public final class h1a {
-    public final g1a a;
+    void b(Object obj, Object obj2);
 
-    public h1a(NestedScrollView nestedScrollView) {
-        if (Build.VERSION.SDK_INT >= 35) {
-            this.a = new f1a(nestedScrollView);
-        } else {
-            this.a = new lif((byte) 25);
-        }
-    }
+    void c(Object obj);
+
+    boolean d(Object obj);
+
+    boolean e(hy4 hy4Var, hy4 hy4Var2);
+
+    int f(hy4 hy4Var);
+
+    void g(Object obj, bu9 bu9Var);
+
+    int h(hy4 hy4Var);
+
+    void i(Object obj, fg0 fg0Var, aa4 aa4Var);
 }

@@ -1,38 +1,33 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Context;
-public enum n66 {
-    DEFAULT("DefaultIcon", 2131231496, 2131558426, 2131754222, false),
-    VINTAGE("VintageIcon", 2131231491, 2131558419, 2131754218, false),
-    AQUA("AquaIcon", 2131231485, 2131558426, 2131754224, false),
-    PREMIUM("PremiumIcon", 2131231482, 2131558407, 2131754220, true),
-    TURBO("TurboIcon", 2131231488, 2131558414, 2131754219, true),
-    NOX("NoxIcon", 2131558402, 2131558426, 2131754221, true);
-    
-    public final String a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final boolean e;
-    public ComponentName f;
+import android.window.OnBackInvokedCallback;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.LaunchActivity;
+public final class n66 implements OnBackInvokedCallback {
+    public final LaunchActivity a;
 
-    n66(String str, int i, int i2, int i3, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = z;
+    public n66(LaunchActivity launchActivity) {
+        this.a = launchActivity;
     }
 
-    public final ComponentName a(Context context) {
-        ComponentName componentName = this.f;
-        if (componentName == null) {
-            String packageName = context.getPackageName();
-            ComponentName componentName2 = new ComponentName(packageName, "org.telegram.messenger." + this.a);
-            this.f = componentName2;
-            return componentName2;
+    public final void onBackInvoked() {
+        boolean Q1 = ul.Q1();
+        LaunchActivity launchActivity = this.a;
+        if (Q1) {
+            launchActivity.onBackPressed();
+        } else if (!launchActivity.d0(true)) {
+        } else {
+            ActionBarLayout actionBarLayout = launchActivity.p0;
+            if (actionBarLayout != null) {
+                if (!actionBarLayout.j1) {
+                    actionBarLayout.G();
+                    return;
+                }
+                actionBarLayout.j1 = false;
+                actionBarLayout.d(false);
+                return;
+            }
+            launchActivity.onBackPressed();
         }
-        return componentName;
     }
 }

@@ -1,163 +1,53 @@
 package defpackage;
 
+import android.content.Context;
 import android.os.Bundle;
-import android.os.Parcel;
-public abstract class kjd extends acd {
-    public final byte b;
+import android.util.Log;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import java.io.IOException;
+public final class kjd implements Continuation, nc6, os2, que {
+    public static final kjd b = new kjd((byte) 0);
+    public final byte a;
 
-    public kjd(byte b) {
-        super("com.google.android.gms.cast.internal.IBundleCallback", (byte) 4);
-        this.b = b;
-        switch (b) {
-            case 1:
-                super("com.google.android.gms.cast.internal.ICastDeviceControllerListener", (byte) 4);
-                return;
-            default:
-                return;
-        }
+    public kjd(byte b2) {
+        this.a = b2;
     }
-
-    public abstract void T(js jsVar, String str, String str2, boolean z);
-
-    public abstract void U(Bundle bundle);
-
-    public abstract void V(int i);
-
-    public abstract void W(int i);
-
-    public abstract void X(int i);
-
-    public abstract void Y(zhd zhdVar);
-
-    public abstract void Z(int i);
-
-    public void a0(String str, byte[] bArr) {
-        asd.H.b("IGNORING: Receive (type=binary, ns=%s) <%d bytes>", str, Integer.valueOf(bArr.length));
-    }
-
-    public abstract void c0(lid lidVar);
 
     @Override
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        boolean z = false;
-        switch (this.b) {
-            case 0:
-                if (i != 1) {
-                    return false;
+    public final void Q(Object obj) {
+        ((q45) obj).getClass();
+    }
+
+    @Override
+    public final byte[] a(int i, int i2, byte[] bArr) {
+        byte[] bArr2 = new byte[i2];
+        System.arraycopy(bArr, i, bArr2, 0, i2);
+        return bArr2;
+    }
+
+    @Override
+    public final Object d0(vn2 vn2Var) {
+        switch (this.a) {
+            case 2:
+                gl7 gl7Var = (gl7) vn2Var.b(gl7.class);
+                synchronized (brf.class) {
+                    brf.a(new Object());
                 }
-                itd.b(parcel);
-                U((Bundle) itd.a(parcel, Bundle.CREATOR));
-                return true;
+                return new Object();
             default:
-                switch (i) {
-                    case 1:
-                        int readInt = parcel.readInt();
-                        itd.b(parcel);
-                        d0(readInt);
-                        break;
-                    case 2:
-                        js jsVar = (js) itd.a(parcel, js.CREATOR);
-                        String readString = parcel.readString();
-                        String readString2 = parcel.readString();
-                        if (parcel.readInt() != 0) {
-                            z = true;
-                        }
-                        itd.b(parcel);
-                        T(jsVar, readString, readString2, z);
-                        break;
-                    case 3:
-                        int readInt2 = parcel.readInt();
-                        itd.b(parcel);
-                        V(readInt2);
-                        break;
-                    case 4:
-                        parcel.readString();
-                        parcel.readDouble();
-                        int i2 = itd.a;
-                        parcel.readInt();
-                        itd.b(parcel);
-                        g0();
-                        break;
-                    case 5:
-                        String readString3 = parcel.readString();
-                        String readString4 = parcel.readString();
-                        itd.b(parcel);
-                        i0(readString3, readString4);
-                        break;
-                    case 6:
-                        String readString5 = parcel.readString();
-                        byte[] createByteArray = parcel.createByteArray();
-                        itd.b(parcel);
-                        a0(readString5, createByteArray);
-                        break;
-                    case 7:
-                        int readInt3 = parcel.readInt();
-                        itd.b(parcel);
-                        X(readInt3);
-                        break;
-                    case 8:
-                        int readInt4 = parcel.readInt();
-                        itd.b(parcel);
-                        Z(readInt4);
-                        break;
-                    case 9:
-                        int readInt5 = parcel.readInt();
-                        itd.b(parcel);
-                        W(readInt5);
-                        break;
-                    case 10:
-                        parcel.readString();
-                        long readLong = parcel.readLong();
-                        int readInt6 = parcel.readInt();
-                        itd.b(parcel);
-                        f0(readInt6, readLong);
-                        break;
-                    case 11:
-                        parcel.readString();
-                        long readLong2 = parcel.readLong();
-                        itd.b(parcel);
-                        e0(readLong2);
-                        break;
-                    case 12:
-                        itd.b(parcel);
-                        Y((zhd) itd.a(parcel, zhd.CREATOR));
-                        break;
-                    case 13:
-                        itd.b(parcel);
-                        c0((lid) itd.a(parcel, lid.CREATOR));
-                        break;
-                    case 14:
-                        int readInt7 = parcel.readInt();
-                        itd.b(parcel);
-                        b0(readInt7);
-                        break;
-                    case 15:
-                        int readInt8 = parcel.readInt();
-                        itd.b(parcel);
-                        h0(readInt8);
-                        break;
-                    default:
-                        return false;
-                }
-                return true;
+                return new uqa((Context) vn2Var.b(Context.class));
         }
     }
 
-    public abstract void d0(int i);
-
-    public abstract void e0(long j);
-
-    public abstract void f0(int i, long j);
-
-    public void g0() {
-        asd.H.b("Deprecated callback: \"onStatusReceived\"", new Object[0]);
-    }
-
-    public abstract void i0(String str, String str2);
-
-    public void b0(int i) {
-    }
-
-    public void h0(int i) {
+    @Override
+    public final Object then(Task task) {
+        if (task.isSuccessful()) {
+            return (Bundle) task.getResult();
+        }
+        if (Log.isLoggable("Rpc", 3)) {
+            Log.d("Rpc", "Error making request: ".concat(String.valueOf(task.getException())));
+        }
+        throw new IOException("SERVICE_NOT_AVAILABLE", task.getException());
     }
 }

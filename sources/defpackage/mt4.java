@@ -1,3 +1,6 @@
 package defpackage;
-public final class mt4 extends lt4 {
+
+import java.util.ArrayList;
+public interface mt4 {
+    boolean a(ArrayList arrayList, ArrayList arrayList2);
 }

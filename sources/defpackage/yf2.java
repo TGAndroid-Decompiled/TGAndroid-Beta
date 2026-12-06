@@ -1,47 +1,31 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class yf2 implements uxb {
-    public final eg2 a;
+public final class yf2 implements iyb {
+    public final byte a;
+    public final b32 b;
+    public final hi1 c;
 
-    public yf2(eg2 eg2Var) {
-        this.a = eg2Var;
+    public yf2(b32 b32Var, hi1 hi1Var, byte b) {
+        this.a = b;
+        this.b = b32Var;
+        this.c = hi1Var;
     }
 
     @Override
-    public final void K(boolean z) {
-        TLRPC.WallPaper wallPaper;
-        eg2 eg2Var = this.a;
-        bw1 bw1Var = eg2Var.q1;
-        eg2Var.C1 = !eg2Var.C1;
-        if (eg2Var.B1 != null) {
-            eg2Var.E1 = true;
-            bw1Var.w7 = true;
-            if (eg2Var.E0()) {
-                wallPaper = null;
-            } else {
-                wallPaper = eg2Var.n1.g;
-            }
-            TLRPC.WallPaper wallPaper2 = wallPaper;
-            i14 i14Var = eg2Var.B1.a;
-            boolean z2 = i14Var.a;
-            zv1 zv1Var = eg2Var.n1;
-            if (z2) {
-                zv1Var.q(null, wallPaper2, z, Boolean.valueOf(eg2Var.C1), false);
-            } else {
-                zv1Var.q(i14Var, wallPaper2, z, Boolean.valueOf(eg2Var.C1), false);
-            }
-            bw1Var.w7 = false;
+    public final void a(TLRPC.WallPaper wallPaper) {
+        byte b = this.a;
+        hi1 hi1Var = this.c;
+        b32 b32Var = this.b;
+        switch (b) {
+            case 0:
+                b32Var.d();
+                hi1Var.a(wallPaper);
+                return;
+            default:
+                b32Var.d();
+                hi1Var.a(wallPaper);
+                return;
         }
-    }
-
-    @Override
-    public final boolean b() {
-        return this.a.C1;
-    }
-
-    @Override
-    public final boolean z() {
-        return true;
     }
 }

@@ -1,20 +1,23 @@
 package defpackage;
 
 import android.graphics.Bitmap;
-public final class r3d {
-    public final skc a;
-    public int b;
-    public Bitmap c;
+import android.graphics.drawable.BitmapDrawable;
+import java.util.List;
+public final class r3d extends BitmapDrawable {
+    public final List a;
 
-    public r3d(byte b) {
-        switch (b) {
-            case 1:
-                this.a = new Object();
-                return;
-            default:
-                this.a = new Object();
-                this.b = -1;
-                return;
+    public r3d(Bitmap bitmap, List list) {
+        super(bitmap);
+        this.a = list;
+    }
+
+    public static BitmapDrawable a(Bitmap bitmap, List list) {
+        if (bitmap == null) {
+            return null;
         }
+        if (list != null && !list.isEmpty()) {
+            return new r3d(bitmap, list);
+        }
+        return new BitmapDrawable(bitmap);
     }
 }

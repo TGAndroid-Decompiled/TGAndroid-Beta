@@ -1,30 +1,20 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.Log;
-public abstract class dif {
-    public static final l0e a;
-    public static final l0e b;
-    public static Context c;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class dif extends c4 {
+    public static final Parcelable.Creator<dif> CREATOR = new fdf((byte) 13);
+    public final PendingIntent a;
 
-    static {
-        new l0e(uze.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u007f¢fú§p\u0085xb±"), (byte) 0);
-        new l0e(uze.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014QÕÛ\u0004÷XçB\u0086<"), (byte) 1);
-        new l0e(uze.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u0010\u008ae\bsù/\u008eQí"), (byte) 2);
-        new l0e(uze.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014\u0003£²\u00ad×árÊkì"), (byte) 3);
-        a = new l0e(uze.U("0\u0082\u0004C0\u0082\u0003+ \u0003\u0002\u0001\u0002\u0002\t\u0000Âà\u0087FdJ0\u008d0"), (byte) 4);
-        b = new l0e(uze.U("0\u0082\u0004¨0\u0082\u0003\u0090 \u0003\u0002\u0001\u0002\u0002\t\u0000Õ\u0085¸l}ÓNõ0"), (byte) 5);
+    public dif(PendingIntent pendingIntent) {
+        this.a = pendingIntent;
     }
 
-    public static synchronized void a(Context context) {
-        synchronized (dif.class) {
-            if (c == null) {
-                if (context != null) {
-                    c = context.getApplicationContext();
-                }
-                return;
-            }
-            Log.w("GoogleCertificates", "GoogleCertificates has been initialized already");
-        }
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.k(parcel, 1, this.a, i);
+        u6f.s(parcel, r);
     }
 }

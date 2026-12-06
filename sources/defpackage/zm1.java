@@ -1,93 +1,26 @@
 package defpackage;
 
-import j$.util.function.Predicate$CC;
-import java.util.function.Predicate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class zm1 implements Predicate {
+import android.content.DialogInterface;
+public final class zm1 implements DialogInterface.OnShowListener {
     public final byte a;
-    public final Object b;
+    public final gw1 b;
 
-    public zm1(Object obj, byte b) {
+    public zm1(gw1 gw1Var, byte b) {
         this.a = b;
-        this.b = obj;
-    }
-
-    public final Predicate and(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$CC.$default$and(this, predicate);
-    }
-
-    public final Predicate negate() {
-        byte b = this.a;
-        return Predicate$CC.$default$negate(this);
-    }
-
-    public final Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$CC.$default$or(this, predicate);
+        this.b = gw1Var;
     }
 
     @Override
-    public final boolean test(Object obj) {
-        boolean z;
+    public final void onShow(DialogInterface dialogInterface) {
         byte b = this.a;
-        Object obj2 = this.b;
+        gw1 gw1Var = this.b;
         switch (b) {
             case 0:
-                return ((bw1) obj2).n8((TLRPC.MessageEntity) obj);
-            case 1:
-                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj2;
-                TLRPC.Peer peer = ((e97) obj).k.from_id;
-                if (inputPeer == null) {
-                    if (peer != null) {
-                        return false;
-                    }
-                } else if (peer == null) {
-                    return false;
-                } else {
-                    if ((inputPeer instanceof TLRPC.TL_inputPeerChat) && (peer instanceof TLRPC.TL_peerChat)) {
-                        if (inputPeer.chat_id != peer.chat_id) {
-                            return false;
-                        }
-                    } else if ((inputPeer instanceof TLRPC.TL_inputPeerChannel) && (peer instanceof TLRPC.TL_peerChannel)) {
-                        if (inputPeer.channel_id != peer.channel_id) {
-                            return false;
-                        }
-                    } else if (!(inputPeer instanceof TLRPC.TL_inputPeerUser) || !(peer instanceof TLRPC.TL_peerUser) || inputPeer.user_id != peer.user_id) {
-                        return false;
-                    }
-                }
-                return true;
-            case 2:
-                TLObject tLObject = (TLObject) obj2;
-                e97 e97Var = (e97) obj;
-                if (tLObject instanceof TLRPC.User) {
-                    if (e97Var.k.from_id.user_id != ((TLRPC.User) tLObject).id) {
-                        return false;
-                    }
-                } else if (!(tLObject instanceof TLRPC.Chat) || e97Var.k.from_id.user_id != ((TLRPC.Chat) tLObject).id) {
-                    return false;
-                }
-                return true;
+                gw1Var.qc(false);
+                return;
             default:
-                q15 q15Var = (q15) obj2;
-                TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
-                if (starGift instanceof TL_stars.TL_starGiftUnique) {
-                    z = q15Var.R1.disallow_unique_stargifts;
-                } else {
-                    boolean z2 = starGift.limited;
-                    TLRPC.DisallowedGiftsSettings disallowedGiftsSettings = q15Var.R1;
-                    if (z2) {
-                        if (disallowedGiftsSettings.disallow_limited_stargifts && (!starGift.can_upgrade || disallowedGiftsSettings.disallow_unique_stargifts)) {
-                            return false;
-                        }
-                        return true;
-                    }
-                    z = disallowedGiftsSettings.disallow_unlimited_stargifts;
-                }
-                return !z;
+                gw1Var.qc(false);
+                return;
         }
     }
 }

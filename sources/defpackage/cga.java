@@ -1,32 +1,19 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.HashSet;
-public final class cga {
-    public static final cga b = new cga(new HashSet());
-    public static final String c;
-    public final dt5 a;
+import android.view.View;
+public final class cga implements View.OnClickListener {
+    public final kga a;
 
-    static {
-        String str = wjc.a;
-        c = "0";
+    public cga(kga kgaVar) {
+        this.a = kgaVar;
     }
 
-    public cga(HashSet hashSet) {
-        this.a = dt5.q(hashSet);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void onClick(View view) {
+        g99 g99Var = this.a.j1;
+        if (!g99Var.b() && g99Var.getAnimatedDrawable() != null) {
+            g99Var.getAnimatedDrawable().I(40);
+            g99Var.d();
         }
-        if (!(obj instanceof cga)) {
-            return false;
-        }
-        return this.a.equals(((cga) obj).a);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a);
     }
 }

@@ -1,168 +1,176 @@
 package defpackage;
 
-import android.app.PendingIntent;
 import android.content.Context;
-import android.content.Intent;
-import android.os.CancellationSignal;
-import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
-import androidx.credentials.playservices.controllers.identityauth.HiddenActivity;
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.Executor;
-public final class j33 implements vu4 {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class j33 extends rz0 {
+    public final l06 O1;
+    public final ArrayList P1;
+    public final boolean Q1;
+    public final boolean R1;
+    public final boolean S1;
+    public boolean T1;
+    public TLRPC.Peer U1;
+    public TLRPC.InputPeer V1;
+    public final e W1;
+    public final long X1;
 
-    public j33(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.e = obj2;
-        this.c = obj3;
-        this.d = obj4;
+    public j33(e eVar, ArrayList arrayList, long j, l06 l06Var) {
+        super(eVar, false);
+        boolean z;
+        String a0;
+        boolean z2;
+        String a02;
+        TLRPC.Chat M0 = qh7.s1(this.a).M0(Long.valueOf(-j));
+        this.W1 = eVar;
+        this.X1 = j;
+        this.q1 = 0.26f;
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        this.P1 = arrayList2;
+        this.O1 = l06Var;
+        boolean W = se2.W(M0);
+        this.S1 = W;
+        this.U1 = (TLRPC.Peer) arrayList2.get(0);
+        if (arrayList2.size() > 1) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.Q1 = z;
+        this.R1 = se2.w(14, M0);
+        Context context = this.b.getContext();
+        this.b.addView(new vb((byte) 10, context, this), n0f.d(-1, 120.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        textView.setGravity(17);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setSingleLine(true);
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(ul.o());
+        if (W) {
+            a0 = fg6.a0(null, null, 2131743049, new Object[0]);
+        } else {
+            a0 = fg6.a0(null, null, 2131742918, new Object[0]);
+        }
+        textView.setText(a0);
+        qwb.X(textView, svb.Hi, null);
+        int M = ul.M(8.0f);
+        int i = svb.Di;
+        int x0 = svb.x0(null, i, false);
+        int i2 = svb.d6;
+        int o = qo2.o(svb.x0(null, i2, false), 120);
+        kg0 i0 = svb.i0(M, M, M, M, x0, o, o);
+        mwb M2 = qwb.M(i);
+        mwb g = qwb.g(i2, 120);
+        textView.setBackground(i0);
+        qwb.j(textView, i0, M2, g, null);
+        this.b.addView(textView, n0f.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 60.0f));
+        TextView textView2 = new TextView(context);
+        textView2.setGravity(17);
+        textView2.setEllipsize(truncateAt);
+        textView2.setSingleLine(true);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTypeface(ul.o());
+        if (W) {
+            z2 = false;
+            a02 = fg6.a0(null, null, 2131743056, new Object[0]);
+        } else {
+            z2 = false;
+            a02 = fg6.a0(null, null, 2131742935, new Object[0]);
+        }
+        textView2.setText(a02);
+        textView2.setLetterSpacing(0.025f);
+        qwb.X(textView2, i, null);
+        int M3 = ul.M(8.0f);
+        int o2 = qo2.o(svb.x0(null, i, z2), 120);
+        kg0 i02 = svb.i0(M3, M3, M3, M3, 0, o2, o2);
+        mwb g2 = qwb.g(i, 120);
+        textView2.setBackground(i02);
+        qwb.j(textView2, i02, null, g2, null);
+        this.b.addView(textView2, n0f.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 6.0f));
+        textView.setOnClickListener(new View.OnClickListener(this) {
+            public final j33 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                j33 j33Var = this.b;
+                switch (b) {
+                    case 0:
+                        j33Var.V1 = qh7.s1(j33Var.a).j1(k97.C1(j33Var.U1));
+                        j33Var.dismiss();
+                        return;
+                    default:
+                        j33Var.V1 = qh7.s1(j33Var.a).j1(k97.C1(j33Var.U1));
+                        j33Var.T1 = true;
+                        j33Var.dismiss();
+                        return;
+                }
+            }
+        });
+        textView2.setOnClickListener(new View.OnClickListener(this) {
+            public final j33 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                j33 j33Var = this.b;
+                switch (b) {
+                    case 0:
+                        j33Var.V1 = qh7.s1(j33Var.a).j1(k97.C1(j33Var.U1));
+                        j33Var.dismiss();
+                        return;
+                    default:
+                        j33Var.V1 = qh7.s1(j33Var.a).j1(k97.C1(j33Var.U1));
+                        j33Var.T1 = true;
+                        j33Var.dismiss();
+                        return;
+                }
+            }
+        });
+        ce9 ce9Var = this.j1;
+        int i3 = this.s0;
+        ce9Var.setPadding(i3, 0, i3, ul.M(120.0f));
+        this.j1.setOnItemClickListener(new u(this, (byte) 18));
+        F();
+        R0();
     }
 
     @Override
-    public final Object invoke(Object obj) {
-        Object obj2;
-        byte b = this.a;
-        vgc vgcVar = vgc.a;
-        Object obj3 = this.d;
-        Object obj4 = this.c;
-        Object obj5 = this.e;
-        Object obj6 = this.b;
-        switch (b) {
-            case 0:
-                CancellationSignal cancellationSignal = (CancellationSignal) obj6;
-                o33 o33Var = (o33) obj5;
-                Context context = o33Var.e;
-                Executor executor = (Executor) obj4;
-                f43 f43Var = (f43) obj3;
-                t23 t23Var = (t23) obj;
-                PendingIntent pendingIntent = t23Var.a;
-                z23 z23Var = t23Var.b;
-                if (pendingIntent == null) {
-                    if (z23Var == null) {
-                        CredentialProviderPlayServicesImpl.Companion.getClass();
-                        if (!c53.a(cancellationSignal)) {
-                            executor.execute(new h33(f43Var, (byte) 1));
-                        }
-                        return vgcVar;
-                    }
-                } else {
-                    Intent intent = new Intent(context, HiddenActivity.class);
-                    p43.a(o33Var.i, intent, "CREATE_PUBLIC_KEY_CREDENTIAL");
-                    intent.putExtra("EXTRA_FLOW_PENDING_INTENT", pendingIntent);
-                    try {
-                        context.startActivity(intent);
-                    } catch (Exception unused) {
-                        CredentialProviderPlayServicesImpl.Companion.getClass();
-                        if (!c53.a(cancellationSignal)) {
-                            Executor executor2 = o33Var.g;
-                            if (executor2 != null) {
-                                executor2.execute(new i33(o33Var, (byte) 0));
-                            } else {
-                                yv5.e("executor");
-                                throw null;
-                            }
-                        }
-                    }
-                }
-                if (z23Var != null) {
-                    a33 a = hne.a(z23Var.a, z23Var.b);
-                    if (a instanceof r33) {
-                        CredentialProviderPlayServicesImpl.Companion.getClass();
-                        if (!c53.a(cancellationSignal)) {
-                            executor.execute(new yw2(f43Var, (r33) a, (byte) 10));
-                        }
-                        return vgcVar;
-                    }
-                }
-                if (pendingIntent == null) {
-                    CredentialProviderPlayServicesImpl.Companion.getClass();
-                    if (!c53.a(cancellationSignal)) {
-                        executor.execute(new h33(f43Var, (byte) 0));
-                    }
-                }
-                return vgcVar;
-            case 1:
-                CancellationSignal cancellationSignal2 = (CancellationSignal) obj6;
-                oy4 oy4Var = (oy4) obj5;
-                Context context2 = oy4Var.e;
-                Executor executor3 = (Executor) obj4;
-                f43 f43Var2 = (f43) obj3;
-                xc8 xc8Var = (xc8) obj;
-                CredentialProviderPlayServicesImpl.Companion.getClass();
-                if (!c53.a(cancellationSignal2)) {
-                    Intent intent2 = new Intent(context2, HiddenActivity.class);
-                    p43.a(oy4Var.i, intent2, "BEGIN_SIGN_IN");
-                    intent2.putExtra("EXTRA_FLOW_PENDING_INTENT", xc8Var.a);
-                    try {
-                        context2.startActivity(intent2);
-                    } catch (Exception unused2) {
-                        CredentialProviderPlayServicesImpl.Companion.getClass();
-                        if (!c53.a(cancellationSignal2)) {
-                            executor3.execute(new h33(f43Var2, (byte) 9));
-                        }
-                    }
-                }
-                return vgcVar;
-            default:
-                String str = (String) obj5;
-                String str2 = (String) obj4;
-                oq8 oq8Var = (oq8) obj3;
-                eo7 eo7Var = (eo7) obj;
-                ((xj5) obj6).getClass();
-                oq8 oq8Var2 = xj5.c;
-                oq8 oq8Var3 = xj5.d;
-                String str3 = "";
-                if (((String) pye.a(eo7Var, oq8Var3, "")).equals(str)) {
-                    oq8 d = xj5.d(eo7Var, str);
-                    if (d != null && !d.a.equals(str2)) {
-                        xj5.f(eo7Var, str);
-                        HashSet hashSet = new HashSet((Collection) pye.a(eo7Var, oq8Var, new HashSet()));
-                        hashSet.add(str);
-                        eo7Var.d(oq8Var, hashSet);
-                    }
-                    return null;
-                }
-                long longValue = ((Long) pye.a(eo7Var, oq8Var2, 0L)).longValue();
-                if (longValue + 1 == 30) {
-                    long longValue2 = ((Long) pye.a(eo7Var, oq8Var2, 0L)).longValue();
-                    Set hashSet2 = new HashSet();
-                    String str4 = null;
-                    for (Map.Entry entry : eo7Var.a().entrySet()) {
-                        if (entry.getValue() instanceof Set) {
-                            Set<String> set = (Set) entry.getValue();
-                            for (String str5 : set) {
-                                if (str4 == null || str4.compareTo(str5) > 0) {
-                                    str3 = ((oq8) entry.getKey()).a;
-                                    str4 = str5;
-                                    hashSet2 = set;
-                                }
-                            }
-                        }
-                    }
-                    obj2 = null;
-                    HashSet hashSet3 = new HashSet(hashSet2);
-                    hashSet3.remove(str4);
-                    str3.getClass();
-                    eo7Var.d(new oq8(str3), hashSet3);
-                    longValue = longValue2 - 1;
-                    eo7Var.d(oq8Var2, Long.valueOf(longValue));
-                } else {
-                    obj2 = null;
-                }
-                HashSet hashSet4 = new HashSet((Collection) pye.a(eo7Var, oq8Var, new HashSet()));
-                hashSet4.add(str);
-                eo7Var.d(oq8Var, hashSet4);
-                eo7Var.d(oq8Var2, Long.valueOf(longValue + 1));
-                eo7Var.d(oq8Var3, str);
-                return obj2;
+    public final be9 B0(ce9 ce9Var) {
+        return new i33(this);
+    }
+
+    @Override
+    public final void E() {
+        super.E();
+        TLRPC.InputPeer inputPeer = this.V1;
+        if (inputPeer != null) {
+            boolean z = true;
+            if (this.P1.size() <= 1) {
+                z = false;
+            }
+            this.O1.a(inputPeer, z, this.T1, false);
         }
+    }
+
+    @Override
+    public final CharSequence E0() {
+        if (this.S1) {
+            return fg6.M0(2131744502, null);
+        }
+        return fg6.M0(2131744499, null);
     }
 }

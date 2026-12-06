@@ -1,39 +1,81 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.ViewGroup;
-public final class j22 {
-    public final byte a;
-    public final k22 b;
+import android.content.Intent;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class j22 implements x42 {
+    public final b32 a;
 
-    public j22(k22 k22Var, byte b) {
-        this.a = b;
-        this.b = k22Var;
+    public j22(b32 b32Var) {
+        this.a = b32Var;
     }
 
-    public final void a(Canvas canvas, RectF rectF) {
-        byte b = this.a;
-        k22 k22Var = this.b;
-        switch (b) {
-            case 0:
-                k22Var.g(canvas, rectF);
-                return;
-            case 1:
-                td9 td9Var = (td9) k22Var.y;
-                int width = td9Var.getWidth();
-                int height = td9Var.getHeight();
-                if ((td9Var.getParent() instanceof ViewGroup) && ((ViewGroup) td9Var.getParent()).getClipChildren()) {
-                    canvas.clipRect(0, 0, width, height);
-                }
-                if (td9Var.getClipToPadding()) {
-                    canvas.clipRect(td9Var.getPaddingLeft(), td9Var.getPaddingTop(), width - td9Var.getPaddingRight(), height - td9Var.getPaddingBottom());
-                }
-                td9Var.e(canvas, rectF);
-                return;
-            default:
-                k22Var.f(canvas, rectF);
-                return;
+    @Override
+    public final void A() {
+        b32 b32Var = this.a;
+        x42 x42Var = b32Var.Y0;
+        if (x42Var != null) {
+            x42Var.A();
+            return;
+        }
+        e eVar = b32Var.k1;
+        if (eVar instanceof x42) {
+            ((x42) eVar).A();
+        } else if (eVar instanceof r78) {
+            r78 r78Var = (r78) eVar;
+            try {
+                Intent intent = new Intent("android.intent.action.GET_CONTENT");
+                intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
+                intent.setType("*/*");
+                r78Var.startActivityForResult(intent, 21);
+            } catch (Exception e) {
+                if4.g(e, true);
+            }
+        }
+    }
+
+    @Override
+    public final void T() {
+        this.a.J0(true);
+    }
+
+    @Override
+    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        b32 b32Var = this.a;
+        x42 x42Var = b32Var.Y0;
+        if (x42Var != null) {
+            x42Var.l(arrayList, str, arrayList2, arrayList3, z, i, j, z2, j2);
+            return;
+        }
+        e eVar = b32Var.k1;
+        if (eVar instanceof x42) {
+            ((x42) eVar).l(arrayList, str, arrayList2, arrayList3, z, i, j, z2, j2);
+        } else if (eVar instanceof r78) {
+            r78 r78Var = (r78) eVar;
+            ArrayList arrayList4 = new ArrayList();
+            int size = arrayList.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                ?? obj = new Object();
+                obj.c = (String) arrayList.get(i2);
+                arrayList4.add(obj);
+            }
+            r78Var.J1(arrayList4);
+        }
+    }
+
+    @Override
+    public final void n(ArrayList arrayList, boolean z, int i, long j) {
+        b32 b32Var = this.a;
+        x42 x42Var = b32Var.Y0;
+        if (x42Var != null) {
+            x42Var.n(arrayList, z, i, j);
+            return;
+        }
+        e eVar = b32Var.k1;
+        if (eVar instanceof gw1) {
+            ((gw1) eVar).n(arrayList, z, i, j);
+        } else if (eVar instanceof r78) {
+            ((r78) eVar).J1(arrayList);
         }
     }
 }

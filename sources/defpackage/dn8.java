@@ -1,27 +1,25 @@
 package defpackage;
-public final class dn8 extends zr4 {
-    public final mzb f;
+public final class dn8 {
+    public static final String a;
+    public static final String b;
 
-    public dn8(nzb nzbVar) {
-        super(nzbVar);
-        this.f = new mzb();
+    static {
+        String str = dkc.a;
+        a = "0";
+        b = "1";
     }
 
-    @Override
-    public final kzb f(int i, kzb kzbVar, boolean z) {
-        nzb nzbVar = this.e;
-        kzb f = nzbVar.f(i, kzbVar, z);
-        if (nzbVar.m(f.c, this.f, 0L).a()) {
-            Object obj = kzbVar.a;
-            Object obj2 = kzbVar.b;
-            int i2 = kzbVar.c;
-            long j = kzbVar.d;
-            long j2 = kzbVar.e;
-            ea eaVar = ea.c;
-            f.h(obj, obj2, i2, j, j2, true);
-            return f;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        f.f = true;
-        return f;
+        if (!(obj instanceof dn8)) {
+            return false;
+        }
+        throw null;
+    }
+
+    public final int hashCode() {
+        throw null;
     }
 }

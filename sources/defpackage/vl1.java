@@ -1,240 +1,238 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-public final class vl1 {
-    public ng0 a;
-    public float b;
-    public boolean c;
-    public float d;
-    public float e;
-    public long f;
-    public ValueAnimator g;
-    public Rect h;
-    public Rect i;
-    public Rect j;
-    public float k;
-    public float l;
-    public float m;
-    public tl1[] n;
+import android.graphics.Color;
+import android.text.TextUtils;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.json.JSONArray;
+import org.json.JSONObject;
+public class vl1 {
+    public long[] a;
+    public float[] b;
+    public String[] c;
+    public ArrayList d = new ArrayList();
+    public long e = 0;
+    public long f = Long.MAX_VALUE;
+    public float g = 0.0f;
+    public float h = 0.0f;
+    public int i;
+    public int j;
+    public long k;
 
-    public final boolean a(int i, int i2, int i3) {
-        tl1 tl1Var;
-        Rect rect = this.i;
-        Rect rect2 = this.h;
-        tl1[] tl1VarArr = this.n;
-        if (i3 == 0) {
-            if (rect2.contains(i, i2)) {
-                tl1 tl1Var2 = tl1VarArr[0];
-                if (tl1Var2 != null) {
-                    tl1VarArr[1] = tl1Var2;
-                }
-                tl1 tl1Var3 = new tl1(this, 1);
-                tl1VarArr[0] = tl1Var3;
-                tl1Var3.c = this.k;
-                tl1Var3.b = i;
-                tl1Var3.a();
-                ValueAnimator valueAnimator = this.g;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                    return true;
-                }
-            } else if (rect.contains(i, i2)) {
-                tl1 tl1Var4 = tl1VarArr[0];
-                if (tl1Var4 != null) {
-                    tl1VarArr[1] = tl1Var4;
-                }
-                tl1 tl1Var5 = new tl1(this, 2);
-                tl1VarArr[0] = tl1Var5;
-                tl1Var5.d = this.l;
-                tl1Var5.b = i;
-                tl1Var5.a();
-                ValueAnimator valueAnimator2 = this.g;
-                if (valueAnimator2 != null) {
-                    valueAnimator2.cancel();
-                    return true;
-                }
-            } else if (this.j.contains(i, i2)) {
-                tl1 tl1Var6 = new tl1(this, 4);
-                tl1VarArr[0] = tl1Var6;
-                tl1Var6.d = this.l;
-                tl1Var6.c = this.k;
-                tl1Var6.b = i;
-                tl1Var6.a();
-                ValueAnimator valueAnimator3 = this.g;
-                if (valueAnimator3 != null) {
-                    valueAnimator3.cancel();
-                    return true;
+    public vl1(JSONObject jSONObject) {
+        this.i = 0;
+        this.j = 0;
+        JSONArray jSONArray = jSONObject.getJSONArray("columns");
+        jSONArray.length();
+        for (int i = 0; i < jSONArray.length(); i++) {
+            JSONArray jSONArray2 = jSONArray.getJSONArray(i);
+            if (jSONArray2.getString(0).equals("x")) {
+                int length = jSONArray2.length() - 1;
+                this.a = new long[length];
+                int i2 = 0;
+                while (i2 < length) {
+                    int i3 = i2 + 1;
+                    this.a[i2] = jSONArray2.getLong(i3);
+                    i2 = i3;
                 }
             } else {
-                if (i2 < rect2.bottom && i2 > rect2.top) {
-                    this.c = true;
-                    this.d = i;
-                    this.e = i2;
-                    this.f = System.currentTimeMillis();
-                    ValueAnimator valueAnimator4 = this.g;
-                    if (valueAnimator4 != null) {
-                        if (valueAnimator4.isRunning()) {
-                            this.a.a(this.k, this.l, true);
-                        }
-                        this.g.cancel();
-                        return true;
+                ul1 ul1Var = new ul1();
+                this.d.add(ul1Var);
+                int length2 = jSONArray2.length() - 1;
+                ul1Var.c = jSONArray2.getString(0);
+                ul1Var.a = new long[length2];
+                int i4 = 0;
+                while (i4 < length2) {
+                    int i5 = i4 + 1;
+                    ul1Var.a[i4] = jSONArray2.getLong(i5);
+                    long j = ul1Var.a[i4];
+                    if (j > ul1Var.e) {
+                        ul1Var.e = j;
                     }
-                }
-                return false;
-            }
-            return true;
-        }
-        if (i3 == 1 && (tl1Var = tl1VarArr[0]) != null && tl1Var.a != 4) {
-            if (rect2.contains(i, i2) && tl1VarArr[0].a != 1) {
-                tl1 tl1Var7 = new tl1(this, 1);
-                tl1VarArr[1] = tl1Var7;
-                tl1Var7.c = this.k;
-                tl1Var7.b = i;
-                tl1Var7.a();
-                ValueAnimator valueAnimator5 = this.g;
-                if (valueAnimator5 != null) {
-                    valueAnimator5.cancel();
-                    return true;
-                }
-            } else if (rect.contains(i, i2) && tl1VarArr[0].a != 2) {
-                tl1 tl1Var8 = new tl1(this, 2);
-                tl1VarArr[1] = tl1Var8;
-                tl1Var8.d = this.l;
-                tl1Var8.b = i;
-                tl1Var8.a();
-                ValueAnimator valueAnimator6 = this.g;
-                if (valueAnimator6 != null) {
-                    valueAnimator6.cancel();
+                    if (j < ul1Var.f) {
+                        ul1Var.f = j;
+                    }
+                    i4 = i5;
                 }
             }
-            return true;
+            long[] jArr = this.a;
+            if (jArr.length > 1) {
+                this.k = jArr[1] - jArr[0];
+            } else {
+                this.k = 86400000L;
+            }
+            e();
         }
-        return false;
+        JSONObject optJSONObject = jSONObject.optJSONObject("colors");
+        JSONObject optJSONObject2 = jSONObject.optJSONObject("names");
+        try {
+            d(jSONObject.getString("xTickFormatter"));
+            this.i = d(jSONObject.getString("yTickFormatter"));
+            d(jSONObject.getString("xTooltipFormatter"));
+            this.j = d(jSONObject.getString("yTooltipFormatter"));
+        } catch (Exception unused) {
+        }
+        Pattern compile = Pattern.compile("(.*)(#.*)");
+        for (int i6 = 0; i6 < this.d.size(); i6++) {
+            ul1 ul1Var2 = (ul1) this.d.get(i6);
+            if (optJSONObject != null) {
+                Matcher matcher = compile.matcher(optJSONObject.getString(ul1Var2.c));
+                if (matcher.matches()) {
+                    if (!TextUtils.isEmpty(matcher.group(1))) {
+                        ul1Var2.g = x8f.d("statisticChartLine_" + matcher.group(1).toLowerCase());
+                    }
+                    int parseColor = Color.parseColor(matcher.group(2));
+                    ul1Var2.h = parseColor;
+                    ul1Var2.i = qo2.f(0.85f, -1, parseColor);
+                }
+            }
+            if (optJSONObject2 != null) {
+                ul1Var2.d = optJSONObject2.getString(ul1Var2.c);
+            }
+        }
     }
 
-    public final boolean b(int i, int i2) {
-        tl1 tl1Var;
-        boolean z;
-        if (this.c || (tl1Var = this.n[i2]) == null) {
-            return false;
+    public static int d(String str) {
+        if (!TextUtils.isEmpty(str)) {
+            if (str.contains("TON")) {
+                return 1;
+            }
+            if (str.contains("XTR")) {
+                return 2;
+            }
+            return 0;
         }
-        byte b = tl1Var.a;
-        float f = tl1Var.c;
-        float f2 = tl1Var.d;
-        int i3 = tl1Var.b;
-        if (b == 1) {
-            float f3 = f - ((i3 - i) / this.b);
-            this.k = f3;
-            if (f3 < 0.0f) {
-                this.k = 0.0f;
-                f3 = 0.0f;
+        return 0;
+    }
+
+    public final int a(float f, int i) {
+        int i2 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+        int length = this.b.length - 1;
+        if (i2 == 0) {
+            return length;
+        }
+        int i3 = length;
+        while (i <= i3) {
+            int i4 = (i3 + i) >> 1;
+            float[] fArr = this.b;
+            float f2 = fArr[i4];
+            if ((f > f2 && (i4 == length || f < fArr[i4 + 1])) || f == f2) {
+                return i4;
             }
-            float f4 = this.l;
-            float f5 = this.m;
-            if (f4 - f3 < f5) {
-                this.k = f4 - f5;
+            if (f < f2) {
+                i3 = i4 - 1;
+            } else if (f > f2) {
+                i = i4 + 1;
             }
-            z = true;
+        }
+        return i3;
+    }
+
+    public final int b(float f, int i, int i2) {
+        float[] fArr = this.b;
+        int length = fArr.length;
+        if (f <= fArr[i]) {
+            return i;
+        }
+        if (f >= fArr[i2]) {
+            return i2;
+        }
+        while (i <= i2) {
+            int i3 = (i2 + i) >> 1;
+            float[] fArr2 = this.b;
+            float f2 = fArr2[i3];
+            if ((f > f2 && (i3 == length - 1 || f < fArr2[i3 + 1])) || f == f2) {
+                return i3;
+            }
+            if (f < f2) {
+                i2 = i3 - 1;
+            } else if (f > f2) {
+                i = i3 + 1;
+            }
+        }
+        return i2;
+    }
+
+    public final int c(float f) {
+        int length;
+        int i = 0;
+        if (f == 0.0f || (length = this.b.length) < 2) {
+            return 0;
+        }
+        int i2 = length - 1;
+        while (i <= i2) {
+            int i3 = (i2 + i) >> 1;
+            float[] fArr = this.b;
+            float f2 = fArr[i3];
+            if ((f < f2 && (i3 == 0 || f > fArr[i3 - 1])) || f == f2) {
+                return i3;
+            }
+            if (f < f2) {
+                i2 = i3 - 1;
+            } else if (f > f2) {
+                i = i3 + 1;
+            }
+        }
+        return i;
+    }
+
+    public void e() {
+        SimpleDateFormat simpleDateFormat;
+        long[] jArr = this.a;
+        int length = jArr.length;
+        if (length == 0) {
+            return;
+        }
+        long j = jArr[0];
+        long j2 = jArr[length - 1];
+        float[] fArr = new float[length];
+        this.b = fArr;
+        if (length == 1) {
+            fArr[0] = 1.0f;
         } else {
-            z = false;
-        }
-        if (b == 2) {
-            float f6 = f2 - ((i3 - i) / this.b);
-            this.l = f6;
-            if (f6 > 1.0f) {
-                this.l = 1.0f;
-                f6 = 1.0f;
+            for (int i = 0; i < length; i++) {
+                this.b[i] = ((float) (this.a[i] - j)) / ((float) (j2 - j));
             }
-            float f7 = this.k;
-            float f8 = this.m;
-            if (f6 - f7 < f8) {
-                this.l = f7 + f8;
-            }
-            z = true;
         }
-        if (b == 4) {
-            float f9 = (i3 - i) / this.b;
-            float f10 = f - f9;
-            this.k = f10;
-            float f11 = f2 - f9;
-            this.l = f11;
-            if (f10 < 0.0f) {
-                this.k = 0.0f;
-                f11 = f2 - f;
-                this.l = f11;
+        for (int i2 = 0; i2 < this.d.size(); i2++) {
+            if (((ul1) this.d.get(i2)).e > this.e) {
+                this.e = ((ul1) this.d.get(i2)).e;
             }
-            if (f11 > 1.0f) {
-                this.l = 1.0f;
-                this.k = 1.0f - (f2 - f);
+            if (((ul1) this.d.get(i2)).f < this.f) {
+                this.f = ((ul1) this.d.get(i2)).f;
             }
-            z = true;
+            ((ul1) this.d.get(i2)).b = new et4(((ul1) this.d.get(i2)).a);
         }
-        if (z) {
-            this.a.A(true, false, false);
+        long j3 = this.k;
+        this.c = new String[((int) ((j2 - j) / j3)) + 10];
+        if (j3 == 1) {
+            simpleDateFormat = null;
+        } else if (j3 < 86400000) {
+            simpleDateFormat = new SimpleDateFormat("HH:mm");
+        } else {
+            simpleDateFormat = new SimpleDateFormat("MMM d");
         }
-        return true;
-    }
-
-    public final boolean c(int i, MotionEvent motionEvent) {
-        ValueAnimator valueAnimator;
-        ValueAnimator valueAnimator2;
-        float f;
-        float f2;
-        tl1[] tl1VarArr = this.n;
-        if (i == 0) {
-            if (this.c) {
-                this.c = false;
-                float x = this.d - motionEvent.getX();
-                float y = this.e - motionEvent.getY();
-                if (motionEvent.getAction() == 1 && System.currentTimeMillis() - this.f < 300) {
-                    if (Math.sqrt((y * y) + (x * x)) < pl.M(10.0f)) {
-                        float f3 = (this.d - ng0.l1) / this.b;
-                        float f4 = this.l;
-                        float f5 = this.k;
-                        float f6 = f4 - f5;
-                        float f7 = f6 / 2.0f;
-                        float f8 = f3 - f7;
-                        float f9 = f3 + f7;
-                        if (f8 < 0.0f) {
-                            f = f6;
-                            f2 = 0.0f;
-                        } else {
-                            if (f9 > 1.0f) {
-                                f8 = 1.0f - f6;
-                                f = 1.0f;
-                            } else {
-                                f = f9;
-                            }
-                            f2 = f8;
-                        }
-                        this.g = ValueAnimator.ofFloat(0.0f, 1.0f);
-                        this.a.a(f2, f, true);
-                        this.g.addUpdateListener(new im(this, f5, f2, f4, f, (byte) 1));
-                        this.g.setInterpolator(ng0.D1);
-                        this.g.start();
-                    }
+        int i3 = 0;
+        while (true) {
+            String[] strArr = this.c;
+            int length2 = strArr.length;
+            long j4 = this.k;
+            if (i3 < length2) {
+                if (j4 == 1) {
+                    strArr[i3] = String.format(Locale.ENGLISH, "%02d:00", Integer.valueOf(i3));
+                } else {
+                    strArr[i3] = simpleDateFormat.format(new Date((i3 * this.k) + j));
                 }
-                return true;
+                i3++;
+            } else {
+                long[] jArr2 = this.a;
+                this.g = ((float) j4) / ((float) (jArr2[jArr2.length - 1] - jArr2[0]));
+                return;
             }
-            tl1 tl1Var = tl1VarArr[0];
-            if (tl1Var != null && (valueAnimator2 = tl1Var.e) != null) {
-                valueAnimator2.cancel();
-            }
-            tl1VarArr[0] = null;
-            tl1 tl1Var2 = tl1VarArr[1];
-            if (tl1Var2 != null) {
-                tl1VarArr[0] = tl1Var2;
-                tl1VarArr[1] = null;
-            }
-            return false;
         }
-        tl1 tl1Var3 = tl1VarArr[1];
-        if (tl1Var3 != null && (valueAnimator = tl1Var3.e) != null) {
-            valueAnimator.cancel();
-        }
-        tl1VarArr[1] = null;
-        return false;
     }
 }

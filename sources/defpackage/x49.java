@@ -1,294 +1,188 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.HorizontalScrollView;
-import java.util.Iterator;
-import java.util.Stack;
-import org.telegram.ui.SecretMediaViewer;
-public final class x49 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final Object b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.ResultReceiver;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class x49 extends c4 {
+    public static final Parcelable.Creator<x49> CREATOR = new yhd((byte) 23);
+    public final a59 a;
+    public final d59 b;
+    public final byte[] c;
+    public final ArrayList d;
+    public final Double e;
+    public final ArrayList f;
+    public final h60 h;
+    public final Integer n;
+    public final v1c r;
+    public final iz s;
+    public final a60 w;
+    public final String x;
+    public final ResultReceiver y;
 
-    public x49(eoa eoaVar, fe9 fe9Var) {
-        this.a = (byte) 19;
-        this.b = eoaVar;
-    }
-
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 20:
-                cqa cqaVar = (cqa) this.b;
-                AnimatorSet animatorSet = cqaVar.h;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    cqaVar.h = null;
-                    return;
-                }
+    public x49(a59 a59Var, d59 d59Var, byte[] bArr, ArrayList arrayList, Double d, ArrayList arrayList2, h60 h60Var, Integer num, v1c v1cVar, String str, a60 a60Var, String str2, ResultReceiver resultReceiver) {
+        this.y = resultReceiver;
+        if (str2 != null) {
+            try {
+                x49 b = b(new JSONObject(str2));
+                this.a = b.a;
+                this.b = b.b;
+                this.c = b.c;
+                this.d = b.d;
+                this.e = b.e;
+                this.f = b.f;
+                this.h = b.h;
+                this.n = b.n;
+                this.r = b.r;
+                this.s = b.s;
+                this.w = b.w;
+                this.x = str2;
                 return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
+            } catch (JSONException e) {
+                throw new IllegalArgumentException(e);
+            }
         }
+        r4f.h(a59Var);
+        this.a = a59Var;
+        r4f.h(d59Var);
+        this.b = d59Var;
+        r4f.h(bArr);
+        this.c = bArr;
+        r4f.h(arrayList);
+        this.d = arrayList;
+        this.e = d;
+        this.f = arrayList2;
+        this.h = h60Var;
+        this.n = num;
+        this.r = v1cVar;
+        if (str != null) {
+            try {
+                this.s = iz.a(str);
+            } catch (hz e2) {
+                throw new IllegalArgumentException(e2);
+            }
+        } else {
+            this.s = null;
+        }
+        this.w = a60Var;
+        this.x = null;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        boolean z;
-        byte b = this.a;
-        int i = 0;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((z49) obj).b();
-                return;
-            case 1:
-                ((ga9) obj).h.setVisibility(8);
-                return;
-            case 2:
-                ((Runnable) obj).run();
-                return;
-            case 3:
-                ((gb9) obj).y.c();
-                return;
-            case 4:
-                td9 td9Var = (td9) obj;
-                View view = td9Var.b1;
-                if (view != null) {
-                    view.setVisibility(8);
-                }
-                if (td9Var.f1()) {
-                    td9Var.invalidate();
-                    return;
-                }
-                return;
-            case 5:
-                super.onAnimationEnd(animator);
-                ((sq9) obj).w = null;
-                return;
-            case 6:
-                fv9 fv9Var = (fv9) obj;
-                if (fv9Var.getParent() instanceof ViewGroup) {
-                    ((ViewGroup) fv9Var.getParent()).removeView(fv9Var);
-                    return;
-                }
-                return;
-            case 7:
-                o1a o1aVar = (o1a) obj;
-                if (o1aVar.s != null) {
-                    o1aVar.j();
-                    o1aVar.s.invalidate();
-                    o1aVar.e.invalidate();
-                    o1aVar.invalidate();
-                    o1aVar.s = null;
-                    return;
-                }
-                return;
-            case 8:
-                ((t1a) obj).d = false;
-                return;
-            case 9:
-                ((g4a) obj).P0.setVisibility(8);
-                return;
-            case 10:
-                ((t4a) obj).d.Z.k0 = 1.0f;
-                return;
-            case 11:
-                SecretMediaViewer secretMediaViewer = ((t4a) obj).d;
-                secretMediaViewer.Z.setVisibility(4);
-                secretMediaViewer.Z.k0 = 1.0f;
-                return;
-            case 12:
-                g8a g8aVar = ((w6a) obj).e;
-                g8aVar.T0.H = 0.0f;
-                g8aVar.T0 = null;
-                g8aVar.i0.invalidate();
-                return;
-            case 13:
-                um5.a();
-                g8a g8aVar2 = (g8a) obj;
-                d7a d7aVar = g8aVar2.i0;
-                d7a d7aVar2 = g8aVar2.i0;
-                d7aVar.setLayerType(0, null);
-                x6a x6aVar = g8aVar2.g0;
-                x6aVar.setLayerType(0, null);
-                g8aVar2.f0.setLayerType(0, null);
-                g8aVar2.c0.setLayerType(0, null);
-                h82 h82Var = g8aVar2.o0;
-                if (h82Var != null) {
-                    h82Var.setLayerType(0, null);
-                }
-                View view2 = g8aVar2.n0;
-                if (view2 != null) {
-                    view2.setLayerType(0, null);
-                }
-                x6aVar.a();
-                g8aVar2.e0.m(false);
-                rt7.e().k(102, 512);
-                g8aVar2.Y1.e();
-                pl.e3(new it7(rt7.e(), (byte) 3));
-                g8aVar2.f();
-                g8aVar2.E(1.0f);
-                for (int i2 = 0; i2 < d7aVar2.getChildCount(); i2++) {
-                    View childAt = d7aVar2.getChildAt(i2);
-                    childAt.setScaleX(1.0f);
-                    childAt.setScaleY(1.0f);
-                }
-                while (true) {
-                    int childCount = g8aVar2.e0.b.getChildCount();
-                    b14 b14Var = g8aVar2.e0;
-                    if (i < childCount) {
-                        View childAt2 = b14Var.b.getChildAt(i);
-                        childAt2.setScaleX(1.0f);
-                        childAt2.setScaleY(1.0f);
-                        i++;
-                    } else {
-                        b14Var.b.invalidate();
-                        g8aVar2.l0.invalidate();
-                        d7aVar2.invalidate();
-                        return;
-                    }
-                }
-            case 14:
-                ((z9a) obj).N = null;
-                return;
-            case 15:
-                jaa jaaVar = (jaa) obj;
-                jaaVar.x = null;
-                jaaVar.r = 1.0f;
-                jaaVar.invalidate();
-                return;
-            case 16:
-                wea weaVar = (wea) obj;
-                if (animator == weaVar.h) {
-                    weaVar.h = null;
-                    return;
-                }
-                return;
-            case 17:
-                ((tka) obj).f = null;
-                return;
-            case 18:
-                yx8 yx8Var = (yx8) obj;
-                if (yx8Var.getParent() != null) {
-                    ((ViewGroup) yx8Var.getParent()).removeView(yx8Var);
-                    return;
-                }
-                return;
-            case 19:
-                eoa eoaVar = (eoa) obj;
-                vn4 vn4Var = eoaVar.c;
-                vn4Var.setAlpha(1.0f);
-                fe9.w0(vn4Var);
-                eoaVar.a.removeView(vn4Var);
-                return;
-            case 20:
-                cqa cqaVar = (cqa) obj;
-                AnimatorSet animatorSet = cqaVar.h;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    cqaVar.h = null;
-                    return;
-                }
-                return;
-            case 21:
-                fqa fqaVar = (fqa) obj;
-                fqaVar.n.P0 = true;
-                fqaVar.invalidate();
-                return;
-            case 22:
-                ysa ysaVar = (ysa) obj;
-                if (ysaVar.f == animator) {
-                    ysaVar.f = null;
-                    return;
-                }
-                return;
-            case 23:
-                swa swaVar = (swa) obj;
-                Stack stack = swaVar.c;
-                Iterator it = swaVar.h.iterator();
-                while (it.hasNext()) {
-                    owa owaVar = (owa) it.next();
-                    if (stack.size() < swaVar.d) {
-                        stack.push(owaVar);
-                    }
-                    it.remove();
-                }
-                Runnable runnable = swaVar.q;
-                if (runnable != null) {
-                    runnable.run();
-                    swaVar.q = null;
-                }
-                swaVar.r = null;
-                swaVar.invalidateSelf();
-                return;
-            case 24:
-                w0b w0bVar = (w0b) obj;
-                w0bVar.F = 1.0f;
-                w0bVar.G = -1;
-                v0b v0bVar = w0bVar.I;
-                if (v0bVar != null && (z = v0bVar.l) && z) {
-                    v0bVar.l = false;
-                    v0bVar.b();
-                }
-                w0bVar.H = null;
-                return;
-            case 25:
-                gi2 gi2Var = ((g6b) obj).c;
-                gi2Var.setScaleX(1.0f);
-                gi2Var.setScaleY(1.0f);
-                return;
-            case 26:
-                ((c9b) obj).b0.setVisibility(8);
-                return;
-            case 27:
-                aab aabVar = (aab) obj;
-                aab.F1(aabVar, ((Float) aabVar.x3.getAnimatedValue()).floatValue());
-                aabVar.x3 = null;
-                return;
-            case 28:
-                zbb zbbVar = (zbb) obj;
-                zbbVar.s1.setVisibility(8);
-                zbbVar.v1.setImageDrawable(null);
-                return;
-            default:
-                int i3 = 0;
-                while (true) {
-                    l75[] l75VarArr = (l75[]) obj;
-                    if (i3 < l75VarArr.length) {
-                        l75 l75Var = l75VarArr[i3];
-                        if (l75Var != null) {
-                            l75Var.c = false;
+    public static defpackage.x49 b(org.json.JSONObject r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.x49.b(org.json.JSONObject):x49");
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof x49) {
+            x49 x49Var = (x49) obj;
+            ArrayList arrayList = x49Var.f;
+            ArrayList arrayList2 = x49Var.d;
+            if (o3f.a(this.a, x49Var.a) && o3f.a(this.b, x49Var.b) && Arrays.equals(this.c, x49Var.c) && o3f.a(this.e, x49Var.e)) {
+                ArrayList arrayList3 = this.d;
+                if (arrayList3.containsAll(arrayList2) && arrayList2.containsAll(arrayList3)) {
+                    ArrayList arrayList4 = this.f;
+                    if (arrayList4 == null) {
+                        if (arrayList != null) {
+                            return false;
                         }
-                        i3++;
-                    } else {
-                        return;
+                    } else if (arrayList == null || !arrayList4.containsAll(arrayList) || !arrayList.containsAll(arrayList4)) {
+                        return false;
                     }
+                    if (o3f.a(this.h, x49Var.h) && o3f.a(this.n, x49Var.n) && o3f.a(this.r, x49Var.r) && o3f.a(this.s, x49Var.s) && o3f.a(this.w, x49Var.w) && o3f.a(this.x, x49Var.x)) {
+                        return true;
+                    }
+                    return false;
                 }
+                return false;
+            }
+            return false;
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, Integer.valueOf(Arrays.hashCode(this.c)), this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, this.x});
+    }
+
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        String valueOf2 = String.valueOf(this.b);
+        String b = e1e.b(this.c);
+        String valueOf3 = String.valueOf(this.d);
+        String valueOf4 = String.valueOf(this.f);
+        String valueOf5 = String.valueOf(this.h);
+        String valueOf6 = String.valueOf(this.r);
+        String valueOf7 = String.valueOf(this.s);
+        String valueOf8 = String.valueOf(this.w);
+        StringBuilder l = pvb.l("PublicKeyCredentialCreationOptions{\n rp=", valueOf, ", \n user=", valueOf2, ", \n challenge=");
+        ez6.u(l, b, ", \n parameters=", valueOf3, ", \n timeoutSeconds=");
+        l.append(this.e);
+        l.append(", \n excludeList=");
+        l.append(valueOf4);
+        l.append(", \n authenticatorSelection=");
+        l.append(valueOf5);
+        l.append(", \n requestId=");
+        l.append(this.n);
+        l.append(", \n tokenBinding=");
+        l.append(valueOf6);
+        l.append(", \n attestationConveyancePreference=");
+        l.append(valueOf7);
+        l.append(", \n authenticationExtensions=");
+        l.append(valueOf8);
+        l.append("}");
+        return l.toString();
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 8:
-                t1a t1aVar = (t1a) this.b;
-                t1aVar.d = true;
-                if (t1aVar.getParent() instanceof HorizontalScrollView) {
-                    ((HorizontalScrollView) t1aVar.getParent()).requestDisallowInterceptTouchEvent(false);
-                    return;
-                }
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
+    public final void writeToParcel(Parcel parcel, int i) {
+        String str;
+        int r = u6f.r(parcel, 20293);
+        u6f.k(parcel, 2, this.a, i);
+        u6f.k(parcel, 3, this.b, i);
+        u6f.c(parcel, 4, this.c);
+        u6f.p(parcel, 5, this.d);
+        Double d = this.e;
+        if (d != null) {
+            u6f.q(parcel, 6, 8);
+            parcel.writeDouble(d.doubleValue());
         }
+        u6f.p(parcel, 7, this.f);
+        u6f.k(parcel, 8, this.h, i);
+        u6f.i(parcel, 9, this.n);
+        u6f.k(parcel, 10, this.r, i);
+        iz izVar = this.s;
+        if (izVar == null) {
+            str = null;
+        } else {
+            str = izVar.a;
+        }
+        u6f.l(parcel, 11, str);
+        u6f.k(parcel, 12, this.w, i);
+        u6f.l(parcel, 13, this.x);
+        u6f.k(parcel, 14, this.y, i);
+        u6f.s(parcel, r);
     }
 
-    public x49(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public x49(String str) {
+        try {
+            x49 b = b(new JSONObject(str));
+            this.a = b.a;
+            this.b = b.b;
+            this.c = b.c;
+            this.d = b.d;
+            this.e = b.e;
+            this.f = b.f;
+            this.h = b.h;
+            this.n = b.n;
+            this.r = b.r;
+            this.s = b.s;
+            this.w = b.w;
+            this.x = str;
+        } catch (JSONException e) {
+            throw new IllegalArgumentException(e);
+        }
     }
 }

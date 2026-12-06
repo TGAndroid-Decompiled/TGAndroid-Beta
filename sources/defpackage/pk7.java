@@ -1,3 +1,8 @@
 package defpackage;
-public final class pk7 extends ipb {
+public interface pk7 {
+    or4 a();
+
+    void b(zx6 zx6Var);
+
+    byte[] c();
 }

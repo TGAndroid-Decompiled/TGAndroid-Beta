@@ -1,6 +1,8 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
 public interface byb {
-    void a(TLRPC.WallPaper wallPaper);
+    boolean b();
+
+    boolean h();
+
+    void j(boolean z);
 }

@@ -1,12 +1,7 @@
 package defpackage;
-public final class n9f {
-    public final j4f a;
-    public final haf b;
-    public final r3f c;
 
-    public n9f(c0e c0eVar) {
-        this.a = (j4f) c0eVar.b;
-        this.b = (haf) c0eVar.c;
-        this.c = (r3f) c0eVar.d;
-    }
+import android.os.Binder;
+import android.os.IInterface;
+public abstract class n9f extends Binder implements uue, IInterface {
+    public static final int a = 0;
 }

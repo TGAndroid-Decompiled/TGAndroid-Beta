@@ -1,56 +1,36 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
-public final class rk1 extends a6a {
-    public final y11 g;
-    public final AtomicReferenceArray h;
+import android.view.View;
+public final class rk1 extends z51 {
+    public final byte k;
+    public final Object l;
 
-    public rk1(long j, rk1 rk1Var, y11 y11Var, int i) {
-        super(j, rk1Var, i);
-        this.g = y11Var;
-        this.h = new AtomicReferenceArray(a21.b << 1);
+    public rk1(hz8 hz8Var) {
+        super((View) null);
+        this.k = (byte) 2;
+        this.l = hz8Var;
     }
 
     @Override
-    public final int g() {
-        return a21.b;
-    }
-
-    @Override
-    public final void h(int r5, defpackage.jz2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rk1.h(int, jz2):void");
-    }
-
-    public final boolean k(int i, Object obj, Object obj2) {
-        AtomicReferenceArray atomicReferenceArray;
-        int i2 = (i << 1) + 1;
-        do {
-            atomicReferenceArray = this.h;
-            if (atomicReferenceArray.compareAndSet(i2, obj, obj2)) {
-                return true;
-            }
-        } while (atomicReferenceArray.get(i2) == obj);
-        return false;
-    }
-
-    public final Object l(int i) {
-        return this.h.get((i << 1) + 1);
-    }
-
-    public final void m(int i, boolean z) {
-        if (z) {
-            y11 y11Var = this.g;
-            y11Var.getClass();
-            y11Var.F((this.d * a21.b) + i);
+    public final void b() {
+        byte b = this.k;
+        Object obj = this.l;
+        switch (b) {
+            case 0:
+                ((qd2) obj).q2();
+                return;
+            case 1:
+                ((qd2) obj).q2();
+                return;
+            default:
+                ((hz8) obj).invalidateSelf();
+                return;
         }
-        i();
     }
 
-    public final void n(int i, Object obj) {
-        this.h.set(i << 1, obj);
-    }
-
-    public final void o(int i, ct8 ct8Var) {
-        this.h.set((i << 1) + 1, ct8Var);
+    public rk1(qd2 qd2Var, qd2 qd2Var2, byte b) {
+        super(qd2Var);
+        this.k = b;
+        this.l = qd2Var2;
     }
 }

@@ -1,19 +1,56 @@
 package defpackage;
-public final class xuf extends ekd {
-    public final transient Object[] e;
 
-    public xuf(Object[] objArr) {
-        super((byte) 5);
-        this.e = objArr;
+import java.util.HashSet;
+import java.util.Iterator;
+public final class xuf {
+    public final se1 a;
+
+    public xuf(se1 se1Var) {
+        this.a = se1Var;
     }
 
-    @Override
-    public final java.lang.Object get(java.lang.Object r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xuf.get(java.lang.Object):java.lang.Object");
+    public final void a() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((xuf) it.next()).a();
+        }
     }
 
-    @Override
-    public final int size() {
-        return 1;
+    public final void b(int i) {
+        se1 se1Var = this.a;
+        se1.g(se1Var, i);
+        se1Var.d(i);
+        Iterator it = new HashSet(se1Var.d).iterator();
+        while (it.hasNext()) {
+            ((xuf) it.next()).b(i);
+        }
+    }
+
+    public final void c() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((xuf) it.next()).c();
+        }
+    }
+
+    public final void d() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((xuf) it.next()).d();
+        }
+    }
+
+    public final void e() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((xuf) it.next()).e();
+        }
+    }
+
+    public final void f() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((xuf) it.next()).f();
+        }
     }
 }

@@ -1,85 +1,35 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.graphics.Paint;
+import android.app.Activity;
+import android.graphics.Rect;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class zd8 extends ly0 {
-    public static final int E1 = 0;
-    public a42 A1;
-    public final ArrayList B1;
-    public final ArrayList C1;
-    public final TLRPC.TL_userContact_old2 D1;
-    public final ap3 h1;
-    public final sd8 i1;
-    public final LinearLayout j1;
-    public final td8 k1;
-    public final View l1;
-    public final View m1;
-    public final TextView n1;
-    public final e o1;
-    public boolean p1;
-    public final Paint q1;
-    public int r1;
-    public AnimatorSet s1;
-    public AnimatorSet t1;
-    public final int u1;
-    public final int v1;
-    public final int w1;
-    public final int x1;
-    public final int y1;
-    public final boolean z1;
+import androidx.core.widget.NestedScrollView;
+import org.telegram.ui.ActionBar.a;
+public final class zd8 extends NestedScrollView {
+    public View W;
+    public final ge8 a0;
 
-    public zd8(org.telegram.ui.ActionBar.e r19, defpackage.fx2 r20, org.telegram.tgnet.TLRPC.User r21, android.net.Uri r22, java.io.File r23, java.lang.String r24, java.lang.String r25, java.lang.String r26, final defpackage.hvb r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zd8.<init>(org.telegram.ui.ActionBar.e, fx2, org.telegram.tgnet.TLRPC$User, android.net.Uri, java.io.File, java.lang.String, java.lang.String, java.lang.String, hvb):void");
+    public zd8(ge8 ge8Var, Activity activity) {
+        super(activity);
+        this.a0 = ge8Var;
     }
 
     @Override
-    public final void l0() {
-        super.l0();
-        try {
-            y0();
-        } catch (Exception e) {
-            ef4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void onStart() {
-        super.onStart();
-        u31.a((FrameLayout) this.b, new oz((byte) 11));
-    }
-
-    @Override
-    public final void onStop() {
-        super.onStop();
-        u31.h((FrameLayout) this.b);
-    }
-
-    public final void y0() {
-        TextView textView = this.n1;
-        if (textView != null) {
-            int v0 = lvb.v0(lvb.Ji, this.H0);
-            if (!textView.isEnabled()) {
-                v0 &= Integer.MAX_VALUE;
+    public final int c(Rect rect) {
+        if (this.W != null && this.a0.j1.getTop() == getPaddingTop()) {
+            int c = super.c(rect);
+            int currentActionBarHeight = a.getCurrentActionBarHeight() - (((this.W.getTop() - getScrollY()) + rect.top) + c);
+            if (currentActionBarHeight > 0) {
+                return er8.D(10.0f, currentActionBarHeight, c);
             }
-            if (textView.getCurrentTextColor() != v0) {
-                textView.setTextColor(v0);
-            }
+            return c;
         }
+        return 0;
     }
 
     @Override
-    public final boolean z() {
-        return false;
-    }
-
-    public final void z0(boolean r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zd8.z0(boolean):void");
+    public final void requestChildFocus(View view, View view2) {
+        this.W = view2;
+        super.requestChildFocus(view, view2);
     }
 }

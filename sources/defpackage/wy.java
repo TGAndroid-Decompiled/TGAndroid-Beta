@@ -1,51 +1,78 @@
 package defpackage;
-public final class wy {
-    public static final wy j = new wy(0, 0, 0, 0, 0, 0, 0, 0, false);
-    public final boolean a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
 
-    public wy(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, boolean z) {
-        this.a = z;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = i5;
-        this.g = i6;
-        this.h = i7;
-        this.i = i8;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+public final class wy extends AnimatorListenerAdapter {
+    public final byte a;
+    public final b32 b;
+
+    public wy(b32 b32Var, byte b) {
+        this.a = b;
+        this.b = b32Var;
     }
 
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("SheetInsets{");
-        sb.append(this.b);
-        sb.append(",");
-        sb.append(this.c);
-        sb.append(",");
-        sb.append(this.d);
-        sb.append(",");
-        sb.append(this.e);
-        sb.append(" nav=");
-        sb.append(this.f);
-        sb.append(" ime=");
-        sb.append(this.g);
-        sb.append(" corners=");
-        sb.append(this.h);
-        sb.append(",");
-        sb.append(this.i);
-        if (this.a) {
-            str = "";
-        } else {
-            str = " none";
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        b32 b32Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = b32Var.y;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    b32Var.y = null;
+                    b32Var.E = (byte) 0;
+                    return;
+                }
+                return;
+            case 1:
+            default:
+                super.onAnimationCancel(animator);
+                return;
+            case 2:
+                AnimatorSet animatorSet2 = b32Var.y;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    b32Var.y = null;
+                    b32Var.E = (byte) 0;
+                    return;
+                }
+                return;
         }
-        return a10.k(sb, str, "}");
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        jxa jxaVar;
+        byte b = this.a;
+        b32 b32Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = b32Var.y;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    b32Var.y = null;
+                    b32Var.E = (byte) 0;
+                    ul.e3(new c1(this, (byte) 28));
+                }
+                yt7.e().k(102, 512);
+                return;
+            case 1:
+                if (b32Var.A3 == animator) {
+                    b32Var.A3 = null;
+                    return;
+                }
+                return;
+            default:
+                AnimatorSet animatorSet2 = b32Var.y;
+                if (animatorSet2 != null && animatorSet2.equals(animator) && (jxaVar = b32Var.R3) != null && !jxaVar.f) {
+                    to1 to1Var = b32Var.T3;
+                    b32Var.T3 = null;
+                    if (to1Var != null) {
+                        to1Var.run();
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
     }
 }

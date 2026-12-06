@@ -1,35 +1,45 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-public final class qf6 implements Runnable {
-    public final byte a;
-    public final ag6 b;
-    public final String c;
-    public final q36 d;
+import android.content.Context;
+import android.os.Bundle;
+public final class qf6 implements fja {
+    public final Bundle a;
 
-    public qf6(ag6 ag6Var, String str, q36 q36Var, byte b) {
-        this.a = b;
-        this.b = ag6Var;
-        this.c = str;
-        this.d = q36Var;
+    public qf6(Context context) {
+        context.getClass();
+        Bundle bundle = context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData;
+        this.a = bundle == null ? Bundle.EMPTY : bundle;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        q36 q36Var = this.d;
-        String str = this.c;
-        ag6 ag6Var = this.b;
-        switch (b) {
-            case 0:
-                pl.e3(new qf6(ag6Var, str, q36Var, (byte) 1));
-                return;
-            default:
-                SharedPreferences.Editor edit = kh7.e1().edit();
-                edit.putBoolean("langpack_patched" + str, true).apply();
-                q36Var.run();
-                ag6Var.Q = false;
-                return;
+    public final Object a(bz2 bz2Var) {
+        return chc.a;
+    }
+
+    @Override
+    public final Boolean b() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_enabled")) {
+            return Boolean.valueOf(bundle.getBoolean("firebase_sessions_enabled"));
         }
+        return null;
+    }
+
+    @Override
+    public final ju3 c() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_sessions_restart_timeout")) {
+            return new ju3(gse.c(bundle.getInt("firebase_sessions_sessions_restart_timeout"), nu3.SECONDS));
+        }
+        return null;
+    }
+
+    @Override
+    public final Double d() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_sampling_rate")) {
+            return Double.valueOf(bundle.getDouble("firebase_sessions_sampling_rate"));
+        }
+        return null;
     }
 }

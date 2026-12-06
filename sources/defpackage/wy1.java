@@ -1,16 +1,51 @@
 package defpackage;
 
+import android.util.Property;
 import android.view.View;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class wy1 implements View.OnKeyListener {
-    public final ChatActivityEnterView a;
+public final class wy1 extends Property {
+    public final byte a;
 
-    public wy1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    public wy1(Class cls, String str, byte b) {
+        super(cls, str);
+        this.a = b;
     }
 
     @Override
-    public final boolean onKey(android.view.View r5, int r6, android.view.KeyEvent r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wy1.onKey(android.view.View, int, android.view.KeyEvent):boolean");
+    public final Object get(Object obj) {
+        switch (this.a) {
+            case 0:
+                return Integer.valueOf(Math.round(((View) obj).getTranslationY()));
+            case 1:
+                return Float.valueOf(((qd2) obj).yd);
+            case 2:
+                return Float.valueOf(((ck8) obj).a);
+            case 3:
+                return Float.valueOf(((ib9) obj).w);
+            default:
+                return Float.valueOf(((nyb) obj).h);
+        }
+    }
+
+    @Override
+    public final void set(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                ((View) obj).setTranslationY(((Integer) obj2).intValue());
+                return;
+            case 1:
+                ((qd2) obj).setAnimationOffsetX(((Float) obj2).floatValue());
+                return;
+            case 2:
+                ((ck8) obj).b(((Float) obj2).floatValue());
+                return;
+            case 3:
+                ((ib9) obj).setTransitionProgress(((Float) obj2).floatValue());
+                return;
+            default:
+                nyb nybVar = (nyb) obj;
+                nybVar.h = ((Float) obj2).floatValue();
+                nybVar.invalidate();
+                return;
+        }
     }
 }

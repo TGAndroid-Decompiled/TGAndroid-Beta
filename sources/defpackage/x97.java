@@ -1,32 +1,30 @@
 package defpackage;
+public final class x97 implements Runnable {
+    public final byte a;
+    public final ga7 b;
 
-import android.view.View;
-public final class x97 implements hd9 {
-    public final aa7 a;
-
-    public x97(aa7 aa7Var) {
-        this.a = aa7Var;
+    public x97(ga7 ga7Var, byte b) {
+        this.a = b;
+        this.b = ga7Var;
     }
 
     @Override
-    public final void c(int i, View view) {
-        aa7 aa7Var = this.a;
-        if (aa7Var.a == 1 && aa7Var.r.f.size() > 1) {
-            int f1 = ((e97) aa7Var.r.f.get(i)).f1();
-            boolean z = aa7Var.r.g.get(f1, false);
-            boolean z2 = !z;
-            if (aa7Var.r.g.size() != 1 || !z) {
-                g97 g97Var = aa7Var.r;
+    public final void run() {
+        byte b = this.a;
+        ga7 ga7Var = this.b;
+        switch (b) {
+            case 0:
+                boolean z = ga7Var.d0.d.r;
+                xu xuVar = ga7Var.f;
                 if (z) {
-                    g97Var.g.delete(f1);
-                } else {
-                    g97Var.g.put(f1, z2);
+                    xuVar.B0(-xuVar.computeVerticalScrollOffset(), 250, uc2.V);
+                    return;
                 }
-                if (view instanceof ld2) {
-                    ((ld2) view).o3(z2, z2, true);
-                }
-                aa7Var.l(true);
-            }
+                xuVar.B0(xuVar.computeVerticalScrollRange() - (xuVar.computeVerticalScrollExtent() + xuVar.computeVerticalScrollOffset()), 250, uc2.V);
+                return;
+            default:
+                ga7Var.g(true, false);
+                return;
         }
     }
 }

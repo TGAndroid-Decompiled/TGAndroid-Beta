@@ -1,11 +1,26 @@
 package defpackage;
 
-import org.telegram.ui.Dictation.DictationAsr;
+import java.io.UnsupportedEncodingException;
 public abstract class dbf {
-    public static boolean a() {
-        if (kh7.e1().getBoolean("asr_live_text", true) && DictationAsr.N()) {
-            return true;
+    public static byte[] a(String str) {
+        if (str != null) {
+            try {
+                return str.getBytes("UTF-8");
+            } catch (UnsupportedEncodingException e) {
+                throw new Error(e);
+            }
         }
-        return false;
+        return null;
+    }
+
+    public static int b(String str) {
+        if (str != null) {
+            try {
+                return str.getBytes("UTF-8").length;
+            } catch (UnsupportedEncodingException unused) {
+                throw new RuntimeException();
+            }
+        }
+        return 0;
     }
 }

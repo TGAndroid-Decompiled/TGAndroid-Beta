@@ -1,21 +1,32 @@
 package defpackage;
-public final class qjc implements Runnable {
-    public final byte a;
-    public final rjc b;
-    public final String c;
-    public final boolean d;
-    public final boolean e;
 
-    public qjc(rjc rjcVar, String str, boolean z, boolean z2, byte b) {
-        this.a = b;
-        this.b = rjcVar;
-        this.c = str;
-        this.d = z;
-        this.e = z2;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class qjc extends c4 {
+    public static final Parcelable.Creator<qjc> CREATOR = new pmd((byte) 20);
+    public final boolean a;
+
+    public qjc(boolean z) {
+        this.a = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof qjc) || this.a != ((qjc) obj).a) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qjc.run():void");
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        u6f.s(parcel, r);
     }
 }

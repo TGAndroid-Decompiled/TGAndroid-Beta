@@ -1,65 +1,43 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class j20 extends FrameLayout {
+import org.telegram.tgnet.TLRPC;
+public final class j20 implements Runnable {
     public final byte a;
-    public final g30 b;
+    public final l30 b;
+    public final TLRPC.TL_error c;
 
-    public j20(g30 g30Var, Activity activity, byte b) {
-        super(activity);
+    public j20(l30 l30Var, TLRPC.TL_error tL_error, byte b) {
         this.a = b;
-        this.b = g30Var;
+        this.b = l30Var;
+        this.c = tL_error;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        TextView textView;
+    public final void run() {
+        FrameLayout frameLayout;
+        nvb nvbVar;
         byte b = this.a;
-        g30 g30Var = this.b;
+        TLRPC.TL_error tL_error = this.c;
+        l30 l30Var = this.b;
         switch (b) {
             case 0:
-                View[] viewArr = g30Var.c2;
-                int D = xq8.D(248.0f, i3 - i, 4);
-                for (int i5 = 0; i5 < 5; i5++) {
-                    int M = (D * i5) + pl.M((i5 * 48) + 4);
-                    int M2 = pl.M(9.0f);
-                    View view = viewArr[i5];
-                    view.layout(M, M2, view.getMeasuredWidth() + M, viewArr[i5].getMeasuredHeight() + M2);
-                }
-                return;
+                frameLayout = (FrameLayout) l30Var.b;
+                nvbVar = l30Var.H0;
+                break;
             case 1:
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
+                frameLayout = (FrameLayout) l30Var.b;
+                nvbVar = l30Var.H0;
+                break;
             case 2:
-                super.onLayout(z, i, i2, i3, i4);
-                s7 s7Var = g30Var.K1;
-                if (s7Var != null && (textView = g30Var.P1) != null) {
-                    int left = (textView.getLeft() - pl.M(4.0f)) - s7Var.getMeasuredWidth();
-                    s7Var.layout(left, s7Var.getTop(), s7Var.getMeasuredWidth() + left, s7Var.getBottom());
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 1:
-                g30 g30Var = this.b;
-                if (g30Var.X1.getTag() != null) {
-                    g30Var.L0(false, true);
-                }
-                return true;
-            case 2:
-                return true;
+                frameLayout = (FrameLayout) l30Var.b;
+                nvbVar = l30Var.H0;
+                break;
             default:
-                return super.onTouchEvent(motionEvent);
+                frameLayout = (FrameLayout) l30Var.b;
+                nvbVar = l30Var.H0;
+                break;
         }
+        er8.u(frameLayout, nvbVar, tL_error, false);
     }
 }

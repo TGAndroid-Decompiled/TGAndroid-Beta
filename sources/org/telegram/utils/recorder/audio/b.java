@@ -8,9 +8,9 @@ public final class b implements Runnable {
     public final Object c;
     public final Object d;
 
-    public b(f40 f40Var, d40 d40Var, long j) {
-        this.c = f40Var;
-        this.d = d40Var;
+    public b(k40 k40Var, i40 i40Var, long j) {
+        this.c = k40Var;
+        this.d = i40Var;
         this.b = j;
     }
 
@@ -26,7 +26,7 @@ public final class b implements Runnable {
             case 0:
                 d dVar = (d) obj2;
                 Exception exc = (Exception) obj;
-                o30 o30Var = dVar.f;
+                t30 t30Var = dVar.f;
                 File file = dVar.a;
                 ByteBuffer byteBuffer = dVar.s;
                 if (!dVar.w) {
@@ -106,23 +106,23 @@ public final class b implements Runnable {
                         j = 0;
                     }
                     if (dVar.z > 0) {
-                        o30Var.b("RNNoise summary: frames=" + dVar.z + ", averageMs=" + ((dVar.A / dVar.z) / 1000000.0d) + ", maxMs=" + (dVar.B / 1000000.0d));
+                        t30Var.b("RNNoise summary: frames=" + dVar.z + ", averageMs=" + ((dVar.A / dVar.z) / 1000000.0d) + ", maxMs=" + (dVar.B / 1000000.0d));
                     }
                     long j2 = this.b;
-                    StringBuilder o = xq8.o(j2, "capture stopped: samples=", ", durationMs=");
+                    StringBuilder o = er8.o(j2, "capture stopped: samples=", ", durationMs=");
                     o.append((1000 * j2) / 48000);
                     o.append(", bytes=");
                     o.append(j);
                     o.append(", maxQueuedChunks=");
                     o.append(dVar.y);
-                    o30Var.b(o.toString());
-                    k30 k30Var = dVar.g;
-                    f40 f40Var = (f40) k30Var.c;
+                    t30Var.b(o.toString());
+                    p30 p30Var = dVar.g;
+                    k40 k40Var = (k40) p30Var.c;
                     if (exc3 == null) {
-                        f40Var.a((d40) k30Var.b, j);
-                        f40Var.i.post(new u30(k30Var, k30Var.a, j2, (byte) 1));
+                        k40Var.a((i40) p30Var.b, j);
+                        k40Var.i.post(new z30(p30Var, p30Var.a, j2, (byte) 1));
                     } else {
-                        f40Var.i.post(new kg2(k30Var, k30Var.a, exc3, (byte) 11));
+                        k40Var.i.post(new pg2(p30Var, p30Var.a, exc3, (byte) 11));
                     }
                     dVar.j.quitSafely();
                     dVar.l.clear();
@@ -130,14 +130,14 @@ public final class b implements Runnable {
                 }
                 return;
             default:
-                f40 f40Var2 = (f40) obj2;
-                d40 d40Var = (d40) obj;
+                k40 k40Var2 = (k40) obj2;
+                i40 i40Var = (i40) obj;
                 try {
-                    bArr = AudioRecorderNative.e(d40Var.b.getAbsolutePath());
+                    bArr = AudioRecorderNative.e(i40Var.b.getAbsolutePath());
                 } catch (Throwable th5) {
-                    f40Var2.h.a("final waveform extraction failed", th5);
+                    k40Var2.h.a("final waveform extraction failed", th5);
                 }
-                f40Var2.i.post(new ke7(f40Var2, d40Var, this.b, bArr, (byte) 2));
+                k40Var2.i.post(new ye7(k40Var2, i40Var, this.b, bArr, (byte) 2));
                 return;
         }
     }

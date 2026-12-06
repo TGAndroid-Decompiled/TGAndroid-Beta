@@ -1,24 +1,9 @@
 package defpackage;
-public final class gv1 implements zg7 {
-    public final er1 a;
-    public final bw1 b;
-    public final lv1 c;
 
-    public gv1(lv1 lv1Var, er1 er1Var, bw1 bw1Var) {
-        this.c = lv1Var;
-        this.a = er1Var;
-        this.b = bw1Var;
-    }
-
+import org.telegram.tgnet.TLRPC;
+public final class gv1 extends k97 {
     @Override
-    public final void a() {
-        this.a.c(false);
-        this.c.a.presentFragment(this.b);
-    }
-
-    @Override
-    public final void l(boolean z) {
-        this.a.c(false);
-        this.c.a.presentFragment(this.b);
+    public final boolean s(TLRPC.Chat chat, boolean z) {
+        return false;
     }
 }

@@ -1,7 +1,7 @@
 package defpackage;
-public final class ni extends pw7 {
+public final class ni extends ww7 {
     @Override
     public final CharSequence d(int i) {
-        return ag6.G(i, "Hours", new Object[0]);
+        return fg6.G(i, "Hours", new Object[0]);
     }
 }

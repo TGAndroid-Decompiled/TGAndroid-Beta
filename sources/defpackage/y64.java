@@ -1,26 +1,39 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayDeque;
-import java.util.HashMap;
-import java.util.concurrent.Executor;
-public final class y64 implements plb, v49 {
-    public final HashMap a = new HashMap();
-    public ArrayDeque b = new ArrayDeque();
-    public final Executor c;
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.app.DialogFragment;
+import android.content.DialogInterface;
+import android.os.Bundle;
+public class y64 extends DialogFragment {
+    public AlertDialog a;
+    public DialogInterface.OnCancelListener b;
+    public AlertDialog c;
 
-    public y64(Executor executor) {
-        this.c = executor;
+    @Override
+    public final void onCancel(DialogInterface dialogInterface) {
+        DialogInterface.OnCancelListener onCancelListener = this.b;
+        if (onCancelListener != null) {
+            onCancelListener.onCancel(dialogInterface);
+        }
     }
 
-    public final void a(ol4 ol4Var) {
-        Executor executor = this.c;
-        synchronized (this) {
-            executor.getClass();
-            if (!this.a.containsKey(q83.class)) {
-                this.a.put(q83.class, new ConcurrentHashMap());
+    @Override
+    public final Dialog onCreateDialog(Bundle bundle) {
+        AlertDialog alertDialog = this.a;
+        if (alertDialog == null) {
+            setShowsDialog(false);
+            AlertDialog alertDialog2 = this.c;
+            if (alertDialog2 == null) {
+                Activity activity = getActivity();
+                r4f.h(activity);
+                AlertDialog create = new AlertDialog.Builder(activity).create();
+                this.c = create;
+                return create;
             }
-            ((ConcurrentHashMap) this.a.get(q83.class)).put(ol4Var, executor);
+            return alertDialog2;
         }
+        return alertDialog;
     }
 }

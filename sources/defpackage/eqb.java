@@ -1,35 +1,26 @@
 package defpackage;
+public final class eqb extends iqb {
+    public int d;
 
-import android.view.ViewGroup;
-public final class eqb extends ViewGroup.MarginLayoutParams {
-    public gqb a;
-    public gqb b;
-
-    public eqb() {
-        super(-2, -2);
-        gqb gqbVar = gqb.e;
-        this.a = gqbVar;
-        this.b = gqbVar;
-        setMargins(Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE);
-        this.a = gqbVar;
-        this.b = gqbVar;
+    @Override
+    public final int a(rqb rqbVar, kqb kqbVar, dqb dqbVar, int i, boolean z) {
+        return Math.max(0, this.a - dqbVar.a(kqbVar, i));
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || eqb.class != obj.getClass()) {
-            return false;
-        }
-        eqb eqbVar = (eqb) obj;
-        if (this.b.equals(eqbVar.b) && this.a.equals(eqbVar.a)) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void b(int i, int i2) {
+        super.b(i, i2);
+        this.d = Math.max(this.d, i + i2);
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
+    @Override
+    public final void c() {
+        super.c();
+        this.d = Integer.MIN_VALUE;
+    }
+
+    @Override
+    public final int d(boolean z) {
+        return Math.max(super.d(z), this.d);
     }
 }

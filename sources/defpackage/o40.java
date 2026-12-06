@@ -1,51 +1,37 @@
 package defpackage;
+public final class o40 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final Object e;
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
-public final class o40 extends d4 {
-    public int f;
-    public byte h;
-    public long n;
-
-    @Override
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        writableByteChannel.write(d());
-        ByteBuffer allocate = ByteBuffer.allocate(28);
-        allocate.position(6);
-        nye.d(1, allocate);
-        nye.d(0, allocate);
-        nye.d(0, allocate);
-        allocate.putInt(0);
-        nye.d(this.f, allocate);
-        nye.d(this.h, allocate);
-        nye.d(0, allocate);
-        nye.d(0, allocate);
-        boolean equals = this.e.equals("mlpa");
-        long j = this.n;
-        if (equals) {
-            allocate.putInt((int) j);
-        } else {
-            allocate.putInt((int) (j << 16));
-        }
-        writableByteChannel.write((ByteBuffer) allocate.rewind());
-        c(writableByteChannel);
+    public o40(int i, long j, long j2, String str) {
+        this.a = (byte) 2;
+        this.b = i;
+        this.e = str;
+        this.c = j;
+        this.d = j2;
     }
 
     @Override
-    public final long getSize() {
-        int i;
-        long b = b();
-        long j = 28 + b;
-        if (b + 36 >= 4294967296L) {
-            i = 16;
-        } else {
-            i = 8;
-        }
-        return j + i;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o40.run():void");
     }
 
-    @Override
-    public final String toString() {
-        return "AudioSampleEntry{bytesPerSample=0, bytesPerFrame=0, bytesPerPacket=0, samplesPerPacket=0, packetSize=0, compressionId=0, soundVersion=0, sampleRate=" + this.n + ", sampleSize=" + ((int) this.h) + ", channelCount=" + this.f + ", boxes=" + this.b + '}';
+    public o40(ug0 ug0Var, long j, long j2, int i, byte b) {
+        this.a = b;
+        this.e = ug0Var;
+        this.c = j;
+        this.d = j2;
+        this.b = i;
+    }
+
+    public o40(Object obj, int i, long j, long j2, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
     }
 }

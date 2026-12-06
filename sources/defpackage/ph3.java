@@ -1,38 +1,60 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.content.DialogInterface;
-import android.widget.ImageView;
-import org.telegram.ui.PhotoViewer;
-public final class ph3 implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final Object b;
+import org.telegram.messenger.Utilities;
+public final class ph3 {
+    public long a;
+    public long b;
+    public boolean c;
+    public boolean d;
+    public long e;
+    public int f;
+    public Integer g;
+    public int h;
+    public int i;
+    public boolean j;
+    public boolean k;
+    public float l;
+    public boolean m;
+    public int n;
+    public boolean o = false;
+    public long p;
+    public final sh3 q;
 
-    public ph3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ph3(sh3 sh3Var) {
+        this.q = sh3Var;
     }
 
-    @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                rh3 rh3Var = (rh3) obj;
-                Dialog dialog = rh3Var.w0;
-                if (dialog != null) {
-                    rh3Var.onDismiss(dialog);
+    public final boolean a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ph3.a():boolean");
+    }
+
+    public final void b() {
+        boolean z = this.o;
+        sh3 sh3Var = this.q;
+        if (!z) {
+            Integer num = this.g;
+            if (num != null && sh3Var.f3 != null) {
+                float f = this.l;
+                if (f != 1.0f) {
+                    this.l = f + 0.08f;
+                    sh3Var.invalidate();
+                    this.l = Utilities.i(this.l, 1.0f, 0.0f);
                     return;
                 }
-                return;
-            default:
-                ImageView imageView = ((PhotoViewer) obj).E3;
-                if (imageView != null) {
-                    imageView.animate().alpha(0.0f).withEndAction(new s58(this, (byte) 20)).setDuration(150L).start();
-                    return;
+            }
+            if (num == null) {
+                float f2 = this.l;
+                if (f2 != 0.0f) {
+                    this.l = f2 - 0.08f;
+                    sh3Var.invalidate();
                 }
-                return;
+            }
+            this.l = Utilities.i(this.l, 1.0f, 0.0f);
+            return;
         }
+        if (System.currentTimeMillis() - this.p > 100) {
+            this.o = false;
+        }
+        sh3Var.invalidate();
     }
 }

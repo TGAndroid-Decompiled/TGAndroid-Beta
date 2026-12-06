@@ -1,18 +1,17 @@
 package defpackage;
 public final class xe6 {
     public final byte a;
-    public final long b;
+    public final int b;
 
     public xe6(int i, long j) {
-        this.a = i;
-        this.b = j;
-    }
-
-    public final boolean a() {
-        byte b = this.a;
-        if (b == 0 || b == 1) {
-            return true;
+        boolean z;
+        if (j >= 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        return false;
+        u4f.f(z);
+        this.a = i;
+        this.b = (int) j;
     }
 }

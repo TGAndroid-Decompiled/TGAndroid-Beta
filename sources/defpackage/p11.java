@@ -1,47 +1,33 @@
 package defpackage;
-public final class p11 extends u11 {
-    @Override
-    public final float a() {
-        return 0.3f;
+public class p11 {
+    public Runnable a;
+    public Runnable b;
+    public Runnable c;
+
+    public final void a(boolean z) {
+        Runnable runnable = this.b;
+        if (runnable != null) {
+            runnable.run();
+        }
+        c(z);
     }
 
-    @Override
-    public final int b() {
-        return -10742;
+    public void b() {
+        c(false);
     }
 
-    @Override
-    public final float c() {
-        return 0.5f;
+    public void c(boolean z) {
+        Runnable runnable = this.c;
+        if (runnable != null) {
+            runnable.run();
+        }
     }
 
-    @Override
-    public final int d() {
-        return 2131624131;
-    }
-
-    @Override
-    public final float e() {
-        return 0.45f;
-    }
-
-    @Override
-    public final float f() {
-        return 0.4f;
-    }
-
-    @Override
-    public final float g() {
-        return 1.5f;
-    }
-
-    @Override
-    public final float j() {
-        return 0.04f;
-    }
-
-    @Override
-    public final int k() {
-        return 2131232533;
+    public void d() {
+        Runnable runnable = this.a;
+        if (runnable != null) {
+            runnable.run();
+            this.a = null;
+        }
     }
 }

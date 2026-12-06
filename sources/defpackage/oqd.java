@@ -1,54 +1,31 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import java.util.Iterator;
-public abstract class oqd extends BasePendingResult {
-    public hkd o;
-    public final boolean p;
-    public final kg9 q;
+import android.util.Log;
+public final class oqd implements Runnable {
+    public final byte a;
+    public final drd b;
 
-    public oqd(kg9 kg9Var, boolean z) {
-        super(null);
-        this.q = kg9Var;
-        this.p = z;
+    public oqd(drd drdVar, byte b) {
+        this.a = b;
+        this.b = drdVar;
     }
 
     @Override
-    public final zk9 d(Status status) {
-        return new xpd(status, (byte) 1);
-    }
-
-    public abstract void n();
-
-    public final gmd o() {
-        hkd hkdVar = this.o;
-        if (hkdVar == null) {
-            hkd hkdVar2 = new hkd(this, (byte) 1);
-            this.o = hkdVar2;
-            return hkdVar2;
-        }
-        return hkdVar;
-    }
-
-    public final void p() {
-        if (!this.p) {
-            Iterator it = this.q.h.iterator();
-            if (!it.hasNext()) {
-                Iterator it2 = this.q.i.iterator();
-                while (it2.hasNext()) {
-                    ((jg9) it2.next()).f();
-                }
-            } else {
-                throw wx6.l(it);
-            }
-        }
-        try {
-            synchronized (this.q.a) {
-                n();
-            }
-        } catch (mld unused) {
-            a(new xpd(new Status(2100, null, null, null), (byte) 1));
+    public final void run() {
+        byte b = this.a;
+        drd drdVar = this.b;
+        switch (b) {
+            case 0:
+                zi6 zi6Var = drd.i;
+                Log.i(zi6Var.a, zi6Var.d("transfer with type = %d has timed out", Integer.valueOf(drdVar.e)));
+                drdVar.b(101);
+                return;
+            default:
+                rgd rgdVar = new rgd(drdVar, (byte) 3);
+                gha ghaVar = drdVar.f;
+                r4f.h(ghaVar);
+                ghaVar.a(rgdVar);
+                return;
         }
     }
 }

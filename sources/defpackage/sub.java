@@ -1,45 +1,80 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
-import android.view.View;
-import java.util.ArrayList;
-public final class sub {
-    public final View a;
-    public final ArrayList b;
-    public final Runnable c;
-    public Runnable d;
-    public final Bitmap e;
-    public final Matrix f;
-    public float g;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+import java.util.concurrent.CountDownLatch;
+import org.webrtc.Logging;
+import org.webrtc.ThreadUtils;
+import org.webrtc.VideoFrame;
+public final class sub extends qrc implements TextureView.SurfaceTextureListener {
+    public tub M;
+    public final Object N;
+    public boolean O;
+    public boolean P;
+    public int Q;
+    public int R;
+    public int S;
 
-    public sub(View view, Runnable runnable) {
-        this.g = 1.0f;
-        this.a = view;
-        this.b = null;
-        this.c = null;
-        this.d = runnable;
-        this.e = null;
-        this.f = null;
+    public sub(String str) {
+        super(str);
+        this.N = new Object();
     }
 
-    public sub(ArrayList arrayList, no1 no1Var) {
-        this.g = 1.0f;
-        this.a = null;
-        this.b = arrayList;
-        this.c = null;
-        this.d = no1Var;
-        this.e = null;
-        this.f = null;
+    @Override
+    public final void g(float f) {
+        boolean z;
+        synchronized (this.N) {
+            if (f == 0.0f) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.O = z;
+        }
+        super.g(f);
     }
 
-    public sub(Matrix matrix, Bitmap bitmap, Runnable runnable, Runnable runnable2) {
-        this.g = 1.0f;
-        this.a = null;
-        this.b = null;
-        this.c = runnable;
-        this.d = runnable2;
-        this.f = matrix;
-        this.e = bitmap;
+    @Override
+    public final void onFrame(VideoFrame videoFrame) {
+        synchronized (this.N) {
+            if (!this.O) {
+                if (this.Q != videoFrame.getRotatedWidth() || this.R != videoFrame.getRotatedHeight() || this.S != videoFrame.getRotation()) {
+                    Logging.d("TextureEglRenderer", this.b + ": " + ("Reporting frame resolution changed to " + videoFrame.getBuffer().getWidth() + "x" + videoFrame.getBuffer().getHeight() + " with rotation " + videoFrame.getRotation()));
+                    tub tubVar = this.M;
+                    if (tubVar != null) {
+                        tubVar.onFrameResolutionChanged(videoFrame.getBuffer().getWidth(), videoFrame.getBuffer().getHeight(), videoFrame.getRotation());
+                    }
+                    this.Q = videoFrame.getRotatedWidth();
+                    this.R = videoFrame.getRotatedHeight();
+                    this.S = videoFrame.getRotation();
+                }
+            }
+        }
+        super.onFrame(videoFrame);
+    }
+
+    @Override
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        ThreadUtils.checkIsOnMainThread();
+        a(surfaceTexture, false);
+    }
+
+    @Override
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        ThreadUtils.checkIsOnMainThread();
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        f(new tp3(countDownLatch, (byte) 1), false);
+        ThreadUtils.awaitUninterruptibly(countDownLatch);
+        return true;
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        ThreadUtils.checkIsOnMainThread();
+        Logging.d("TextureEglRenderer", this.b + ": " + ("surfaceChanged: size: " + i + "x" + i2));
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

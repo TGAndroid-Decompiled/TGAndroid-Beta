@@ -1,49 +1,45 @@
 package defpackage;
-public final class om7 implements jk7 {
-    public final long a;
-    public final long b;
-    public final long c;
 
-    public om7(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class om7 extends vy5 {
+    public final long e;
+    public final ArrayList f;
+    public final ArrayList g;
+
+    public om7(int i, long j) {
+        super(i, (byte) 1);
+        this.e = j;
+        this.f = new ArrayList();
+        this.g = new ArrayList();
     }
 
     @Override
-    public final mr4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof om7)) {
-            return false;
-        }
-        om7 om7Var = (om7) obj;
-        if (this.a == om7Var.a && this.b == om7Var.b && this.c == om7Var.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int b = h1f.b(this.b);
-        return h1f.b(this.c) + ((b + ((h1f.b(this.a) + 527) * 31)) * 31);
-    }
-
     public final String toString() {
-        return "Mp4Timestamp: creation time=" + this.a + ", modification time=" + this.b + ", timescale=" + this.c;
+        return vy5.e(this.b) + " leaves: " + Arrays.toString(this.f.toArray()) + " containers: " + Arrays.toString(this.g.toArray());
     }
 
-    @Override
-    public final void b(tx6 tx6Var) {
+    public final om7 u(int i) {
+        ArrayList arrayList = this.g;
+        int size = arrayList.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            om7 om7Var = (om7) arrayList.get(i2);
+            if (om7Var.b == i) {
+                return om7Var;
+            }
+        }
+        return null;
+    }
+
+    public final pm7 v(int i) {
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            pm7 pm7Var = (pm7) arrayList.get(i2);
+            if (pm7Var.b == i) {
+                return pm7Var;
+            }
+        }
+        return null;
     }
 }

@@ -1,55 +1,41 @@
 package defpackage;
 
-import android.view.ViewGroup;
+import android.view.View;
 import java.util.ArrayList;
-public final class ji3 extends la {
-    public final boolean d;
-    public final gk3 e;
+import org.telegram.tgnet.TLRPC;
+public final class ji3 implements mkc {
+    public final byte a;
+    public final int b;
 
-    public ji3(gk3 gk3Var, boolean z) {
-        this.e = gk3Var;
-        this.d = z;
+    public ji3(int i, byte b) {
+        this.a = b;
+        this.b = i;
     }
 
     @Override
-    public final boolean D(ue9 ue9Var) {
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        ArrayList arrayList;
-        boolean z = this.d;
-        gk3 gk3Var = this.e;
-        if (z) {
-            arrayList = gk3Var.E;
-        } else {
-            arrayList = gk3Var.y;
+    public final void a(Object obj) {
+        ArrayList<TLRPC.EmojiGroup> arrayList;
+        byte b = this.a;
+        int i = this.b;
+        switch (b) {
+            case 0:
+                si3 si3Var = (si3) ((View) obj);
+                si3Var.invalidate();
+                si3Var.E.setTextColor(i);
+                return;
+            default:
+                TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups = (TLRPC.TL_messages_emojiGroups) obj;
+                if (tL_messages_emojiGroups != null && (arrayList = tL_messages_emojiGroups.groups) != null) {
+                    int size = arrayList.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        TLRPC.EmojiGroup emojiGroup = arrayList.get(i2);
+                        i2++;
+                        jm.g(i).b(emojiGroup.icon_emoji_id, null);
+                    }
+                    return;
+                }
+                return;
         }
-        return arrayList.size();
-    }
-
-    @Override
-    public final void t(ue9 ue9Var, int i) {
-        mi3 mi3Var = (mi3) ue9Var.a;
-        mi3Var.b = i;
-        boolean z = this.d;
-        gk3 gk3Var = this.e;
-        if (z) {
-            mi3Var.setDialogId(((ki3) gk3Var.E.get(i)).c);
-        } else {
-            mi3Var.setDialogId(((ki3) gk3Var.y.get(i)).c);
-        }
-    }
-
-    @Override
-    public final ue9 x(ViewGroup viewGroup, int i) {
-        mi3 mi3Var = new mi3(this.e, viewGroup.getContext());
-        boolean z = this.d;
-        mi3Var.O = z;
-        if (z) {
-            mi3Var.d(1.0f, 1.0f, 0.0f, false);
-        }
-        return new ue9(mi3Var);
     }
 }

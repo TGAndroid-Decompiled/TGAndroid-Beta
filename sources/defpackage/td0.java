@@ -1,120 +1,109 @@
 package defpackage;
-
-import java.util.List;
-public final class td0 implements ea4 {
+public class td0 implements c6a {
     public final byte a;
-    public final l48 b;
-    public final nta c;
+    public final long b;
+    public final Object c;
 
-    public td0(byte b) {
-        this.a = b;
-        switch (b) {
+    public td0(long j, long j2) {
+        e6a e6aVar;
+        this.a = (byte) 2;
+        this.b = j;
+        if (j2 == 0) {
+            e6aVar = e6a.c;
+        } else {
+            e6aVar = new e6a(0L, j2);
+        }
+        this.c = new b6a(e6aVar, e6aVar);
+    }
+
+    @Override
+    public final boolean c() {
+        switch (this.a) {
+            case 0:
             case 1:
-                this.b = new l48(4);
-                this.c = new nta(-1, -1, "image/webp");
-                return;
+                return true;
             default:
-                this.b = new l48(4);
-                this.c = new nta(-1, -1, "image/avif");
-                return;
-        }
-    }
-
-    @Override
-    public final ea4 a() {
-        byte b = this.a;
-        return this;
-    }
-
-    @Override
-    public final int b(fa4 fa4Var, u21 u21Var) {
-        byte b = this.a;
-        nta ntaVar = this.c;
-        switch (b) {
-            case 0:
-                return ntaVar.b(fa4Var, u21Var);
-            default:
-                return ntaVar.b(fa4Var, u21Var);
-        }
-    }
-
-    @Override
-    public final boolean c(fa4 fa4Var) {
-        byte b = this.a;
-        l48 l48Var = this.b;
-        switch (b) {
-            case 0:
-                bd3 bd3Var = (bd3) fa4Var;
-                bd3Var.a(4, false);
-                l48Var.K(4);
-                bd3Var.d(l48Var.a, 0, 4, false);
-                if (l48Var.C() == 1718909296) {
-                    l48Var.K(4);
-                    bd3Var.d(l48Var.a, 0, 4, false);
-                    if (l48Var.C() == 1635150182) {
-                        return true;
-                    }
-                }
-                return false;
-            default:
-                l48Var.K(4);
-                bd3 bd3Var2 = (bd3) fa4Var;
-                bd3Var2.d(l48Var.a, 0, 4, false);
-                if (l48Var.C() == 1380533830) {
-                    bd3Var2.a(4, false);
-                    l48Var.K(4);
-                    bd3Var2.d(l48Var.a, 0, 4, false);
-                    if (l48Var.C() == 1464156752) {
-                        return true;
-                    }
-                }
                 return false;
         }
     }
 
     @Override
-    public final void d(long j, long j2) {
+    public final boolean d() {
         byte b = this.a;
-        nta ntaVar = this.c;
+        return false;
+    }
+
+    @Override
+    public final b6a f(long j) {
+        long j2;
+        long j3;
+        byte b = this.a;
+        int i = 1;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                ntaVar.d(j, j2);
-                return;
+                vd0 vd0Var = (vd0) obj;
+                b6a b2 = vd0Var.i[0].b(j);
+                while (true) {
+                    oj2[] oj2VarArr = vd0Var.i;
+                    if (i < oj2VarArr.length) {
+                        b6a b3 = oj2VarArr[i].b(j);
+                        if (b3.a.b < b2.a.b) {
+                            b2 = b3;
+                        }
+                        i++;
+                    } else {
+                        return b2;
+                    }
+                }
+            case 1:
+                kn4 kn4Var = (kn4) obj;
+                kn4Var.k.getClass();
+                e27 e27Var = kn4Var.k;
+                long[] jArr = (long[]) e27Var.b;
+                long[] jArr2 = (long[]) e27Var.c;
+                int f = dkc.f(jArr, dkc.j((kn4Var.e * j) / 1000000, 0L, kn4Var.j - 1), false);
+                if (f == -1) {
+                    j3 = 0;
+                    j2 = 0;
+                } else {
+                    j2 = jArr[f];
+                    j3 = jArr2[f];
+                }
+                int i2 = kn4Var.e;
+                long j4 = (j2 * 1000000) / i2;
+                long j5 = this.b;
+                e6a e6aVar = new e6a(j4, j3 + j5);
+                if (j4 != j && f != jArr.length - 1) {
+                    int i3 = f + 1;
+                    return new b6a(e6aVar, new e6a((jArr[i3] * 1000000) / i2, j5 + jArr2[i3]));
+                }
+                return new b6a(e6aVar, e6aVar);
             default:
-                ntaVar.d(j, j2);
-                return;
+                return (b6a) obj;
         }
     }
 
     @Override
-    public final List e() {
-        byte b = this.a;
-        ps5 ps5Var = rs5.b;
-        return yf9.e;
-    }
-
-    @Override
-    public final void f(ga4 ga4Var) {
-        byte b = this.a;
-        nta ntaVar = this.c;
-        switch (b) {
+    public final long h() {
+        switch (this.a) {
             case 0:
-                ntaVar.f(ga4Var);
-                return;
+                return this.b;
+            case 1:
+                return ((kn4) this.c).b();
             default:
-                ntaVar.f(ga4Var);
-                return;
+                return this.b;
         }
     }
 
-    @Override
-    public final void release() {
-        byte b = this.a;
+    public td0(long j) {
+        this(j, 0L);
+        this.a = (byte) 2;
     }
 
-    private final void g() {
-    }
-
-    private final void h() {
+    public td0(Object obj, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
     }
 }

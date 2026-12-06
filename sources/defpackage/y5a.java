@@ -1,10 +1,10 @@
 package defpackage;
 public final class y5a {
-    public final long a;
-    public final int b;
-
-    public y5a(long j, int i) {
-        this.a = j;
-        this.b = i;
-    }
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
 }

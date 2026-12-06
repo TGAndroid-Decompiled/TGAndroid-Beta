@@ -1,44 +1,31 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class m6a implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final g8a b;
-    public final boolean c;
+import java.util.ArrayList;
+public final class m6a extends l6a {
+    public final ArrayList j;
 
-    public m6a(g8a g8aVar, boolean z, byte b) {
-        this.a = b;
-        this.b = g8aVar;
-        this.c = z;
+    public m6a(p99 p99Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, ArrayList arrayList2, long j6, long j7) {
+        super(p99Var, j, j2, j3, j4, arrayList, j5, j6, j7);
+        this.j = arrayList2;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        boolean z = this.c;
-        g8a g8aVar = this.b;
-        switch (b) {
-            case 0:
-                d7a d7aVar = g8aVar.i0;
-                t6a t6aVar = g8aVar.j0;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!z) {
-                    floatValue = 1.0f - floatValue;
-                }
-                float f = 1.0f - floatValue;
-                d7aVar.setAlpha(f);
-                d7aVar.setTranslationY(pl.M(8.0f) * floatValue);
-                t6aVar.setAlpha(floatValue);
-                t6aVar.setTranslationY(pl.M(8.0f) * f);
-                g8aVar.k0.setAlpha(t6aVar.getAlpha() * floatValue);
-                return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!z) {
-                    floatValue2 = 1.0f - floatValue2;
-                }
-                g8aVar.k0.setAlpha(g8aVar.j0.getAlpha() * floatValue2);
-                return;
-        }
+    public final q6a a() {
+        return new m6a(this.a, this.b, 0L, this.d, this.e, this.f, this.i, this.j, this.g, this.h);
+    }
+
+    @Override
+    public final long e(long j) {
+        return this.j.size();
+    }
+
+    @Override
+    public final p99 i(ui9 ui9Var, long j) {
+        return (p99) this.j.get((int) (j - this.d));
+    }
+
+    @Override
+    public final boolean j() {
+        return true;
     }
 }

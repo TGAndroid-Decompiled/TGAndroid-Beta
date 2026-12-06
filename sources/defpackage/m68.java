@@ -1,85 +1,37 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class m68 implements TextWatcher {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class m68 implements RequestDelegate {
     public final byte a;
-    public final EditTextBoldCursor b;
-    public final String c;
-    public final k78 d;
+    public final r78 b;
 
-    public m68(k78 k78Var, EditTextBoldCursor editTextBoldCursor, String str, byte b) {
+    public m68(r78 r78Var, byte b) {
         this.a = b;
-        this.d = k78Var;
-        this.b = editTextBoldCursor;
-        this.c = str;
+        this.b = r78Var;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        String str = this.c;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        k78 k78Var = this.d;
+        r78 r78Var = this.b;
         switch (b) {
             case 0:
-                k78Var.P0(editTextBoldCursor, str, editable, false);
+                r78Var.getClass();
+                ul.e3(new ci7(r78Var, tL_error, tLObject, (byte) 23));
                 return;
             case 1:
-                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
-                int i = 0;
-                while (true) {
-                    if (i < editable.length()) {
-                        char charAt = editable.charAt(i);
-                        if ((charAt < '0' || charAt > '9') && ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && charAt != ' ' && charAt != '\'' && charAt != ',' && charAt != '.' && charAt != '&' && charAt != '-' && charAt != '/'))) {
-                            z = true;
-                        } else {
-                            i++;
-                        }
-                    } else {
-                        z = false;
-                    }
-                }
-                if (z && !k78Var.v0) {
-                    editTextBoldCursor.setErrorText(ag6.M0(2131747123, null));
-                    return;
-                }
-                k78Var.u0[intValue] = z;
-                k78Var.P0(editTextBoldCursor, str, editable, false);
+                r78Var.getClass();
+                ul.e3(new b58(r78Var, tL_error, (byte) 6));
+                return;
+            case 2:
+                r78Var.getClass();
+                ul.e3(new i68(r78Var, (byte) 5));
                 return;
             default:
-                k78Var.P0(editTextBoldCursor, str, editable, false);
+                ul.e3(new b58(r78Var, tLObject, (byte) 5));
                 return;
         }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void e(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

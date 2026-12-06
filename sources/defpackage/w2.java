@@ -29,7 +29,7 @@ public class w2 implements Iterator {
                 }
                 return true;
             default:
-                if (this.b >= ((fz) obj).a) {
+                if (this.b >= ((kz) obj).a) {
                     return false;
                 }
                 return true;
@@ -47,7 +47,7 @@ public class w2 implements Iterator {
                     this.b = i + 1;
                     return ((z2) obj).get(i);
                 }
-                ea5.o();
+                ka5.n();
                 return null;
             case 1:
                 try {
@@ -59,11 +59,11 @@ public class w2 implements Iterator {
                     throw new NoSuchElementException(e.getMessage());
                 }
             default:
-                fz fzVar = (fz) obj;
-                String[] strArr = fzVar.c;
+                kz kzVar = (kz) obj;
+                String[] strArr = kzVar.c;
                 int i3 = this.b;
                 String str = strArr[i3];
-                String str2 = fzVar.b[i3];
+                String str2 = kzVar.b[i3];
                 if (str == null) {
                     str = "";
                 }
@@ -72,14 +72,14 @@ public class w2 implements Iterator {
                     obj2.a = str2.trim();
                     if (str2.length() != 0) {
                         obj2.b = str;
-                        obj2.c = fzVar;
+                        obj2.c = kzVar;
                         this.b++;
                         return obj2;
                     }
-                    zf6.i("String must not be empty");
+                    eg6.i("String must not be empty");
                     return null;
                 }
-                zf6.i("Object must not be null");
+                eg6.i("Object must not be null");
                 return null;
         }
     }
@@ -92,26 +92,26 @@ public class w2 implements Iterator {
             case 1:
                 throw new UnsupportedOperationException("Operation is not supported for read-only collection");
             default:
-                fz fzVar = (fz) this.c;
+                kz kzVar = (kz) this.c;
                 int i = this.b;
                 int i2 = i - 1;
                 this.b = i2;
-                int i3 = fzVar.a;
+                int i3 = kzVar.a;
                 if (i2 < i3) {
                     int i4 = (i3 - i2) - 1;
                     if (i4 > 0) {
-                        String[] strArr = fzVar.b;
+                        String[] strArr = kzVar.b;
                         System.arraycopy(strArr, i, strArr, i2, i4);
-                        String[] strArr2 = fzVar.c;
+                        String[] strArr2 = kzVar.c;
                         System.arraycopy(strArr2, i, strArr2, i2, i4);
                     }
-                    int i5 = fzVar.a - 1;
-                    fzVar.a = i5;
-                    fzVar.b[i5] = null;
-                    fzVar.c[i5] = null;
+                    int i5 = kzVar.a - 1;
+                    kzVar.a = i5;
+                    kzVar.b[i5] = null;
+                    kzVar.c[i5] = null;
                     return;
                 }
-                zf6.i("Must be false");
+                eg6.i("Must be false");
                 return;
         }
     }
@@ -121,9 +121,9 @@ public class w2 implements Iterator {
         this.c = z2Var;
     }
 
-    public w2(fz fzVar) {
+    public w2(kz kzVar) {
         this.a = (byte) 2;
-        this.c = fzVar;
+        this.c = kzVar;
         this.b = 0;
     }
 }

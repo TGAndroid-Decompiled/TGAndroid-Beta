@@ -1,50 +1,128 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class o0c extends cg0 {
-    public final byte i;
+import java.math.RoundingMode;
+public final class o0c {
+    public long a;
+    public long b;
+    public long c;
+    public final ThreadLocal d = new ThreadLocal();
 
-    public o0c(byte b) {
-        this.i = b;
+    public o0c(long j) {
+        g(j);
     }
 
-    public static void m(int i, ByteBuffer byteBuffer) {
-        int floatToIntBits;
-        float f = (float) (i * 4.656612875245797E-10d);
-        if (Float.isNaN(f)) {
-            floatToIntBits = 0;
-        } else {
-            floatToIntBits = Float.floatToIntBits(f);
+    public final synchronized long a(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
         }
-        byteBuffer.putInt(floatToIntBits);
+        if (!f()) {
+            long j2 = this.a;
+            if (j2 == 9223372036854775806L) {
+                Long l = (Long) this.d.get();
+                l.getClass();
+                j2 = l.longValue();
+            }
+            this.b = j2 - j;
+            notifyAll();
+        }
+        this.c = j;
+        return j + this.b;
     }
 
-    @Override
-    public final void d(java.nio.ByteBuffer r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o0c.d(java.nio.ByteBuffer):void");
+    public final synchronized long b(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            String str = dkc.a;
+            long b0 = dkc.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            long j3 = (4294967296L + b0) / 8589934592L;
+            long j4 = ((j3 - 1) * 8589934592L) + j;
+            long j5 = (j3 * 8589934592L) + j;
+            if (Math.abs(j4 - b0) < Math.abs(j5 - b0)) {
+                j = j4;
+            } else {
+                j = j5;
+            }
+        }
+        long j6 = j;
+        String str2 = dkc.a;
+        return a(dkc.b0(j6, 1000000L, 90000L, RoundingMode.DOWN));
     }
 
-    @Override
-    public final j30 h(j30 j30Var) {
-        switch (this.i) {
-            case 0:
-                int i = j30Var.c;
-                if (wjc.N(i)) {
-                    if (i != 4) {
-                        return new j30(j30Var.a, j30Var.b, 4);
-                    }
-                    return j30.e;
-                }
-                throw new m30(j30Var);
-            default:
-                int i2 = j30Var.c;
-                if (wjc.N(i2)) {
-                    if (i2 != 2) {
-                        return new j30(j30Var.a, j30Var.b, 2);
-                    }
-                    return j30.e;
-                }
-                throw new m30(j30Var);
+    public final synchronized long c(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            String str = dkc.a;
+            long b0 = dkc.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            long j3 = b0 / 8589934592L;
+            Long.signum(j3);
+            long j4 = (j3 * 8589934592L) + j;
+            long j5 = ((j3 + 1) * 8589934592L) + j;
+            if (j4 >= b0) {
+                j = j4;
+            } else {
+                j = j5;
+            }
+        }
+        long j6 = j;
+        String str2 = dkc.a;
+        return a(dkc.b0(j6, 1000000L, 90000L, RoundingMode.DOWN));
+    }
+
+    public final synchronized long d() {
+        long j;
+        j = this.a;
+        return (j == Long.MAX_VALUE || j == 9223372036854775806L) ? -9223372036854775807L : -9223372036854775807L;
+    }
+
+    public final synchronized long e() {
+        return this.b;
+    }
+
+    public final synchronized boolean f() {
+        boolean z;
+        if (this.b != -9223372036854775807L) {
+            z = true;
+        } else {
+            z = false;
+        }
+        return z;
+    }
+
+    public final synchronized void g(long j) {
+        long j2;
+        this.a = j;
+        if (j == Long.MAX_VALUE) {
+            j2 = 0;
+        } else {
+            j2 = -9223372036854775807L;
+        }
+        this.b = j2;
+        this.c = -9223372036854775807L;
+    }
+
+    public final synchronized void h(long j, boolean z) {
+        boolean z2;
+        if (this.a == 9223372036854775806L) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        u4f.p(z2);
+        if (f()) {
+            return;
+        }
+        if (z) {
+            this.d.set(Long.valueOf(j));
+        } else {
+            while (!f()) {
+                wait();
+            }
         }
     }
 }

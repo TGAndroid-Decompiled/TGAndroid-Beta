@@ -1,19 +1,39 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class rhd extends c4 {
-    public static final Parcelable.Creator<rhd> CREATOR = new kmd((byte) 13);
-    public final String a;
+import android.os.Bundle;
+public abstract class rhd {
+    public Boolean a;
+    public boolean b;
+    public final kh0 c;
+    public final int d;
+    public final Bundle e;
+    public final kh0 f;
 
-    public rhd(String str) {
-        this.a = str;
+    public rhd(kh0 kh0Var, int i, Bundle bundle) {
+        this.f = kh0Var;
+        Boolean bool = Boolean.TRUE;
+        this.c = kh0Var;
+        this.a = bool;
+        this.b = false;
+        this.d = i;
+        this.e = bundle;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.l(parcel, 2, this.a);
-        q6f.s(parcel, r);
+    public abstract boolean a();
+
+    public abstract void b(wu2 wu2Var);
+
+    public final void c() {
+        d();
+        kh0 kh0Var = this.c;
+        synchronized (kh0Var.q) {
+            kh0Var.q.remove(this);
+        }
+    }
+
+    public final void d() {
+        synchronized (this) {
+            this.a = null;
+        }
     }
 }

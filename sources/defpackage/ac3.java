@@ -1,40 +1,47 @@
 package defpackage;
 
-import android.view.View;
-public final class ac3 implements kc6, jd9, ed9 {
-    public final byte a;
-    public final Object b;
+import android.text.TextUtils;
+public final class ac3 {
+    public final String a;
+    public final or4 b;
+    public final or4 c;
+    public final byte d;
+    public final int e;
 
-    public ac3(ck ckVar, int i, pm8 pm8Var, pm8 pm8Var2) {
-        this.b = ckVar;
-        this.a = i;
+    public ac3(String str, or4 or4Var, or4 or4Var2, int i, int i2) {
+        boolean z;
+        if (i != 0 && i2 != 0) {
+            z = false;
+        } else {
+            z = true;
+        }
+        u4f.f(z);
+        u4f.f(!TextUtils.isEmpty(str));
+        this.a = str;
+        or4Var.getClass();
+        this.b = or4Var;
+        or4Var2.getClass();
+        this.c = or4Var2;
+        this.d = i;
+        this.e = i2;
     }
 
-    @Override
-    public final boolean c(int i, View view) {
-        ya9 ya9Var;
-        za9 za9Var = (za9) this.b;
-        if (this.a == 5 || (ya9Var = za9Var.h0) == null || !(view instanceof xa9)) {
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && ac3.class == obj.getClass()) {
+                ac3 ac3Var = (ac3) obj;
+                if (this.d == ac3Var.d && this.e == ac3Var.e && this.a.equals(ac3Var.a) && this.b.equals(ac3Var.b) && this.c.equals(ac3Var.c)) {
+                    return true;
+                }
+                return false;
+            }
             return false;
         }
-        ya9Var.j(za9Var, ((xa9) view).e, true, false);
         return true;
     }
 
-    @Override
-    public final void invoke(Object obj) {
-        dk dkVar = (dk) obj;
-        dkVar.getClass();
-        dkVar.y((ck) this.b, this.a);
-    }
-
-    @Override
-    public final int run() {
-        return ((bwa) this.b).a.G1(this.a);
-    }
-
-    public ac3(Object obj, int i) {
-        this.b = obj;
-        this.a = i;
+    public final int hashCode() {
+        int i = gu2.i((((527 + this.d) * 31) + this.e) * 31, 31, this.a);
+        return this.c.hashCode() + ((this.b.hashCode() + i) * 31);
     }
 }

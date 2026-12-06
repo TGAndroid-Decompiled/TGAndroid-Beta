@@ -1,199 +1,210 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
 import android.text.TextUtils;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-public final class tc8 extends FrameLayout {
-    public final kc0 a;
-    public final dg0 b;
-    public final TextView[] c;
-    public z89 d;
-    public final vc8 e;
-    public Paint f;
-    public float h;
-    public boolean n;
-    public boolean r;
-    public ValueAnimator s;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class tc8 implements View.OnClickListener {
+    public final byte a;
+    public final yc8 b;
 
-    public tc8(Context context, vc8 vc8Var) {
-        super(context);
-        this.c = new TextView[2];
-        this.e = vc8Var;
-        kc0 kc0Var = new kc0((byte) 8, context, this);
-        this.a = kc0Var;
-        kc0Var.setRoundRadius(pl.M(16.0f));
-        addView(kc0Var, j0f.d(32, 32.0f, 0, 12.0f, 2.0f, 0.0f, 0.0f));
-        setClipChildren(false);
-        dg0 dg0Var = new dg0(context, (byte) 3);
-        this.b = dg0Var;
-        dg0Var.setTextSize(14);
-        dg0Var.setTypeface(pl.o());
-        dg0Var.setMaxLines(1);
-        dg0Var.setEllipsizeByGradient(pl.M(4.0f));
-        dg0Var.setPivotX(0.0f);
-        rt7.i(dg0Var);
-        addView(dg0Var, j0f.d(-2, -2.0f, 0, 54.0f, 0.0f, 86.0f, 0.0f));
-        for (int i = 0; i < 2; i++) {
-            this.c[i] = new TextView(context);
-            this.c[i].setTextSize(1, 12.0f);
-            this.c[i].setMaxLines(1);
-            this.c[i].setSingleLine(true);
-            this.c[i].setEllipsize(TextUtils.TruncateAt.MIDDLE);
-            this.c[i].setTextColor(-1);
-            this.c[i].setPadding(pl.M(3.0f), 0, pl.M(3.0f), pl.M(1.0f));
-            addView(this.c[i], j0f.d(-2, -2.0f, 0, 51.0f, 18.0f, 83.0f, 0.0f));
-        }
-        this.b.setTextColor(-1);
-    }
-
-    public final void a(float f, Canvas canvas, RectF rectF, boolean z) {
-        boolean z2;
-        float f2;
-        boolean z3;
-        float i;
-        ldb ldbVar;
-        vc8 vc8Var = this.e;
-        if ((vc8Var != null && vc8Var.b != null) || this.h != 0.0f) {
-            if (vc8Var != null && (ldbVar = vc8Var.b) != null && !ldbVar.J) {
-                this.h = 1.0f;
-                f2 = ldbVar.h;
-                if (!this.n) {
-                    this.n = true;
-                }
-                z2 = false;
-            } else {
-                if (this.n) {
-                    this.n = false;
-                    if (this.d.f < 0.2f) {
-                        z3 = true;
-                    } else {
-                        z3 = false;
-                    }
-                    this.r = z3;
-                }
-                if (!this.r) {
-                    this.h = Utilities.i(this.h - ((1000.0f / pl.r) / 300.0f), 1.0f, 0.0f);
-                }
-                z2 = true;
-                f2 = 1.0f;
-            }
-            z89 z89Var = this.d;
-            kc0 kc0Var = this.a;
-            if (z89Var == null) {
-                z89 z89Var2 = new z89(kc0Var);
-                this.d = z89Var2;
-                z89Var2.d(null, true, false);
-            }
-            this.d.q = 0;
-            ImageReceiver imageReceiver = kc0Var.getImageReceiver();
-            float B = wx6.B(1.0f, this.h, pl.M(6.0f), pl.M(3.0f));
-            this.d.f((int) (rectF.left - B), (int) (rectF.top - B), (int) (rectF.right + B), (int) (rectF.bottom + B));
-            z89 z89Var3 = this.d;
-            if (z2) {
-                i = 1.0f;
-            } else {
-                i = Utilities.i(f2, 1.0f, 0.0f);
-            }
-            z89Var3.e(true, i);
-            if (this.r && z2 && this.d.f >= 0.9f) {
-                this.h = Utilities.i(this.h - ((1000.0f / pl.r) / 300.0f), 1.0f, 0.0f);
-            }
-            if (z) {
-                if (f != 1.0f) {
-                    Paint t = deb.t(imageReceiver, false);
-                    t.setAlpha((int) (this.h * 255.0f));
-                    z89 z89Var4 = this.d;
-                    z89Var4.r = t;
-                    z89Var4.a(canvas);
-                }
-                if (this.f == null) {
-                    Paint paint = new Paint(1);
-                    this.f = paint;
-                    paint.setColor(-1);
-                    this.f.setStrokeWidth(pl.M(2.0f));
-                    this.f.setStyle(Paint.Style.STROKE);
-                    this.f.setStrokeCap(Paint.Cap.ROUND);
-                }
-                this.f.setAlpha((int) (255.0f * f * this.h));
-                z89 z89Var5 = this.d;
-                z89Var5.r = this.f;
-                z89Var5.a(canvas);
-            }
-        }
-    }
-
-    public final void b(CharSequence charSequence, boolean z) {
-        ValueAnimator valueAnimator = this.s;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.s = null;
-        }
-        TextView[] textViewArr = this.c;
-        if (z) {
-            textViewArr[1].setOnClickListener(null);
-            textViewArr[1].setText(textViewArr[0].getText());
-            textViewArr[1].setVisibility(0);
-            textViewArr[1].setAlpha(1.0f);
-            textViewArr[1].setTranslationY(0.0f);
-            textViewArr[0].setText(charSequence);
-            textViewArr[0].setVisibility(0);
-            textViewArr[0].setAlpha(0.0f);
-            textViewArr[0].setTranslationY(-pl.M(4.0f));
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.s = ofFloat;
-            ofFloat.addUpdateListener(new pd6(this, (byte) 9));
-            this.s.addListener(new e58(this, (byte) 4));
-            this.s.setInterpolator(j63.h);
-            this.s.setDuration(340L);
-            this.s.start();
-            return;
-        }
-        textViewArr[0].setVisibility(0);
-        textViewArr[0].setAlpha(1.0f);
-        textViewArr[0].setText(charSequence);
-        textViewArr[1].setVisibility(8);
-        textViewArr[1].setAlpha(0.0f);
+    public tc8(yc8 yc8Var, byte b) {
+        this.a = b;
+        this.b = yc8Var;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (!isEnabled()) {
-            return false;
+    public final void onClick(View view) {
+        byte b = this.a;
+        yc8 yc8Var = this.b;
+        switch (b) {
+            case 0:
+                dd8 dd8Var = yc8Var.x;
+                udb udbVar = dd8Var.o1.b;
+                if (udbVar != null) {
+                    udbVar.a();
+                    dd8Var.b1();
+                }
+                yc8 yc8Var2 = dd8Var.T0;
+                if (yc8Var2 != null) {
+                    yc8Var2.a();
+                    return;
+                }
+                return;
+            case 1:
+                dd8 dd8Var2 = yc8Var.x;
+                dd8Var2.o0();
+                yc8 yc8Var3 = dd8Var2.T0;
+                if (yc8Var3 != null) {
+                    yc8Var3.a();
+                    return;
+                }
+                return;
+            case 2:
+                yc8Var.x.d3.b();
+                return;
+            case 3:
+                dd8 dd8Var3 = yc8Var.x;
+                yw6.d0(dd8Var3.c2).R1(dd8Var3.b1);
+                dd8Var3.s1.l0(dd8Var3.b1, true, false);
+                yc8 yc8Var4 = dd8Var3.T0;
+                if (yc8Var4 != null) {
+                    yc8Var4.a();
+                    return;
+                }
+                return;
+            case 4:
+                dd8 dd8Var4 = yc8Var.x;
+                dd8Var4.U0(dd8Var4.b1);
+                yc8 yc8Var5 = dd8Var4.T0;
+                if (yc8Var5 != null) {
+                    yc8Var5.a();
+                    return;
+                }
+                return;
+            case 5:
+                dd8 dd8Var5 = yc8Var.x;
+                dd8Var5.U0(dd8Var5.b1);
+                yc8 yc8Var6 = dd8Var5.T0;
+                if (yc8Var6 != null) {
+                    yc8Var6.a();
+                    return;
+                }
+                return;
+            case 6:
+                dd8 dd8Var6 = yc8Var.x;
+                dd8Var6.G0();
+                yc8 yc8Var7 = dd8Var6.T0;
+                if (yc8Var7 != null) {
+                    yc8Var7.a();
+                    return;
+                }
+                return;
+            case 7:
+                dd8 dd8Var7 = yc8Var.x;
+                ul.g(dd8Var7.o1.b());
+                dd8Var7.C0();
+                yc8 yc8Var8 = dd8Var7.T0;
+                if (yc8Var8 != null) {
+                    yc8Var8.a();
+                    return;
+                }
+                return;
+            case 8:
+                dd8 dd8Var8 = yc8Var.x;
+                dd8Var8.N0(false);
+                yc8 yc8Var9 = dd8Var8.T0;
+                if (yc8Var9 != null) {
+                    yc8Var9.a();
+                    return;
+                }
+                return;
+            case 9:
+                dd8 dd8Var9 = yc8Var.x;
+                cd8 cd8Var = dd8Var9.o1;
+                cd8Var.a.translated = false;
+                heb hebVar = qh7.s1(dd8Var9.c2).O1().k;
+                TL_stories.StoryItem storyItem = cd8Var.a;
+                hebVar.k(storyItem.dialogId, storyItem);
+                dd8Var9.Z();
+                dd8Var9.W0(false);
+                yc8 yc8Var10 = dd8Var9.T0;
+                if (yc8Var10 != null) {
+                    yc8Var10.a();
+                    return;
+                }
+                return;
+            case 10:
+                dd8 dd8Var10 = yc8Var.x;
+                cd8 cd8Var2 = dd8Var10.o1;
+                cd8Var2.a.translated = true;
+                dd8Var10.Z();
+                zc8 zc8Var = dd8Var10.q1;
+                if (zc8Var != null) {
+                    dkb dkbVar = ((ujb) zc8Var).d;
+                    dkbVar.Z0 = true;
+                    dkbVar.U();
+                }
+                heb hebVar2 = qh7.s1(dd8Var10.c2).O1().k;
+                TL_stories.StoryItem storyItem2 = cd8Var2.a;
+                hebVar2.k(storyItem2.dialogId, storyItem2);
+                long currentTimeMillis = System.currentTimeMillis();
+                pc8 pc8Var = new pc8(yc8Var, (byte) 0);
+                tcc tccVar = qh7.s1(dd8Var10.c2).l4;
+                TL_stories.StoryItem storyItem3 = cd8Var2.a;
+                bu buVar = new bu(pc8Var, currentTimeMillis, (byte) 24);
+                HashSet hashSet = tccVar.L;
+                if (storyItem3 != null) {
+                    Object obj = new Object();
+                    String C0 = jbc.C0();
+                    if (storyItem3.translatedText != null && TextUtils.equals(storyItem3.translatedLng, C0)) {
+                        buVar.run();
+                    } else if (hashSet.contains(obj)) {
+                        buVar.run();
+                    } else {
+                        hashSet.add(obj);
+                        TLRPC.TL_messages_translateText tL_messages_translateText = new TLRPC.TL_messages_translateText();
+                        tL_messages_translateText.flags |= 2;
+                        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+                        tL_textWithEntities.text = storyItem3.caption;
+                        tL_textWithEntities.entities = storyItem3.entities;
+                        tL_messages_translateText.text.add(tL_textWithEntities);
+                        tL_messages_translateText.to_lang = tcc.E(C0);
+                        tccVar.getConnectionsManager().sendRequest(tL_messages_translateText, new po0(tccVar, storyItem3, C0, obj, buVar, tL_textWithEntities, (byte) 6));
+                    }
+                }
+                dd8Var10.W0(false);
+                dd8Var10.H2 = true;
+                dd8Var10.k0.E(true);
+                yc8 yc8Var11 = dd8Var10.T0;
+                if (yc8Var11 != null) {
+                    yc8Var11.a();
+                    return;
+                }
+                return;
+            case 11:
+                dd8 dd8Var11 = yc8Var.x;
+                dd8Var11.G0();
+                yc8 yc8Var12 = dd8Var11.T0;
+                if (yc8Var12 != null) {
+                    yc8Var12.a();
+                    return;
+                }
+                return;
+            case 12:
+                dd8 dd8Var12 = yc8Var.x;
+                ul.g(dd8Var12.o1.b());
+                dd8Var12.C0();
+                yc8 yc8Var13 = dd8Var12.T0;
+                if (yc8Var13 != null) {
+                    yc8Var13.a();
+                    return;
+                }
+                return;
+            case 13:
+                dd8 dd8Var13 = yc8Var.x;
+                dd8Var13.N0(false);
+                yc8 yc8Var14 = dd8Var13.T0;
+                if (yc8Var14 != null) {
+                    yc8Var14.a();
+                    return;
+                }
+                return;
+            case 14:
+                ne6 ne6Var = ne6.N;
+                if (ne6Var != null) {
+                    ne6Var.H();
+                }
+                yc8 yc8Var15 = yc8Var.x.T0;
+                if (yc8Var15 != null) {
+                    yc8Var15.a();
+                    return;
+                }
+                return;
+            default:
+                yc8Var.x.e3.b();
+                return;
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    public void setOnSubtitleClick(View.OnClickListener onClickListener) {
-        boolean z;
-        fg0 f0;
-        TextView[] textViewArr = this.c;
-        textViewArr[0].setOnClickListener(onClickListener);
-        TextView textView = textViewArr[0];
-        if (onClickListener != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        textView.setClickable(z);
-        TextView textView2 = textViewArr[0];
-        if (onClickListener == null) {
-            f0 = null;
-        } else {
-            f0 = lvb.f0(822083583, 7, -1);
-        }
-        textView2.setBackground(f0);
-    }
-
-    public void setSubtitle(CharSequence charSequence) {
-        b(charSequence, false);
     }
 }

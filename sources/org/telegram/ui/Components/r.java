@@ -28,50 +28,50 @@ import org.telegram.messenger.MediaController;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.r;
-public final class r extends gv5 {
+public final class r extends lv5 {
     public static final int N0 = 0;
     public float A0;
     public float B0;
     public int C0;
     public int D0;
-    public final yu5 E;
+    public final dv5 E;
     public boolean E0;
-    public final xu5 F;
+    public final cv5 F;
     public boolean F0;
     public final LinearLayout G;
     public float G0;
-    public final rn4 H;
+    public final sn4 H;
     public int H0;
-    public final rn4 I;
+    public final sn4 I;
     public long I0;
     public final ImageView J;
     public boolean J0;
-    public final tn4 K;
+    public final un4 K;
     public boolean K0;
     public final int[] L;
-    public final vu5 L0;
+    public final av5 L0;
     public final Matrix M;
-    public final yi4 M0;
+    public final kt4 M0;
     public final float[] N;
     public final Paint O;
     public final int P;
-    public yv9 Q;
-    public wv9 R;
-    public xv9 S;
-    public qv9 T;
-    public srb U;
-    public emc V;
-    public av5 W;
+    public jw9 Q;
+    public hw9 R;
+    public iw9 S;
+    public bw9 T;
+    public zrb U;
+    public lmc V;
+    public fv5 W;
     public boolean a0;
     public boolean b0;
     public AnimatorSet c0;
     public ValueAnimator d0;
     public ValueAnimator e0;
-    public final cv5 f;
-    public final u89 f0;
-    public u89 g0;
+    public final hv5 f;
+    public final d99 f0;
+    public d99 g0;
     public final int h;
-    public u89 h0;
+    public d99 h0;
     public boolean i0;
     public boolean j0;
     public boolean k0;
@@ -89,18 +89,18 @@ public final class r extends gv5 {
     public boolean t0;
     public long u0;
     public int v0;
-    public final zu5 w;
+    public final ev5 w;
     public Bitmap w0;
-    public final bv9 x;
+    public final mv9 x;
     public long x0;
     public final FrameLayout y;
     public float y0;
     public float z0;
 
-    public r(Context context, cv5 cv5Var, hvb hvbVar, boolean z) {
+    public r(Context context, hv5 hv5Var, nvb nvbVar, boolean z) {
         super(context);
         float f;
-        this.h = nic.t0;
+        this.h = uic.t0;
         this.L = new int[2];
         this.M = new Matrix();
         this.N = new float[9];
@@ -108,56 +108,56 @@ public final class r extends gv5 {
         this.C0 = -1;
         this.D0 = -1;
         this.G0 = Float.NaN;
-        this.L0 = new vu5(this, (byte) 0);
-        this.M0 = new yi4(this, (byte) 11);
-        this.f = cv5Var;
-        this.n = cv5Var.getClassGuid();
-        this.r = cv5Var.y();
-        this.s = cv5Var.getFragmentView();
+        this.L0 = new av5(this, (byte) 0);
+        this.M0 = new kt4(this, (byte) 7);
+        this.f = hv5Var;
+        this.n = hv5Var.getClassGuid();
+        this.r = hv5Var.z();
+        this.s = hv5Var.getFragmentView();
         setWillNotDraw(false);
-        tn4 tn4Var = new tn4(context, null, this, null);
-        this.K = tn4Var;
-        tn4Var.o = 0.5f;
-        tn4Var.n = tn4.f(0.5f);
-        tn4Var.g();
-        addView(tn4Var.b, j0f.e(-1, -1, 119));
-        zu5 zu5Var = new zu5(this, context);
-        this.w = zu5Var;
-        bv9 bv9Var = new bv9(context);
-        this.x = bv9Var;
+        un4 un4Var = new un4(context, null, this, null);
+        this.K = un4Var;
+        un4Var.o = 0.5f;
+        un4Var.n = un4.f(0.5f);
+        un4Var.g();
+        addView(un4Var.b, n0f.e(-1, -1, 119));
+        ev5 ev5Var = new ev5(this, context);
+        this.w = ev5Var;
+        mv9 mv9Var = new mv9(context);
+        this.x = mv9Var;
         FrameLayout frameLayout = new FrameLayout(context);
         this.y = frameLayout;
-        yu5 yu5Var = new yu5((byte) 0, context, this);
-        yu5Var.setOpaque(true);
-        yu5Var.setClickable(true);
-        yu5Var.setCameraDistance(pl.M(8000.0f));
-        yu5Var.setOutlineProvider(new gj((byte) 6));
-        yu5Var.setClipToOutline(true);
-        this.E = yu5Var;
-        frameLayout.addView(yu5Var, j0f.e(-1, -1, 119));
+        dv5 dv5Var = new dv5((byte) 0, context, this);
+        dv5Var.setOpaque(true);
+        dv5Var.setClickable(true);
+        dv5Var.setCameraDistance(ul.M(8000.0f));
+        dv5Var.setOutlineProvider(new mj((byte) 6));
+        dv5Var.setClipToOutline(true);
+        this.E = dv5Var;
+        frameLayout.addView(dv5Var, n0f.e(-1, -1, 119));
         Paint paint = new Paint(1);
         paint.setColor(671088640);
-        xu5 xu5Var = new xu5(this, context, paint);
-        this.F = xu5Var;
-        xu5Var.setOutlineProvider(new gj((byte) 5));
-        xu5Var.setClipToOutline(true);
-        frameLayout.addView(xu5Var, j0f.e(-1, -1, 119));
-        bv9Var.addView(frameLayout, j0f.d(-1, -1.0f, 119, 14.0f, 14.0f, 14.0f, 14.0f));
-        zu5Var.addView(bv9Var, j0f.e(-1, -1, 119));
-        int i = pl.v;
-        addView(zu5Var, new FrameLayout.LayoutParams(i, i, 17));
-        addView(tn4Var.c, j0f.e(-1, -1, 119));
+        cv5 cv5Var = new cv5(this, context, paint);
+        this.F = cv5Var;
+        cv5Var.setOutlineProvider(new mj((byte) 5));
+        cv5Var.setClipToOutline(true);
+        frameLayout.addView(cv5Var, n0f.e(-1, -1, 119));
+        mv9Var.addView(frameLayout, n0f.d(-1, -1.0f, 119, 14.0f, 14.0f, 14.0f, 14.0f));
+        ev5Var.addView(mv9Var, n0f.e(-1, -1, 119));
+        int i = ul.v;
+        addView(ev5Var, new FrameLayout.LayoutParams(i, i, 17));
+        addView(un4Var.c, n0f.e(-1, -1, 119));
         LinearLayout linearLayout = new LinearLayout(context);
         this.G = linearLayout;
         linearLayout.setOrientation(0);
-        linearLayout.setPadding(pl.M(6.0f), pl.M(6.0f), pl.M(6.0f), pl.M(6.0f));
-        addView(linearLayout, j0f.d(-2, 56.0f, 83, 1.0f, 0.0f, 0.0f, 0.0f));
+        linearLayout.setPadding(ul.M(6.0f), ul.M(6.0f), ul.M(6.0f), ul.M(6.0f));
+        addView(linearLayout, n0f.d(-2, 56.0f, 83, 1.0f, 0.0f, 0.0f, 0.0f));
         ?? imageView = new ImageView(context);
         this.H = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
-        imageView.setContentDescription(ag6.M0(2131754747, null));
-        linearLayout.addView((View) imageView, j0f.o(44, 44));
+        imageView.setContentDescription(fg6.M0(2131754747, null));
+        linearLayout.addView((View) imageView, n0f.o(44, 44));
         imageView.setOnClickListener(new View.OnClickListener(this) {
             public final r b;
 
@@ -167,44 +167,44 @@ public final class r extends gv5 {
 
             @Override
             public final void onClick(View view) {
-                xv9 xv9Var;
-                qv9 qv9Var;
-                xv9 xv9Var2;
+                iw9 iw9Var;
+                bw9 bw9Var;
+                iw9 iw9Var2;
                 int i2;
                 byte b = r2;
                 boolean z2 = true;
                 r rVar = this.b;
                 switch (b) {
                     case 0:
-                        yv9 yv9Var = rVar.Q;
-                        if (yv9Var != null && (xv9Var = rVar.S) != null && (qv9Var = rVar.T) != null && xv9Var.a == 3 && !xv9Var.f && !rVar.q0) {
-                            rv9 rv9Var = qv9Var.a;
-                            rv9 rv9Var2 = rv9.a;
-                            if (rv9Var == rv9Var2) {
-                                rv9Var2 = rv9.b;
+                        jw9 jw9Var = rVar.Q;
+                        if (jw9Var != null && (iw9Var = rVar.S) != null && (bw9Var = rVar.T) != null && iw9Var.a == 3 && !iw9Var.f && !rVar.q0) {
+                            cw9 cw9Var = bw9Var.a;
+                            cw9 cw9Var2 = cw9.a;
+                            if (cw9Var == cw9Var2) {
+                                cw9Var2 = cw9.b;
                             }
-                            yv9Var.getClass();
-                            yv9.v();
-                            int i3 = yv9Var.b0;
+                            jw9Var.getClass();
+                            jw9.v();
+                            int i3 = jw9Var.b0;
                             if (i3 != 7 && i3 != 8 && i3 != 9 && i3 != 10) {
-                                if (yv9Var.s != rv9Var2) {
-                                    yv9Var.m.b("camera facing requested: " + yv9Var.s + " -> " + rv9Var2 + ", state=" + io9.A(yv9Var.b0));
-                                    yv9Var.s = rv9Var2;
-                                    int i4 = yv9Var.b0;
+                                if (jw9Var.s != cw9Var2) {
+                                    jw9Var.m.b("camera facing requested: " + jw9Var.s + " -> " + cw9Var2 + ", state=" + to9.A(jw9Var.b0));
+                                    jw9Var.s = cw9Var2;
+                                    int i4 = jw9Var.b0;
                                     if (i4 == 3 || i4 == 2) {
-                                        yv9Var.e();
-                                        fu9 fu9Var = yv9Var.l;
-                                        fu9Var.E = rv9Var2;
-                                        Handler handler = fu9Var.n;
-                                        if (fu9Var.U && handler != null) {
-                                            handler.post(new hi9(fu9Var, rv9Var2, (byte) 17));
+                                        jw9Var.e();
+                                        qu9 qu9Var = jw9Var.l;
+                                        qu9Var.E = cw9Var2;
+                                        Handler handler = qu9Var.n;
+                                        if (qu9Var.U && handler != null) {
+                                            handler.post(new si9(qu9Var, cw9Var2, (byte) 17));
                                         } else {
                                             z2 = false;
                                         }
-                                        yv9Var.z = z2;
+                                        jw9Var.z = z2;
                                     }
-                                    yv9Var.n();
-                                    yv9Var.o();
+                                    jw9Var.n();
+                                    jw9Var.o();
                                 }
                                 rVar.f0.I(0);
                                 rVar.f0.start();
@@ -214,21 +214,21 @@ public final class r extends gv5 {
                         }
                         return;
                     default:
-                        yv9 yv9Var2 = rVar.Q;
-                        if (yv9Var2 != null && (xv9Var2 = rVar.S) != null && rVar.T != null) {
-                            boolean z3 = !xv9Var2.g;
-                            fu9 fu9Var2 = yv9Var2.l;
-                            yv9.v();
-                            if (yv9Var2.b0 == 3 && !yv9Var2.z && (i2 = yv9Var2.c0) != 1) {
-                                yv9Var2.x = z3;
+                        jw9 jw9Var2 = rVar.Q;
+                        if (jw9Var2 != null && (iw9Var2 = rVar.S) != null && rVar.T != null) {
+                            boolean z3 = !iw9Var2.g;
+                            qu9 qu9Var2 = jw9Var2.l;
+                            jw9.v();
+                            if (jw9Var2.b0 == 3 && !jw9Var2.z && (i2 = jw9Var2.c0) != 1) {
+                                jw9Var2.x = z3;
                                 if (i2 == 3) {
-                                    yv9Var2.w(z3);
-                                    fu9Var2.T(false);
+                                    jw9Var2.w(z3);
+                                    qu9Var2.T(false);
                                 } else {
-                                    yv9Var2.w(false);
-                                    fu9Var2.T(z3);
+                                    jw9Var2.w(false);
+                                    qu9Var2.T(z3);
                                 }
-                                yv9Var2.o();
+                                jw9Var2.o();
                                 rVar.A();
                                 return;
                             }
@@ -241,7 +241,7 @@ public final class r extends gv5 {
         ?? imageView2 = new ImageView(context);
         this.I = imageView2;
         imageView2.setScaleType(scaleType);
-        linearLayout.addView((View) imageView2, j0f.o(44, 44));
+        linearLayout.addView((View) imageView2, n0f.o(44, 44));
         imageView2.setOnClickListener(new View.OnClickListener(this) {
             public final r b;
 
@@ -251,44 +251,44 @@ public final class r extends gv5 {
 
             @Override
             public final void onClick(View view) {
-                xv9 xv9Var;
-                qv9 qv9Var;
-                xv9 xv9Var2;
+                iw9 iw9Var;
+                bw9 bw9Var;
+                iw9 iw9Var2;
                 int i2;
                 byte b = r2;
                 boolean z2 = true;
                 r rVar = this.b;
                 switch (b) {
                     case 0:
-                        yv9 yv9Var = rVar.Q;
-                        if (yv9Var != null && (xv9Var = rVar.S) != null && (qv9Var = rVar.T) != null && xv9Var.a == 3 && !xv9Var.f && !rVar.q0) {
-                            rv9 rv9Var = qv9Var.a;
-                            rv9 rv9Var2 = rv9.a;
-                            if (rv9Var == rv9Var2) {
-                                rv9Var2 = rv9.b;
+                        jw9 jw9Var = rVar.Q;
+                        if (jw9Var != null && (iw9Var = rVar.S) != null && (bw9Var = rVar.T) != null && iw9Var.a == 3 && !iw9Var.f && !rVar.q0) {
+                            cw9 cw9Var = bw9Var.a;
+                            cw9 cw9Var2 = cw9.a;
+                            if (cw9Var == cw9Var2) {
+                                cw9Var2 = cw9.b;
                             }
-                            yv9Var.getClass();
-                            yv9.v();
-                            int i3 = yv9Var.b0;
+                            jw9Var.getClass();
+                            jw9.v();
+                            int i3 = jw9Var.b0;
                             if (i3 != 7 && i3 != 8 && i3 != 9 && i3 != 10) {
-                                if (yv9Var.s != rv9Var2) {
-                                    yv9Var.m.b("camera facing requested: " + yv9Var.s + " -> " + rv9Var2 + ", state=" + io9.A(yv9Var.b0));
-                                    yv9Var.s = rv9Var2;
-                                    int i4 = yv9Var.b0;
+                                if (jw9Var.s != cw9Var2) {
+                                    jw9Var.m.b("camera facing requested: " + jw9Var.s + " -> " + cw9Var2 + ", state=" + to9.A(jw9Var.b0));
+                                    jw9Var.s = cw9Var2;
+                                    int i4 = jw9Var.b0;
                                     if (i4 == 3 || i4 == 2) {
-                                        yv9Var.e();
-                                        fu9 fu9Var = yv9Var.l;
-                                        fu9Var.E = rv9Var2;
-                                        Handler handler = fu9Var.n;
-                                        if (fu9Var.U && handler != null) {
-                                            handler.post(new hi9(fu9Var, rv9Var2, (byte) 17));
+                                        jw9Var.e();
+                                        qu9 qu9Var = jw9Var.l;
+                                        qu9Var.E = cw9Var2;
+                                        Handler handler = qu9Var.n;
+                                        if (qu9Var.U && handler != null) {
+                                            handler.post(new si9(qu9Var, cw9Var2, (byte) 17));
                                         } else {
                                             z2 = false;
                                         }
-                                        yv9Var.z = z2;
+                                        jw9Var.z = z2;
                                     }
-                                    yv9Var.n();
-                                    yv9Var.o();
+                                    jw9Var.n();
+                                    jw9Var.o();
                                 }
                                 rVar.f0.I(0);
                                 rVar.f0.start();
@@ -298,21 +298,21 @@ public final class r extends gv5 {
                         }
                         return;
                     default:
-                        yv9 yv9Var2 = rVar.Q;
-                        if (yv9Var2 != null && (xv9Var2 = rVar.S) != null && rVar.T != null) {
-                            boolean z3 = !xv9Var2.g;
-                            fu9 fu9Var2 = yv9Var2.l;
-                            yv9.v();
-                            if (yv9Var2.b0 == 3 && !yv9Var2.z && (i2 = yv9Var2.c0) != 1) {
-                                yv9Var2.x = z3;
+                        jw9 jw9Var2 = rVar.Q;
+                        if (jw9Var2 != null && (iw9Var2 = rVar.S) != null && rVar.T != null) {
+                            boolean z3 = !iw9Var2.g;
+                            qu9 qu9Var2 = jw9Var2.l;
+                            jw9.v();
+                            if (jw9Var2.b0 == 3 && !jw9Var2.z && (i2 = jw9Var2.c0) != 1) {
+                                jw9Var2.x = z3;
                                 if (i2 == 3) {
-                                    yv9Var2.w(z3);
-                                    fu9Var2.T(false);
+                                    jw9Var2.w(z3);
+                                    qu9Var2.T(false);
                                 } else {
-                                    yv9Var2.w(false);
-                                    fu9Var2.T(z3);
+                                    jw9Var2.w(false);
+                                    qu9Var2.T(z3);
                                 }
-                                yv9Var2.o();
+                                jw9Var2.o();
                                 rVar.A();
                                 return;
                             }
@@ -327,18 +327,18 @@ public final class r extends gv5 {
         } else {
             f = 28.0f;
         }
-        int M = pl.M(f);
+        int M = ul.M(f);
         this.P = M;
-        u89 u89Var = new u89(2131624184, M, M);
-        this.f0 = u89Var;
-        u89Var.setCallback(imageView);
-        u89Var.I(u89Var.e[0] - 1);
-        imageView.setImageDrawable(u89Var);
+        d99 d99Var = new d99(2131624185, M, M);
+        this.f0 = d99Var;
+        d99Var.setCallback(imageView);
+        d99Var.I(d99Var.e[0] - 1);
+        imageView.setImageDrawable(d99Var);
         A();
         if (!z) {
-            tn4Var.a(imageView);
-            tn4Var.a(imageView2);
-        } else if (hvbVar != null && !hvbVar.b()) {
+            un4Var.a(imageView);
+            un4Var.a(imageView2);
+        } else if (nvbVar != null && !nvbVar.b()) {
             imageView.setInvert(0.6f);
             imageView2.setInvert(0.6f);
         }
@@ -347,8 +347,8 @@ public final class r extends gv5 {
         imageView3.setScaleType(scaleType);
         imageView3.setImageResource(2131232827);
         imageView3.setAlpha(0.0f);
-        addView(imageView3, j0f.e(48, 48, 17));
-        yu5Var.setOnTouchListener(new b7(this, (byte) 6));
+        addView(imageView3, n0f.e(48, 48, 17));
+        dv5Var.setOnTouchListener(new c7(this, (byte) 6));
         super.setVisibility(4);
     }
 
@@ -364,33 +364,33 @@ public final class r extends gv5 {
     }
 
     private long getCurrentDurationMs() {
-        xv9 xv9Var;
-        yv9 yv9Var = this.Q;
-        if (yv9Var != null && (xv9Var = this.S) != null) {
-            if (xv9Var.a == 3) {
-                return yv9Var.j();
+        iw9 iw9Var;
+        jw9 jw9Var = this.Q;
+        if (jw9Var != null && (iw9Var = this.S) != null) {
+            if (iw9Var.a == 3) {
+                return jw9Var.j();
             }
-            return xv9Var.b;
+            return iw9Var.b;
         }
         return 0L;
     }
 
     public void setRecordingUiFrameClockActive(boolean z) {
-        ns1 ns1Var;
+        ts1 ts1Var;
         if (z != this.J0) {
             this.J0 = z;
             this.I0 = 0L;
-            vu5 vu5Var = this.L0;
+            av5 av5Var = this.L0;
             if (z) {
-                yi2.d().a(30, vu5Var);
+                dj2.d().a(30, av5Var);
             } else {
-                yi2.d().g(vu5Var);
+                dj2.d().g(av5Var);
             }
             if (this.d != z) {
                 this.d = z;
-                ev5 ev5Var = this.c;
-                if (ev5Var != null && (ns1Var = ((bw1) ((ng9) ev5Var).b).a0) != null) {
-                    ns1Var.setRoundVideoUiFrameClockActive(z);
+                jv5 jv5Var = this.c;
+                if (jv5Var != null && (ts1Var = ((gw1) ((v35) jv5Var).b).a0) != null) {
+                    ts1Var.setRoundVideoUiFrameClockActive(z);
                 }
             }
         }
@@ -399,84 +399,84 @@ public final class r extends gv5 {
     public void setScreenFlashEnabled(boolean z) {
         Activity parentActivity = this.f.getParentActivity();
         if (parentActivity == null) {
-            parentActivity = pl.X(getContext());
+            parentActivity = ul.X(getContext());
         }
         if (parentActivity == null) {
             return;
         }
         WindowManager.LayoutParams attributes = parentActivity.getWindow().getAttributes();
         float f = this.G0;
-        tn4 tn4Var = this.K;
+        un4 un4Var = this.K;
         if (z) {
             if (Float.isNaN(f)) {
                 this.G0 = attributes.screenBrightness;
             }
             attributes.screenBrightness = 1.0f;
-            tn4Var.c(null);
+            un4Var.c(null);
         } else {
             if (!Float.isNaN(f)) {
                 attributes.screenBrightness = this.G0;
                 this.G0 = Float.NaN;
             }
-            tn4Var.d();
+            un4Var.d();
         }
         parentActivity.getWindow().setAttributes(attributes);
     }
 
     public final void A() {
-        xv9 xv9Var = this.S;
+        iw9 iw9Var = this.S;
         int i = this.P;
-        rn4 rn4Var = this.I;
-        if (xv9Var != null && xv9Var.g) {
+        sn4 sn4Var = this.I;
+        if (iw9Var != null && iw9Var.g) {
             if (this.h0 == null) {
-                u89 u89Var = new u89(2131624182, i, i);
-                this.h0 = u89Var;
-                u89Var.setCallback(rn4Var);
+                d99 d99Var = new d99(2131624183, i, i);
+                this.h0 = d99Var;
+                d99Var.setCallback(sn4Var);
             }
-            rn4Var.setImageDrawable(this.h0);
+            sn4Var.setImageDrawable(this.h0);
             return;
         }
         if (this.g0 == null) {
-            u89 u89Var2 = new u89(2131624183, i, i);
-            this.g0 = u89Var2;
-            u89Var2.setCallback(rn4Var);
+            d99 d99Var2 = new d99(2131624184, i, i);
+            this.g0 = d99Var2;
+            d99Var2.setCallback(sn4Var);
         }
-        rn4Var.setImageDrawable(this.g0);
+        sn4Var.setImageDrawable(this.g0);
     }
 
     public final void B() {
-        ns1 ns1Var;
-        xv9 xv9Var = this.S;
-        if (xv9Var != null) {
-            long j = xv9Var.d;
-            if (xv9Var.a == 3) {
-                long min = Math.min(j, (SystemClock.elapsedRealtime() + xv9Var.b) - xv9Var.c);
+        ts1 ts1Var;
+        iw9 iw9Var = this.S;
+        if (iw9Var != null) {
+            long j = iw9Var.d;
+            if (iw9Var.a == 3) {
+                long min = Math.min(j, (SystemClock.elapsedRealtime() + iw9Var.b) - iw9Var.c);
                 this.x0 = min;
                 this.x.setProgress(((float) min) / ((float) j));
-                ev5 ev5Var = this.c;
-                if (ev5Var != null && (ns1Var = ((bw1) ((ng9) ev5Var).b).a0) != null && ns1Var.Y1) {
-                    ns1Var.X1 = min;
-                    f02 f02Var = ns1Var.Z0;
-                    if (f02Var != null && f02Var.r) {
-                        f02Var.h = min;
-                        f02Var.invalidate();
+                jv5 jv5Var = this.c;
+                if (jv5Var != null && (ts1Var = ((gw1) ((v35) jv5Var).b).a0) != null && ts1Var.Y1) {
+                    ts1Var.X1 = min;
+                    k02 k02Var = ts1Var.Z0;
+                    if (k02Var != null && k02Var.r) {
+                        k02Var.h = min;
+                        k02Var.invalidate();
                     }
-                    b02 b02Var = ns1Var.a2;
-                    if (b02Var != null && b02Var.f) {
-                        if (!b02Var.e) {
-                            long j2 = b02Var.h;
+                    g02 g02Var = ts1Var.a2;
+                    if (g02Var != null && g02Var.f) {
+                        if (!g02Var.e) {
+                            long j2 = g02Var.h;
                             if (j2 >= 0) {
-                                if (!b02Var.c) {
-                                    b02Var.a = b02.a(Math.max(0L, min - j2));
+                                if (!g02Var.c) {
+                                    g02Var.a = g02.a(Math.max(0L, min - j2));
                                 }
-                                b02Var.invalidate();
+                                g02Var.invalidate();
                             }
                         }
-                        b02Var.h = min;
-                        b02Var.a = 1.0f;
-                        b02Var.invalidate();
+                        g02Var.h = min;
+                        g02Var.a = 1.0f;
+                        g02Var.invalidate();
                     }
-                    ChatActivityEnterView.SlideTextView slideTextView = ns1Var.Z1;
+                    ChatActivityEnterView.SlideTextView slideTextView = ts1Var.Z1;
                     if (slideTextView != null && slideTextView.H && slideTextView.n != 1.0f) {
                         slideTextView.invalidate();
                     }
@@ -486,45 +486,45 @@ public final class r extends gv5 {
     }
 
     public final void d() {
-        xv9 xv9Var;
-        emc emcVar;
-        if (this.Q != null && (xv9Var = this.S) != null && (emcVar = this.V) != null) {
-            long j = xv9Var.b;
-            long max = Math.max(0L, emcVar.a);
+        iw9 iw9Var;
+        lmc lmcVar;
+        if (this.Q != null && (iw9Var = this.S) != null && (lmcVar = this.V) != null) {
+            long j = iw9Var.b;
+            long max = Math.max(0L, lmcVar.a);
             long j2 = this.V.b;
             if (j2 >= 0) {
                 j = Math.min(j, j2);
             }
-            yv9 yv9Var = this.Q;
-            yv9Var.getClass();
-            yv9.v();
-            if (yv9Var.b0 == 5) {
-                long max2 = Math.max(0L, Math.min(yv9Var.J, max));
-                long max3 = Math.max(max2, Math.min(yv9Var.J, j));
-                if (max3 - max2 >= Math.min(800L, yv9Var.J)) {
-                    yv9Var.L = max2;
-                    yv9Var.M = max3;
-                    t84 t84Var = yv9Var.X;
-                    if (t84Var != null) {
-                        t84Var.k1(max2);
+            jw9 jw9Var = this.Q;
+            jw9Var.getClass();
+            jw9.v();
+            if (jw9Var.b0 == 5) {
+                long max2 = Math.max(0L, Math.min(jw9Var.J, max));
+                long max3 = Math.max(max2, Math.min(jw9Var.J, j));
+                if (max3 - max2 >= Math.min(800L, jw9Var.J)) {
+                    jw9Var.L = max2;
+                    jw9Var.M = max3;
+                    x84 x84Var = jw9Var.X;
+                    if (x84Var != null) {
+                        x84Var.k1(max2);
                     }
-                    yv9Var.d.getClass();
-                    yv9Var.o();
+                    jw9Var.d.getClass();
+                    jw9Var.o();
                 }
             }
         }
     }
 
     public final Bitmap e(Bitmap bitmap) {
-        yu5 yu5Var = this.E;
-        if (yu5Var.getWidth() > 0 && yu5Var.getHeight() > 0) {
+        dv5 dv5Var = this.E;
+        if (dv5Var.getWidth() > 0 && dv5Var.getHeight() > 0) {
             Matrix matrix = this.M;
-            yu5Var.getTransform(matrix);
+            dv5Var.getTransform(matrix);
             if (!matrix.isIdentity()) {
                 float[] fArr = this.N;
                 matrix.getValues(fArr);
-                float width = bitmap.getWidth() / yu5Var.getWidth();
-                float height = bitmap.getHeight() / yu5Var.getHeight();
+                float width = bitmap.getWidth() / dv5Var.getWidth();
+                float height = bitmap.getHeight() / dv5Var.getHeight();
                 fArr[1] = (width / height) * fArr[1];
                 fArr[2] = fArr[2] * width;
                 fArr[3] = (height / width) * fArr[3];
@@ -542,9 +542,9 @@ public final class r extends gv5 {
     }
 
     public final void f(boolean z) {
-        yv9 yv9Var;
+        jw9 jw9Var;
         int i;
-        if (!p() && (yv9Var = this.Q) != null && yv9Var.a()) {
+        if (!p() && (jw9Var = this.Q) != null && jw9Var.a()) {
             this.W = null;
             if (z) {
                 i = 0;
@@ -552,9 +552,9 @@ public final class r extends gv5 {
                 i = 6;
             }
             s(i);
-            srb srbVar = this.U;
-            if (srbVar != null) {
-                srbVar.d(true);
+            zrb zrbVar = this.U;
+            if (zrbVar != null) {
+                zrbVar.d(true);
             }
             this.U = null;
             MediaController.z().b0(false);
@@ -590,17 +590,17 @@ public final class r extends gv5 {
     }
 
     @Override
-    public dv5 getCameraContainer() {
+    public iv5 getCameraContainer() {
         return this.w;
     }
 
     @Override
     public RectF getCameraRect() {
-        yu5 yu5Var = this.E;
+        dv5 dv5Var = this.E;
         int[] iArr = this.L;
-        yu5Var.getLocationOnScreen(iArr);
+        dv5Var.getLocationOnScreen(iArr);
         int i = iArr[0];
-        return new RectF(i, iArr[1], yu5Var.getWidth() + i, yu5Var.getHeight() + iArr[1]);
+        return new RectF(i, iArr[1], dv5Var.getWidth() + i, dv5Var.getHeight() + iArr[1]);
     }
 
     @Override
@@ -619,68 +619,68 @@ public final class r extends gv5 {
     }
 
     public final void h(float f, int i) {
-        xv9 xv9Var;
-        if (this.Q != null && (xv9Var = this.S) != null && xv9Var.a == 5) {
+        iw9 iw9Var;
+        if (this.Q != null && (iw9Var = this.S) != null && iw9Var.a == 5) {
             d();
             if (i == 0) {
                 this.Q.r();
             } else if (i == 1) {
                 this.Q.p();
             } else if (i == 2) {
-                yv9 yv9Var = this.Q;
+                jw9 jw9Var = this.Q;
                 long j = f * ((float) this.S.b);
-                yv9Var.getClass();
-                yv9.v();
-                if (yv9Var.b0 == 5 && yv9Var.X != null) {
-                    long j2 = yv9Var.L;
-                    yv9Var.X.k1(Math.max(j2, Math.min(Math.max(j2, yv9Var.M - 1), j)));
-                    yv9Var.d.getClass();
+                jw9Var.getClass();
+                jw9.v();
+                if (jw9Var.b0 == 5 && jw9Var.X != null) {
+                    long j2 = jw9Var.L;
+                    jw9Var.X.k1(Math.max(j2, Math.min(Math.max(j2, jw9Var.M - 1), j)));
+                    jw9Var.d.getClass();
                 }
             }
         }
     }
 
-    public final emc i(File file, long j, rrb rrbVar) {
+    public final lmc i(File file, long j, yrb yrbVar) {
         long j2;
         byte b;
         short s;
-        tv9 tv9Var;
-        emc emcVar = new emc();
-        emcVar.a = -1L;
-        emcVar.b = -1L;
-        emcVar.r = j;
-        if (rrbVar == null) {
+        ew9 ew9Var;
+        lmc lmcVar = new lmc();
+        lmcVar.a = -1L;
+        lmcVar.b = -1L;
+        lmcVar.r = j;
+        if (yrbVar == null) {
             j2 = file.length();
         } else {
-            j2 = rrbVar.a;
+            j2 = yrbVar.a;
         }
-        emcVar.q = Math.max(1L, j2);
-        emcVar.s = true;
-        yv9 yv9Var = this.Q;
-        if (yv9Var != null && (tv9Var = yv9Var.v) != null) {
-            b = tv9Var.a;
+        lmcVar.q = Math.max(1L, j2);
+        lmcVar.s = true;
+        jw9 jw9Var = this.Q;
+        if (jw9Var != null && (ew9Var = jw9Var.v) != null) {
+            b = ew9Var.a;
         } else {
             b = 30;
         }
-        emcVar.n = b;
-        wv9 wv9Var = this.R;
-        if (wv9Var == null) {
+        lmcVar.n = b;
+        hw9 hw9Var = this.R;
+        if (hw9Var == null) {
             s = 480;
         } else {
-            s = wv9Var.a;
+            s = hw9Var.a;
         }
-        emcVar.h = s;
-        emcVar.k = s;
-        emcVar.i = s;
-        emcVar.l = s;
-        emcVar.o = file.getAbsolutePath();
-        if (rrbVar != null) {
-            emcVar.w = rrbVar.b;
-            emcVar.x = rrbVar.c;
-            emcVar.y = rrbVar.d;
-            emcVar.z = rrbVar.e;
+        lmcVar.h = s;
+        lmcVar.k = s;
+        lmcVar.i = s;
+        lmcVar.l = s;
+        lmcVar.o = file.getAbsolutePath();
+        if (yrbVar != null) {
+            lmcVar.w = yrbVar.b;
+            lmcVar.x = yrbVar.c;
+            lmcVar.y = yrbVar.d;
+            lmcVar.z = yrbVar.e;
         }
-        return emcVar;
+        return lmcVar;
     }
 
     public final void j() {
@@ -694,15 +694,15 @@ public final class r extends gv5 {
             this.b0 = true;
             this.Q.s();
         } else {
-            yv9 yv9Var = this.Q;
-            if (yv9Var != null) {
-                yv9Var.s();
+            jw9 jw9Var = this.Q;
+            if (jw9Var != null) {
+                jw9Var.s();
                 this.Q = null;
             }
         }
-        srb srbVar = this.U;
-        if (srbVar != null && !this.b0) {
-            srbVar.d(!this.m0);
+        zrb zrbVar = this.U;
+        if (zrbVar != null && !this.b0) {
+            zrbVar.d(!this.m0);
             this.U = null;
         }
         setScreenFlashEnabled(false);
@@ -711,51 +711,51 @@ public final class r extends gv5 {
     }
 
     public final void k() {
-        xv9 xv9Var;
+        iw9 iw9Var;
         boolean z;
         int i;
-        if (this.W != null && !this.a0 && this.Q != null && (xv9Var = this.S) != null) {
-            int i2 = xv9Var.a;
+        if (this.W != null && !this.a0 && this.Q != null && (iw9Var = this.S) != null) {
+            int i2 = iw9Var.a;
             if (i2 == 5) {
                 d();
             } else if (i2 != 3) {
                 return;
             }
-            yv9 yv9Var = this.Q;
+            jw9 jw9Var = this.Q;
             boolean z2 = this.l0;
             boolean z3 = !z2;
-            yv9Var.getClass();
-            yv9.v();
-            int i3 = yv9Var.b0;
+            jw9Var.getClass();
+            jw9.v();
+            int i3 = jw9Var.b0;
             boolean z4 = false;
             if (i3 == 3 || i3 == 5) {
-                yv9Var.m.b("finish requested: state=" + io9.A(yv9Var.b0) + ", includeAudio=" + z3 + ", durationMs=" + yv9Var.j() + ", trim=" + yv9Var.L + ".." + yv9Var.M);
-                yv9Var.C = z3;
-                if (yv9Var.b0 == 3) {
-                    yv9Var.J = yv9Var.j();
-                    yv9Var.B = true;
-                    yv9Var.e();
-                    yv9Var.i.removeCallbacks(yv9Var.Y);
-                    yv9Var.x(7);
-                    boolean Y = yv9Var.l.Y();
-                    yv9Var.F = Y;
+                jw9Var.m.b("finish requested: state=" + to9.A(jw9Var.b0) + ", includeAudio=" + z3 + ", durationMs=" + jw9Var.j() + ", trim=" + jw9Var.L + ".." + jw9Var.M);
+                jw9Var.C = z3;
+                if (jw9Var.b0 == 3) {
+                    jw9Var.J = jw9Var.j();
+                    jw9Var.B = true;
+                    jw9Var.e();
+                    jw9Var.i.removeCallbacks(jw9Var.Y);
+                    jw9Var.x(7);
+                    boolean Y = jw9Var.l.Y();
+                    jw9Var.F = Y;
                     if (!Y) {
-                        yv9Var.h(new IllegalStateException("Unable to stop the camera segment"));
+                        jw9Var.h(new IllegalStateException("Unable to stop the camera segment"));
                     }
                 } else {
-                    yv9Var.t();
-                    yv9Var.x(7);
-                    if (!yv9Var.l() && !z2) {
+                    jw9Var.t();
+                    jw9Var.x(7);
+                    if (!jw9Var.l() && !z2) {
                         z = false;
                     } else {
                         z = true;
                     }
-                    if (yv9Var.l()) {
+                    if (jw9Var.l()) {
                         i = 1;
                     } else {
                         i = 2;
                     }
-                    yv9Var.j.execute(new kv9(yv9Var, yv9Var.V, z, yv9Var.W, z3, i, yv9Var.U));
+                    jw9Var.j.execute(new vv9(jw9Var, jw9Var.V, z, jw9Var.W, z3, i, jw9Var.U));
                 }
                 z4 = true;
             }
@@ -778,18 +778,18 @@ public final class r extends gv5 {
             ValueAnimator ofFloat = ValueAnimator.ofFloat(this.B0, 0.0f);
             this.d0 = ofFloat;
             ofFloat.setDuration(350L);
-            this.d0.addUpdateListener(new uu5(this, (byte) 1));
+            this.d0.addUpdateListener(new zu5(this, (byte) 1));
             this.d0.start();
         }
     }
 
     public final void m() {
         j();
-        zu5 zu5Var = this.w;
-        zu5Var.setTranslationX(0.0f);
+        ev5 ev5Var = this.w;
+        ev5Var.setTranslationX(0.0f);
         this.z0 = 0.0f;
-        zu5Var.setTranslationY(0.0f + this.y0);
-        zu5Var.setImageReceiver(null);
+        ev5Var.setTranslationY(0.0f + this.y0);
+        ev5Var.setImageReceiver(null);
         MediaController.z().e0();
     }
 
@@ -798,12 +798,12 @@ public final class r extends gv5 {
             return;
         }
         this.p0 = false;
-        xu5 xu5Var = this.F;
-        xu5Var.animate().cancel();
+        cv5 cv5Var = this.F;
+        cv5Var.animate().cancel();
         if (z) {
-            xu5Var.animate().alpha(0.0f).setDuration(120L).setInterpolator(new DecelerateInterpolator()).start();
+            cv5Var.animate().alpha(0.0f).setDuration(120L).setInterpolator(new DecelerateInterpolator()).start();
         } else {
-            xu5Var.setAlpha(0.0f);
+            cv5Var.setAlpha(0.0f);
         }
     }
 
@@ -812,10 +812,10 @@ public final class r extends gv5 {
             return;
         }
         this.o0 = false;
-        xu5 xu5Var = this.F;
-        xu5Var.invalidate();
-        xu5Var.animate().cancel();
-        xu5Var.animate().alpha(0.0f).setDuration(120L).setInterpolator(new DecelerateInterpolator()).start();
+        cv5 cv5Var = this.F;
+        cv5Var.invalidate();
+        cv5Var.animate().cancel();
+        cv5Var.animate().alpha(0.0f).setDuration(120L).setInterpolator(new DecelerateInterpolator()).start();
     }
 
     @Override
@@ -836,23 +836,23 @@ public final class r extends gv5 {
     public final void onMeasure(int i, int i2) {
         int i3;
         if (View.MeasureSpec.getSize(i2) - getPaddingBottom() > View.MeasureSpec.getSize(i) * 1.3f) {
-            i3 = pl.v;
+            i3 = ul.v;
         } else {
-            i3 = pl.u;
+            i3 = ul.u;
         }
         if (this.H0 != i3) {
             this.H0 = i3;
-            zu5 zu5Var = this.w;
-            zu5Var.getLayoutParams().width = pl.M(28.0f) + i3;
-            zu5Var.getLayoutParams().height = pl.M(28.0f) + i3;
-            ((FrameLayout.LayoutParams) this.J.getLayoutParams()).topMargin = (i3 / 2) - pl.M(24.0f);
+            ev5 ev5Var = this.w;
+            ev5Var.getLayoutParams().width = ul.M(28.0f) + i3;
+            ev5Var.getLayoutParams().height = ul.M(28.0f) + i3;
+            ((FrameLayout.LayoutParams) this.J.getLayoutParams()).topMargin = (i3 / 2) - ul.M(24.0f);
         }
         super.onMeasure(i, i2);
         int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(getMeasuredWidth(), 1073741824);
         int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824);
-        tn4 tn4Var = this.K;
-        tn4Var.b.measure(makeMeasureSpec, makeMeasureSpec2);
-        tn4Var.c.measure(makeMeasureSpec, makeMeasureSpec2);
+        un4 un4Var = this.K;
+        un4Var.b.measure(makeMeasureSpec, makeMeasureSpec2);
+        un4Var.c.measure(makeMeasureSpec, makeMeasureSpec2);
     }
 
     @Override
@@ -865,24 +865,24 @@ public final class r extends gv5 {
 
     @Override
     public final void onWindowVisibilityChanged(int i) {
-        yv9 yv9Var;
-        xv9 xv9Var;
+        jw9 jw9Var;
+        iw9 iw9Var;
         super.onWindowVisibilityChanged(i);
-        if (i != 0 && (yv9Var = this.Q) != null && (xv9Var = this.S) != null) {
-            if (xv9Var.a == 3) {
+        if (i != 0 && (jw9Var = this.Q) != null && (iw9Var = this.S) != null) {
+            if (iw9Var.a == 3) {
                 r();
-            } else if (xv9Var.e) {
-                yv9Var.p();
+            } else if (iw9Var.e) {
+                jw9Var.p();
             }
         }
     }
 
     public final boolean p() {
-        yv9 yv9Var;
-        if (this.W != null && this.a0 && (yv9Var = this.Q) != null) {
-            yv9.v();
-            int i = yv9Var.b0;
-            new xv9(i, yv9Var.J, yv9Var.K, yv9Var.r, yv9Var.A, yv9Var.z, yv9Var.x);
+        jw9 jw9Var;
+        if (this.W != null && this.a0 && (jw9Var = this.Q) != null) {
+            jw9.v();
+            int i = jw9Var.b0;
+            new iw9(i, jw9Var.J, jw9Var.K, jw9Var.r, jw9Var.A, jw9Var.z, jw9Var.x);
             if (i == 7) {
                 return true;
             }
@@ -894,14 +894,14 @@ public final class r extends gv5 {
     public final void q() {
         if (this.q0 && this.t0 && this.r0 && this.s0) {
             this.q0 = false;
-            ef4.b("RoundVideo camera flip completed: elapsedMs=" + getCameraFlipElapsedMs());
+            if4.b("RoundVideo camera flip completed: elapsedMs=" + getCameraFlipElapsedMs());
             z();
         }
     }
 
     public final void r() {
-        xv9 xv9Var;
-        if (this.Q != null && (xv9Var = this.S) != null && xv9Var.a == 3) {
+        iw9 iw9Var;
+        if (this.Q != null && (iw9Var = this.S) != null && iw9Var.a == 3) {
             s(2);
             this.Q.q();
         }
@@ -912,7 +912,7 @@ public final class r extends gv5 {
             return;
         }
         this.k0 = true;
-        rt7.f(this.h).k(rt7.p2, Integer.valueOf(this.n), Integer.valueOf(i));
+        yt7.f(this.h).k(yt7.p2, Integer.valueOf(this.n), Integer.valueOf(i));
     }
 
     @Override
@@ -929,11 +929,11 @@ public final class r extends gv5 {
     public void setVisibility(int i) {
         super.setVisibility(i);
         this.G.setAlpha(0.0f);
-        zu5 zu5Var = this.w;
-        zu5Var.setAlpha(0.0f);
-        zu5Var.setScaleX(0.1f);
-        zu5Var.setScaleY(0.1f);
-        zu5Var.setTranslationX(0.0f);
+        ev5 ev5Var = this.w;
+        ev5Var.setAlpha(0.0f);
+        ev5Var.setScaleX(0.1f);
+        ev5Var.setScaleY(0.1f);
+        ev5Var.setTranslationX(0.0f);
         ImageView imageView = this.J;
         imageView.setAlpha(0.0f);
         imageView.setScaleX(1.0f);
@@ -947,14 +947,14 @@ public final class r extends gv5 {
                 activity.getWindow().clearFlags(128);
             }
         } catch (Exception e) {
-            ef4.g(e, true);
+            if4.g(e, true);
         }
     }
 
     public final void t(boolean z) {
         Bitmap bitmap;
-        yu5 yu5Var = this.E;
-        if (yu5Var.isAvailable() && (bitmap = yu5Var.getBitmap(180, 180)) != null) {
+        dv5 dv5Var = this.E;
+        if (dv5Var.isAvailable() && (bitmap = dv5Var.getBitmap(180, 180)) != null) {
             try {
                 if (bitmap.getWidth() != 0 && bitmap.getHeight() != 0 && bitmap.getPixel(bitmap.getWidth() / 2, bitmap.getHeight() / 2) != 0) {
                     bitmap = e(bitmap);
@@ -991,7 +991,7 @@ public final class r extends gv5 {
             } else if ((i == 1 || i == 4) && this.W == null) {
                 long currentDurationMs = getCurrentDurationMs();
                 if (currentDurationMs < 800) {
-                    rt7.f(this.h).k(rt7.u2, Integer.valueOf(this.n), Boolean.TRUE, Integer.valueOf((int) currentDurationMs));
+                    yt7.f(this.h).k(yt7.u2, Integer.valueOf(this.n), Boolean.TRUE, Integer.valueOf((int) currentDurationMs));
                     f(false);
                     return;
                 }
@@ -999,7 +999,7 @@ public final class r extends gv5 {
                     s(5);
                 }
                 this.j0 = false;
-                this.W = new av5(i2, i3, j, j2, z);
+                this.W = new fv5(i2, i3, j, j2, z);
                 k();
             }
         }
@@ -1019,7 +1019,7 @@ public final class r extends gv5 {
         this.k0 = false;
         this.x0 = 0L;
         this.x.setProgress(0.0f);
-        xu5 xu5Var = this.F;
+        cv5 cv5Var = this.F;
         if (!this.o0) {
             if (this.w0 == null) {
                 try {
@@ -1029,77 +1029,77 @@ public final class r extends gv5 {
             }
             Bitmap bitmap = this.w0;
             if (bitmap != null) {
-                xu5Var.setImageBitmap(bitmap);
+                cv5Var.setImageBitmap(bitmap);
             } else {
-                xu5Var.setImageResource(2131231498);
+                cv5Var.setImageResource(2131231498);
             }
             this.o0 = true;
-            xu5Var.animate().cancel();
-            xu5Var.setAlpha(1.0f);
-            xu5Var.invalidate();
+            cv5Var.animate().cancel();
+            cv5Var.setAlpha(1.0f);
+            cv5Var.invalidate();
         }
-        this.U = new srb(this.h, this.r);
-        this.R = (wv9) aqd.d.a();
-        pv9 pv9Var = new pv9(getContext(), this.E);
-        pv9Var.c = new File(org.telegram.messenger.a.h(), "cache");
-        pv9Var.d = (rv9) aqd.i.a();
-        pv9Var.e = this.R;
-        pv9Var.h = aqd.g.a();
-        pv9Var.f = (sv9) aqd.e.a();
-        pv9Var.g = (tv9) aqd.f.a();
-        gn0 gn0Var = aqd.h;
-        gn0Var.a();
-        pv9Var.i = gn0Var.d;
-        pv9Var.j = this.r;
-        yi4 yi4Var = this.M0;
-        pv9Var.k = yi4Var;
-        srb srbVar = this.U;
-        pv9Var.l = srbVar;
-        pv9Var.m = new x35(this, (byte) 13);
-        if (pv9Var.d != null) {
-            if (pv9Var.e != null) {
-                if (pv9Var.h > 0) {
-                    if (pv9Var.f != null) {
-                        if (pv9Var.g != null) {
-                            if (yi4Var != null) {
-                                if (srbVar != null) {
-                                    this.Q = new yv9(pv9Var);
+        this.U = new zrb(this.h, this.r);
+        this.R = (hw9) eqd.c.a();
+        aw9 aw9Var = new aw9(getContext(), this.E);
+        aw9Var.c = new File(org.telegram.messenger.a.h(), "cache");
+        aw9Var.d = (cw9) eqd.h.a();
+        aw9Var.e = this.R;
+        aw9Var.h = eqd.f.a();
+        aw9Var.f = (dw9) eqd.d.a();
+        aw9Var.g = (ew9) eqd.e.a();
+        ln0 ln0Var = eqd.g;
+        ln0Var.a();
+        aw9Var.i = ln0Var.d;
+        aw9Var.j = this.r;
+        kt4 kt4Var = this.M0;
+        aw9Var.k = kt4Var;
+        zrb zrbVar = this.U;
+        aw9Var.l = zrbVar;
+        aw9Var.m = new d45(this, (byte) 13);
+        if (aw9Var.d != null) {
+            if (aw9Var.e != null) {
+                if (aw9Var.h > 0) {
+                    if (aw9Var.f != null) {
+                        if (aw9Var.g != null) {
+                            if (kt4Var != null) {
+                                if (zrbVar != null) {
+                                    this.Q = new jw9(aw9Var);
                                     MediaController.z().b0(true);
-                                    yv9 yv9Var = this.Q;
-                                    yv9Var.getClass();
-                                    yv9.v();
-                                    if (yv9Var.b0 == 1) {
+                                    jw9 jw9Var = this.Q;
+                                    jw9Var.getClass();
+                                    jw9.v();
+                                    if (jw9Var.b0 == 1) {
                                         try {
-                                            yv9Var.m.b("start requested");
-                                            yv9Var.c(true);
-                                            yv9Var.x(2);
-                                            yv9Var.l.X(yv9Var.V, 0L, yv9Var.s);
+                                            jw9Var.m.b("start requested");
+                                            jw9Var.c(true);
+                                            jw9Var.x(2);
+                                            jw9Var.l.X(jw9Var.V, 0L, jw9Var.s);
                                         } catch (Exception e) {
-                                            yv9Var.h(e);
+                                            jw9Var.h(e);
                                         }
                                     }
                                     w(true);
                                     return;
                                 }
-                                xob.c("Output listener is required");
+                                fpb.c("Output listener is required");
                                 return;
                             }
-                            xob.c("Session listener is required");
+                            fpb.c("Session listener is required");
                             return;
                         }
-                        xob.c("Frame rate is required");
+                        fpb.c("Frame rate is required");
                         return;
                     }
-                    xob.c("Camera resolution is required");
+                    fpb.c("Camera resolution is required");
                     return;
                 }
-                xob.c("Video bitrate is required");
+                fpb.c("Video bitrate is required");
                 return;
             }
-            xob.c("Output resolution is required");
+            fpb.c("Output resolution is required");
             return;
         }
-        xob.c("Initial camera is required");
+        fpb.c("Initial camera is required");
     }
 
     public final void w(boolean z) {
@@ -1110,9 +1110,9 @@ public final class r extends gv5 {
         float f5;
         float f6;
         float f7;
-        bv5 bv5Var = this.a;
-        if (bv5Var != null) {
-            ((hm1) bv5Var).b.Ad.a(z, true);
+        gv5 gv5Var = this.a;
+        if (gv5Var != null) {
+            ((nm1) gv5Var).b.Ad.a(z, true);
         }
         AnimatorSet animatorSet = this.c0;
         if (animatorSet != null) {
@@ -1120,12 +1120,12 @@ public final class r extends gv5 {
             this.c0.cancel();
         }
         MediaController.z().r0(z);
-        zu5 zu5Var = this.w;
+        ev5 ev5Var = this.w;
         if (z && !this.n0) {
-            zu5Var.setTranslationX(0.0f);
+            ev5Var.setTranslationX(0.0f);
             float measuredHeight = getMeasuredHeight() * 0.5f;
             this.z0 = measuredHeight;
-            zu5Var.setTranslationY(measuredHeight + this.y0);
+            ev5Var.setTranslationY(measuredHeight + this.y0);
         }
         this.n0 = z;
         View view = this.s;
@@ -1133,7 +1133,7 @@ public final class r extends gv5 {
             view.invalidate();
         }
         if (!z && Math.max(getCurrentDurationMs(), this.x0) > 300) {
-            f = pl.M(24.0f) - (getMeasuredWidth() * 0.5f);
+            f = ul.M(24.0f) - (getMeasuredWidth() * 0.5f);
         } else {
             f = 0.0f;
         }
@@ -1145,7 +1145,7 @@ public final class r extends gv5 {
             f3 = 1.0f;
         }
         ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f3);
-        ofFloat.addUpdateListener(new uu5(this, (byte) 0));
+        ofFloat.addUpdateListener(new zu5(this, (byte) 0));
         AnimatorSet animatorSet2 = new AnimatorSet();
         this.c0 = animatorSet2;
         if (z) {
@@ -1162,19 +1162,19 @@ public final class r extends gv5 {
         } else {
             f5 = 0.0f;
         }
-        ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(zu5Var, property, f5);
+        ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(ev5Var, property, f5);
         float f8 = 0.1f;
         if (z) {
             f6 = 1.0f;
         } else {
             f6 = 0.1f;
         }
-        ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(zu5Var, View.SCALE_X, f6);
+        ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(ev5Var, View.SCALE_X, f6);
         if (z) {
             f8 = 1.0f;
         }
-        ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(zu5Var, View.SCALE_Y, f8);
-        ObjectAnimator ofFloat6 = ObjectAnimator.ofFloat(zu5Var, View.TRANSLATION_X, f);
+        ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(ev5Var, View.SCALE_Y, f8);
+        ObjectAnimator ofFloat6 = ObjectAnimator.ofFloat(ev5Var, View.TRANSLATION_X, f);
         if (this.l0 && z) {
             f7 = 1.0f;
         } else {
@@ -1184,7 +1184,7 @@ public final class r extends gv5 {
         this.c0.setDuration(180L);
         this.c0.setInterpolator(new DecelerateInterpolator());
         if (!z) {
-            this.c0.addListener(new sw4(this, (byte) 9));
+            this.c0.addListener(new xw4(this, (byte) 9));
         } else {
             setTranslationX(0.0f);
         }
@@ -1196,25 +1196,25 @@ public final class r extends gv5 {
             return;
         }
         this.F0 = false;
-        rt7.e().k(rt7.m1, 512);
+        yt7.e().k(yt7.m1, 512);
     }
 
     public final void y() {
-        xv9 xv9Var;
-        yv9 yv9Var = this.Q;
-        if (yv9Var != null && (xv9Var = this.S) != null) {
-            int i = xv9Var.a;
+        iw9 iw9Var;
+        jw9 jw9Var = this.Q;
+        if (jw9Var != null && (iw9Var = this.S) != null) {
+            int i = iw9Var.a;
             if (i == 3) {
                 r();
             } else if (i == 5) {
-                yv9.v();
-                if (yv9Var.b0 == 5 && yv9Var.M - yv9Var.L < yv9Var.r) {
-                    yv9Var.R++;
-                    yv9Var.E = false;
-                    yv9Var.m.b("resume requested: trim=" + yv9Var.L + ".." + yv9Var.M + ", sourceDurationMs=" + yv9Var.J);
-                    yv9Var.t();
-                    yv9Var.x(6);
-                    yv9Var.j.execute(new kf7(yv9Var, yv9Var.l(), yv9Var.V, yv9Var.U, yv9Var.W, (byte) 18));
+                jw9.v();
+                if (jw9Var.b0 == 5 && jw9Var.M - jw9Var.L < jw9Var.r) {
+                    jw9Var.R++;
+                    jw9Var.E = false;
+                    jw9Var.m.b("resume requested: trim=" + jw9Var.L + ".." + jw9Var.M + ", sourceDurationMs=" + jw9Var.J);
+                    jw9Var.t();
+                    jw9Var.x(6);
+                    jw9Var.j.execute(new pf7(jw9Var, jw9Var.l(), jw9Var.V, jw9Var.U, jw9Var.W, (byte) 18));
                     this.V = null;
                     this.j0 = true;
                     this.k0 = false;
@@ -1225,16 +1225,16 @@ public final class r extends gv5 {
 
     public final void z() {
         boolean z;
-        qv9 qv9Var;
-        xv9 xv9Var = this.S;
+        bw9 bw9Var;
+        iw9 iw9Var = this.S;
         boolean z2 = false;
-        if (xv9Var != null && xv9Var.a == 3 && !xv9Var.f && !this.q0) {
+        if (iw9Var != null && iw9Var.a == 3 && !iw9Var.f && !this.q0) {
             z = true;
         } else {
             z = false;
         }
         this.H.setEnabled(z);
-        if (z && (qv9Var = this.T) != null && qv9Var.b != 1) {
+        if (z && (bw9Var = this.T) != null && bw9Var.b != 1) {
             z2 = true;
         }
         this.I.setEnabled(z2);

@@ -1,62 +1,21 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-public final class pgd extends w35 {
-    public final Bundle F;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import j$.util.Objects;
+import java.util.Map;
+public final class pgd implements gd8 {
+    public final BasePendingResult a;
+    public final bec b;
 
-    public pgd(jg4 jg4Var, d45 d45Var, e45 e45Var, Context context, Looper looper) {
-        super(212, jg4Var, d45Var, e45Var, context, looper);
-        this.F = new Bundle();
+    public pgd(bec becVar, BasePendingResult basePendingResult) {
+        this.a = basePendingResult;
+        Objects.requireNonNull(becVar);
+        this.b = becVar;
     }
 
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.identity.internal.ISignInService");
-        if (queryLocalInterface instanceof jhd) {
-            return (jhd) queryLocalInterface;
-        }
-        return new bcd(iBinder, "com.google.android.gms.auth.api.identity.internal.ISignInService", (byte) 2);
-    }
-
-    @Override
-    public final ab4[] f() {
-        return erd.b;
-    }
-
-    @Override
-    public final Bundle h() {
-        return this.F;
-    }
-
-    @Override
-    public final int i() {
-        return 17895000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.auth.api.identity.internal.ISignInService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.auth.api.identity.service.signin.START";
-    }
-
-    @Override
-    public final boolean p() {
-        return true;
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+    public final void a(Status status) {
+        ((Map) this.b.b).remove(this.a);
     }
 }

@@ -1,40 +1,30 @@
 package defpackage;
 
-import android.text.Spanned;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class v1b implements View.OnClickListener {
-    public final byte a;
-    public final z1b b;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.Shader;
+import org.telegram.tgnet.tl.TL_stars;
+public final class v1b extends t1b {
+    public final Paint c;
+    public final Matrix d;
+    public final RadialGradient e;
+    public final int f;
+    public final int g;
+    public final int h;
 
-    public v1b(z1b z1bVar, byte b) {
-        this.a = b;
-        this.b = z1bVar;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        View.OnClickListener onClickListener;
-        byte b = this.a;
-        z1b z1bVar = this.b;
-        switch (b) {
-            case 0:
-                CharSequence text = z1bVar.w.getText();
-                if (text instanceof Spanned) {
-                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) ((Spanned) text).getSpans(0, text.length(), ClickableSpan.class);
-                    if (clickableSpanArr.length > 0) {
-                        clickableSpanArr[0].onClick(view);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (z1bVar.P.getVisibility() == 0 && (onClickListener = z1bVar.a0) != null) {
-                    onClickListener.onClick(view);
-                    return;
-                }
-                return;
-        }
+    public v1b(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {
+        this.a = stargiftattributebackdrop.name;
+        this.b = stargiftattributebackdrop.getRarityPermille();
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new Matrix();
+        RadialGradient radialGradient = new RadialGradient(0.0f, 0.0f, ul.M(200.0f), new int[]{stargiftattributebackdrop.center_color | (-16777216), stargiftattributebackdrop.edge_color | (-16777216)}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        this.e = radialGradient;
+        paint.setShader(radialGradient);
+        this.g = stargiftattributebackdrop.text_color | (-16777216);
+        int i = stargiftattributebackdrop.pattern_color;
+        this.h = i | (-16777216);
+        this.f = qo2.f(0.25f, stargiftattributebackdrop.edge_color | (-16777216), i | (-16777216));
     }
 }

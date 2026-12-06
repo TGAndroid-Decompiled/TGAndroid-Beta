@@ -1,31 +1,31 @@
 package defpackage;
 
 import android.app.Activity;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-public final class yt1 extends t15 {
-    public final bw1 i1;
+import android.graphics.Canvas;
+public final class yt1 extends hub {
+    public final gw1 L;
 
-    public yt1(bw1 bw1Var, Activity activity, e eVar) {
-        super(activity, eVar);
-        this.i1 = bw1Var;
+    public yt1(gw1 gw1Var, nvb nvbVar, Activity activity) {
+        super(activity, nvbVar);
+        this.L = gw1Var;
+    }
+
+    public final void d() {
+        int i = -(ul.M(16.0f) + getMeasuredHeight());
+        gw1 gw1Var = this.L;
+        int top = gw1Var.a0.getTop() - gw1Var.m1.getMeasuredHeight();
+        setTranslationY(top - ((1.0f - getPrepareProgress()) * (top + i)));
     }
 
     @Override
-    public final void y0() {
-        bw1 bw1Var = this.i1;
-        bw1Var.i6();
-        UndoView undoView = bw1Var.N3;
-        if (undoView == null) {
-            return;
-        }
-        undoView.j(75, 0L, null);
-        bw1Var.getMessagesController().w4(bw1Var.l6, "CONVERT_GIGAGROUP");
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        d();
     }
 
     @Override
-    public final void z0() {
-        bw1 bw1Var = this.i1;
-        bw1Var.getMessagesController().Q(bw1Var.getParentActivity(), bw1Var.e, bw1Var, new se1(this, (byte) 10));
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        d();
     }
 }

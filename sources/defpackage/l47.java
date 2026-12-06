@@ -1,34 +1,30 @@
 package defpackage;
-
-import android.util.Pair;
-public final class l47 implements Runnable {
+public final class l47 implements ov2 {
     public final byte a;
-    public final n47 b;
-    public final Pair c;
-    public final ue6 d;
-    public final rx6 e;
+    public final cq b;
+    public final ze6 c;
+    public final xx6 d;
 
-    public l47(n47 n47Var, Pair pair, ue6 ue6Var, rx6 rx6Var, byte b) {
+    public l47(cq cqVar, ze6 ze6Var, xx6 xx6Var, byte b) {
         this.a = b;
-        this.b = n47Var;
-        this.c = pair;
-        this.d = ue6Var;
-        this.e = rx6Var;
+        this.b = cqVar;
+        this.c = ze6Var;
+        this.d = xx6Var;
     }
 
     @Override
-    public final void run() {
+    public final void accept(Object obj) {
         byte b = this.a;
-        rx6 rx6Var = this.e;
-        ue6 ue6Var = this.d;
-        Pair pair = this.c;
-        n47 n47Var = this.b;
+        xx6 xx6Var = this.d;
+        ze6 ze6Var = this.c;
+        cq cqVar = this.b;
+        n47 n47Var = (n47) obj;
         switch (b) {
             case 0:
-                n47Var.b.i.s(((Integer) pair.first).intValue(), (d47) pair.second, ue6Var, rx6Var);
+                n47Var.u(cqVar.b, (j47) cqVar.c, ze6Var, xx6Var);
                 return;
             default:
-                n47Var.b.i.u(((Integer) pair.first).intValue(), (d47) pair.second, ue6Var, rx6Var);
+                n47Var.s(cqVar.b, (j47) cqVar.c, ze6Var, xx6Var);
                 return;
         }
     }

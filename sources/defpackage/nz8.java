@@ -1,15 +1,38 @@
 package defpackage;
-public final class nz8 implements Runnable {
-    public final byte a;
-    public final oz8 b;
 
-    public nz8(oz8 oz8Var, byte b) {
-        this.a = b;
-        this.b = oz8Var;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class nz8 implements xr5 {
+    public final Runnable[] a;
+
+    public nz8(Runnable[] runnableArr) {
+        this.a = runnableArr;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nz8.run():void");
+    public final void y(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        if (imageReceiver.B()) {
+            Runnable[] runnableArr = this.a;
+            if (runnableArr[0] != null) {
+                d99 y = imageReceiver.y();
+                if (y == null) {
+                    runnableArr[0].run();
+                    runnableArr[0] = null;
+                } else if (y.u()) {
+                    y.B0 = new dk8(runnableArr, (byte) 22);
+                } else {
+                    runnableArr[0].run();
+                    runnableArr[0] = null;
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void t(ImageReceiver imageReceiver) {
+    }
+
+    @Override
+    public final void D(int i, Drawable drawable) {
     }
 }

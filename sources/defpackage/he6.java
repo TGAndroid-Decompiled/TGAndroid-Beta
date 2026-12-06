@@ -1,19 +1,48 @@
 package defpackage;
+public final class he6 extends ie6 implements r76 {
+    public final u76 e;
+    public final jo7 f;
 
-import org.telegram.tgnet.RequestDelegate;
-public final class he6 implements RequestDelegate {
-    public final byte a;
-    public final ie6 b;
-    public final int c;
-
-    public he6(ie6 ie6Var, int i, byte b) {
-        this.a = b;
-        this.b = ie6Var;
-        this.c = i;
+    public he6(jo7 jo7Var, u76 u76Var, qx7 qx7Var) {
+        super(jo7Var, qx7Var);
+        this.f = jo7Var;
+        this.e = u76Var;
     }
 
     @Override
-    public final void run(org.telegram.tgnet.TLObject r13, org.telegram.tgnet.TLRPC.TL_error r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.he6.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
+    public final void b(u76 u76Var, k76 k76Var) {
+        u76 u76Var2 = this.e;
+        l76 l76Var = u76Var2.m().b;
+        if (l76Var == l76.a) {
+            this.f.h(this.a);
+            return;
+        }
+        l76 l76Var2 = null;
+        while (l76Var2 != l76Var) {
+            a(e());
+            l76Var2 = l76Var;
+            l76Var = u76Var2.m().b;
+        }
+    }
+
+    @Override
+    public final void c() {
+        this.e.m().b(this);
+    }
+
+    @Override
+    public final boolean d(u76 u76Var) {
+        if (this.e == u76Var) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean e() {
+        if (this.e.m().b.compareTo(l76.d) >= 0) {
+            return true;
+        }
+        return false;
     }
 }

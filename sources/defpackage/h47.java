@@ -1,16 +1,59 @@
 package defpackage;
 
-import java.io.IOException;
-public interface h47 {
-    void O(int i, d47 d47Var, ue6 ue6Var, rx6 rx6Var, int i2);
+import android.os.Bundle;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+import org.webrtc.JniCommon;
+public final class h47 implements Runnable {
+    public final byte a;
+    public final long b;
 
-    void j(int i, d47 d47Var, rx6 rx6Var);
+    public h47(byte b, long j) {
+        this.a = b;
+        this.b = j;
+    }
 
-    void k(int i, d47 d47Var, rx6 rx6Var);
-
-    void s(int i, d47 d47Var, ue6 ue6Var, rx6 rx6Var);
-
-    void u(int i, d47 d47Var, ue6 ue6Var, rx6 rx6Var);
-
-    void w(int i, d47 d47Var, ue6 ue6Var, rx6 rx6Var, IOException iOException, boolean z);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        long j = this.b;
+        switch (b) {
+            case 0:
+                JniCommon.nativeReleaseRef(j);
+                return;
+            case 1:
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    S.presentFragment(gw1.ga(j));
+                    return;
+                }
+                return;
+            case 2:
+                e S2 = LaunchActivity.S();
+                if (S2 != null) {
+                    S2.presentFragment(gw1.ga(j));
+                    return;
+                }
+                return;
+            case 3:
+                e S3 = LaunchActivity.S();
+                if (S3 != null) {
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("user_id", j);
+                    bundle.putBoolean("my_profile", true);
+                    bundle.putBoolean("open_gifts", true);
+                    S3.presentFragment(new ProfileActivity(bundle, null));
+                    return;
+                }
+                return;
+            default:
+                e S4 = LaunchActivity.S();
+                if (S4 != null) {
+                    S4.presentFragment(gw1.ga(j));
+                    return;
+                }
+                return;
+        }
+    }
 }

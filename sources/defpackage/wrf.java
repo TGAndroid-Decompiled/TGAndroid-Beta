@@ -1,25 +1,45 @@
 package defpackage;
-public abstract class wrf {
-    public static ubf a;
+public abstract class wrf implements Cloneable {
+    public final xrf a;
+    public xrf b;
 
-    public static synchronized orf a(crf crfVar) {
-        orf orfVar;
-        synchronized (wrf.class) {
-            ubf ubfVar = a;
-            if (ubfVar == null) {
-                ubfVar = new ubf((byte) 4);
-                a = ubfVar;
-            }
-            orfVar = (orf) ubfVar.c(crfVar);
+    public wrf(xrf xrfVar) {
+        this.a = xrfVar;
+        if (!xrfVar.g()) {
+            this.b = (xrf) xrfVar.h(4, null);
+        } else {
+            eg6.i("Default instance must be immutable.");
+            throw null;
         }
-        return orfVar;
     }
 
-    public static synchronized orf b() {
-        orf a2;
-        synchronized (wrf.class) {
-            a2 = a(new Object());
+    public final defpackage.xrf a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wrf.a():xrf");
+    }
+
+    public final xrf b() {
+        boolean g = this.b.g();
+        xrf xrfVar = this.b;
+        if (!g) {
+            return xrfVar;
         }
-        return a2;
+        xrfVar.getClass();
+        stf.c.a(xrfVar.getClass()).a(xrfVar);
+        xrfVar.d();
+        return this.b;
+    }
+
+    public final void c() {
+        if (!this.b.g()) {
+            xrf xrfVar = (xrf) this.a.h(4, null);
+            stf.c.a(xrfVar.getClass()).d(xrfVar, this.b);
+            this.b = xrfVar;
+        }
+    }
+
+    public final Object clone() {
+        wrf wrfVar = (wrf) this.a.h(5, null);
+        wrfVar.b = b();
+        return wrfVar;
     }
 }

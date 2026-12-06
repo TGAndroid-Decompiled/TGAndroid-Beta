@@ -1,36 +1,30 @@
 package defpackage;
-public final class wcd {
-    public final byte a;
-    public final long b;
 
-    public wcd(int i, long j) {
-        this.a = i;
-        this.b = j;
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public abstract class wcd extends Binder implements IInterface {
+    public wcd(String str) {
+        attachInterface(this, str);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof wcd) {
-                wcd wcdVar = (wcd) obj;
-                if (this.a == wcdVar.a && this.b == wcdVar.b) {
-                    return true;
-                }
-                return false;
+    public abstract boolean a(int i, Parcel parcel, Parcel parcel2, int i2);
+
+    @Override
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i > 16777215) {
+            if (super.onTransact(i, parcel, parcel2, i2)) {
+                return true;
             }
-            return false;
+        } else {
+            parcel.enforceInterface(getInterfaceDescriptor());
         }
-        return true;
+        return a(i, parcel, parcel2, i2);
     }
 
-    public final int hashCode() {
-        long j = this.b;
-        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
-        sb.append((int) this.a);
-        sb.append(", eventTimestamp=");
-        return wx6.q(sb, this.b, "}");
+    @Override
+    public final IBinder asBinder() {
+        return this;
     }
 }

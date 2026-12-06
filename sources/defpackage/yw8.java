@@ -1,27 +1,45 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class yw8 extends xx8 {
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        vl vlVar;
-        super.dispatchDraw(canvas);
-        em emVar = this.e;
-        if (emVar != null && (vlVar = emVar.k) != null) {
-            vlVar.w0(false);
-        }
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+public final class yw8 extends ee3 {
+    public int F = -1;
+    public final ProfileActivity G;
+
+    public yw8(ProfileActivity profileActivity) {
+        this.G = profileActivity;
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (getImageReceiver().E()) {
-            accessibilityNodeInfo.setText(ag6.M0(2131754793, null));
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ag6.M0(2131747491, null)));
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, ag6.M0(2131754813, null)));
-            return;
+    public final long K(long j, long j2, long j3) {
+        return 0L;
+    }
+
+    @Override
+    public final void N() {
+        ul.e3(new dk8(this, (byte) 16));
+    }
+
+    @Override
+    public final void P(ef9 ef9Var) {
+        RectF rectF = ProfileActivity.s7;
+        this.G.T3();
+    }
+
+    @Override
+    public final void m() {
+        boolean isEmpty = this.p.isEmpty();
+        boolean isEmpty2 = this.r.isEmpty();
+        boolean isEmpty3 = this.s.isEmpty();
+        boolean isEmpty4 = this.q.isEmpty();
+        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            ofFloat.addUpdateListener(new ud6(this, (byte) 24));
+            ofFloat.setDuration(this.e);
+            ofFloat.start();
+            this.F = this.G.getNotificationCenter().p(null, this.F, true);
         }
-        accessibilityNodeInfo.setVisibleToUser(false);
+        super.m();
     }
 }

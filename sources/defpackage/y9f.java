@@ -1,10 +1,17 @@
 package defpackage;
-public final class y9f {
-    public final haf a;
-    public final hsd b;
+public final class y9f implements nx7 {
+    public static final y9f a = new Object();
 
-    public y9f(dkb dkbVar) {
-        this.a = (haf) dkbVar.b;
-        this.b = (hsd) dkbVar.c;
+    static {
+        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

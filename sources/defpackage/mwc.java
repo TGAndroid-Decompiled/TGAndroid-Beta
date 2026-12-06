@@ -1,42 +1,36 @@
 package defpackage;
 
-import android.view.View;
-public final class mwc implements uu3 {
-    public final byte a;
-    public final twc b;
+import android.util.Base64;
+import java.util.ArrayList;
+import java.util.List;
+public abstract class mwc {
+    public static final us5 a = new us5(new int[]{0, 2, 1}, 3);
+    public static final us5 b = new us5(new int[]{0, 2, 1, 3, 4}, 5);
+    public static final us5 c = new us5(new int[]{0, 2, 1, 5, 3, 4}, 6);
+    public static final us5 d = us5.c(2, 1, 6, 5, 3, 4);
+    public static final us5 e = us5.c(2, 1, 7, 5, 6, 3, 4);
 
-    public mwc(twc twcVar, byte b) {
-        this.a = b;
-        this.b = twcVar;
-    }
-
-    @Override
-    public final void a(axa axaVar, float f, float f2) {
-        byte b = this.a;
-        twc twcVar = this.b;
-        switch (b) {
-            case 0:
-                twcVar.C = f;
-                twcVar.a.invalidate();
-                return;
-            case 1:
-                twcVar.c0 = f;
-                em1 em1Var = twcVar.a;
-                em1Var.invalidate();
-                if (em1Var.getParent() instanceof View) {
-                    ((View) em1Var.getParent()).invalidate();
-                    return;
+    public static rk7 a(List list) {
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < list.size(); i++) {
+            String str = (String) list.get(i);
+            String str2 = dkc.a;
+            String[] split = str.split("=", 2);
+            if (split.length != 2) {
+                vnd.f("VorbisUtil", "Failed to parse Vorbis comment: ".concat(str));
+            } else if (split[0].equals("METADATA_BLOCK_PICTURE")) {
+                try {
+                    arrayList.add(kk8.d(new r48(Base64.decode(split[1], 0))));
+                } catch (RuntimeException e2) {
+                    vnd.g("VorbisUtil", "Failed to parse vorbis picture", e2);
                 }
-                return;
-            default:
-                twcVar.a0 = f;
-                em1 em1Var2 = twcVar.a;
-                em1Var2.invalidate();
-                if (em1Var2.getParent() instanceof View) {
-                    ((View) em1Var2.getParent()).invalidate();
-                    return;
-                }
-                return;
+            } else {
+                arrayList.add(new jwc(split[0], split[1]));
+            }
         }
+        if (arrayList.isEmpty()) {
+            return null;
+        }
+        return new rk7(arrayList);
     }
 }

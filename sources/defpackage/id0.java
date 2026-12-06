@@ -1,55 +1,24 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class id0 implements ib6, ug3 {
-    public final ImageReceiver a;
-    public final pc0 b;
-    public long c;
-    public boolean d;
-    public final jd0 e;
-
-    public id0(jd0 jd0Var, View view) {
-        this.e = jd0Var;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.a = imageReceiver;
-        imageReceiver.q0(jd0Var.e / 2);
-        pc0 pc0Var = new pc0((hvb) null);
-        this.b = pc0Var;
-        pc0Var.s(pl.M(22.0f));
-    }
-
+import org.telegram.tgnet.TLRPC;
+public final class id0 extends dd0 {
     @Override
     public final void a() {
-        if (this.d) {
-            this.d = false;
-            this.a.K();
-        }
-        this.c = 0L;
+        qh7.s1(uic.t0).o3(this.d, (TLRPC.User) this.c, false);
     }
 
     @Override
-    public final int b(boolean z) {
-        if (z) {
-            return 0;
+    public final void b(Object... objArr) {
+        if (((Long) objArr[0]).longValue() == ((TLRPC.User) this.c).id) {
+            TLRPC.UserFull userFull = (TLRPC.UserFull) objArr[1];
+            boolean z = this.g;
+            if (z) {
+                if (z) {
+                    this.g = false;
+                    this.b.n(this.a, this.e);
+                }
+                this.f.accept(userFull);
+            }
         }
-        return -this.e.f;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof id0) || this.c != ((id0) obj).c) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int getHeight() {
-        return this.e.e;
-    }
-
-    @Override
-    public final int getWidth() {
-        return this.e.e;
     }
 }

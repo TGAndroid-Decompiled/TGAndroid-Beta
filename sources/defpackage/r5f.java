@@ -1,18 +1,16 @@
 package defpackage;
-public enum r5f implements xwd {
-    TYPE_UNKNOWN(0),
-    TYPE_THIN(1),
-    TYPE_THICK(2),
-    TYPE_GMV(3);
-    
-    public final byte a;
 
-    r5f(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
-    }
+import java.util.AbstractCollection;
+public final class r5f {
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public Boolean f;
+    public Boolean g;
+    public Boolean h;
+    public Integer i;
+    public Integer j;
+    public AbstractCollection k;
 }

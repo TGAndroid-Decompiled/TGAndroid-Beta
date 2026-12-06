@@ -1,6 +1,39 @@
 package defpackage;
-public interface x21 {
-    void D(y21 y21Var, i21 i21Var, j21 j21Var, tw twVar);
+public final class x21 extends yn4 {
+    public final byte a;
 
-    void c(y21 y21Var, i21 i21Var, ts0 ts0Var, j62 j62Var);
+    public x21(byte b) {
+        this.a = b;
+    }
+
+    @Override
+    public final float a(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((d31) obj).inOutOffset;
+            case 1:
+                return ((yn6) obj).O;
+            default:
+                return ((yn6) obj).N;
+        }
+    }
+
+    @Override
+    public final void b(Object obj, float f) {
+        switch (this.a) {
+            case 0:
+                d31.b((d31) obj, f);
+                return;
+            case 1:
+                yn6 yn6Var = (yn6) obj;
+                yn6Var.O = f;
+                yn6Var.invalidate();
+                return;
+            default:
+                yn6 yn6Var2 = (yn6) obj;
+                yn6Var2.N = f;
+                yn6Var2.invalidate();
+                return;
+        }
+    }
 }

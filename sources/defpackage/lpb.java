@@ -1,3 +1,3 @@
 package defpackage;
-public final class lpb extends f73 {
+public abstract class lpb {
 }

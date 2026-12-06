@@ -1,20 +1,17 @@
 package defpackage;
-public enum mxe implements vjd {
-    SOURCE_UNKNOWN(0),
-    BITMAP(1),
-    BYTEARRAY(2),
-    BYTEBUFFER(3),
-    FILEPATH(4),
-    ANDROID_MEDIA_IMAGE(5);
-    
-    public final byte a;
+public final class mxe implements nx7 {
+    public static final mxe a = new Object();
 
-    mxe(int i) {
-        this.a = i;
+    static {
+        pvb.y(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, new gwd(1)), 2)));
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

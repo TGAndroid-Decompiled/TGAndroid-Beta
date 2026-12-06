@@ -1,16 +1,16 @@
 package defpackage;
+public final class kfd {
+    public final oc6 a;
+    public final eb4[] b;
+    public final boolean c;
+    public final short d;
+    public final fg9 e;
 
-import com.google.android.gms.common.api.Scope;
-public abstract class kfd {
-    public static final vv5 a;
-    public static final no b;
-
-    static {
-        ?? obj = new Object();
-        vv5 vv5Var = new vv5((byte) 2);
-        a = vv5Var;
-        new Scope(1, "profile");
-        new Scope(1, "email");
-        b = new no("SignIn.API", vv5Var, obj);
+    public kfd(fg9 fg9Var, oc6 oc6Var, eb4[] eb4VarArr, boolean z, int i) {
+        this.e = fg9Var;
+        this.a = oc6Var;
+        this.b = eb4VarArr;
+        this.c = z;
+        this.d = i;
     }
 }

@@ -1,58 +1,71 @@
 package defpackage;
 
-import android.content.Intent;
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class fn9 implements s42 {
-    public final w22 a;
-    public final nn9 b;
+import org.telegram.tgnet.tl.TL_iv;
+public final class fn9 implements Runnable {
+    public final byte a;
+    public final yn9 b;
+    public final ql0 c;
 
-    public fn9(nn9 nn9Var, w22 w22Var) {
-        this.b = nn9Var;
-        this.a = w22Var;
+    public fn9(yn9 yn9Var, ql0 ql0Var, byte b) {
+        this.a = b;
+        this.b = yn9Var;
+        this.c = ql0Var;
     }
 
     @Override
-    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        String str2;
-        boolean isEmpty = arrayList.isEmpty();
-        nn9 nn9Var = this.b;
-        if (!isEmpty) {
-            nn9Var.Q.d2((String) arrayList.get(0));
-        } else if (!arrayList3.isEmpty()) {
-            dp9 dp9Var = nn9Var.Q;
-            e97 e97Var = (e97) arrayList3.get(0);
-            dp9Var.getClass();
-            if (e97Var != null && e97Var.F0() != null) {
-                TLRPC.Document F0 = e97Var.F0();
-                TLRPC.Message message = e97Var.k;
-                if (message != null) {
-                    str2 = message.attachPath;
+    public final void run() {
+        byte b = this.a;
+        ql0 ql0Var = this.c;
+        yn9 yn9Var = this.b;
+        switch (b) {
+            case 0:
+                View J1 = yn9Var.Q.J1(ql0Var);
+                boolean z = J1 instanceof fq9;
+                op9 op9Var = yn9Var.Q;
+                if (z) {
+                    ((fq9) J1).g(ql0Var, op9Var.getMapDelegate());
+                    return;
                 } else {
-                    str2 = null;
+                    op9Var.h3.O(false);
+                    return;
                 }
-                dp9Var.e2(F0, str2);
-            }
+            case 1:
+                op9 op9Var2 = yn9Var.Q;
+                ArrayList arrayList = op9.B4;
+                TL_iv.pageBlockPullquote pageblockpullquote = new TL_iv.pageBlockPullquote();
+                pageblockpullquote.caption = new TL_iv.textEmpty();
+                op9Var2.e5(this.c, pageblockpullquote, 0, 0, false, false);
+                return;
+            case 2:
+                yn9Var.Q.f5(ql0Var, new TL_iv.pageBlockPreformatted());
+                return;
+            case 3:
+                yn9Var.Q.f5(ql0Var, new TL_iv.pageBlockFooter());
+                return;
+            case 4:
+                yn9Var.Q.f5(ql0Var, new TL_iv.pageBlockParagraph());
+                return;
+            case 5:
+                op9 op9Var3 = yn9Var.Q;
+                ArrayList arrayList2 = op9.B4;
+                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
+                pageblockblockquote.caption = new TL_iv.textEmpty();
+                op9Var3.e5(this.c, pageblockblockquote, 0, 0, false, false);
+                return;
+            case 6:
+                yn9Var.Q.g5(ql0Var, 0);
+                return;
+            case 7:
+                yn9Var.Q.g5(ql0Var, 1);
+                return;
+            case 8:
+                yn9Var.Q.g5(ql0Var, 2);
+                return;
+            default:
+                yn9Var.Q.g5(ql0Var, 3);
+                return;
         }
-        this.a.W(true);
-    }
-
-    @Override
-    public final void z() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.setType("*/*");
-            this.b.startActivityForResult(intent, 21);
-        } catch (Exception e) {
-            ef4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void T() {
-    }
-
-    @Override
-    public final void n(ArrayList arrayList, boolean z, int i, long j) {
     }
 }

@@ -1,10 +1,14 @@
 package defpackage;
-
-import android.media.RouteDiscoveryPreference;
 public final class ue3 {
-    static {
-        te3.c();
-        ps5 ps5Var = rs5.b;
-        new RouteDiscoveryPreference.Builder(yf9.e, false).build();
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+
+    public ue3(int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 }

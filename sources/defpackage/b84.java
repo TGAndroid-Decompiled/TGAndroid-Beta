@@ -1,9 +1,19 @@
 package defpackage;
+public final class b84 {
+    public final long a;
+    public final long b;
 
-import android.media.MediaDataSource;
-import android.media.MediaMetadataRetriever;
-public abstract class b84 {
-    public static void a(MediaMetadataRetriever mediaMetadataRetriever, MediaDataSource mediaDataSource) {
-        mediaMetadataRetriever.setDataSource(mediaDataSource);
+    public b84(long j, long j2) {
+        if (j2 == 0) {
+            this.a = 0L;
+            this.b = 1L;
+            return;
+        }
+        this.a = j;
+        this.b = j2;
+    }
+
+    public final String toString() {
+        return this.a + "/" + this.b;
     }
 }

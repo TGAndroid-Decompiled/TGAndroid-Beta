@@ -1,30 +1,17 @@
 package defpackage;
+public final class l65 implements jkc {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-import org.telegram.ui.Wallet.c;
-public final class l65 implements Runnable {
-    public volatile boolean a;
-    public Runnable b;
-    public final String c;
-    public final long d;
-    public final String e;
-    public final byte[] f;
-    public final yjc h;
-    public final c n;
-
-    public l65(c cVar, String str, long j, String str2, byte[] bArr, yjc yjcVar) {
-        this.n = cVar;
-        this.c = str;
-        this.d = j;
-        this.e = str2;
-        this.f = bArr;
-        this.h = yjcVar;
+    public l65(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final synchronized void run() {
-        if (this.a) {
-            return;
-        }
-        this.b = this.n.b.emulateSend(this.c, this.d, this.e, this.f, new gg2(this, this.h, (byte) 20));
+    public final void a(java.lang.Object r19, java.lang.Object r20, java.lang.Object r21, java.lang.Object r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.l65.a(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object):void");
     }
 }

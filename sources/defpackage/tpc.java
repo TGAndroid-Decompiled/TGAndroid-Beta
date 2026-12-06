@@ -1,8 +1,8 @@
 package defpackage;
-public interface tpc {
-    void a(int i);
 
-    void b(float f, int i, int i2);
-
-    void c(int i);
+import java.util.ArrayList;
+public final class tpc {
+    public rpc b;
+    public final ArrayList a = new ArrayList();
+    public final spc c = new Object();
 }

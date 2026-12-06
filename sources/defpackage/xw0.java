@@ -1,36 +1,48 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class xw0 implements fkc {
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+public final class xw0 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final vx0 b;
+    public final ay0 b;
+    public final int c;
+    public final int d;
 
-    public xw0(vx0 vx0Var, byte b) {
+    public xw0(ay0 ay0Var, int i, int i2, byte b) {
         this.a = b;
-        this.b = vx0Var;
+        this.b = ay0Var;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        boolean z;
         byte b = this.a;
-        vx0 vx0Var = this.b;
+        int i = this.d;
+        int i2 = this.c;
+        ay0 ay0Var = this.b;
         switch (b) {
             case 0:
-                Boolean bool = (Boolean) obj;
-                nx0 nx0Var = vx0Var.E;
-                if (nx0Var != null) {
-                    if (bool.booleanValue()) {
-                        nx0Var.Q = System.currentTimeMillis();
-                        nx0Var.v("main_button_pressed", null);
-                        return;
+                Paint paint = ay0Var.R;
+                paint.setColor(qo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
+                ay0Var.F();
+                ay0Var.f.invalidate();
+                uw uwVar = ay0Var.Z0;
+                if (uwVar != null) {
+                    if (ul.B(paint.getColor()) <= 0.721f) {
+                        z = true;
+                    } else {
+                        z = false;
                     }
-                    nx0Var.Q = System.currentTimeMillis();
-                    nx0Var.v("secondary_button_pressed", null);
-                    return;
+                    uwVar.b(z, false);
+                    ay0Var.Z0.setBackgroundColor(paint.getColor());
                 }
+                ay0Var.K();
                 return;
             default:
-                pl.e3(new x30(vx0Var, (TLRPC.UserFull) obj, (byte) 20));
+                ay0Var.T = qo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                ay0Var.i();
                 return;
         }
     }

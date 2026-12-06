@@ -1,36 +1,41 @@
 package defpackage;
 
-import android.view.View;
-public final class iz implements View.OnClickListener {
-    public final byte a;
-    public final tz b;
+import android.os.Parcel;
+import android.os.Parcelable;
+public enum iz implements Parcelable {
+    NONE("none"),
+    INDIRECT("indirect"),
+    DIRECT("direct");
+    
+    public static final Parcelable.Creator<iz> CREATOR = new pmd((byte) 10);
+    public final String a;
 
-    public iz(tz tzVar, byte b) {
-        this.a = b;
-        this.b = tzVar;
+    iz(String str) {
+        this.a = str;
+    }
+
+    public static iz a(String str) {
+        iz[] values;
+        for (iz izVar : values()) {
+            if (str.equals(izVar.a)) {
+                return izVar;
+            }
+        }
+        throw new Exception(xg4.y("Attestation conveyance preference ", str, " not supported"));
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        tz tzVar = this.b;
-        switch (b) {
-            case 0:
-                tzVar.dismiss();
-                return;
-            case 1:
-                int value = tzVar.T1.getValue();
-                int e = (int) tzVar.c2.e();
-                if (value < e) {
-                    pl.B3(tzVar.R1);
-                    a10.v(ag6.G(e, "Gift2AuctionMinimumBidIncreased", new Object[0]), new c41(tzVar.c, tzVar.H0), 2131624068, 36);
-                    return;
-                }
-                tzVar.W0(value);
-                return;
-            default:
-                tzVar.T1.setValueAnimated((int) tzVar.c2.e());
-                return;
-        }
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

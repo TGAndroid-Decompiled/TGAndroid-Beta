@@ -1,83 +1,62 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
-public final class x41 {
-    public static volatile x41[] g = new x41[4];
-    public static final Object[] h = new Object[4];
-    public final int a;
-    public long b;
-    public TL_account.connectedBots c;
-    public final ArrayList d = new ArrayList();
-    public boolean e;
-    public boolean f;
+import android.util.Log;
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.Iterator;
+public final class x41 implements AutoCloseable {
+    public final String[] a;
+    public final ArrayDeque b;
 
-    static {
-        for (int i = 0; i < 4; i++) {
-            h[i] = new Object();
-        }
-    }
-
-    public x41(int i) {
-        this.a = i;
-    }
-
-    public static x41 a(int i) {
-        x41 x41Var;
-        x41 x41Var2 = g[i];
-        if (x41Var2 == null) {
-            synchronized (h[i]) {
-                x41Var = g[i];
-                if (x41Var == null) {
-                    x41[] x41VarArr = g;
-                    x41 x41Var3 = new x41(i);
-                    x41VarArr[i] = x41Var3;
-                    x41Var = x41Var3;
+    public x41(Object obj, String str, ArrayDeque arrayDeque) {
+        this.b = arrayDeque;
+        if (obj != null) {
+            arrayDeque.addFirst(new w41(obj, str));
+            if (Log.isLoggable("CarApp.Bun", 2)) {
+                int min = Math.min(arrayDeque.size(), 11);
+                String[] strArr = this.a;
+                if (strArr == null) {
+                    strArr = new String[12];
+                    this.a = strArr;
                 }
-            }
-            return x41Var;
-        }
-        return x41Var2;
-    }
-
-    public final void b() {
-        this.f = false;
-        c(null);
-    }
-
-    public final void c(fkc fkcVar) {
-        boolean z;
-        if (fkcVar != null) {
-            this.d.add(fkcVar);
-        }
-        if (!this.e) {
-            if (System.currentTimeMillis() - this.b <= 60000 && (z = this.f)) {
-                if (z) {
-                    d();
-                    return;
+                String str2 = strArr[min];
+                if (str2 == null) {
+                    char[] cArr = new char[min];
+                    Arrays.fill(cArr, ' ');
+                    String str3 = new String(cArr);
+                    if (min == 11) {
+                        str2 = str3.concat("...");
+                    } else {
+                        str2 = str3;
+                    }
+                    this.a[min] = str2;
                 }
-                return;
-            }
-            this.e = true;
-            ConnectionsManager.getInstance(this.a).sendRequest(new TL_account.getConnectedBots(), new gf(this, (byte) 8));
-        }
-    }
-
-    public final void d() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.d;
-            if (i < arrayList.size()) {
-                if (arrayList.get(i) != null) {
-                    ((fkc) arrayList.get(i)).a(this.c);
-                }
-                i++;
-            } else {
-                arrayList.clear();
-                rt7.f(this.a).k(rt7.d4, new Object[0]);
-                return;
+                Log.v("CarApp.Bun", str2.concat(z41.i(obj.getClass()) + " " + str));
             }
         }
+    }
+
+    public final String a() {
+        StringBuilder sb = new StringBuilder();
+        ArrayDeque arrayDeque = this.b;
+        int min = Math.min(arrayDeque.size(), 8);
+        Iterator descendingIterator = arrayDeque.descendingIterator();
+        while (descendingIterator.hasNext()) {
+            int i = min - 1;
+            if (min <= 0) {
+                break;
+            }
+            sb.append(((w41) descendingIterator.next()).a());
+            min = i;
+        }
+        if (descendingIterator.hasNext()) {
+            sb.append("[...]");
+        }
+        return sb.toString();
+    }
+
+    @Override
+    public final void close() {
+        this.b.removeFirst();
     }
 }

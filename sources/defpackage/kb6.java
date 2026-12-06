@@ -1,521 +1,167 @@
 package defpackage;
 
-import android.view.animation.Interpolator;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
-public final class kb6 implements Iterable {
-    public final gb6 a;
-    public final ta4 c;
-    public final jb6 d;
-    public boolean f;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList e = new ArrayList();
+import android.graphics.Color;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.RuntimeShader;
+import java.util.Arrays;
+public final class kb6 {
+    public float A;
+    public boolean B;
+    public final RenderNode a;
+    public final RuntimeShader b;
+    public RuntimeShader c;
+    public RuntimeShader d;
+    public RenderEffect e;
+    public RenderEffect[] f;
+    public float[] g;
+    public float[] h;
+    public int i;
+    public float j;
+    public float k;
+    public float l;
+    public float m;
+    public float n;
+    public float o;
+    public float p;
+    public float q;
+    public float r;
+    public int s;
+    public float t;
+    public float u;
+    public float v;
+    public float w;
+    public float x;
+    public float y;
+    public float z;
 
-    public kb6(gb6 gb6Var, Interpolator interpolator, long j) {
-        this.a = gb6Var;
-        this.d = new jb6(this, gb6Var);
-        if (interpolator != null && j > 0) {
-            this.c = new ta4(0, new qj4(this, (byte) 11), interpolator, j);
-        } else {
-            this.c = null;
-        }
+    public kb6(RenderNode renderNode) {
+        this.a = renderNode;
+        RuntimeShader e = fc.e(ul.x2(null, 2131624084));
+        this.b = e;
+        this.d = e;
+        RenderEffect createRuntimeShaderEffect = RenderEffect.createRuntimeShaderEffect(e, "img");
+        this.e = createRuntimeShaderEffect;
+        renderNode.setRenderEffect(createRuntimeShaderEffect);
     }
 
-    public final void h(float f) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        boolean z6;
-        boolean z7;
-        boolean z8;
-        boolean z9;
-        jb6 jb6Var = this.d;
-        boolean a = jb6Var.b.a(f);
-        if (!jb6Var.d.a(f) && !a) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (!jb6Var.e.a(f) && !z) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        if (!jb6Var.f.a(f) && !z2) {
-            z3 = false;
-        } else {
-            z3 = true;
-        }
-        if (!jb6Var.g.a(f) && !z3) {
-            z4 = false;
-        } else {
-            z4 = true;
-        }
-        if (!jb6Var.c.a(f) && !z4) {
-            z5 = false;
-        } else {
-            z5 = true;
-        }
-        if (!jb6Var.a.r(f) && !z5) {
-            z6 = false;
-        } else {
-            z6 = true;
-        }
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            hb6 hb6Var = (hb6) obj;
-            boolean a2 = hb6Var.c.a(f);
-            if (!hb6Var.d.a(f) && !a2) {
-                z7 = false;
-            } else {
-                z7 = true;
-            }
-            if (!hb6Var.e.a(f) && !z7) {
-                z8 = false;
-            } else {
-                z8 = true;
-            }
-            if (!hb6Var.f.a(f) && !z8) {
-                z9 = false;
-            } else {
-                z9 = true;
-            }
-            Object obj2 = hb6Var.a;
-            if (obj2 instanceof rkc) {
-                if (!((rkc) obj2).a(f) && !z9) {
-                    z9 = false;
-                } else {
-                    z9 = true;
-                }
-            }
-            if (!z9 && !z6) {
-                z6 = false;
-            } else {
-                z6 = true;
-            }
-        }
-        if (z6) {
-            this.a.E();
-            if (f == 1.0f) {
-                l(true);
-            }
-        }
-    }
-
-    public final hb6 i(int i) {
-        return (hb6) this.b.get(i);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.b.iterator();
-    }
-
-    public final void j(boolean z) {
-        ArrayList arrayList;
-        boolean z2;
-        ArrayList arrayList2 = this.e;
-        int size = arrayList2.size();
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        int i4 = 0;
-        int i5 = 0;
-        while (i5 < size) {
-            Object obj = arrayList2.get(i5);
-            i5++;
-            hb6 hb6Var = (hb6) obj;
-            Object obj2 = hb6Var.a;
-            qkc qkcVar = hb6Var.f;
-            rkc rkcVar = hb6Var.e;
-            if (obj2 instanceof ib6) {
-                ib6 ib6Var = (ib6) obj2;
-                if (hb6Var.b == 0) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                arrayList2.size();
-                int b = ib6Var.b(z2);
-                int width = ib6Var.getWidth();
-                int height = ib6Var.getHeight();
-                int i6 = b + width + i;
-                int i7 = i2 + b + height;
-                if (z && hb6Var.c() > 0.0f) {
-                    float f = i;
-                    float f2 = i2;
-                    float f3 = i6;
-                    arrayList = arrayList2;
-                    float f4 = i7;
-                    if (rkcVar.b(f, f2, f3, f4)) {
-                        k();
-                        rkcVar.e(f, f2, f3, f4);
-                    }
-                    float f5 = b;
-                    if (qkcVar.b(f5)) {
-                        k();
-                        qkcVar.c = f5;
-                    }
-                } else {
-                    arrayList = arrayList2;
-                    rkcVar.d(i, i2, i6, i7);
-                    qkcVar.d(b);
-                }
-                i3 = Math.max(i3, width);
-                i4 = Math.max(i4, height);
-                i2 = i7;
-                i = i6;
-            } else {
-                arrayList = arrayList2;
-            }
-            arrayList2 = arrayList;
-        }
-        ArrayList arrayList3 = this.b;
-        if (z) {
-            int size2 = arrayList3.size();
-            int i8 = 0;
-            while (i8 < size2) {
-                Object obj3 = arrayList3.get(i8);
-                i8++;
-                Object obj4 = ((hb6) obj3).a;
-            }
-        }
-        int size3 = arrayList3.size();
-        int i9 = 0;
-        while (i9 < size3) {
-            Object obj5 = arrayList3.get(i9);
-            i9++;
-            Object obj6 = ((hb6) obj5).a;
-        }
-        jb6 jb6Var = this.d;
-        if (z) {
-            qkc qkcVar2 = jb6Var.f;
-            gb6 gb6Var = jb6Var.a;
-            qkc qkcVar3 = jb6Var.e;
-            qkc qkcVar4 = jb6Var.d;
-            qkc qkcVar5 = jb6Var.g;
-            float f6 = i;
-            if (qkcVar2.b(f6)) {
-                k();
-                jb6Var.f.c = f6;
-            }
-            float f7 = i2;
-            if (qkcVar5.b(f7)) {
-                k();
-                qkcVar5.c = f7;
-            }
-            float f8 = i3;
-            if (qkcVar4.b(f8)) {
-                k();
-                qkcVar4.c = f8;
-            }
-            float f9 = i4;
-            if (qkcVar3.b(f9)) {
-                k();
-                qkcVar3.c = f9;
-            }
-            if (gb6Var.q()) {
-                k();
-                gb6Var.u();
-                return;
-            }
+    public final void a(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
+        if (this.x == f && this.y == f2 && this.z == f3 && this.A == f4 && this.t == f5 && this.u == f6 && this.v == f7 && this.w == f8) {
             return;
         }
-        jb6Var.f.d(i);
-        jb6Var.g.d(i2);
-        jb6Var.d.d(i3);
-        jb6Var.e.d(i4);
-        jb6Var.a.d();
+        this.x = f;
+        this.y = f2;
+        this.z = f3;
+        this.A = f4;
+        this.t = f5;
+        this.u = f6;
+        this.v = f7;
+        this.w = f8;
+        this.B = true;
     }
 
-    public final void k() {
-        if (!this.f) {
-            this.f = true;
-            ta4 ta4Var = this.c;
-            if (ta4Var != null) {
-                ta4Var.b();
-                l(false);
-                ta4Var.c(0.0f);
-                return;
-            }
-            l(false);
+    public final void b(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9, float f10, float f11, int i, float f12, float f13, int i2) {
+        float f14;
+        float f15;
+        float f16;
+        float f17;
+        int length;
+        float f18 = f5 + f8;
+        if (f18 > f2) {
+            float f19 = f5 / f18;
+            f14 = f2 * f19;
+            f15 = (1.0f - f19) * f2;
+        } else {
+            f14 = f5;
+            f15 = f8;
         }
-    }
-
-    public final void l(boolean z) {
-        ArrayList arrayList = this.b;
-        boolean z2 = false;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            hb6 hb6Var = (hb6) arrayList.get(size);
-            hb6Var.a(z);
-            if (hb6Var.c() == 0.0f && hb6Var.h) {
-                arrayList.remove(size);
-                Object obj = hb6Var.a;
-                if (obj instanceof ug3) {
-                    ((ug3) obj).a();
+        float f20 = f6 + f7;
+        if (f20 > f2) {
+            float f21 = f6 / f20;
+            f16 = f2 * f21;
+            f17 = (1.0f - f21) * f2;
+        } else {
+            f16 = f6;
+            f17 = f7;
+        }
+        if (this.i != i2 || Math.abs(this.j - f) > 0.1f || Math.abs(this.k - f2) > 0.1f || Math.abs(this.l - f14) > 0.1f || Math.abs(this.m - f16) > 0.1f || Math.abs(this.n - f17) > 0.1f || Math.abs(this.o - f15) > 0.1f || Math.abs(this.p - f9) > 0.1f || Math.abs(this.q - f10) > 0.1f || Math.abs(this.r - f11) > 0.1f || this.s != i || this.B) {
+            this.B = false;
+            if (this.t > 0.0f) {
+                RuntimeShader runtimeShader = this.c;
+                if (runtimeShader == null) {
+                    fc.c();
+                    runtimeShader = fc.e(ul.x2(null, 2131624083));
+                    this.c = runtimeShader;
                 }
-                z2 = true;
-            }
-        }
-        if (z2) {
-            arrayList.trimToSize();
-        }
-        jb6 jb6Var = this.d;
-        jb6Var.b.c(z);
-        jb6Var.d.c(z);
-        jb6Var.e.c(z);
-        jb6Var.f.c(z);
-        jb6Var.g.c(z);
-        jb6Var.c.c(z);
-        jb6Var.a.l(z);
-    }
-
-    public final void m(List list, boolean z) {
-        boolean isEmpty;
-        boolean z2;
-        boolean z3;
-        int i;
-        boolean z4;
-        int i2;
-        ta4 ta4Var = this.c;
-        jb6 jb6Var = this.d;
-        ArrayList arrayList = this.e;
-        ArrayList arrayList2 = this.b;
-        if (!z) {
-            if (ta4Var != null) {
-                ta4Var.b();
-                l(false);
-                ta4Var.c(0.0f);
+                this.d = runtimeShader;
             } else {
-                l(false);
+                this.d = this.b;
             }
-            for (int size = arrayList2.size() - 1; size >= 0; size--) {
-                Object obj = ((hb6) arrayList2.get(size)).a;
-                if (obj instanceof ug3) {
-                    ((ug3) obj).a();
-                }
+            this.s = i;
+            float alpha = Color.alpha(i) / 255.0f;
+            float f22 = 1.0f / i2;
+            this.i = i2;
+            this.j = f;
+            this.k = f2;
+            this.n = f17;
+            this.m = f16;
+            this.o = f15;
+            this.l = f14;
+            this.p = f9;
+            this.d.setFloatUniform("size", (f / 2.0f) * f22, (f2 / 2.0f) * f22);
+            this.d.setFloatUniform("radius", f17 * f22, f16 * f22, f15 * f22, f14 * f22);
+            this.d.setFloatUniform("thickness", f9 * f22);
+            RuntimeShader runtimeShader2 = this.d;
+            this.q = f10;
+            runtimeShader2.setFloatUniform("refract_intensity", f10);
+            RuntimeShader runtimeShader3 = this.d;
+            this.r = f11;
+            runtimeShader3.setFloatUniform("refract_index", f11);
+            this.d.setFloatUniform("foreground_color_premultiplied", (Color.red(i) / 255.0f) * alpha, (Color.green(i) / 255.0f) * alpha, (Color.blue(i) / 255.0f) * alpha, alpha);
+            RuntimeShader runtimeShader4 = this.d;
+            if (runtimeShader4 == this.c) {
+                runtimeShader4.setFloatUniform("arrow", this.t * f22, this.u * f22, this.v * f22, this.w * f22);
+                this.d.setFloatUniform("arrow_axis", this.x * f22, this.y * f22, this.z, this.A);
             }
-            arrayList2.clear();
-            arrayList.clear();
-            if (list != null) {
-                i2 = list.size();
+            int i3 = (i2 * i2) + 1;
+            RenderEffect[] renderEffectArr = this.f;
+            if (renderEffectArr != null && renderEffectArr.length == i3) {
+                Arrays.fill(renderEffectArr, (Object) null);
             } else {
-                i2 = 0;
+                this.f = new RenderEffect[i3];
+                this.g = new float[i3];
+                this.h = new float[i3];
             }
-            if (i2 > 0) {
-                arrayList2.ensureCapacity(i2);
-                arrayList.ensureCapacity(i2);
-                for (Object obj2 : list) {
-                    hb6 hb6Var = new hb6(arrayList.size(), obj2, true);
-                    arrayList2.add(hb6Var);
-                    arrayList.add(hb6Var);
-                }
-                arrayList2.trimToSize();
-                arrayList.trimToSize();
-            }
-            jb6Var.a(i2, false);
-            j(false);
-            this.a.E();
-            return;
         }
-        if (list != null && !list.isEmpty()) {
-            if (arrayList.size() == list.size()) {
-                for (int i3 = 0; i3 < list.size(); i3++) {
-                    if (((hb6) arrayList.get(i3)).equals(list.get(i3))) {
-                    }
-                }
-                isEmpty = true;
+        float f23 = i2;
+        float f24 = (((f / 2.0f) + f3) - f12) / f23;
+        float f25 = (((f2 / 2.0f) + f4) - f13) / f23;
+        if (f12 == ((int) f12) && f13 == ((int) f13)) {
+            int i4 = (int) (-f13);
+            int i5 = i4 % i2;
+            if (i5 == 0) {
+                i5 = 0;
+            } else if ((((i4 ^ i2) >> 31) | 1) <= 0) {
+                i5 += i2;
             }
-            isEmpty = false;
-            break;
+            int i6 = (int) (-f12);
+            int i7 = i6 % i2;
+            length = (i5 * i2) + (i7 == 0 ? 0 : (((i6 ^ i2) >> 31) | 1) > 0 ? i7 : i7 + i2);
+        } else {
+            length = this.f.length - 1;
         }
-        isEmpty = arrayList.isEmpty();
-        if (!isEmpty) {
-            k();
-            if (list != null && !list.isEmpty()) {
-                boolean z5 = false;
-                int i4 = 0;
-                boolean z6 = false;
-                for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-                    hb6 hb6Var2 = (hb6) arrayList2.get(i5);
-                    Object obj3 = hb6Var2.a;
-                    qkc qkcVar = hb6Var2.d;
-                    qkc qkcVar2 = hb6Var2.c;
-                    int indexOf = list.indexOf(obj3);
-                    if (indexOf != -1) {
-                        i4++;
-                        float f = indexOf;
-                        if (qkcVar2.b(f)) {
-                            k();
-                            qkcVar2.c = f;
-                        }
-                        if (hb6Var2.b != indexOf) {
-                            hb6Var2.b = indexOf;
-                            if (!z5 && hb6Var2.h) {
-                                z5 = false;
-                            } else {
-                                z5 = true;
-                            }
-                            z6 = true;
-                        }
-                        if (qkcVar.b(1.0f)) {
-                            k();
-                            qkcVar.c = 1.0f;
-                            hb6Var2.h = false;
-                            arrayList.add(hb6Var2);
-                            jb6Var.a(arrayList.size(), true);
-                            z5 = true;
-                        }
-                    } else if (qkcVar.b(0.0f)) {
-                        k();
-                        qkcVar.c = 0.0f;
-                        hb6Var2.h = true;
-                        if (z5) {
-                            z4 = arrayList.remove(hb6Var2);
-                        } else {
-                            int binarySearch = Collections.binarySearch(arrayList, hb6Var2);
-                            if (binarySearch >= 0) {
-                                arrayList.remove(binarySearch);
-                                z4 = true;
-                            } else {
-                                z4 = false;
-                            }
-                        }
-                        if (z4) {
-                            jb6Var.a(arrayList.size(), true);
-                        } else {
-                            ab8.i();
-                            return;
-                        }
-                    } else {
-                        continue;
-                    }
-                }
-                if (z5) {
-                    Collections.sort(arrayList);
-                }
-                if (i4 < list.size()) {
-                    arrayList2.ensureCapacity((list.size() - i4) + arrayList2.size());
-                    int i6 = 0;
-                    for (Object obj4 : list) {
-                        if (obj4 == null) {
-                            int size2 = arrayList2.size();
-                            i = 0;
-                            int i7 = 0;
-                            while (i7 < size2) {
-                                Object obj5 = arrayList2.get(i7);
-                                i7++;
-                                if (((hb6) obj5).a == null) {
-                                    break;
-                                }
-                                i++;
-                            }
-                            i = -1;
-                        } else {
-                            int size3 = arrayList2.size();
-                            i = 0;
-                            int i8 = 0;
-                            while (i8 < size3) {
-                                Object obj6 = arrayList2.get(i8);
-                                i8++;
-                                if (obj4.equals(((hb6) obj6).a)) {
-                                    break;
-                                }
-                                i++;
-                            }
-                            i = -1;
-                        }
-                        if (i == -1) {
-                            if (i6 != arrayList2.size()) {
-                                z6 = true;
-                            }
-                            k();
-                            hb6 hb6Var3 = new hb6(i6, obj4, false);
-                            hb6Var3.d.c = 1.0f;
-                            hb6Var3.h = false;
-                            arrayList2.add(hb6Var3);
-                            int binarySearch2 = Collections.binarySearch(arrayList, hb6Var3);
-                            if (binarySearch2 < 0) {
-                                arrayList.add((-binarySearch2) - 1, hb6Var3);
-                                jb6Var.a(arrayList.size(), true);
-                            } else {
-                                zf6.i("Element already exists in list");
-                                return;
-                            }
-                        }
-                        i6++;
-                    }
-                }
-                z3 = z6;
-                z2 = true;
-            } else {
-                if (!this.f) {
-                    int size4 = arrayList2.size();
-                    int i9 = 0;
-                    while (true) {
-                        if (i9 >= size4) {
-                            break;
-                        }
-                        Object obj7 = arrayList2.get(i9);
-                        i9++;
-                        if (((hb6) obj7).d.b(0.0f)) {
-                            k();
-                            break;
-                        }
-                    }
-                }
-                if (this.f) {
-                    int size5 = arrayList2.size();
-                    int i10 = 0;
-                    while (i10 < size5) {
-                        Object obj8 = arrayList2.get(i10);
-                        i10++;
-                        hb6 hb6Var4 = (hb6) obj8;
-                        if (hb6Var4.d.b(0.0f)) {
-                            k();
-                            hb6Var4.d.c = 0.0f;
-                            hb6Var4.h = true;
-                            int binarySearch3 = Collections.binarySearch(arrayList, hb6Var4);
-                            if (binarySearch3 >= 0) {
-                                arrayList.remove(binarySearch3);
-                            }
-                            jb6Var.a(arrayList.size(), true);
-                        }
-                    }
-                }
-                z2 = true;
-                z3 = false;
-            }
-            if (z3) {
-                Collections.sort(arrayList2);
-            }
-            j(z2);
-            if (this.f) {
-                this.f = false;
-                if (ta4Var != null) {
-                    ta4Var.a(1.0f);
-                }
-            } else if (ta4Var == null) {
-                int size6 = arrayList2.size();
-                int i11 = 0;
-                while (i11 < size6) {
-                    Object obj9 = arrayList2.get(i11);
-                    i11++;
-                    hb6 hb6Var5 = (hb6) obj9;
-                    qkc qkcVar3 = hb6Var5.d;
-                    qkcVar3.b = qkcVar3.a;
-                    qkc qkcVar4 = hb6Var5.c;
-                    qkcVar4.b = qkcVar4.a;
-                }
-            }
+        RenderEffect renderEffect = this.f[length];
+        if (renderEffect == null || this.g[length] != f24 || this.h[length] != f25) {
+            this.d.setFloatUniform("center", f24, f25);
+            renderEffect = RenderEffect.createRuntimeShaderEffect(this.d, "img");
+            this.f[length] = renderEffect;
+            this.g[length] = f24;
+            this.h[length] = f25;
+        }
+        if (this.e != renderEffect) {
+            RenderNode renderNode = this.a;
+            this.e = renderEffect;
+            renderNode.setRenderEffect(renderEffect);
         }
     }
 }

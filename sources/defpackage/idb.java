@@ -1,220 +1,264 @@
 package defpackage;
 
 import java.util.ArrayList;
+import java.util.List;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.tgnet.tl.TL_update;
-public final class idb implements RequestDelegate {
-    public final byte a;
-    public final ldb b;
+public final class idb extends odb {
+    public boolean C;
+    public boolean D;
+    public final String E;
+    public int F;
+    public final ArrayList G;
+    public final ArrayList H;
+    public int I;
 
-    public idb(ldb ldbVar, byte b) {
-        this.a = b;
-        this.b = ldbVar;
+    public idb(int i, long j, String str, adb adbVar) {
+        super(i, j, 4, -1, adbVar);
+        this.G = new ArrayList();
+        this.H = new ArrayList();
+        this.I = 0;
+        this.E = str;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        xr7 xr7Var;
-        int i;
-        boolean z;
-        int i2;
-        int i3;
-        boolean z2;
-        boolean z3;
-        int i4;
-        int i5;
-        ArrayList arrayList;
-        int i6;
-        switch (this.a) {
-            case 0:
-                ldb ldbVar = this.b;
-                long j = ldbVar.K;
-                String str = ldbVar.f;
-                boolean z4 = ldbVar.b;
-                lfb lfbVar = ldbVar.c;
-                int i7 = ldbVar.N.a;
-                dhb dhbVar = null;
-                if (tLObject instanceof TLRPC.Updates) {
-                    ldbVar.J = false;
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    if (lfbVar.b0) {
-                        kh7.s1(i7).Z3(updates, false);
-                        pl.e3(new jdb(ldbVar, (byte) 1));
-                        return;
-                    }
-                    int i8 = 0;
-                    int i9 = 0;
-                    TL_stories.StoryItem storyItem = null;
-                    while (i8 < updates.updates.size()) {
-                        if (updates.updates.get(i8) instanceof TL_stories.TL_updateStory) {
-                            TL_stories.StoryItem storyItem2 = ((TL_stories.TL_updateStory) updates.updates.get(i8)).story;
-                            storyItem2.attachPath = ldbVar.e;
-                            storyItem2.firstFramePath = str;
-                            storyItem2.justUploaded = !z4;
-                            int i10 = storyItem2.id;
-                            if (storyItem == null) {
-                                storyItem = storyItem2;
-                            } else {
-                                storyItem.media = storyItem2.media;
-                            }
-                            i9 = i10;
-                        }
-                        if (updates.updates.get(i8) instanceof TL_update.TL_updateStoryID) {
-                            TL_update.TL_updateStoryID tL_updateStoryID = (TL_update.TL_updateStoryID) updates.updates.get(i8);
-                            if (storyItem == null) {
-                                storyItem = new TL_stories.TL_storyItem();
-                                int currentTime = ConnectionsManager.getInstance(i7).getCurrentTime();
-                                storyItem.date = currentTime;
-                                int i11 = lfbVar.I0;
-                                if (i11 == Integer.MAX_VALUE) {
-                                    i11 = 86400;
-                                }
-                                storyItem.expire_date = currentTime + i11;
-                                storyItem.parsedPrivacy = dhbVar;
-                                ArrayList arrayList2 = lfbVar.F0;
-                                ArrayList<TLRPC.PrivacyRule> arrayList3 = new ArrayList<>();
-                                int i12 = 0;
-                                while (i12 < arrayList2.size()) {
-                                    TLRPC.InputPrivacyRule inputPrivacyRule = (TLRPC.InputPrivacyRule) arrayList2.get(i12);
-                                    int i13 = i8;
-                                    if (inputPrivacyRule != null) {
-                                        if (inputPrivacyRule instanceof TLRPC.TL_inputPrivacyValueAllowAll) {
-                                            arrayList3.add(new TLRPC.TL_privacyValueAllowAll());
-                                        } else if (inputPrivacyRule instanceof TLRPC.TL_inputPrivacyValueAllowCloseFriends) {
-                                            arrayList3.add(new TLRPC.TL_privacyValueAllowCloseFriends());
-                                        } else if (inputPrivacyRule instanceof TLRPC.TL_inputPrivacyValueAllowContacts) {
-                                            arrayList3.add(new TLRPC.TL_privacyValueAllowContacts());
-                                        } else {
-                                            if (inputPrivacyRule instanceof TLRPC.TL_inputPrivacyValueDisallowUsers) {
-                                                TLRPC.TL_inputPrivacyValueDisallowUsers tL_inputPrivacyValueDisallowUsers = (TLRPC.TL_inputPrivacyValueDisallowUsers) inputPrivacyRule;
-                                                TLRPC.TL_privacyValueDisallowUsers tL_privacyValueDisallowUsers = new TLRPC.TL_privacyValueDisallowUsers();
-                                                z3 = z4;
-                                                i4 = i9;
-                                                int i14 = 0;
-                                                while (i14 < tL_inputPrivacyValueDisallowUsers.users.size()) {
-                                                    i14 = iwe.c(i14, 1, tL_inputPrivacyValueDisallowUsers.users.get(i14).user_id, tL_privacyValueDisallowUsers.users);
-                                                    i7 = i7;
-                                                    arrayList2 = arrayList2;
-                                                    i12 = i12;
-                                                }
-                                                i5 = i7;
-                                                arrayList = arrayList2;
-                                                i6 = i12;
-                                                arrayList3.add(tL_privacyValueDisallowUsers);
-                                            } else {
-                                                z3 = z4;
-                                                i4 = i9;
-                                                i5 = i7;
-                                                arrayList = arrayList2;
-                                                i6 = i12;
-                                                if (inputPrivacyRule instanceof TLRPC.TL_inputPrivacyValueAllowUsers) {
-                                                    TLRPC.TL_inputPrivacyValueAllowUsers tL_inputPrivacyValueAllowUsers = (TLRPC.TL_inputPrivacyValueAllowUsers) inputPrivacyRule;
-                                                    TLRPC.TL_privacyValueAllowUsers tL_privacyValueAllowUsers = new TLRPC.TL_privacyValueAllowUsers();
-                                                    for (int i15 = 0; i15 < tL_inputPrivacyValueAllowUsers.users.size(); i15 = iwe.c(i15, 1, tL_inputPrivacyValueAllowUsers.users.get(i15).user_id, tL_privacyValueAllowUsers.users)) {
-                                                    }
-                                                    arrayList3.add(tL_privacyValueAllowUsers);
-                                                }
-                                            }
-                                            i12 = i6 + 1;
-                                            i8 = i13;
-                                            z4 = z3;
-                                            i9 = i4;
-                                            i7 = i5;
-                                            arrayList2 = arrayList;
-                                        }
-                                    }
-                                    z3 = z4;
-                                    i4 = i9;
-                                    i5 = i7;
-                                    arrayList = arrayList2;
-                                    i6 = i12;
-                                    i12 = i6 + 1;
-                                    i8 = i13;
-                                    z4 = z3;
-                                    i9 = i4;
-                                    i7 = i5;
-                                    arrayList2 = arrayList;
-                                }
-                                i = i8;
-                                z = z4;
-                                i2 = i9;
-                                i3 = i7;
-                                storyItem.privacy = arrayList3;
-                                if (lfbVar.I0 == Integer.MAX_VALUE) {
-                                    z2 = true;
-                                } else {
-                                    z2 = false;
-                                }
-                                storyItem.pinned = z2;
-                                storyItem.dialogId = nic.h(i3).n;
-                                storyItem.attachPath = ldbVar.e;
-                                storyItem.firstFramePath = str;
-                                storyItem.id = tL_updateStoryID.id;
-                                storyItem.justUploaded = !z;
-                                i8 = i + 1;
-                                z4 = z;
-                                i9 = i2;
-                                i7 = i3;
-                                dhbVar = null;
-                            }
-                        }
-                        i = i8;
-                        z = z4;
-                        i2 = i9;
-                        i3 = i7;
-                        i8 = i + 1;
-                        z4 = z;
-                        i9 = i2;
-                        i7 = i3;
-                        dhbVar = null;
-                    }
-                    boolean z5 = z4;
-                    int i16 = i7;
-                    if (ldbVar.w) {
-                        TL_stories.TL_stories_deleteStories tL_stories_deleteStories = new TL_stories.TL_stories_deleteStories();
-                        tL_stories_deleteStories.peer = kh7.s1(i16).j1(j);
-                        tL_stories_deleteStories.id.add(Integer.valueOf(i9));
-                        ConnectionsManager.getInstance(i16).sendRequest(tL_stories_deleteStories, new idb(ldbVar, (byte) 1));
-                    } else {
-                        if ((i9 == 0 || z5) && storyItem != null) {
-                            TL_stories.TL_updateStory tL_updateStory = new TL_stories.TL_updateStory();
-                            tL_updateStory.peer = kh7.s1(i16).y1(j);
-                            tL_updateStory.story = storyItem;
-                            pl.e3(new pza(ldbVar, tL_updateStory, (byte) 25));
-                        }
-                        TLRPC.MessageMedia messageMedia = storyItem.media;
-                        if (messageMedia != null && storyItem.attachPath != null) {
-                            if (messageMedia.document != null) {
-                                ze4.H(i16).g0(storyItem.attachPath, storyItem.media.document);
-                            } else {
-                                TLRPC.Photo photo = messageMedia.photo;
-                                if (photo != null) {
-                                    ze4.H(i16).g0(storyItem.attachPath, ze4.x(photo.sizes, Integer.MAX_VALUE, false, null, false));
-                                }
-                            }
-                        }
-                        pl.e3(new tcb(ldbVar, j, storyItem, (byte) 1));
-                        kh7.s1(i16).Y3(updates.updates, updates.users, updates.chats, false, updates.date);
-                    }
-                } else if (tLObject instanceof TL_bots.botPreviewMedia) {
-                    ldbVar.M = (TL_bots.botPreviewMedia) tLObject;
-                } else if (tL_error != null && ag4.r(tL_error.text) && lfbVar.c0 != null && (xr7Var = lfbVar.d0) != null) {
-                    xr7Var.a(new kdb(ldbVar, (byte) 0));
-                    lfbVar.d0 = null;
-                    return;
-                } else if (tL_error != null && !z4) {
-                    pl.e3(new pza(ldbVar, tL_error, (byte) 26));
-                }
-                pl.e3(new jdb(ldbVar, (byte) 1));
-                return;
-            default:
-                pl.e3(new pcb(this.b.N, (byte) 2));
-                return;
+    public final void C(ArrayList arrayList, boolean z) {
+        ArrayList arrayList2 = new ArrayList();
+        ArrayList arrayList3 = new ArrayList();
+        TL_bots.reorderPreviewMedias reorderpreviewmedias = new TL_bots.reorderPreviewMedias();
+        int i = this.c;
+        reorderpreviewmedias.bot = qh7.s1(i).o1(this.d);
+        reorderpreviewmedias.lang_code = this.E;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            Integer num = (Integer) obj;
+            k97 f = f(num.intValue());
+            if (f != null) {
+                reorderpreviewmedias.order.add(qh7.o5(f.l.media));
+                arrayList2.add(f);
+                arrayList3.add(num);
+            }
         }
+        ConnectionsManager.getInstance(i).sendRequest(reorderpreviewmedias, null);
+        ArrayList arrayList4 = this.H;
+        if (arrayList4.isEmpty()) {
+            arrayList4.add(new ArrayList());
+        }
+        ((ArrayList) arrayList4.get(0)).clear();
+        ((ArrayList) arrayList4.get(0)).addAll(arrayList3);
+        ArrayList arrayList5 = this.i;
+        arrayList5.clear();
+        arrayList5.addAll(arrayList2);
+    }
+
+    public final void F(ArrayList arrayList) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList2 = this.i;
+            if (i >= arrayList2.size()) {
+                break;
+            }
+            k97 k97Var = (k97) arrayList2.get(i);
+            int i2 = 0;
+            while (true) {
+                if (i2 >= arrayList.size()) {
+                    break;
+                } else if (qh7.s0(k97Var.l.media, (TLRPC.MessageMedia) arrayList.get(i2))) {
+                    arrayList2.remove(i);
+                    ArrayList arrayList3 = this.H;
+                    if (!arrayList3.isEmpty() && k97Var.f1() < ((ArrayList) arrayList3.get(0)).size()) {
+                        ((ArrayList) arrayList3.get(0)).remove(k97Var.f1());
+                    }
+                    i--;
+                } else {
+                    i2++;
+                }
+            }
+            i++;
+        }
+        TL_bots.deletePreviewMedia deletepreviewmedia = new TL_bots.deletePreviewMedia();
+        int i3 = this.c;
+        deletepreviewmedia.bot = qh7.s1(i3).o1(this.d);
+        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+            deletepreviewmedia.media.add(qh7.o5((TLRPC.MessageMedia) arrayList.get(i4)));
+        }
+        ConnectionsManager.getInstance(i3).sendRequest(deletepreviewmedia, null);
+        ldb ldbVar = this.q;
+        ul.r(ldbVar);
+        ul.e3(ldbVar);
+    }
+
+    public final void G(TLRPC.InputMedia inputMedia, TL_bots.botPreviewMedia botpreviewmedia) {
+        ArrayList arrayList;
+        k97 k97Var;
+        int f1;
+        TL_stories.StoryItem storyItem;
+        TLRPC.MessageMedia messageMedia;
+        TLRPC.Document document;
+        int i = 0;
+        while (true) {
+            arrayList = this.i;
+            if (i < arrayList.size()) {
+                k97Var = (k97) arrayList.get(i);
+                if (inputMedia != null && (storyItem = k97Var.l) != null && (messageMedia = storyItem.media) != null) {
+                    if (inputMedia instanceof TLRPC.TL_inputMediaPhoto) {
+                        TLRPC.Photo photo = messageMedia.photo;
+                        if (photo != null && photo.id == ((TLRPC.TL_inputMediaPhoto) inputMedia).id.id) {
+                            break;
+                        }
+                    } else if ((inputMedia instanceof TLRPC.TL_inputMediaDocument) && (document = messageMedia.document) != null && document.id == ((TLRPC.TL_inputMediaDocument) inputMedia).id.id) {
+                        break;
+                    }
+                }
+                i++;
+            } else {
+                k97Var = null;
+                i = 0;
+                break;
+            }
+        }
+        ArrayList arrayList2 = this.H;
+        if (k97Var != null) {
+            arrayList.remove(k97Var);
+            if (arrayList2.isEmpty()) {
+                arrayList2.add(new ArrayList());
+            }
+            if (i > 0 && i < ((ArrayList) arrayList2.get(0)).size()) {
+                ((ArrayList) arrayList2.get(0)).remove(i);
+            }
+        }
+        hdb hdbVar = new hdb(this, this.d, botpreviewmedia);
+        k97 k97Var2 = new k97(this.c, hdbVar);
+        TLRPC.Message message = k97Var2.k;
+        if (k97Var == null) {
+            f1 = this.I;
+            this.I = f1 + 1;
+        } else {
+            f1 = k97Var.f1();
+        }
+        message.id = f1;
+        hdbVar.id = f1;
+        k97Var2.j = this;
+        k97Var2.r0(false);
+        if (arrayList2.isEmpty()) {
+            arrayList2.add(new ArrayList());
+        }
+        ((ArrayList) arrayList2.get(0)).add(i, Integer.valueOf(k97Var2.f1()));
+        arrayList.add(i, k97Var2);
+        ldb ldbVar = this.q;
+        ul.r(ldbVar);
+        ul.e3(ldbVar);
+    }
+
+    public final boolean H(Runnable runnable) {
+        TL_bots.getPreviewMedias getpreviewmedias;
+        if (!this.C && !this.D) {
+            long j = this.d;
+            String str = this.E;
+            int i = this.c;
+            if (str != null) {
+                TL_bots.getPreviewInfo getpreviewinfo = new TL_bots.getPreviewInfo();
+                getpreviewinfo.bot = qh7.s1(i).o1(j);
+                getpreviewinfo.lang_code = str;
+                getpreviewmedias = getpreviewinfo;
+            } else {
+                TL_bots.getPreviewMedias getpreviewmedias2 = new TL_bots.getPreviewMedias();
+                getpreviewmedias2.bot = qh7.s1(i).o1(j);
+                getpreviewmedias = getpreviewmedias2;
+            }
+            this.C = true;
+            this.F = ConnectionsManager.getInstance(i).sendRequest(getpreviewmedias, new xza(this, runnable, (byte) 9));
+            return true;
+        }
+        return false;
+    }
+
+    public final void I(TL_bots.botPreviewMedia botpreviewmedia) {
+        hdb hdbVar = new hdb(this, this.d, botpreviewmedia);
+        k97 k97Var = new k97(this.c, hdbVar);
+        TLRPC.Message message = k97Var.k;
+        int i = this.I;
+        this.I = i + 1;
+        message.id = i;
+        hdbVar.id = i;
+        k97Var.j = this;
+        k97Var.r0(false);
+        ArrayList arrayList = this.H;
+        if (arrayList.isEmpty()) {
+            arrayList.add(new ArrayList());
+        }
+        ((ArrayList) arrayList.get(0)).add(0, Integer.valueOf(k97Var.f1()));
+        this.i.add(0, k97Var);
+        ldb ldbVar = this.q;
+        ul.r(ldbVar);
+        ul.e3(ldbVar);
+    }
+
+    @Override
+    public final k97 f(int i) {
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.i;
+            if (i2 < arrayList.size()) {
+                if (((k97) arrayList.get(i2)).f1() == i) {
+                    return (k97) arrayList.get(i2);
+                }
+                i2++;
+            } else {
+                return null;
+            }
+        }
+    }
+
+    @Override
+    public final int g() {
+        return this.i.size();
+    }
+
+    @Override
+    public final ArrayList h() {
+        return this.H;
+    }
+
+    @Override
+    public final int i() {
+        return this.i.size();
+    }
+
+    @Override
+    public final boolean k() {
+        return this.C;
+    }
+
+    @Override
+    public final boolean l() {
+        return false;
+    }
+
+    @Override
+    public final boolean q(int i, List list, boolean z) {
+        return H(null);
+    }
+
+    @Override
+    public final boolean r(int i) {
+        return false;
+    }
+
+    @Override
+    public final void j() {
+    }
+
+    @Override
+    public final void s() {
+    }
+
+    @Override
+    public final void x() {
     }
 }

@@ -1,46 +1,43 @@
 package defpackage;
 
 import android.view.WindowInsets;
-public abstract class rad {
-    public static int a(int i) {
-        int statusBars;
-        int i2 = 0;
-        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
-            if ((i & i3) != 0) {
-                if (i3 != 1) {
-                    if (i3 != 2) {
-                        if (i3 != 4) {
-                            if (i3 != 8) {
-                                if (i3 != 16) {
-                                    if (i3 != 32) {
-                                        if (i3 != 64) {
-                                            if (i3 == 128) {
-                                                statusBars = WindowInsets.Type.displayCutout();
-                                            }
-                                        } else {
-                                            statusBars = WindowInsets.Type.tappableElement();
-                                        }
-                                    } else {
-                                        statusBars = WindowInsets.Type.mandatorySystemGestures();
-                                    }
-                                } else {
-                                    statusBars = WindowInsets.Type.systemGestures();
-                                }
-                            } else {
-                                statusBars = WindowInsets.Type.ime();
-                            }
-                        } else {
-                            statusBars = WindowInsets.Type.captionBar();
-                        }
-                    } else {
-                        statusBars = WindowInsets.Type.navigationBars();
-                    }
-                } else {
-                    statusBars = WindowInsets.Type.statusBars();
-                }
-                i2 |= statusBars;
-            }
+public class rad extends qad {
+    public uu5 n;
+
+    public rad(zad zadVar, WindowInsets windowInsets) {
+        super(zadVar, windowInsets);
+        this.n = null;
+    }
+
+    @Override
+    public zad b() {
+        return zad.h(null, this.c.consumeStableInsets());
+    }
+
+    @Override
+    public zad c() {
+        return zad.h(null, this.c.consumeSystemWindowInsets());
+    }
+
+    @Override
+    public final uu5 i() {
+        uu5 uu5Var = this.n;
+        if (uu5Var == null) {
+            WindowInsets windowInsets = this.c;
+            uu5 b = uu5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
+            this.n = b;
+            return b;
         }
-        return i2;
+        return uu5Var;
+    }
+
+    @Override
+    public boolean n() {
+        return this.c.isConsumed();
+    }
+
+    @Override
+    public void s(uu5 uu5Var) {
+        this.n = uu5Var;
     }
 }

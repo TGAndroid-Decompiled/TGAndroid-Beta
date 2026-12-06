@@ -1,35 +1,94 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class sl5 {
-    public final mr4 a;
-    public final String b;
-    public final String c;
+import android.net.Uri;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+public final class sl5 extends tl5 {
+    public static final sl5 o;
+    public final List d;
+    public final List e;
+    public final List f;
+    public final List g;
+    public final List h;
+    public final List i;
+    public final or4 j;
+    public final List k;
+    public final Map l;
+    public final List m;
+    public final xp4 n;
 
-    public sl5(mr4 mr4Var, String str, String str2) {
-        lr4 a = mr4Var.a();
-        a.a = null;
-        a.l = null;
-        this.a = new mr4(a);
-        this.b = str;
-        this.c = str2;
+    static {
+        List list = Collections.EMPTY_LIST;
+        o = new sl5("", list, list, list, list, list, list, null, list, false, Collections.EMPTY_MAP, list, null);
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof sl5) {
-                sl5 sl5Var = (sl5) obj;
-                if (this.a.equals(sl5Var.a) && Objects.equals(this.b, sl5Var.b) && Objects.equals(this.c, sl5Var.c)) {
-                    return true;
-                }
-                return false;
+    public sl5(String str, List list, List list2, List list3, List list4, List list5, List list6, or4 or4Var, List list7, boolean z, Map map, List list8, xp4 xp4Var) {
+        super(str, list, z);
+        List list9;
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < list2.size(); i++) {
+            Uri uri = ((rl5) list2.get(i)).a;
+            if (!arrayList.contains(uri)) {
+                arrayList.add(uri);
             }
-            return false;
         }
-        return true;
+        b(arrayList, list3);
+        b(arrayList, list4);
+        b(arrayList, list5);
+        b(arrayList, list6);
+        this.d = DesugarCollections.unmodifiableList(arrayList);
+        this.e = DesugarCollections.unmodifiableList(list2);
+        this.f = DesugarCollections.unmodifiableList(list3);
+        this.g = DesugarCollections.unmodifiableList(list4);
+        this.h = DesugarCollections.unmodifiableList(list5);
+        this.i = DesugarCollections.unmodifiableList(list6);
+        this.j = or4Var;
+        if (list7 != null) {
+            list9 = DesugarCollections.unmodifiableList(list7);
+        } else {
+            list9 = null;
+        }
+        this.k = list9;
+        this.l = DesugarCollections.unmodifiableMap(map);
+        this.m = DesugarCollections.unmodifiableList(list8);
+        this.n = xp4Var;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c);
+    public static void b(ArrayList arrayList, List list) {
+        for (int i = 0; i < list.size(); i++) {
+            Uri uri = ((ql5) list.get(i)).a;
+            if (!arrayList.contains(uri)) {
+                arrayList.add(uri);
+            }
+        }
+    }
+
+    public static ArrayList c(List list, int i, List list2) {
+        ArrayList arrayList = new ArrayList(list2.size());
+        for (int i2 = 0; i2 < list.size(); i2++) {
+            Object obj = list.get(i2);
+            int i3 = 0;
+            while (true) {
+                if (i3 < list2.size()) {
+                    kkb kkbVar = (kkb) list2.get(i3);
+                    if (kkbVar.b == i && kkbVar.c == i2) {
+                        arrayList.add(obj);
+                        break;
+                    }
+                    i3++;
+                }
+            }
+        }
+        return arrayList;
+    }
+
+    @Override
+    public final Object a(List list) {
+        ArrayList c = c(this.e, 0, list);
+        List list2 = Collections.EMPTY_LIST;
+        return new sl5(this.a, this.b, c, list2, c(this.g, 1, list), c(this.h, 2, list), list2, this.j, this.k, this.c, this.l, this.m, this.n);
     }
 }

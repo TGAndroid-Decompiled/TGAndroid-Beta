@@ -1,51 +1,70 @@
 package defpackage;
 
-import android.util.Pair;
-import java.util.HashMap;
-public final class z71 implements ckc {
-    public final a81 a;
-    public final Pair b;
-    public final Object c;
-    public final int d;
-    public final Object e;
+import j$.util.Objects;
+public final class z71 extends ma {
+    public final int c;
+    public String d;
+    public String e;
+    public int f;
+    public long g;
+    public int h;
+    public boolean i;
+    public boolean j;
 
-    public z71(a81 a81Var, Pair pair, Object obj, int i, Object obj2) {
-        this.a = a81Var;
-        this.b = pair;
-        this.c = obj;
-        this.d = i;
-        this.e = obj2;
+    public z71(int i, String str) {
+        super(i, true);
+        this.c = -1;
+        this.d = str;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
-        Boolean bool = (Boolean) obj;
-        Long l = (Long) obj3;
-        a81 a81Var = this.a;
-        a81Var.getClass();
-        boolean booleanValue = ((Boolean) obj4).booleanValue();
-        Pair pair = this.b;
-        if (booleanValue) {
-            if (a81Var.d == null) {
-                a81Var.d = new HashMap();
+    public static z71 b(int i, long j, String str, int i2) {
+        z71 z71Var = new z71(11);
+        z71Var.f = i;
+        z71Var.d = str;
+        z71Var.g = j;
+        z71Var.h = i2;
+        z71Var.j = false;
+        return z71Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && z71.class == obj.getClass()) {
+                z71 z71Var = (z71) obj;
+                int i = this.a;
+                if (i == z71Var.a) {
+                    if (i != 9 && i != 10 && i != 8 && i != 4 && i != 2 && i != 0 && i != 13) {
+                        if (i == 3) {
+                            return Objects.equals(this.d, z71Var.d);
+                        }
+                        if (i == 1) {
+                            return Objects.equals(this.e, z71Var.e);
+                        }
+                        if (i == 11) {
+                            if (this.f != z71Var.f || this.g != z71Var.g) {
+                                return false;
+                            }
+                        } else if (i != 7 || this.c != z71Var.c) {
+                            return false;
+                        }
+                    }
+                } else {
+                    return false;
+                }
+            } else {
+                return false;
             }
-            long currentTimeMillis = System.currentTimeMillis();
-            a81Var.d.put(pair, Long.valueOf(currentTimeMillis));
-            if (a81Var instanceof kg7) {
-                a81Var.h(pair.hashCode(), currentTimeMillis);
-            }
         }
-        if (bool.booleanValue()) {
-            Object obj5 = this.c;
-            a81Var.a(pair, obj5);
-            pl.e3(new tg((Object) a81Var, (Object) pair, obj5, true, (byte) 2));
-            return;
-        }
-        if (obj2 != null) {
-            l.getClass();
-            a81Var.g(this.d, this.e, obj2);
-            a81Var.a(pair, obj2);
-        }
-        pl.e3(new tg((Object) a81Var, (Object) pair, obj2, true, (byte) 2));
+        return true;
+    }
+
+    public z71(int i, int i2) {
+        super(7, true);
+        this.c = i;
+    }
+
+    public z71(int i) {
+        super(i, true);
+        this.c = -1;
     }
 }

@@ -1,111 +1,137 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import androidx.recyclerview.widget.RecyclerView;
-public final class oy5 implements je9 {
-    public final byte a = 1;
-    public final Object b;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.ui.ProfileActivity;
+public final class oy5 extends View {
+    private final Path E;
+    public final int[] F;
+    public final int[] G;
+    public Paint H;
+    public Paint I;
+    public LinearGradient J;
+    public final Matrix K;
+    public final sy5 L;
+    public boolean a;
+    public final Bitmap b;
+    public final Paint c;
+    public Bitmap d;
+    public final Paint e;
+    public final float f;
+    public final float h;
+    public final int n;
+    private final Path r;
+    public final RectF s;
+    public float w;
+    public float x;
+    public float y;
 
-    public oy5(td9 td9Var, Context context) {
-        this.b = td9Var;
-        yi4 yi4Var = new yi4(context, new md9(this));
-        td9Var.L1 = yi4Var;
-        ((ky4) yi4Var.b).t = false;
+    public oy5(sy5 sy5Var, Context context) {
+        super(context);
+        float f;
+        this.L = sy5Var;
+        this.r = new Path();
+        this.s = new RectF();
+        this.E = new Path();
+        this.F = new int[2];
+        this.G = new int[2];
+        this.K = new Matrix();
+        View view = sy5Var.f;
+        Rect rect = sy5Var.G;
+        if (view != null && (view.getParent() instanceof View)) {
+            this.f = view.getY() + ((View) view.getParent()).getY();
+            if (sy5Var.S) {
+                f = Math.min(ul.M(68.0f), Math.max(0.0f, view.getY() + ((View) view.getParent()).getY() + view.getHeight()));
+            } else {
+                f = 0.0f;
+            }
+            this.h = f;
+        } else {
+            this.f = 0.0f;
+            this.h = 0.0f;
+        }
+        this.n = qo2.o(0, sy5Var.s);
+        if (sy5Var.t && (view instanceof ric) && (sy5Var.c instanceof ProfileActivity)) {
+            this.c = new Paint(3);
+            Bitmap createBitmap = Bitmap.createBitmap(rect.width() + view.getWidth(), rect.height() + view.getHeight(), Bitmap.Config.ARGB_8888);
+            this.b = createBitmap;
+            Canvas canvas = new Canvas(createBitmap);
+            canvas.translate(rect.left, rect.top);
+            view.draw(canvas);
+        } else {
+            this.c = null;
+            this.b = null;
+        }
+        if (!sy5Var.u && !sy5Var.v) {
+            return;
+        }
+        this.e = new Paint(3);
+        view.setAlpha(0.0f);
+        ViewGroup viewGroup = sy5Var.b;
+        ox4 ox4Var = new ox4(this, (byte) 13);
+        if (viewGroup == null) {
+            o1a.d(ox4Var);
+            return;
+        }
+        int i = o1a.P;
+        ul.l2(new iy9(viewGroup, ox4Var, (byte) 1), 15.0f);
+    }
+
+    public final boolean a() {
+        int[] iArr;
+        int[] iArr2;
+        this.E.rewind();
+        getLocationInWindow(this.G);
+        ArrayList arrayList = this.L.Y;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            View view = (View) obj;
+            if (view.isShown() && view.getAlpha() > 0.0f) {
+                view.getLocationInWindow(this.F);
+                ((py5) view).f(new ny5(this, iArr2[0] - iArr[0], iArr2[1] - iArr[1], (byte) 0));
+            }
+        }
+        return !this.E.isEmpty();
+    }
+
+    public final void b(float f, float f2, Path path) {
+        this.E.addPath(path, f, f2);
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                ty5 ty5Var = (ty5) this.b;
-                hw3 hw3Var = ty5Var.J;
-                ((GestureDetector) ty5Var.O.a).onTouchEvent(motionEvent);
-                VelocityTracker velocityTracker = ty5Var.K;
-                if (velocityTracker != null) {
-                    velocityTracker.addMovement(motionEvent);
-                }
-                if (ty5Var.x != -1) {
-                    int actionMasked = motionEvent.getActionMasked();
-                    int findPointerIndex = motionEvent.findPointerIndex(ty5Var.x);
-                    if (findPointerIndex >= 0) {
-                        ty5Var.j(actionMasked, findPointerIndex, motionEvent);
-                    }
-                    ue9 ue9Var = ty5Var.c;
-                    if (ue9Var != null) {
-                        int i = 0;
-                        if (actionMasked != 1) {
-                            if (actionMasked != 2) {
-                                if (actionMasked != 3) {
-                                    if (actionMasked == 6) {
-                                        int actionIndex = motionEvent.getActionIndex();
-                                        if (motionEvent.getPointerId(actionIndex) == ty5Var.x) {
-                                            if (actionIndex == 0) {
-                                                i = 1;
-                                            }
-                                            ty5Var.x = motionEvent.getPointerId(i);
-                                            ty5Var.t(ty5Var.F, actionIndex, motionEvent);
-                                            return;
-                                        }
-                                        return;
-                                    }
-                                    return;
-                                }
-                                VelocityTracker velocityTracker2 = ty5Var.K;
-                                if (velocityTracker2 != null) {
-                                    velocityTracker2.clear();
-                                }
-                            } else if (findPointerIndex >= 0) {
-                                ty5Var.t(ty5Var.F, findPointerIndex, motionEvent);
-                                ty5Var.p(ue9Var);
-                                ty5Var.I.removeCallbacks(hw3Var);
-                                hw3Var.run();
-                                ty5Var.I.invalidate();
-                                return;
-                            } else {
-                                return;
-                            }
-                        }
-                        ty5Var.q(null, 0);
-                        ty5Var.x = -1;
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                return;
+    public final void onDraw(android.graphics.Canvas r40) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oy5.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        sy5 sy5Var = this.L;
+        yl0.d(sy5Var.n, this);
+        ViewGroup viewGroup = sy5Var.H;
+        if (viewGroup != null) {
+            viewGroup.invalidate();
         }
     }
 
-    @Override
-    public final boolean b(androidx.recyclerview.widget.RecyclerView r22, android.view.MotionEvent r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oy5.b(androidx.recyclerview.widget.RecyclerView, android.view.MotionEvent):boolean");
-    }
-
-    @Override
-    public final void c(boolean z) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                if (z) {
-                    ((ty5) obj).q(null, 0);
-                    return;
-                }
-                return;
-            default:
-                ((td9) obj).M0(true);
-                return;
+    public void setProgress(float f) {
+        if (this.y == f) {
+            return;
         }
-    }
-
-    public oy5(ty5 ty5Var) {
-        this.b = ty5Var;
-    }
-
-    private final void d(RecyclerView recyclerView, MotionEvent motionEvent) {
+        this.y = f;
+        invalidate();
     }
 }

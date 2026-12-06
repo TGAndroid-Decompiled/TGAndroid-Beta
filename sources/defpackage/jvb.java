@@ -1,141 +1,121 @@
 package defpackage;
 
+import android.content.res.ColorStateList;
 import android.graphics.Color;
-import android.util.SparseIntArray;
-import org.telegram.tgnet.TLRPC;
-public final class jvb {
-    public int a;
-    public kvb b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public boolean i;
-    public long j;
-    public long k;
-    public long l;
-    public long m;
-    public float p;
-    public boolean q;
-    public TLRPC.TL_theme r;
-    public TLRPC.TL_wallPaper s;
-    public int t;
-    public String u;
-    public String v;
-    public TLRPC.InputFile w;
-    public TLRPC.InputFile x;
-    public gvb y;
-    public boolean z;
-    public int n = 45;
-    public String o = "";
-    public final float[] A = new float[3];
+import android.graphics.Paint;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.RippleDrawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.graphics.drawable.shapes.RectShape;
+import android.graphics.drawable.shapes.RoundRectShape;
+import android.util.StateSet;
+public abstract class jvb {
+    public static final int a = svb.d6;
+    public static float[] b;
 
-    public static int a(SparseIntArray sparseIntArray, int... iArr) {
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < iArr.length; i5++) {
-            if (sparseIntArray.indexOfKey(iArr[i5]) >= 0) {
-                try {
-                    int i6 = sparseIntArray.get(iArr[i5]);
-                    i2 += Color.red(i6);
-                    i3 += Color.green(i6);
-                    i4 += Color.blue(i6);
-                    i++;
-                } catch (Exception unused) {
+    public static float[] a(float... fArr) {
+        if (fArr.length == 0) {
+            return new float[]{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+        }
+        return fArr.length == 1 ? new float[]{ul.M(fArr[0]), ul.M(fArr[0]), ul.M(fArr[0]), ul.M(fArr[0]), ul.M(fArr[0]), ul.M(fArr[0]), ul.M(fArr[0]), ul.M(fArr[0])} : fArr.length == 2 ? new float[]{ul.M(fArr[0]), ul.M(fArr[0]), ul.M(fArr[0]), ul.M(fArr[0]), ul.M(fArr[1]), ul.M(fArr[1]), ul.M(fArr[1]), ul.M(fArr[1])} : fArr.length == 3 ? new float[]{ul.M(fArr[0]), ul.M(fArr[0]), ul.M(fArr[1]), ul.M(fArr[1]), ul.M(fArr[2]), ul.M(fArr[2]), ul.M(fArr[2]), ul.M(fArr[2])} : fArr.length < 8 ? new float[]{ul.M(fArr[0]), ul.M(fArr[0]), ul.M(fArr[1]), ul.M(fArr[1]), ul.M(fArr[2]), ul.M(fArr[2]), ul.M(fArr[3]), ul.M(fArr[3])} : new float[]{ul.M(fArr[0]), ul.M(fArr[1]), ul.M(fArr[2]), ul.M(fArr[3]), ul.M(fArr[4]), ul.M(fArr[5]), ul.M(fArr[6]), ul.M(fArr[7])};
+    }
+
+    public static int b(int i) {
+        float f;
+        float f2;
+        float f3;
+        float[] fArr = b;
+        if (fArr == null) {
+            fArr = new float[3];
+            b = fArr;
+        }
+        Color.colorToHSV(i, fArr);
+        float[] fArr2 = b;
+        float f4 = fArr2[1];
+        if (f4 > 0.01f) {
+            if (svb.I.o()) {
+                f2 = 0.25f;
+            } else {
+                f2 = -0.25f;
+            }
+            fArr2[1] = Math.min(1.0f, Math.max(0.0f, f4 + f2));
+            float[] fArr3 = b;
+            float f5 = fArr3[2];
+            if (svb.I.o()) {
+                f3 = 0.05f;
+            } else {
+                f3 = -0.05f;
+            }
+            fArr3[2] = Math.min(1.0f, Math.max(0.0f, f5 + f3));
+        } else {
+            float f6 = fArr2[2];
+            if (svb.I.o()) {
+                f = 0.1f;
+            } else {
+                f = -0.1f;
+            }
+            fArr2[2] = Math.min(1.0f, Math.max(0.0f, f6 + f));
+        }
+        return Color.HSVToColor(127, b);
+    }
+
+    public static kg0 c(nw9 nw9Var, int i) {
+        ColorStateList colorStateList = new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i});
+        nw9 nw9Var2 = new nw9((byte) 1);
+        if (nw9.c == null) {
+            Paint paint = new Paint(1);
+            nw9.c = paint;
+            paint.setColor(-1);
+        }
+        nw9Var2.b = nw9.c;
+        return new RippleDrawable(colorStateList, nw9Var, nw9Var2);
+    }
+
+    public static kg0 d(int i, int i2, float... fArr) {
+        ShapeDrawable shapeDrawable;
+        ShapeDrawable shapeDrawable2;
+        if (i != 0) {
+            int i3 = 0;
+            while (true) {
+                if (i3 < Math.min(8, fArr.length)) {
+                    if (fArr[i3] > 0.0f) {
+                        ShapeDrawable shapeDrawable3 = new ShapeDrawable(new RoundRectShape(a(fArr), null, null));
+                        shapeDrawable3.getPaint().setColor(i);
+                        shapeDrawable = shapeDrawable3;
+                        break;
+                    }
+                    i3++;
+                } else {
+                    shapeDrawable = new ColorDrawable(i);
+                    break;
                 }
             }
+        } else {
+            shapeDrawable = null;
         }
-        if (i == 0) {
-            return 0;
-        }
-        return Color.argb(255, i2 / i, i3 / i, i4 / i);
-    }
-
-    public static int c(SparseIntArray sparseIntArray, int i) {
-        int i2;
-        int indexOfKey = sparseIntArray.indexOfKey(i);
-        if (indexOfKey < 0 && (i2 = lvb.im.get(i, -1)) >= 0) {
-            indexOfKey = sparseIntArray.indexOfKey(i2);
-        }
-        if (indexOfKey >= 0) {
-            return sparseIntArray.valueAt(indexOfKey);
-        }
-        return lvb.hm[i];
-    }
-
-    public static void g(SparseIntArray sparseIntArray) {
-        for (int i = lvb.qb; i < lvb.xb; i++) {
-            sparseIntArray.delete(i);
-            sparseIntArray.put(i, lvb.hm[i]);
-        }
-        for (int i2 = lvb.yb; i2 < lvb.Kc; i2++) {
-            sparseIntArray.delete(i2);
-            sparseIntArray.put(i2, lvb.hm[i2]);
-        }
-        for (int i3 = lvb.Lc; i3 < lvb.Tc; i3++) {
-            sparseIntArray.delete(i3);
-            sparseIntArray.put(i3, lvb.hm[i3]);
-        }
-    }
-
-    public final int b(int i, int i2) {
-        float[] fArr = this.A;
-        Color.colorToHSV(i2, fArr);
-        float f = fArr[0];
-        Color.colorToHSV(i, fArr);
-        float f2 = fArr[1];
-        if (f2 <= 0.0f) {
-            fArr[0] = f;
-        }
-        fArr[1] = wub.f(f2, 0.6f, 1.0f, 0.0f);
-        fArr[2] = Math.max(0.0f, Math.min(1.0f, fArr[2] - 0.05f));
-        return Color.HSVToColor(30, fArr);
-    }
-
-    public final boolean d(android.util.SparseIntArray r21, android.util.SparseIntArray r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jvb.d(android.util.SparseIntArray, android.util.SparseIntArray):boolean");
-    }
-
-    public final int e(int i, int i2, boolean z) {
-        int f = mo2.f(0.25f, i, i2);
-        float[] fArr = this.A;
-        Color.colorToHSV(f, fArr);
-        float f2 = 0.1f;
-        fArr[1] = Math.max(0.0f, Math.min(1.0f, fArr[1] - 0.1f));
-        float f3 = fArr[2];
-        if (!z) {
-            f2 = 0.0f;
-        }
-        fArr[2] = wub.f(f3, f2, 1.0f, 0.0f);
-        return Color.HSVToColor(51, fArr);
-    }
-
-    public final int f(int i, float f, boolean z) {
-        if (z) {
-            return 520093695;
-        }
-        float[] fArr = this.A;
-        Color.colorToHSV(i, fArr);
-        if (fArr[1] > 0.0f) {
-            float f2 = fArr[2];
-            if (f2 < 1.0f && f2 > 0.0f) {
-                fArr[0] = p1f.a(fArr[0] + 0.22f, 0.0f, 1.0f);
-                fArr[1] = p1f.a(fArr[1] - 0.35f, 0.0f, 1.0f);
-                fArr[2] = p1f.a(fArr[2] - 0.65f, 0.0f, 1.0f);
-                return Color.HSVToColor(90, fArr);
+        int i4 = 0;
+        while (true) {
+            if (i4 < Math.min(8, fArr.length)) {
+                if (fArr[i4] > 0.0f) {
+                    shapeDrawable2 = new ShapeDrawable(new RoundRectShape(a(fArr), null, null));
+                    shapeDrawable2.getPaint().setColor(-1);
+                    break;
+                }
+                i4++;
+            } else {
+                shapeDrawable2 = new ShapeDrawable(new RectShape());
+                shapeDrawable2.getPaint().setColor(-1);
+                break;
             }
         }
-        fArr[0] = f;
-        fArr[1] = 0.2f;
-        fArr[2] = p1f.a(fArr[2] - 0.65f, 0.0f, 1.0f);
-        return Color.HSVToColor(90, fArr);
+        return new RippleDrawable(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i2}), shapeDrawable, shapeDrawable2);
     }
 
-    public final int h(int r6, int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jvb.h(int, int):int");
+    public static kg0 e(int i, float... fArr) {
+        return d(i, b(i), fArr);
+    }
+
+    public static kg0 f(int i, float... fArr) {
+        return e(svb.x0(null, i, false), fArr);
     }
 }

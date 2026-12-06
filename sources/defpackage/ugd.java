@@ -1,36 +1,48 @@
 package defpackage;
 
-import android.os.BadParcelableException;
-import android.os.Parcel;
+import android.content.Context;
+import android.content.Intent;
 import android.os.Parcelable;
-public abstract class ugd {
-    public static final int a = 0;
+import com.google.android.gms.common.api.Status;
+public final class ugd extends g45 {
+    public static final so m = new so("Auth.Api.Identity.SignIn.API", new aw5((byte) 8), new Object());
+    public final String l;
 
-    static {
-        ugd.class.getClassLoader();
+    public ugd(Context context, ohd ohdVar) {
+        super(context, m, ohdVar, f45.c);
+        this.l = wgd.a();
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
+    public static isa f(Intent intent) {
+        sz9 a;
+        Status status = Status.h;
+        if (intent != null) {
+            Parcelable.Creator<Status> creator = Status.CREATOR;
+            byte[] byteArrayExtra = intent.getByteArrayExtra("status");
+            sz9 sz9Var = null;
+            if (byteArrayExtra == null) {
+                a = null;
+            } else {
+                a = x6f.a(byteArrayExtra, creator);
+            }
+            Status status2 = (Status) a;
+            if (status2 != null) {
+                if (status2.b()) {
+                    Parcelable.Creator<isa> creator2 = isa.CREATOR;
+                    byte[] byteArrayExtra2 = intent.getByteArrayExtra("sign_in_credential");
+                    if (byteArrayExtra2 != null) {
+                        sz9Var = x6f.a(byteArrayExtra2, creator2);
+                    }
+                    isa isaVar = (isa) sz9Var;
+                    if (isaVar != null) {
+                        return isaVar;
+                    }
+                    throw new to(status);
+                }
+                throw new to(status2);
+            }
+            throw new to(Status.r);
         }
-        return (Parcelable) creator.createFromParcel(parcel);
-    }
-
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
-        }
-        throw new BadParcelableException(io9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
-    }
-
-    public static void c(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-            return;
-        }
-        parcel.writeInt(1);
-        parcelable.writeToParcel(parcel, 0);
+        throw new to(status);
     }
 }

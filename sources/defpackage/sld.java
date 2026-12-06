@@ -1,28 +1,36 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class sld extends qjd {
-    public final transient Object[] r;
-    public final transient boolean s;
-    public final transient int w;
+import java.util.Iterator;
+public final class sld extends wkd {
+    public final transient amd r;
+    public final transient xld s;
 
-    public sld(int i, int i2, Object[] objArr) {
+    public sld(amd amdVar, xld xldVar) {
         super((byte) 2);
-        this.r = objArr;
-        this.s = i;
-        this.w = i2;
+        this.r = amdVar;
+        this.s = xldVar;
     }
 
     @Override
-    public final Object get(int i) {
-        rif.a(i, this.w);
-        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
+    public final boolean contains(Object obj) {
+        if (this.r.get(obj) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.s.listIterator(0);
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        return this.s.p(objArr);
     }
 
     @Override
     public final int size() {
-        return this.w;
+        return this.r.h;
     }
 }

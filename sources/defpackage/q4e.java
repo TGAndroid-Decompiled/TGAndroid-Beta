@@ -1,36 +1,156 @@
 package defpackage;
 
-import java.io.IOException;
-import java.nio.charset.Charset;
-public abstract class q4e {
-    protected int zza;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+public abstract class q4e extends d4e implements List, RandomAccess {
+    public static final i4e b = new i4e(w4e.e, 0);
 
-    public final byte[] a() {
-        try {
-            afe afeVar = (afe) this;
-            int e = afeVar.e();
-            byte[] bArr = new byte[e];
-            a9e a9eVar = new a9e(e, bArr);
-            xne a = fne.c.a(afeVar.getClass());
-            wyd wydVar = a9eVar.a;
-            wyd wydVar2 = wydVar;
-            if (wydVar == null) {
-                ?? obj = new Object();
-                Charset charset = fge.a;
-                obj.a = a9eVar;
-                a9eVar.a = obj;
-                wydVar2 = obj;
-            }
-            a.f(afeVar, wydVar2);
-            if (e - a9eVar.d == 0) {
-                return bArr;
-            }
-            throw new IllegalStateException("Did not write as much data as expected.");
-        } catch (IOException e2) {
-            ucc.g(wx6.o("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
-            return null;
-        }
+    @Override
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    public abstract int b(xne xneVar);
+    @Override
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (indexOf(obj) >= 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof List) {
+                List list = (List) obj;
+                int size = size();
+                if (size == list.size()) {
+                    if (list instanceof RandomAccess) {
+                        for (int i = 0; i < size; i++) {
+                            if (ref.a(get(i), list.get(i))) {
+                            }
+                        }
+                        return true;
+                    }
+                    i4e listIterator = listIterator(0);
+                    Iterator it = list.iterator();
+                    while (true) {
+                        if (listIterator.hasNext()) {
+                            if (it.hasNext()) {
+                                if (!ref.a(listIterator.next(), it.next())) {
+                                    break;
+                                }
+                            } else {
+                                break;
+                            }
+                        } else if (!it.hasNext()) {
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public int h(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
+        }
+        return size;
+    }
+
+    @Override
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return listIterator(0);
+    }
+
+    @Override
+    public final int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public final ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override
+    public q4e subList(int i, int i2) {
+        sef.b(i, i2, size());
+        int i3 = i2 - i;
+        if (i3 == size()) {
+            return this;
+        }
+        if (i3 == 0) {
+            return w4e.e;
+        }
+        return new j4e(this, i, i3);
+    }
+
+    @Override
+    public final i4e listIterator(int i) {
+        int size = size();
+        if (i >= 0 && i <= size) {
+            if (isEmpty()) {
+                return b;
+            }
+            return new i4e(this, i);
+        }
+        du3.g(sef.c(i, size, "index"));
+        return null;
+    }
+
+    @Override
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
+    }
 }

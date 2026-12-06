@@ -1,8 +1,18 @@
 package defpackage;
-public abstract class bqd {
-    public static final int[] a = {1769172845, 1769172786, 1769172787, 1769172788, 1769172789, 1769172790, 1769172793, 1635148593, 1752589105, 1751479857, 1635135537, 1836069937, 1836069938, 862401121, 862401122, 862417462, 862417718, 862414134, 862414646, 1295275552, 1295270176, 1714714144, 1801741417, 1295275600, 1903435808, 1297305174, 1684175153, 1769172332, 1885955686};
 
-    public static defpackage.ava a(defpackage.fa4 r23, boolean r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bqd.a(fa4, boolean):ava");
+import com.google.android.gms.common.api.Status;
+public final class bqd implements kl9 {
+    public final byte a;
+    public final Status b;
+
+    public bqd(Status status, byte b) {
+        this.a = b;
+        this.b = status;
+    }
+
+    @Override
+    public final Status a() {
+        byte b = this.a;
+        return this.b;
     }
 }

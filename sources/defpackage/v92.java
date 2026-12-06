@@ -1,44 +1,50 @@
 package defpackage;
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-public final class v92 extends LinearLayout {
-    public final hvb a;
-    public final TextView b;
-    public final ArrayList c;
-    public final ArrayList d;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
+public final class v92 implements c80 {
+    public final o8[] a;
+    public final y92 b;
 
-    public v92(android.app.Activity r24, android.view.View r25, int r26, defpackage.hvb r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v92.<init>(android.app.Activity, android.view.View, int, hvb):void");
+    public v92(y92 y92Var, o8[] o8VarArr) {
+        this.b = y92Var;
+        this.a = o8VarArr;
     }
 
-    public void setStatusText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override
+    public final void dismiss() {
+        o8 o8Var = this.a[0];
+        if (o8Var != null) {
+            o8Var.dismiss();
+        }
     }
 
-    public void setTextColor(int i) {
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i3 >= arrayList.size()) {
-                break;
+    @Override
+    public final void p(int i, int i2) {
+        int i3;
+        gw1 gw1Var = this.b.H;
+        if (gw1Var != null) {
+            gw1Var.getMessagesController().W4(i, gw1Var.a());
+            TLRPC.ChatFull chatFull = gw1Var.s8;
+            TLRPC.UserFull userFull = gw1Var.t8;
+            if (userFull != null || chatFull != null) {
+                gw1Var.i6();
+                UndoView undoView = gw1Var.N3;
+                if (undoView != null) {
+                    long a = gw1Var.a();
+                    TLRPC.User i4 = gw1Var.i();
+                    if (userFull != null) {
+                        i3 = userFull.ttl_period;
+                    } else {
+                        i3 = chatFull.ttl_period;
+                    }
+                    undoView.k(a, i2, i4, Integer.valueOf(i3), null, null);
+                }
             }
-            ((TextView) arrayList.get(i3)).setTextColor(i);
-            i3++;
         }
-        while (true) {
-            ArrayList arrayList2 = this.d;
-            if (i2 < arrayList2.size()) {
-                ((ImageView) arrayList2.get(i2)).setColorFilter(new PorterDuffColorFilter(lvb.v0(lvb.Zc, this.a), PorterDuff.Mode.MULTIPLY));
-                i2++;
-            } else {
-                return;
-            }
-        }
+    }
+
+    @Override
+    public final void x() {
     }
 }

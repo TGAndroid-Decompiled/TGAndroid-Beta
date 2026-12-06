@@ -1,35 +1,71 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-public abstract class o50 {
-    public static void a() {
-        a.b.getSharedPreferences("saved_tokens_login", 0).edit().clear().apply();
-        a.b.getSharedPreferences("saved_tokens", 0).edit().clear().apply();
+import android.content.res.Resources;
+import android.os.Build;
+import android.util.Base64;
+import j$.util.Objects;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+public final class o50 implements dnb {
+    public final byte a;
+
+    public o50(byte b) {
+        this.a = b;
     }
 
-    public static ArrayList b() {
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("saved_tokens_login", 0);
-        int i = sharedPreferences.getInt("count", 0);
-        if (i == 0) {
-            return null;
-        }
-        ArrayList arrayList = new ArrayList();
-        for (int i2 = 0; i2 < i; i2++) {
-            try {
-                SerializedData serializedData = new SerializedData(Utilities.v(sharedPreferences.getString("log_in_token_" + i2, "")));
-                TLRPC.auth_Authorization TLdeserialize = TLRPC.auth_Authorization.TLdeserialize(serializedData, serializedData.readInt32(true), true);
-                if (TLdeserialize instanceof TLRPC.TL_auth_authorization) {
-                    arrayList.add((TLRPC.TL_auth_authorization) TLdeserialize);
+    @Override
+    public final Object get() {
+        boolean z;
+        Object wl7Var;
+        switch (this.a) {
+            case 0:
+                if (Build.VERSION.SDK_INT > 37 && Objects.equals(dkc.J("persist.audio.compressed_offload_implicit_aac"), "false")) {
+                    z = true;
+                } else {
+                    z = false;
                 }
-            } catch (Exception e) {
-                ef4.g(e, true);
-            }
+                return Boolean.valueOf(z);
+            case 1:
+                ExecutorService newSingleThreadExecutor = Executors.newSingleThreadExecutor();
+                if (newSingleThreadExecutor instanceof wl7) {
+                    return (wl7) newSingleThreadExecutor;
+                }
+                if (newSingleThreadExecutor instanceof ScheduledExecutorService) {
+                    wl7Var = new zl7((ScheduledExecutorService) newSingleThreadExecutor);
+                } else {
+                    wl7Var = new wl7(newSingleThreadExecutor);
+                }
+                return wl7Var;
+            case 2:
+                byte[] bArr = new byte[12];
+                se3.i.nextBytes(bArr);
+                return Base64.encodeToString(bArr, 10);
+            case 3:
+                return new je3(new fg0(), 50000, 1000, 50000, 50000, 1000, 1000, 2000, 1000, true, ng9.h);
+            case 4:
+                String J = dkc.J("ro.vendor.api_level");
+                if (J == null) {
+                    J = "";
+                }
+                return oye.f(J);
+            case 5:
+                Resources system = Resources.getSystem();
+                int i = system.getDisplayMetrics().widthPixels;
+                try {
+                    i = system.getDimensionPixelSize(system.getIdentifier("config_mediaMetadataBitmapMaxSize", "dimen", "android"));
+                } catch (Resources.NotFoundException unused) {
+                }
+                return Integer.valueOf(i);
+            case 6:
+                try {
+                    return Class.forName("androidx.media3.effect.DefaultVideoFrameProcessor$Factory$Builder");
+                } catch (Exception e) {
+                    dma.k(e);
+                    return null;
+                }
+            default:
+                throw new IllegalStateException();
         }
-        return arrayList;
     }
 }

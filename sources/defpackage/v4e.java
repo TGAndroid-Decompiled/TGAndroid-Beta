@@ -1,24 +1,36 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.ParcelFileDescriptor;
-import android.os.Parcelable;
-public final class v4e extends c4 {
-    public static final Parcelable.Creator<v4e> CREATOR = new p2e((byte) 8);
-    public final int a;
-    public final ParcelFileDescriptor b;
+import java.io.IOException;
+import java.nio.charset.Charset;
+public abstract class v4e {
+    protected int zza;
 
-    public v4e(int i, ParcelFileDescriptor parcelFileDescriptor) {
-        this.a = i;
-        this.b = parcelFileDescriptor;
+    public final byte[] a() {
+        try {
+            ffe ffeVar = (ffe) this;
+            int e = ffeVar.e();
+            byte[] bArr = new byte[e];
+            f9e f9eVar = new f9e(e, bArr);
+            doe a = lne.c.a(ffeVar.getClass());
+            crd crdVar = f9eVar.a;
+            crd crdVar2 = crdVar;
+            if (crdVar == null) {
+                ?? obj = new Object();
+                Charset charset = kge.a;
+                obj.a = f9eVar;
+                f9eVar.a = obj;
+                crdVar2 = obj;
+            }
+            a.f(ffeVar, crdVar2);
+            if (e - f9eVar.d == 0) {
+                return bArr;
+            }
+            throw new IllegalStateException("Did not write as much data as expected.");
+        } catch (IOException e2) {
+            lec.g(xg4.y("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
+            return null;
+        }
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        q6f.k(parcel, 3, this.b, i);
-        q6f.s(parcel, r);
-    }
+    public abstract int b(doe doeVar);
 }

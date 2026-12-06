@@ -1,33 +1,37 @@
 package defpackage;
-public enum a4c extends f4c {
+public enum a4c extends m4c {
     public a4c() {
-        super("CdataSection", 66);
+        super("BetweenDoctypePublicAndSystemIdentifiers", 59);
     }
 
     @Override
-    public final void c(p1c p1cVar, jl1 jl1Var) {
-        String c;
-        StringBuilder sb = p1cVar.h;
-        String[] strArr = jl1Var.h;
-        char[] cArr = jl1Var.a;
-        int p = jl1Var.p("]]>");
-        if (p != -1) {
-            c = jl1.c(cArr, strArr, jl1Var.e, p);
-            jl1Var.e += p;
-        } else {
-            jl1Var.b();
-            int i = jl1Var.e;
-            c = jl1.c(cArr, strArr, i, jl1Var.c - i);
-            jl1Var.e = jl1Var.c;
+    public final void c(w1c w1cVar, pl1 pl1Var) {
+        char d = pl1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    h2c h2cVar = m4c.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            w1cVar.m(this);
+                            w1cVar.c = m4c.D0;
+                            return;
+                        }
+                        w1cVar.l(this);
+                        w1cVar.j();
+                        w1cVar.c = h2cVar;
+                        return;
+                    }
+                    w1cVar.j();
+                    w1cVar.c = h2cVar;
+                    return;
+                }
+                w1cVar.m(this);
+                w1cVar.c = m4c.B0;
+                return;
+            }
+            w1cVar.m(this);
+            w1cVar.c = m4c.A0;
         }
-        sb.append(c);
-        if (!jl1Var.k("]]>") && !jl1Var.j()) {
-            return;
-        }
-        String sb2 = sb.toString();
-        ?? qy5Var = new qy5(5, (byte) 2);
-        qy5Var.e = sb2;
-        p1cVar.g(qy5Var);
-        p1cVar.c = f4c.a;
     }
 }

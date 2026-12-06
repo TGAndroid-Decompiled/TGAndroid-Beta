@@ -1,110 +1,96 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.util.Log;
 import j$.util.Objects;
-import java.util.Locale;
-import java.util.UUID;
-import java.util.regex.Pattern;
-public final class bq5 {
-    public static final Pattern g = Pattern.compile("[^\\p{Alnum}]");
-    public static final String h = "\\Q/\\E";
-    public final qu5 a;
-    public final Context b;
+public final class bq5 implements pk7 {
+    public final int a;
+    public final String b;
     public final String c;
-    public final vl4 d;
-    public final o83 e;
-    public va0 f;
+    public final String d;
+    public final boolean e;
+    public final int f;
 
-    public bq5(Context context, String str, vl4 vl4Var, o83 o83Var) {
-        if (context != null) {
-            if (str != null) {
-                this.b = context;
-                this.c = str;
-                this.d = vl4Var;
-                this.e = o83Var;
-                this.a = new Object();
-                return;
-            }
-            zf6.i("appIdentifier must not be null");
-            throw null;
-        }
-        zf6.i("appContext must not be null");
-        throw null;
-    }
-
-    public final synchronized String a(String str, SharedPreferences sharedPreferences) {
-        String lowerCase;
-        lowerCase = g.matcher(UUID.randomUUID().toString()).replaceAll("").toLowerCase(Locale.US);
-        String str2 = "Created new Crashlytics installation ID: " + lowerCase + " for FID: " + str;
-        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-            Log.v("FirebaseCrashlytics", str2, null);
-        }
-        sharedPreferences.edit().putString("crashlytics.installation.id", lowerCase).putString("firebase.installation.id", str).apply();
-        return lowerCase;
-    }
-
-    public final defpackage.rl4 b(boolean r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bq5.b(boolean):rl4");
-    }
-
-    public final synchronized va0 c() {
-        String str;
-        va0 va0Var = this.f;
-        if (va0Var != null && (va0Var.b != null || !this.e.a())) {
-            return this.f;
-        }
-        aje ajeVar = aje.b;
-        ajeVar.k("Determining Crashlytics installation ID...");
-        SharedPreferences sharedPreferences = this.b.getSharedPreferences("com.google.firebase.crashlytics", 0);
-        String string = sharedPreferences.getString("firebase.installation.id", null);
-        ajeVar.k("Cached Firebase Installation ID: " + string);
-        if (this.e.a()) {
-            rl4 b = b(false);
-            ajeVar.k("Fetched Firebase Installation ID: " + b.a);
-            if (b.a == null) {
-                if (string == null) {
-                    str = "SYN_" + UUID.randomUUID().toString();
-                } else {
-                    str = string;
-                }
-                b = new rl4(str, null);
-            }
-            if (Objects.equals(b.a, string)) {
-                this.f = new va0(sharedPreferences.getString("crashlytics.installation.id", null), b.a, b.b);
-            } else {
-                this.f = new va0(a(b.a, sharedPreferences), b.a, b.b);
-            }
-        } else if (string != null && string.startsWith("SYN_")) {
-            this.f = new va0(sharedPreferences.getString("crashlytics.installation.id", null), null, null);
+    public bq5(int i, String str, String str2, String str3, boolean z, int i2) {
+        boolean z2;
+        if (i2 != -1 && i2 <= 0) {
+            z2 = false;
         } else {
-            this.f = new va0(a("SYN_" + UUID.randomUUID().toString(), sharedPreferences), null, null);
+            z2 = true;
         }
-        ajeVar.k("Install IDs: " + this.f);
-        return this.f;
+        u4f.f(z2);
+        this.a = i;
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+        this.e = z;
+        this.f = i2;
     }
 
-    public final String d() {
-        String str;
-        qu5 qu5Var = this.a;
-        Context context = this.b;
-        synchronized (qu5Var) {
-            String str2 = qu5Var.a;
-            if (str2 == null) {
-                String installerPackageName = context.getPackageManager().getInstallerPackageName(context.getPackageName());
-                if (installerPackageName == null) {
-                    installerPackageName = "";
-                }
-                str2 = installerPackageName;
-                qu5Var.a = str2;
-            }
-            if ("".equals(str2)) {
-                str = null;
-            } else {
-                str = qu5Var.a;
+    public static defpackage.bq5 d(java.util.Map r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bq5.d(java.util.Map):bq5");
+    }
+
+    @Override
+    public final or4 a() {
+        return null;
+    }
+
+    @Override
+    public final void b(zx6 zx6Var) {
+        String str = this.c;
+        if (str != null) {
+            zx6Var.H = str;
+        }
+        String str2 = this.b;
+        if (str2 != null) {
+            zx6Var.F = str2;
+        }
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && bq5.class == obj.getClass()) {
+            bq5 bq5Var = (bq5) obj;
+            if (this.a == bq5Var.a && Objects.equals(this.b, bq5Var.b) && Objects.equals(this.c, bq5Var.c) && Objects.equals(this.d, bq5Var.d) && this.e == bq5Var.e && this.f == bq5Var.f) {
+                return true;
             }
         }
-        return str;
+        return false;
+    }
+
+    public final int hashCode() {
+        int i;
+        int i2;
+        int i3 = (527 + this.a) * 31;
+        int i4 = 0;
+        String str = this.b;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        int i5 = (i3 + i) * 31;
+        String str2 = this.c;
+        if (str2 != null) {
+            i2 = str2.hashCode();
+        } else {
+            i2 = 0;
+        }
+        int i6 = (i5 + i2) * 31;
+        String str3 = this.d;
+        if (str3 != null) {
+            i4 = str3.hashCode();
+        }
+        return ((((i6 + i4) * 31) + (this.e ? 1 : 0)) * 31) + this.f;
+    }
+
+    public final String toString() {
+        return "IcyHeaders: name=\"" + this.c + "\", genre=\"" + this.b + "\", bitrate=" + this.a + ", metadataInterval=" + this.f;
     }
 }

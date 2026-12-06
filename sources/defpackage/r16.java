@@ -1,4 +1,3 @@
 package defpackage;
-public interface r16 {
-    void a(int i);
+public interface r16 extends o16 {
 }

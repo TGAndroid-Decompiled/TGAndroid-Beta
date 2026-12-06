@@ -1,198 +1,210 @@
 package defpackage;
 
-import android.content.ClipData;
+import android.content.ContentResolver;
 import android.content.Context;
+import android.content.res.AssetFileDescriptor;
 import android.net.Uri;
 import android.os.Bundle;
-import android.view.ContentInfo;
-import java.util.Iterator;
-import java.util.Locale;
-import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.concurrent.Executor;
-public final class vx2 implements ux2, xx2 {
-    public static vx2 g;
-    public final byte a = 0;
-    public Object b;
-    public byte c;
-    public boolean d;
-    public Object e;
-    public Object f;
-
-    public vx2(vx2 vx2Var) {
-        ClipData clipData = (ClipData) vx2Var.b;
-        clipData.getClass();
-        this.b = clipData;
-        byte b = vx2Var.c;
-        if (b >= 0) {
-            if (b <= 5) {
-                this.c = b;
-                this.d = vx2Var.d;
-                this.e = (Uri) vx2Var.e;
-                this.f = (Bundle) vx2Var.f;
-                return;
-            }
-            Locale locale = Locale.US;
-            zf6.i("source is out of range of [0, 5] (too high)");
-            throw null;
-        }
-        Locale locale2 = Locale.US;
-        zf6.i("source is out of range of [0, 5] (too low)");
-        throw null;
-    }
-
-    public static synchronized vx2 g(Context context) {
-        vx2 vx2Var;
-        synchronized (vx2.class) {
-            vx2Var = g;
-            if (vx2Var == null) {
-                vx2Var = new vx2(context);
-                g = vx2Var;
-            }
-        }
-        return vx2Var;
-    }
-
-    @Override
-    public final int a() {
-        return this.d ? 1 : 0;
-    }
-
-    @Override
-    public final ClipData b() {
-        return (ClipData) this.b;
-    }
-
-    @Override
-    public final yx2 build() {
-        return new yx2(new vx2(this));
-    }
-
-    @Override
-    public final void c(Uri uri) {
-        this.e = uri;
-    }
-
-    @Override
-    public final void d(int i) {
-        this.d = i;
-    }
-
-    @Override
-    public final ContentInfo e() {
-        return null;
-    }
-
-    @Override
-    public final int f() {
-        return this.c;
-    }
-
-    public final int h() {
-        byte b;
-        synchronized (this.f) {
-            b = this.c;
-        }
-        return b;
-    }
-
-    public final void i(int i) {
-        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) this.e;
-        Iterator it = copyOnWriteArrayList.iterator();
-        while (it.hasNext()) {
-            wp7 wp7Var = (wp7) it.next();
-            if (wp7Var.a.get() == null) {
-                copyOnWriteArrayList.remove(wp7Var);
-            }
-        }
-        synchronized (this.f) {
-            if (this.d && this.c == i) {
-                return;
-            }
-            this.d = true;
-            this.c = i;
-            Iterator it2 = ((CopyOnWriteArrayList) this.e).iterator();
-            while (it2.hasNext()) {
-                wp7 wp7Var2 = (wp7) it2.next();
-                wp7Var2.b.execute(new ob7(wp7Var2, (byte) 8));
-            }
-        }
-    }
-
-    @Override
-    public final void setExtras(Bundle bundle) {
-        this.f = bundle;
-    }
-
-    public final String toString() {
-        String str;
-        String valueOf;
-        String str2;
-        switch (this.a) {
-            case 1:
-                Uri uri = (Uri) this.e;
-                StringBuilder sb = new StringBuilder("ContentInfoCompat{clip=");
-                sb.append(((ClipData) this.b).getDescription());
-                sb.append(", source=");
-                byte b = this.c;
-                if (b != 0) {
-                    if (b != 1) {
-                        if (b != 2) {
-                            if (b != 3) {
-                                if (b != 4) {
-                                    if (b != 5) {
-                                        str = String.valueOf((int) b);
-                                    } else {
-                                        str = "SOURCE_PROCESS_TEXT";
-                                    }
-                                } else {
-                                    str = "SOURCE_AUTOFILL";
-                                }
-                            } else {
-                                str = "SOURCE_DRAG_AND_DROP";
-                            }
-                        } else {
-                            str = "SOURCE_INPUT_METHOD";
-                        }
-                    } else {
-                        str = "SOURCE_CLIPBOARD";
-                    }
-                } else {
-                    str = "SOURCE_APP";
-                }
-                sb.append(str);
-                sb.append(", flags=");
-                boolean z = this.d;
-                if (z) {
-                    valueOf = "FLAG_CONVERT_TO_PLAIN_TEXT";
-                } else {
-                    valueOf = String.valueOf(z ? 1 : 0);
-                }
-                sb.append(valueOf);
-                String str3 = "";
-                if (uri == null) {
-                    str2 = "";
-                } else {
-                    str2 = ", hasLinkUri(" + uri.toString().length() + ")";
-                }
-                sb.append(str2);
-                if (((Bundle) this.f) != null) {
-                    str3 = ", hasExtras";
-                }
-                return a10.k(sb, str3, "}");
-            default:
-                return super.toString();
-        }
-    }
+import j$.util.Objects;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.nio.channels.FileChannel;
+public final class vx2 extends vg0 {
+    public final ContentResolver a;
+    public Uri b;
+    public AssetFileDescriptor c;
+    public FileInputStream d;
+    public long e;
+    public boolean f;
 
     public vx2(Context context) {
-        Executor a = pe0.a();
-        this.b = a;
-        this.e = new CopyOnWriteArrayList();
-        this.f = new Object();
-        this.c = (byte) 0;
-        a.execute(new mj7(this, context, (byte) 1));
+        super(false);
+        this.a = context.getContentResolver();
     }
 
-    public vx2() {
+    @Override
+    public final void close() {
+        this.b = null;
+        try {
+            try {
+                FileInputStream fileInputStream = this.d;
+                if (fileInputStream != null) {
+                    fileInputStream.close();
+                }
+                this.d = null;
+                try {
+                    try {
+                        AssetFileDescriptor assetFileDescriptor = this.c;
+                        if (assetFileDescriptor != null) {
+                            assetFileDescriptor.close();
+                        }
+                    } catch (IOException e) {
+                        throw new o93(e, 2000);
+                    }
+                } finally {
+                    this.c = null;
+                    if (this.f) {
+                        this.f = false;
+                        transferEnded();
+                    }
+                }
+            } catch (IOException e2) {
+                throw new o93(e2, 2000);
+            }
+        } catch (Throwable th) {
+            this.d = null;
+            try {
+                try {
+                    AssetFileDescriptor assetFileDescriptor2 = this.c;
+                    if (assetFileDescriptor2 != null) {
+                        assetFileDescriptor2.close();
+                    }
+                    this.c = null;
+                    if (this.f) {
+                        this.f = false;
+                        transferEnded();
+                    }
+                    throw th;
+                } catch (IOException e3) {
+                    throw new o93(e3, 2000);
+                }
+            } finally {
+                this.c = null;
+                if (this.f) {
+                    this.f = false;
+                    transferEnded();
+                }
+            }
+        }
+    }
+
+    @Override
+    public final Uri getUri() {
+        return this.b;
+    }
+
+    @Override
+    public final long open(r93 r93Var) {
+        int i;
+        int i2;
+        AssetFileDescriptor openAssetFileDescriptor;
+        long j;
+        long min;
+        try {
+            try {
+                Uri uri = r93Var.a;
+                long j2 = r93Var.f;
+                long j3 = r93Var.e;
+                Uri normalizeScheme = uri.normalizeScheme();
+                this.b = normalizeScheme;
+                transferInitializing(r93Var);
+                boolean equals = Objects.equals(normalizeScheme.getScheme(), "content");
+                ContentResolver contentResolver = this.a;
+                if (equals) {
+                    Bundle bundle = new Bundle();
+                    bundle.putBoolean("android.provider.extra.ACCEPT_ORIGINAL_MEDIA_FORMAT", true);
+                    openAssetFileDescriptor = contentResolver.openTypedAssetFileDescriptor(normalizeScheme, "*/*", bundle);
+                } else {
+                    openAssetFileDescriptor = contentResolver.openAssetFileDescriptor(normalizeScheme, "r");
+                }
+                this.c = openAssetFileDescriptor;
+                if (openAssetFileDescriptor != null) {
+                    long length = openAssetFileDescriptor.getLength();
+                    FileInputStream fileInputStream = new FileInputStream(openAssetFileDescriptor.getFileDescriptor());
+                    this.d = fileInputStream;
+                    int i3 = (length > (-1L) ? 1 : (length == (-1L) ? 0 : -1));
+                    if (i3 != 0 && j3 > length) {
+                        throw new o93((Exception) null, 2008);
+                    }
+                    long startOffset = openAssetFileDescriptor.getStartOffset();
+                    long skip = fileInputStream.skip(startOffset + j3) - startOffset;
+                    if (skip == j3) {
+                        if (i3 == 0) {
+                            FileChannel channel = fileInputStream.getChannel();
+                            long size = channel.size();
+                            if (size == 0) {
+                                this.e = -1L;
+                                j = -1;
+                            } else {
+                                j = size - channel.position();
+                                this.e = j;
+                                if (j < 0) {
+                                    throw new o93((Exception) null, 2008);
+                                }
+                            }
+                        } else {
+                            j = length - skip;
+                            this.e = j;
+                            if (j < 0) {
+                                throw new o93((Exception) null, 2008);
+                            }
+                        }
+                        int i4 = (j2 > (-1L) ? 1 : (j2 == (-1L) ? 0 : -1));
+                        if (i4 != 0) {
+                            if (j == -1) {
+                                min = j2;
+                            } else {
+                                min = Math.min(j, j2);
+                            }
+                            this.e = min;
+                        }
+                        this.f = true;
+                        transferStarted(r93Var);
+                        if (i4 != 0) {
+                            return j2;
+                        }
+                        return this.e;
+                    }
+                    throw new o93((Exception) null, 2008);
+                }
+                i = 2000;
+                try {
+                    throw new o93(new IOException("Could not open file descriptor for: " + normalizeScheme), 2000);
+                } catch (IOException e) {
+                    e = e;
+                    if (e instanceof FileNotFoundException) {
+                        i2 = 2005;
+                    } else {
+                        i2 = i;
+                    }
+                    throw new o93(e, i2);
+                }
+            } catch (IOException e2) {
+                e = e2;
+                i = 2000;
+            }
+        } catch (ux2 e3) {
+            throw e3;
+        }
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        long j = this.e;
+        if (j != 0) {
+            if (j != -1) {
+                try {
+                    i2 = (int) Math.min(j, i2);
+                } catch (IOException e) {
+                    throw new o93(e, 2000);
+                }
+            }
+            FileInputStream fileInputStream = this.d;
+            String str = dkc.a;
+            int read = fileInputStream.read(bArr, i, i2);
+            if (read != -1) {
+                long j2 = this.e;
+                if (j2 != -1) {
+                    this.e = j2 - read;
+                }
+                bytesTransferred(read);
+                return read;
+            }
+        }
+        return -1;
     }
 }

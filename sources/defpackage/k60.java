@@ -1,10 +1,10 @@
 package defpackage;
-public final class k60 implements gx7 {
+public final class k60 implements nx7 {
     public static final k60 a = new Object();
-    public static final ud4 b = ud4.c("prequest");
+    public static final yd4 b = yd4.c("logRequest");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ((hx7) obj2).a(b, ((ta0) ((da4) obj)).a);
+        ((ox7) obj2).a(b, ((b90) ((ei0) obj)).a);
     }
 }

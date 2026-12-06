@@ -1,57 +1,38 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class qv3 implements TextWatcher {
-    public final int a;
-    public final bw3 b;
-    public final boolean c;
-    public final sv3 d;
-
-    public qv3(sv3 sv3Var, int i, bw3 bw3Var, boolean z) {
-        this.d = sv3Var;
-        this.a = i;
-        this.b = bw3Var;
-        this.c = z;
-    }
+import android.os.Build;
+import android.widget.EdgeEffect;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+public final class qv3 extends me9 {
+    public final pv3[] a = new pv3[4];
+    public final ArrayList b = new ArrayList();
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        sv3 sv3Var = this.d;
-        boolean z = sv3Var.a;
-        int i = this.a;
-        if (!z) {
-            if (i > 0 && editable != null && editable.length() > i) {
-                sv3Var.a = true;
-                CharSequence subSequence = editable.subSequence(0, i);
-                bw3 bw3Var = this.b;
-                bw3Var.setText(subSequence);
-                bw3Var.setSelection(bw3Var.length());
-                sv3Var.a = false;
-            }
-            sv3Var.b(editable);
-        }
-        if (this.c) {
-            while (true) {
-                int indexOf = editable.toString().indexOf("\n");
-                if (indexOf < 0) {
-                    break;
+    public final EdgeEffect a(RecyclerView recyclerView, int i) {
+        pv3[] pv3VarArr = this.a;
+        pv3 pv3Var = pv3VarArr[i];
+        if (pv3Var != null) {
+            pv3Var.c.removeCallbacks(pv3Var.d);
+            if (pv3Var.e) {
+                pv3Var.e = false;
+                ov3 ov3Var = pv3Var.b;
+                if (ov3Var != null) {
+                    ov3Var.a(pv3Var.a, false);
                 }
-                editable.delete(indexOf, indexOf + 1);
             }
+            pv3Var.f = true;
         }
-        un unVar = sv3Var.y;
-        if (unVar != null && i > 0) {
-            unVar.a();
-            sv3Var.c();
-        }
+        pv3 pv3Var2 = new pv3(recyclerView, i, new ov3(this, (byte) 0));
+        pv3VarArr[i] = pv3Var2;
+        return pv3Var2;
     }
 
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final float b(int i) {
+        pv3 pv3Var = this.a[i];
+        if (Build.VERSION.SDK_INT >= 31 && pv3Var != null && !pv3Var.isFinished()) {
+            return pv3Var.getDistance();
+        }
+        return 0.0f;
     }
 }

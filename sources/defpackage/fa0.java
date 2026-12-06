@@ -1,32 +1,62 @@
 package defpackage;
-public final class fa0 {
-    public ha0 a;
-    public String b;
-    public String c;
-    public long d;
-    public byte e;
+public final class fa0 extends p13 {
+    public final long a;
+    public final String b;
+    public final String c;
+    public final long d;
+    public final int e;
 
-    public final ga0 a() {
-        ha0 ha0Var;
-        String str;
-        String str2;
-        if (this.e == 1 && (ha0Var = this.a) != null && (str = this.b) != null && (str2 = this.c) != null) {
-            return new ga0(ha0Var, str, str2, this.d);
+    public fa0(String str, int i, String str2, long j, long j2) {
+        this.a = j;
+        this.b = str;
+        this.c = str2;
+        this.d = j2;
+        this.e = i;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" rolloutVariant");
+        if (obj instanceof p13) {
+            fa0 fa0Var = (fa0) ((p13) obj);
+            if (this.a == fa0Var.a && this.b.equals(fa0Var.b)) {
+                String str = fa0Var.c;
+                String str2 = this.c;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    if (this.d == fa0Var.d && this.e == fa0Var.e) {
+                        return true;
+                    }
+                }
+            }
         }
-        if (this.b == null) {
-            sb.append(" parameterKey");
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        long j = this.a;
+        int hashCode2 = (((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003;
+        String str = this.c;
+        if (str == null) {
+            hashCode = 0;
+        } else {
+            hashCode = str.hashCode();
         }
-        if (this.c == null) {
-            sb.append(" parameterValue");
-        }
-        if ((this.e & 1) == 0) {
-            sb.append(" templateVersion");
-        }
-        xob.c(zt2.n("Missing required properties:", sb));
-        return null;
+        long j2 = this.d;
+        return ((((hashCode2 ^ hashCode) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.e;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Frame{pc=");
+        sb.append(this.a);
+        sb.append(", symbol=");
+        sb.append(this.b);
+        sb.append(", file=");
+        sb.append(this.c);
+        sb.append(", offset=");
+        sb.append(this.d);
+        sb.append(", importance=");
+        return to9.l(sb, this.e, "}");
     }
 }

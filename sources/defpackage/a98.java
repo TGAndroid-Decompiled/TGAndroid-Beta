@@ -1,35 +1,32 @@
 package defpackage;
 
-import android.os.AsyncTask;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.p;
-public final class a98 extends AsyncTask {
-    public final ae1 a;
-    public final p b;
+public final class a98 implements o98 {
+    public final p a;
 
-    public a98(p pVar, ae1 ae1Var) {
-        this.b = pVar;
-        this.a = ae1Var;
+    public a98(p pVar) {
+        this.a = pVar;
     }
 
     @Override
-    public final java.lang.Object doInBackground(java.lang.Object[] r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a98.doInBackground(java.lang.Object[]):java.lang.Object");
+    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
+        return false;
     }
 
     @Override
-    public final void onPostExecute(Object obj) {
-        String str = (String) obj;
-        p pVar = this.b;
-        if (pVar.R0) {
-            return;
-        }
-        if (str == null) {
-            rj.t0(ag6.M0(2131747078, null), pVar);
-        } else {
-            pVar.x0 = str;
-            pVar.i0();
-        }
-        pVar.N0(true, false);
-        pVar.J0(false);
+    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
+        p pVar = this.a;
+        pVar.J0 = tL_payments_validateRequestedInfo;
+        pVar.H0(tL_payments_validateRequestedInfo.info);
+    }
+
+    @Override
+    public final void a(TL_account.Password password) {
+    }
+
+    @Override
+    public final void b() {
     }
 }

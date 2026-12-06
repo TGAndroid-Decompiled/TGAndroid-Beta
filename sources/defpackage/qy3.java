@@ -1,64 +1,75 @@
 package defpackage;
 
-import android.content.Context;
-public final class qy3 extends b14 {
-    public final ty3 g0;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class qy3 extends v94 {
+    public final fua X;
+    public final ry3 Y;
 
-    public qy3(ty3 ty3Var, Context context, hvb hvbVar) {
-        super(context, hvbVar, false, false, false, true, 0, null, lvb.v0(lvb.v6, hvbVar), false);
-        this.g0 = ty3Var;
+    public qy3(ry3 ry3Var) {
+        super(100, true);
+        this.Y = ry3Var;
+        this.X = new Object();
+        this.O = new gs1(this, (byte) 3);
     }
 
     @Override
-    public final boolean h(int i) {
+    public final fua B1(int i) {
+        TLRPC.Document document;
+        ArrayList<TLRPC.DocumentAttribute> arrayList;
+        TLRPC.PhotoSize x;
         int i2;
-        int paddingTop;
-        wy3 wy3Var;
-        ty3 ty3Var = this.g0;
-        jy3 jy3Var = ty3Var.b;
-        sy3 sy3Var = ty3Var.c;
-        xy3 xy3Var = ty3Var.f;
-        int i3 = 0;
-        if (this.d) {
-            return false;
-        }
-        if (xy3Var != null && (wy3Var = xy3Var.h) != null) {
-            if (wy3Var.getSelectedCategory() != null) {
-                int i4 = jy3.q3;
-                jy3Var.F1(0, 0);
-                xy3Var.h.O1(null);
+        int i3;
+        fua fuaVar = this.X;
+        fuaVar.c = false;
+        Object E = this.Y.c.E(i);
+        if (E instanceof TLRPC.BotInlineResult) {
+            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) E;
+            document = botInlineResult.document;
+            if (document != null) {
+                arrayList = document.attributes;
+            } else {
+                TLRPC.WebDocument webDocument = botInlineResult.content;
+                if (webDocument != null) {
+                    arrayList = webDocument.attributes;
+                } else {
+                    TLRPC.WebDocument webDocument2 = botInlineResult.thumb;
+                    if (webDocument2 != null) {
+                        arrayList = webDocument2.attributes;
+                    } else {
+                        arrayList = null;
+                    }
+                }
             }
-            xy3Var.h.M1();
-            xy3Var.b();
+        } else if (E instanceof TLRPC.Document) {
+            document = (TLRPC.Document) E;
+            arrayList = document.attributes;
+        } else {
+            fuaVar.c = true;
+            return fuaVar;
         }
-        if (sy3Var != null) {
-            sy3Var.D(null);
+        fuaVar.b = 100.0f;
+        fuaVar.a = 100.0f;
+        fuaVar.c = false;
+        if (document != null && (x = df4.x(document.thumbs, 90, false, null, false)) != null && (i2 = x.w) != 0 && (i3 = x.h) != 0) {
+            fuaVar.a = i2;
+            fuaVar.b = i3;
         }
-        while (true) {
-            if (i3 < sy3Var.E.size()) {
-                i2 = sy3Var.E.keyAt(i3);
-                if (sy3Var.E.valueAt(i3) == i) {
+        if (arrayList != null) {
+            for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                TLRPC.DocumentAttribute documentAttribute = arrayList.get(i4);
+                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                    fuaVar.a = documentAttribute.w;
+                    fuaVar.b = documentAttribute.h;
                     break;
                 }
-                i3++;
-            } else {
-                i2 = -1;
-                break;
             }
         }
-        if (i2 >= 0) {
-            float f = ty3Var.n;
-            if (f >= 0.0f) {
-                paddingTop = jy3Var.getPaddingTop();
-            } else {
-                f = ty3Var.b();
-                ty3Var.n = f;
-                paddingTop = jy3Var.getPaddingTop();
-            }
-            int M = ((int) (f + paddingTop)) - pl.M(102.0f);
-            int i5 = jy3.q3;
-            jy3Var.F1(i2, M);
-        }
-        return true;
+        return fuaVar;
+    }
+
+    @Override
+    public final int z() {
+        return A();
     }
 }

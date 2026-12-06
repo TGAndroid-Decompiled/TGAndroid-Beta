@@ -1,17 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-public final class edd implements cm4 {
-    public static final ki0 b = new ki0("fpnvsdk", "FirebasePhoneNumberVerificationImpl");
-    public final zbd a;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class edd extends c4 {
+    public static final Parcelable.Creator<edd> CREATOR = new a27((byte) 22);
+    public final int a;
+    public final String b;
+    public final int c;
 
-    public edd(Context context, zbd zbdVar, g43 g43Var, xcd xcdVar, String str, String str2) {
-        context.getClass();
+    public edd(int i, int i2, String str) {
         str.getClass();
-        str2.getClass();
-        this.a = zbdVar;
-        oz5 oz5Var = new oz5();
-        pe3 pe3Var = dr3.a;
-        yle.c(oz5Var, kn6.a);
+        this.a = i;
+        this.b = str;
+        this.c = i2;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        u6f.l(parcel, 2, this.b);
+        u6f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        u6f.s(parcel, r);
     }
 }

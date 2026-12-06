@@ -2,17 +2,54 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-public abstract class xtd {
-    public static final int a = 0;
+import java.util.Arrays;
+public final class xtd extends c4 {
+    public static final Parcelable.Creator<xtd> CREATOR = new mtd((byte) 18);
+    public final boolean a;
+    public final long b;
+    public final long c;
 
-    static {
-        xtd.class.getClassLoader();
+    public xtd(long j, long j2, boolean z) {
+        this.a = z;
+        this.b = j;
+        this.c = j2;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return (Parcelable) creator.createFromParcel(parcel);
+        if (obj instanceof xtd) {
+            xtd xtdVar = (xtd) obj;
+            if (this.a == xtdVar.a && this.b == xtdVar.b && this.c == xtdVar.c) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), Long.valueOf(this.b), Long.valueOf(this.c)});
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("CollectForDebugParcelable[skipPersistentStorage: ");
+        sb.append(this.a);
+        sb.append(",collectForDebugStartTimeMillis: ");
+        sb.append(this.b);
+        sb.append(",collectForDebugExpiryTimeMillis: ");
+        return ez6.p(sb, this.c, "]");
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        u6f.q(parcel, 2, 8);
+        parcel.writeLong(this.c);
+        u6f.q(parcel, 3, 8);
+        parcel.writeLong(this.b);
+        u6f.s(parcel, r);
     }
 }

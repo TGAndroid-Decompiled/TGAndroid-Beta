@@ -1,27 +1,21 @@
 package defpackage;
-public final class jzb extends nzb {
-    @Override
-    public final int b(Object obj) {
-        return -1;
-    }
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class jzb extends c4 {
+    public static final Parcelable.Creator<jzb> CREATOR = new tue((byte) 23);
+    public long a;
+    public long b;
 
     @Override
-    public final kzb f(int i, kzb kzbVar, boolean z) {
-        throw new IndexOutOfBoundsException();
-    }
-
-    @Override
-    public final int h() {
-        return 0;
-    }
-
-    @Override
-    public final Object l(int i) {
-        throw new IndexOutOfBoundsException();
-    }
-
-    @Override
-    public final int o() {
-        return 0;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        long j = this.a;
+        u6f.q(parcel, 2, 8);
+        parcel.writeLong(j);
+        long j2 = this.b;
+        u6f.q(parcel, 3, 8);
+        parcel.writeLong(j2);
+        u6f.s(parcel, r);
     }
 }

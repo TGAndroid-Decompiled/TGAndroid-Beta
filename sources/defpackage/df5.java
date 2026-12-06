@@ -1,20 +1,17 @@
 package defpackage;
 
-import org.webrtc.RendererCommon;
-public final class df5 implements RendererCommon.RendererEvents {
-    public final ef5 a;
-
-    public df5(ef5 ef5Var) {
-        this.a = ef5Var;
-    }
-
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import org.telegram.messenger.voip.VoIPService;
+public final class df5 extends FrameLayout {
     @Override
-    public final void onFirstFrameRendered() {
-        pl.e3(new xc5(this.a, (byte) 6));
-    }
-
-    @Override
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-        pl.e3(new xc5(this.a, (byte) 6));
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null && se2.W(sharedInstance.getChat())) {
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, fg6.M0(2131743061, null)));
+        } else {
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, fg6.M0(2131742944, null)));
+        }
     }
 }

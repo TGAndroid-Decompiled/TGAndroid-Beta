@@ -1,60 +1,59 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public interface tv0 {
-    vs0 A();
+import android.util.SparseIntArray;
+public final class tv0 extends dp5 {
+    public final byte d;
 
-    void a();
+    public tv0(nvb nvbVar, byte b) {
+        super(nvbVar);
+        this.d = b;
+    }
 
-    void b();
-
-    void c();
-
-    void d(TLRPC.Document document);
-
-    void e(String str);
-
-    void f(ArrayList arrayList);
-
-    String g(boolean z, boolean z2);
-
-    boolean h();
-
-    void i(boolean z);
-
-    void j();
-
-    void k(boolean z);
-
-    void l(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4, String str2);
-
-    void m(int i);
-
-    void n(TLRPC.InputInvoice inputInvoice, String str, TLObject tLObject);
-
-    void o(int i, boolean z);
-
-    void p(boolean z);
-
-    void q(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4);
-
-    void r(int i);
-
-    void s();
-
-    void t(boolean z);
-
-    void u(int i, int i2, boolean z);
-
-    void v(TLRPC.User user, String str, ArrayList arrayList);
-
-    void w(boolean z);
-
-    void x(int i);
-
-    void y(boolean z);
-
-    void z();
+    @Override
+    public final void a() {
+        switch (this.d) {
+            case 0:
+                SparseIntArray sparseIntArray = (SparseIntArray) this.b;
+                sparseIntArray.append(svb.h5, -14803426);
+                sparseIntArray.append(svb.a7, -16777216);
+                return;
+            case 1:
+                SparseIntArray sparseIntArray2 = (SparseIntArray) this.b;
+                sparseIntArray2.append(svb.h5, -14803426);
+                sparseIntArray2.append(svb.a7, -16777216);
+                return;
+            case 2:
+                ((SparseIntArray) this.b).put(svb.zf, qo2.o(-1, 30));
+                return;
+            case 3:
+                SparseIntArray sparseIntArray3 = (SparseIntArray) this.b;
+                sparseIntArray3.append(svb.h5, -14737633);
+                sparseIntArray3.append(svb.a7, -13421773);
+                return;
+            case 4:
+                ((SparseIntArray) this.b).put(svb.zf, -1071635414);
+                return;
+            case 5:
+                SparseIntArray sparseIntArray4 = (SparseIntArray) this.b;
+                sparseIntArray4.put(svb.zf, qo2.f(0.2f, -16777216, -1));
+                sparseIntArray4.put(svb.Oe, qo2.f(0.5f, -16777216, -1));
+                return;
+            case 6:
+                ((SparseIntArray) this.b).put(svb.zf, qo2.o(-1, 30));
+                return;
+            case 7:
+                ((SparseIntArray) this.b).put(svb.zf, qo2.o(-1, 30));
+                return;
+            case 8:
+                SparseIntArray sparseIntArray5 = (SparseIntArray) this.b;
+                sparseIntArray5.append(svb.h5, -14737633);
+                sparseIntArray5.append(svb.a7, -13421773);
+                return;
+            default:
+                SparseIntArray sparseIntArray6 = (SparseIntArray) this.b;
+                sparseIntArray6.append(svb.h5, -14803426);
+                sparseIntArray6.append(svb.a7, -16777216);
+                return;
+        }
+    }
 }

@@ -1,42 +1,46 @@
 package defpackage;
-public abstract class gl5 implements Comparable {
-    public final String a;
-    public final fl5 b;
-    public final long c;
-    public final int d;
-    public final long e;
-    public final kt3 f;
-    public final String h;
-    public final String n;
-    public final long r;
-    public final long s;
-    public final boolean w;
 
-    public gl5(String str, fl5 fl5Var, long j, int i, long j2, kt3 kt3Var, String str2, String str3, long j3, long j4, boolean z) {
+import j$.util.Objects;
+public final class gl5 {
+    public final String a;
+    public final byte b;
+    public final double c;
+    public final String d;
+
+    public gl5(int i, String str, String str2) {
+        boolean z = true;
+        if (i == 1 && !str2.startsWith("0x") && !str2.startsWith("0X")) {
+            z = false;
+        }
+        u4f.p(z);
         this.a = str;
-        this.b = fl5Var;
-        this.c = j;
-        this.d = i;
-        this.e = j2;
-        this.f = kt3Var;
-        this.h = str2;
-        this.n = str3;
-        this.r = j3;
-        this.s = j4;
-        this.w = z;
+        this.b = i;
+        this.d = str2;
+        this.c = 0.0d;
     }
 
-    @Override
-    public final int compareTo(Object obj) {
-        Long l = (Long) obj;
-        long longValue = l.longValue();
-        long j = this.e;
-        if (j > longValue) {
-            return 1;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof gl5) {
+                gl5 gl5Var = (gl5) obj;
+                if (this.b == gl5Var.b && Double.compare(this.c, gl5Var.c) == 0 && this.a.equals(gl5Var.a) && Objects.equals(this.d, gl5Var.d)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        if (j < l.longValue()) {
-            return -1;
-        }
-        return 0;
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.b), Double.valueOf(this.c), this.d);
+    }
+
+    public gl5(String str, double d) {
+        this.a = str;
+        this.b = (byte) 2;
+        this.c = d;
+        this.d = null;
     }
 }

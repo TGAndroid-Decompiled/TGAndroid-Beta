@@ -1,83 +1,140 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class ur8 implements hd9 {
-    public final byte a;
-    public final int b;
-    public final e c;
-    public final Object d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public class ur8 extends FrameLayout {
+    public final tta a;
+    public final TextView b;
+    public final ImageView c;
+    public final ImageView d;
+    public boolean e;
+    public ps8 f;
+    public hm h;
+    public Drawable n;
 
-    public ur8(Object obj, int i, e eVar, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = eVar;
+    public ur8(Context context, nvb nvbVar) {
+        super(context);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        setClipChildren(false);
+        linearLayout.setClipChildren(false);
+        tta ttaVar = new tta(context);
+        this.a = ttaVar;
+        ttaVar.setTypeface(ul.o());
+        ttaVar.setTextSize(15);
+        qwb.W(ttaVar, svb.G6, nvbVar);
+        linearLayout.addView(ttaVar, n0f.o(-1, -2));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 14.0f);
+        qwb.X(textView, svb.y6, nvbVar);
+        textView.setLineSpacing(ul.M(2.0f), 1.0f);
+        linearLayout.addView(textView, n0f.q(-1, -2, 0.0f, 0, 0, 1, 0, 0));
+        addView(linearLayout, n0f.d(-1, -2.0f, 0, 62.0f, 8.0f, 48.0f, 9.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER_INSIDE;
+        imageView.setScaleType(scaleType);
+        addView(imageView, n0f.d(28, 28.0f, 0, 18.0f, 12.0f, 0.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.d = imageView2;
+        imageView2.setScaleType(scaleType);
+        imageView2.setImageResource(2131232067);
+        qwb.s(imageView2, svb.M6, nvbVar, PorterDuff.Mode.SRC_ATOP);
+        addView(imageView2, n0f.d(24, 24.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
+    }
+
+    public final void a(ps8 ps8Var, boolean z) {
+        long longValue;
+        boolean p = uic.h(uic.t0).p();
+        ImageView imageView = this.d;
+        if (p && ps8Var.a == 12 && ps8Var.b == 2131231155) {
+            imageView.setVisibility(8);
+            if (this.h == null) {
+                this.h = new hm(ul.M(24.0f), 13, this, false);
+                if (isAttachedToWindow()) {
+                    this.h.a();
+                }
+            }
+            Long i = ijc.i(uic.h(uic.t0).f());
+            if (i == null) {
+                longValue = 0;
+            } else {
+                longValue = i.longValue();
+            }
+            b(longValue, false);
+        } else {
+            imageView.setVisibility(0);
+            hm hmVar = this.h;
+            if (hmVar != null) {
+                hmVar.b();
+                this.h = null;
+            }
+        }
+        this.f = ps8Var;
+        this.a.l(ps8Var.c, false);
+        this.b.setText(ps8Var.d);
+        this.c.setImageResource(ps8Var.b);
+        this.e = z;
+    }
+
+    public final void b(long j, boolean z) {
+        if (this.h == null) {
+            this.h = new hm(ul.M(24.0f), 13, this, false);
+            if (isAttachedToWindow()) {
+                this.h.a();
+            }
+        }
+        if (j == 0) {
+            if (this.n == null) {
+                Drawable mutate = getContext().getResources().getDrawable(2131232318).mutate();
+                this.n = mutate;
+                qwb.x(this, mutate, svb.v6, null, PorterDuff.Mode.SRC_IN);
+            }
+            this.h.g(this.n, z);
+            return;
+        }
+        this.h.j(j, z);
+    }
+
+    public final void c() {
+        this.h.setBounds((getWidth() - this.h.s) - ul.M(21.0f), (getHeight() - this.h.s) / 2, getWidth() - ul.M(21.0f), (getHeight() + this.h.s) / 2);
     }
 
     @Override
-    public final void c(int i, View view) {
-        nb9 nb9Var;
-        byte b = this.a;
-        e eVar = this.c;
-        int i2 = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                zr8 zr8Var = (zr8) obj;
-                if (view instanceof nr8) {
-                    nr8 nr8Var = (nr8) view;
-                    PremiumPreviewFragment.v0(i2, nr8Var.f.a);
-                    zr8Var.t(new mr8(eVar, (int) nr8Var.f.a, false));
-                    return;
-                }
-                return;
-            default:
-                g3a g3aVar = (g3a) obj;
-                ArrayList arrayList = g3aVar.r;
-                y2a y2aVar = g3aVar.d;
-                if (i >= 0 && i < arrayList.size()) {
-                    if (!nic.h(i2).p()) {
-                        new mr8(eVar, 24, true).show();
-                        return;
-                    }
-                    long j = ((d3a) arrayList.get(i)).a.h;
-                    if (g3aVar.h == j) {
-                        nb9Var = null;
-                    } else {
-                        nb9Var = ((d3a) arrayList.get(i)).a;
-                    }
-                    if (g3aVar.f(nb9Var)) {
-                        for (int i3 = 0; i3 < y2aVar.getChildCount(); i3++) {
-                            if (y2aVar.getChildAt(i3) == view) {
-                                float f = 50.0f;
-                                if (i3 <= 1) {
-                                    if (i3 == 0) {
-                                        f = 90.0f;
-                                    }
-                                    y2aVar.A0(-pl.M(f), 0, null);
-                                } else if (i3 >= y2aVar.getChildCount() - 2) {
-                                    if (i3 == y2aVar.getChildCount() - 1) {
-                                        f = 80.0f;
-                                    }
-                                    y2aVar.A0(pl.M(f), 0, null);
-                                }
-                            }
-                        }
-                        y2aVar.N(new d62((byte) 3));
-                        if (g3aVar.h == j) {
-                            g3aVar.h = 0L;
-                            return;
-                        }
-                        g3aVar.h = j;
-                        ((f3a) view).a(true, true);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.h != null) {
+            c();
+            this.h.k(Integer.valueOf(svb.x0(null, svb.v6, false)));
+            this.h.draw(canvas);
         }
+        if (this.e) {
+            canvas.drawRect(ul.M(62.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), svb.j0);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        hm hmVar = this.h;
+        if (hmVar != null) {
+            hmVar.a();
+        }
+        super.onAttachedToWindow();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        hm hmVar = this.h;
+        if (hmVar != null) {
+            hmVar.b();
+        }
+        super.onDetachedFromWindow();
     }
 }

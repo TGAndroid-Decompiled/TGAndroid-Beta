@@ -1,359 +1,182 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class lm6 implements Cloneable {
-    public boolean a;
-    public long[] b;
-    public Object[] c;
+import android.app.Dialog;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PasscodeActivity;
+import org.telegram.ui.Wallet.c;
+public final class lm6 extends e {
+    public v30 a;
+    public ce9 b;
+    public int c;
     public int d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
 
-    public lm6(int i) {
-        if (i == 0) {
-            this.b = ss3.d;
-            this.c = ss3.e;
-            return;
-        }
-        int i2 = i << 3;
-        int i3 = 4;
-        while (true) {
-            if (i3 >= 32) {
-                break;
-            }
-            int i4 = (1 << i3) - 12;
-            if (i2 <= i4) {
-                i2 = i4;
-                break;
-            }
-            i3++;
-        }
-        int i5 = i2 / 8;
-        this.b = new long[i5];
-        this.c = new Object[i5];
-    }
-
-    public final void a(long j, Long l) {
-        int i = this.d;
-        if (i != 0 && j <= this.b[i - 1]) {
-            k(j, l);
-            return;
-        }
-        if (this.a) {
-            long[] jArr = this.b;
-            if (i >= jArr.length) {
-                Object[] objArr = this.c;
-                int i2 = 0;
-                for (int i3 = 0; i3 < i; i3++) {
-                    Object obj = objArr[i3];
-                    if (obj != rnd.a) {
-                        if (i3 != i2) {
-                            jArr[i2] = jArr[i3];
-                            objArr[i2] = obj;
-                            objArr[i3] = null;
-                        }
-                        i2++;
-                    }
-                }
-                this.a = false;
-                this.d = i2;
-                i = i2;
-            }
-        }
-        if (i >= this.b.length) {
-            int i4 = (i + 1) << 3;
-            int i5 = 4;
-            while (true) {
-                if (i5 >= 32) {
-                    break;
-                }
-                int i6 = (1 << i5) - 12;
-                if (i4 <= i6) {
-                    i4 = i6;
-                    break;
-                }
-                i5++;
-            }
-            int i7 = i4 / 8;
-            this.b = Arrays.copyOf(this.b, i7);
-            this.c = Arrays.copyOf(this.c, i7);
-        }
-        this.b[i] = j;
-        this.c[i] = l;
-        this.d = i + 1;
-    }
-
-    public final void b() {
-        int i = this.d;
-        Object[] objArr = this.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            objArr[i2] = null;
-        }
-        this.d = 0;
-        this.a = false;
-    }
-
-    public final lm6 clone() {
-        Object clone = super.clone();
-        clone.getClass();
-        lm6 lm6Var = (lm6) clone;
-        lm6Var.b = (long[]) this.b.clone();
-        lm6Var.c = (Object[]) this.c.clone();
-        return lm6Var;
-    }
-
-    public final boolean d(long j) {
-        if (h(j) >= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void e(long j) {
-        int b = ss3.b(this.b, this.d, j);
-        if (b >= 0) {
-            Object[] objArr = this.c;
-            Object obj = objArr[b];
-            Object obj2 = rnd.a;
-            if (obj != obj2) {
-                objArr[b] = obj2;
-                this.a = true;
-            }
-        }
-    }
-
-    public final Object f(long j) {
-        Object obj;
-        int b = ss3.b(this.b, this.d, j);
-        if (b >= 0 && (obj = this.c[b]) != rnd.a) {
-            return obj;
-        }
-        return null;
-    }
-
-    public final Object g(long j, Object obj) {
-        Object obj2;
-        int b = ss3.b(this.b, this.d, j);
-        if (b >= 0 && (obj2 = this.c[b]) != rnd.a) {
-            return obj2;
-        }
-        return obj;
-    }
-
-    public final int h(long j) {
-        if (this.a) {
-            int i = this.d;
-            long[] jArr = this.b;
-            Object[] objArr = this.c;
+    public final void Z(int i) {
+        Integer num = null;
+        if (i == this.c) {
             int i2 = 0;
-            for (int i3 = 0; i3 < i; i3++) {
-                Object obj = objArr[i3];
-                if (obj != rnd.a) {
-                    if (i3 != i2) {
-                        jArr[i2] = jArr[i3];
-                        objArr[i2] = obj;
-                        objArr[i3] = null;
-                    }
+            for (int i3 = 3; i3 >= 0; i3--) {
+                if (!uic.h(i3).o()) {
                     i2++;
-                }
-            }
-            this.a = false;
-            this.d = i2;
-        }
-        return ss3.b(this.b, this.d, j);
-    }
-
-    public final boolean i() {
-        if (m() == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final long j(int i) {
-        int i2;
-        if (i >= 0 && i < (i2 = this.d)) {
-            if (this.a) {
-                long[] jArr = this.b;
-                Object[] objArr = this.c;
-                int i3 = 0;
-                for (int i4 = 0; i4 < i2; i4++) {
-                    Object obj = objArr[i4];
-                    if (obj != rnd.a) {
-                        if (i4 != i3) {
-                            jArr[i3] = jArr[i4];
-                            objArr[i3] = obj;
-                            objArr[i4] = null;
-                        }
-                        i3++;
+                    if (num == null) {
+                        num = Integer.valueOf(i3);
                     }
                 }
-                this.a = false;
-                this.d = i3;
             }
-            return this.b[i];
-        }
-        rla.j(io9.j(i, "Expected index to be within 0..size()-1, but was "));
-        return 0L;
-    }
-
-    public final void k(long j, Object obj) {
-        int b = ss3.b(this.b, this.d, j);
-        if (b >= 0) {
-            this.c[b] = obj;
-            return;
-        }
-        int i = ~b;
-        int i2 = this.d;
-        Object obj2 = rnd.a;
-        if (i < i2) {
-            Object[] objArr = this.c;
-            if (objArr[i] == obj2) {
-                this.b[i] = j;
-                objArr[i] = obj;
-                return;
+            if (!uic.n()) {
+                i2--;
             }
-        }
-        if (this.a) {
-            long[] jArr = this.b;
-            if (i2 >= jArr.length) {
-                Object[] objArr2 = this.c;
-                int i3 = 0;
-                for (int i4 = 0; i4 < i2; i4++) {
-                    Object obj3 = objArr2[i4];
-                    if (obj3 != obj2) {
-                        if (i4 != i3) {
-                            jArr[i3] = jArr[i4];
-                            objArr2[i3] = obj3;
-                            objArr2[i4] = null;
-                        }
-                        i3++;
-                    }
-                }
-                this.a = false;
-                this.d = i3;
-                i = ~ss3.b(this.b, i3, j);
+            if (i2 > 0 && num != null) {
+                presentFragment(new im6(num.intValue()));
+            } else if (!uic.n()) {
+                showDialog(new z86(7, this.currentAccount, null, getParentActivity(), this));
             }
-        }
-        int i5 = this.d;
-        if (i5 >= this.b.length) {
-            int i6 = (i5 + 1) << 3;
-            int i7 = 4;
-            while (true) {
-                if (i7 >= 32) {
-                    break;
-                }
-                int i8 = (1 << i7) - 12;
-                if (i6 <= i8) {
-                    i6 = i8;
-                    break;
-                }
-                i7++;
-            }
-            int i9 = i6 / 8;
-            this.b = Arrays.copyOf(this.b, i9);
-            this.c = Arrays.copyOf(this.c, i9);
-        }
-        int i10 = this.d - i;
-        if (i10 != 0) {
-            long[] jArr2 = this.b;
-            int i11 = i + 1;
-            jArr2.getClass();
-            System.arraycopy(jArr2, i, jArr2, i11, i10);
-            Object[] objArr3 = this.c;
-            ft.c(i11, i, this.d, objArr3, objArr3);
-        }
-        this.b[i] = j;
-        this.c[i] = obj;
-        this.d++;
-    }
-
-    public final void l(long j) {
-        int b = ss3.b(this.b, this.d, j);
-        if (b >= 0) {
-            Object[] objArr = this.c;
-            Object obj = objArr[b];
-            Object obj2 = rnd.a;
-            if (obj != obj2) {
-                objArr[b] = obj2;
-                this.a = true;
-            }
-        }
-    }
-
-    public final int m() {
-        if (this.a) {
-            int i = this.d;
-            long[] jArr = this.b;
-            Object[] objArr = this.c;
-            int i2 = 0;
-            for (int i3 = 0; i3 < i; i3++) {
-                Object obj = objArr[i3];
-                if (obj != rnd.a) {
-                    if (i3 != i2) {
-                        jArr[i2] = jArr[i3];
-                        objArr[i2] = obj;
-                        objArr[i3] = null;
-                    }
-                    i2++;
-                }
-            }
-            this.a = false;
-            this.d = i2;
-        }
-        return this.d;
-    }
-
-    public final Object n(int i) {
-        int i2;
-        if (i >= 0 && i < (i2 = this.d)) {
-            if (this.a) {
-                long[] jArr = this.b;
-                Object[] objArr = this.c;
-                int i3 = 0;
-                for (int i4 = 0; i4 < i2; i4++) {
-                    Object obj = objArr[i4];
-                    if (obj != rnd.a) {
-                        if (i4 != i3) {
-                            jArr[i3] = jArr[i4];
-                            objArr[i3] = obj;
-                            objArr[i4] = null;
-                        }
-                        i3++;
-                    }
-                }
-                this.a = false;
-                this.d = i3;
-            }
-            return this.c[i];
-        }
-        rla.j(io9.j(i, "Expected index to be within 0..size()-1, but was "));
-        return null;
-    }
-
-    public final String toString() {
-        if (m() <= 0) {
-            return "{}";
-        }
-        StringBuilder sb = new StringBuilder(this.d * 28);
-        sb.append('{');
-        int i = this.d;
-        for (int i2 = 0; i2 < i; i2++) {
-            if (i2 > 0) {
-                sb.append(", ");
-            }
-            sb.append(j(i2));
-            sb.append('=');
-            Object n = n(i2);
-            if (n != sb) {
-                sb.append(n);
+        } else if (i == this.d) {
+            presentFragment(PasscodeActivity.n0());
+        } else if (i == this.e) {
+            presentFragment(new d81());
+        } else if (i == this.f) {
+            presentFragment(new w8(3));
+        } else if (i == this.h) {
+            showDialog(xj.R(this, null));
+        } else if (i == this.r && getParentActivity() != null) {
+            wd wdVar = new wd(3, null, getParentActivity());
+            wdVar.t(500L);
+            int i4 = this.currentAccount;
+            j86 j86Var = new j86(this, wdVar, (byte) 27);
+            c[] cVarArr = c.T;
+            if (!qh7.s1(i4).n4.x0.f) {
+                j86Var.run();
             } else {
-                sb.append("(this Map)");
+                ul.e3(new kn3(i4, j86Var, (byte) 12));
             }
         }
-        sb.append('}');
-        return sb.toString();
     }
 
-    public lm6() {
-        this(10);
+    public final void a0(defpackage.wd r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lm6.a0(wd):void");
+    }
+
+    @Override
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(svb.m6));
+        hashSet.add(Integer.valueOf(svb.z6));
+        hashSet.add(Integer.valueOf(svb.G6));
+        hashSet.add(Integer.valueOf(svb.B6));
+        hashSet.add(Integer.valueOf(svb.b7));
+        hashSet.add(Integer.valueOf(svb.L6));
+        hashSet.add(Integer.valueOf(svb.p7));
+        hashSet.add(Integer.valueOf(svb.d7));
+        hashSet.add(Integer.valueOf(svb.i6));
+        hashSet.add(Integer.valueOf(svb.t8));
+        hashSet.add(Integer.valueOf(svb.A8));
+        hashSet.add(Integer.valueOf(svb.v8));
+        hashSet.add(Integer.valueOf(svb.s8));
+        hashSet.add(Integer.valueOf(svb.d6));
+    }
+
+    public final void b0() {
+        qh7.s1(this.currentAccount).K3(1);
+    }
+
+    @Override
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231246);
+        this.simpleActionBar.setTitle(fg6.M0(2131748485, null));
+        fp5 fp5Var = this.parentLayout;
+        if (fp5Var != null && ((ActionBarLayout) fp5Var).T0) {
+            this.simpleActionBar.setOccupyStatusBar(false);
+        }
+        this.simpleActionBar.setActionBarMenuOnItemClick(new mw5(this, (byte) 6));
+        this.a = new v30(this, context, (byte) 7);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        ce9 ce9Var = new ce9(context, null);
+        this.b = ce9Var;
+        ce9Var.setVerticalScrollBarEnabled(false);
+        this.b.setLayoutManager(new l96(1, false));
+        frameLayout.addView(this.b, n0f.e(-1, -1, 51));
+        this.b.setAdapter(this.a);
+        this.b.setOnItemClickListener(new km6(this));
+        this.b.y1();
+        this.b.setSectionsDrawBackground(true);
+        return this.fragmentView;
+    }
+
+    @Override
+    public final ce9 getListViewForSimpleGlass() {
+        return this.b;
+    }
+
+    @Override
+    public final ArrayList getThemeDescriptions() {
+        return new ArrayList();
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final void onDialogDismiss(Dialog dialog) {
+        ss3.q(this.currentAccount).g();
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        super.onFragmentCreate();
+        this.w = 1;
+        if (uic.c() < 4) {
+            int i = this.w;
+            this.w = i + 1;
+            this.c = i;
+        } else {
+            this.c = -1;
+        }
+        if (fma.r.length() <= 0) {
+            int i2 = this.w;
+            this.w = i2 + 1;
+            this.d = i2;
+        } else {
+            this.d = -1;
+        }
+        int i3 = this.w;
+        this.e = i3;
+        this.f = i3 + 1;
+        this.h = i3 + 2;
+        this.n = i3 + 3;
+        this.r = i3 + 4;
+        this.w = i3 + 6;
+        this.s = i3 + 5;
+        return true;
+    }
+
+    @Override
+    public final void onResume() {
+        super.onResume();
+        v30 v30Var = this.a;
+        if (v30Var != null) {
+            v30Var.f();
+        }
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

@@ -1,124 +1,99 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class cp3 extends FrameLayout {
-    public final TextView a;
-    public final em b;
-    public final Drawable c;
-    public final boolean d;
-    public final Paint e;
-    public final Paint f;
-    public long h;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.d;
+public final class cp3 implements Runnable {
+    public final byte a;
+    public final ip3 b;
 
-    public cp3(Context context, zn3 zn3Var, int i, int i2, boolean z) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.e = paint;
-        this.f = new Paint(1);
-        this.d = z;
-        setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 19.0f);
-        textView.setGravity(17);
-        addView(textView, j0f.d(28, 28.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
-        long j = zn3Var.b;
-        if (j != 0) {
-            this.b = em.m(i2, j, null, 2);
-        } else if (zn3Var.f != 0) {
-            Drawable mutate = context.getResources().getDrawable(zn3Var.f).mutate();
-            this.c = mutate;
-            mutate.setColorFilter(new PorterDuffColorFilter(lvb.w0(null, lvb.F8, false), PorterDuff.Mode.SRC_IN));
-        } else if (zn3Var.d) {
-            pc pcVar = new pc(context);
-            this.c = pcVar;
-            pcVar.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
-        }
-        TextView textView2 = new TextView(context);
-        this.a = textView2;
-        textView2.setText(zn3Var.a());
-        textView2.setTextSize(1, 16.0f);
-        textView2.setTextColor(i);
-        textView2.setSingleLine(true);
-        textView2.setGravity(16);
-        addView(textView2, j0f.d(-2, -1.0f, 3, 54.0f, 0.0f, 40.0f, 0.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(pl.O(1.75f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setColor(i);
+    public cp3(ip3 ip3Var, byte b) {
+        this.a = b;
+        this.b = ip3Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float min;
-        super.dispatchDraw(canvas);
-        float height = getHeight() / 2.0f;
-        em emVar = this.b;
-        if (emVar != null) {
-            int M = pl.M(24.0f);
-            int M2 = pl.M(16.0f);
-            vl vlVar = emVar.k;
-            if (vlVar != null && vlVar.C() && this.h == 0) {
-                this.h = SystemClock.uptimeMillis();
-            }
-            if (this.h == 0) {
-                min = 0.0f;
-            } else {
-                min = Math.min(1.0f, ((float) (SystemClock.uptimeMillis() - this.h)) / 260.0f);
-            }
-            float f = min;
-            if (f < 1.0f) {
-                int p1 = lvb.p1((1.0f - f) * 0.08f, this.a.getCurrentTextColor());
-                Paint paint = this.f;
-                paint.setColor(p1);
-                canvas.drawRoundRect(pl.M(1.0f) + M2, height - pl.M(11.0f), (M2 + M) - pl.M(1.0f), height + pl.M(11.0f), pl.M(7.0f), pl.M(7.0f), paint);
-                invalidate();
-            }
-            emVar.setAlpha((int) (f * 255.0f));
-            float f2 = M / 2.0f;
-            emVar.setBounds(M2, (int) (height - f2), M + M2, (int) (f2 + height));
-            emVar.draw(canvas);
-        } else {
-            Drawable drawable = this.c;
-            if (drawable != null) {
-                int M3 = pl.M(24.0f);
-                int M4 = pl.M(16.0f);
-                float f3 = M3 / 2.0f;
-                drawable.setBounds(M4, (int) (height - f3), M3 + M4, (int) (f3 + height));
-                drawable.draw(canvas);
-            }
-        }
-        if (this.d) {
-            float width = getWidth() - pl.M(26.0f);
-            Paint paint2 = this.e;
-            canvas.drawLine(width - pl.M(5.0f), height, width - pl.M(1.5f), height + pl.M(3.5f), paint2);
-            canvas.drawLine(width - pl.M(1.5f), height + pl.M(3.5f), width + pl.M(5.5f), height - pl.M(4.0f), paint2);
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        em emVar = this.b;
-        if (emVar != null) {
-            emVar.b(this);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        em emVar = this.b;
-        if (emVar != null) {
-            emVar.o(this);
+    public final void run() {
+        lp3 lp3Var;
+        lp3 lp3Var2;
+        lp3 lp3Var3;
+        byte b = this.a;
+        ip3 ip3Var = this.b;
+        switch (b) {
+            case 0:
+                byte b2 = ip3Var.r;
+                if ((b2 == 3 || b2 == 4) && !ai3.B(ip3Var.f.a.F3)) {
+                    ip3Var.w.setIsland(true);
+                    return;
+                }
+                return;
+            case 1:
+                az1 az1Var = ip3Var.f.a.F0;
+                if (az1Var != null) {
+                    az1Var.requestFocus();
+                    return;
+                }
+                return;
+            case 2:
+                ChatActivityEnterView chatActivityEnterView = ip3Var.f.a;
+                chatActivityEnterView.F1 = 0L;
+                chatActivityEnterView.G1 = null;
+                return;
+            case 3:
+                d dVar = ip3Var.f;
+                String B = ip3Var.B();
+                cm3 cm3Var = new cm3(ip3Var, (byte) 3);
+                ChatActivityEnterView chatActivityEnterView2 = dVar.a;
+                int i = ChatActivityEnterView.W7;
+                chatActivityEnterView2.m1(B, cm3Var);
+                return;
+            case 4:
+                az1 az1Var2 = ip3Var.f.a.F0;
+                if (az1Var2 != null) {
+                    az1Var2.requestFocus();
+                    return;
+                }
+                return;
+            case 5:
+                if (ip3Var.r == 3 && (lp3Var = ip3Var.s) != null) {
+                    lp3Var.e();
+                    return;
+                }
+                return;
+            case 6:
+                if (ip3Var.r == 1) {
+                    ip3Var.Q(true);
+                    return;
+                }
+                return;
+            case 7:
+                if (ip3Var.r == 1) {
+                    ip3Var.Q(false);
+                    return;
+                }
+                return;
+            case 8:
+                ip3Var.b(0.0f, 320L, n63.h);
+                ul.f3(new cp3(ip3Var, (byte) 11), 360L);
+                return;
+            case 9:
+                if (!ip3Var.s()) {
+                    ip3Var.f.d(null);
+                    ip3Var.b(0.0f, 240L, n63.g);
+                    return;
+                }
+                return;
+            case 10:
+                if (!ip3Var.s() && (lp3Var2 = ip3Var.s) != null) {
+                    lp3Var2.setShown(false);
+                    return;
+                }
+                return;
+            default:
+                if (!ip3Var.s() && (lp3Var3 = ip3Var.s) != null) {
+                    lp3Var3.e();
+                    return;
+                }
+                return;
         }
     }
 }

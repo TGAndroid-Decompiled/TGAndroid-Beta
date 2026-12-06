@@ -1,15 +1,12 @@
 package defpackage;
 
-import java.util.AbstractCollection;
 import java.util.Collection;
 public abstract class pn2 extends on2 {
-    public static void d(Iterable iterable, AbstractCollection abstractCollection) {
+    public static int c(Iterable iterable, int i) {
+        iterable.getClass();
         if (iterable instanceof Collection) {
-            abstractCollection.addAll((Collection) iterable);
-            return;
+            return ((Collection) iterable).size();
         }
-        for (Object obj : iterable) {
-            abstractCollection.add(obj);
-        }
+        return i;
     }
 }

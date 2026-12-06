@@ -1,69 +1,121 @@
 package defpackage;
 
 import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Matrix;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.Shader;
-import java.lang.ref.WeakReference;
-public final class cm0 extends u1e {
-    public final Paint a;
-    public final Paint b;
-    public final Matrix c;
-    public WeakReference d;
-    public BitmapShader e;
-    public final hm0 f;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.Utilities;
+public final class cm0 extends Drawable {
+    public final bm0 b;
+    public Bitmap c;
+    public Canvas d;
+    public int e;
+    public float f;
+    public int g;
+    public int h;
+    public final Paint a = new Paint(2);
+    public int i = 255;
 
-    public cm0(hm0 hm0Var) {
-        this.f = hm0Var;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.c = new Matrix();
-        this.d = new WeakReference(null);
-        paint.setFilterBitmap(true);
+    public cm0(bm0 bm0Var) {
+        this.b = bm0Var;
+    }
+
+    public final void a() {
+        Bitmap bitmap = this.c;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.c = null;
+        }
+    }
+
+    public final void b(int i, int i2, float f, int i3) {
+        int i4 = i3 << 1;
+        int i5 = (int) ((i + i4) / f);
+        int i6 = (int) ((i2 + i4) / f);
+        Bitmap bitmap = this.c;
+        if (bitmap != null && bitmap.getWidth() == i5 && this.c.getHeight() == i6) {
+            this.c.eraseColor(0);
+        } else {
+            Bitmap bitmap2 = this.c;
+            if (bitmap2 != null) {
+                bitmap2.recycle();
+            }
+            this.c = Bitmap.createBitmap(i5, i6, Bitmap.Config.ARGB_8888);
+            this.d = new Canvas(this.c);
+        }
+        this.f = f;
+        this.e = i3;
+        this.d.save();
+        float f2 = i3 / f;
+        this.d.translate(f2, f2);
+        float f3 = 1.0f / f;
+        this.d.scale(f3, f3);
+        this.b.m(this.d, 255);
+        Utilities.stackBlurBitmap(this.c, (int) f2);
+        this.d.restore();
     }
 
     @Override
-    public final void b(Canvas canvas, f35 f35Var) {
-        g35 g35Var = (g35) hm0.w(f35Var);
-        hm0 hm0Var = this.f;
-        gm0 gm0Var = hm0Var.S;
-        int i = hm0Var.c;
-        Bitmap bitmap = g35Var.d;
-        Object obj = this.d.get();
-        Paint paint = this.a;
-        if (bitmap != obj) {
-            this.d = new WeakReference(bitmap);
-            if (bitmap != null && !bitmap.isRecycled()) {
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
-                this.e = bitmapShader;
-                paint.setShader(bitmapShader);
-            } else {
-                this.e = null;
-                paint.setShader(null);
+    public final void draw(Canvas canvas) {
+        int i = this.i;
+        bm0 bm0Var = this.b;
+        if (i == 255) {
+            canvas.save();
+            canvas.translate(this.g, this.h);
+            bm0Var.m(canvas, 255);
+            canvas.restore();
+        } else if (i != 0) {
+            double d = i / 255.0d;
+            double d2 = d / ((1.0d - d) * 6.0d);
+            double d3 = 1.0d + d2;
+            double sqrt = ((-d3) + Math.sqrt((d3 * d3) - (((-d2) * 4.0d) * (-d)))) / ((-2.0d) * d2);
+            int b = t1f.b((int) (d2 * sqrt * 255.0d), 0, 255);
+            int b2 = t1f.b((int) (sqrt * 255.0d), 0, 255);
+            if (b2 > 0 && this.c != null) {
+                Paint paint = this.a;
+                paint.setAlpha(b2);
+                canvas.save();
+                int i2 = this.g;
+                int i3 = this.e;
+                canvas.translate(i2 - i3, this.h - i3);
+                float f = this.f;
+                canvas.scale(f, f);
+                canvas.drawBitmap(this.c, 0.0f, 0.0f, paint);
+                canvas.restore();
+            }
+            if (b > 0) {
+                canvas.save();
+                canvas.translate(this.g, this.h);
+                bm0Var.m(canvas, b);
+                canvas.restore();
             }
         }
-        if (Color.alpha(hm0Var.x) > 0) {
-            hm0Var.e0.c(canvas, 0);
-        }
-        if (this.e != null && bitmap != null && !bitmap.isRecycled() && i > 0) {
-            Matrix matrix = g35Var.b;
-            Matrix matrix2 = this.c;
-            matrix2.set(matrix);
-            matrix2.postTranslate(-hm0Var.d, -hm0Var.e);
-            this.e.setLocalMatrix(matrix2);
-            paint.setAlpha(i);
-            gm0Var.c(canvas, paint);
-        }
-        int p1 = lvb.p1(i / 255.0f, hm0Var.y);
-        if (Color.alpha(p1) > 0) {
-            Paint paint2 = this.b;
-            paint2.setColor(p1);
-            gm0Var.c(canvas, paint2);
-        }
+    }
+
+    @Override
+    public final int getAlpha() {
+        return this.i;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.i = i;
+    }
+
+    @Override
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        this.g = i;
+        this.h = i2;
+        super.setBounds(i, i2, i3, i4);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,50 +1,35 @@
 package defpackage;
 
-import com.google.android.gms.cast.MediaError;
-import java.util.ArrayList;
-public abstract class jg9 {
-    public void a() {
+import j$.util.Objects;
+import java.util.AbstractMap;
+public final class jg9 extends ys5 {
+    public final kg9 c;
+
+    public jg9(kg9 kg9Var) {
+        this.c = kg9Var;
     }
 
-    public void c() {
+    @Override
+    public final Object get(int i) {
+        kg9 kg9Var = this.c;
+        u4f.j(i, kg9Var.h);
+        Object[] objArr = kg9Var.e;
+        int i2 = i << 1;
+        boolean z = kg9Var.f;
+        Object obj = objArr[i2 + (z ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + (!z ? 1 : 0)];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
-    public void d() {
+    @Override
+    public final boolean m() {
+        return true;
     }
 
-    public void e() {
-    }
-
-    public void f() {
-    }
-
-    public void g() {
-    }
-
-    public void o() {
-    }
-
-    public void b(MediaError mediaError) {
-    }
-
-    public void i(int[] iArr) {
-    }
-
-    public void k(ny6[] ny6VarArr) {
-    }
-
-    public void l(int[] iArr) {
-    }
-
-    public void n(int[] iArr) {
-    }
-
-    public void j(int[] iArr, int i) {
-    }
-
-    public void m(ArrayList arrayList, ArrayList arrayList2, int i) {
-    }
-
-    public void h(String str, long j, int i, long j2, long j3) {
+    @Override
+    public final int size() {
+        return this.c.h;
     }
 }

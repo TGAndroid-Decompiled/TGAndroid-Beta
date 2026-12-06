@@ -1,173 +1,66 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.Components.AnimatedArrowDrawable;
 import org.telegram.ui.o;
-public final class bv extends View implements Drawable.Callback, ltb {
-    public final an5 a;
-    public final qx b;
-    public ow c;
-    public int d;
-    public int e;
-    public final AnimatedArrowDrawable f;
-    public TL_iv.pageBlockDetails h;
+public final class bv extends ie9 {
+    public final ev c;
 
-    public bv(Activity activity, an5 an5Var, qx qxVar) {
-        super(activity);
-        this.a = an5Var;
-        this.b = qxVar;
-        this.f = new AnimatedArrowDrawable(lvb.w0(null, lvb.y6, false), true);
+    public bv(ev evVar) {
+        this.c = evVar;
     }
 
     @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidate();
-    }
-
-    @Override
-    public final void k(ArrayList arrayList) {
-        ow owVar = this.c;
-        if (owVar != null) {
-            arrayList.add(owVar);
+    public final int b() {
+        TL_iv.pageBlockCollage pageblockcollage = this.c.s;
+        if (pageblockcollage == null) {
+            return 0;
         }
+        return pageblockcollage.items.size();
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ow owVar = this.c;
-        if (owVar != null) {
-            owVar.k(this);
+    public final int d(int i) {
+        ArrayList<TL_iv.PageBlock> arrayList = this.c.s.items;
+        if (!(arrayList.get((arrayList.size() - i) - 1) instanceof TL_iv.pageBlockPhoto)) {
+            return 1;
         }
+        return 0;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ow owVar = this.c;
-        if (owVar != null) {
-            owVar.h(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.h == null) {
+    public final void t(ef9 ef9Var, int i) {
+        ev evVar = this.c;
+        dv dvVar = evVar.w;
+        ArrayList<TL_iv.PageBlock> arrayList = evVar.s.items;
+        TL_iv.PageBlock pageBlock = arrayList.get((arrayList.size() - i) - 1);
+        int i2 = ef9Var.f;
+        View view = ef9Var.a;
+        if (i2 != 0) {
+            pw pwVar = (pw) view;
+            pwVar.U = (c97) dvVar.b.get(pageBlock);
+            TL_iv.pageBlockVideo pageblockvideo = (TL_iv.pageBlockVideo) pageBlock;
+            pwVar.b(pageblockvideo, (qw) evVar.y.E.f(pageblockvideo.video_id), false, true);
             return;
         }
-        canvas.save();
-        an5 an5Var = this.a;
-        an5Var.getClass();
-        canvas.translate(pl.M(18.0f), ((getMeasuredHeight() - pl.M(13.0f)) - 1) / 2);
-        this.f.draw(canvas);
-        canvas.restore();
-        if (this.c != null) {
-            canvas.save();
-            canvas.translate(this.d, this.e);
-            o.s(an5Var, canvas, this, 0);
-            this.c.d(canvas, this);
-            canvas.restore();
-        }
-        float measuredHeight = getMeasuredHeight() - 1;
-        canvas.drawLine(0.0f, measuredHeight, getMeasuredWidth(), measuredHeight, o.t1);
+        uv uvVar = (uv) view;
+        uvVar.S = (c97) dvVar.b.get(pageBlock);
+        uvVar.a((TL_iv.pageBlockPhoto) pageBlock, evVar.x.F.cached_page, false, true);
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        int i;
-        CharSequence g;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.TextView");
-        accessibilityNodeInfo.setEnabled(true);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        ow owVar = this.c;
-        if (owVar != null && (g = o.g(this.a, this.b, owVar)) != null) {
-            spannableStringBuilder.append(g).append((CharSequence) ", ");
-        }
-        spannableStringBuilder.append((CharSequence) ag6.M0(2131754864, null)).append((CharSequence) ", ");
-        TL_iv.pageBlockDetails pageblockdetails = this.h;
-        if (pageblockdetails != null && pageblockdetails.open) {
-            i = 2131754861;
+    public final ef9 x(ViewGroup viewGroup, int i) {
+        View uvVar;
+        ev evVar = this.c;
+        vx vxVar = evVar.x;
+        o oVar = evVar.y;
+        if (i != 0) {
+            uvVar = new pw(evVar.getContext(), oVar, vxVar, 2);
         } else {
-            i = 2131754865;
+            uvVar = new uv(evVar.getContext(), oVar, vxVar, 2);
         }
-        spannableStringBuilder.append((CharSequence) ag6.M0(i, null));
-        accessibilityNodeInfo.setText(spannableStringBuilder);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        bv bvVar;
-        Layout.Alignment alignment;
-        int size = View.MeasureSpec.getSize(i);
-        int M = pl.M(39.0f);
-        this.d = pl.M(50.0f);
-        this.e = pl.M(11.0f) + 1;
-        TL_iv.pageBlockDetails pageblockdetails = this.h;
-        if (pageblockdetails != null) {
-            TL_iv.RichText richText = pageblockdetails.title;
-            an5 an5Var = this.a;
-            int h = xq8.h(an5Var, 54.0f, size);
-            TL_iv.pageBlockDetails pageblockdetails2 = this.h;
-            qx qxVar = this.b;
-            if (qxVar != null && qxVar.H) {
-                alignment = u7b.a();
-            } else {
-                alignment = Layout.Alignment.ALIGN_NORMAL;
-            }
-            bvVar = this;
-            ow n = o.n(an5Var, bvVar, null, richText, h, 0, pageblockdetails2, alignment, 0, this.b);
-            bvVar.c = n;
-            if (n != null) {
-                M = Math.max(M, bvVar.c.d.getHeight() + pl.M(21.0f));
-                int M2 = ((pl.M(21.0f) + bvVar.c.d.getHeight()) - bvVar.c.d.getHeight()) / 2;
-                bvVar.e = M2;
-                ow owVar = bvVar.c;
-                owVar.s = bvVar.d;
-                owVar.w = M2;
-            }
-        } else {
-            bvVar = this;
-        }
-        bvVar.setMeasuredDimension(size, M + 1);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) && !super.onTouchEvent(motionEvent)) {
-            return false;
-        }
-        return true;
-    }
-
-    public void setBlock(TL_iv.pageBlockDetails pageblockdetails) {
-        float f;
-        this.h = pageblockdetails;
-        if (pageblockdetails.open) {
-            f = 0.0f;
-        } else {
-            f = 1.0f;
-        }
-        AnimatedArrowDrawable animatedArrowDrawable = this.f;
-        animatedArrowDrawable.setAnimationProgress(f);
-        animatedArrowDrawable.setCallback(this);
-        requestLayout();
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-    }
-
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        return new ef9(uvVar);
     }
 }

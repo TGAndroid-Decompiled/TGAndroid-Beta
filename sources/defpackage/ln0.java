@@ -1,37 +1,34 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.tgnet.TLRPC;
-public final class ln0 implements fkc {
-    public final byte a;
-    public final AtomicBoolean b;
-    public final k11 c;
+import android.content.SharedPreferences;
+public final class ln0 {
+    public final String a;
+    public volatile boolean b;
+    public volatile boolean c;
+    public volatile boolean d;
 
-    public ln0(AtomicBoolean atomicBoolean, k11 k11Var, byte b) {
-        this.a = b;
-        this.b = atomicBoolean;
-        this.c = k11Var;
+    public ln0(String str) {
+        this.a = str;
     }
 
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        k11 k11Var = this.c;
-        AtomicBoolean atomicBoolean = this.b;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
-        switch (b) {
-            case 0:
-                if (!atomicBoolean.get()) {
-                    k11Var.b();
-                    return;
-                }
-                return;
-            default:
-                if (!atomicBoolean.get() && k11Var != null) {
-                    k11Var.b();
-                    return;
-                }
-                return;
+    public final void a() {
+        if (this.b) {
+            return;
         }
+        synchronized (this) {
+            if (!this.b) {
+                SharedPreferences sharedPreferences = eja.a;
+                this.c = sharedPreferences.contains(this.a);
+                this.d = sharedPreferences.getBoolean(this.a, true);
+                this.b = true;
+            }
+        }
+    }
+
+    public final synchronized void b(boolean z) {
+        this.d = z;
+        this.c = true;
+        this.b = true;
+        eja.a.edit().putBoolean(this.a, z).apply();
     }
 }

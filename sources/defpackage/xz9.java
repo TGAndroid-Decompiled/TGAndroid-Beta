@@ -1,46 +1,33 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class xz9 extends ka {
-    public final zz9 c;
-    public final String d;
-
-    public xz9(int i, String str) {
-        super(i, false);
-        this.d = str;
-        this.c = null;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
+public final class xz9 extends b2 {
+    public xz9() {
+        super("stsd");
     }
 
-    public final boolean equals(Object obj) {
-        zz9 zz9Var;
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || xz9.class != obj.getClass()) {
-            return false;
-        }
-        xz9 xz9Var = (xz9) obj;
-        if (this.a != xz9Var.a) {
-            return false;
-        }
-        String str = this.d;
-        if (str != null) {
-            return Objects.equals(str, xz9Var.d);
-        }
-        zz9 zz9Var2 = this.c;
-        if (zz9Var2 == null || (zz9Var = xz9Var.c) == null || zz9Var2.d == zz9Var.d) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        writableByteChannel.write(d());
+        ByteBuffer allocate = ByteBuffer.allocate(8);
+        rye.f(0, allocate);
+        rye.e(0, allocate);
+        allocate.putInt(this.b.size());
+        writableByteChannel.write((ByteBuffer) allocate.rewind());
+        c(writableByteChannel);
     }
 
-    public xz9(zz9 zz9Var) {
-        super(2, false);
-        this.c = zz9Var;
-    }
-
-    public xz9(int i) {
-        super(i, false);
-        this.c = null;
+    @Override
+    public final long getSize() {
+        int i;
+        long b = b();
+        long j = 8 + b;
+        if (b + 16 >= 4294967296L) {
+            i = 16;
+        } else {
+            i = 8;
+        }
+        return j + i;
     }
 }

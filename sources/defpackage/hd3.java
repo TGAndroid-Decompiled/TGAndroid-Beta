@@ -1,71 +1,234 @@
 package defpackage;
 
-import androidx.appcompat.widget.ActionBarContextView;
-import java.util.ArrayList;
-public final class hd3 implements tqc {
-    public static final int[] d = {8, 13, 11, 2, 0, 1, 7};
-    public boolean a;
-    public byte b;
-    public Object c;
+import java.io.EOFException;
+import java.io.InterruptedIOException;
+import java.util.Arrays;
+public final class hd3 implements ja4 {
+    public final d93 b;
+    public final long c;
+    public long d;
+    public int f;
+    public int h;
+    public byte[] e = new byte[65536];
+    public final byte[] a = new byte[4096];
 
-    public static void d(int i, ArrayList arrayList) {
-        int i2 = 0;
-        while (true) {
-            if (i2 < 7) {
-                if (d[i2] == i) {
-                    break;
+    static {
+        ux6.a("media3.extractor");
+    }
+
+    public hd3(d93 d93Var, long j, long j2) {
+        this.b = d93Var;
+        this.d = j;
+        this.c = j2;
+    }
+
+    public final boolean a(int i, boolean z) {
+        e(i);
+        int i2 = this.h - this.f;
+        while (i2 < i) {
+            hd3 hd3Var = this;
+            int i3 = i;
+            boolean z2 = z;
+            i2 = hd3Var.i(this.e, this.f, i3, i2, z2);
+            if (i2 == -1) {
+                return false;
+            }
+            hd3Var.h = hd3Var.f + i2;
+            this = hd3Var;
+            i = i3;
+            z = z2;
+        }
+        this.f += i;
+        return true;
+    }
+
+    @Override
+    public final void b(int i, int i2, byte[] bArr) {
+        d(bArr, i, i2, false);
+    }
+
+    @Override
+    public final boolean c(byte[] bArr, int i, int i2, boolean z) {
+        int min;
+        int i3 = this.h;
+        if (i3 == 0) {
+            min = 0;
+        } else {
+            min = Math.min(i3, i2);
+            System.arraycopy(this.e, 0, bArr, i, min);
+            m(min);
+        }
+        int i4 = min;
+        while (i4 < i2 && i4 != -1) {
+            i4 = i(bArr, i, i2, i4, z);
+        }
+        if (i4 != -1) {
+            this.d += i4;
+        }
+        if (i4 == -1) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean d(byte[] bArr, int i, int i2, boolean z) {
+        if (!a(i2, z)) {
+            return false;
+        }
+        System.arraycopy(this.e, this.f - i2, bArr, i, i2);
+        return true;
+    }
+
+    public final void e(int i) {
+        int i2 = this.f + i;
+        byte[] bArr = this.e;
+        if (i2 > bArr.length) {
+            this.e = Arrays.copyOf(this.e, dkc.i(bArr.length << 1, 65536 + i2, i2 + 524288));
+        }
+    }
+
+    @Override
+    public final long f() {
+        return this.d + this.f;
+    }
+
+    @Override
+    public final void g(int i) {
+        a(i, false);
+    }
+
+    @Override
+    public final long getLength() {
+        return this.c;
+    }
+
+    @Override
+    public final long getPosition() {
+        return this.d;
+    }
+
+    public final int h(int i, int i2, byte[] bArr) {
+        hd3 hd3Var;
+        int min;
+        e(i2);
+        int i3 = this.h;
+        int i4 = this.f;
+        int i5 = i3 - i4;
+        if (i5 == 0) {
+            hd3Var = this;
+            min = hd3Var.i(this.e, i4, i2, 0, true);
+            if (min == -1) {
+                return -1;
+            }
+            hd3Var.h += min;
+        } else {
+            hd3Var = this;
+            min = Math.min(i2, i5);
+        }
+        System.arraycopy(hd3Var.e, hd3Var.f, bArr, i, min);
+        hd3Var.f += min;
+        return min;
+    }
+
+    public final int i(byte[] bArr, int i, int i2, int i3, boolean z) {
+        if (!Thread.interrupted()) {
+            int read = this.b.read(bArr, i + i3, i2 - i3);
+            if (read == -1) {
+                if (i3 == 0 && z) {
+                    return -1;
                 }
-                i2++;
-            } else {
-                i2 = -1;
-                break;
+                throw new EOFException();
             }
+            return i3 + read;
         }
-        if (i2 != -1 && !arrayList.contains(Integer.valueOf(i))) {
-            arrayList.add(Integer.valueOf(i));
-        }
+        throw new InterruptedIOException();
     }
 
     @Override
-    public final void a() {
-        this.a = true;
+    public final void j() {
+        this.f = 0;
+    }
+
+    public final int k(int i) {
+        hd3 hd3Var;
+        int min = Math.min(this.h, i);
+        m(min);
+        if (min == 0) {
+            byte[] bArr = this.a;
+            hd3Var = this;
+            min = hd3Var.i(bArr, 0, Math.min(i, bArr.length), 0, true);
+        } else {
+            hd3Var = this;
+        }
+        if (min != -1) {
+            hd3Var.d += min;
+        }
+        return min;
+    }
+
+    public final boolean l(int i, boolean z) {
+        int min = Math.min(this.h, i);
+        m(min);
+        int i2 = min;
+        while (i2 < i && i2 != -1) {
+            byte[] bArr = this.a;
+            i2 = i(bArr, -i2, Math.min(i, bArr.length + i2), i2, z);
+        }
+        if (i2 != -1) {
+            this.d += i2;
+        }
+        if (i2 != -1) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void m(int i) {
+        byte[] bArr;
+        int i2 = this.h - i;
+        this.h = i2;
+        this.f = 0;
+        byte[] bArr2 = this.e;
+        if (i2 < bArr2.length - 524288) {
+            bArr = new byte[65536 + i2];
+        } else {
+            bArr = bArr2;
+        }
+        System.arraycopy(bArr2, i, bArr, 0, i2);
+        this.e = bArr;
     }
 
     @Override
-    public final void b() {
-        super/*android.view.ViewGroup*/.setVisibility(0);
-        this.a = false;
+    public final void n(int i) {
+        l(i, false);
     }
 
     @Override
-    public final void c() {
-        if (this.a) {
-            return;
+    public final int read(byte[] bArr, int i, int i2) {
+        hd3 hd3Var;
+        int i3 = this.h;
+        int i4 = 0;
+        if (i3 != 0) {
+            int min = Math.min(i3, i2);
+            System.arraycopy(this.e, 0, bArr, i, min);
+            m(min);
+            i4 = min;
         }
-        ActionBarContextView actionBarContextView = (ActionBarContextView) this.c;
-        actionBarContextView.f = null;
-        super/*android.view.ViewGroup*/.setVisibility(this.b);
+        if (i4 == 0) {
+            hd3Var = this;
+            i4 = hd3Var.i(bArr, i, i2, 0, true);
+        } else {
+            hd3Var = this;
+        }
+        if (i4 != -1) {
+            hd3Var.d += i4;
+        }
+        return i4;
     }
 
-    public final mr4 e(mr4 mr4Var) {
-        String str;
-        if (this.a && ((arf) this.c).i(mr4Var)) {
-            lr4 a = mr4Var.a();
-            String str2 = mr4Var.l;
-            a.s = uk7.n("application/x-media3-cues");
-            a.T = ((arf) this.c).I(mr4Var);
-            StringBuilder sb = new StringBuilder();
-            sb.append(mr4Var.t);
-            if (str2 != null) {
-                str = " ".concat(str2);
-            } else {
-                str = "";
-            }
-            sb.append(str);
-            a.k = sb.toString();
-            a.x = Long.MAX_VALUE;
-            return new mr4(a);
-        }
-        return mr4Var;
+    @Override
+    public final void readFully(byte[] bArr, int i, int i2) {
+        c(bArr, i, i2, false);
     }
 }

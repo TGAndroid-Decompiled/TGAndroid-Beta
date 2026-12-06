@@ -1,8 +1,12 @@
 package defpackage;
 
 import java.io.IOException;
-public final class bf6 extends IOException {
-    public bf6(java.lang.Throwable r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bf6.<init>(java.lang.Throwable):void");
-    }
+public interface bf6 {
+    void K0(ef6 ef6Var, long j, long j2, int i);
+
+    cf6 b2(ef6 ef6Var, long j, long j2, IOException iOException, int i);
+
+    void e0(ef6 ef6Var, long j, long j2);
+
+    void w(ef6 ef6Var, long j, long j2, boolean z);
 }

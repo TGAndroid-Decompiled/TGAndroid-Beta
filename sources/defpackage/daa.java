@@ -1,287 +1,183 @@
 package defpackage;
 
-import android.graphics.drawable.ColorDrawable;
-import android.text.TextUtils;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ScrollView;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class daa implements jd9 {
-    public final ujb a;
-    public final raa b;
+public final class daa extends ViewGroup {
+    public final byte a = 0;
+    public AnimatorSet b;
+    public boolean c;
+    public final ArrayList d;
+    public final ArrayList e;
+    public final ArrayList f;
+    public final ArrayList h;
+    public final ScrollView n;
 
-    public daa(raa raaVar, ujb ujbVar) {
-        this.b = raaVar;
-        this.a = ujbVar;
+    public daa(eaa eaaVar, Context context) {
+        super(context);
+        this.n = eaaVar;
+        this.d = new ArrayList();
+        this.e = new ArrayList();
+        this.f = new ArrayList();
+        this.h = new ArrayList();
+    }
+
+    public final void a() {
+        lhb lhbVar = (lhb) this.n;
+        lhbVar.I = true;
+        ArrayList arrayList = lhbVar.e;
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        ArrayList arrayList3 = this.h;
+        arrayList3.clear();
+        arrayList3.addAll(arrayList);
+        arrayList.clear();
+        for (int i = 0; i < arrayList2.size(); i++) {
+            ((ih5) arrayList2.get(i)).setOnClickListener(null);
+        }
+        c();
+        this.c = false;
+        AnimatorSet animatorSet = new AnimatorSet();
+        this.b = animatorSet;
+        animatorSet.addListener(new khb(this, arrayList2, (byte) 1));
+        ArrayList arrayList4 = this.f;
+        arrayList4.clear();
+        ArrayList arrayList5 = this.d;
+        arrayList5.clear();
+        this.e.clear();
+        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+            ih5 ih5Var = (ih5) arrayList2.get(i2);
+            arrayList5.add(ih5Var);
+            arrayList4.add(ObjectAnimator.ofFloat(ih5Var, View.SCALE_X, 1.0f, 0.01f));
+            arrayList4.add(ObjectAnimator.ofFloat(ih5Var, View.SCALE_Y, 1.0f, 0.01f));
+            arrayList4.add(ObjectAnimator.ofFloat(ih5Var, View.ALPHA, 1.0f, 0.0f));
+        }
+        requestLayout();
+    }
+
+    public final void b(boolean z) {
+        eaa eaaVar = (eaa) this.n;
+        eaaVar.I = true;
+        ArrayList arrayList = eaaVar.e;
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        ArrayList arrayList3 = this.h;
+        arrayList3.clear();
+        arrayList3.addAll(arrayList);
+        arrayList.clear();
+        for (int i = 0; i < arrayList2.size(); i++) {
+            ((ih5) arrayList2.get(i)).setOnClickListener(null);
+        }
+        c();
+        if (z) {
+            this.c = false;
+            AnimatorSet animatorSet = new AnimatorSet();
+            this.b = animatorSet;
+            animatorSet.addListener(new caa(this, arrayList2, (byte) 1));
+            ArrayList arrayList4 = this.f;
+            arrayList4.clear();
+            ArrayList arrayList5 = this.d;
+            arrayList5.clear();
+            this.e.clear();
+            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                ih5 ih5Var = (ih5) arrayList2.get(i2);
+                arrayList5.add(ih5Var);
+                arrayList4.add(ObjectAnimator.ofFloat(ih5Var, View.SCALE_X, 1.0f, 0.01f));
+                arrayList4.add(ObjectAnimator.ofFloat(ih5Var, View.SCALE_Y, 1.0f, 0.01f));
+                arrayList4.add(ObjectAnimator.ofFloat(ih5Var, View.ALPHA, 1.0f, 0.0f));
+            }
+        } else {
+            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+                removeView((View) arrayList2.get(i3));
+            }
+            arrayList3.clear();
+            this.b = null;
+            this.c = false;
+            eaaVar.b.setAllowDrawCursor(true);
+        }
+        requestLayout();
+    }
+
+    public final void c() {
+        byte b = this.a;
+        ArrayList arrayList = this.d;
+        ArrayList arrayList2 = this.e;
+        int i = 0;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = this.b;
+                if (animatorSet != null) {
+                    animatorSet.cancel();
+                }
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    ((View) arrayList.get(i2)).setScaleX(1.0f);
+                    ((View) arrayList.get(i2)).setScaleY(1.0f);
+                    ((View) arrayList.get(i2)).setAlpha(1.0f);
+                }
+                while (i < arrayList2.size()) {
+                    ((View) arrayList2.get(i)).setScaleX(0.0f);
+                    ((View) arrayList2.get(i)).setScaleY(0.0f);
+                    ((View) arrayList2.get(i)).setAlpha(0.0f);
+                    i++;
+                }
+                arrayList.clear();
+                arrayList2.clear();
+                return;
+            default:
+                AnimatorSet animatorSet2 = this.b;
+                if (animatorSet2 != null) {
+                    animatorSet2.cancel();
+                }
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    ((View) arrayList.get(i3)).setScaleX(1.0f);
+                    ((View) arrayList.get(i3)).setScaleY(1.0f);
+                    ((View) arrayList.get(i3)).setAlpha(1.0f);
+                }
+                while (i < arrayList2.size()) {
+                    ((View) arrayList2.get(i)).setScaleX(0.0f);
+                    ((View) arrayList2.get(i)).setScaleY(0.0f);
+                    ((View) arrayList2.get(i)).setAlpha(0.0f);
+                    i++;
+                }
+                arrayList.clear();
+                arrayList2.clear();
+                return;
+        }
     }
 
     @Override
-    public final boolean c(int i, View view) {
-        final TL_stories.StoryView storyView;
-        final kh7 s1;
-        final TLRPC.User X1;
-        boolean z;
-        boolean z2;
-        String str;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        boolean z6;
-        boolean z7;
-        boolean z8;
-        TLRPC.InputStickerSet c;
-        raa raaVar = this.b;
-        w73 w73Var = raaVar.s;
-        int i2 = raaVar.w;
-        if (view instanceof w99) {
-            final w99 w99Var = (w99) view;
-            ujb ujbVar = this.a;
-            if (ujbVar.w != null && (storyView = ((kaa) raaVar.x.c.get(i)).b) != null && (X1 = (s1 = kh7.s1(i2)).X1(Long.valueOf(storyView.user_id))) != null) {
-                if (s1.z0.indexOfKey(X1.id) >= 0) {
-                    z = true;
-                } else {
-                    z = false;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                int childCount = getChildCount();
+                for (int i5 = 0; i5 < childCount; i5++) {
+                    View childAt = getChildAt(i5);
+                    childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
                 }
-                if (!X1.contact && ix2.r(i2).g0.get(Long.valueOf(X1.id)) == null) {
-                    z2 = false;
-                } else {
-                    z2 = true;
+                return;
+            default:
+                int childCount2 = getChildCount();
+                for (int i6 = 0; i6 < childCount2; i6++) {
+                    View childAt2 = getChildAt(i6);
+                    childAt2.layout(0, 0, childAt2.getMeasuredWidth(), childAt2.getMeasuredHeight());
                 }
-                boolean b = raaVar.b(storyView);
-                boolean M = s1.O1().M(storyView);
-                boolean D = bjc.D(X1);
-                if (TextUtils.isEmpty(X1.first_name)) {
-                    if (TextUtils.isEmpty(X1.last_name)) {
-                        str = "";
-                    } else {
-                        str = X1.last_name;
-                    }
-                } else {
-                    str = X1.first_name;
-                }
-                int indexOf = str.indexOf(" ");
-                if (indexOf > 2) {
-                    str = str.substring(0, indexOf);
-                }
-                if (!D) {
-                    ny5 I = ny5.I(ujbVar.w, w73Var, view);
-                    I.i = (byte) 3;
-                    I.j = true;
-                    I.Z(new ColorDrawable(lvb.v0(lvb.h5, w73Var)));
-                    I.s = (short) 133;
-                    if (b && !M && !z && !D) {
-                        z3 = true;
-                    } else {
-                        z3 = false;
-                    }
-                    final String str2 = str;
-                    I.l(2131232396, ag6.a0(null, null, 2131744257, str), new Runnable(this) {
-                        public final daa b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override
-                        public final void run() {
-                            byte b2 = r7;
-                            float f = 0.5f;
-                            TL_stories.StoryView storyView2 = storyView;
-                            w99 w99Var2 = w99Var;
-                            String str3 = str2;
-                            TLRPC.User user = X1;
-                            kh7 kh7Var = s1;
-                            daa daaVar = this.b;
-                            switch (b2) {
-                                case 0:
-                                    kh7Var.O1().m0(user.id, true, true);
-                                    raa raaVar2 = daaVar.b;
-                                    new c41(raaVar2, raaVar2.s).Q(2131624050, 36, ag6.a0(null, null, 2131744258, str3)).j();
-                                    if (raaVar2.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    w99Var2.a(true, f);
-                                    return;
-                                default:
-                                    kh7Var.O1().m0(user.id, false, true);
-                                    raa raaVar3 = daaVar.b;
-                                    new c41(raaVar3, raaVar3.s).Q(2131623990, 36, ag6.a0(null, null, 2131744056, str3)).j();
-                                    if (raaVar3.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    w99Var2.a(true, f);
-                                    return;
-                            }
-                        }
-                    }, z3);
-                    I.H();
-                    I.u();
-                    if (M && !z && !D) {
-                        z4 = true;
-                    } else {
-                        z4 = false;
-                    }
-                    I.l(2131232231, ag6.a0(null, null, 2131744057, str2), new Runnable(this) {
-                        public final daa b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override
-                        public final void run() {
-                            byte b2 = r7;
-                            float f = 0.5f;
-                            TL_stories.StoryView storyView2 = storyView;
-                            w99 w99Var2 = w99Var;
-                            String str3 = str2;
-                            TLRPC.User user = X1;
-                            kh7 kh7Var = s1;
-                            daa daaVar = this.b;
-                            switch (b2) {
-                                case 0:
-                                    kh7Var.O1().m0(user.id, true, true);
-                                    raa raaVar2 = daaVar.b;
-                                    new c41(raaVar2, raaVar2.s).Q(2131624050, 36, ag6.a0(null, null, 2131744258, str3)).j();
-                                    if (raaVar2.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    w99Var2.a(true, f);
-                                    return;
-                                default:
-                                    kh7Var.O1().m0(user.id, false, true);
-                                    raa raaVar3 = daaVar.b;
-                                    new c41(raaVar3, raaVar3.s).Q(2131623990, 36, ag6.a0(null, null, 2131744056, str3)).j();
-                                    if (raaVar3.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    w99Var2.a(true, f);
-                                    return;
-                            }
-                        }
-                    }, z4);
-                    I.H();
-                    I.u();
-                    if (!z2 && !z && !D) {
-                        z5 = true;
-                    } else {
-                        z5 = false;
-                    }
-                    I.m(2131232423, new Runnable(this) {
-                        public final daa b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override
-                        public final void run() {
-                            byte b2 = r6;
-                            float f = 0.5f;
-                            TL_stories.StoryView storyView2 = storyView;
-                            w99 w99Var2 = w99Var;
-                            TLRPC.User user = X1;
-                            kh7 kh7Var = s1;
-                            daa daaVar = this.b;
-                            switch (b2) {
-                                case 0:
-                                    kh7Var.u(user.id);
-                                    raa raaVar2 = daaVar.b;
-                                    new c41(raaVar2, raaVar2.s).e(true).j();
-                                    if (raaVar2.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    w99Var2.a(true, f);
-                                    return;
-                                default:
-                                    kh7Var.O1().m0(user.id, false, true);
-                                    kh7Var.u5(null, user.id);
-                                    raa raaVar3 = daaVar.b;
-                                    new c41(raaVar3, raaVar3.s).e(false).j();
-                                    if (raaVar3.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    w99Var2.a(true, f);
-                                    return;
-                            }
-                        }
-                    }, ag6.M0(2131753677, null), z5, true);
-                    if (!z2 && z && !D) {
-                        z6 = true;
-                    } else {
-                        z6 = false;
-                    }
-                    I.l(2131232075, ag6.M0(2131743507, null), new Runnable(this) {
-                        public final daa b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override
-                        public final void run() {
-                            byte b2 = r6;
-                            float f = 0.5f;
-                            TL_stories.StoryView storyView2 = storyView;
-                            w99 w99Var2 = w99Var;
-                            TLRPC.User user = X1;
-                            kh7 kh7Var = s1;
-                            daa daaVar = this.b;
-                            switch (b2) {
-                                case 0:
-                                    kh7Var.u(user.id);
-                                    raa raaVar2 = daaVar.b;
-                                    new c41(raaVar2, raaVar2.s).e(true).j();
-                                    if (raaVar2.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    w99Var2.a(true, f);
-                                    return;
-                                default:
-                                    kh7Var.O1().m0(user.id, false, true);
-                                    kh7Var.u5(null, user.id);
-                                    raa raaVar3 = daaVar.b;
-                                    new c41(raaVar3, raaVar3.s).e(false).j();
-                                    if (raaVar3.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    w99Var2.a(true, f);
-                                    return;
-                            }
-                        }
-                    }, z6);
-                    if (z2 && !D) {
-                        z7 = true;
-                    } else {
-                        z7 = false;
-                    }
-                    I.m(2131232423, new kv7(this, X1, str2, w99Var, storyView, (byte) 20), ag6.M0(2131744282, null), z7, true);
-                    TLRPC.Reaction reaction = storyView.reaction;
-                    if ((reaction instanceof TLRPC.TL_reactionCustomEmoji) && (c = em.g(i2).c(((TLRPC.TL_reactionCustomEmoji) reaction).document_id)) != null) {
-                        I.k();
-                        ArrayList arrayList = new ArrayList();
-                        arrayList.add(c);
-                        z77 z77Var = new z77(raaVar.w, 3, w73Var, raaVar.getContext(), arrayList);
-                        z77Var.setOnClickListener(new d05(this, arrayList, I, (byte) 21));
-                        I.q(z77Var);
-                        z8 = true;
-                    } else {
-                        z8 = false;
-                    }
-                    if (I.A() <= 0 && !z8) {
-                        return false;
-                    }
-                    I.c0();
-                    try {
-                        raaVar.performHapticFeedback(0, 1);
-                    } catch (Exception unused) {
-                    }
-                    return true;
-                }
-                return false;
-            }
-            return false;
+                return;
         }
-        return false;
+    }
+
+    @Override
+    public final void onMeasure(int r30, int r31) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.daa.onMeasure(int, int):void");
+    }
+
+    public daa(lhb lhbVar, Context context) {
+        super(context);
+        this.n = lhbVar;
+        this.d = new ArrayList();
+        this.e = new ArrayList();
+        this.f = new ArrayList();
+        this.h = new ArrayList();
     }
 }

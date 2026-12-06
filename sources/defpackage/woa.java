@@ -1,26 +1,20 @@
 package defpackage;
-public class woa extends td9 implements sdb {
-    public int f3;
-    public int g3;
-    public int h3;
-    public int i3;
-    public boolean j3;
 
-    @Override
-    public final void b(int[] iArr) {
-        if (this.j3) {
-            iArr[0] = getPaddingTop() - pl.M(2.0f);
-            iArr[1] = getMeasuredHeight() - getPaddingBottom();
-            return;
-        }
-        iArr[0] = (getPaddingTop() - pl.M(2.0f)) - this.h3;
-        iArr[1] = (getMeasuredHeight() - getPaddingBottom()) - this.i3;
+import android.content.Context;
+import android.os.Bundle;
+public final class woa extends ow1 {
+    public final oqa f;
+
+    public woa(oqa oqaVar, Context context, fp5 fp5Var, Bundle bundle) {
+        super(context, fp5Var, bundle);
+        this.f = oqaVar;
     }
 
     @Override
-    public final void setPadding(int i, int i2, int i3, int i4) {
-        this.f3 = i2;
-        this.g3 = i4;
-        super.setPadding(i, i2, i3, i4);
+    public final void b(boolean z) {
+        t7 t7Var = this.f.q0;
+        if (t7Var != null) {
+            t7Var.setShowSearchProgress(z);
+        }
     }
 }

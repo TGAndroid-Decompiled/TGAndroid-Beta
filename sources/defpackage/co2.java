@@ -1,7 +1,10 @@
 package defpackage;
-public final class co2 extends mqc {
-    @Override
-    public final int G() {
-        return 0;
-    }
+public interface co2 {
+    void a(boolean z);
+
+    void b();
+
+    void c(int i, int i2, boolean z);
+
+    int d(int i);
 }

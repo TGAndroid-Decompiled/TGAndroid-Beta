@@ -1,103 +1,109 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewTreeObserver;
-public final class tg1 implements ViewTreeObserver.OnPreDrawListener {
-    public final byte a;
-    public final View b;
-    public final Object c;
-    public final Object d;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class tg1 extends bh1 {
+    public final k3d U;
+    public final dh1 V;
 
-    public tg1(Object obj, View view, Object obj2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = view;
-        this.c = obj2;
+    public tg1(dh1 dh1Var, Context context) {
+        super(dh1Var, context);
+        this.V = dh1Var;
+        this.U = new k3d();
     }
 
     @Override
-    public final boolean onPreDraw() {
-        final float f;
-        byte b = this.a;
-        int i = 0;
-        boolean z = false;
-        Object obj = this.c;
-        View view = this.b;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                view.getViewTreeObserver().removeOnPreDrawListener(this);
-                xg1 xg1Var = ((ug1) obj2).n;
-                int measuredHeight = xg1Var.w.getMeasuredHeight();
-                int top = view.getTop();
-                view.getBottom();
-                if (top < 0) {
-                    i = -top;
-                }
-                int i2 = i;
-                int measuredHeight2 = view.getMeasuredHeight();
-                if (measuredHeight2 > measuredHeight) {
-                    measuredHeight2 = i2 + measuredHeight;
-                }
-                View view2 = ((ue9) obj).a;
-                if (view2 instanceof ld2) {
-                    ((ld2) view).E3(i2, measuredHeight2 - i2, (xg1Var.Y.getHeightWithKeyboard() - pl.M(48.0f)) - xg1Var.w.getTop(), 0.0f, (view.getY() + xg1.w0(xg1Var).getMeasuredHeight()) - xg1Var.Y.getBackgroundTranslationY(), xg1Var.Y.getMeasuredWidth(), xg1Var.Y.getBackgroundSizeY(), 0, 0, 0);
-                } else if ((view2 instanceof em1) && xg1.x0(xg1Var) != null && xg1Var.Y != null) {
-                    ((em1) view).j0((view.getY() + xg1.y0(xg1Var).getMeasuredHeight()) - xg1Var.Y.getBackgroundTranslationY(), xg1Var.Y.getBackgroundSizeY());
-                }
+    public final void N(Drawable drawable) {
+        k3d k3dVar = this.U;
+        l35 c = k3dVar.c(drawable);
+        k3dVar.a(c);
+        Typeface typeface = ul.a;
+        dh1 dh1Var = this.V;
+        dh1Var.a.a = c;
+        p02 p02Var = dh1Var.X;
+        if (p02Var != null) {
+            p02Var.invalidate();
+        }
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        dl4 dl4Var = dl4.f;
+        if (dl4Var != null && dl4Var.a) {
+            wc0 wc0Var = (wc0) dl4.t().d;
+            if (wc0Var != null) {
+                wc0Var.onTouchEvent(motionEvent);
                 return true;
-            default:
-                final w22 w22Var = (w22) obj2;
-                w22Var.d.getViewTreeObserver().removeOnPreDrawListener(this);
-                k22 k22Var = (k22) view;
-                if (w22Var.I1 == k22Var) {
-                    tr0 tr0Var = (tr0) obj;
-                    q52 q52Var = w22Var.i2;
-                    AnimatorSet animatorSet = w22Var.p2;
-                    if (animatorSet != null) {
-                        w22Var.p2 = null;
-                        animatorSet.cancel();
-                    }
-                    int currentItemTop = k22Var.getCurrentItemTop();
-                    if (currentItemTop != Integer.MAX_VALUE) {
-                        if (io9.f(13.0f, w22Var.q0(), currentItemTop) <= k22Var.getButtonsHideOffset()) {
-                            z = true;
+            }
+            return true;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        k97 k97Var = MediaController.z().v0;
+        if (k97Var != null && k97Var.h4() && k97Var.T != 0) {
+            long B0 = k97.B0(k97Var.k);
+            dh1 dh1Var = this.V;
+            if (B0 == (-dh1Var.f.id)) {
+                MediaController.z().s0(dh1Var.N0(false), dh1Var.f0, dh1Var.e0, true);
+            }
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tg1.onLayout(boolean, int, int, int, int):void");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        a aVar;
+        a aVar2;
+        a aVar3;
+        a aVar4;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        dh1 dh1Var = this.V;
+        l35 l35Var = dh1Var.a.a;
+        if (l35Var instanceof m35) {
+            ((m35) l35Var).c(size, size2);
+        }
+        setMeasuredDimension(size, size2);
+        int paddingTop = size2 - getPaddingTop();
+        aVar = ((e) dh1Var).actionBar;
+        measureChildWithMargins(aVar, i, 0, i2, 0);
+        aVar2 = ((e) dh1Var).actionBar;
+        int measuredHeight = aVar2.getMeasuredHeight();
+        aVar3 = ((e) dh1Var).actionBar;
+        if (aVar3.getVisibility() == 0) {
+            paddingTop -= measuredHeight;
+        }
+        int childCount = getChildCount();
+        for (int i3 = 0; i3 < childCount; i3++) {
+            View childAt = getChildAt(i3);
+            if (childAt != null && childAt.getVisibility() != 8) {
+                aVar4 = ((e) dh1Var).actionBar;
+                if (childAt != aVar4) {
+                    if (childAt != dh1Var.w && childAt != dh1Var.n) {
+                        if (childAt == dh1Var.I) {
+                            childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(paddingTop, 1073741824));
+                        } else {
+                            measureChildWithMargins(childAt, i, 0, i2, 0);
                         }
                     } else {
-                        z = q52Var.f;
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(Math.max(ul.M(10.0f), View.MeasureSpec.getSize(i2)) + (dh1Var.e << 1), 1073741824));
                     }
-                    final float f2 = q52Var.d;
-                    if (z) {
-                        f = 1.0f;
-                    } else {
-                        f = 0.0f;
-                    }
-                    axa axaVar = new axa(new zn4(0.0f));
-                    axaVar.b(new uu3() {
-                        @Override
-                        public final void a(axa axaVar2, float f3, float f4) {
-                            float f5 = f3 / 500.0f;
-                            w22 w22Var2 = w22.this;
-                            c22 c22Var = w22Var2.j1;
-                            k22 k22Var2 = w22Var2.H1;
-                            Float valueOf = Float.valueOf(f5);
-                            c22Var.getClass();
-                            c22Var.a(k22Var2, valueOf);
-                            w22Var2.i2.b(pl.T1(f2, f, f5));
-                            w22Var2.q1(w22Var2.H1, 0);
-                            w22Var2.q1(w22Var2.I1, 0);
-                        }
-                    });
-                    axaVar.a(new w21(w22Var, tr0Var, (byte) 1));
-                    bxa bxaVar = new bxa(500.0f);
-                    axaVar.m = bxaVar;
-                    bxaVar.a(1.0f);
-                    axaVar.m.b(1000.0f);
-                    axaVar.h();
-                    w22Var.z2 = axaVar;
                 }
-                return true;
+            }
         }
     }
 }

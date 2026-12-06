@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class ijf {
+public final class ijf extends wrf {
 }

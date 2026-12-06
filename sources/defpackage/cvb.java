@@ -1,49 +1,50 @@
 package defpackage;
+public final class cvb implements mkc {
+    public final byte a;
+    public final boolean b;
+    public final String c;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class cvb extends Drawable {
-    public final RectF a = new RectF();
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final float f;
-
-    public cvb(int i, int i2, int i3, int i4, float f) {
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = f;
+    public cvb(boolean z, String str, byte b) {
+        this.a = b;
+        this.b = z;
+        this.c = str;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.a;
-        rectF.set(bounds);
-        rectF.left += this.b;
-        rectF.top += this.c;
-        rectF.right -= this.d;
-        rectF.bottom -= this.e;
-        float f = this.f;
-        canvas.drawRoundRect(rectF, f, f, lvb.z);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void a(Object obj) {
+        byte b = this.a;
+        qvb qvbVar = null;
+        mvb mvbVar = null;
+        String str = this.c;
+        boolean z = this.b;
+        j3d j3dVar = (j3d) obj;
+        switch (b) {
+            case 0:
+                if (j3dVar != null && z && svb.Bm.add(str)) {
+                    rvb rvbVar = svb.I;
+                    if (rvbVar != null) {
+                        qvbVar = rvbVar.i(false);
+                    }
+                    if (qvbVar != null && str.equals(qvbVar.o)) {
+                        svb.u1(true);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                if (j3dVar != null && z && svb.Bm.add(str)) {
+                    rvb rvbVar2 = svb.I;
+                    if (rvbVar2 != null) {
+                        mvbVar = rvbVar2.j0;
+                    }
+                    if (mvbVar != null && str.equals(mvbVar.c)) {
+                        svb.u1(true);
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
     }
 }

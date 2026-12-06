@@ -1,142 +1,119 @@
 package defpackage;
 
-import android.util.SparseArray;
-import java.lang.reflect.Array;
-public final class rk0 implements tz0 {
-    public final byte a = 2;
-    public int b;
-    public int c;
-    public final Object d;
+import java.util.ArrayList;
+import java.util.Calendar;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+public final class rk0 {
+    public final String a;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
 
-    public rk0(jm7 jm7Var, mr4 mr4Var) {
-        l48 l48Var = jm7Var.e;
-        this.d = l48Var;
-        l48Var.N(12);
-        int E = l48Var.E();
-        if ("audio/raw".equals(mr4Var.t)) {
-            int u = wjc.u(mr4Var.Q) * mr4Var.N;
-            if (E % u != 0) {
-                qnd.f("BoxParsers", "Audio sample size mismatch. stsd sample size: " + u + ", stsz sample size: " + E);
-                E = u;
+    public rk0(String str) {
+        this.a = str;
+    }
+
+    public static rk0 b(TL_account.contactBirthdays contactbirthdays) {
+        ArrayList arrayList;
+        rk0 rk0Var;
+        int i;
+        Calendar calendar = Calendar.getInstance();
+        int i2 = calendar.get(5);
+        int i3 = calendar.get(2) + 1;
+        int i4 = calendar.get(1);
+        calendar.add(5, -1);
+        int i5 = calendar.get(5);
+        int i6 = calendar.get(2) + 1;
+        calendar.get(1);
+        Calendar calendar2 = Calendar.getInstance();
+        calendar2.add(5, 1);
+        int i7 = calendar2.get(5);
+        int i8 = calendar2.get(2) + 1;
+        calendar2.get(1);
+        rk0 rk0Var2 = new rk0(i2 + "_" + i3 + "_" + i4);
+        ArrayList<TL_account.TL_contactBirthday> arrayList2 = contactbirthdays.contacts;
+        int size = arrayList2.size();
+        int i9 = 0;
+        while (i9 < size) {
+            TL_account.TL_contactBirthday tL_contactBirthday = arrayList2.get(i9);
+            i9++;
+            TL_account.TL_contactBirthday tL_contactBirthday2 = tL_contactBirthday;
+            TL_account.TL_birthday tL_birthday = tL_contactBirthday2.birthday;
+            int i10 = tL_birthday.day;
+            TLRPC.User user = null;
+            if (i10 == i2 && tL_birthday.month == i3) {
+                arrayList = rk0Var2.c;
+            } else if (i10 == i5 && tL_birthday.month == i6) {
+                arrayList = rk0Var2.b;
+            } else if (i10 == i7 && tL_birthday.month == i8) {
+                arrayList = rk0Var2.d;
+            } else {
+                arrayList = null;
             }
-        }
-        this.b = E == 0 ? -1 : E;
-        this.c = l48Var.E();
-    }
-
-    @Override
-    public final int a() {
-        return this.b;
-    }
-
-    @Override
-    public final int b() {
-        return this.c;
-    }
-
-    @Override
-    public final int c() {
-        int i = this.b;
-        if (i == -1) {
-            return ((l48) this.d).E();
-        }
-        return i;
-    }
-
-    public final int d() {
-        return ((((byte[]) this.d).length - this.b) << 3) - this.c;
-    }
-
-    public final byte e(int i, int i2) {
-        return ((byte[][]) this.d)[i2][i];
-    }
-
-    public final int f(int i) {
-        byte[] bArr = (byte[]) this.d;
-        int i2 = 0;
-        if (i >= 1 && i <= 32 && i <= d()) {
-            int i3 = this.c;
-            if (i3 > 0) {
-                int i4 = 8 - i3;
-                int min = Math.min(i, i4);
-                int i5 = i4 - min;
-                int i6 = this.b;
-                int i7 = (bArr[i6] & ((255 >> (8 - min)) << i5)) >> i5;
-                i -= min;
-                int i8 = this.c + min;
-                this.c = i8;
-                if (i8 == 8) {
-                    this.c = 0;
-                    this.b = i6 + 1;
-                }
-                i2 = i7;
-            }
-            if (i > 0) {
-                while (i >= 8) {
-                    int i9 = this.b;
-                    i2 = (i2 << 8) | (bArr[i9] & 255);
-                    this.b = i9 + 1;
-                    i -= 8;
-                }
-                if (i > 0) {
-                    int i10 = 8 - i;
-                    int i11 = (i2 << i) | ((bArr[this.b] & ((255 >> i10) << i10)) >> i10);
-                    this.c += i;
-                    return i11;
-                }
-                return i2;
-            }
-            return i2;
-        }
-        zf6.i(String.valueOf(i));
-        return 0;
-    }
-
-    public final void g(int i, int i2, int i3) {
-        ((byte[][]) this.d)[i2][i] = (byte) i3;
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 2:
-                int i = this.b;
-                int i2 = this.c;
-                StringBuilder sb = new StringBuilder(((i << 1) * i2) + 2);
-                for (int i3 = 0; i3 < i2; i3++) {
-                    byte[] bArr = ((byte[][]) this.d)[i3];
-                    for (int i4 = 0; i4 < i; i4++) {
-                        byte b = bArr[i4];
-                        if (b != 0) {
-                            if (b != 1) {
-                                sb.append("  ");
-                            } else {
-                                sb.append(" 1");
-                            }
-                        } else {
-                            sb.append(" 0");
+            if (arrayList != null) {
+                int i11 = 0;
+                while (true) {
+                    if (i11 < contactbirthdays.users.size()) {
+                        rk0Var = rk0Var2;
+                        i = i7;
+                        if (contactbirthdays.users.get(i11).id == tL_contactBirthday2.contact_id) {
+                            user = contactbirthdays.users.get(i11);
+                            break;
                         }
+                        i11++;
+                        i7 = i;
+                        rk0Var2 = rk0Var;
+                    } else {
+                        rk0Var = rk0Var2;
+                        i = i7;
+                        break;
                     }
-                    sb.append('\n');
                 }
-                return sb.toString();
-            default:
-                return super.toString();
+                if (user != null && !ijc.D(user)) {
+                    arrayList.add(user);
+                }
+            } else {
+                rk0Var = rk0Var2;
+                i = i7;
+            }
+            i7 = i;
+            rk0Var2 = rk0Var;
         }
+        return rk0Var2;
     }
 
-    public rk0(byte[] bArr) {
-        this.d = bArr;
-    }
-
-    public rk0(int i, int i2, SparseArray sparseArray) {
-        this.b = i;
-        this.c = i2;
-        this.d = sparseArray;
-    }
-
-    public rk0(int i, int i2) {
-        this.d = (byte[][]) Array.newInstance(Byte.TYPE, i2, i);
-        this.b = i;
-        this.c = i2;
+    public final boolean a(long j) {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (((TLRPC.User) obj).id == j) {
+                return true;
+            }
+        }
+        ArrayList arrayList2 = this.c;
+        int size2 = arrayList2.size();
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj2 = arrayList2.get(i2);
+            i2++;
+            if (((TLRPC.User) obj2).id == j) {
+                return true;
+            }
+        }
+        ArrayList arrayList3 = this.d;
+        int size3 = arrayList3.size();
+        int i3 = 0;
+        while (i3 < size3) {
+            Object obj3 = arrayList3.get(i3);
+            i3++;
+            if (((TLRPC.User) obj3).id == j) {
+                return true;
+            }
+        }
+        return false;
     }
 }

@@ -1,63 +1,28 @@
 package defpackage;
+public final class ta3 {
+    public static final f23 b = new Object();
+    public static final String c = a("hts/cahyiseot-agolai.o/1frlglgc/aclg", "tp:/rsltcrprsp.ogepscmv/ieo/eaybtho");
+    public static final String d = a("AzSBpY4F0rHiHFdinTvM", "IayrSTFL9eJ69YeSUO2");
+    public static final iw2 e = new iw2((byte) 16);
+    public final ti9 a;
 
-import android.content.Context;
-public final class ta3 extends y61 {
-    public final ua3 f0;
-
-    public ta3(ua3 ua3Var, Context context, int i, int[] iArr, int[] iArr2) {
-        super(context, i, iArr, 1, iArr2);
-        this.f0 = ua3Var;
+    public ta3(ti9 ti9Var) {
+        this.a = ti9Var;
     }
 
-    @Override
-    public final int b() {
-        return 216;
-    }
-
-    @Override
-    public final void c(int i, boolean z) {
-        int i2;
-        wa3 wa3Var = (wa3) this.f0.e;
-        if (!z) {
-            wa3Var.s1();
-        } else if (i >= 0 && i < wa3Var.o3.length) {
-            int i3 = 0;
-            while (true) {
-                va3[] va3VarArr = wa3Var.o3;
-                i2 = -1;
-                if (i3 < va3VarArr.length) {
-                    if (va3VarArr[i3].d == i) {
-                        break;
-                    }
-                    i3++;
-                } else {
-                    i3 = -1;
-                    break;
+    public static String a(String str, String str2) {
+        int length = str.length() - str2.length();
+        if (length >= 0 && length <= 1) {
+            StringBuilder sb = new StringBuilder(str2.length() + str.length());
+            for (int i = 0; i < str.length(); i++) {
+                sb.append(str.charAt(i));
+                if (str2.length() > i) {
+                    sb.append(str2.charAt(i));
                 }
             }
-            int i4 = 0;
-            while (true) {
-                if (i4 < wa3Var.k3.size()) {
-                    ra3 ra3Var = (ra3) wa3Var.k3.get(i4);
-                    if (ra3Var != null && ra3Var.a == 2 && ra3Var.h == i3) {
-                        i2 = i4;
-                        break;
-                    }
-                    i4++;
-                } else {
-                    break;
-                }
-            }
-            if (i2 >= 0) {
-                wa3Var.j1(new ge(i2, (byte) 2), 0, true);
-            } else {
-                wa3Var.s1();
-            }
+            return sb.toString();
         }
-    }
-
-    @Override
-    public final int d() {
-        return 10;
+        eg6.i("Invalid input received");
+        return null;
     }
 }

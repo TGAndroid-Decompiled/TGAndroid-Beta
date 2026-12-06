@@ -1,23 +1,17 @@
 package defpackage;
+public final class o9e implements nx7 {
+    public static final o9e a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class o9e extends c4 {
-    public static final Parcelable.Creator<o9e> CREATOR = new p2e((byte) 27);
-    public final int a;
-    public final wle b;
-
-    public o9e(int i, wle wleVar) {
-        this.a = i;
-        this.b = wleVar;
+    static {
+        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        q6f.k(parcel, 3, this.b, i);
-        q6f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

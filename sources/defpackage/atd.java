@@ -1,48 +1,37 @@
 package defpackage;
-public final class atd implements fvd {
-    public final short a;
 
-    public atd(int i) {
-        this.a = i;
+import java.util.Iterator;
+public final class atd extends gqd {
+    public final transient ktd h;
+    public final transient etd n;
+
+    public atd(ktd ktdVar, etd etdVar) {
+        super((byte) 1);
+        this.h = ktdVar;
+        this.n = etdVar;
     }
 
     @Override
-    public final Class annotationType() {
-        return fvd.class;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof fvd) {
-                fvd fvdVar = (fvd) obj;
-                if (this.a == fvdVar.zza() && zud.a.equals(fvdVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
+            return true;
         }
-        return true;
+        return false;
     }
 
     @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (zud.a.hashCode() ^ 2041407134);
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
     }
 
     @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + zud.a + ')';
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
     }
 
     @Override
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override
-    public final zud zzb() {
-        return zud.a;
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

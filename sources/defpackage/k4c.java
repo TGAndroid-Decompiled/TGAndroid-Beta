@@ -1,31 +1,31 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class k4c extends AnimatorListenerAdapter {
-    public final byte a;
-    public final o4c b;
-
-    public k4c(o4c o4cVar, byte b) {
-        this.a = b;
-        this.b = o4cVar;
+public enum k4c extends m4c {
+    public k4c() {
+        super("TagOpen", 7);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        o4c o4cVar = this.b;
-        switch (b) {
-            case 0:
-                o4cVar.w = 0;
-                o4cVar.n.setVisibility(8);
+    public final void c(w1c w1cVar, pl1 pl1Var) {
+        char i = pl1Var.i();
+        if (i != '!') {
+            if (i != '/') {
+                if (i != '?') {
+                    if (pl1Var.o()) {
+                        w1cVar.d(true);
+                        w1cVar.c = m4c.r;
+                        return;
+                    }
+                    w1cVar.m(this);
+                    w1cVar.f('<');
+                    w1cVar.c = m4c.a;
+                    return;
+                }
+                w1cVar.a(m4c.g0);
                 return;
-            case 1:
-                o4cVar.w = 0;
-                return;
-            default:
-                o4cVar.G.setVisibility(8);
-                return;
+            }
+            w1cVar.a(m4c.n);
+            return;
         }
+        w1cVar.a(m4c.h0);
     }
 }

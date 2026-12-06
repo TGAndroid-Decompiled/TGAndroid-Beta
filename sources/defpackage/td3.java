@@ -1,88 +1,116 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-public final class td3 extends AnimatorListenerAdapter {
-    public final byte a = 1;
-    public final ue9 b;
-    public final View c;
-    public final ViewPropertyAnimator d;
-    public final yd3 e;
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+public final class td3 extends rve implements Map {
+    public final Map b;
 
-    public td3(yd3 yd3Var, ue9 ue9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
-        this.e = yd3Var;
-        this.b = ue9Var;
-        this.d = viewPropertyAnimator;
-        this.c = view;
+    public td3(Map map) {
+        this.b = map;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 1:
-                View view = this.c;
-                view.setAlpha(1.0f);
-                if (this.e.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                    return;
-                }
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
+    public final void clear() {
+        this.b.clear();
+    }
+
+    @Override
+    public final boolean containsKey(Object obj) {
+        if (obj != null && this.b.containsKey(obj)) {
+            return true;
         }
+        return false;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ue9 ue9Var = this.b;
-        yd3 yd3Var = this.e;
-        ViewPropertyAnimator viewPropertyAnimator = this.d;
-        switch (b) {
-            case 0:
-                viewPropertyAnimator.setListener(null);
-                View view = this.c;
-                view.setAlpha(1.0f);
-                if (yd3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
+    public final boolean containsValue(Object obj) {
+        pac pacVar = new pac(entrySet().iterator());
+        if (obj == null) {
+            while (pacVar.hasNext()) {
+                if (pacVar.next() == null) {
+                    return true;
                 }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                yd3Var.Q();
-                yd3Var.d(ue9Var);
-                yd3Var.A.remove(ue9Var);
-                yd3Var.G();
-                return;
-            default:
-                viewPropertyAnimator.setListener(null);
-                yd3Var.M();
-                yd3Var.u(ue9Var);
-                yd3Var.y.remove(ue9Var);
-                yd3Var.G();
-                return;
+            }
+            return false;
         }
+        while (pacVar.hasNext()) {
+            if (obj.equals(pacVar.next())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
+    public final Object d() {
+        return this.b;
     }
 
-    public td3(yd3 yd3Var, ue9 ue9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
-        this.e = yd3Var;
-        this.b = ue9Var;
-        this.c = view;
-        this.d = viewPropertyAnimator;
+    @Override
+    public final Set entrySet() {
+        return j7f.b(this.b.entrySet(), new sd3((byte) 0));
     }
 
-    private final void a(Animator animator) {
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj != null && o1f.b(this, obj)) {
+            return true;
+        }
+        return false;
     }
 
-    private final void b(Animator animator) {
+    @Override
+    public final Object get(Object obj) {
+        if (obj == null) {
+            return null;
+        }
+        return (List) this.b.get(obj);
+    }
+
+    @Override
+    public final int hashCode() {
+        return j7f.c(entrySet());
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        Map map = this.b;
+        if (map.isEmpty() || (map.size() == 1 && map.containsKey(null))) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Set keySet() {
+        return j7f.b(this.b.keySet(), new sd3((byte) 1));
+    }
+
+    @Override
+    public final Object put(Object obj, Object obj2) {
+        return this.b.put(obj, obj2);
+    }
+
+    @Override
+    public final void putAll(Map map) {
+        this.b.putAll(map);
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        return this.b.remove(obj);
+    }
+
+    @Override
+    public final int size() {
+        Map map = this.b;
+        return map.size() - (map.containsKey(null) ? 1 : 0);
+    }
+
+    @Override
+    public final Collection values() {
+        return this.b.values();
     }
 }

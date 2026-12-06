@@ -4,7 +4,7 @@ public final class h1 {
     public int b;
     public String c;
 
-    public final fj0 a() {
+    public final kj0 a() {
         ?? obj = new Object();
         obj.a = this.a;
         obj.b = this.b;

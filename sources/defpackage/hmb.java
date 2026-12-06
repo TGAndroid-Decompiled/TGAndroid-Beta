@@ -1,25 +1,10 @@
 package defpackage;
-
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
 public interface hmb {
-    boolean a();
+    public static final esf B = new esf((byte) 26);
 
-    void d(TextWatcher textWatcher);
+    boolean j(or4 or4Var);
 
-    EditTextBoldCursor getEditField();
+    jmb v(or4 or4Var);
 
-    float getEditFieldBottomOffset();
-
-    Editable getEditText();
-
-    CharSequence getFieldText();
-
-    e getParentFragment();
-
-    int getVisibility();
-
-    void setFieldText(CharSequence charSequence);
+    int y(or4 or4Var);
 }

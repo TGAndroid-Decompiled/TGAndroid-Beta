@@ -1,46 +1,37 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class al5 {
-    public final String a;
-    public final byte b;
-    public final double c;
-    public final String d;
+import android.os.SystemClock;
+import java.util.List;
+public final class al5 extends zh0 {
+    public int h;
 
-    public al5(int i, String str, String str2) {
-        boolean z = true;
-        if (i == 1 && !str2.startsWith("0x") && !str2.startsWith("0X")) {
-            z = false;
+    @Override
+    public final void b(long j, long j2, long j3, List list, xq6[] xq6VarArr) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (!a(this.h, elapsedRealtime)) {
+            return;
         }
-        q4f.p(z);
-        this.a = str;
-        this.b = i;
-        this.d = str2;
-        this.c = 0.0d;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof al5) {
-                al5 al5Var = (al5) obj;
-                if (this.b == al5Var.b && Double.compare(this.c, al5Var.c) == 0 && this.a.equals(al5Var.a) && Objects.equals(this.d, al5Var.d)) {
-                    return true;
-                }
-                return false;
+        for (int i = this.b - 1; i >= 0; i--) {
+            if (!a(i, elapsedRealtime)) {
+                this.h = i;
+                return;
             }
-            return false;
         }
-        return true;
+        fpb.b();
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.b), Double.valueOf(this.c), this.d);
+    @Override
+    public final int d() {
+        return this.h;
     }
 
-    public al5(String str, double d) {
-        this.a = str;
-        this.b = (byte) 2;
-        this.c = d;
-        this.d = null;
+    @Override
+    public final int o() {
+        return 0;
+    }
+
+    @Override
+    public final Object r() {
+        return null;
     }
 }

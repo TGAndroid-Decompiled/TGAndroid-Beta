@@ -1,37 +1,19 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class w14 extends ee9 {
-    public final s44 a;
+import android.content.Context;
+public final class w14 extends k44 {
+    public final w44 I;
 
-    public w14(s44 s44Var) {
-        this.a = s44Var;
+    public w14(w44 w44Var, Context context) {
+        super(w44Var, context, 1);
+        this.I = w44Var;
     }
 
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, re9 re9Var) {
-        int S = RecyclerView.S(view);
-        s44 s44Var = this.a;
-        yd9 adapter = s44Var.i0.getAdapter();
-        x34 x34Var = s44Var.o0;
-        int i = 0;
-        if (adapter == x34Var && S == x34Var.J) {
-            rect.set(0, 0, 0, 0);
-            return;
+    public final void setTranslationY(float f) {
+        if (f != getTranslationY()) {
+            super.setTranslationY(f);
+            this.I.K.invalidate();
         }
-        if (S == 0) {
-            x34Var.getClass();
-        }
-        rect.left = 0;
-        rect.bottom = 0;
-        rect.top = pl.M(2.0f);
-        y34 y34Var = s44Var.j0;
-        x34Var.getClass();
-        if (!y34Var.C1(S)) {
-            i = pl.M(2.0f);
-        }
-        rect.right = i;
     }
 }

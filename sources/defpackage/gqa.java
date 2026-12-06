@@ -1,183 +1,231 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.graphics.Paint;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class gqa extends FrameLayout implements evb {
-    public cqa[] a;
-    public e97[] b;
-    public int[] c;
-    public dqa d;
-    public int e;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class gqa implements ut7 {
+    public boolean E;
+    public final zfa F;
     public boolean f;
     public boolean h;
-    public Paint n;
-    public boolean r;
-    public int s;
+    public final dqa[] n;
+    public final long r;
+    public final long s;
+    public long w;
+    public final e x;
+    public int[] a = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
+    public int[] b = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
+    public final int[] c = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
+    public final int[] d = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
+    public final int[] e = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
+    public final ArrayList y = new ArrayList();
 
-    public static int a(int i) {
-        if (pl.Q1()) {
-            return (pl.M(490.0f) - (pl.M(2.0f) * (i - 1))) / i;
-        }
-        return (pl.q.x - (pl.M(2.0f) * (i - 1))) / i;
-    }
+    public gqa(e eVar) {
+        int i;
+        TLRPC.ChatFull N0;
+        this.x = eVar;
+        if (eVar instanceof q02) {
+            q02 q02Var = (q02) eVar;
+            long a = q02Var.a();
+            this.r = a;
+            this.w = q02Var.N();
+            this.s = q02Var.c();
+            if (a != eVar.getUserConfig().e()) {
+                eVar.getMessagesController().F1().f(a, new mkc(this) {
+                    public final gqa b;
 
-    public final void b(int i, boolean z, boolean z2) {
-        float f;
-        cqa cqaVar = this.a[i];
-        FrameLayout frameLayout = cqaVar.f;
-        di2 di2Var = cqaVar.e;
-        if (di2Var.getVisibility() != 0) {
-            di2Var.setVisibility(0);
-        }
-        di2Var.a(z, true);
-        AnimatorSet animatorSet = cqaVar.h;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            cqaVar.h = null;
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        cqaVar.h = animatorSet2;
-        float f2 = 0.81f;
-        if (z) {
-            f = 0.81f;
-        } else {
-            f = 1.0f;
-        }
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(frameLayout, View.SCALE_X, f);
-        if (!z) {
-            f2 = 1.0f;
-        }
-        animatorSet2.playTogether(ofFloat, ObjectAnimator.ofFloat(frameLayout, View.SCALE_Y, f2));
-        cqaVar.h.setDuration(200L);
-        cqaVar.h.addListener(new x49(cqaVar, (byte) 20));
-        cqaVar.h.start();
-    }
+                    {
+                        this.b = this;
+                    }
 
-    public final void c(int i, int i2, e97 e97Var) {
-        e97[] e97VarArr = this.b;
-        e97VarArr[i] = e97Var;
-        this.c[i] = i2;
-        cqa[] cqaVarArr = this.a;
-        if (e97Var != null) {
-            cqaVarArr[i].setVisibility(0);
-            cqaVarArr[i].setMessageObject(e97Var);
-            return;
-        }
-        cqaVarArr[i].clearAnimation();
-        cqaVarArr[i].setVisibility(4);
-        e97VarArr[i] = null;
-    }
-
-    public dqa getDelegate() {
-        return this.d;
-    }
-
-    @Override
-    public final void invalidate() {
-        for (int i = 0; i < 6; i++) {
-            this.a[i].invalidate();
-        }
-        super.invalidate();
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int a;
-        int M;
-        View[] viewArr = this.a;
-        if (this.r) {
-            a = (View.MeasureSpec.getSize(i) - (pl.M(2.0f) * (this.e - 1))) / this.e;
-        } else {
-            a = a(this.e);
-        }
-        this.h = true;
-        int i3 = 0;
-        for (int i4 = 0; i4 < this.e; i4++) {
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) viewArr[i4].getLayoutParams();
-            if (this.f) {
-                M = 0;
-            } else {
-                M = pl.M(2.0f);
+                    @Override
+                    public final void a(Object obj) {
+                        byte b = r2;
+                        int i2 = 0;
+                        gqa gqaVar = this.b;
+                        Boolean bool = (Boolean) obj;
+                        switch (b) {
+                            case 0:
+                                ArrayList arrayList = gqaVar.y;
+                                boolean booleanValue = bool.booleanValue();
+                                gqaVar.f = booleanValue;
+                                gqaVar.h = true;
+                                if (booleanValue) {
+                                    int size = arrayList.size();
+                                    while (i2 < size) {
+                                        ((hqa) arrayList.get(i2)).R();
+                                        i2++;
+                                    }
+                                    return;
+                                }
+                                return;
+                            default:
+                                ArrayList arrayList2 = gqaVar.y;
+                                boolean booleanValue2 = bool.booleanValue();
+                                gqaVar.f = booleanValue2;
+                                gqaVar.h = true;
+                                if (booleanValue2) {
+                                    int size2 = arrayList2.size();
+                                    while (i2 < size2) {
+                                        ((hqa) arrayList2.get(i2)).R();
+                                        i2++;
+                                    }
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
             }
-            layoutParams.topMargin = M;
-            layoutParams.leftMargin = (pl.M(2.0f) + a) * i4;
-            if (i4 == this.e - 1) {
-                if (pl.Q1()) {
-                    layoutParams.width = pl.M(490.0f) - ((pl.M(2.0f) + a) * (this.e - 1));
-                } else {
-                    layoutParams.width = pl.q.x - ((pl.M(2.0f) + a) * (this.e - 1));
+        } else if (eVar instanceof ProfileActivity) {
+            ProfileActivity profileActivity = (ProfileActivity) eVar;
+            if (profileActivity.h1) {
+                this.r = profileActivity.getUserConfig().e();
+                this.s = profileActivity.a();
+            } else {
+                long a2 = profileActivity.a();
+                this.r = a2;
+                this.s = profileActivity.g1;
+                TLRPC.ChatFull chatFull = profileActivity.v2;
+                if (chatFull != null) {
+                    c(chatFull);
                 }
-            } else {
-                layoutParams.width = a;
-            }
-            layoutParams.height = a;
-            layoutParams.gravity = 51;
-            viewArr[i4].setLayoutParams(layoutParams);
-        }
-        this.h = false;
-        if (!this.f) {
-            i3 = pl.M(2.0f);
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3 + a, 1073741824));
-    }
+                if (a2 != eVar.getUserConfig().e()) {
+                    eVar.getMessagesController().F1().f(a2, new mkc(this) {
+                        public final gqa b;
 
-    @Override
-    public final void requestLayout() {
-        if (this.h) {
+                        {
+                            this.b = this;
+                        }
+
+                        @Override
+                        public final void a(Object obj) {
+                            byte b = r2;
+                            int i2 = 0;
+                            gqa gqaVar = this.b;
+                            Boolean bool = (Boolean) obj;
+                            switch (b) {
+                                case 0:
+                                    ArrayList arrayList = gqaVar.y;
+                                    boolean booleanValue = bool.booleanValue();
+                                    gqaVar.f = booleanValue;
+                                    gqaVar.h = true;
+                                    if (booleanValue) {
+                                        int size = arrayList.size();
+                                        while (i2 < size) {
+                                            ((hqa) arrayList.get(i2)).R();
+                                            i2++;
+                                        }
+                                        return;
+                                    }
+                                    return;
+                                default:
+                                    ArrayList arrayList2 = gqaVar.y;
+                                    boolean booleanValue2 = bool.booleanValue();
+                                    gqaVar.f = booleanValue2;
+                                    gqaVar.h = true;
+                                    if (booleanValue2) {
+                                        int size2 = arrayList2.size();
+                                        while (i2 < size2) {
+                                            ((hqa) arrayList2.get(i2)).R();
+                                            i2++;
+                                        }
+                                        return;
+                                    }
+                                    return;
+                            }
+                        }
+                    });
+                }
+            }
+        } else if (eVar instanceof vq6) {
+            this.r = ((vq6) eVar).e;
+        } else if (eVar instanceof xl3) {
+            this.r = eVar.getUserConfig().e();
+        }
+        if (this.w == 0 && ai3.y(this.r) && (N0 = eVar.getMessagesController().N0(-this.r)) != null) {
+            long j = N0.migrated_from_chat_id;
+            if (j != 0) {
+                this.w = -j;
+            }
+        }
+        this.n = new dqa[9];
+        int i2 = 0;
+        while (true) {
+            dqa[] dqaVarArr = this.n;
+            if (i2 >= dqaVarArr.length) {
+                break;
+            }
+            dqaVarArr[i2] = new dqa();
+            dqa dqaVar = this.n[i2];
+            if (ai3.B(this.r)) {
+                i = Integer.MIN_VALUE;
+            } else {
+                i = Integer.MAX_VALUE;
+            }
+            dqaVar.j[0] = i;
+            this.n[i2].j[1] = Integer.MAX_VALUE;
+            i2++;
+        }
+        a();
+        e eVar2 = this.x;
+        if (eVar2 == null) {
+            this.F = null;
             return;
         }
-        super.requestLayout();
+        yt7 notificationCenter = eVar2.getNotificationCenter();
+        notificationCenter.getClass();
+        zfa zfaVar = new zfa(notificationCenter, this);
+        zfaVar.b(yt7.Z);
+        zfaVar.b(yt7.Y);
+        zfaVar.b(1);
+        zfaVar.b(yt7.J);
+        zfaVar.b(yt7.X);
+        zfaVar.b(yt7.v);
+        zfaVar.b(yt7.o0);
+        zfaVar.b(yt7.V);
+        zfaVar.b(yt7.a2);
+        zfaVar.b(yt7.C5);
+        zfaVar.b(yt7.j3);
+        this.F = zfaVar;
     }
 
-    public void setDelegate(dqa dqaVar) {
-        this.d = dqaVar;
-    }
-
-    public void setIsFirst(boolean z) {
-        this.f = z;
-    }
-
-    public void setItemsCount(int i) {
-        int i2;
-        cqa[] cqaVarArr = this.a;
-        for (int i3 = 0; i3 < cqaVarArr.length; i3++) {
-            cqaVarArr[i3].clearAnimation();
-            cqa cqaVar = cqaVarArr[i3];
-            if (i3 < i) {
-                i2 = 0;
-            } else {
-                i2 = 4;
+    public final void a() {
+        e eVar = this.x;
+        if (eVar != null) {
+            yw6 mediaDataController = eVar.getMediaDataController();
+            long j = this.s;
+            mediaDataController.g0(this.r, eVar.getClassGuid(), j);
+            if (this.w != 0) {
+                eVar.getMediaDataController().g0(this.w, eVar.getClassGuid(), this.s);
             }
-            cqaVar.setVisibility(i2);
-        }
-        this.e = i;
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.n.setColor(lvb.w0(null, lvb.Ci, false));
-            invalidate();
-        } catch (Exception e) {
-            ef4.g(e, true);
         }
     }
 
+    public final void b(e eVar) {
+        if (eVar == this.x) {
+            this.y.clear();
+            zfa zfaVar = this.F;
+            if (zfaVar != null) {
+                zfaVar.a();
+            }
+        }
+    }
+
+    public final void c(TLRPC.ChatFull chatFull) {
+        e eVar = this.x;
+        if (eVar != null && chatFull != null) {
+            long j = chatFull.migrated_from_chat_id;
+            if (j != 0 && this.w == 0) {
+                this.w = -j;
+                eVar.getMediaDataController().g0(this.w, eVar.getClassGuid(), this.s);
+            }
+        }
+    }
+
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void didReceivedNotification(int r27, int r28, java.lang.Object... r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gqa.didReceivedNotification(int, int, java.lang.Object[]):void");
     }
 }

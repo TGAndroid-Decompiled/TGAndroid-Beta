@@ -1,37 +1,29 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.widget.Toast;
+import java.util.List;
+import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
-public final class aj1 implements RequestDelegate {
-    public final byte a;
-    public final hj1 b;
+public final class aj1 implements ResultCallback {
+    public final int a;
+    public final bj1 b;
 
-    public aj1(hj1 hj1Var, byte b) {
-        this.a = b;
-        this.b = hj1Var;
+    public aj1(bj1 bj1Var, int i) {
+        this.b = bj1Var;
+        this.a = i;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        hj1 hj1Var = this.b;
-        switch (b) {
-            case 0:
-                pl.e3(new y31(hj1Var, tLObject, (byte) 26));
-                return;
-            case 1:
-                pl.e3(new y31(hj1Var, tL_error, (byte) 25));
-                return;
-            case 2:
-                if (tLObject instanceof TLRPC.TL_boolTrue) {
-                    pl.e3(new yi1(hj1Var, (byte) 3));
-                    return;
-                }
-                return;
-            default:
-                pl.e3(new sv0(hj1Var, tL_error, tLObject, (byte) 20));
-                return;
-        }
+    public final void onComplete(Object obj) {
+        yt7.f(this.a).d(new d41(this, (List) obj, (byte) 24));
+    }
+
+    @Override
+    public final void onError(TLRPC.TL_error tL_error) {
+        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
+    }
+
+    @Override
+    public final void onError(Throwable th) {
     }
 }

@@ -1,7 +1,4 @@
 package defpackage;
-public final class bvc {
-    public int a;
-    public int b;
-    public long c;
-    public float d;
+public interface bvc {
+    void c(cvc cvcVar);
 }

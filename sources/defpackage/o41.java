@@ -1,13 +1,54 @@
 package defpackage;
-public final class o41 implements fv4 {
-    public final byte a;
 
-    public o41(byte b) {
-        this.a = b;
+import android.os.Bundle;
+import android.os.IBinder;
+import java.util.Arrays;
+public final class o41 {
+    public static final int b = s61.a;
+    public final j41 a;
+
+    public o41(byte[] bArr) {
+        vs5 p = ys5.p();
+        int length = bArr.length;
+        int i = b;
+        int g = dkc.g(length, i);
+        for (int i2 = 0; i2 < g; i2++) {
+            Bundle bundle = new Bundle();
+            int i3 = i2 * i;
+            bundle.putByteArray("bytes", Arrays.copyOfRange(bArr, i3, Math.min(i3 + i, bArr.length)));
+            p.c(bundle);
+        }
+        this.a = new j41(p.f());
     }
 
-    @Override
-    public final java.lang.Object apply(java.lang.Object r36) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o41.apply(java.lang.Object):java.lang.Object");
+    public static byte[] a(Bundle bundle) {
+        IBinder binder = bundle.getBinder(p41.g);
+        if (binder != null) {
+            try {
+                ys5 a = j41.a(binder);
+                if (a.isEmpty()) {
+                    return dkc.b;
+                }
+                byte[] byteArray = ((Bundle) sye.b(a)).getByteArray("bytes");
+                if (byteArray != null) {
+                    int size = a.size() - 1;
+                    int i = b;
+                    int i2 = size * i;
+                    byte[] bArr = new byte[byteArray.length + i2];
+                    System.arraycopy(byteArray, 0, bArr, i2, byteArray.length);
+                    for (int i3 = 0; i3 < size; i3++) {
+                        byte[] byteArray2 = ((Bundle) a.get(i3)).getByteArray("bytes");
+                        if (byteArray2 != null && byteArray2.length == i) {
+                            System.arraycopy(byteArray2, 0, bArr, i3 * i, i);
+                        }
+                    }
+                    return bArr;
+                }
+            } catch (RuntimeException e) {
+                vnd.g("BundleableByteArray", "Failed to read byte array from bundle list retriever", e);
+                return null;
+            }
+        }
+        return null;
     }
 }

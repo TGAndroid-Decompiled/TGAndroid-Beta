@@ -1,157 +1,82 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.style.ClickableSpan;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.webkit.CookieManager;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-public final class fj8 extends ywa {
-    public final vtb V;
-    public ArrayList W;
-    public boolean a0;
-    public Layout b0;
-    public lm c0;
-    public boolean d0;
-    public gf6 e0;
-    public Layout f0;
-    private Path g0;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.PhotoViewer;
+public final class fj8 extends jk8 {
+    public final Rect N;
+    public final PhotoViewer O;
 
-    public fj8(Context context, dj8 dj8Var, vtb vtbVar, final yjc yjcVar, final akc akcVar) {
+    public fj8(PhotoViewer photoViewer, PhotoViewer photoViewer2, Context context, c8 c8Var) {
         super(context);
-        setClearLinkOnLongPress(false);
-        setDisablePaddingsOffsetY(false);
-        this.G = new xa6(this) {
-            public final fj8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void a(ClickableSpan clickableSpan) {
-                byte b = r3;
-                Object obj = yjcVar;
-                fj8 fj8Var = this.b;
-                switch (b) {
-                    case 0:
-                        ((yjc) obj).a(clickableSpan, fj8Var);
-                        return;
-                    default:
-                        ((akc) obj).a(clickableSpan, fj8Var, new s58(fj8Var, (byte) 26));
-                        return;
-                }
-            }
-        };
-        this.H = new xa6(this) {
-            public final fj8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void a(ClickableSpan clickableSpan) {
-                byte b = r3;
-                Object obj = akcVar;
-                fj8 fj8Var = this.b;
-                switch (b) {
-                    case 0:
-                        ((yjc) obj).a(clickableSpan, fj8Var);
-                        return;
-                    default:
-                        ((akc) obj).a(clickableSpan, fj8Var, new s58(fj8Var, (byte) 26));
-                        return;
-                }
-            }
-        };
-        this.V = vtbVar;
-        abf.a(this, 16.0f, 8.0f, 16.0f, 8.0f);
-        setLinkTextColor(-8796932);
-        setTextColor(-1);
-        setHighlightColor(872415231);
-        setGravity(j0f.y() | 16);
-        setTextSize(1, 16.0f);
-        setOnClickListener(new is7(dj8Var, (byte) 16));
+        this.O = photoViewer;
+        this.a = uic.t0;
+        this.w = new ArrayList();
+        this.M = new dk8(this, (byte) 2);
+        this.b = photoViewer2;
+        this.r = c8Var;
+        nx3 nx3Var = new nx3(this, context, context, (byte) 1);
+        this.f = nx3Var;
+        nx3Var.getSettings().setJavaScriptEnabled(true);
+        nx3Var.getSettings().setDomStorageEnabled(true);
+        nx3Var.getSettings().setMediaPlaybackRequiresUserGesture(false);
+        nx3Var.getSettings().setMixedContentMode(0);
+        CookieManager.getInstance().setAcceptThirdPartyCookies(nx3Var, true);
+        nx3Var.setWebViewClient(new kv(this, (byte) 2));
+        addView(nx3Var, n0f.e(-1, -1, 51));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.c = linearLayout;
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(17);
+        linearLayout.setVisibility(8);
+        addView(linearLayout, n0f.e(-2, -2, 17));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTextSize(1, 16.0f);
+        qwb.X(textView, svb.y6, null);
+        textView.setGravity(17);
+        linearLayout.addView(textView, n0f.r(-2, -2, 1));
+        TextView textView2 = new TextView(context);
+        this.e = textView2;
+        textView2.setTextSize(1, 16.0f);
+        int i = svb.n6;
+        qwb.X(textView2, i, null);
+        textView2.setPadding(ul.M(12.0f), ul.M(8.0f), ul.M(12.0f), ul.M(8.0f));
+        int i2 = jvb.a;
+        textView2.setBackground(jvb.d(0, jvb.b(svb.x0(null, i, false)), 12.0f));
+        textView2.setVisibility(8);
+        linearLayout.addView(textView2, n0f.t(-2, -2, 1, 0, 8, 0, 0));
+        vb vbVar = new vb((byte) 28, context, this);
+        this.h = vbVar;
+        vbVar.setBackgroundColor(-16777216);
+        vbVar.setVisibility(4);
+        addView(vbVar, n0f.c(-1.0f, -1));
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        this.n = radialProgressView;
+        radialProgressView.setVisibility(4);
+        addView(radialProgressView, n0f.e(-2, -2, 17));
+        this.N = new Rect();
     }
 
-    @Override
-    public final void dispatchDraw(android.graphics.Canvas r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fj8.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        pm.release(this, this.c0);
-        this.W = k89.g(null, this.W);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        vtb vtbVar = this.V;
-        if (vtbVar != null && vtbVar.w()) {
-            canvas.save();
-            canvas.translate(getPaddingLeft(), getPaddingTop());
-            if (getStaticTextLayout() != null && vtbVar.p0 == this) {
-                vtbVar.V(canvas);
-            }
-            canvas.restore();
+    public final void j(Canvas canvas, int i, int i2) {
+        Bitmap n = this.O.B4.n();
+        if (n != null) {
+            float min = Math.min(i / n.getWidth(), i2 / n.getHeight());
+            int width = (int) (n.getWidth() * min);
+            int height = (int) (n.getHeight() * min);
+            int i3 = (i2 - height) / 2;
+            int i4 = (i - width) / 2;
+            Rect rect = this.N;
+            rect.set(i4, i3, width + i4, height + i3);
+            canvas.drawBitmap(n, (Rect) null, rect, (Paint) null);
         }
-        super.onDraw(canvas);
-        if (this.b0 != getLayout()) {
-            boolean z = true;
-            int i = 0;
-            this.c0 = pm.update(0, this, this.c0, getLayout());
-            this.W = k89.g(getLayout(), this.W);
-            if (getLayout() == null || !(getLayout().getText() instanceof Spanned) || ((j89[]) ((Spanned) getLayout().getText()).getSpans(0, getLayout().getText().length(), j89.class)).length <= 0) {
-                z = false;
-            }
-            this.a0 = z;
-            if (z) {
-                i = 32;
-            }
-            abf.a(this, 16.0f, 8.0f, i + 16, 8.0f);
-            this.b0 = getLayout();
-        }
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        this.c0 = pm.update(0, this, this.c0, getLayout());
-        this.W = k89.g(getLayout(), this.W);
-    }
-
-    public void setLoading(boolean z) {
-        if (this.d0 == z) {
-            return;
-        }
-        this.d0 = z;
-        invalidate();
-    }
-
-    @Override
-    public void setPressed(boolean z) {
-        boolean z2;
-        if (z != isPressed()) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        super.setPressed(z);
-        if (z2) {
-            invalidate();
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.e0 && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
     }
 }

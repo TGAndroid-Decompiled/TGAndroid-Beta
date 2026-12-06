@@ -1,13 +1,8 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-public abstract class i5f {
-    public static SharedPreferences a(Context context) {
-        Context applicationContext = context.getApplicationContext();
-        if (applicationContext != null) {
-            context = applicationContext;
-        }
-        return context.getSharedPreferences("com.google.firebase.messaging", 0);
-    }
+import android.os.IInterface;
+public interface i5f extends IInterface {
+    void t(zie zieVar);
+
+    void zze();
 }

@@ -1,52 +1,29 @@
 package defpackage;
 
-import android.view.ViewPropertyAnimator;
-public final class l31 extends p21 {
-    public float a;
-    public k31 b;
-    public bf0 c;
-    public vn d;
-    public boolean e;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.widget.TextView;
+public class l31 extends u21 {
+    public final gf0 a;
+    public final TextView b;
+
+    public l31(Context context, nvb nvbVar) {
+        super(context, nvbVar);
+        gf0 gf0Var = new gf0(getContext());
+        this.a = gf0Var;
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        addView(gf0Var, n0f.i(30.0f, 30.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
+        textView.setGravity(8388611);
+        textView.setPadding(0, ul.M(8.0f), 0, ul.M(8.0f));
+        qwb.X(textView, svb.wj, nvbVar);
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(Typeface.SANS_SERIF);
+        addView(textView, n0f.i(-1.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
+    }
 
     @Override
     public CharSequence getAccessibilityText() {
-        return this.d.getText();
-    }
-
-    public void setProgress(float f) {
-        boolean z;
-        float f2;
-        boolean z2 = this.e;
-        float f3 = 1.0f;
-        int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
-        boolean z3 = false;
-        if (i < 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z2 != z) {
-            if (i < 0) {
-                z3 = true;
-            }
-            this.e = z3;
-            ViewPropertyAnimator animate = this.c.animate();
-            if (this.e) {
-                f2 = 0.78f;
-            } else {
-                f2 = 1.0f;
-            }
-            ViewPropertyAnimator scaleX = animate.scaleX(f2);
-            if (this.e) {
-                f3 = 0.78f;
-            }
-            scaleX.scaleY(f3).setDuration(320L).setInterpolator(j63.h).start();
-        }
-        this.a = f;
-        this.b.invalidate();
-    }
-
-    public void setTextColor(int i) {
-        this.d.setTextColor(i);
+        return this.b.getText();
     }
 }

@@ -1,52 +1,55 @@
 package defpackage;
 
+import android.graphics.RectF;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.ProfileActivity;
-public final class ww8 implements df2 {
-    public final TLRPC.Chat a;
-    public final gf2 b;
-    public final ProfileActivity c;
+public final class ww8 implements q7, c80 {
+    public final ProfileActivity a;
 
-    public ww8(ProfileActivity profileActivity, TLRPC.Chat chat, gf2 gf2Var) {
-        this.c = profileActivity;
-        this.a = chat;
-        this.b = gf2Var;
+    public ww8(ProfileActivity profileActivity) {
+        this.a = profileActivity;
     }
 
     @Override
-    public final void a(TLRPC.User user) {
-        int i;
-        ProfileActivity profileActivity = this.c;
+    public final void Q() {
+        RectF rectF = ProfileActivity.s7;
+        o1a.d(new hp8(this.a, (byte) 5));
+    }
+
+    @Override
+    public final void dismiss() {
+        this.a.T0.U(null, null);
+    }
+
+    @Override
+    public final void p(int i, int i2) {
+        int i3;
+        RectF rectF = ProfileActivity.s7;
+        ProfileActivity profileActivity = this.a;
+        long a = profileActivity.a();
+        profileActivity.getMessagesController().W4(i, a);
+        if (profileActivity.w2 == null && profileActivity.v2 == null) {
+            return;
+        }
         UndoView undoView = profileActivity.M;
-        long j = -profileActivity.f1;
-        if (profileActivity.F2.megagroup) {
-            i = 10;
+        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(a));
+        TLRPC.UserFull userFull = profileActivity.w2;
+        if (userFull != null) {
+            i3 = userFull.ttl_period;
         } else {
-            i = 9;
+            i3 = profileActivity.v2.ttl_period;
         }
-        undoView.m(j, user, i);
+        undoView.k(a, i2, X1, Integer.valueOf(i3), null, null);
     }
 
     @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.Chat chat;
-        ProfileActivity profileActivity = this.c;
-        profileActivity.removeSelfFromStack();
-        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1));
-        if (X1 != null && (chat = this.a) != null && profileActivity.e1 != 0) {
-            gf2 gf2Var = this.b;
-            if (gf2Var.R && gf2Var.getParentLayout() != null) {
-                for (e eVar : gf2Var.getParentLayout().getFragmentStack()) {
-                    if (eVar instanceof xg1) {
-                        xg1 xg1Var = (xg1) eVar;
-                        xg1Var.Z0();
-                        pl.e3(new bc8(xg1Var, X1, chat, (byte) 15));
-                        return;
-                    }
-                }
-            }
-        }
+    public final void x() {
+        this.a.presentFragment(new z70());
+        dismiss();
+    }
+
+    @Override
+    public final void n() {
     }
 }

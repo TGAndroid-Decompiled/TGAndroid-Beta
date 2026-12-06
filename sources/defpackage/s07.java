@@ -1,29 +1,39 @@
 package defpackage;
-
-import android.media.MediaRoute2Info;
-import java.util.Set;
 public abstract class s07 {
-    public static void a(MediaRoute2Info.Builder builder, mz6 mz6Var) {
-        if (mz6Var.a.getBoolean("isVisibilityPublic", true)) {
-            builder.setVisibilityPublic();
-        } else {
-            builder.setVisibilityRestricted(mz6Var.a());
-        }
+    public abstract void e(x07 x07Var);
+
+    public void h(z07 z07Var, x07 x07Var, int i) {
+        g(x07Var);
     }
 
-    public static Set<String> b(MediaRoute2Info mediaRoute2Info) {
-        return mediaRoute2Info.getDeduplicationIds();
+    public void j(z07 z07Var, x07 x07Var, int i) {
+        i();
     }
 
-    public static int c(MediaRoute2Info mediaRoute2Info) {
-        return mediaRoute2Info.getType();
+    public void a() {
     }
 
-    public static void d(MediaRoute2Info.Builder builder, Set<String> set) {
-        builder.setDeduplicationIds(set);
+    public void b() {
     }
 
-    public static void e(MediaRoute2Info.Builder builder, int i) {
-        builder.setType(i);
+    public void c() {
+    }
+
+    public void i() {
+    }
+
+    public void d(x07 x07Var) {
+    }
+
+    public void f(x07 x07Var) {
+    }
+
+    public void g(x07 x07Var) {
+    }
+
+    public void k(x07 x07Var) {
+    }
+
+    public void l(b17 b17Var) {
     }
 }

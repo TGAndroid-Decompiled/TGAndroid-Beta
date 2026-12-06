@@ -1,16 +1,25 @@
 package defpackage;
-public final class tjc {
-    public final byte a;
 
-    public tjc(byte b) {
-        this.a = b;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class tjc extends wt4 {
+    public final n7 L;
+    public final ujc M;
+
+    public tjc(ujc ujcVar, Context context, nvb nvbVar) {
+        super(context, nvbVar);
+        this.M = ujcVar;
+        n7 n7Var = this.r;
+        this.L = n7Var;
+        n7Var.setImeOptions(268435459);
+        n7Var.setHint(fg6.M0(2131742933, null));
+        n7Var.addTextChangedListener(new fm6(this, (byte) 22));
+        n7Var.setOnEditorActionListener(new t6(this, (byte) 27));
     }
 
-    public final java.lang.String a(int r10, int r11, byte[] r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tjc.a(int, int, byte[]):java.lang.String");
-    }
-
-    public final int b(java.lang.String r25, byte[] r26, int r27, int r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tjc.b(java.lang.String, byte[], int, int):int");
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        this.M.z0(motionEvent, this.L);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 }

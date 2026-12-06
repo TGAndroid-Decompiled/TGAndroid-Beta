@@ -1,52 +1,85 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import android.graphics.drawable.BitmapDrawable;
+import android.net.Uri;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class ve8 extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public xe8 c;
-    public AnimatorSet d;
-    public k97 e;
+import org.telegram.ui.ActionBar.e;
+public final class ve8 extends e {
+    public Bitmap a;
+    public BitmapDrawable b;
+    public is5 c;
+    public ue8 d;
+    public boolean e;
+    public boolean f;
 
-    public final void a(String str, int i, float f) {
-        TextView textView = this.a;
-        TextView textView2 = this.b;
-        AnimatorSet animatorSet = this.d;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            this.d = null;
-        }
-        pl.r(this.e);
-        textView2.setTag(null);
-        textView.setText(str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase());
-        if (f > 0.0f) {
-            textView2.setText("+" + ((int) f));
-        } else {
-            textView2.setText(String.valueOf((int) f));
-        }
-        textView2.setAlpha(0.0f);
-        textView.setAlpha(1.0f);
-        xe8 xe8Var = this.c;
-        xe8Var.h = i;
-        xe8Var.n = (byte) 100;
-        xe8Var.a((int) f, false);
+    @Override
+    public final View createView(Context context) {
+        this.actionBar.setBackgroundColor(-13421773);
+        this.actionBar.K(-12763843, false);
+        this.actionBar.setTitleColor(-1);
+        this.actionBar.L(-1, false);
+        this.actionBar.setBackButtonImage(2131231246);
+        this.actionBar.setAllowOverlayTitle(true);
+        this.actionBar.setTitle(fg6.M0(2131751656, null));
+        this.actionBar.setActionBarMenuOnItemClick(new mw5(this, (byte) 19));
+        this.actionBar.x().h(1, 2131231248, ul.M(56.0f), fg6.M0(2131751312, null));
+        ue8 ue8Var = new ue8(this, context);
+        this.d = ue8Var;
+        this.fragmentView = ue8Var;
+        ue8Var.H = getArguments().getBoolean("freeform", false);
+        this.fragmentView.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
+        return this.fragmentView;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(40.0f), 1073741824));
-    }
-
-    public void setSeekBarDelegate(we8 we8Var) {
-        this.c.setDelegate(new ue8(this, we8Var, (byte) 0));
+    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
+        return false;
     }
 
     @Override
-    public void setTag(Object obj) {
-        super.setTag(obj);
-        this.c.setTag(obj);
+    public final boolean onFragmentCreate() {
+        int max;
+        if (this.a == null) {
+            String string = getArguments().getString("photoPath");
+            Uri uri = (Uri) getArguments().getParcelable("photoUri");
+            if (string == null) {
+                if (uri == null) {
+                    return false;
+                }
+            } else if (!iq1.u(string)) {
+                return false;
+            }
+            if (ul.Q1()) {
+                max = ul.M(520.0f);
+            } else {
+                Point point = ul.q;
+                max = Math.max(point.x, point.y);
+            }
+            float f = max;
+            Bitmap H = rr5.H(string, uri, f, f, true);
+            this.a = H;
+            if (H == null) {
+                return false;
+            }
+        }
+        this.b = new BitmapDrawable(this.a);
+        super.onFragmentCreate();
+        return true;
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        Bitmap bitmap = this.a;
+        if (bitmap != null && !this.e) {
+            bitmap.recycle();
+            this.a = null;
+        }
+        this.b = null;
     }
 }

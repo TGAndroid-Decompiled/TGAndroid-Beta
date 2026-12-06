@@ -1,68 +1,112 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.SerializedData;
-public final class sla {
-    public b49 a;
-    public long b;
-    public boolean c;
-    public boolean d;
-    public long e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class sla extends Drawable {
+    public final Paint a;
+    public final d99 b;
+    public final Drawable c;
+    public final nvb d;
+    public int e;
+    public int f;
+    public int g;
 
-    public sla(b49 b49Var) {
-        this.a = b49Var;
+    public sla(Context context, View view, boolean z, int i, nvb nvbVar) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.g = 255;
+        this.d = nvbVar;
+        this.e = svb.w0(svb.Wk, nvbVar);
+        this.f = svb.w0(svb.Xk, nvbVar);
+        paint.setShader(new LinearGradient(0.0f, 0.0f, ul.M(56.0f), ul.M(56.0f), new int[]{this.e, this.f}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+        if (z) {
+            d99 d99Var = new d99(2131624235, ul.M(42.0f), ul.M(42.0f), true, null);
+            this.b = d99Var;
+            d99Var.N(view);
+            ul.f3(new gm1(d99Var, (byte) 8), 450L);
+            this.c = null;
+            return;
+        }
+        this.b = null;
+        Drawable e = f10.e(context, i);
+        this.c = e;
+        e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
     }
 
-    public static sla a(int i, SerializedData serializedData) {
-        long j;
-        long j2;
-        va6 a = b49.a();
-        boolean z = false;
-        String readString = serializedData.readString(false);
-        String str = "";
-        if (readString == null) {
-            readString = "";
-        }
-        a.c = readString;
-        a.b = serializedData.readInt32(false);
-        String readString2 = serializedData.readString(false);
-        if (readString2 == null) {
-            readString2 = "";
-        }
-        a.d = readString2;
-        String readString3 = serializedData.readString(false);
-        if (readString3 == null) {
-            readString3 = "";
-        }
-        a.e = readString3;
-        String readString4 = serializedData.readString(false);
-        if (readString4 != null) {
-            str = readString4;
-        }
-        a.f = str;
-        int i2 = 2;
-        if (i >= 2) {
-            j = serializedData.readInt64(false);
-            j2 = serializedData.readInt64(false);
-        } else {
-            j = 0;
-            j2 = 0;
-        }
-        if (i >= 3) {
-            a.o(b49.f(serializedData.readInt32(false)));
-        } else {
-            if (TextUtils.isEmpty(readString4)) {
-                i2 = 1;
+    @Override
+    public final void draw(Canvas canvas) {
+        float f;
+        Paint paint = this.a;
+        nvb nvbVar = this.d;
+        try {
+            int w0 = svb.w0(svb.Wk, nvbVar);
+            int w02 = svb.w0(svb.Xk, nvbVar);
+            if (w0 != this.e || w02 != this.f) {
+                this.e = w0;
+                this.f = w02;
+                paint.setShader(new LinearGradient(0.0f, 0.0f, ul.M(56.0f), ul.M(56.0f), new int[]{w0, w02}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
             }
-            a.o(i2);
+        } catch (Exception e) {
+            if4.g(e, true);
         }
-        sla slaVar = new sla(a.c());
-        slaVar.e = j2;
-        slaVar.b = j;
-        if (j > 0) {
-            z = true;
+        canvas.save();
+        canvas.translate(getBounds().left, getBounds().top);
+        RectF rectF = ul.P;
+        rectF.set(0.0f, 0.0f, getBounds().width(), getBounds().height());
+        paint.setAlpha(this.g);
+        float min = (this.g / 255.0f) * (Math.min(getBounds().width(), getBounds().height()) / 2.0f);
+        canvas.drawRoundRect(rectF, min, min, paint);
+        canvas.restore();
+        Drawable drawable = this.b;
+        if (drawable != null) {
+            f = 20.0f;
+        } else {
+            f = 15.0f;
         }
-        slaVar.d = z;
-        return slaVar;
+        int M = ul.M(f);
+        Rect rect = ul.Q;
+        rect.set(getBounds().centerX() - M, getBounds().centerY() - M, getBounds().centerX() + M, getBounds().centerY() + M);
+        if (drawable == null) {
+            drawable = this.c;
+        }
+        if (drawable != null) {
+            drawable.setBounds(rect);
+            drawable.setAlpha(this.g);
+            drawable.draw(canvas);
+        }
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return ul.M(56.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return ul.M(56.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.g = i;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

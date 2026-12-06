@@ -1,42 +1,26 @@
 package defpackage;
+public final class jec {
+    public final String a;
+    public final float b;
+    public final float c;
+    public final int d;
+    public final int e;
+    public final float f;
+    public final float g;
+    public final int h;
+    public final float i;
+    public final int j;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class jec implements Runnable {
-    public final byte a;
-    public final TwoStepVerificationActivity b;
-
-    public jec(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = twoStepVerificationActivity;
-    }
-
-    @Override
-    public final void run() {
-        EditTextBoldCursor editTextBoldCursor;
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
-        switch (b) {
-            case 0:
-                if (!twoStepVerificationActivity.isFinishing() && !twoStepVerificationActivity.I && (editTextBoldCursor = twoStepVerificationActivity.s) != null) {
-                    editTextBoldCursor.requestFocus();
-                    pl.G3(twoStepVerificationActivity.s);
-                    return;
-                }
-                return;
-            case 1:
-                jec jecVar = twoStepVerificationActivity.W;
-                pl.r(jecVar);
-                pl.f3(jecVar, 1500L);
-                twoStepVerificationActivity.V = true;
-                return;
-            case 2:
-                twoStepVerificationActivity.V = false;
-                twoStepVerificationActivity.w.a(0.0f);
-                return;
-            default:
-                twoStepVerificationActivity.D0();
-                return;
-        }
+    public jec(String str, float f, float f2, int i, int i2, float f3, float f4, int i3, float f5, int i4) {
+        this.a = str;
+        this.b = f;
+        this.c = f2;
+        this.d = i;
+        this.e = i2;
+        this.f = f3;
+        this.g = f4;
+        this.h = i3;
+        this.i = f5;
+        this.j = i4;
     }
 }

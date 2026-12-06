@@ -1,4 +1,6 @@
 package defpackage;
-public interface m76 extends o76 {
-    void b(p76 p76Var, f76 f76Var);
+public abstract class m76 {
+    public abstract void a(t76 t76Var);
+
+    public abstract void b(t76 t76Var);
 }

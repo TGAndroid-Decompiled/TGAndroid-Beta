@@ -1,22 +1,38 @@
 package defpackage;
-public interface fa4 extends y83 {
-    void b(int i, int i2, byte[] bArr);
 
-    boolean c(byte[] bArr, int i, int i2, boolean z);
+import android.content.Context;
+import android.view.View;
+public final class fa4 extends kua {
+    public final byte T;
 
-    boolean d(byte[] bArr, int i, int i2, boolean z);
+    public fa4(Context context, fp5 fp5Var, byte b) {
+        super(context, fp5Var);
+        this.T = b;
+    }
 
-    long e();
+    @Override
+    public final boolean H() {
+        switch (this.T) {
+            case 0:
+            case 1:
+                return false;
+            default:
+                return super.H();
+        }
+    }
 
-    void g(int i);
-
-    long getLength();
-
-    long getPosition();
-
-    void i();
-
-    void n(int i);
-
-    void readFully(byte[] bArr, int i, int i2);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.T) {
+            case 2:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
+                return;
+            case 3:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
 }

@@ -1,17 +1,15 @@
 package defpackage;
-public final class h3e implements gx7 {
-    public static final h3e a = new Object();
+public abstract class h3e {
+    public static final b3e a;
+    public static final b3e b;
 
     static {
-        wub.z(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, new akd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
+        b3e b3eVar = null;
+        try {
+            b3eVar = (b3e) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        a = b3eVar;
+        b = new Object();
     }
 }

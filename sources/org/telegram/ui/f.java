@@ -14,7 +14,7 @@ public final class f extends AnimatorListenerAdapter {
     public final void onAnimationEnd(Animator animator) {
         o oVar = this.a;
         ArticleViewer$WindowView articleViewer$WindowView = oVar.g0;
-        fx fxVar = oVar.L;
+        kx kxVar = oVar.L;
         if (articleViewer$WindowView.e) {
             oVar.v0[0].setBackgroundDrawable(null);
             m[] mVarArr = oVar.v0;
@@ -24,26 +24,26 @@ public final class f extends AnimatorListenerAdapter {
             oVar.i0.i();
             oVar.b1.a(oVar.v0[0].getBackgroundColor(), true);
             oVar.c1.a(oVar.v0[1].getBackgroundColor(), true);
-            if (fxVar != null) {
-                fxVar.z();
+            if (kxVar != null) {
+                kxVar.z();
             }
-            Object m = tg4.m(1, oVar.e0);
+            Object l = xg4.l(1, oVar.e0);
             oVar.Q0.Q(oVar.v0[0].b);
-            mtb mtbVar = oVar.Q0;
-            mtbVar.z0 = oVar.v0[0].d;
-            mtbVar.e(true);
+            ttb ttbVar = oVar.Q0;
+            ttbVar.z0 = oVar.v0[0].d;
+            ttbVar.e(true);
             oVar.g0(false);
             oVar.d0();
             oVar.v0[1].a();
             oVar.v0[1].setVisibility(8);
-            if (m instanceof mw) {
-                ((mw) m).a();
+            if (l instanceof rw) {
+                ((rw) l).a();
             }
-            if (m instanceof TLRPC.WebPage) {
-                y5d.o((TLRPC.WebPage) m);
+            if (l instanceof TLRPC.WebPage) {
+                f6d.o((TLRPC.WebPage) l);
             }
-        } else if (fxVar != null) {
-            fxVar.release();
+        } else if (kxVar != null) {
+            kxVar.release();
             oVar.p();
         } else {
             oVar.S();

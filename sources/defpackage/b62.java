@@ -1,50 +1,26 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-public final class b62 implements TextureView.SurfaceTextureListener {
-    public final TextureView.SurfaceTextureListener a;
-    public final c62 b;
+import android.location.Location;
+public final class b62 implements pv2 {
+    public final byte a;
+    public final h62 b;
 
-    public b62(c62 c62Var, TextureView.SurfaceTextureListener surfaceTextureListener) {
-        this.b = c62Var;
-        this.a = surfaceTextureListener;
+    public b62(h62 h62Var, byte b) {
+        this.a = b;
+        this.b = h62Var;
     }
 
     @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
-        }
-    }
-
-    @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null && !surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
-        }
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
-        }
-        c62 c62Var = this.b;
-        if (c62Var.S && n25.f().a) {
-            c62Var.d.e.g();
+    public final void accept(Object obj) {
+        byte b = this.a;
+        h62 h62Var = this.b;
+        switch (b) {
+            case 0:
+                h62Var.h0((w45) obj);
+                return;
+            default:
+                h62Var.o0((Location) obj);
+                return;
         }
     }
 }

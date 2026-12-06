@@ -1,63 +1,45 @@
 package defpackage;
+public final class eta implements lb6, o7 {
+    public final gta a;
 
-import java.util.ArrayList;
-public abstract class eta extends de9 {
-    public boolean m;
-    public boolean n;
-
-    public eta() {
-        this.a = null;
-        this.b = new ArrayList();
-        this.c = (short) 120;
-        this.d = (short) 120;
-        this.e = (short) 250;
-        this.f = (short) 250;
-        this.g = (short) 250;
-        this.l = (short) 0;
-        this.m = true;
+    public eta(gta gtaVar) {
+        this.a = gtaVar;
     }
 
     @Override
-    public boolean a(ue9 ue9Var, e79 e79Var, e79 e79Var2) {
-        int i;
-        int i2;
-        if (e79Var != null && ((i = e79Var.b) != (i2 = e79Var2.b) || e79Var.c != e79Var2.c || this.n)) {
-            return r(ue9Var, e79Var, i, e79Var.c, i2, e79Var2.c);
+    public final void g(int i) {
+        d6 d6Var = this.a.a.k0;
+        if (d6Var != null) {
+            d6Var.b(i);
         }
-        p(ue9Var);
-        return true;
     }
 
-    public abstract void p(ue9 ue9Var);
-
-    public abstract boolean q(ue9 ue9Var, ue9 ue9Var2, e79 e79Var, int i, int i2, int i3, int i4);
-
-    public abstract boolean r(ue9 ue9Var, e79 e79Var, int i, int i2, int i3, int i4);
-
-    public abstract void s(ue9 ue9Var, e79 e79Var);
-
-    public boolean t(ue9 ue9Var) {
-        if (this.m && !ue9Var.h()) {
-            return false;
-        }
-        return true;
+    @Override
+    public final void q0() {
+        gta gtaVar = this.a;
+        gtaVar.d();
+        gtaVar.a.invalidate();
     }
 
-    public final void u(ue9 ue9Var) {
-        w(ue9Var);
-        d(ue9Var);
+    @Override
+    public final boolean u() {
+        return false;
     }
 
-    public final void v(ue9 ue9Var) {
-        x(ue9Var);
-        d(ue9Var);
+    @Override
+    public final boolean v(float f) {
+        return false;
     }
 
-    public abstract void y();
-
-    public void w(ue9 ue9Var) {
+    @Override
+    public final void a() {
     }
 
-    public void x(ue9 ue9Var) {
+    @Override
+    public final void s(boolean z) {
+    }
+
+    @Override
+    public final void z() {
     }
 }

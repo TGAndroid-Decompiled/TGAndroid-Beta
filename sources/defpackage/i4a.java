@@ -1,33 +1,25 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class i4a implements Runnable {
+import androidx.recyclerview.widget.RecyclerView;
+public final class i4a extends ue9 {
     public final byte a;
-    public final p4a b;
-    public final TLRPC.EncryptedChat c;
+    public final el3 b;
 
-    public i4a(p4a p4aVar, TLRPC.EncryptedChat encryptedChat, byte b) {
+    public i4a(el3 el3Var, byte b) {
         this.a = b;
-        this.b = p4aVar;
-        this.c = encryptedChat;
+        this.b = el3Var;
     }
 
     @Override
-    public final void run() {
+    public final void b(RecyclerView recyclerView, int i, int i2) {
         byte b = this.a;
-        TLRPC.EncryptedChat encryptedChat = this.c;
-        p4a p4aVar = this.b;
+        el3 el3Var = this.b;
         switch (b) {
             case 0:
-                p4aVar.getNotificationCenter().k(38, encryptedChat);
-                p4aVar.w(encryptedChat, null);
-                return;
-            case 1:
-                p4aVar.getNotificationCenter().k(38, encryptedChat);
-                p4aVar.w(encryptedChat, null);
+                el3Var.T();
                 return;
             default:
-                p4aVar.getNotificationCenter().k(38, encryptedChat);
+                el3Var.T();
                 return;
         }
     }

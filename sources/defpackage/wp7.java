@@ -1,15 +1,12 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
-import java.util.concurrent.Executor;
-public final class wp7 {
-    public final WeakReference a;
-    public final Executor b;
-    public final vx2 c;
+import android.view.View;
+public interface wp7 {
+    void addOnLayoutChangeListener(View.OnLayoutChangeListener onLayoutChangeListener);
 
-    public wp7(vx2 vx2Var, jc3 jc3Var, Executor executor) {
-        this.c = vx2Var;
-        this.a = new WeakReference(jc3Var);
-        this.b = executor;
-    }
+    int getMeasuredHeight();
+
+    int getTop();
+
+    void removeOnLayoutChangeListener(View.OnLayoutChangeListener onLayoutChangeListener);
 }

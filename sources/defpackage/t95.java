@@ -1,3 +1,6 @@
 package defpackage;
-public abstract class t95 {
+public interface t95 {
+    void a();
+
+    void b();
 }

@@ -1,20 +1,48 @@
 package defpackage;
+public final class xhf extends xrf {
+    private static final xhf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class xhf extends c4 {
-    public static final Parcelable.Creator<xhf> CREATOR = new zcf((byte) 13);
-    public final PendingIntent a;
+    static {
+        ?? xrfVar = new xrf();
+        zzb = xrfVar;
+        xrf.e(xhf.class, xrfVar);
+    }
 
-    public xhf(PendingIntent pendingIntent) {
-        this.a = pendingIntent;
+    public static vhf l() {
+        return (vhf) zzb.j();
+    }
+
+    public static void m(xhf xhfVar, int i) {
+        xhfVar.zzd |= 2;
+        xhfVar.zzf = i;
+    }
+
+    public static void n(xhf xhfVar, int i) {
+        xhfVar.zze = i - 1;
+        xhfVar.zzd |= 1;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.k(parcel, 1, this.a, i);
-        q6f.s(parcel, r);
+    public final Object h(int i, xrf xrfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new wrf(zzb);
+                }
+                return new xrf();
+            }
+            return new utf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", rif.y, "zzf"});
+        }
+        return (byte) 1;
     }
 }

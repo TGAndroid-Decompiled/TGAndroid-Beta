@@ -1,9 +1,8 @@
 package defpackage;
-
-import android.view.ViewTreeObserver;
-public final class x05 implements ViewTreeObserver.OnPreDrawListener {
-    @Override
-    public final boolean onPreDraw() {
-        return false;
-    }
+public final class x05 {
+    public String a;
+    public boolean b;
+    public boolean c;
+    public int d;
+    public mkc e;
 }

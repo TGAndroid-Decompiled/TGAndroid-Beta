@@ -1,485 +1,350 @@
 package defpackage;
 
-import android.content.ComponentName;
 import android.content.Context;
-import android.os.Build;
-import android.os.Message;
-import android.util.Log;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
 import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-import java.util.concurrent.Executor;
-public final class t35 {
-    public static final int F = 0;
-    public oz6 A;
-    public int B;
-    public oo3 C;
-    public z17 D;
-    public final ap3 E;
-    public final wg3 c;
-    public r07 d;
-    public i07 e;
-    public wod f;
-    public p07 g;
-    public final Context h;
-    public final lw4 n;
-    public final yi4 o;
-    public final boolean p;
-    public final boolean q;
-    public ty6 r;
-    public final xl8 s;
-    public final pg2 t;
-    public v07 u;
-    public r07 v;
-    public r07 w;
-    public r07 x;
-    public h07 y;
-    public oz6 z;
-    public final q35 a = new q35(this);
-    public final HashMap b = new HashMap();
-    public final ArrayList i = new ArrayList();
-    public final ArrayList j = new ArrayList();
-    public final HashMap k = new HashMap();
-    public final ArrayList l = new ArrayList();
-    public final ArrayList m = new ArrayList();
+import org.telegram.tgnet.TLRPC;
+public final class t35 extends FrameLayout implements xn6, wa4, kvb {
+    public static final RectF c0 = new RectF();
+    public s35 E;
+    public TLRPC.TL_attachMenuBot F;
+    public final TextPaint G;
+    public boolean H;
+    public float I;
+    public boolean J;
+    public float K;
+    public boolean L;
+    public Drawable M;
+    public boolean N;
+    public boolean O;
+    public int P;
+    public long Q;
+    public boolean R;
+    public boolean S;
+    public boolean T;
+    public boolean U;
+    public int V;
+    public float W;
+    public final TextView a;
+    public TextPaint a0;
+    public final g99 b;
+    public uc0 b0;
+    public gf0 c;
+    public nvb d;
+    public final Paint e;
+    public final zn f;
+    public final in0 h;
+    public final in0 n;
+    public final in0 r;
+    public int s;
+    public int w;
+    public int x;
+    public boolean y;
 
-    static {
-        Log.isLoggable("GlobalMediaRouter", 3);
+    public t35(Context context) {
+        super(context);
+        this.e = new Paint(1);
+        this.h = new in0(0, this, no.a, 320L, false);
+        n63 n63Var = n63.h;
+        this.n = new in0(1, this, n63Var, 380L, false);
+        this.r = new in0(2, this, n63Var, 380L, false);
+        this.W = 1.0f;
+        ?? imageView = new ImageView(context);
+        this.b = imageView;
+        addView((View) imageView, n0f.d(44, 44.0f, 49, 0.0f, -6.0f, 0.0f, 0.0f));
+        imageView.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_IN));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextSize(1, 12.0f);
+        textView.setSingleLine();
+        textView.setLines(1);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setTypeface(ul.o());
+        textView.setGravity(17);
+        this.G = new TextPaint(textView.getPaint());
+        addView(textView, n0f.d(-1, -2.0f, 49, 0.0f, 28.33f, 0.0f, 0.0f));
+        zn znVar = new zn(false, false, false);
+        this.f = znVar;
+        znVar.x(ul.o());
+        znVar.setCallback(this);
+        znVar.b = 17;
+        znVar.u(-1);
+        znVar.w(ul.M(10.0f));
     }
 
-    public t35(android.content.Context r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t35.<init>(android.content.Context):void");
+    public static t35 c(Context context, nvb nvbVar, s35 s35Var, int i) {
+        t35 t35Var = new t35(context);
+        t35Var.d = nvbVar;
+        t35Var.E = s35Var;
+        t35Var.a.setText(fg6.M0(i, null));
+        t35Var.b(false);
+        t35Var.b.setLayoutParams(n0f.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        t35Var.x = svb.w0(svb.Rl, nvbVar);
+        t35Var.s = svb.w0(svb.Pl, nvbVar);
+        t35Var.w = svb.w0(svb.Ql, nvbVar);
+        t35Var.a();
+        return t35Var;
     }
 
-    public final void a(j07 j07Var, boolean z) {
-        if (d(j07Var) == null) {
-            q07 q07Var = new q07(j07Var, z);
-            this.l.add(q07Var);
-            this.a.b(513, q07Var);
-            m(q07Var, (hr4) j07Var.n);
-            t07.b();
-            j07Var.f = this.o;
-            j07Var.h(this.z);
+    public final void a() {
+        int i = this.x;
+        int i2 = this.s;
+        in0 in0Var = this.h;
+        int f = qo2.f(in0Var.e, i, i2);
+        int f2 = qo2.f(in0Var.e, this.x, this.w);
+        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(f, PorterDuff.Mode.SRC_IN);
+        gf0 gf0Var = this.c;
+        if (gf0Var != null && this.N) {
+            gf0Var.setColorFilter(porterDuffColorFilter);
+            this.c.invalidate();
         }
+        this.b.setColorFilter(porterDuffColorFilter);
+        this.a.setTextColor(f2);
     }
 
-    public final String b(q07 q07Var, String str) {
-        String q;
-        String flattenToShortString = ((ComponentName) q07Var.d.b).flattenToShortString();
-        boolean z = q07Var.c;
-        if (z) {
-            q = str;
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(svb.Rl));
+        hashSet.add(Integer.valueOf(svb.Pl));
+        hashSet.add(Integer.valueOf(svb.Ql));
+    }
+
+    public final void b(boolean r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t35.b(boolean):void");
+    }
+
+    public final float d() {
+        float measureText = this.G.measureText(this.a.getText().toString());
+        return Math.min(ul.M(84.0f), (int) ((ul.T1(ul.O(16.0f), ul.M(8.0f), t1f.a((measureText - ul.M(40.0f)) / ul.M(16.0f), 0.0f, 1.0f)) * 2.0f) + measureText));
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float width;
+        float f;
+        boolean z;
+        if (this.H) {
+            width = this.I;
         } else {
-            q = tg4.q(flattenToShortString, ":", str);
+            width = getWidth();
         }
-        HashMap hashMap = this.k;
-        if (!z) {
-            ArrayList arrayList = this.j;
-            int size = arrayList.size();
-            int i = 0;
-            while (true) {
-                if (i < size) {
-                    if (((r07) arrayList.get(i)).c.equals(q)) {
-                        break;
-                    }
-                    i++;
-                } else {
-                    i = -1;
-                    break;
+        float f2 = width;
+        if (this.J) {
+            f = this.K;
+        } else {
+            f = this.h.e;
+        }
+        int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
+        RectF rectF = c0;
+        float f3 = 1.0f;
+        Paint paint = this.e;
+        if (i > 0 && !this.L) {
+            paint.setColor(svb.r1(no.a.getInterpolation(f) * 0.09f, this.s));
+            rectF.set(0.0f, 0.0f, f2, getHeight());
+            float min = Math.min(rectF.width(), rectF.height()) / 2.0f;
+            float a = t1f.a(this.W, 0.0f, 1.0f) * ul.T1(0.6f, 1.0f, f);
+            canvas.save();
+            canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+            canvas.drawRoundRect(rectF, min, min, paint);
+            canvas.restore();
+        }
+        if (!this.y) {
+            f3 = this.n.e;
+        }
+        float f4 = f3 * this.W;
+        int i2 = (f4 > 0.0f ? 1 : (f4 == 0.0f ? 0 : -1));
+        if (i2 > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            canvas.saveLayer(0.0f, 0.0f, f2, getHeight(), null);
+        }
+        super.dispatchDraw(canvas);
+        if (i2 > 0) {
+            canvas.save();
+            float O = ul.O(1.33f);
+            float O2 = ul.O(11.0f) + (f2 / 2.0f);
+            float O3 = ul.O(10.0f);
+            float O4 = ul.O(16.0f);
+            zn znVar = this.f;
+            float max = Math.max(O4, znVar.c() + ul.M(8.0f));
+            float O5 = ul.O(9.333f);
+            float O6 = ul.O(8.0f);
+            float f5 = max / 2.0f;
+            float f6 = O4 / 2.0f;
+            rectF.set((O2 - f5) - O, (O3 - f6) - O, f5 + O2 + O, f6 + O3 + O);
+            canvas.scale(f4, f4, O2, O3);
+            canvas.drawRoundRect(rectF, O5, O5, svb.Em);
+            rectF.inset(O, O);
+            if (this.y) {
+                if (this.M == null) {
+                    this.M = getContext().getResources().getDrawable(2131232779).mutate();
                 }
+                xr8.d().f(0.0f, 0.0f, ul.M(96.0f), ul.M(16.0f));
+                canvas.drawRoundRect(rectF, O6, O6, xr8.d().e());
+                int O7 = (int) (O2 - ul.O(7.0f));
+                int O8 = (int) (O3 - ul.O(7.0f));
+                this.M.setBounds(O7, O8, ul.M(14.0f) + O7, ul.M(14.0f) + O8);
+                this.M.draw(canvas);
+            } else {
+                paint.setColor(qo2.f(this.r.e, svb.x0(null, svb.Wl, false), svb.x0(null, svb.r7, false)));
+                canvas.drawRoundRect(rectF, O6, O6, paint);
+                znVar.p(rectF);
+                znVar.draw(canvas);
             }
-            if (i >= 0) {
-                Log.w("GlobalMediaRouter", a10.j("Either ", str, " isn't unique in ", flattenToShortString, " or we're trying to assign a unique ID for an already added route"));
-                int i2 = 2;
-                while (true) {
-                    Locale locale = Locale.US;
-                    String str2 = q + "_" + i2;
-                    int size2 = arrayList.size();
-                    int i3 = 0;
-                    while (true) {
-                        if (i3 < size2) {
-                            if (((r07) arrayList.get(i3)).c.equals(str2)) {
-                                break;
-                            }
-                            i3++;
-                        } else {
-                            i3 = -1;
-                            break;
-                        }
-                    }
-                    if (i3 < 0) {
-                        hashMap.put(new z38(flattenToShortString, str), str2);
-                        return str2;
-                    }
-                    i2++;
-                }
-            }
+            canvas.restore();
         }
-        hashMap.put(new z38(flattenToShortString, str), q);
-        return q;
+        if (z) {
+            canvas.restore();
+        }
     }
 
-    public final r07 c() {
-        ArrayList arrayList = this.j;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            r07 r07Var = (r07) obj;
-            if (r07Var != this.v && r07Var.c() == this.s && r07Var.m("android.media.intent.category.LIVE_AUDIO") && !r07Var.m("android.media.intent.category.LIVE_VIDEO") && r07Var.f()) {
-                return r07Var;
-            }
-        }
-        return this.v;
+    public final void e(String str, boolean z, boolean z2) {
+        this.f.t(str, z2, true);
+        this.n.a(!TextUtils.isEmpty(str), z2);
+        this.r.a(z, z2);
     }
 
-    public final q07 d(j07 j07Var) {
-        ArrayList arrayList = this.l;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            q07 q07Var = (q07) obj;
-            if (q07Var.a == j07Var) {
-                return q07Var;
-            }
+    public final void f(boolean z, boolean z2) {
+        Typeface o;
+        this.h.a(z, z2);
+        b(z2);
+        if (z) {
+            o = ul.p1("fonts/rextrabold.ttf");
+        } else {
+            o = ul.o();
         }
-        return null;
-    }
-
-    public final r07 e() {
-        r07 r07Var = this.d;
-        if (r07Var != null) {
-            return r07Var;
-        }
-        xob.c("There is no currently selected route.  The media router has not yet been fully initialized.");
-        return null;
-    }
-
-    public final boolean f() {
-        if (this.q) {
-            v07 v07Var = this.u;
-            if (v07Var == null || v07Var.b) {
-                return true;
-            }
-            return false;
-        }
-        return false;
+        this.a.setTypeface(o);
     }
 
     public final void g() {
-        if (this.d.e()) {
-            List<r07> unmodifiableList = DesugarCollections.unmodifiableList(this.d.v);
-            HashSet hashSet = new HashSet();
-            for (r07 r07Var : unmodifiableList) {
-                hashSet.add(r07Var.c);
-            }
-            HashMap hashMap = this.b;
-            Iterator it = hashMap.entrySet().iterator();
-            while (it.hasNext()) {
-                Map.Entry entry = (Map.Entry) it.next();
-                if (!hashSet.contains(entry.getKey())) {
-                    i07 i07Var = (i07) entry.getValue();
-                    i07Var.h(0);
-                    i07Var.d();
-                    it.remove();
-                }
-            }
-            for (r07 r07Var2 : unmodifiableList) {
-                if (!hashMap.containsKey(r07Var2.c)) {
-                    i07 e = r07Var2.c().e(r07Var2.b, this.d.b);
-                    e.e();
-                    hashMap.put(r07Var2.c, e);
-                }
-            }
-        }
+        this.x = svb.w0(svb.Rl, this.d);
+        this.s = svb.w0(svb.Pl, this.d);
+        this.w = svb.w0(svb.Ql, this.d);
+        a();
+        invalidate();
     }
 
-    public final void h(t35 t35Var, r07 r07Var, i07 i07Var, int i, r07 r07Var2, ArrayList arrayList) {
-        wod wodVar;
-        p07 p07Var = this.g;
-        if (p07Var != null) {
-            p07Var.f();
-            this.g = null;
-        }
-        p07 p07Var2 = new p07(t35Var, r07Var, i07Var, i, r07Var2, arrayList);
-        this.g = p07Var2;
-        if (p07Var2.b == 3 && (wodVar = this.f) != null) {
-            r07 r07Var3 = this.d;
-            r07 r07Var4 = (r07) p07Var2.h;
-            wod.c.b("Prepare transfer from Route(%s) to Route(%s)", r07Var3, r07Var4);
-            ?? obj = new Object();
-            obj.c = new Object();
-            wa1 wa1Var = new wa1(obj);
-            va1 va1Var = wa1Var.b;
-            obj.b = wa1Var;
-            obj.a = xnd.class;
-            try {
-                obj.a = Boolean.valueOf(wodVar.b.post(new ee1(wodVar, r07Var3, r07Var4, obj, (byte) 2)));
-            } catch (Exception e) {
-                va1Var.l(e);
-            }
-            p07 p07Var3 = this.g;
-            t35 t35Var2 = (t35) ((WeakReference) p07Var3.s).get();
-            if (t35Var2 != null && t35Var2.g == p07Var3) {
-                if (((wa1) p07Var3.w) == null) {
-                    p07Var3.w = wa1Var;
-                    o07 o07Var = new o07(p07Var3, (byte) 0);
-                    q35 q35Var = t35Var2.a;
-                    Objects.requireNonNull(q35Var);
-                    va1Var.b(o07Var, new fg2(q35Var, (byte) 2));
-                    return;
-                }
-                xob.c("future is already set");
-                return;
-            }
-            Log.w("AxMediaRouter", "Router is released. Cancel transfer");
-            p07Var3.f();
-            return;
-        }
-        p07Var2.m();
+    public gf0 getBackupImageView() {
+        return this.c;
     }
 
-    public final void i(r07 r07Var, int i) {
-        if (!this.j.contains(r07Var)) {
-            Log.w("GlobalMediaRouter", "Ignoring attempt to select removed route: " + r07Var);
-        } else if (!r07Var.g) {
-            Log.w("GlobalMediaRouter", "Ignoring attempt to select disabled route: " + r07Var);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        if (this.U) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(((int) d()) + this.V, 1073741824), i2);
         } else {
-            if (Build.VERSION.SDK_INT >= 30) {
-                j07 c = r07Var.c();
-                ty6 ty6Var = this.r;
-                if (c == ty6Var && this.d != r07Var) {
-                    ty6Var.s(r07Var.b);
-                    return;
-                }
-            }
-            j(r07Var, i);
+            super.onMeasure(i, i2);
         }
     }
 
-    public final void j(r07 r07Var, int i) {
-        hr4 hr4Var;
-        if (this.d == r07Var) {
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        if (this.H) {
+            float measuredWidth = (this.I - getMeasuredWidth()) / 2.0f;
+            this.b.setTranslationX(measuredWidth);
+            this.a.setTranslationX(measuredWidth);
+        }
+    }
+
+    @Override
+    public final void q(int i, float f, float f2, xa4 xa4Var) {
+        if (i == 0) {
+            a();
+        }
+        invalidate();
+    }
+
+    public void setAdditionalWidth(int i) {
+        this.V = i;
+        this.U = true;
+    }
+
+    public void setAttachScale(float f) {
+        TextView textView = this.a;
+        textView.setScaleX(f);
+        textView.setScaleY(f);
+        g99 g99Var = this.b;
+        g99Var.setScaleX(f);
+        g99Var.setScaleY(f);
+        gf0 gf0Var = this.c;
+        if (gf0Var != null) {
+            gf0Var.setScaleX(f);
+            this.c.setScaleY(f);
+        }
+        this.W = f;
+        invalidate();
+    }
+
+    public void setPremiumBadge(boolean z) {
+        this.y = z;
+    }
+
+    public void setSkipDrawSelector(boolean z) {
+        if (this.L != z) {
+            this.L = z;
+            invalidate();
+        }
+    }
+
+    public void setTabAnimation(s35 s35Var) {
+        this.E = s35Var;
+        this.F = null;
+        this.P = 0;
+        this.Q = 0L;
+        this.S = false;
+        this.b.a();
+        b(false);
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.a.setText(charSequence);
+    }
+
+    public void setTextSizeDp(float f) {
+        float M = ul.M(f);
+        TextView textView = this.a;
+        if (textView.getTextSize() != M) {
+            textView.setTextSize(1, f);
+            this.G.setTextSize(M);
+        }
+    }
+
+    public void setVisualWidth(float f) {
+        this.H = true;
+        if (this.I != f) {
+            this.I = f;
+            float measuredWidth = (f - getMeasuredWidth()) / 2.0f;
+            this.b.setTranslationX(measuredWidth);
+            this.a.setTranslationX(measuredWidth);
+            invalidate();
+        }
+    }
+
+    @Override
+    public final void updateColors() {
+        if (this.x == svb.w0(svb.Rl, this.d) && this.s == svb.w0(svb.Pl, this.d) && this.w == svb.w0(svb.Ql, this.d)) {
             return;
         }
-        if (this.x != null) {
-            this.x = null;
-            h07 h07Var = this.y;
-            if (h07Var != null) {
-                h07Var.h(3);
-                this.y.d();
-                this.y = null;
-            }
-        }
-        if (f() && (hr4Var = r07Var.a.e) != null && hr4Var.c) {
-            h07 c = r07Var.c().c(r07Var.b);
-            if (c != null) {
-                Executor g = es.g(this.h);
-                ap3 ap3Var = this.E;
-                synchronized (c.a) {
-                    if (g != null) {
-                        if (ap3Var != null) {
-                            c.b = g;
-                            c.c = ap3Var;
-                            ArrayList arrayList = c.e;
-                            if (arrayList != null && !arrayList.isEmpty()) {
-                                mz6 mz6Var = c.d;
-                                ArrayList arrayList2 = c.e;
-                                c.d = null;
-                                c.e = null;
-                                c.b.execute(new f07(c, ap3Var, mz6Var, arrayList2, (byte) 0));
-                            }
-                        } else {
-                            throw new NullPointerException("Listener shouldn't be null");
-                        }
-                    } else {
-                        throw new NullPointerException("Executor shouldn't be null");
-                    }
-                }
-                this.x = r07Var;
-                this.y = c;
-                c.e();
-                return;
-            }
-            Log.w("GlobalMediaRouter", "setSelectedRouteInternal: Failed to create dynamic group route controller. route=" + r07Var);
-        }
-        i07 d = r07Var.c().d(r07Var.b);
-        if (d != null) {
-            d.e();
-        }
-        if (this.d == null) {
-            this.d = r07Var;
-            this.e = d;
-            Message obtainMessage = this.a.obtainMessage(262, new z38(null, r07Var));
-            obtainMessage.arg1 = i;
-            obtainMessage.sendToTarget();
-            return;
-        }
-        h(this, r07Var, d, i, null, null);
+        g();
     }
 
-    public final void k() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t35.k():void");
-    }
-
-    public final void l() {
-        int i;
-        r07 r07Var = this.d;
-        if (r07Var != null) {
-            int i2 = r07Var.p;
-            lw4 lw4Var = this.n;
-            lw4Var.a = i2;
-            lw4Var.b = r07Var.q;
-            int i3 = 0;
-            if (r07Var.e() && !t07.g()) {
-                i = 0;
-            } else {
-                i = r07Var.o;
-            }
-            lw4Var.c = i;
-            lw4Var.d = this.d.m;
-            if (f() && this.d.c() == this.r) {
-                lw4Var.e = ty6.p(this.e);
-            } else {
-                lw4Var.e = null;
-            }
-            ArrayList arrayList = this.m;
-            if (arrayList.size() <= 0) {
-                oo3 oo3Var = this.C;
-                if (oo3Var != null) {
-                    r07 r07Var2 = this.d;
-                    r07 r07Var3 = this.v;
-                    if (r07Var3 != null) {
-                        if (r07Var2 != r07Var3 && r07Var2 != this.w) {
-                            if (lw4Var.c == 1) {
-                                i3 = 2;
-                            }
-                            int i4 = i3;
-                            int i5 = lw4Var.b;
-                            int i6 = lw4Var.a;
-                            String str = (String) lw4Var.e;
-                            z17 z17Var = (z17) oo3Var.b;
-                            if (z17Var != null) {
-                                s04 s04Var = (s04) oo3Var.c;
-                                if (s04Var != null && i4 == 0 && i5 == 0) {
-                                    s04Var.c = i6;
-                                    bwc.a(s04Var.b(), i6);
-                                    return;
-                                }
-                                s04 s04Var2 = new s04(oo3Var, i4, i5, i6, str);
-                                oo3Var.c = s04Var2;
-                                ((m17) z17Var.b).a.setPlaybackToRemote(s04Var2.b());
-                                return;
-                            }
-                            return;
-                        }
-                        oo3Var.o();
-                        return;
-                    }
-                    xob.c("There is no default route.  The media router has not yet been fully initialized.");
-                    return;
-                }
-                return;
-            }
-            ((s35) arrayList.get(0)).getClass();
-            throw null;
-        }
-        oo3 oo3Var2 = this.C;
-        if (oo3Var2 != null) {
-            oo3Var2.o();
-        }
-    }
-
-    public final void m(defpackage.q07 r20, defpackage.hr4 r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t35.m(q07, hr4):void");
-    }
-
-    public final int n(r07 r07Var, mz6 mz6Var) {
-        int i = r07Var.i(mz6Var);
-        if (i != 0) {
-            int i2 = i & 1;
-            q35 q35Var = this.a;
-            if (i2 != 0) {
-                q35Var.b(259, r07Var);
-            }
-            if ((i & 2) != 0) {
-                q35Var.b(260, r07Var);
-            }
-            if ((i & 4) != 0) {
-                q35Var.b(261, r07Var);
-            }
-        }
-        return i;
-    }
-
-    public final void o(boolean z) {
-        r07 r07Var = this.v;
-        if (r07Var != null && !r07Var.f()) {
-            Log.i("GlobalMediaRouter", "Clearing the default route because it is no longer selectable: " + this.v);
-            this.v = null;
-        }
-        r07 r07Var2 = this.v;
-        xl8 xl8Var = this.s;
-        ArrayList arrayList = this.j;
-        if (r07Var2 == null) {
-            int size = arrayList.size();
-            int i = 0;
-            while (true) {
-                if (i >= size) {
-                    break;
-                }
-                Object obj = arrayList.get(i);
-                i++;
-                r07 r07Var3 = (r07) obj;
-                if (r07Var3.c() == xl8Var && r07Var3.b.equals("DEFAULT_ROUTE") && r07Var3.f()) {
-                    this.v = r07Var3;
-                    Log.i("GlobalMediaRouter", "Found default route: " + this.v);
-                    break;
-                }
-            }
-        }
-        r07 r07Var4 = this.w;
-        if (r07Var4 != null && !r07Var4.f()) {
-            Log.i("GlobalMediaRouter", "Clearing the bluetooth route because it is no longer selectable: " + this.w);
-            this.w = null;
-        }
-        if (this.w == null) {
-            int size2 = arrayList.size();
-            int i2 = 0;
-            while (true) {
-                if (i2 >= size2) {
-                    break;
-                }
-                Object obj2 = arrayList.get(i2);
-                i2++;
-                r07 r07Var5 = (r07) obj2;
-                if (r07Var5.c() == xl8Var && r07Var5.m("android.media.intent.category.LIVE_AUDIO") && !r07Var5.m("android.media.intent.category.LIVE_VIDEO") && r07Var5.f()) {
-                    this.w = r07Var5;
-                    Log.i("GlobalMediaRouter", "Found bluetooth route: " + this.w);
-                    break;
-                }
-            }
-        }
-        r07 r07Var6 = this.d;
-        if (r07Var6 != null && r07Var6.g) {
-            if (z) {
-                g();
-                l();
-                return;
-            }
-            return;
-        }
-        Log.i("GlobalMediaRouter", "Unselecting the current route because it is no longer selectable: " + this.d);
-        j(c(), 0);
+    @Override
+    public final void J(float f, int i) {
     }
 }

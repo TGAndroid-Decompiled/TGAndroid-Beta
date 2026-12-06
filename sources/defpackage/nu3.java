@@ -1,10 +1,18 @@
 package defpackage;
-public final class nu3 {
-    public final int a;
-    public final int b;
 
-    public nu3(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+import java.util.concurrent.TimeUnit;
+public enum nu3 {
+    NANOSECONDS(TimeUnit.NANOSECONDS),
+    MICROSECONDS(TimeUnit.MICROSECONDS),
+    MILLISECONDS(TimeUnit.MILLISECONDS),
+    SECONDS(TimeUnit.SECONDS),
+    MINUTES(TimeUnit.MINUTES),
+    HOURS(TimeUnit.HOURS),
+    DAYS(TimeUnit.DAYS);
+    
+    public final TimeUnit a;
+
+    nu3(TimeUnit timeUnit) {
+        this.a = timeUnit;
     }
 }

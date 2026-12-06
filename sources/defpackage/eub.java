@@ -1,252 +1,332 @@
 package defpackage;
 
-import android.graphics.Color;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class eub extends c4 {
-    public static final Parcelable.Creator<eub> CREATOR = new p2e((byte) 6);
-    public float a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public String r;
-    public int s;
-    public int w;
-    public String x;
-    public JSONObject y;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.Build;
+import android.text.Layout;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.OvershootInterpolator;
+import java.util.ArrayList;
+public final class eub extends View {
+    public final Paint a;
+    public float b;
+    public float c;
+    public long d;
+    Path e;
+    public final ArrayList f;
+    public float h;
+    public float n;
+    public final fub r;
 
-    public eub(float f, int i, int i2, int i3, int i4, int i5, int i6, int i7, String str, int i8, int i9, String str2) {
-        this.a = f;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = i5;
-        this.h = i6;
-        this.n = i7;
-        this.r = str;
-        this.s = i8;
-        this.w = i9;
-        this.x = str2;
-        if (str2 != null) {
-            try {
-                this.y = new JSONObject(this.x);
-                return;
-            } catch (JSONException unused) {
-                this.y = null;
-                this.x = null;
-                return;
-            }
+    public eub(fub fubVar, Context context) {
+        super(context);
+        this.r = fubVar;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.d = 0L;
+        this.e = new Path();
+        this.f = new ArrayList();
+        paint.setStyle(Paint.Style.FILL);
+    }
+
+    public final void a(RectF rectF) {
+        if (rectF.isEmpty()) {
+            return;
         }
-        this.y = null;
+        this.f.add(new Rect((int) Math.floor(rectF.left), (int) Math.floor(rectF.top), (int) Math.ceil(rectF.right), (int) Math.ceil(rectF.bottom)));
     }
 
-    public static final int c(String str) {
-        if (str != null && str.length() == 9 && str.charAt(0) == '#') {
-            try {
-                return Color.argb(Integer.parseInt(str.substring(7, 9), 16), Integer.parseInt(str.substring(1, 3), 16), Integer.parseInt(str.substring(3, 5), 16), Integer.parseInt(str.substring(5, 7), 16));
-            } catch (NumberFormatException unused) {
-            }
-        }
-        return 0;
-    }
-
-    public static final String d(int i) {
-        return String.format("#%02X%02X%02X%02X", Integer.valueOf(Color.red(i)), Integer.valueOf(Color.green(i)), Integer.valueOf(Color.blue(i)), Integer.valueOf(Color.alpha(i)));
-    }
-
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            jSONObject.put("fontScale", this.a);
-            int i = this.b;
-            if (i != 0) {
-                jSONObject.put("foregroundColor", d(i));
-            }
-            int i2 = this.c;
-            if (i2 != 0) {
-                jSONObject.put("backgroundColor", d(i2));
-            }
-            int i3 = this.d;
-            if (i3 != 0) {
-                if (i3 != 1) {
-                    if (i3 != 2) {
-                        if (i3 != 3) {
-                            if (i3 == 4) {
-                                jSONObject.put("edgeType", "DEPRESSED");
-                            }
-                        } else {
-                            jSONObject.put("edgeType", "RAISED");
-                        }
-                    } else {
-                        jSONObject.put("edgeType", "DROP_SHADOW");
-                    }
-                } else {
-                    jSONObject.put("edgeType", "OUTLINE");
+    public final boolean b(MotionEvent motionEvent) {
+        fub fubVar = this.r;
+        if (fubVar.w() && !fubVar.i) {
+            int action = motionEvent.getAction();
+            if (action != 0) {
+                if (action == 1 && System.currentTimeMillis() - this.d < 200 && s1f.b((int) this.b, (int) this.c, (int) motionEvent.getX(), (int) motionEvent.getY()) < fubVar.m) {
+                    fubVar.J(motionEvent.getRawX(), motionEvent.getRawY());
+                    fubVar.t();
+                    fubVar.e(false);
+                    return true;
                 }
             } else {
-                jSONObject.put("edgeType", "NONE");
+                this.b = motionEvent.getX();
+                this.c = motionEvent.getY();
+                this.d = System.currentTimeMillis();
             }
-            int i4 = this.e;
-            if (i4 != 0) {
-                jSONObject.put("edgeColor", d(i4));
-            }
-            int i5 = this.f;
-            if (i5 != 0) {
-                if (i5 != 1) {
-                    if (i5 == 2) {
-                        jSONObject.put("windowType", "ROUNDED_CORNERS");
-                    }
-                } else {
-                    jSONObject.put("windowType", "NORMAL");
-                }
-            } else {
-                jSONObject.put("windowType", "NONE");
-            }
-            int i6 = this.h;
-            if (i6 != 0) {
-                jSONObject.put("windowColor", d(i6));
-            }
-            if (this.f == 2) {
-                jSONObject.put("windowRoundedCornerRadius", this.n);
-            }
-            String str = this.r;
-            if (str != null) {
-                jSONObject.put("fontFamily", str);
-            }
-            switch (this.s) {
-                case 0:
-                    jSONObject.put("fontGenericFamily", "SANS_SERIF");
-                    break;
-                case 1:
-                    jSONObject.put("fontGenericFamily", "MONOSPACED_SANS_SERIF");
-                    break;
-                case 2:
-                    jSONObject.put("fontGenericFamily", "SERIF");
-                    break;
-                case 3:
-                    jSONObject.put("fontGenericFamily", "MONOSPACED_SERIF");
-                    break;
-                case 4:
-                    jSONObject.put("fontGenericFamily", "CASUAL");
-                    break;
-                case 5:
-                    jSONObject.put("fontGenericFamily", "CURSIVE");
-                    break;
-                case 6:
-                    jSONObject.put("fontGenericFamily", "SMALL_CAPITALS");
-                    break;
-            }
-            int i7 = this.w;
-            if (i7 != 0) {
-                if (i7 != 1) {
-                    if (i7 != 2) {
-                        if (i7 == 3) {
-                            jSONObject.put("fontStyle", "BOLD_ITALIC");
-                        }
-                    } else {
-                        jSONObject.put("fontStyle", "ITALIC");
-                    }
-                } else {
-                    jSONObject.put("fontStyle", "BOLD");
-                }
-            } else {
-                jSONObject.put("fontStyle", "NORMAL");
-            }
-            JSONObject jSONObject2 = this.y;
-            if (jSONObject2 != null) {
-                jSONObject.put("customData", jSONObject2);
-            }
-        } catch (JSONException unused) {
-        }
-        return jSONObject;
-    }
-
-    public final boolean equals(Object obj) {
-        boolean z;
-        boolean z2;
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof eub)) {
-            return false;
-        }
-        eub eubVar = (eub) obj;
-        JSONObject jSONObject = this.y;
-        if (jSONObject != null) {
-            z = false;
-        } else {
-            z = true;
-        }
-        JSONObject jSONObject2 = eubVar.y;
-        if (jSONObject2 != null) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        if (z != z2) {
-            return false;
-        }
-        if ((jSONObject == null || jSONObject2 == null || g16.a(jSONObject, jSONObject2)) && this.a == eubVar.a && this.b == eubVar.b && this.c == eubVar.c && this.d == eubVar.d && this.e == eubVar.e && this.f == eubVar.f && this.h == eubVar.h && this.n == eubVar.n && re1.d(this.r, eubVar.r) && this.s == eubVar.s && this.w == eubVar.w) {
-            return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Integer.valueOf(this.d), Integer.valueOf(this.e), Integer.valueOf(this.f), Integer.valueOf(this.h), Integer.valueOf(this.n), this.r, Integer.valueOf(this.s), Integer.valueOf(this.w), String.valueOf(this.y)});
+    public final void c() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            ArrayList arrayList = this.f;
+            if (!arrayList.isEmpty()) {
+                arrayList.clear();
+                setSystemGestureExclusionRects(arrayList);
+            }
+        }
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        String jSONObject;
-        JSONObject jSONObject2 = this.y;
-        if (jSONObject2 == null) {
-            jSONObject = null;
-        } else {
-            jSONObject = jSONObject2.toString();
+    public final void invalidate() {
+        ViewGroup viewGroup;
+        super.invalidate();
+        fub fubVar = this.r;
+        if (fubVar.i0 && (viewGroup = fubVar.F) != null) {
+            viewGroup.invalidate();
         }
-        this.x = jSONObject;
-        int r = q6f.r(parcel, 20293);
-        float f = this.a;
-        q6f.q(parcel, 2, 4);
-        parcel.writeFloat(f);
-        int i2 = this.b;
-        q6f.q(parcel, 3, 4);
-        parcel.writeInt(i2);
-        int i3 = this.c;
-        q6f.q(parcel, 4, 4);
-        parcel.writeInt(i3);
-        int i4 = this.d;
-        q6f.q(parcel, 5, 4);
-        parcel.writeInt(i4);
-        int i5 = this.e;
-        q6f.q(parcel, 6, 4);
-        parcel.writeInt(i5);
-        int i6 = this.f;
-        q6f.q(parcel, 7, 4);
-        parcel.writeInt(i6);
-        int i7 = this.h;
-        q6f.q(parcel, 8, 4);
-        parcel.writeInt(i7);
-        int i8 = this.n;
-        q6f.q(parcel, 9, 4);
-        parcel.writeInt(i8);
-        q6f.l(parcel, 10, this.r);
-        int i9 = this.s;
-        q6f.q(parcel, 11, 4);
-        parcel.writeInt(i9);
-        int i10 = this.w;
-        q6f.q(parcel, 12, 4);
-        parcel.writeInt(i10);
-        q6f.l(parcel, 13, this.x);
-        q6f.s(parcel, r);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        rcb rcbVar;
+        int i;
+        char c;
+        int i2;
+        float f;
+        float f2;
+        int i3;
+        boolean isRtlCharAt;
+        k97 k97Var;
+        boolean isRtlCharAt2;
+        fub fubVar = this.r;
+        rcb rcbVar2 = fubVar.m0;
+        OvershootInterpolator overshootInterpolator = fubVar.c0;
+        RectF rectF = fubVar.S;
+        RectF rectF2 = fubVar.T;
+        xk2 xk2Var = fubVar.a0;
+        if (fubVar.w()) {
+            int M = ul.M(22.0f);
+            int i4 = fubVar.x;
+            fubVar.M();
+            aub aubVar = fubVar.W;
+            Paint paint = this.a;
+            if (aubVar != null) {
+                canvas.save();
+                int[] k = fubVar.k();
+                f = 2.0f;
+                float f3 = k[1] + fubVar.b;
+                c = 1;
+                float f4 = k[0] + fubVar.a;
+                canvas.translate(f4, f3);
+                aub aubVar2 = fubVar.W;
+                f2 = 8.0f;
+                if (aubVar2 instanceof qd2) {
+                    k97Var = ((qd2) aubVar2).getMessageObject();
+                } else {
+                    k97Var = null;
+                }
+                if (k97Var != null && k97Var.P3()) {
+                    paint.setColor(fubVar.s(svb.Nc));
+                } else {
+                    paint.setColor(fubVar.s(svb.mg));
+                }
+                int length = fubVar.r(fubVar.W, false).length();
+                int i5 = fubVar.v;
+                if (i5 >= 0 && i5 <= length) {
+                    fubVar.h(i5, xk2Var, false);
+                    Layout layout = (Layout) xk2Var.d;
+                    if (layout != null) {
+                        i2 = 0;
+                        int i6 = fubVar.v - xk2Var.a;
+                        int length2 = layout.getText().length();
+                        if (i6 > length2) {
+                            i6 = length2;
+                        }
+                        int lineForOffset = layout.getLineForOffset(i6);
+                        float primaryHorizontal = layout.getPrimaryHorizontal(i6);
+                        rcbVar = rcbVar2;
+                        int lineBottom = (int) (layout.getLineBottom(lineForOffset) + xk2Var.b);
+                        float f5 = primaryHorizontal + xk2Var.c;
+                        Rect rect = (Rect) xk2Var.e;
+                        if (rect != null) {
+                            f5 = rect.right - fubVar.a;
+                            lineBottom = rect.bottom - fubVar.b;
+                            isRtlCharAt2 = false;
+                        } else {
+                            isRtlCharAt2 = layout.isRtlCharAt(fubVar.v);
+                        }
+                        float f6 = lineBottom;
+                        float f7 = f3 + f6;
+                        if (f7 > fubVar.d0 + i4 && f7 < fubVar.F.getMeasuredHeight()) {
+                            if (!isRtlCharAt2) {
+                                canvas.save();
+                                canvas.translate(f5, f6);
+                                float interpolation = overshootInterpolator.getInterpolation(fubVar.V);
+                                float f8 = M;
+                                float f9 = f8 / 2.0f;
+                                canvas.scale(interpolation, interpolation, f9, f9);
+                                this.e.reset();
+                                Path path = this.e;
+                                i = i4;
+                                Path.Direction direction = Path.Direction.CCW;
+                                path.addCircle(f9, f9, f9, direction);
+                                this.e.addRect(0.0f, 0.0f, f9, f9, direction);
+                                canvas.drawPath(this.e, paint);
+                                canvas.restore();
+                                float f10 = f4 + f5;
+                                rectF2.set(f10, f7 - f8, f10 + f8, f7 + f8);
+                                rectF2.inset(-ul.M(8.0f), -ul.M(8.0f));
+                                i3 = 1;
+                                canvas.restore();
+                            } else {
+                                i = i4;
+                                canvas.save();
+                                float f11 = M;
+                                canvas.translate(f5 - f11, f6);
+                                float interpolation2 = overshootInterpolator.getInterpolation(fubVar.V);
+                                float f12 = f11 / 2.0f;
+                                canvas.scale(interpolation2, interpolation2, f12, f12);
+                                this.e.reset();
+                                Path path2 = this.e;
+                                Path.Direction direction2 = Path.Direction.CCW;
+                                path2.addCircle(f12, f12, f12, direction2);
+                                this.e.addRect(f12, 0.0f, f11, f12, direction2);
+                                canvas.drawPath(this.e, paint);
+                                canvas.restore();
+                                float f13 = f4 + f5;
+                                rectF2.set(f13 - f11, f7 - f11, f13, f7 + f11);
+                                rectF2.inset(-ul.M(8.0f), -ul.M(8.0f));
+                            }
+                        } else {
+                            i = i4;
+                            rectF2.setEmpty();
+                        }
+                        i3 = i2;
+                        canvas.restore();
+                    }
+                }
+                rcbVar = rcbVar2;
+                i = i4;
+                i2 = 0;
+                i3 = i2;
+                canvas.restore();
+            } else {
+                rcbVar = rcbVar2;
+                i = i4;
+                c = 1;
+                i2 = 0;
+                f = 2.0f;
+                f2 = 8.0f;
+                i3 = 0;
+            }
+            fubVar.N();
+            if (fubVar.W != null) {
+                canvas.save();
+                int[] k2 = fubVar.k();
+                float f14 = k2[c] + fubVar.b;
+                float f15 = k2[i2] + fubVar.a;
+                canvas.translate(f15, f14);
+                boolean z = i2;
+                int length3 = fubVar.r(fubVar.W, z).length();
+                int i7 = fubVar.u;
+                if (i7 >= 0 && i7 <= length3) {
+                    fubVar.h(i7, xk2Var, z);
+                    Layout layout2 = (Layout) xk2Var.d;
+                    if (layout2 != null) {
+                        int i8 = fubVar.u - xk2Var.a;
+                        int lineForOffset2 = layout2.getLineForOffset(i8);
+                        float primaryHorizontal2 = layout2.getPrimaryHorizontal(i8);
+                        int lineBottom2 = (int) (layout2.getLineBottom(lineForOffset2) + xk2Var.b);
+                        float f16 = primaryHorizontal2 + xk2Var.c;
+                        Rect rect2 = (Rect) xk2Var.e;
+                        if (rect2 != null) {
+                            f16 = rect2.left - fubVar.a;
+                            lineBottom2 = rect2.bottom - fubVar.b;
+                            isRtlCharAt = false;
+                        } else {
+                            isRtlCharAt = layout2.isRtlCharAt(fubVar.u);
+                        }
+                        float f17 = lineBottom2;
+                        float f18 = f14 + f17;
+                        if (f18 > i + fubVar.d0 && f18 < fubVar.F.getMeasuredHeight()) {
+                            if (!isRtlCharAt) {
+                                canvas.save();
+                                float f19 = M;
+                                canvas.translate(f16 - f19, f17);
+                                float interpolation3 = overshootInterpolator.getInterpolation(fubVar.V);
+                                float f20 = f19 / f;
+                                canvas.scale(interpolation3, interpolation3, f20, f20);
+                                this.e.reset();
+                                Path path3 = this.e;
+                                Path.Direction direction3 = Path.Direction.CCW;
+                                path3.addCircle(f20, f20, f20, direction3);
+                                this.e.addRect(f20, 0.0f, f19, f20, direction3);
+                                canvas.drawPath(this.e, paint);
+                                canvas.restore();
+                                float f21 = f15 + f16;
+                                rectF.set(f21 - f19, f18 - f19, f21, f18 + f19);
+                                rectF.inset(-ul.M(f2), -ul.M(f2));
+                                i3++;
+                            } else {
+                                canvas.save();
+                                canvas.translate(f16, f17);
+                                float interpolation4 = overshootInterpolator.getInterpolation(fubVar.V);
+                                float f22 = M;
+                                float f23 = f22 / f;
+                                canvas.scale(interpolation4, interpolation4, f23, f23);
+                                this.e.reset();
+                                Path path4 = this.e;
+                                Path.Direction direction4 = Path.Direction.CCW;
+                                path4.addCircle(f23, f23, f23, direction4);
+                                this.e.addRect(0.0f, 0.0f, f23, f23, direction4);
+                                canvas.drawPath(this.e, paint);
+                                canvas.restore();
+                                float f24 = f15 + f16;
+                                rectF.set(f24, f18 - f22, f24 + f22, f18 + f22);
+                                rectF.inset(-ul.M(f2), -ul.M(f2));
+                            }
+                        } else {
+                            if (f18 > 0.0f && f18 - fubVar.l() < fubVar.F.getMeasuredHeight()) {
+                                i3++;
+                            }
+                            rectF.setEmpty();
+                        }
+                    }
+                }
+                canvas.restore();
+            }
+            if (Build.VERSION.SDK_INT >= 29) {
+                ArrayList arrayList = this.f;
+                arrayList.clear();
+                a(rectF);
+                a(rectF2);
+                setSystemGestureExclusionRects(arrayList);
+            }
+            if (i3 != 0 && fubVar.i) {
+                if (!fubVar.j) {
+                    fubVar.M();
+                }
+                fubVar.T(fubVar.b0);
+                if (fubVar.I != fubVar.H || fubVar.L != fubVar.K) {
+                    invalidate();
+                }
+            }
+            if (!fubVar.Q) {
+                ul.r(rcbVar);
+                ul.e3(rcbVar);
+            }
+            fo4 fo4Var = fubVar.Y;
+            if (fo4Var != null) {
+                fo4Var.invalidateContentRect();
+                fo4 fo4Var2 = fubVar.Y;
+                if (fo4Var2 != null) {
+                    fo4Var2.c();
+                }
+            }
+            if (fubVar.k) {
+                invalidate();
+            }
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.eub.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

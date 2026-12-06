@@ -1,26 +1,29 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class ao8 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final jo8 b;
+import android.graphics.Canvas;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class ao8 extends tn8 {
+    public final TLRPC.MessageMedia b;
 
-    public ao8(jo8 jo8Var, byte b) {
-        this.a = b;
-        this.b = jo8Var;
+    public ao8(TLRPC.MessageMedia messageMedia) {
+        this.b = messageMedia;
+        this.a.q0(ul.M(7.0f));
+        ImageReceiver imageReceiver = this.a;
+        TLRPC.GeoPoint geoPoint = messageMedia.geo;
+        if (geoPoint == null) {
+            imageReceiver.f();
+            return;
+        }
+        int min = Math.min(2, (int) Math.ceil(ul.p));
+        int i = x5d.i;
+        imageReceiver.a0(sr5.p(x5d.a(geoPoint.lat, geoPoint._long, geoPoint.access_hash, 38, 38, 13, min)), null, null, null, null, null, 0);
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        jo8 jo8Var = this.b;
-        switch (b) {
-            case 0:
-                jo8Var.S.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            default:
-                jo8Var.S.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-        }
+    public final void c(Canvas canvas, int i, int i2) {
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(0.0f, 0.0f, i, i2);
+        imageReceiver.h(canvas, null);
     }
 }

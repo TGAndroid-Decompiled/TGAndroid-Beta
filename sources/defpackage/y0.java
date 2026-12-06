@@ -1,5 +1,5 @@
 package defpackage;
-public final class y0 implements fkc {
+public final class y0 implements mkc {
     public final byte a;
     public final Object b;
     public final Object c;

@@ -1,22 +1,31 @@
 package defpackage;
 
-import java.util.LinkedHashSet;
-public final class r34 implements Runnable {
-    public final s34 a;
-
-    public r34(s34 s34Var) {
-        this.a = s34Var;
+import android.content.Context;
+import android.view.View;
+public final class r34 extends mhc {
+    public r34(Context context, int i, fkc fkcVar, kkc kkcVar, nvb nvbVar) {
+        super(context, i, -1, false, fkcVar, kkcVar, null, nvbVar, -1, 0);
+        this.z2 = true;
+        setOverScrollMode(2);
     }
 
-    @Override
-    public final void run() {
-        LinkedHashSet linkedHashSet = new LinkedHashSet();
-        String str = this.a.w;
-        d24 d24Var = new d24(this, str, (byte) 4);
-        if (ux3.d(str)) {
-            aab.G3.c(nic.t0, str, new ty1(linkedHashSet, d24Var, (byte) 17));
-        } else {
-            d24Var.run();
+    public final void S1(View view) {
+        int i;
+        if (view != null) {
+            float M = ul.M(92.0f);
+            float width = getWidth() - M;
+            float x = view.getX();
+            float width2 = view.getWidth() + x;
+            if (x < M) {
+                i = (int) (x - M);
+            } else if (width2 > width) {
+                i = (int) (width2 - width);
+            } else {
+                i = 0;
+            }
+            if (i != 0) {
+                ul.K(this, new wj7(this, view, i, (byte) 28));
+            }
         }
     }
 }

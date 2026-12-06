@@ -1,152 +1,84 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import android.widget.ViewSwitcher;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.a;
-public final class pm3 extends LinearLayout {
-    public float a;
-    public Runnable b;
-    public lv2 c;
-    public boolean d;
-    public ValueAnimator e;
-    public final x89 f;
-    public final TextView h;
-    public final hub n;
-    public int r;
-    public int s;
-    public final int w;
+public class pm3 extends hhc {
+    public final int Q;
+    public final int R;
+    public final boolean S;
+    public final om3 T;
+    public final ArrayList U;
+    public final ArrayList V;
+    public final ArrayList W;
+    public boolean X;
+    public boolean Y;
+    public final SpannableStringBuilder Z;
+    public int a0;
+    public int b0;
+    public boolean c0;
+    public boolean d0;
+    public boolean e0;
+    public int f0;
+    public int g0;
+    public String h0;
+    public final km3 i0;
+    public boolean j0;
+    public final cm3 k0;
 
-    public pm3(Context context) {
-        super(context);
-        this.r = -1;
-        this.w = nic.t0;
-        setGravity(17);
-        setOrientation(1);
-        setOnTouchListener(new d12((byte) 6));
-        ?? imageView = new ImageView(context);
-        this.f = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView((View) imageView, j0f.d(100, 100.0f, 17, 52.0f, 4.0f, 52.0f, 0.0f));
-        imageView.setOnClickListener(new kj3(this, (byte) 2));
-        TextView textView = new TextView(context);
-        this.h = textView;
-        tg4.x(textView, lvb.m9, null, 1, 20.0f);
-        textView.setGravity(17);
-        addView(textView, j0f.d(-1, -2.0f, 51, 52.0f, 10.0f, 52.0f, 0.0f));
-        ?? viewSwitcher = new ViewSwitcher(context);
-        this.n = viewSwitcher;
-        viewSwitcher.setFactory(new mm3(context, (byte) 0));
-        viewSwitcher.setInAnimation(context, 2130771980);
-        viewSwitcher.setOutAnimation(context, 2130771981);
-        addView((View) viewSwitcher, j0f.d(-1, -2.0f, 51, 52.0f, 7.0f, 52.0f, 0.0f));
+    public pm3(ce9 ce9Var, Context context, int i, int i2, boolean z, nvb nvbVar) {
+        super(ce9Var, context, i, 0, true, null, nvbVar);
+        this.U = new ArrayList();
+        this.V = new ArrayList();
+        this.W = new ArrayList();
+        this.i0 = new km3(this, (byte) 0);
+        this.j0 = true;
+        this.k0 = new cm3(this, (byte) 1);
+        this.w = new ga2(this, (byte) 19);
+        this.Q = i;
+        this.R = i2;
+        this.S = z;
+        this.T = new om3(i, new km3(this, (byte) 1));
+        this.Z = ul.F2(ul.P2(fg6.M0(2131754162, null), -1, 0, new kf0(this, nvbVar, context), null), true);
+        O(false);
+        yw6.d0(i).P0(true);
     }
 
-    public final void a(boolean z) {
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        this.d = true;
-        if (z) {
-            String M0 = ag6.M0(2131747907, null);
-            if (pl.Q1() && !pl.P1()) {
-                M0 = M0.replace('\n', ' ');
-            }
-            this.n.a(M0, true, false);
-        }
-        ValueAnimator duration = ValueAnimator.ofFloat(this.a, 1.0f).setDuration(250L);
-        this.e = duration;
-        duration.setInterpolator(hv3.d);
-        this.e.addUpdateListener(new nm3(this, (byte) 0));
-        this.e.addListener(new om3(this, (byte) 1));
-        this.e.start();
-    }
-
-    public final void b() {
-        int i;
-        int i2 = 0;
-        if ((getParent() instanceof View) && (((i = this.r) == 2 || i == 3 || i == 4) && ((View) getParent()).getPaddingTop() != 0)) {
-            i2 = 0 - (getTop() / 2);
-        }
-        int i3 = this.r;
-        if (i3 == 0 || i3 == 1) {
-            i2 -= (int) ((1.0f - this.a) * (a.getCurrentActionBarHeight() / 2.0f));
-        }
-        float f = i2;
-        this.f.setTranslationY(f);
-        this.h.setTranslationY(f);
-        this.n.setTranslationY(f);
-    }
-
-    @Override
-    public final void offsetTopAndBottom(int i) {
-        super.offsetTopAndBottom(i);
-        b();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        b();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size;
-        int size2;
-        int i3 = this.r;
-        if (i3 != 0 && i3 != 1) {
-            if (i3 != 2 && i3 != 3 && i3 != 4) {
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(166.0f), 1073741824));
-                return;
-            }
-            if (getParent() instanceof View) {
-                View view = (View) getParent();
-                size2 = view.getMeasuredHeight();
-                if (view.getPaddingTop() != 0) {
-                    size2 -= pl.m;
+    public final void W() {
+        boolean isEmpty = TextUtils.isEmpty(this.h0);
+        ce9 ce9Var = this.d;
+        if (!isEmpty) {
+            if (this.e0 && !this.c0 && ce9Var != null) {
+                int i = 0;
+                while (true) {
+                    if (i >= ce9Var.getChildCount()) {
+                        break;
+                    } else if (ce9Var.getChildAt(i) instanceof wn4) {
+                        if (this.e0 && !this.c0 && !TextUtils.isEmpty(this.h0)) {
+                            X(true);
+                        }
+                    } else {
+                        i++;
+                    }
                 }
-            } else {
-                size2 = View.MeasureSpec.getSize(i2);
             }
-            if (size2 == 0) {
-                size2 = (pl.q.y - a.getCurrentActionBarHeight()) - pl.m;
-            }
-            if (getParent() instanceof qm0) {
-                size2 -= ((qm0) getParent()).f3;
-            }
-            ArrayList arrayList = kh7.s1(this.w).s;
-            if (!arrayList.isEmpty()) {
-                int M = pl.M(72.0f);
-                size2 = xq8.B(50.0f, (arrayList.size() + (arrayList.size() * M)) - 1, size2);
-            }
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
-            return;
-        }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        if (getParent() instanceof View) {
-            View view2 = (View) getParent();
-            size = (view2.getMeasuredHeight() - view2.getPaddingTop()) - view2.getPaddingBottom();
         } else {
-            size = View.MeasureSpec.getSize(i2);
+            if (!this.j0) {
+                if (ce9Var != null) {
+                    for (int i2 = 0; i2 < ce9Var.getChildCount(); i2++) {
+                        if (!(ce9Var.getChildAt(i2) instanceof wn4)) {
+                        }
+                    }
+                }
+            }
+            this.T.a();
+            break;
         }
-        if (size == 0) {
-            size = (pl.q.y - a.getCurrentActionBarHeight()) - pl.m;
-        }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec((int) (((pl.M(320.0f) - size) * this.a) + size), 1073741824));
+        this.j0 = false;
     }
 
-    public void setOnUtyanAnimationEndListener(Runnable runnable) {
-        this.b = runnable;
-    }
-
-    public void setOnUtyanAnimationUpdateListener(lv2 lv2Var) {
-        this.c = lv2Var;
+    public final void X(boolean r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pm3.X(boolean):void");
     }
 }

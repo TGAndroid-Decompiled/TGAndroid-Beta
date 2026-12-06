@@ -1,22 +1,21 @@
 package defpackage;
+public abstract class rf9 {
+    public static final sf9 a;
 
-import android.os.Bundle;
-import android.util.Log;
-public final class rf9 {
-    public final sf9 a;
-
-    public rf9(sf9 sf9Var) {
-        this.a = sf9Var;
+    static {
+        ?? r0 = 0;
+        try {
+            r0 = (sf9) Class.forName("kotlin.reflect.jvm.internal.ReflectionFactoryImpl").newInstance();
+        } catch (ClassCastException | ClassNotFoundException | IllegalAccessException | InstantiationException unused) {
+        }
+        if (r0 == 0) {
+            r0 = new Object();
+        }
+        a = r0;
     }
 
-    public static void a(String str, Bundle bundle) {
-        Log.d("MediaRouteProviderProxy", "Error: " + str + ", data: " + bundle);
-    }
-
-    public final void b(Bundle bundle) {
-        String string = bundle.getString("groupableTitle");
-        sf9 sf9Var = this.a;
-        sf9Var.g = string;
-        sf9Var.h = bundle.getString("transferableTitle");
+    public static ek2 a(Class cls) {
+        a.getClass();
+        return new ek2(cls);
     }
 }

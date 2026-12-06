@@ -1,25 +1,56 @@
 package defpackage;
-public final class w11 {
-    public static final w11 a;
-    public static final w11 b;
-    public static final w11 c;
-    public static final w11[] d;
-
-    static {
-        ?? r0 = new Enum("SUSPEND", 0);
-        a = r0;
-        ?? r1 = new Enum("DROP_OLDEST", 1);
-        b = r1;
-        ?? r3 = new Enum("DROP_LATEST", 2);
-        c = r3;
-        d = new w11[]{r0, r1, r3};
+public final class w11 extends z11 {
+    @Override
+    public final float a() {
+        return 0.7f;
     }
 
-    public static w11 valueOf(String str) {
-        return (w11) Enum.valueOf(w11.class, str);
+    @Override
+    public final int b() {
+        return -13318311;
     }
 
-    public static w11[] values() {
-        return (w11[]) d.clone();
+    @Override
+    public final float c() {
+        return 0.5f;
+    }
+
+    @Override
+    public final int d() {
+        return 2131624133;
+    }
+
+    @Override
+    public final float f() {
+        return 0.2f;
+    }
+
+    @Override
+    public final float g() {
+        return 1.45f;
+    }
+
+    @Override
+    public final String h(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
+                }
+                return "brushLight";
+            }
+            return "compositeWithMaskLight";
+        }
+        return "blitWithMaskLight";
+    }
+
+    @Override
+    public final float j() {
+        return 0.07f;
+    }
+
+    @Override
+    public final int k() {
+        return 2131232534;
     }
 }

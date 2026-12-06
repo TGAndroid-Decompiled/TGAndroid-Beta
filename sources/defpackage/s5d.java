@@ -1,78 +1,45 @@
 package defpackage;
 
-import android.webkit.ValueCallback;
-import android.webkit.WebView;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.ui.web.a;
-public final class s5d implements ValueCallback {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class s5d {
+    public ni2 a;
+    public wd b;
+    public TextView c;
 
-    public s5d(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-    }
-
-    @Override
-    public final void onReceiveValue(Object obj) {
-        switch (this.a) {
-            case 0:
-                y5d y5dVar = (y5d) this.b;
-                lw0 lw0Var = (lw0) this.c;
-                File file = (File) this.d;
-                String str = (String) obj;
-                lw0Var.saveWebArchive(file.getAbsolutePath(), false, new s5d(y5dVar, lw0Var, file, (a) this.e, (byte) 1));
-                return;
-            case 1:
-                y5d y5dVar2 = (y5d) this.b;
-                File file2 = (File) this.d;
-                a aVar = (a) this.e;
-                String str2 = (String) obj;
-                ((lw0) this.c).evaluateJavascript(pl.x2(null, 2131624112).replace("$OPEN$", "false"), new Object());
-                try {
-                    s6d s6dVar = new s6d(file2);
-                    y5dVar2.b = s6dVar;
-                    if (!((ArrayList) s6dVar.c).isEmpty()) {
-                        aVar.a(((zm6) ((ArrayList) y5dVar2.b.c).get(0)).a());
-                        return;
-                    }
-                } catch (Exception e) {
-                    ef4.g(e, true);
-                }
-                aVar.a(null);
-                return;
-            default:
-                w6d w6dVar = (w6d) this.b;
-                WebView webView = (WebView) this.d;
-                kz5 kz5Var = (kz5) this.e;
-                String str3 = (String) obj;
-                pl.r((tyc) this.c);
-                synchronized (w6dVar.a) {
-                    if (!w6dVar.u && w6dVar.o == webView && w6dVar.p == kz5Var && !w6dVar.r) {
-                        if (!"true".equals(str3)) {
-                            ef4.d("WEB proxy: Base64 bridge installation failed; transport stopped");
-                            w6dVar.q();
-                            return;
-                        } else if (!w6dVar.j(webView)) {
-                            w6dVar.h();
-                            return;
-                        } else {
-                            w6dVar.s = false;
-                            w6dVar.r = true;
-                            ef4.b("WEB proxy: Base64 bridge ready");
-                            w6dVar.n(16, 0, new byte[]{1});
-                            return;
-                        }
-                    }
-                    return;
-                }
-        }
+    public static void a(Context context, mkc mkcVar, Runnable runnable) {
+        ?? obj = new Object();
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
+        String M0 = fg6.M0(2131743790, null);
+        wd wdVar = alertDialog$Builder.a;
+        wdVar.S = M0;
+        LinearLayout j = to9.j(context, 1);
+        TextView textView = new TextView(context);
+        textView.setLetterSpacing(0.025f);
+        qwb.X(textView, svb.j5, null);
+        textView.setTextSize(1, 14.0f);
+        j.addView(textView, n0f.t(-1, -2, 0, 24, 0, 24, 0));
+        ni2 ni2Var = new ni2(1, null, context);
+        obj.a = ni2Var;
+        ni2Var.getTextView().getLayoutParams().width = -1;
+        obj.a.getTextView().setTextSize(1, 14.0f);
+        j.addView(obj.a, n0f.t(-1, 48, 3, 8, 0, 8, 0));
+        boolean[] zArr = new boolean[1];
+        textView.setText(ul.U2(fg6.M0(2131752893, null)));
+        obj.a.e(ul.P2(fg6.M0(2131752894, null), -1, 0, new eh1(context, (byte) 28), null), "", false, false, false);
+        alertDialog$Builder.n(j);
+        alertDialog$Builder.j(fg6.M0(2131751729, null), new se((byte) 1, mkcVar, zArr));
+        alertDialog$Builder.g(fg6.M0(2131752563, null), new lec((byte) 15));
+        obj.b = wdVar;
+        wdVar.show();
+        TextView textView2 = (TextView) obj.b.f(-1);
+        obj.c = textView2;
+        textView2.setEnabled(false);
+        obj.c.setAlpha(0.5f);
+        obj.a.setOnClickListener(new v2d(obj, (byte) 1));
+        obj.a.setBackground(svb.f0(svb.x0(null, svb.i6, false), 7, -1));
+        obj.b.setOnDismissListener(new kg(zArr, runnable));
     }
 }

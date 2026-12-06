@@ -1,52 +1,62 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import android.util.Log;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class ay implements Runnable {
-    public static Handler f;
-    public final tgd e;
-    public volatile int b = 1;
-    public final AtomicBoolean c = new AtomicBoolean();
-    public final AtomicBoolean d = new AtomicBoolean();
-    public final kl7 a = new kl7(this, new jl7(this, (byte) 0));
+import android.content.Context;
+import android.graphics.Matrix;
+import android.widget.FrameLayout;
+public class ay extends FrameLayout {
+    public final zx a;
+    public float b;
+    public int c;
+    public boolean d;
+    public int e;
+    public final Matrix f;
 
-    public ay(tgd tgdVar) {
-        this.e = tgdVar;
+    public ay(Context context) {
+        super(context);
+        this.f = new Matrix();
+        this.c = 0;
+        this.a = new zx(this, (byte) 0);
     }
 
-    public final void a() {
-        tgd tgdVar = this.e;
-        int i = 0;
-        for (f45 f45Var : tgdVar.j) {
-            if (f45Var.a(tgdVar)) {
-                i++;
-            }
-        }
-        try {
-            tgdVar.i.tryAcquire(i, 5L, TimeUnit.SECONDS);
-        } catch (InterruptedException e) {
-            Log.i("GACSignInLoader", "Unexpected InterruptedException", e);
-            Thread.currentThread().interrupt();
+    public final void a(float f, int i) {
+        if (this.b != f) {
+            this.b = f;
+            this.e = i;
+            requestLayout();
         }
     }
 
-    public final void b(Object obj) {
-        Handler handler;
-        synchronized (ay.class) {
-            handler = f;
-            if (handler == null) {
-                handler = new Handler(Looper.getMainLooper());
-                f = handler;
-            }
-        }
-        handler.post(new syd((Object) this, obj, false, (byte) 7));
+    public float getAspectRatio() {
+        return this.b;
+    }
+
+    public int getResizeMode() {
+        return this.c;
+    }
+
+    public int getVideoRotation() {
+        return this.e;
     }
 
     @Override
-    public final void run() {
-        this.e.a();
+    public void onMeasure(int r11, int r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ay.onMeasure(int, int):void");
+    }
+
+    public void setDrawingReady(boolean z) {
+        if (this.d == z) {
+            return;
+        }
+        this.d = z;
+    }
+
+    public void setResizeMode(int i) {
+        if (this.c != i) {
+            this.c = i;
+            requestLayout();
+        }
+    }
+
+    public void setAspectRatioListener(yx yxVar) {
     }
 }

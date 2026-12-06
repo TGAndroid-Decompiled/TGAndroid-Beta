@@ -1,19 +1,33 @@
 package defpackage;
-public final class r01 {
-    public final s01 a;
-    public final String b;
-    public final int c;
-    public final int d;
-    public k01 e;
-    public k01 f;
-    public int g;
-    public long h;
-    public boolean i;
 
-    public r01(s01 s01Var, String str, int i, int i2) {
-        this.a = s01Var;
-        this.b = str;
-        this.c = i;
-        this.d = i2;
+import java.util.LinkedHashMap;
+public final class r01 {
+    public final long a;
+    public int b;
+    public p01 c;
+    public p01 d;
+    public int e;
+    public long f;
+    public boolean g;
+    public byte[] h;
+    public int i;
+    public int j;
+    public final LinkedHashMap k = new LinkedHashMap();
+    public long l;
+
+    public r01(long j) {
+        this.a = j;
+    }
+
+    public final boolean a() {
+        if (this.h != null) {
+            for (z01 z01Var : this.k.values()) {
+                if (z01Var.i == null) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        return false;
     }
 }

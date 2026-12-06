@@ -1,27 +1,15 @@
 package defpackage;
-public final class v19 implements Runnable {
-    public final byte a;
-    public final x19 b;
-    public final int c;
+public final class v19 implements td {
+    public final a29 a;
+    public final String b;
 
-    public v19(x19 x19Var, int i, byte b) {
-        this.a = b;
-        this.b = x19Var;
-        this.c = i;
+    public v19(a29 a29Var, String str) {
+        this.a = a29Var;
+        this.b = str;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        x19 x19Var = this.b;
-        switch (b) {
-            case 0:
-                x19Var.b.e(i, x19Var.d.i(i));
-                return;
-            default:
-                x19Var.b.e(i, x19Var.d.i(i));
-                return;
-        }
+    public final void r(wd wdVar, int i) {
+        this.a.m0(this.b);
     }
 }

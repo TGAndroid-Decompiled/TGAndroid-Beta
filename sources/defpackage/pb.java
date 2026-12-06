@@ -1,64 +1,82 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.tgnet.tl.TL_payments;
-public final class pb implements Runnable {
-    public final byte a;
-    public final cc b;
+import android.net.Uri;
+import java.security.InvalidAlgorithmParameterException;
+import java.security.InvalidKeyException;
+import java.security.NoSuchAlgorithmException;
+import java.util.Map;
+import javax.crypto.Cipher;
+import javax.crypto.CipherInputStream;
+import javax.crypto.NoSuchPaddingException;
+import javax.crypto.spec.IvParameterSpec;
+import javax.crypto.spec.SecretKeySpec;
+public final class pb implements l93 {
+    public final l93 a;
+    public final byte[] b;
+    public final byte[] c;
+    public CipherInputStream d;
 
-    public pb(cc ccVar, byte b) {
-        this.a = b;
-        this.b = ccVar;
+    public pb(l93 l93Var, byte[] bArr, byte[] bArr2) {
+        this.a = l93Var;
+        this.b = bArr;
+        this.c = bArr2;
     }
 
     @Override
-    public final void run() {
-        int i;
-        byte b = this.a;
-        String str = null;
-        cc ccVar = this.b;
-        switch (b) {
-            case 0:
-                Activity parentActivity = ccVar.getParentActivity();
-                if (!ccVar.Z && ccVar.b0.end_date == 0) {
-                    i = 2131754312;
-                } else {
-                    i = 2131754299;
-                }
-                l11.u(parentActivity, ag6.M0(i, null));
-                return;
-            case 1:
-                ub ubVar = ccVar.W;
-                int i2 = ccVar.b0.end_date;
-                if (i2 != 0) {
-                    str = w9a.f((i2 - ccVar.getConnectionsManager().getCurrentTime()) * 1000);
-                }
-                ubVar.g(str, true);
-                if (ccVar.b0.end_date != 0 && ccVar.e0) {
-                    pl.f3(ccVar.Y, 1000L);
-                    return;
-                }
-                return;
-            default:
-                TL_bots.updateStarRefProgram updatestarrefprogram = new TL_bots.updateStarRefProgram();
-                updatestarrefprogram.bot = ccVar.getMessagesController().o1(ccVar.S);
-                TL_payments.starRefProgram starrefprogram = ccVar.b0;
-                updatestarrefprogram.commission_permille = starrefprogram.commission_permille;
-                int i3 = starrefprogram.duration_months;
-                updatestarrefprogram.duration_months = i3;
-                int i4 = updatestarrefprogram.flags;
-                if (i3 > 0) {
-                    updatestarrefprogram.flags = i4 | 1;
-                    starrefprogram.duration_months = i3 | 1;
-                } else {
-                    updatestarrefprogram.flags = i4 & (-2);
-                    starrefprogram.duration_months = i3 & (-2);
-                }
-                qd qdVar = new qd(3, null, ccVar.getParentActivity());
-                qdVar.q(150L);
-                ccVar.getConnectionsManager().sendRequest(updatestarrefprogram, new qb(ccVar, qdVar, (byte) 1));
-                return;
+    public final void addTransferListener(nac nacVar) {
+        nacVar.getClass();
+        this.a.addTransferListener(nacVar);
+    }
+
+    @Override
+    public final void close() {
+        if (this.d != null) {
+            this.d = null;
+            this.a.close();
         }
+    }
+
+    @Override
+    public final Map getResponseHeaders() {
+        return this.a.getResponseHeaders();
+    }
+
+    @Override
+    public final Uri getUri() {
+        return this.a.getUri();
+    }
+
+    @Override
+    public final long open(r93 r93Var) {
+        try {
+            Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
+            try {
+                cipher.init(2, new SecretKeySpec(this.b, "AES"), new IvParameterSpec(this.c));
+                p93 p93Var = new p93(this.a, r93Var);
+                this.d = new CipherInputStream(p93Var, cipher);
+                if (!p93Var.d) {
+                    p93Var.a.open(p93Var.b);
+                    p93Var.d = true;
+                    return -1L;
+                }
+                return -1L;
+            } catch (InvalidAlgorithmParameterException | InvalidKeyException e) {
+                fpb.d(e);
+                return 0L;
+            }
+        } catch (NoSuchAlgorithmException | NoSuchPaddingException e2) {
+            fpb.d(e2);
+            return 0L;
+        }
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        this.d.getClass();
+        int read = this.d.read(bArr, i, i2);
+        if (read < 0) {
+            return -1;
+        }
+        return read;
     }
 }

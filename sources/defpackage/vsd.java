@@ -1,37 +1,54 @@
 package defpackage;
 
 import java.util.Iterator;
-public final class vsd extends cqd {
-    public final transient ftd h;
-    public final transient zsd n;
+import java.util.Map;
+public final class vsd extends gqd {
+    public final transient kkd h;
+    public final transient Object[] n;
+    public final transient boolean r;
 
-    public vsd(ftd ftdVar, zsd zsdVar) {
+    public vsd(kkd kkdVar, Object[] objArr) {
         super((byte) 1);
-        this.h = ftdVar;
-        this.n = zsdVar;
+        this.h = kkdVar;
+        this.n = objArr;
+        this.r = true;
     }
 
     @Override
     public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
-            return true;
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
         }
         return false;
     }
 
     @Override
     public final int h(Object[] objArr) {
-        return this.n.h(objArr);
+        tpd tpdVar = this.f;
+        if (tpdVar == null) {
+            tpdVar = new rsd(this);
+            this.f = tpdVar;
+        }
+        return tpdVar.h(objArr);
     }
 
     @Override
     public final Iterator iterator() {
-        return this.n.listIterator(0);
+        tpd tpdVar = this.f;
+        if (tpdVar == null) {
+            tpdVar = new rsd(this);
+            this.f = tpdVar;
+        }
+        return tpdVar.listIterator(0);
     }
 
     @Override
     public final int size() {
-        this.h.getClass();
-        return 1;
+        return this.r ? 1 : 0;
     }
 }

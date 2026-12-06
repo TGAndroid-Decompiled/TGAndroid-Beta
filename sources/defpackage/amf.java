@@ -1,19 +1,18 @@
 package defpackage;
-public final class amf extends rrf {
+public final class amf extends xrf {
     private static final amf zzb;
     private int zzd;
     private int zze;
-    private int zzf;
-    private int zzg;
+    private String zzf = "";
 
     static {
-        ?? rrfVar = new rrf();
-        zzb = rrfVar;
-        rrf.e(amf.class, rrfVar);
+        amf amfVar = new amf();
+        zzb = amfVar;
+        xrf.e(amf.class, amfVar);
     }
 
     @Override
-    public final Object h(int i, rrf rrfVar) {
+    public final Object h(int i, xrf xrfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -24,11 +23,11 @@ public final class amf extends rrf {
                         }
                         return zzb;
                     }
-                    return new qrf(zzb);
+                    return new wrf(zzb);
                 }
-                return new rrf();
+                return new amf();
             }
-            return new otf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003င\u0002", new Object[]{"zzd", "zze", "zzf", lif.w, "zzg"});
+            return new utf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
         return (byte) 1;
     }

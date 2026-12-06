@@ -1,36 +1,43 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class fc5 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final ne5 b;
-    public final nd5 c;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.TextView;
+import org.telegram.ui.LaunchActivity;
+public final class fc5 extends TextView {
+    public final RectF a;
+    public final Paint b;
 
-    public fc5(nd5 nd5Var, ne5 ne5Var, byte b) {
-        this.a = b;
-        this.c = nd5Var;
-        this.b = ne5Var;
+    public fc5(LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.a = new RectF();
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStyle(Paint.Style.FILL);
+        paint.setColor(-16711936);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        nd5 nd5Var = this.c;
-        ne5 ne5Var = this.b;
-        switch (b) {
-            case 0:
-                if (ne5Var.getParent() != null) {
-                    nd5Var.b.removeView(ne5Var);
-                    return;
-                }
-                return;
-            default:
-                if (ne5Var.getParent() != null) {
-                    nd5Var.b.removeView(ne5Var);
-                    return;
-                }
-                return;
-        }
+    public final void dispatchDraw(Canvas canvas) {
+        RectF rectF = this.a;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, ul.M(8.0f), ul.M(8.0f), this.b);
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Paint paint = this.b;
+        paint.setColor(-16711936);
+        RectF rectF = this.a;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, ul.M(8.0f), ul.M(8.0f), paint);
+        super.onDraw(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
     }
 }

@@ -1,32 +1,123 @@
 package defpackage;
 
-import android.content.pm.PackageManager;
-import android.content.pm.Signature;
-import android.util.Base64;
-import android.util.Log;
+import android.content.SharedPreferences;
+import android.util.LongSparseArray;
+import org.telegram.messenger.a;
 public abstract class y6f {
-    public static boolean a(z1a z1aVar, String str) {
-        try {
-            Signature[] signatureArr = z1aVar.getPackageManager().getPackageInfo(str, 64).signatures;
-            if (signatureArr != null && signatureArr.length == 1) {
-                String encodeToString = Base64.encodeToString(signatureArr[0].toByteArray(), 2);
-                boolean equals = encodeToString.equals("MIIEQzCCAyugAwIBAgIJAMLgh0ZkSjCNMA0GCSqGSIb3DQEBBAUAMHQxCzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpDYWxpZm9ybmlhMRYwFAYDVQQHEw1Nb3VudGFpbiBWaWV3MRQwEgYDVQQKEwtHb29nbGUgSW5jLjEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMHQW5kcm9pZDAeFw0wODA4MjEyMzEzMzRaFw0zNjAxMDcyMzEzMzRaMHQxCzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpDYWxpZm9ybmlhMRYwFAYDVQQHEw1Nb3VudGFpbiBWaWV3MRQwEgYDVQQKEwtHb29nbGUgSW5jLjEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMHQW5kcm9pZDCCASAwDQYJKoZIhvcNAQEBBQADggENADCCAQgCggEBAKtWLgDYO6IIrgqWbxJOKdoR8qtW0I9Y4sypEwPpt1TTcvZApxsdyxMJZ2JORland2qSGT2y5b+3JKkedxiLDmpHpDsz2WCbdxgxRczfey5YZnTJ4VZbH0xqWVW/8lGmPav5xVwnIiJS6HXk+BVKZF+JcWjAsb/GEuq/eFdpuzSqeYTcfi6idkyugwfYwXFU1+5fZKUaRKYCwkkFQVfcAs1fXA5V+++FGfvjJ/CxURaSxaBvGdGDhfXE28LWuT9ozCl5xw4Yq5OGazvV24mZVSoOO0yZ31j7kYvtwYK6NeADwbSxDdJEqO4k//0zOHKrUiGYXtqw/A0LFFtqoZKFjnkCAQOjgdkwgdYwHQYDVR0OBBYEFMd9jMIhF1Ylmn/Tgt9r45jk14alMIGmBgNVHSMEgZ4wgZuAFMd9jMIhF1Ylmn/Tgt9r45jk14aloXikdjB0MQswCQYDVQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTEWMBQGA1UEBxMNTW91bnRhaW4gVmlldzEUMBIGA1UEChMLR29vZ2xlIEluYy4xEDAOBgNVBAsTB0FuZHJvaWQxEDAOBgNVBAMTB0FuZHJvaWSCCQDC4IdGZEowjTAMBgNVHRMEBTADAQH/MA0GCSqGSIb3DQEBBAUAA4IBAQBt0lLO74UwLDYKqs6Tm8/yzKkEu116FmH4rkaymUIE0P9KaMftGlMexFlaYjzmB2OxZyl6euNXEsQH8gjwyxCUKRJNexBiGcCEyj6z+a1fuHHvkiaai+KL8W1EyNmgjmyy8AW7P+LLlkR+ho5zEHatRbM/YAnqGcFh5iZBqpknHf1SKMXFh4dd239FJ1jWYfbMDMy3NS5CTMQ2XFI1MvcyUTdZPErjQfTbQe3aDQsQcafEQPD+nqActifKZ0Np0IS9L9kR/wbNvyz6ENwPiTrjV2KRkEjH78ZMcUQXg0L3BYHJ3lc69Vs5Ddf9uUGGMYldX3WfMBEmh/9iFBDAaTCK");
-                boolean equals2 = encodeToString.equals("MIIDxjCCAq6gAwIBAgIUQpOEpEV+tc0MoKDoDiFB5heFCJMwDQYJKoZIhvcNAQELBQAwdDELMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNhbGlmb3JuaWExFjAUBgNVBAcTDU1vdW50YWluIFZpZXcxFDASBgNVBAoTC0dvb2dsZSBJbmMuMRAwDgYDVQQLEwdBbmRyb2lkMRAwDgYDVQQDEwdBbmRyb2lkMB4XDTE3MDgyOTIxNTIyMloXDTQ3MDgyOTIxNTIyMlowdDELMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNhbGlmb3JuaWExFjAUBgNVBAcTDU1vdW50YWluIFZpZXcxFDASBgNVBAoTC0dvb2dsZSBJbmMuMRAwDgYDVQQLEwdBbmRyb2lkMRAwDgYDVQQDEwdBbmRyb2lkMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApYSqhKG2MotkT5U/TGom1gRQzLP8iL740FsyfndkTpLsOVneOsnuwZ5A/Ib7mmQNxpORhNZtVNIrOBLb0kHvlWJmqz8+oV6eBpB+JdMbYd/nYnbiMefxxk+T4essQbhkk++L8bFmX/5V+5ToZsVM6qlwlMocTjigCSbJRj4TJiiP8PFhkgoKWlYlu4RHLjsFcUxW9/TUkE3EaUiYvAOcWlyL12dOKP18ZoUkq1rRGhg9YNhD04ZXsHQ6pGG4kU1ePnthrQu1sB0Xfw79F25sk2V6+BNOP9z2tGUqSL4r6aiOIWLTjQkVR24cEsTuMNrfvFLpfuJ1YugKbwwGqCCQswIDAQABo1AwTjAMBgNVHRMEBTADAQH/MB0GA1UdDgQWBBSKakZvplUINpCyDvLfXl+3qlnPejAfBgNVHSMEGDAWgBSKakZvplUINpCyDvLfXl+3qlnPejANBgkqhkiG9w0BAQsFAAOCAQEAHPKJf87Mlk7oQ+VPeP5laUfu5ImezSCMdgQKql0AohzaMjB6T9UJSQNkOt+C75kUilNqZJrfg5l/2g5/rV17/LZb43Z5gp/nIuuxWiSJ0pjtBLIAKLigJvv0593T/gJdh785W+Wzlu1Q1w4H+HoXOCtsr/dzind3/ahlYceWmmkV/kIb/vyVJh/OZfE7U7oKqN7E4paORUwoTn4dzG9LUdM0EkG/SEkDJZpYTHEodAeZupigXAV0iGfkS7lgZF2Jgt2Hy55Bs34XYFw+cP/AQVByqCItGfKtFwPJNzfUFQsQ8WHmYIOVRje8ChqLLd1ZyTIp+6zPmAZQgnAZyFrwwA==");
-                Log.d("SAVerificationClientU", "Package " + str + " GSA signed status " + equals + " AssistantGo signed status " + equals2);
-                if (!equals && !equals2) {
-                    return false;
-                }
-                return true;
+    public static m0a a;
+    public static m0a b;
+    public static m0a c;
+
+    public static m0a a(int i) {
+        if (i == 1) {
+            return a;
+        }
+        if (i == 2) {
+            return b;
+        }
+        if (i == 4) {
+            return c;
+        }
+        return null;
+    }
+
+    public static void b(SharedPreferences sharedPreferences) {
+        int i;
+        boolean z;
+        boolean z2;
+        boolean z3 = false;
+        if (sharedPreferences.getBoolean("save_gallery", false) && j21.b) {
+            i = 7;
+        } else {
+            i = sharedPreferences.getInt("save_gallery_flags", -1);
+        }
+        if (i != -1) {
+            sharedPreferences.edit().remove("save_gallery").remove("save_gallery_flags").apply();
+            ?? l0aVar = new l0a();
+            a = l0aVar;
+            if ((i & 1) != 0) {
+                z = true;
+            } else {
+                z = false;
             }
-            Log.d("SAVerificationClientU", "Wrong number of signatures returned");
-            return false;
-        } catch (PackageManager.NameNotFoundException e) {
-            String valueOf = String.valueOf(e);
-            StringBuilder sb = new StringBuilder(valueOf.length() + 34);
-            sb.append("Unexpected NameNotFoundException: ");
-            sb.append(valueOf);
-            Log.d("SAVerificationClientU", sb.toString());
-            return false;
+            l0aVar.b = z;
+            l0aVar.a = z;
+            l0aVar.c = 104857600L;
+            l0aVar.e("user", sharedPreferences);
+            ?? l0aVar2 = new l0a();
+            b = l0aVar2;
+            m0a m0aVar = a;
+            if ((i & 2) != 0) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            m0aVar.b = z2;
+            l0aVar2.a = z2;
+            l0aVar2.c = 104857600L;
+            l0aVar2.e("groups", sharedPreferences);
+            ?? l0aVar3 = new l0a();
+            c = l0aVar3;
+            if ((i & 4) != 0) {
+                z3 = true;
+            }
+            l0aVar3.b = z3;
+            l0aVar3.a = z3;
+            l0aVar3.c = 104857600L;
+            l0aVar3.e("channels", sharedPreferences);
+        } else {
+            a = m0a.d("user", sharedPreferences);
+            b = m0a.d("groups", sharedPreferences);
+            c = m0a.d("channels", sharedPreferences);
+        }
+        a.d = (byte) 1;
+        b.d = (byte) 2;
+        c.d = (byte) 4;
+    }
+
+    public static LongSparseArray c(SharedPreferences sharedPreferences) {
+        LongSparseArray longSparseArray = new LongSparseArray();
+        int i = sharedPreferences.getInt("count", 0);
+        for (int i2 = 0; i2 < i; i2++) {
+            ?? l0aVar = new l0a();
+            l0aVar.d = sharedPreferences.getLong(i2 + "_dialog_id", 0L);
+            l0aVar.a = sharedPreferences.getBoolean(i2 + "_photo", false);
+            l0aVar.b = sharedPreferences.getBoolean(i2 + "_video", false);
+            l0aVar.c = sharedPreferences.getLong(i2 + "_limitVideo", 104857600L);
+            long j = l0aVar.d;
+            if (j != 0) {
+                longSparseArray.put(j, l0aVar);
+            }
+        }
+        return longSparseArray;
+    }
+
+    public static boolean d(int r7, defpackage.of4 r8, defpackage.k97 r9, int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y6f.d(int, of4, k97, int):boolean");
+    }
+
+    public static void e(SharedPreferences sharedPreferences, LongSparseArray longSparseArray) {
+        sharedPreferences.edit().clear().apply();
+        SharedPreferences.Editor edit = sharedPreferences.edit();
+        edit.putInt("count", longSparseArray.size());
+        for (int i = 0; i < longSparseArray.size(); i++) {
+            k0a k0aVar = (k0a) longSparseArray.valueAt(i);
+            edit.putLong(iq1.p(i, "_dialog_id"), k0aVar.d);
+            edit.putBoolean(i + "_photo", k0aVar.a);
+            edit.putBoolean(i + "_video", k0aVar.b);
+            edit.putLong(i + "_limitVideo", k0aVar.c);
+        }
+        edit.apply();
+    }
+
+    public static void f(int i) {
+        SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
+        if (i == 1) {
+            a.e("user", sharedPreferences);
+        } else if (i == 2) {
+            b.e("groups", sharedPreferences);
+        } else if (i == 4) {
+            c.e("channels", sharedPreferences);
         }
     }
 }

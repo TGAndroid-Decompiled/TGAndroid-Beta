@@ -1,72 +1,170 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.view.View;
-public final class rn {
-    public final lm a;
-    public final StaticLayout b;
-    public final float c;
-    public final int d;
-    public final float e;
-    public final float f;
-    public final float g;
-    public final float h;
-    public final un i;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class rn extends View {
+    public final byte a;
+    public final byte b;
+    public final byte c;
+    public int d;
+    public final ArrayList e;
+    public float f;
+    public float h;
+    public Integer n;
 
-    public rn(un unVar, StaticLayout staticLayout, float f, int i) {
-        float f2;
-        float f3;
-        float f4;
-        this.i = unVar;
-        this.b = staticLayout;
-        this.d = i;
-        this.c = f;
-        if (staticLayout != null && staticLayout.getLineCount() > 0) {
-            f2 = staticLayout.getLineLeft(0);
+    public rn(Context context) {
+        super(context);
+        this.e = new ArrayList();
+        this.a = (byte) 20;
+        this.b = (byte) 60;
+        this.c = (byte) 60;
+    }
+
+    public final void a(wb9 wb9Var) {
+        TLRPC.TL_availableReaction tL_availableReaction;
+        TLRPC.TL_availableReaction tL_availableReaction2;
+        TLRPC.Document document;
+        jm l;
+        String V;
+        if (wb9Var.f != null) {
+            tL_availableReaction = (TLRPC.TL_availableReaction) yw6.d0(uic.t0).r.get(wb9Var.f);
         } else {
-            f2 = 0.0f;
+            tL_availableReaction = null;
         }
-        this.e = f2;
-        if (staticLayout != null && staticLayout.getLineCount() > 0) {
-            f3 = staticLayout.getLineWidth(0);
+        if (tL_availableReaction == null) {
+            document = jm.e(uic.t0, wb9Var.g);
+            if (document != null && (V = k97.V(document, null, null)) != null) {
+                tL_availableReaction = (TLRPC.TL_availableReaction) yw6.d0(uic.t0).r.get(V);
+            }
+            tL_availableReaction2 = tL_availableReaction;
         } else {
-            f3 = 0.0f;
+            tL_availableReaction2 = tL_availableReaction;
+            document = null;
         }
-        this.f = f3;
-        if (staticLayout != null && staticLayout.getLineCount() > 0) {
-            f4 = staticLayout.getLineBaseline(0);
+        ArrayList arrayList = this.e;
+        if (document == null) {
+            if (tL_availableReaction2 != null) {
+                ImageReceiver imageReceiver = new ImageReceiver(null);
+                imageReceiver.p0(this);
+                int i = this.d;
+                this.d = i + 1;
+                imageReceiver.w1 = Integer.toString(i);
+                sr5 b = sr5.b(tL_availableReaction2.around_animation);
+                StringBuilder sb = new StringBuilder();
+                byte b2 = this.b;
+                sb.append((int) b2);
+                sb.append("_");
+                sb.append((int) b2);
+                sb.append("_nolimit");
+                imageReceiver.d0(b, sb.toString(), null, "tgs", tL_availableReaction2, 1);
+                imageReceiver.M(0);
+                imageReceiver.I();
+                arrayList.add(imageReceiver);
+                invalidate();
+                return;
+            }
+            l = jm.m(2, wb9Var.g, null, uic.t0);
         } else {
-            f4 = 0.0f;
+            l = jm.l(2, uic.t0, document);
         }
-        this.g = f4;
-        this.h = staticLayout != null ? staticLayout.getHeight() - this.g : 0.0f;
-        if (unVar.getCallback() instanceof View) {
-            this.a = pm.update(unVar.p, (View) unVar.getCallback(), this.a, staticLayout);
+        if (this.n != null) {
+            l.setColorFilter(new PorterDuffColorFilter(this.n.intValue(), PorterDuff.Mode.MULTIPLY));
+        }
+        lm a = lm.a(l, false, !l.c());
+        a.f(this);
+        arrayList.add(a);
+        invalidate();
+    }
+
+    public final void b(float f, float f2) {
+        setTranslationX(f - (getMeasuredWidth() / 2.0f));
+        float measuredHeight = f2 - (getMeasuredHeight() / 2.0f);
+        this.f = measuredHeight;
+        setTranslationY(measuredHeight + this.h);
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        int M = ul.M(this.c);
+        int M2 = ul.M(this.b);
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.e;
+            if (i < arrayList.size()) {
+                Object obj = arrayList.get(i);
+                if (obj instanceof ImageReceiver) {
+                    ImageReceiver imageReceiver = (ImageReceiver) obj;
+                    float f = M2;
+                    imageReceiver.i0((getMeasuredWidth() - M2) / 2.0f, (getMeasuredHeight() - M2) / 2.0f, f, f);
+                    imageReceiver.h(canvas, null);
+                } else if (obj instanceof lm) {
+                    lm lmVar = (lm) obj;
+                    lmVar.e((int) ((getMeasuredWidth() - M) / 2.0f), (int) ((getMeasuredHeight() - M) / 2.0f), (int) ((getMeasuredWidth() + M) / 2.0f), (int) ((getMeasuredHeight() + M) / 2.0f));
+                    lmVar.b(canvas);
+                    if (lmVar.c()) {
+                        lmVar.d(this);
+                        arrayList.remove(lmVar);
+                    }
+                }
+                i++;
+            } else {
+                return;
+            }
         }
     }
 
-    public final void a(Canvas canvas, float f) {
-        int i;
-        un unVar = this.i;
-        int i2 = unVar.C;
-        TextPaint textPaint = unVar.a;
-        int max = Math.max(0, Math.min(255, (int) (i2 * f)));
-        if (max != 0) {
-            textPaint.setAlpha(255);
-            if (unVar.V) {
-                textPaint.setShadowLayer(unVar.W, 0.0f, unVar.X, unVar.Y);
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ArrayList arrayList = this.e;
+        if (!arrayList.isEmpty()) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                if (obj instanceof ImageReceiver) {
+                    ((ImageReceiver) obj).K();
+                } else if (obj instanceof lm) {
+                    ((lm) obj).d(this);
+                }
             }
-            if (max < 255) {
-                i = canvas.saveLayerAlpha(null, max, 31);
+        }
+        arrayList.clear();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        byte b2 = this.b;
+        int max = Math.max((int) b, (int) b2);
+        byte b3 = this.c;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(ul.M(Math.max((int) b3, max)), 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(Math.max((int) b3, Math.max((int) b, (int) b2))), 1073741824));
+    }
+
+    public void setColor(int i) {
+        this.n = Integer.valueOf(i);
+        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY);
+        PorterDuffColorFilter porterDuffColorFilter2 = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.e;
+            if (i2 < arrayList.size()) {
+                Object obj = arrayList.get(i2);
+                if (obj instanceof ImageReceiver) {
+                    ((ImageReceiver) obj).p1 = porterDuffColorFilter;
+                } else if (obj instanceof lm) {
+                    ((lm) obj).a.setColorFilter(porterDuffColorFilter2);
+                }
+                i2++;
             } else {
-                i = -1;
-            }
-            this.b.draw(canvas);
-            pm.drawAnimatedEmojis(canvas, this.b, this.a, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, unVar.b0);
-            if (i != -1) {
-                canvas.restoreToCount(i);
+                return;
             }
         }
     }

@@ -1,32 +1,12 @@
 package defpackage;
+public final class u47 {
+    public final uh0 a;
+    public final p47 b;
+    public final t47 c;
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.VideoTrack;
-public final class u47 implements NativeLifecycleLock.NativePointerCallable {
-    public final byte a;
-    public final MediaStream b;
-    public final long c;
-    public final VideoTrack d;
-
-    public u47(MediaStream mediaStream, long j, VideoTrack videoTrack, byte b) {
-        this.a = b;
-        this.b = mediaStream;
-        this.c = j;
-        this.d = videoTrack;
-    }
-
-    @Override
-    public final Object call(long j) {
-        Boolean lambda$addTrack$2;
-        Boolean lambda$addPreservedTrack$4;
-        switch (this.a) {
-            case 0:
-                lambda$addTrack$2 = this.b.lambda$addTrack$2(this.c, this.d, j);
-                return lambda$addTrack$2;
-            default:
-                lambda$addPreservedTrack$4 = this.b.lambda$addPreservedTrack$4(this.c, this.d, j);
-                return lambda$addPreservedTrack$4;
-        }
+    public u47(uh0 uh0Var, p47 p47Var, t47 t47Var) {
+        this.a = uh0Var;
+        this.b = p47Var;
+        this.c = t47Var;
     }
 }

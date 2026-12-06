@@ -1,54 +1,56 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class xk1 {
-    public final byte a;
-    public char[] b;
-    public int c;
+import java.util.concurrent.atomic.AtomicReferenceArray;
+public final class xk1 extends k6a {
+    public final d21 g;
+    public final AtomicReferenceArray h;
 
-    public final void a(int i, int i2) {
-        int i3 = i2 + i;
-        char[] cArr = this.b;
-        if (cArr.length <= i3) {
-            int i4 = i << 1;
-            if (i3 < i4) {
-                i3 = i4;
+    public xk1(long j, xk1 xk1Var, d21 d21Var, int i) {
+        super(j, xk1Var, i);
+        this.g = d21Var;
+        this.h = new AtomicReferenceArray(f21.b << 1);
+    }
+
+    @Override
+    public final int g() {
+        return f21.b;
+    }
+
+    @Override
+    public final void h(int r5, defpackage.oz2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xk1.h(int, oz2):void");
+    }
+
+    public final boolean k(int i, Object obj, Object obj2) {
+        AtomicReferenceArray atomicReferenceArray;
+        int i2 = (i << 1) + 1;
+        do {
+            atomicReferenceArray = this.h;
+            if (atomicReferenceArray.compareAndSet(i2, obj, obj2)) {
+                return true;
             }
-            this.b = Arrays.copyOf(cArr, i3);
-        }
+        } while (atomicReferenceArray.get(i2) == obj);
+        return false;
     }
 
-    public final void b() {
-        wk1 wk1Var = wk1.c;
-        char[] cArr = this.b;
-        wk1Var.getClass();
-        cArr.getClass();
-        synchronized (wk1Var) {
-            int i = wk1Var.b;
-            if (cArr.length + i < dt.a) {
-                wk1Var.b = i + cArr.length;
-                wk1Var.a.addLast(cArr);
-            }
-        }
+    public final Object l(int i) {
+        return this.h.get((i << 1) + 1);
     }
 
-    public final void c(String str) {
-        str.getClass();
-        int length = str.length();
-        if (length == 0) {
-            return;
+    public final void m(int i, boolean z) {
+        if (z) {
+            d21 d21Var = this.g;
+            d21Var.getClass();
+            d21Var.F((this.d * f21.b) + i);
         }
-        a(this.c, length);
-        str.getChars(0, str.length(), this.b, this.c);
-        this.c += length;
+        i();
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                return new String(this.b, 0, this.c);
-            default:
-                return new String(this.b, 0, this.c);
-        }
+    public final void n(int i, Object obj) {
+        this.h.set(i << 1, obj);
+    }
+
+    public final void o(int i, xu5 xu5Var) {
+        this.h.set((i << 1) + 1, xu5Var);
     }
 }

@@ -1,16 +1,13 @@
 package defpackage;
+public final class oqc extends ee3 {
+    public final sqc F;
 
-import android.graphics.RectF;
-import android.view.ViewGroup;
-public final class oqc {
-    public final ViewGroup a;
-    public final nqc b;
-    public final RectF c = new RectF();
-    public boolean d;
-    public boolean e;
+    public oqc(sqc sqcVar) {
+        this.F = sqcVar;
+    }
 
-    public oqc(ViewGroup viewGroup, nqc nqcVar) {
-        this.a = viewGroup;
-        this.b = nqcVar;
+    @Override
+    public final void P(ef9 ef9Var) {
+        this.F.invalidate();
     }
 }

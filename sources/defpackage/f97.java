@@ -1,29 +1,77 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class f97 extends e97 {
-    public final byte u3;
-    public final i97 v3;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class f97 {
+    public long a;
+    public boolean b;
+    public boolean c;
+    public k97 h;
+    public boolean i;
+    public boolean j;
+    public final e97 m;
+    public boolean n;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public final HashMap f = new HashMap();
+    public final qm6 g = new qm6();
+    public int k = -1;
+    public int l = 800;
 
-    public f97(i97 i97Var, int i, TLRPC.TL_message tL_message, int i2) {
-        super(i, tL_message, true, false);
-        this.v3 = i97Var;
-        this.u3 = i2;
+    public f97() {
+        ?? obj = new Object();
+        obj.n = 1.0f;
+        this.m = obj;
     }
 
-    @Override
-    public final void n0(TLRPC.User user) {
-        super.n0(user);
-        if (this.u3 == 2) {
-            this.v3.b(this);
-        }
+    public final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f97.a():void");
     }
 
-    @Override
-    public final boolean o5() {
-        if (this.v3.k) {
-            return false;
+    public final k97 b(int i) {
+        ArrayList arrayList = this.d;
+        boolean isEmpty = arrayList.isEmpty();
+        HashMap hashMap = this.f;
+        if (!isEmpty && hashMap.isEmpty()) {
+            a();
         }
-        return super.o5();
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            k97 k97Var = (k97) arrayList.get(i2);
+            c97 c97Var = (c97) hashMap.get(k97Var);
+            if (c97Var != null && (c97Var.l & i) == i) {
+                return k97Var;
+            }
+        }
+        return null;
+    }
+
+    public final k97 c() {
+        int i;
+        if (this.n) {
+            i = 10;
+        } else {
+            i = 5;
+        }
+        return b(i);
+    }
+
+    public final c97 d(k97 k97Var) {
+        if (k97Var == null) {
+            return null;
+        }
+        c97 c97Var = (c97) this.f.get(k97Var);
+        if (c97Var == null) {
+            return (c97) this.g.f(k97Var.f1());
+        }
+        return c97Var;
+    }
+
+    public final float e(int i, int i2, float[] fArr) {
+        float f = 0.0f;
+        while (i < i2) {
+            f += fArr[i];
+            i++;
+        }
+        return this.l / f;
     }
 }

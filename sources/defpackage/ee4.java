@@ -1,62 +1,48 @@
 package defpackage;
 
-import org.telegram.messenger.a;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 public final class ee4 implements Runnable {
     public final byte a;
-    public final je4 b;
-    public final boolean c;
+    public final ne4 b;
+    public final oe4 c;
 
-    public ee4(je4 je4Var, boolean z, byte b) {
+    public ee4(ne4 ne4Var, oe4 oe4Var, byte b) {
         this.a = b;
-        this.b = je4Var;
-        this.c = z;
+        this.b = ne4Var;
+        this.c = oe4Var;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        je4 je4Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                try {
-                    je4Var.i(0, z, false);
+                ne4 ne4Var = this.b;
+                oe4 oe4Var = this.c;
+                ArrayList arrayList = ne4Var.m;
+                if (arrayList == null) {
+                    arrayList = new ArrayList();
+                    ne4Var.m = arrayList;
+                }
+                if (oe4Var != null && !arrayList.contains(oe4Var)) {
+                    ne4Var.m.add(oe4Var);
+                }
+                if (!ne4Var.m.isEmpty()) {
+                    Utilities.d.a(ne4Var.f1);
+                }
+                if (oe4Var != null && ne4Var.Y != 1 && ne4Var.Y != 0) {
+                    oe4Var.a();
                     return;
-                } catch (Exception unused) {
-                    je4Var.h(0, false);
-                    return;
                 }
-            case 1:
-                String str = je4Var.P0;
-                if (e21.a) {
-                    ef4.b("finished downloading file to " + je4Var.L0 + " time = " + (System.currentTimeMillis() - je4Var.d1) + " dc = " + je4Var.T + " size = " + pl.j0(je4Var.b0, false, false));
-                }
-                if (z) {
-                    int i = je4Var.b1;
-                    if (i == 50331648) {
-                        g9b.c(je4Var.R).g(a.f(), 3, 1);
-                    } else if (i == 33554432) {
-                        g9b.c(je4Var.R).g(a.f(), 2, 1);
-                    } else if (i == 16777216) {
-                        g9b.c(je4Var.R).g(a.f(), 4, 1);
-                    } else if (i == 67108864) {
-                        if (str != null && (str.toLowerCase().endsWith("mp3") || str.toLowerCase().endsWith("m4a"))) {
-                            g9b.c(je4Var.R).g(a.f(), 7, 1);
-                        } else {
-                            g9b.c(je4Var.R).g(a.f(), 5, 1);
-                        }
-                    }
-                }
-                je4Var.g0.c(je4Var, je4Var.L0);
                 return;
             default:
-                je4Var.Q = 0L;
-                je4Var.c(null, true, true);
-                je4Var.y = z;
-                if (je4Var.j0 != 0 && !je4Var.e && !je4Var.j && !je4Var.r0) {
-                    je4Var.r();
+                ne4 ne4Var2 = this.b;
+                oe4 oe4Var2 = this.c;
+                if (ne4Var2.m != null) {
+                    if4.d("FileLoadOperation " + ne4Var2.r + " removing stream listener " + oe4Var2);
+                    ne4Var2.m.remove(oe4Var2);
+                    return;
                 }
-                je4Var.q(-1);
                 return;
         }
     }

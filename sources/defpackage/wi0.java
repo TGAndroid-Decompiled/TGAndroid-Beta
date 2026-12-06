@@ -1,32 +1,33 @@
 package defpackage;
+public final class wi0 {
+    public static final String b;
+    public static final String c;
+    public static final wi0 d;
+    public static final wi0 e;
+    public final boolean a;
 
-import java.util.Collections;
-public final class wi0 implements Runnable {
-    public final byte a;
-    public final bj0 b;
-
-    public wi0(bj0 bj0Var, byte b) {
-        this.a = b;
-        this.b = bj0Var;
+    static {
+        r41 r41Var = wsb.c;
+        b = "\u200e";
+        c = "\u200f";
+        d = new wi0(false);
+        e = new wi0(true);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        bj0 bj0Var = this.b;
-        switch (b) {
-            case 0:
-                bj0Var.getClass();
-                try {
-                    bj0Var.o(Collections.singletonList(bj0.k), new xi0(bj0Var, (byte) 0));
-                    return;
-                } catch (Exception e) {
-                    ef4.g(e, true);
-                    return;
-                }
-            default:
-                bj0Var.q();
-                return;
-        }
+    public wi0(boolean z) {
+        r41 r41Var = wsb.a;
+        this.a = z;
+    }
+
+    public static int a(java.lang.CharSequence r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wi0.a(java.lang.CharSequence):int");
+    }
+
+    public static int b(java.lang.CharSequence r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wi0.b(java.lang.CharSequence):int");
+    }
+
+    public final android.text.SpannableStringBuilder c(java.lang.CharSequence r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wi0.c(java.lang.CharSequence):android.text.SpannableStringBuilder");
     }
 }

@@ -1,49 +1,25 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.Locale;
-public final class rua {
-    public final long a;
-    public final long b;
-    public final int c;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class rua extends FrameLayout {
+    public final nua a;
+    public final View b;
 
-    public rua(long j, int i, long j2) {
-        boolean z;
-        if (j < j2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        q4f.f(z);
-        this.a = j;
-        this.b = j2;
-        this.c = i;
+    public rua(Context context, nvb nvbVar) {
+        super(context);
+        View view = new View(context);
+        this.b = view;
+        addView(view, n0f.o(-1, -1));
+        qwb.h(svb.h5, nvbVar, view);
+        nua nuaVar = new nua(context, nvbVar);
+        this.a = nuaVar;
+        addView(nuaVar, n0f.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
+        qwb.Z(this, getContext(), 2131231237, svb.b7);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && rua.class == obj.getClass()) {
-            rua ruaVar = (rua) obj;
-            if (this.a == ruaVar.a && this.b == ruaVar.b && this.c == ruaVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Integer.valueOf(this.c));
-    }
-
-    public final String toString() {
-        String str = wjc.a;
-        Locale locale = Locale.US;
-        StringBuilder o = xq8.o(this.a, "Segment: startTimeMs=", ", endTimeMs=");
-        o.append(this.b);
-        o.append(", speedDivisor=");
-        o.append(this.c);
-        return o.toString();
+    public void setCallBack(mua muaVar) {
+        this.a.setCallback(muaVar);
     }
 }

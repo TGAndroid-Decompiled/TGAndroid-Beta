@@ -1,12 +1,23 @@
 package defpackage;
 
-import java.io.IOException;
-public final class cl2 extends IOException {
-    public cl2(long r4, int r6, long r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cl2.<init>(long, int, long):void");
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
+public final class cl2 {
+    public static final int e = 0;
+    public final pzb a;
+    public final List b;
+    public final a45 c;
+    public final String d;
+
+    static {
+        DesugarCollections.unmodifiableList(new ArrayList());
     }
 
-    public cl2(int i) {
-        this(-9223372036854775807L, i, -9223372036854775807L);
+    public cl2(pzb pzbVar, List list, a45 a45Var, String str) {
+        this.a = pzbVar;
+        this.b = list;
+        this.c = a45Var;
+        this.d = str;
     }
 }

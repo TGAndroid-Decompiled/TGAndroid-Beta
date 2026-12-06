@@ -1,63 +1,31 @@
 package defpackage;
-public final class yr1 extends pc2 {
-    public Runnable W;
-    public final bw1 X;
+public final class yr1 implements q7, qu1 {
+    public final gw1 a;
 
-    public yr1(bw1 bw1Var, bw1 bw1Var2, wr1 wr1Var, hvb hvbVar) {
-        super(bw1Var2, wr1Var, hvbVar);
-        this.X = bw1Var;
+    public yr1(gw1 gw1Var) {
+        this.a = gw1Var;
     }
 
     @Override
-    public final void F() {
-        bw1 bw1Var = this.X;
-        if (bw1Var.ga == -1) {
-            bw1Var.ga = bw1Var.getNotificationCenter().p(bw1.Sd, bw1Var.ga, false);
-        }
+    public final void Q() {
+        o1a.d(new xm1(this.a, (byte) 0));
     }
 
     @Override
-    public final void N() {
-        super.N();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            pl.r(runnable);
-            this.W = null;
-        }
-        xr1 xr1Var = new xr1(this, (byte) 1);
-        this.W = xr1Var;
-        pl.e3(xr1Var);
+    public final void j(String str) {
+        this.a.sa(str, false);
     }
 
     @Override
-    public final void V() {
-        bw1 bw1Var = this.X;
-        bw1Var.ga = bw1Var.getNotificationCenter().p(bw1.Sd, bw1Var.ga, false);
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            pl.r(runnable);
-            this.W = null;
-        }
-        if (e21.a) {
-            ef4.b("chatItemAnimator disable notifications");
-        }
-        p1 p1Var = bw1Var.a0.getAdjustPanLayoutHelper().h;
-        pl.r(p1Var);
-        p1Var.run();
-        fy1 fy1Var = bw1Var.a0.M4;
-        pl.r(fy1Var);
-        fy1Var.run();
+    public final void o(int i) {
+        this.a.k(i, 0, true, 0, true, 0);
     }
 
     @Override
-    public final void g() {
-        super.g();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            pl.r(runnable);
-        }
-        xr1 xr1Var = new xr1(this, (byte) 0);
-        this.W = xr1Var;
-        pl.e3(xr1Var);
+    public final void n() {
+    }
+
+    @Override
+    public final void g(boolean z, boolean z2) {
     }
 }

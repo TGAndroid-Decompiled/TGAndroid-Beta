@@ -1,59 +1,35 @@
 package defpackage;
-
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.MappedByteBuffer;
 public abstract class e2f {
-    public static pk7 a(MappedByteBuffer mappedByteBuffer) {
-        long j;
-        ByteBuffer duplicate = mappedByteBuffer.duplicate();
-        duplicate.order(ByteOrder.BIG_ENDIAN);
-        duplicate.position(duplicate.position() + 4);
-        int i = duplicate.getShort() & 65535;
-        if (i <= 100) {
-            duplicate.position(duplicate.position() + 6);
-            int i2 = 0;
-            while (true) {
-                if (i2 < i) {
-                    int i3 = duplicate.getInt();
-                    duplicate.position(duplicate.position() + 4);
-                    j = duplicate.getInt() & 4294967295L;
-                    duplicate.position(duplicate.position() + 4);
-                    if (1835365473 == i3) {
-                        break;
-                    }
-                    i2++;
-                } else {
-                    j = -1;
-                    break;
-                }
-            }
-            if (j != -1) {
-                duplicate.position(duplicate.position() + ((int) (j - duplicate.position())));
-                duplicate.position(duplicate.position() + 12);
-                long j2 = duplicate.getInt() & 4294967295L;
-                for (int i4 = 0; i4 < j2; i4++) {
-                    int i5 = duplicate.getInt();
-                    long j3 = duplicate.getInt() & 4294967295L;
-                    duplicate.getInt();
-                    if (1164798569 == i5 || 1701669481 == i5) {
-                        duplicate.position((int) (j3 + j));
-                        ?? ipbVar = new ipb();
-                        duplicate.order(ByteOrder.LITTLE_ENDIAN);
-                        int position = duplicate.position() + duplicate.getInt(duplicate.position());
-                        ipbVar.b = duplicate;
-                        ipbVar.a = position;
-                        int i6 = position - duplicate.getInt(position);
-                        ipbVar.c = i6;
-                        ipbVar.d = ipbVar.b.getShort(i6);
-                        return ipbVar;
+    public static tm8 a(tm8 tm8Var, tm8 tm8Var2) {
+        if (tm8Var != null) {
+            on4 on4Var = tm8Var.a;
+            if (tm8Var2 != null) {
+                sm8 sm8Var = new sm8();
+                for (int i = 0; i < on4Var.a.size(); i++) {
+                    if (tm8Var2.a(on4Var.a(i))) {
+                        sm8Var.a.b(on4Var.a(i));
                     }
                 }
+                return sm8Var.b();
             }
-            zt3.d("Cannot read metadata.");
-            return null;
         }
-        zt3.d("Cannot read metadata.");
-        return null;
+        return tm8.b;
+    }
+
+    public static void b(xm8 xm8Var, m17 m17Var) {
+        int i = m17Var.b;
+        long j = m17Var.c;
+        ys5 ys5Var = m17Var.a;
+        if (i == -1) {
+            if (xm8Var.m0(20)) {
+                xm8Var.N0(ys5Var);
+            } else if (!ys5Var.isEmpty()) {
+                xm8Var.D0((tx6) ys5Var.get(0));
+            }
+        } else if (xm8Var.m0(20)) {
+            xm8Var.T(ys5Var, m17Var.b, j);
+        } else if (!ys5Var.isEmpty()) {
+            xm8Var.r((tx6) ys5Var.get(0), j);
+        }
     }
 }

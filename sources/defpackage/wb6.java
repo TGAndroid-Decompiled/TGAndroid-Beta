@@ -1,43 +1,16 @@
 package defpackage;
+public abstract class wb6 {
+    public static final vb6 a;
+    public static final vb6 b;
 
-import android.view.View;
-import android.widget.AdapterView;
-import androidx.appcompat.widget.SearchView;
-public final class wb6 implements AdapterView.OnItemSelectedListener {
-    public final byte a;
-    public final Object b;
-
-    public wb6(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final void onItemSelected(AdapterView adapterView, View view, int i, long j) {
-        yt3 yt3Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                if (i != -1 && (yt3Var = ((bc6) obj).c) != null) {
-                    yt3Var.setListSelectionHidden(false);
-                    return;
-                }
-                return;
-            default:
-                ((SearchView) obj).n(i);
-                return;
+    static {
+        o39 o39Var = o39.c;
+        vb6 vb6Var = null;
+        try {
+            vb6Var = (vb6) Class.forName("androidx.datastore.preferences.protobuf.ListFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-    }
-
-    @Override
-    public final void onNothingSelected(AdapterView adapterView) {
-        byte b = this.a;
-    }
-
-    private final void a(AdapterView adapterView) {
-    }
-
-    private final void b(AdapterView adapterView) {
+        a = vb6Var;
+        b = new Object();
     }
 }

@@ -1,9 +1,15 @@
 package defpackage;
-public final class yl2 {
-    public final String a;
-    public mt8 b;
 
-    public yl2(String str) {
-        this.a = str;
+import org.telegram.utils.code.highlight.PrismaHighlighter;
+public final class yl2 implements AutoCloseable {
+    public final PrismaHighlighter a;
+
+    public yl2(PrismaHighlighter prismaHighlighter) {
+        this.a = prismaHighlighter;
+    }
+
+    @Override
+    public final void close() {
+        this.a.close();
     }
 }

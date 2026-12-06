@@ -1,36 +1,53 @@
 package defpackage;
-public final class sz5 extends qz5 {
-    public final a06 e;
-    public final tz5 f;
-    public final ni2 h;
-    public final Object n;
 
-    public sz5(a06 a06Var, tz5 tz5Var, ni2 ni2Var, Object obj) {
-        this.e = a06Var;
-        this.f = tz5Var;
-        this.h = ni2Var;
-        this.n = obj;
-    }
+import java.util.concurrent.CancellationException;
+public final class sz5 extends CancellationException {
+    public final transient rz5 a;
 
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final void l(Throwable th) {
-        ni2 ni2Var = this.h;
-        ni2 E = a06.E(ni2Var);
-        a06 a06Var = this.e;
-        tz5 tz5Var = this.f;
-        Object obj = this.n;
-        if (E == null || !a06Var.O(tz5Var, E, obj)) {
-            tz5Var.a.c(new pb6(2), 2);
-            ni2 E2 = a06.E(ni2Var);
-            if (E2 != null && a06Var.O(tz5Var, E2, obj)) {
-                return;
-            }
-            a06Var.f(a06Var.p(tz5Var, obj));
+    public sz5(String str, Throwable th, rz5 rz5Var) {
+        super(str);
+        this.a = rz5Var;
+        if (th != null) {
+            initCause(th);
         }
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof sz5) {
+                sz5 sz5Var = (sz5) obj;
+                if (!dw5.a(sz5Var.getMessage(), getMessage()) || !dw5.a(sz5Var.a, this.a) || !dw5.a(sz5Var.getCause(), getCause())) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final Throwable fillInStackTrace() {
+        setStackTrace(new StackTraceElement[0]);
+        return this;
+    }
+
+    public final int hashCode() {
+        int i;
+        String message = getMessage();
+        message.getClass();
+        int hashCode = (this.a.hashCode() + (message.hashCode() * 31)) * 31;
+        Throwable cause = getCause();
+        if (cause != null) {
+            i = cause.hashCode();
+        } else {
+            i = 0;
+        }
+        return hashCode + i;
+    }
+
+    @Override
+    public final String toString() {
+        return super.toString() + "; job=" + this.a;
     }
 }

@@ -1,41 +1,89 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
 import android.graphics.Canvas;
-import android.graphics.ComposeShader;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.Shader;
-public final class ts2 extends qs2 {
-    public final kja d;
-    public final kja e;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
+public final class ts2 extends Drawable {
+    public final Drawable a;
+    public final Drawable b;
+    public int d;
+    public int e;
+    public final ArrayList c = new ArrayList();
+    public boolean f = false;
+    public final zm g = new zm(new ge2(this, (byte) 14), 420, n63.h);
+    public int h = 255;
 
-    public ts2() {
-        super((byte) 0);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        this.d = new kja(tileMode);
-        this.e = new kja(tileMode);
+    public ts2(Drawable drawable, Drawable drawable2) {
+        this.a = drawable;
+        this.b = drawable2;
+    }
+
+    public final void a(int i, int i2) {
+        this.d = i;
+        this.e = i2;
+    }
+
+    public final void b(boolean z) {
+        if (this.f == z) {
+            return;
+        }
+        this.f = z;
+        ArrayList arrayList = this.c;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((View) obj).invalidate();
+        }
+        invalidateSelf();
     }
 
     @Override
-    public final void D(Canvas canvas, j3d j3dVar) {
-        Paint paint = (Paint) this.a;
-        boolean f = f(j3dVar.k, j3dVar);
-        Bitmap bitmap = j3dVar.h;
-        kja kjaVar = this.d;
-        boolean c = f | kjaVar.c(bitmap);
-        Bitmap d = j3dVar.d();
-        kja kjaVar2 = this.e;
-        boolean c2 = c | kjaVar2.c(d);
-        BitmapShader bitmapShader = kjaVar.d;
-        Matrix matrix = j3dVar.c;
-        bitmapShader.setLocalMatrix(matrix);
-        kjaVar2.d.setLocalMatrix(matrix);
-        if (c2 || paint.getShader() == null) {
-            paint.setShader(new ComposeShader(kjaVar.d, new ComposeShader(kjaVar2.d, ((kja) this.b).d, PorterDuff.Mode.DST_IN), PorterDuff.Mode.SRC_OVER));
+    public final void draw(Canvas canvas) {
+        float d = this.g.d(this.f);
+        int i = this.h;
+        Drawable drawable = this.a;
+        drawable.setAlpha(i);
+        drawable.setBounds(getBounds());
+        drawable.draw(canvas);
+        if (d > 0.0f) {
+            Drawable drawable2 = this.b;
+            drawable2.setAlpha((int) (this.h * d));
+            drawable2.setBounds(getBounds().left + this.d, getBounds().top + this.e, drawable2.getIntrinsicWidth() + getBounds().left + this.d, drawable2.getIntrinsicHeight() + getBounds().top + this.e);
+            float T1 = ul.T1(0.5f, 1.0f, d);
+            canvas.save();
+            canvas.scale(T1, T1, drawable2.getBounds().centerX(), drawable2.getBounds().centerY());
+            drawable2.draw(canvas);
+            canvas.restore();
         }
-        c(canvas, j3dVar);
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return this.a.getIntrinsicHeight();
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return this.a.getIntrinsicWidth();
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.h = i;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+        this.b.setColorFilter(colorFilter);
     }
 }

@@ -1,24 +1,25 @@
 package defpackage;
-
-import android.os.Build;
-import android.os.Trace;
-import android.util.Log;
-public abstract class z8c {
-    public static final int a = 0;
+public final class z8c {
+    public static final z8c a;
+    public static final z8c b;
+    public static final z8c c;
+    public static final z8c[] d;
 
     static {
-        if (Build.VERSION.SDK_INT < 29) {
-            try {
-                Trace.class.getField("TRACE_TAG_APP").getLong(null);
-                Class cls = Long.TYPE;
-                Trace.class.getMethod("isTagEnabled", cls);
-                Class cls2 = Integer.TYPE;
-                Trace.class.getMethod("asyncTraceBegin", cls, String.class, cls2);
-                Trace.class.getMethod("asyncTraceEnd", cls, String.class, cls2);
-                Trace.class.getMethod("traceCounter", cls, String.class, cls2);
-            } catch (Exception e) {
-                Log.i("TraceCompat", "Unable to initialize via reflection.", e);
-            }
-        }
+        ?? r0 = new Enum("TOP", 0);
+        a = r0;
+        ?? r1 = new Enum("LEFT", 1);
+        b = r1;
+        ?? r3 = new Enum("BOTTOM", 2);
+        c = r3;
+        d = new z8c[]{r0, r1, r3};
+    }
+
+    public static z8c valueOf(String str) {
+        return (z8c) Enum.valueOf(z8c.class, str);
+    }
+
+    public static z8c[] values() {
+        return (z8c[]) d.clone();
     }
 }

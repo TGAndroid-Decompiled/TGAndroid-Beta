@@ -1,85 +1,167 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.text.TextPaint;
-import android.util.TypedValue;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public class jk5 extends EditTextBoldCursor {
-    public final TextPaint N1;
-    public String O1;
-    public final Rect P1;
+import java.util.Collections;
+import java.util.List;
+public final class jk5 {
+    public final List a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final int j;
+    public final int k;
+    public final float l;
+    public final int m;
+    public final String n;
+    public final z6d o;
 
-    public jk5(Context context) {
-        super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.N1 = textPaint;
-        this.P1 = new Rect();
-        textPaint.setColor(lvb.w0(null, lvb.H6, false));
+    public jk5(List list, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, float f, int i11, String str, z6d z6dVar) {
+        this.a = list;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = i5;
+        this.g = i6;
+        this.h = i7;
+        this.i = i8;
+        this.j = i9;
+        this.k = i10;
+        this.l = f;
+        this.m = i11;
+        this.n = str;
+        this.o = z6dVar;
     }
 
-    public String getHintText() {
-        return this.O1;
-    }
-
-    @Override
-    public void onDraw(Canvas canvas) {
-        float measureText;
-        Rect rect;
-        Canvas canvas2;
-        if (this.O1 != null && length() < this.O1.length()) {
-            int i = 0;
-            float f = 0.0f;
-            while (i < this.O1.length()) {
-                int length = length();
-                TextPaint textPaint = this.N1;
-                if (i < length) {
-                    measureText = getPaint().measureText(getText(), i, i + 1);
-                } else {
-                    measureText = textPaint.measureText(this.O1, i, i + 1);
-                }
-                if (i < length()) {
-                    f += measureText;
-                    canvas2 = canvas;
-                } else {
-                    int color = textPaint.getColor();
-                    canvas.save();
-                    String str = this.O1;
-                    textPaint.getTextBounds(str, 0, str.length(), this.P1);
-                    B(i);
-                    canvas2 = canvas;
-                    canvas2.drawText(this.O1, i, i + 1, f, (rect.height() + getHeight()) / 2.0f, (Paint) textPaint);
-                    f += measureText;
-                    canvas2.restore();
-                    textPaint.setColor(color);
-                }
-                i++;
-                canvas = canvas2;
+    public static jk5 a(r48 r48Var, boolean z, z6d z6dVar) {
+        String str;
+        boolean z2;
+        List singletonList;
+        j40 h;
+        int i;
+        int i2 = 4;
+        try {
+            if (z) {
+                r48Var.O(4);
+            } else {
+                r48Var.O(21);
             }
+            int A = r48Var.A() & 3;
+            int A2 = r48Var.A();
+            int i3 = r48Var.b;
+            int i4 = 0;
+            int i5 = 0;
+            int i6 = 0;
+            while (true) {
+                z2 = true;
+                if (i5 >= A2) {
+                    break;
+                }
+                r48Var.O(1);
+                int H = r48Var.H();
+                for (int i7 = 0; i7 < H; i7++) {
+                    int H2 = r48Var.H();
+                    i6 += H2 + 4;
+                    r48Var.O(H2);
+                }
+                i5++;
+            }
+            r48Var.N(i3);
+            byte[] bArr = new byte[i6];
+            z6d z6dVar2 = z6dVar;
+            int i8 = -1;
+            int i9 = -1;
+            int i10 = -1;
+            int i11 = -1;
+            int i12 = -1;
+            int i13 = -1;
+            int i14 = -1;
+            int i15 = -1;
+            int i16 = -1;
+            int i17 = -1;
+            float f = 1.0f;
+            String str2 = null;
+            int i18 = 0;
+            int i19 = 0;
+            while (i18 < A2) {
+                int A3 = r48Var.A() & 63;
+                int H3 = r48Var.H();
+                int i20 = i4;
+                z6d z6dVar3 = z6dVar2;
+                while (i20 < H3) {
+                    boolean z3 = z2;
+                    int H4 = r48Var.H();
+                    int i21 = A;
+                    System.arraycopy(fod.a, i4, bArr, i19, i2);
+                    int i22 = i19 + 4;
+                    System.arraycopy(r48Var.a, r48Var.b, bArr, i22, H4);
+                    if (A3 == 32 && i20 == 0) {
+                        z6dVar3 = fod.j(i22, i22 + H4, bArr);
+                    } else {
+                        if (A3 == 33 && i20 == 0) {
+                            wo7 i23 = fod.i(bArr, i22, i22 + H4, z6dVar3);
+                            i8 = i23.a + 1;
+                            i9 = i23.g;
+                            int i24 = i23.h;
+                            i11 = i23.c + 8;
+                            i12 = i23.d + 8;
+                            int i25 = i23.k;
+                            i10 = i24;
+                            int i26 = i23.l;
+                            int i27 = i23.m;
+                            float f2 = i23.i;
+                            int i28 = i23.j;
+                            to7 to7Var = i23.b;
+                            if (to7Var != null) {
+                                i = i28;
+                                str2 = mm2.a(to7Var.a, to7Var.c, to7Var.d, to7Var.f, to7Var.b, to7Var.e);
+                            } else {
+                                i = i28;
+                            }
+                            i17 = i;
+                            f = f2;
+                            i15 = i27;
+                            i14 = i26;
+                            i13 = i25;
+                        } else if (A3 == 39 && i20 == 0 && (h = fod.h(i22, i22 + H4, bArr)) != null && z6dVar3 != null) {
+                            i4 = 0;
+                            if (h.a == ((so7) ((ys5) z6dVar3.b).get(0)).b) {
+                                i16 = 4;
+                            } else {
+                                i16 = 5;
+                            }
+                        }
+                        i4 = 0;
+                    }
+                    i19 = i22 + H4;
+                    r48Var.O(H4);
+                    i20++;
+                    z2 = z3;
+                    A = i21;
+                    i2 = 4;
+                }
+                i18++;
+                z6dVar2 = z6dVar3;
+                i2 = 4;
+            }
+            int i29 = A;
+            if (i6 == 0) {
+                singletonList = Collections.EMPTY_LIST;
+            } else {
+                singletonList = Collections.singletonList(bArr);
+            }
+            return new jk5(singletonList, i29 + 1, i8, i9, i10, i11, i12, i13, i14, i15, i16, f, i17, str2, z6dVar2);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            if (z) {
+                str = "L-HEVC config";
+            } else {
+                str = "HEVC config";
+            }
+            throw u48.a("Error parsing".concat(str), e);
         }
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        invalidate();
-    }
-
-    public void setHintText(String str) {
-        this.O1 = str;
-        invalidate();
-        setText(getText());
-    }
-
-    @Override
-    public void setTextSize(int i, float f) {
-        super.setTextSize(i, f);
-        this.N1.setTextSize(TypedValue.applyDimension(i, f, getResources().getDisplayMetrics()));
-    }
-
-    public void B(int i) {
     }
 }

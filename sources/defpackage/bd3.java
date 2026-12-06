@@ -1,234 +1,315 @@
 package defpackage;
 
-import java.io.EOFException;
-import java.io.InterruptedIOException;
-import java.util.Arrays;
-public final class bd3 implements fa4 {
-    public final y83 b;
-    public final long c;
-    public long d;
-    public int f;
-    public int h;
-    public byte[] e = new byte[65536];
-    public final byte[] a = new byte[4096];
+import android.media.ResourceBusyException;
+import android.media.UnsupportedSchemeException;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.IdentityHashMap;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+public final class bd3 implements wt3 {
+    public final Set E;
+    public int F;
+    public i84 G;
+    public xc3 H;
+    public xc3 I;
+    public Looper J;
+    public Handler K;
+    public byte[] L;
+    public cn8 M;
+    public volatile d1 N;
+    public final UUID a;
+    public final ql4 b;
+    public final dl4 c;
+    public final HashMap d;
+    public final boolean e;
+    public final int[] f;
+    public final boolean h;
+    public final fj2 n;
+    public final lff r;
+    public final ad3 s;
+    public final int w;
+    public final ArrayList x;
+    public final Set y;
 
-    static {
-        ox6.a("media3.extractor");
+    public bd3(UUID uuid, dl4 dl4Var, HashMap hashMap, boolean z, int[] iArr, boolean z2, lff lffVar) {
+        uuid.getClass();
+        u4f.e("Use C.CLEARKEY_UUID instead", !s61.c.equals(uuid));
+        this.a = uuid;
+        this.b = vu4.d;
+        this.c = dl4Var;
+        this.d = hashMap;
+        this.e = z;
+        this.f = iArr;
+        this.h = z2;
+        this.r = lffVar;
+        this.n = new fj2((byte) 20);
+        this.s = new ad3(this, (byte) 0);
+        this.x = new ArrayList();
+        this.y = Collections.newSetFromMap(new IdentityHashMap());
+        this.E = Collections.newSetFromMap(new IdentityHashMap());
+        this.w = 300000;
     }
 
-    public bd3(y83 y83Var, long j, long j2) {
-        this.b = y83Var;
-        this.d = j;
-        this.c = j2;
-    }
-
-    public final boolean a(int i, boolean z) {
-        f(i);
-        int i2 = this.h - this.f;
-        while (i2 < i) {
-            bd3 bd3Var = this;
-            int i3 = i;
-            boolean z2 = z;
-            i2 = bd3Var.j(this.e, this.f, i3, i2, z2);
-            if (i2 == -1) {
-                return false;
+    public static boolean d(xc3 xc3Var) {
+        xc3Var.p();
+        if (xc3Var.p == 1) {
+            pt3 g = xc3Var.g();
+            g.getClass();
+            Throwable cause = g.getCause();
+            if ((cause instanceof ResourceBusyException) || cse.c(cause)) {
+                return true;
             }
-            bd3Var.h = bd3Var.f + i2;
-            this = bd3Var;
-            i = i3;
-            z = z2;
-        }
-        this.f += i;
-        return true;
-    }
-
-    @Override
-    public final void b(int i, int i2, byte[] bArr) {
-        d(bArr, i, i2, false);
-    }
-
-    @Override
-    public final boolean c(byte[] bArr, int i, int i2, boolean z) {
-        int min;
-        int i3 = this.h;
-        if (i3 == 0) {
-            min = 0;
-        } else {
-            min = Math.min(i3, i2);
-            System.arraycopy(this.e, 0, bArr, i, min);
-            m(min);
-        }
-        int i4 = min;
-        while (i4 < i2 && i4 != -1) {
-            i4 = j(bArr, i, i2, i4, z);
-        }
-        if (i4 != -1) {
-            this.d += i4;
-        }
-        if (i4 == -1) {
             return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean d(byte[] bArr, int i, int i2, boolean z) {
-        if (!a(i2, z)) {
-            return false;
-        }
-        System.arraycopy(this.e, this.f - i2, bArr, i, i2);
-        return true;
-    }
-
-    @Override
-    public final long e() {
-        return this.d + this.f;
-    }
-
-    public final void f(int i) {
-        int i2 = this.f + i;
-        byte[] bArr = this.e;
-        if (i2 > bArr.length) {
-            this.e = Arrays.copyOf(this.e, wjc.i(bArr.length << 1, 65536 + i2, i2 + 524288));
-        }
-    }
-
-    @Override
-    public final void g(int i) {
-        a(i, false);
-    }
-
-    @Override
-    public final long getLength() {
-        return this.c;
-    }
-
-    @Override
-    public final long getPosition() {
-        return this.d;
-    }
-
-    public final int h(int i, int i2, byte[] bArr) {
-        bd3 bd3Var;
-        int min;
-        f(i2);
-        int i3 = this.h;
-        int i4 = this.f;
-        int i5 = i3 - i4;
-        if (i5 == 0) {
-            bd3Var = this;
-            min = bd3Var.j(this.e, i4, i2, 0, true);
-            if (min == -1) {
-                return -1;
-            }
-            bd3Var.h += min;
-        } else {
-            bd3Var = this;
-            min = Math.min(i2, i5);
-        }
-        System.arraycopy(bd3Var.e, bd3Var.f, bArr, i, min);
-        bd3Var.f += min;
-        return min;
-    }
-
-    @Override
-    public final void i() {
-        this.f = 0;
-    }
-
-    public final int j(byte[] bArr, int i, int i2, int i3, boolean z) {
-        if (!Thread.interrupted()) {
-            int read = this.b.read(bArr, i + i3, i2 - i3);
-            if (read == -1) {
-                if (i3 == 0 && z) {
-                    return -1;
-                }
-                throw new EOFException();
-            }
-            return i3 + read;
-        }
-        throw new InterruptedIOException();
-    }
-
-    public final int k(int i) {
-        bd3 bd3Var;
-        int min = Math.min(this.h, i);
-        m(min);
-        if (min == 0) {
-            byte[] bArr = this.a;
-            bd3Var = this;
-            min = bd3Var.j(bArr, 0, Math.min(i, bArr.length), 0, true);
-        } else {
-            bd3Var = this;
-        }
-        if (min != -1) {
-            bd3Var.d += min;
-        }
-        return min;
-    }
-
-    public final boolean l(int i, boolean z) {
-        int min = Math.min(this.h, i);
-        m(min);
-        int i2 = min;
-        while (i2 < i && i2 != -1) {
-            byte[] bArr = this.a;
-            i2 = j(bArr, -i2, Math.min(i, bArr.length + i2), i2, z);
-        }
-        if (i2 != -1) {
-            this.d += i2;
-        }
-        if (i2 != -1) {
-            return true;
         }
         return false;
     }
 
-    public final void m(int i) {
-        byte[] bArr;
-        int i2 = this.h - i;
-        this.h = i2;
-        this.f = 0;
-        byte[] bArr2 = this.e;
-        if (i2 < bArr2.length - 524288) {
-            bArr = new byte[65536 + i2];
+    public static ArrayList h(ot3 ot3Var, UUID uuid, boolean z) {
+        ArrayList arrayList = new ArrayList(ot3Var.d);
+        for (int i = 0; i < ot3Var.d; i++) {
+            nt3 nt3Var = ot3Var.a[i];
+            if ((nt3Var.a(uuid) || (s61.d.equals(uuid) && nt3Var.a(s61.c))) && (nt3Var.e != null || z)) {
+                arrayList.add(nt3Var);
+            }
+        }
+        return arrayList;
+    }
+
+    @Override
+    public final void a() {
+        i84 esfVar;
+        j(true);
+        int i = this.F;
+        this.F = i + 1;
+        if (i == 0) {
+            if (this.G == null) {
+                UUID uuid = this.a;
+                this.b.getClass();
+                try {
+                    try {
+                        esfVar = new vu4(uuid);
+                    } catch (cic unused) {
+                        vnd.c("FrameworkMediaDrm", "Failed to instantiate a FrameworkMediaDrm for uuid: " + uuid + ".");
+                        esfVar = new esf((byte) 18);
+                    }
+                    this.G = esfVar;
+                    esfVar.f(new in6(this));
+                } catch (UnsupportedSchemeException e) {
+                    throw new Exception(e);
+                } catch (Exception e2) {
+                    throw new Exception(e2);
+                }
+            } else if (this.w != -9223372036854775807L) {
+                int i2 = 0;
+                while (true) {
+                    ArrayList arrayList = this.x;
+                    if (i2 < arrayList.size()) {
+                        ((xc3) arrayList.get(i2)).d(null);
+                        i2++;
+                    } else {
+                        return;
+                    }
+                }
+            }
+        }
+    }
+
+    public final defpackage.qt3 b(android.os.Looper r7, defpackage.tt3 r8, defpackage.or4 r9, boolean r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bd3.b(android.os.Looper, tt3, or4, boolean):qt3");
+    }
+
+    @Override
+    public final qt3 c(tt3 tt3Var, or4 or4Var) {
+        boolean z = false;
+        j(false);
+        if (this.F > 0) {
+            z = true;
+        }
+        u4f.p(z);
+        this.J.getClass();
+        return b(this.J, tt3Var, or4Var, true);
+    }
+
+    @Override
+    public final vt3 e(tt3 tt3Var, or4 or4Var) {
+        boolean z;
+        if (this.F > 0) {
+            z = true;
         } else {
-            bArr = bArr2;
+            z = false;
         }
-        System.arraycopy(bArr2, i, bArr, 0, i2);
-        this.e = bArr;
+        u4f.p(z);
+        this.J.getClass();
+        zc3 zc3Var = new zc3(this, tt3Var);
+        Handler handler = this.K;
+        handler.getClass();
+        handler.post(new dx2(zc3Var, or4Var, (byte) 25));
+        return zc3Var;
+    }
+
+    public final xc3 f(List list, boolean z, tt3 tt3Var) {
+        this.G.getClass();
+        i84 i84Var = this.G;
+        byte[] bArr = this.L;
+        Looper looper = this.J;
+        looper.getClass();
+        cn8 cn8Var = this.M;
+        cn8Var.getClass();
+        xc3 xc3Var = new xc3(this.a, i84Var, this.n, this.s, list, this.h | z, z, bArr, this.d, this.c, looper, this.r, cn8Var);
+        xc3Var.d(tt3Var);
+        if (this.w != -9223372036854775807L) {
+            xc3Var.d(null);
+        }
+        return xc3Var;
+    }
+
+    public final xc3 g(List list, boolean z, tt3 tt3Var, boolean z2) {
+        xc3 f = f(list, z, tt3Var);
+        boolean d = d(f);
+        int i = this.w;
+        Set set = this.E;
+        if (d && !set.isEmpty()) {
+            rhc n = kt5.q(set).n();
+            while (n.hasNext()) {
+                ((qt3) n.next()).c(null);
+            }
+            f.c(tt3Var);
+            if (i != -9223372036854775807L) {
+                f.c(null);
+            }
+            f = f(list, z, tt3Var);
+        }
+        if (d(f) && z2) {
+            Set set2 = this.y;
+            if (!set2.isEmpty()) {
+                rhc n2 = kt5.q(set2).n();
+                while (n2.hasNext()) {
+                    ((zc3) n2.next()).release();
+                }
+                if (!set.isEmpty()) {
+                    rhc n3 = kt5.q(set).n();
+                    while (n3.hasNext()) {
+                        ((qt3) n3.next()).c(null);
+                    }
+                }
+                f.c(tt3Var);
+                if (i != -9223372036854775807L) {
+                    f.c(null);
+                }
+                return f(list, z, tt3Var);
+            }
+        }
+        return f;
+    }
+
+    public final void i() {
+        if (this.G != null && this.F == 0 && this.x.isEmpty() && this.y.isEmpty()) {
+            i84 i84Var = this.G;
+            i84Var.getClass();
+            i84Var.release();
+            this.G = null;
+        }
+    }
+
+    public final void j(boolean z) {
+        if (z && this.J == null) {
+            vnd.g("DefaultDrmSessionMgr", "DefaultDrmSessionManager accessed before setPlayer(), possibly on the wrong thread.", new IllegalStateException());
+            return;
+        }
+        Thread currentThread = Thread.currentThread();
+        Looper looper = this.J;
+        looper.getClass();
+        if (currentThread != looper.getThread()) {
+            vnd.g("DefaultDrmSessionMgr", "DefaultDrmSessionManager accessed on the wrong thread.\nCurrent thread: " + Thread.currentThread().getName() + "\nExpected thread: " + this.J.getThread().getName(), new IllegalStateException());
+        }
     }
 
     @Override
-    public final void n(int i) {
-        l(i, false);
+    public final void r(Looper looper, cn8 cn8Var) {
+        boolean z;
+        synchronized (this) {
+            Looper looper2 = this.J;
+            if (looper2 == null) {
+                this.J = looper;
+                this.K = new Handler(looper);
+            } else {
+                if (looper2 == looper) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                u4f.p(z);
+                this.K.getClass();
+            }
+        }
+        this.M = cn8Var;
     }
 
     @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        bd3 bd3Var;
-        int i3 = this.h;
-        int i4 = 0;
-        if (i3 != 0) {
-            int min = Math.min(i3, i2);
-            System.arraycopy(this.e, 0, bArr, i, min);
-            m(min);
-            i4 = min;
+    public final void release() {
+        j(true);
+        int i = this.F - 1;
+        this.F = i;
+        if (i != 0) {
+            return;
         }
-        if (i4 == 0) {
-            bd3Var = this;
-            i4 = bd3Var.j(bArr, i, i2, 0, true);
-        } else {
-            bd3Var = this;
+        if (this.w != -9223372036854775807L) {
+            ArrayList arrayList = new ArrayList(this.x);
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                ((xc3) arrayList.get(i2)).c(null);
+            }
         }
-        if (i4 != -1) {
-            bd3Var.d += i4;
+        rhc n = kt5.q(this.y).n();
+        while (n.hasNext()) {
+            ((zc3) n.next()).release();
         }
-        return i4;
+        i();
     }
 
     @Override
-    public final void readFully(byte[] bArr, int i, int i2) {
-        c(bArr, i, i2, false);
+    public final int w(or4 or4Var) {
+        j(false);
+        i84 i84Var = this.G;
+        i84Var.getClass();
+        int t = i84Var.t();
+        ot3 ot3Var = or4Var.x;
+        if (ot3Var == null) {
+            int h = al7.h(or4Var.t);
+            int i = 0;
+            while (true) {
+                int[] iArr = this.f;
+                if (i < iArr.length) {
+                    if (iArr[i] == h) {
+                        break;
+                    }
+                    i++;
+                } else {
+                    i = -1;
+                    break;
+                }
+            }
+            if (i == -1) {
+                return 0;
+            }
+        } else if (this.L == null) {
+            UUID uuid = this.a;
+            if (h(ot3Var, uuid, true).isEmpty()) {
+                if (ot3Var.d == 1 && ot3Var.a[0].a(s61.c)) {
+                    vnd.f("DefaultDrmSessionMgr", "DrmInitData only contains common PSSH SchemeData. Assuming support for: " + uuid);
+                }
+                return 1;
+            }
+            String str = ot3Var.c;
+            if (str != null && !"cenc".equals(str) && (!"cbcs".equals(str) ? "cbc1".equals(str) || "cens".equals(str) : Build.VERSION.SDK_INT < 25)) {
+                return 1;
+            }
+        }
+        return t;
     }
 }

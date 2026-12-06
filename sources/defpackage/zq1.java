@@ -1,42 +1,19 @@
 package defpackage;
-public final class zq1 implements Runnable {
-    public final boolean a;
-    public final boolean b;
-    public final int c;
-    public final boolean d;
-    public final za9 e;
-    public final float f;
-    public final float h;
-    public final nb9 n;
-    public final e97 r;
-    public final bw1 s;
 
-    public zq1(bw1 bw1Var, boolean z, boolean z2, int i, boolean z3, za9 za9Var, float f, float f2, nb9 nb9Var, e97 e97Var) {
-        this.s = bw1Var;
-        this.a = z;
-        this.b = z2;
-        this.c = i;
-        this.d = z3;
-        this.e = za9Var;
-        this.f = f;
-        this.h = f2;
-        this.n = nb9Var;
-        this.r = e97Var;
+import android.app.Activity;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class zq1 extends t04 {
+    public final gw1 M1;
+
+    public zq1(gw1 gw1Var, e eVar, Activity activity, nvb nvbVar, ArrayList arrayList) {
+        super(eVar, activity, nvbVar, arrayList);
+        this.M1 = gw1Var;
     }
 
     @Override
-    public final void run() {
-        if (!this.a) {
-            bw1 bw1Var = this.s;
-            if (bw1Var.gd != null) {
-                bw1Var.gd = null;
-                if (this.b) {
-                    bw1Var.z6(new yq1(this, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 0));
-                } else {
-                    bw1Var.z6(new kk1(this, this.r, (byte) 20));
-                }
-                bw1Var.M5(true);
-            }
-        }
+    public final void dismiss() {
+        super.dismiss();
+        this.M1.y6(false, true, 0.0f);
     }
 }

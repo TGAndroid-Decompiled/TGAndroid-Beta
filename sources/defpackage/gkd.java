@@ -1,48 +1,48 @@
 package defpackage;
+public final class gkd implements nld {
+    public final byte a;
 
-import java.util.Map;
-import java.util.Set;
-public abstract class gkd implements rrd {
-    public transient cid a;
-    public transient e3 b;
-
-    public final Map a() {
-        e3 e3Var = this.b;
-        if (e3Var == null) {
-            jkd jkdVar = (jkd) this;
-            e3 e3Var2 = new e3(jkdVar, jkdVar.c, (byte) 2);
-            this.b = e3Var2;
-            return e3Var2;
-        }
-        return e3Var;
+    public gkd(int i) {
+        this.a = i;
     }
 
-    public final Set b() {
-        cid cidVar = this.a;
-        if (cidVar == null) {
-            jkd jkdVar = (jkd) this;
-            cid cidVar2 = new cid(jkdVar, jkdVar.c);
-            this.a = cidVar2;
-            return cidVar2;
-        }
-        return cidVar;
+    @Override
+    public final Class annotationType() {
+        return nld.class;
     }
 
+    @Override
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof rrd)) {
+        if (this != obj) {
+            if (obj instanceof nld) {
+                nld nldVar = (nld) obj;
+                if (this.a == nldVar.zza() && hld.a.equals(nldVar.zzb())) {
+                    return true;
+                }
+                return false;
+            }
             return false;
         }
-        return a().equals(((gkd) ((rrd) obj)).a());
+        return true;
     }
 
+    @Override
     public final int hashCode() {
-        return ((cr2) ((e3) a()).d).hashCode();
+        return (this.a ^ 14552422) + (hld.a.hashCode() ^ 2041407134);
     }
 
+    @Override
     public final String toString() {
-        return ((cr2) ((e3) a()).d).toString();
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + hld.a + ')';
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override
+    public final hld zzb() {
+        return hld.a;
     }
 }

@@ -1,22 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-public final class ytc extends mub {
-    public final ztc M;
+import android.media.AudioManager;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.VoipAudioManager;
+public final class ytc implements Runnable {
+    public final byte a;
+    public final AudioManager b;
 
-    public ytc(ztc ztcVar, Context context) {
-        super(context);
-        this.M = ztcVar;
+    public ytc(AudioManager audioManager, byte b) {
+        this.a = b;
+        this.b = audioManager;
     }
 
     @Override
-    public final void onFirstFrameRendered() {
-        super.onFirstFrameRendered();
-        this.M.b();
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
+    public final void run() {
+        byte b = this.a;
+        AudioManager audioManager = this.b;
+        switch (b) {
+            case 0:
+                VoIPService.lambda$onDestroy$95(audioManager);
+                return;
+            default:
+                VoipAudioManager.a(audioManager);
+                return;
+        }
     }
 }

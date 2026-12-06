@@ -1,44 +1,40 @@
 package defpackage;
 
 import android.view.View;
-import java.io.Serializable;
-public final class wp8 implements nd, dkc {
-    public final byte a;
-    public final xp8 b;
+import android.widget.RelativeLayout;
+import org.telegram.ui.PopupNotificationActivity;
+public final class wp8 extends RelativeLayout {
+    public final PopupNotificationActivity a;
 
-    public wp8(xp8 xp8Var, byte b) {
-        this.a = b;
-        this.b = xp8Var;
+    public wp8(PopupNotificationActivity popupNotificationActivity, PopupNotificationActivity popupNotificationActivity2) {
+        super(popupNotificationActivity2);
+        this.a = popupNotificationActivity;
     }
 
     @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        if (((rfc) obj).d == 1) {
-            hsb hsbVar = (hsb) view;
-            boolean z = !hsbVar.e.h;
-            xp8 xp8Var = this.b;
-            xp8Var.n = z;
-            hsbVar.setChecked(z);
-            xp8Var.d.g3.O(true);
-            xp8Var.Z(true);
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        for (int i5 = 0; i5 < getChildCount(); i5++) {
+            View childAt = getChildAt(i5);
+            if (childAt.getTag() instanceof String) {
+                int left = childAt.getLeft();
+                PopupNotificationActivity popupNotificationActivity = this.a;
+                childAt.layout(left, ul.M(3.0f) + popupNotificationActivity.b.getTop(), childAt.getRight(), popupNotificationActivity.b.getBottom());
+            }
         }
     }
 
     @Override
-    public final void n(qd qdVar, int i) {
-        byte b = this.a;
-        xp8 xp8Var = this.b;
-        switch (b) {
-            case 0:
-                xp8Var.d0();
-                return;
-            default:
-                xp8Var.finishFragment();
-                return;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        PopupNotificationActivity popupNotificationActivity = this.a;
+        int measuredWidth = popupNotificationActivity.b.getMeasuredWidth();
+        int measuredHeight = popupNotificationActivity.b.getMeasuredHeight();
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            View childAt = getChildAt(i3);
+            if (childAt.getTag() instanceof String) {
+                childAt.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, 1073741824), View.MeasureSpec.makeMeasureSpec(measuredHeight - ul.M(3.0f), 1073741824));
+            }
         }
     }
 }

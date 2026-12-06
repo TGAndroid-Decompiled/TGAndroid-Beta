@@ -1,70 +1,79 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
+import java.util.HashMap;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.PhotoViewer;
-public final class s62 extends td9 {
-    public final byte f3;
-    public final ChatAttachAlertPhotoLayout g3;
+public final class s62 implements mkc {
+    public final byte a = 0;
+    public final boolean b;
+    public final boolean c;
+    public final int d;
+    public final g72 e;
 
-    public s62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, hvb hvbVar, byte b) {
-        super(context, hvbVar);
-        this.f3 = b;
-        this.g3 = chatAttachAlertPhotoLayout;
+    public s62(y62 y62Var, boolean z, boolean z2, int i) {
+        this.e = y62Var;
+        this.b = z;
+        this.c = z2;
+        this.d = i;
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.f3) {
-            case 1:
-                if (motionEvent.getAction() == 0 && motionEvent.getY() < this.g3.d.f3.b[0] - pl.M(80.0f)) {
-                    return false;
-                }
-                return super.onInterceptTouchEvent(motionEvent);
-            default:
-                return super.onInterceptTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.f3) {
-            case 1:
-                super.onLayout(z, i, i2, i3, i4);
-                PhotoViewer.r0().s();
-                return;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.f3) {
-            case 1:
-                if (motionEvent.getAction() == 0 && motionEvent.getY() < this.g3.d.f3.b[0] - pl.M(80.0f)) {
-                    return false;
-                }
-                return super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final void requestLayout() {
-        switch (this.f3) {
+    public final void a(Object obj) {
+        int i;
+        byte b = this.a;
+        g72 g72Var = this.e;
+        switch (b) {
             case 0:
-                if (!this.g3.V0) {
-                    super.requestLayout();
-                    return;
+                Long l = (Long) obj;
+                b32 b32Var = ((a72) g72Var).b.d;
+                if (b32Var != null) {
+                    b32Var.M2 = true;
                 }
+                b32Var.d3.C0(7, true, this.b, this.d, 0, 0L, b32Var.w0(), this.c, l.longValue());
+                HashMap hashMap = ChatAttachAlertPhotoLayout.L1;
+                hashMap.clear();
+                ChatAttachAlertPhotoLayout.K1.clear();
+                ChatAttachAlertPhotoLayout.M1.clear();
+                hashMap.clear();
+                PhotoViewer.r0();
+                PhotoViewer.r0().B(PhotoViewer.r0().Q, false);
+                PhotoViewer.r0().v2 = true;
                 return;
             default:
-                super.requestLayout();
+                Long l2 = (Long) obj;
+                PhotoViewer.r0();
+                PhotoViewer.r0().P = false;
+                PhotoViewer.r0().v2 = false;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((y62) g72Var).c;
+                b32 b32Var2 = chatAttachAlertPhotoLayout.d;
+                b32Var2.u4 = true;
+                b32Var2.M2 = true;
+                chatAttachAlertPhotoLayout.p0(false);
+                v22 v22Var = b32Var2.d3;
+                boolean z = this.b;
+                if (z) {
+                    i = 4;
+                } else {
+                    i = 8;
+                }
+                v22Var.C0(i, true, this.c, this.d, 0, 0L, b32Var2.w0(), z, l2.longValue());
+                ChatAttachAlertPhotoLayout.K1.clear();
+                ChatAttachAlertPhotoLayout.M1.clear();
+                ChatAttachAlertPhotoLayout.L1.clear();
+                chatAttachAlertPhotoLayout.S.f();
+                chatAttachAlertPhotoLayout.M.f();
+                b32Var2.W(true);
+                PhotoViewer.r0();
+                PhotoViewer.r0().B(PhotoViewer.r0().Q, false);
+                PhotoViewer.r0().v2 = true;
                 return;
         }
+    }
+
+    public s62(a72 a72Var, boolean z, int i, boolean z2) {
+        this.e = a72Var;
+        this.b = z;
+        this.d = i;
+        this.c = z2;
     }
 }

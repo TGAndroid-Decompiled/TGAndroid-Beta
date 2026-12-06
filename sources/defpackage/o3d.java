@@ -1,148 +1,254 @@
 package defpackage;
 
+import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.os.SystemClock;
-import android.text.TextUtils;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class o3d implements nt7 {
-    public static final wq3 e = new wq3("wallpaperMaskQueue", true);
-    public static final o3d[] f = new o3d[32];
-    public final int a;
-    public final HashMap b = new HashMap();
-    public final HashMap c = new HashMap();
-    public final HashMap d = new HashMap();
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.view.View;
+public final class o3d extends View {
+    public ObjectAnimator E;
+    public final View F;
+    public int[] G;
+    public final y20 H;
+    public final Paint I;
+    public float J;
+    public final nvb a;
+    public final Paint b;
+    public final Paint c;
+    public final TextPaint d;
+    public final Paint e;
+    public String f;
+    public int h;
+    public int n;
+    public final RectF r;
+    public boolean s;
+    public final Canvas w;
+    public final Bitmap x;
+    public float y;
 
-    public o3d(int i) {
-        this.a = i;
-    }
-
-    public static String b(TLRPC.WallPaper wallPaper) {
-        if (!TextUtils.isEmpty(wallPaper.slug)) {
-            return wallPaper.slug;
-        }
-        return "id" + wallPaper.id;
-    }
-
-    public final void a(n3d n3dVar, c3d c3dVar) {
-        sm5 sm5Var = n3dVar.a;
-        ArrayList arrayList = n3dVar.d;
-        String a = sm5Var.a();
-        HashMap hashMap = this.d;
-        if (c3dVar == null) {
-            hashMap.put(a, Long.valueOf(SystemClock.elapsedRealtime()));
-        } else {
-            hashMap.remove(a);
-        }
-        this.b.remove(a);
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            ((fkc) arrayList.get(i)).a(c3dVar);
-        }
-    }
-
-    public final void c(n3d n3dVar) {
-        int i = this.a;
-        ze4.H(i);
-        File L = ze4.L(n3dVar.e, null, true, true);
-        if (L.exists()) {
-            e.postRunnable(new tyc(this, n3dVar, L, (byte) 7));
-            return;
-        }
-        String s = ze4.s(null, n3dVar.e);
-        HashMap hashMap = this.c;
-        if (hashMap.isEmpty()) {
-            rt7.f(i).a(this, rt7.a2);
-            rt7.f(i).a(this, rt7.b2);
-        }
-        hashMap.put(s, n3dVar);
-        ze4 H = ze4.H(i);
-        lr5 b = lr5.b(n3dVar.e);
-        Object obj = n3dVar.f;
-        if (obj == null) {
-            obj = "wallpaper";
-        }
-        H.X(b, obj, null, 1, 1);
-    }
-
-    public final void d(String str, boolean z, TLRPC.Document document, Object obj, fkc fkcVar) {
-        sm5 c = sm5.c(str);
-        String a = c.a();
-        Long l = (Long) this.d.get(a);
-        String str2 = null;
-        if (l != null && SystemClock.elapsedRealtime() - l.longValue() < 60000) {
-            fkcVar.a(null);
-            return;
-        }
-        HashMap hashMap = this.b;
-        n3d n3dVar = (n3d) hashMap.get(a);
-        if (n3dVar != null) {
-            n3dVar.d.add(fkcVar);
-            return;
-        }
-        n3d n3dVar2 = new n3d(c, str);
+    public o3d(Context context, boolean z, View view, nvb nvbVar) {
+        super(context);
+        this.G = new int[4];
+        this.H = new y20(this);
+        this.I = new Paint(1);
+        this.a = nvbVar;
+        this.r = new RectF();
         if (z) {
-            str2 = str;
+            Bitmap createBitmap = Bitmap.createBitmap(ul.M(18.0f), ul.M(18.0f), Bitmap.Config.ARGB_4444);
+            this.x = createBitmap;
+            this.w = new Canvas(createBitmap);
         }
-        n3dVar2.c = str2;
-        n3dVar2.e = document;
-        n3dVar2.f = obj;
-        n3dVar2.d.add(fkcVar);
-        hashMap.put(a, n3dVar2);
-        e.postRunnable(new cxc(this, str, c, n3dVar2, (byte) 6));
+        this.F = view;
+        TextPaint textPaint = new TextPaint(1);
+        this.d = textPaint;
+        textPaint.setTextSize(ul.M(14.0f));
+        textPaint.setTypeface(ul.o());
+        Paint paint = new Paint(1);
+        this.c = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(ul.M(2.0f));
+        paint.setColor(0);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        PorterDuff.Mode mode = PorterDuff.Mode.CLEAR;
+        paint.setXfermode(new PorterDuffXfermode(mode));
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        paint2.setColor(0);
+        paint2.setXfermode(new PorterDuffXfermode(mode));
+        this.e = new Paint(1);
+    }
+
+    private void setProgress(float f) {
+        if (this.y == f) {
+            return;
+        }
+        this.y = f;
+        invalidate();
+    }
+
+    public final void a(boolean z, boolean z2) {
+        if (z == this.s) {
+            return;
+        }
+        this.s = z;
+        float f = 0.0f;
+        if (z2) {
+            if (z) {
+                f = 1.0f;
+            }
+            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, this.H, f);
+            this.E = ofFloat;
+            ofFloat.setDuration(300L);
+            this.E.start();
+            return;
+        }
+        ObjectAnimator objectAnimator = this.E;
+        if (objectAnimator != null) {
+            objectAnimator.cancel();
+        }
+        if (z) {
+            f = 1.0f;
+        }
+        this.y = f;
+        invalidate();
+    }
+
+    public final void b(int i, int i2) {
+        int[] iArr = this.G;
+        if (iArr == null) {
+            iArr = new int[4];
+            this.G = iArr;
+        }
+        iArr[i] = i2;
+        invalidate();
+    }
+
+    public TextPaint getTextPaint() {
+        return this.d;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = rt7.b2;
-        int i4 = rt7.a2;
-        if (i == i4 || i == i3) {
-            HashMap hashMap = this.c;
-            n3d n3dVar = (n3d) hashMap.remove((String) objArr[0]);
-            if (n3dVar == null) {
-                return;
-            }
-            if (hashMap.isEmpty()) {
-                rt7.f(i2).n(this, i4);
-                rt7.f(i2).n(this, i3);
-            }
-            if (i == i4) {
-                ze4.H(i2);
-                e.postRunnable(new tyc(this, n3dVar, ze4.L(n3dVar.e, null, true, true), (byte) 7));
-                return;
-            }
-            e(n3dVar);
+    public final void onDraw(Canvas canvas) {
+        Paint paint;
+        boolean h;
+        float f;
+        float f2;
+        Paint paint2;
+        Canvas canvas2 = canvas;
+        RectF rectF = this.r;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        View view = this.F;
+        nvb nvbVar = this.a;
+        svb.s(this, view, nvbVar);
+        float measuredHeight = getMeasuredHeight() / 2;
+        float measuredHeight2 = getMeasuredHeight() / 2;
+        if (nvbVar != null) {
+            paint = nvbVar.e("paintChatActionBackground");
+        } else {
+            paint = null;
         }
+        if (paint == null) {
+            paint = svb.U0("paintChatActionBackground");
+        }
+        canvas2.drawRoundRect(rectF, measuredHeight, measuredHeight2, paint);
+        if (nvbVar == null) {
+            h = svb.d1();
+        } else {
+            h = nvbVar.h();
+        }
+        if (h) {
+            float measuredHeight3 = getMeasuredHeight() / 2;
+            float measuredHeight4 = getMeasuredHeight() / 2;
+            if (nvbVar != null) {
+                paint2 = nvbVar.e("paintChatActionBackgroundDarken");
+            } else {
+                paint2 = null;
+            }
+            if (paint2 == null) {
+                paint2 = svb.U0("paintChatActionBackgroundDarken");
+            }
+            canvas2.drawRoundRect(rectF, measuredHeight3, measuredHeight4, paint2);
+        }
+        if (this.J > 0.0f) {
+            canvas2.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, this.I);
+        }
+        int i = svb.Zc;
+        int w0 = svb.w0(i, nvbVar);
+        TextPaint textPaint = this.d;
+        textPaint.setColor(w0);
+        int E = er8.E(28.0f, getMeasuredWidth() - this.h, 2);
+        canvas2.drawText(this.f, ul.M(28.0f) + E, ul.M(21.0f), textPaint);
+        canvas2.save();
+        canvas2.translate(E, ul.M(7.0f));
+        Bitmap bitmap = this.x;
+        int i2 = 0;
+        Paint paint3 = this.e;
+        if (bitmap != null) {
+            float f3 = this.y;
+            int i3 = (f3 > 0.5f ? 1 : (f3 == 0.5f ? 0 : -1));
+            float f4 = f3 / 0.5f;
+            if (i3 <= 0) {
+                f = f4;
+            } else {
+                f4 = 2.0f - f4;
+                f = 1.0f;
+            }
+            float M = ul.M(1.0f) * f4;
+            rectF.set(M, M, ul.M(18.0f) - M, ul.M(18.0f) - M);
+            bitmap.eraseColor(0);
+            paint3.setColor(svb.w0(i, nvbVar));
+            Canvas canvas3 = this.w;
+            canvas3.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint3);
+            if (f != 1.0f) {
+                float min = Math.min(ul.M(7.0f), (ul.M(7.0f) * f) + M);
+                rectF.set(ul.M(2.0f) + min, ul.M(2.0f) + min, ul.M(16.0f) - min, ul.M(16.0f) - min);
+                canvas3.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, this.b);
+            }
+            if (this.y > 0.5f) {
+                Paint paint4 = this.c;
+                canvas3.drawLine(ul.M(7.3f), ul.M(13.0f), (int) (ul.M(7.3f) - (ul.M(2.5f) * f2)), (int) (ul.M(13.0f) - (ul.M(2.5f) * (1.0f - f4))), paint4);
+                canvas3.drawLine(ul.M(7.3f), ul.M(13.0f), (int) ((ul.M(6.0f) * f2) + ul.M(7.3f)), (int) (ul.M(13.0f) - (ul.M(6.0f) * f2)), paint4);
+            }
+            canvas2.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
+        } else {
+            rectF.set(0.0f, 0.0f, ul.M(18.0f), ul.M(18.0f));
+            int[] iArr = this.G;
+            if (iArr[3] != 0) {
+                while (i2 < 4) {
+                    paint3.setColor(this.G[i2]);
+                    RectF rectF2 = rectF;
+                    canvas2.drawArc(rectF2, (i2 * 90) - 90, 90.0f, true, paint3);
+                    i2++;
+                    rectF = rectF2;
+                    canvas2 = canvas;
+                }
+            } else {
+                RectF rectF3 = rectF;
+                if (iArr[2] != 0) {
+                    while (i2 < 3) {
+                        paint3.setColor(this.G[i2]);
+                        RectF rectF4 = rectF3;
+                        canvas.drawArc(rectF4, (i2 * 120) - 90, 120.0f, true, paint3);
+                        rectF3 = rectF4;
+                        i2++;
+                    }
+                } else if (iArr[1] != 0) {
+                    while (i2 < 2) {
+                        paint3.setColor(this.G[i2]);
+                        RectF rectF5 = rectF3;
+                        canvas.drawArc(rectF5, (i2 * 180) - 90, 180.0f, true, paint3);
+                        i2++;
+                        rectF3 = rectF5;
+                    }
+                } else {
+                    canvas2 = canvas;
+                    paint3.setColor(iArr[0]);
+                    canvas2.drawRoundRect(rectF3, rectF3.width() / 2.0f, rectF3.height() / 2.0f, paint3);
+                }
+            }
+            canvas2 = canvas;
+        }
+        canvas2.restore();
     }
 
-    public final void e(n3d n3dVar) {
-        String str;
-        boolean z = n3dVar.g;
-        String str2 = n3dVar.b;
-        if (!z && str2.equals(n3dVar.c)) {
-            boolean isTestBackend = ConnectionsManager.getInstance(this.a).isTestBackend();
-            Context context = a.b;
-            if (isTestBackend) {
-                str = "wallpaper_patterns_test";
-            } else {
-                str = "wallpaper_patterns";
-            }
-            long j = context.getSharedPreferences(str, 0).getLong("rejected_".concat(str2), 0L);
-            if (j == 0 || Math.abs(System.currentTimeMillis() - j) >= 86400000) {
-                n3dVar.g = true;
-                TL_account.getWallPaper getwallpaper = new TL_account.getWallPaper();
-                TLRPC.TL_inputWallPaperSlug tL_inputWallPaperSlug = new TLRPC.TL_inputWallPaperSlug();
-                tL_inputWallPaperSlug.slug = str2;
-                getwallpaper.wallpaper = tL_inputWallPaperSlug;
-                ConnectionsManager.getInstance(this.a).sendRequest(getwallpaper, new oza(this, n3dVar, (byte) 27));
-                return;
-            }
-        }
-        a(n3dVar, null);
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(er8.B(56.0f, this.n, 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(32.0f), 1073741824));
+    }
+
+    public void setDimAmount(float f) {
+        this.J = f;
+        this.I.setColor(qo2.o(-16777216, (int) (f * 255.0f)));
+        invalidate();
     }
 }

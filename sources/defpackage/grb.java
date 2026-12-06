@@ -1,18 +1,16 @@
 package defpackage;
-public final class grb {
-    public hg9 a;
-    public boolean b;
-    public ab4[] c;
-    public char d;
+public final class grb extends qd2 {
+    @Override
+    public final int getParentWidth() {
+        return er8.E(128.0f, ul.q.x, 2);
+    }
 
-    public final gfd a() {
-        boolean z;
-        if (this.a != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        n4f.a("execute parameter required", z);
-        return new gfd(this, this.c, this.b, this.d);
+    @Override
+    public final boolean isPressed() {
+        return false;
+    }
+
+    @Override
+    public final void b4() {
     }
 }

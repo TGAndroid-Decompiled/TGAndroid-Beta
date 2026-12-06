@@ -1,32 +1,32 @@
 package defpackage;
+public final class a2e implements s3e {
+    public s3e[] a;
 
-import java.util.Arrays;
-public final class a2e {
-    public final w5f a;
-    public final Boolean b;
-    public final haf c;
-
-    public a2e(c0e c0eVar) {
-        this.a = (w5f) c0eVar.b;
-        this.b = (Boolean) c0eVar.c;
-        this.c = (haf) c0eVar.d;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof a2e)) {
-            return false;
-        }
-        a2e a2eVar = (a2e) obj;
-        if (k3f.a(this.a, a2eVar.a) && k3f.a(this.b, a2eVar.b) && k3f.a(null, null) && k3f.a(this.c, a2eVar.c)) {
-            return true;
+    @Override
+    public final boolean zza(Class cls) {
+        for (s3e s3eVar : this.a) {
+            if (s3eVar.zza(cls)) {
+                return true;
+            }
         }
         return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+    @Override
+    public final i7e zzb(Class cls) {
+        s3e[] s3eVarArr;
+        String str;
+        for (s3e s3eVar : this.a) {
+            if (s3eVar.zza(cls)) {
+                return s3eVar.zzb(cls);
+            }
+        }
+        String name = cls.getName();
+        if (name.length() != 0) {
+            str = "No factory is available for message type: ".concat(name);
+        } else {
+            str = new String("No factory is available for message type: ");
+        }
+        throw new UnsupportedOperationException(str);
     }
 }

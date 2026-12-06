@@ -1,56 +1,81 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.util.LongSparseArray;
-public final class b0a extends a0a {
-    public byte d;
+import java.nio.ByteBuffer;
+public final class b0a extends h2 {
+    public static final xu4 n;
+    public static final xu4 r;
+    public static final xu4 s;
+    public static final xu4 w;
+    public long e;
+    public long[] f;
+    public int h;
 
-    public static b0a d(String str, SharedPreferences sharedPreferences) {
-        ?? a0aVar = new a0a();
-        a0aVar.a = sharedPreferences.getBoolean(str.concat("_save_gallery_photo"), false);
-        a0aVar.b = sharedPreferences.getBoolean(str.concat("_save_gallery_video"), false);
-        a0aVar.c = sharedPreferences.getLong(str.concat("_save_gallery_limitVideo"), 104857600L);
-        return a0aVar;
+    static {
+        ya4 ya4Var = new ya4(b0a.class, "SampleSizeBox.java");
+        n = ya4Var.e(ya4Var.d("getSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
+        ya4Var.e(ya4Var.d("setSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "long", "sampleSize", "void"));
+        ya4Var.e(ya4Var.d("getSampleSizeAtIndex", "com.coremedia.iso.boxes.SampleSizeBox", "int", "index", "long"));
+        r = ya4Var.e(ya4Var.d("getSampleCount", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
+        ya4Var.e(ya4Var.d("getSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "[J"));
+        s = ya4Var.e(ya4Var.d("setSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "[J", "sampleSizes", "void"));
+        w = ya4Var.e(ya4Var.d("toString", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "java.lang.String"));
     }
 
     @Override
-    public final void b() {
-        super.b();
-        u6f.f(this.d);
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        this.e = pye.g(byteBuffer);
+        int a = z3e.a(pye.g(byteBuffer));
+        this.h = a;
+        if (this.e == 0) {
+            this.f = new long[a];
+            for (int i = 0; i < this.h; i++) {
+                this.f[i] = pye.g(byteBuffer);
+            }
+        }
     }
 
-    public final CharSequence c(int i) {
-        StringBuilder sb = new StringBuilder();
-        if (a()) {
-            if (this.a) {
-                sb.append(ag6.M0(2131745592, null));
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt((int) this.e);
+        if (this.e == 0) {
+            byteBuffer.putInt(this.f.length);
+            long[] jArr = this.f;
+            for (long j : jArr) {
+                byteBuffer.putInt((int) j);
             }
-            if (this.b) {
-                if (sb.length() != 0) {
-                    sb.append(", ");
-                }
-                sb.append(ag6.M0(2131745585, null));
-                long j = this.c;
-                if (j > 0 && j < 4194304000L) {
-                    sb.append(" (");
-                    sb.append(pl.j0(this.c, true, false));
-                    sb.append(")");
-                }
-            }
+            return;
+        }
+        byteBuffer.putInt(this.h);
+    }
+
+    @Override
+    public final long getContentSize() {
+        int i;
+        if (this.e == 0) {
+            i = this.f.length << 2;
         } else {
-            sb.append(ag6.M0(2131745593, null));
+            i = 0;
         }
-        LongSparseArray l = nic.h(i).l(this.d);
-        if (l.size() != 0) {
-            if (sb.length() != 0) {
-                sb.append(", ");
-            }
-            sb.append(ag6.G(l.size(), "Exception", Integer.valueOf(l.size())));
-        }
-        return sb;
+        return i + 12;
     }
 
-    public final void e(String str, SharedPreferences sharedPreferences) {
-        sharedPreferences.edit().putBoolean(str.concat("_save_gallery_photo"), this.a).putBoolean(str.concat("_save_gallery_video"), this.b).putLong(str.concat("_save_gallery_limitVideo"), this.c).apply();
+    public final String toString() {
+        int length;
+        z6d b = ya4.b(w, this, this);
+        bj9.a().getClass();
+        bj9.b(b);
+        StringBuilder sb = new StringBuilder("SampleSizeBox[sampleSize=");
+        iq1.s(ya4.b(n, this, this));
+        sb.append(this.e);
+        sb.append(";sampleCount=");
+        iq1.s(ya4.b(r, this, this));
+        if (this.e > 0) {
+            length = this.h;
+        } else {
+            length = this.f.length;
+        }
+        return ez6.p(sb, length, "]");
     }
 }

@@ -1,76 +1,202 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Rect;
-public final class lya extends o35 implements sa4 {
-    public static final int w = 0;
-    public final ta4 f;
-    public final pw9 h;
-    public final n35[] n;
-    public final hvb r;
-    public int s;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.Utilities;
+public abstract class lya {
+    public static final float[][] a;
+    public static final v9c b;
 
-    public lya(Context context, hvb hvbVar, pw9 pw9Var) {
-        super(context);
-        this.f = new ta4(0, this, j63.h, 1600L);
-        this.h = pw9Var;
-        this.r = hvbVar;
-        int i = lvb.Nl;
-        int p1 = lvb.p1(0.09411765f, lvb.v0(i, hvbVar));
-        lvb.p1(0.1254902f, lvb.v0(i, hvbVar));
-        this.e.setColor(p1);
-        this.n = new n35[]{n35.c(context, hvbVar, m35.I, 2131749406), n35.c(context, hvbVar, m35.x, 2131749423), n35.c(context, hvbVar, m35.L, 2131749404)};
+    static {
+        float[][] fArr = {new float[]{83.33f, 24.0f, 27.33f, 0.22f, 68.66f, 75.33f, 25.33f, 0.21f, 0.0f, 86.0f, 25.33f, 0.12f, -68.66f, 75.33f, 25.33f, 0.21f, -82.66f, 13.66f, 27.33f, 0.22f, -80.0f, -33.33f, 20.0f, 0.24f, -46.5f, -63.16f, 27.0f, 0.21f, 1.0f, -82.66f, 20.0f, 0.15f, 46.5f, -63.16f, 27.0f, 0.21f, 80.0f, -33.33f, 19.33f, 0.24f, 115.66f, -63.0f, 20.0f, 0.15f, 134.0f, -10.66f, 20.0f, 0.18f, 118.66f, 55.66f, 20.0f, 0.15f, 124.33f, 98.33f, 20.0f, 0.11f, -128.0f, 98.33f, 20.0f, 0.11f, -108.0f, 55.66f, 20.0f, 0.15f, -123.33f, -10.66f, 20.0f, 0.18f, -116.0f, -63.33f, 20.0f, 0.15f}, new float[]{27.33f, -57.66f, 20.0f, 0.12f, 59.0f, -32.0f, 19.33f, 0.22f, 77.0f, 4.33f, 22.66f, 0.2f, 100.0f, 40.33f, 18.0f, 0.12f, 58.66f, 59.0f, 20.0f, 0.18f, 73.33f, 100.33f, 22.66f, 0.15f, 75.0f, 155.0f, 22.0f, 0.11f, -27.33f, -57.33f, 20.0f, 0.12f, -59.0f, -32.33f, 19.33f, 0.2f, -77.0f, 4.66f, 23.33f, 0.2f, -98.66f, 41.0f, 18.66f, 0.12f, -58.0f, 59.33f, 19.33f, 0.18f, -73.33f, 100.0f, 22.0f, 0.15f, -75.66f, 155.0f, 22.0f, 0.11f}, new float[]{-0.83f, -52.16f, 12.33f, 0.2f, 26.66f, -40.33f, 16.0f, 0.2f, 44.16f, -20.5f, 12.33f, 0.2f, 53.0f, 7.33f, 16.0f, 0.2f, 31.0f, 23.66f, 14.66f, 0.2f, 0.0f, 32.0f, 13.33f, 0.2f, -29.0f, 23.66f, 14.0f, 0.2f, -53.0f, 7.33f, 16.0f, 0.2f, -44.5f, -20.16f, 12.33f, 0.2f, -27.33f, -40.33f, 16.0f, 0.2f, 43.66f, 50.0f, 14.66f, 0.2f, -41.66f, 48.0f, 14.66f, 0.2f}, new float[]{-0.16f, -103.5f, 20.33f, 0.15f, 39.66f, -77.33f, 26.66f, 0.15f, 70.66f, -46.33f, 21.33f, 0.15f, 84.5f, -3.83f, 29.66f, 0.15f, 65.33f, 56.33f, 24.66f, 0.15f, 0.0f, 67.66f, 24.66f, 0.15f, -65.66f, 56.66f, 24.66f, 0.15f, -85.0f, -4.0f, 29.33f, 0.15f, -70.66f, -46.33f, 21.33f, 0.15f, -40.33f, -77.66f, 26.66f, 0.15f, 62.66f, -109.66f, 21.33f, 0.11f, 103.166f, -67.5f, 20.33f, 0.11f, 110.33f, 37.66f, 20.66f, 0.11f, 94.166f, 91.16f, 20.33f, 0.11f, 38.83f, 91.16f, 20.33f, 0.11f, 0.0f, 112.5f, 20.33f, 0.11f, -38.83f, 91.16f, 20.33f, 0.11f, -94.166f, 91.16f, 20.33f, 0.11f, -110.33f, 37.66f, 20.66f, 0.11f, -103.166f, -67.5f, 20.33f, 0.11f, -62.66f, -109.66f, 21.33f, 0.11f}};
+        a = fArr;
+        short s = 0;
+        for (float[] fArr2 : fArr) {
+            s = (short) Math.max((int) s, fArr2.length / 4);
+        }
+        b = new v9c(s);
+    }
+
+    public static void a(Canvas canvas, int i, Drawable drawable, float f, float f2, float f3, float f4) {
+        if (f3 > 0.0f) {
+            int i2 = 0;
+            while (true) {
+                float[] fArr = a[i];
+                if (i2 < fArr.length) {
+                    float f5 = fArr[i2];
+                    float f6 = fArr[i2 + 1];
+                    float f7 = fArr[i2 + 2];
+                    float f8 = fArr[i2 + 3];
+                    if (f < f2 && i == 0) {
+                        f6 = f5;
+                        f5 = f6;
+                    }
+                    float f9 = f5 * f4;
+                    float f10 = f6 * f4;
+                    float f11 = f7 * f4;
+                    drawable.setBounds((int) (ul.M(f9) - (ul.M(f11) / 2.0f)), (int) (ul.M(f10) - (ul.M(f11) / 2.0f)), (int) ((ul.M(f11) / 2.0f) + ul.M(f9)), (int) ((ul.M(f11) / 2.0f) + ul.M(f10)));
+                    drawable.setAlpha((int) Utilities.i(f3 * 255.0f * f8, 255.0f, 0.0f));
+                    drawable.draw(canvas);
+                    i2 += 4;
+                } else {
+                    return;
+                }
+            }
+        }
+    }
+
+    public static void b(Canvas canvas, int i, Paint paint, Bitmap bitmap, float f, float f2, float f3) {
+        v9c v9cVar;
+        if (f3 <= 0.0f) {
+            return;
+        }
+        float width = bitmap.getWidth();
+        float height = bitmap.getHeight();
         int i2 = 0;
+        int i3 = 0;
         while (true) {
-            n35[] n35VarArr = this.n;
-            if (i2 < n35VarArr.length) {
-                this.a.addView(n35VarArr[i2], j0f.l(1.0f, 0, -1));
-                this.n[i2].setOnClickListener(new w0(this, i2, (byte) 27));
-                i2++;
+            v9cVar = b;
+            if (i3 >= v9cVar.b) {
+                break;
+            }
+            v9c.d((float[]) v9cVar.d, i3, 0.0f, 0.0f, width, height);
+            i3++;
+        }
+        while (true) {
+            float[] fArr = a[i];
+            if (i2 < fArr.length) {
+                float f4 = fArr[i2];
+                float f5 = fArr[i2 + 1];
+                float f6 = fArr[i2 + 2];
+                float f7 = fArr[i2 + 3];
+                if (f < f2 && i == 0) {
+                    f5 = f4;
+                    f4 = f5;
+                }
+                float f8 = f4 * 1.0f;
+                float f9 = f5 * 1.0f;
+                float f10 = f6 * 1.0f;
+                int i4 = i2 / 4;
+                v9c.d((float[]) v9cVar.c, i4, ul.M(f8) - (ul.M(f10) / 2.0f), ul.M(f9) - (ul.M(f10) / 2.0f), (ul.M(f10) / 2.0f) + ul.M(f8), (ul.M(f10) / 2.0f) + ul.M(f9));
+                v9cVar.s(i4, qo2.o(-1, (int) (255.0f * f3 * f7)));
+                i2 += 4;
             } else {
-                n35VarArr[0].f(true, false);
+                t4.c(canvas, v9cVar, fArr.length / 4, paint);
                 return;
             }
         }
     }
 
-    @Override
-    public final void A(int i, float f, float f2, ta4 ta4Var) {
-        b();
-        invalidate();
-    }
-
-    public final void a(int i) {
-        int i2 = this.s;
-        if (i2 != i) {
-            n35[] n35VarArr = this.n;
-            n35VarArr[i2].f(false, true);
-            n35VarArr[i].f(true, true);
-            this.s = i;
-            this.f.a(i);
-            this.h.a(Integer.valueOf(i));
+    public static void c(Canvas canvas, hm hmVar, int i, float f, float f2, RectF rectF, float f3) {
+        float f4;
+        float f5;
+        float l;
+        float f6;
+        float f7 = f2;
+        if (f7 > 0.0f) {
+            if (f7 >= 0.85f) {
+                f4 = 1.0f;
+            } else {
+                f4 = f7 / 0.85f;
+            }
+            float l2 = Utilities.l((f4 - 0.2f) / 0.8f);
+            float f8 = rectF.left;
+            float f9 = rectF.top;
+            float width = rectF.width();
+            float height = rectF.height();
+            float f10 = (width / 2.0f) + f8;
+            float f11 = (height / 2.0f) + f9;
+            float O = ul.O(96.0f);
+            float min = Math.min(f8, (i - O) / 2.0f);
+            float B = gu2.B(f, O, 2.0f, f9);
+            float max = Math.max(width, O);
+            float max2 = Math.max(height, O);
+            float f12 = max / 2.0f;
+            float f13 = min + f12;
+            float f14 = max2 / 2.0f;
+            float f15 = B + f14;
+            float O2 = ul.O(24.0f);
+            float O3 = ul.O(16.0f);
+            float O4 = ul.O(12.0f);
+            float O5 = ul.O(8.0f);
+            float f16 = O2 * 2.0f;
+            float f17 = f16 * 2.0f;
+            float f18 = (f16 + f12) * (-0.5f);
+            float f19 = (O3 + f14) * (-0.9396926f);
+            float f20 = B - O2;
+            float f21 = B + max2;
+            float f22 = min - O3;
+            float f23 = max2 / 4.0f;
+            float f24 = (f15 - f23) - O5;
+            float f25 = min + max;
+            float f26 = f25 + O3;
+            float f27 = f15 + f23 + O5;
+            float f28 = min - f16;
+            float f29 = f25 + f16;
+            float f30 = f13 + f18;
+            float f31 = (B - f16) + O4;
+            float f32 = f13 - f18;
+            float f33 = (f21 + f16) - O4;
+            float f34 = f28 - O5;
+            float f35 = f15 + f19;
+            float f36 = f29 + O5;
+            float f37 = f15 - f19;
+            int i2 = 0;
+            float f38 = 1.0f;
+            float[] fArr = {f13, f20, 20.0f, f13, f21 + O2, 20.0f, f22, f24, 23.0f, f26, f24, 18.0f, f22, f27, 24.0f, f26 - ul.O(4.0f), f27, 24.0f, f28, f15, 19.0f, f29, f15, 19.0f, f30, f31, 17.0f, f32, f31, 17.0f, f30, f33, 20.0f, f32, f33, 20.0f, f34, f35, 20.0f, f36, f35, 19.0f, f34, f37, 21.0f, f36, f37, 18.0f, min - f17, f15, 19.0f, f25 + f17, f15, 19.0f};
+            float[] fArr2 = {0.02f, 0.42f, 0.0f, 0.32f, 0.0f, 0.4f, 0.0f, 0.4f, 0.0f, 0.4f, 0.0f, 0.4f, 0.14f, 0.6f, 0.16f, 0.64f, 0.14f, 0.7f, 0.14f, 0.9f, 0.2f, 0.75f, 0.2f, 0.85f, 0.09f, 0.45f, 0.09f, 0.45f, 0.09f, 0.45f, 0.11f, 0.45f, 0.14f, 0.75f, 0.2f, 0.8f};
+            int i3 = 0;
+            for (int i4 = 54; i3 < i4; i4 = 54) {
+                float f39 = fArr[i3];
+                float f40 = fArr[i3 + 1];
+                float O6 = ul.O(fArr[i3 + 2]) * 0.5f;
+                float f41 = fArr2[i2];
+                float f42 = fArr2[i2 + 1];
+                float f43 = f38 - l2;
+                if (f43 < f41) {
+                    f5 = max2;
+                    l = f38;
+                } else {
+                    f5 = max2;
+                    l = f38 - Utilities.l((f43 - f41) / (f42 - f41));
+                }
+                float[] fArr3 = fArr;
+                if (i3 == 18 || i3 == 19 || i3 == 6 || i3 == 7) {
+                    l = n63.i.getInterpolation(l);
+                }
+                float f44 = l2;
+                float f45 = f38;
+                float B2 = ez6.B(f45, f7, ul.M(12.0f), f40);
+                int i5 = (l > f45 ? 1 : (l == f45 ? 0 : -1));
+                if (i5 < 0) {
+                    f39 = ul.T1(f10, f39, n63.i.getInterpolation(l));
+                    B2 = ul.T1(f11, B2, l);
+                    O6 = ul.T1(ul.O(8.0f), O6, l);
+                }
+                if (B2 > f21 + ul.M(8.0f)) {
+                    f38 = 1.0f;
+                    f6 = 1.0f - Utilities.l((((B2 - B) - f5) - ul.M(8.0f)) / ul.M(56.0f));
+                } else {
+                    f38 = 1.0f;
+                    f6 = 1.0f;
+                }
+                float l3 = (f38 - Utilities.l(s1f.a(f13, f15, f39, B2) / (max * 2.0f))) * f3 * 0.5f * f6;
+                if (i5 < 0) {
+                    l3 = ul.T1(0.0f, l3, l);
+                }
+                hmVar.setBounds((int) (f39 - O6), (int) (B2 - O6), (int) (f39 + O6), (int) (B2 + O6));
+                hmVar.w = (int) (l3 * 255.0f);
+                hmVar.draw(canvas);
+                i3 += 3;
+                i2 += 2;
+                f7 = f2;
+                fArr = fArr3;
+                max2 = f5;
+                l2 = f44;
+            }
         }
-    }
-
-    public final void b() {
-        float f = this.f.f;
-        int measuredHeight = getMeasuredHeight() - pl.M(8.0f);
-        Rect rect = this.c;
-        rect.set(pl.W1(f / 3.0f, pl.M(8.0f), getMeasuredWidth() - pl.M(8.0f)), pl.M(8.0f), pl.W1((f + 1.0f) / 3.0f, pl.M(8.0f), getMeasuredWidth() - pl.M(8.0f)), measuredHeight);
-        int M = pl.M(this.b * 7.0f);
-        Rect rect2 = this.d;
-        rect2.set(rect);
-        int i = -M;
-        rect2.inset(i, i);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        b();
-    }
-
-    @Override
-    public final void J(float f, int i) {
     }
 }

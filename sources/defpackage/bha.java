@@ -1,51 +1,33 @@
 package defpackage;
+public final class bha extends pnb implements ov4 {
+    public wu5 a;
+    public dha b;
+    public aha c;
+    public ol4 d;
+    public xga e;
+    public gia f;
+    public byte h;
+    public final dha n;
+    public final xga r;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import org.json.JSONObject;
-public final class bha extends c4 {
-    public static final Parcelable.Creator<bha> CREATOR = new p2e((byte) 4);
-    public final sx6 a;
-    public String b;
-    public final JSONObject c;
-
-    public bha(sx6 sx6Var, JSONObject jSONObject) {
-        this.a = sx6Var;
-        this.c = jSONObject;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof bha)) {
-            return false;
-        }
-        bha bhaVar = (bha) obj;
-        if (!g16.a(this.c, bhaVar.c)) {
-            return false;
-        }
-        return k3f.a(this.a, bhaVar.a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, String.valueOf(this.c)});
+    public bha(dha dhaVar, xga xgaVar, bz2 bz2Var) {
+        super(2, bz2Var);
+        this.n = dhaVar;
+        this.r = xgaVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        String jSONObject;
-        JSONObject jSONObject2 = this.c;
-        if (jSONObject2 == null) {
-            jSONObject = null;
-        } else {
-            jSONObject = jSONObject2.toString();
-        }
-        this.b = jSONObject;
-        int r = q6f.r(parcel, 20293);
-        q6f.k(parcel, 2, this.a, i);
-        q6f.l(parcel, 3, this.b);
-        q6f.s(parcel, r);
+    public final bz2 create(Object obj, bz2 bz2Var) {
+        return new bha(this.n, this.r, bz2Var);
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        return ((bha) create((wz2) obj, (bz2) obj2)).invokeSuspend(chc.a);
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bha.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

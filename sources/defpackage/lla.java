@@ -1,12 +1,13 @@
 package defpackage;
-public final class lla {
-    public final kla[] a;
-    public final String b;
-    public final String[] c;
 
-    public lla(kla[] klaVarArr, String str, String[] strArr) {
-        this.a = klaVarArr;
-        this.b = str;
-        this.c = strArr;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class lla extends u2a {
+    @Override
+    public final boolean d(TLObject tLObject) {
+        if ((tLObject instanceof TLRPC.Chat) && !se2.B((TLRPC.Chat) tLObject)) {
+            return false;
+        }
+        return true;
     }
 }

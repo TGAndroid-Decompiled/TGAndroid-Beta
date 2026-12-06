@@ -1,81 +1,197 @@
 package defpackage;
 
-import android.view.View;
-public final class to9 extends o8f {
-    public final bp9 a;
-    public final dp9 b;
-
-    public to9(dp9 dp9Var, bp9 bp9Var) {
-        this.b = dp9Var;
-        this.a = bp9Var;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextPaint;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ThemeActivity;
+public abstract class to9 {
+    public static String A(int i) {
+        switch (i) {
+            case 1:
+                return "IDLE";
+            case 2:
+                return "STARTING";
+            case 3:
+                return "RECORDING";
+            case 4:
+                return "PAUSING";
+            case 5:
+                return "PREVIEWING";
+            case 6:
+                return "RESUMING";
+            case 7:
+                return "FINISHING";
+            case 8:
+                return "COMPLETED";
+            case 9:
+                return "ERROR";
+            case 10:
+                return "RELEASED";
+            default:
+                return "null";
+        }
     }
 
-    @Override
-    public final void a(boolean z) {
-        this.a.d();
-        dp9 dp9Var = this.b;
-        if (z) {
-            ro9 ro9Var = dp9Var.v3;
-            dp9Var.x3 = ro9Var.B0;
-            dp9Var.y3 = ro9Var.C0;
-            dp9Var.z3 = ro9Var.D0;
-            dp9Var.setEditTextsLocked(true);
-            dp9Var.p3();
-            dp9Var.X2();
-            return;
+    public static byte[] a(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+        TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
+        if (type instanceof TL_keyboard.TL_inlineButtonTypeCallback) {
+            return ((TL_keyboard.TL_inlineButtonTypeCallback) type).data;
         }
-        final int i = dp9Var.x3;
-        final int i2 = dp9Var.y3;
-        final int i3 = dp9Var.z3;
-        dp9Var.x3 = -1;
-        dp9Var.y3 = -1;
-        dp9Var.z3 = 0;
-        boolean z2 = dp9Var.A3;
-        final float f = dp9Var.B3;
-        final float f2 = dp9Var.C3;
-        dp9Var.A3 = false;
-        dp9Var.setEditTextsLocked(false);
-        dp9Var.X2();
-        if (z2) {
-            dp9Var.post(new Runnable() {
-                @Override
-                public final void run() {
-                    dp9 dp9Var2 = to9.this.b;
-                    for (int i4 = 0; i4 < dp9Var2.getChildCount(); i4++) {
-                        View childAt = dp9Var2.getChildAt(i4);
-                        boolean z3 = childAt instanceof zs9;
-                        float f3 = f;
-                        float f4 = f2;
-                        if (z3) {
-                            zs9 zs9Var = (zs9) childAt;
-                            if (!dp9.n4(zs9Var.getEditText(), f3, f4)) {
-                                if (zs9Var.l() && dp9.n4(zs9Var.getAuthorEditText(), f3, f4)) {
-                                    return;
-                                }
-                            } else {
-                                return;
-                            }
-                        } else if (childAt instanceof am9) {
-                            if (dp9.n4(((am9) childAt).getCaptionEditText(), f3, f4)) {
-                                return;
-                            }
-                        } else if ((childAt instanceof hm9) && dp9.n4(((hm9) childAt).getEditText(), f3, f4)) {
-                            return;
-                        }
-                    }
-                    int i5 = i;
-                    if (i5 >= 0) {
-                        dp9Var2.E4(i5, i3, i2);
-                    }
-                }
-            });
-        } else if (i >= 0) {
-            dp9Var.post(new ym2(this, i, i3, i2, (byte) 3));
+        return null;
+    }
+
+    public static String b(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+        TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
+        if (type instanceof TL_keyboard.TL_inlineButtonTypeUrl) {
+            return ((TL_keyboard.TL_inlineButtonTypeUrl) type).url;
+        }
+        if (type instanceof TL_keyboard.TL_inlineButtonTypeUrlAuth) {
+            return ((TL_keyboard.TL_inlineButtonTypeUrlAuth) type).url;
+        }
+        if (type instanceof TL_keyboard.TL_inlineButtonTypeWebView) {
+            return ((TL_keyboard.TL_inlineButtonTypeWebView) type).url;
+        }
+        if (type instanceof TL_keyboard.TL_buttonTypeSimpleWebView) {
+            return ((TL_keyboard.TL_buttonTypeSimpleWebView) type).url;
+        }
+        return null;
+    }
+
+    public static t63 c(jmb jmbVar, byte[] bArr, int i) {
+        vs5 p = ys5.p();
+        jmbVar.s(bArr, 0, i, imb.c, new rqa(p, (byte) 22));
+        return new t63(p.f());
+    }
+
+    public static void d(RecyclerView recyclerView) {
+        recyclerView.G0();
+        pe9 layoutManager = recyclerView.getLayoutManager();
+        if (layoutManager instanceof l96) {
+            ((l96) layoutManager).g1(0, 0);
         } else {
-            View findFocus = dp9Var.findFocus();
-            if (findFocus instanceof tm9) {
-                dp9Var.post(new om9((tm9) findFocus, (byte) 2));
-            }
+            recyclerView.z0(0);
         }
+    }
+
+    public static float e(float f, float f2, float f3, float f4) {
+        return (f3 - (f / f2)) * f4;
+    }
+
+    public static int f(float f, int i, int i2) {
+        return i2 - (i - ul.M(f));
+    }
+
+    public static int g(int i, int i2, int i3, int i4) {
+        return Math.max(i4, Math.min(Math.min(i, i2), i3));
+    }
+
+    public static qy0 h(int i, nvb nvbVar, Context context, boolean z) {
+        qy0 qy0Var = new qy0(i, nvbVar, context, z);
+        qy0Var.F();
+        return qy0Var;
+    }
+
+    public static TextPaint i(TextPaint textPaint, int i) {
+        textPaint.setTypeface(ul.o());
+        return new TextPaint(i);
+    }
+
+    public static LinearLayout j(Context context, int i) {
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(i);
+        return linearLayout;
+    }
+
+    public static String k(int i, String str) {
+        return str + i;
+    }
+
+    public static String l(StringBuilder sb, int i, String str) {
+        sb.append(i);
+        sb.append(str);
+        return sb.toString();
+    }
+
+    public static StringBuilder m(int i, String str, String str2) {
+        StringBuilder sb = new StringBuilder(str);
+        sb.append(i);
+        sb.append(str2);
+        return sb;
+    }
+
+    public static void n(float f, float f2, float f3, float f4, Canvas canvas) {
+        canvas.translate(f4, f3 - (f / f2));
+    }
+
+    public static void o(int i, e eVar) {
+        eVar.presentFragment(new ThemeActivity(i));
+    }
+
+    public static void p(TextPaint textPaint, float f) {
+        textPaint.setTextSize(f);
+        textPaint.setTypeface(ul.o());
+    }
+
+    public static void q(TextView textView, int i, String str, int i2) {
+        textView.setGravity(i);
+        textView.setText(fg6.M0(i2, str));
+    }
+
+    public static void r(String str, String str2, int i, Object[] objArr, TextView textView) {
+        textView.setText(ul.U2(fg6.a0(str, str2, i, objArr)));
+    }
+
+    public static void s(String str, StringBuilder sb) {
+        sb.append(str);
+        if4.b(sb.toString());
+    }
+
+    public static boolean t(String str, String str2, String str3) {
+        return str3.contains(str + str2);
+    }
+
+    public static boolean u(TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument) {
+        if (tL_inputMediaUploadedDocument != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public static float v(float f, float f2, float f3, float f4) {
+        return ((f + f2) * f3) + f4;
+    }
+
+    public static int w(float f, int i, int i2) {
+        return ul.M(f) + i + i2;
+    }
+
+    public static float x(float f, float f2, float f3, float f4) {
+        return f4 - ((f / f2) * f3);
+    }
+
+    public static int y(float f, int i, int i2) {
+        return (ul.M(f) * i) + i2;
+    }
+
+    public static String z(int i) {
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        return "null";
+                    }
+                    return "ERROR";
+                }
+                return "CANCELLED";
+            }
+            return "AUDIO_REMOVED";
+        }
+        return "TRIMMED";
     }
 }

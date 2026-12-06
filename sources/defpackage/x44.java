@@ -1,29 +1,22 @@
 package defpackage;
-
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class x44 extends FrameLayout {
-    public int a;
-
-    public x44(Context context) {
-        this(context, 8);
-    }
+public final class x44 extends pn6 {
+    public final byte g;
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
-    }
-
-    public void setHeight(int i) {
-        if (this.a != i) {
-            this.a = i;
-            requestLayout();
+    public final void a(vyd vydVar) {
+        switch (this.g) {
+            case 0:
+                vydVar.e(this);
+                return;
+            case 1:
+                vydVar.r(this);
+                return;
+            case 2:
+                vydVar.t(this);
+                return;
+            default:
+                vydVar.u(this);
+                return;
         }
-    }
-
-    public x44(Context context, int i) {
-        super(context);
-        this.a = i;
     }
 }

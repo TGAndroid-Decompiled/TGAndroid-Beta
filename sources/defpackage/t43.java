@@ -1,48 +1,47 @@
 package defpackage;
+
+import org.json.JSONException;
 public final class t43 implements Runnable {
     public final byte a;
-    public final u43 b;
-    public final s23 c;
+    public final x43 b;
+    public final JSONException c;
 
-    public t43(u43 u43Var, s23 s23Var, byte b) {
+    public t43(x43 x43Var, JSONException jSONException, byte b) {
         this.a = b;
-        this.b = u43Var;
-        this.c = s23Var;
+        this.b = x43Var;
+        this.c = jSONException;
     }
 
     @Override
     public final void run() {
+        u33 u33Var;
         byte b = this.a;
-        s23 s23Var = this.c;
-        u43 u43Var = this.b;
+        JSONException jSONException = this.c;
+        x43 x43Var = this.b;
         switch (b) {
             case 0:
-                f43 f43Var = u43Var.f;
-                if (f43Var != null) {
-                    f43Var.a(s23Var);
+                j43 j43Var = x43Var.f;
+                if (j43Var != null) {
+                    j43Var.F(new u33(new i1((byte) 4), jSONException.getMessage()));
                     return;
                 } else {
-                    yv5.e("callback");
-                    throw null;
-                }
-            case 1:
-                f43 f43Var2 = u43Var.f;
-                if (f43Var2 != null) {
-                    f43Var2.a(s23Var);
-                    return;
-                } else {
-                    yv5.e("callback");
+                    dw5.e("callback");
                     throw null;
                 }
             default:
-                f43 f43Var3 = u43Var.f;
-                if (f43Var3 != null) {
-                    f43Var3.a(s23Var);
+                j43 j43Var2 = x43Var.f;
+                if (j43Var2 != null) {
+                    String message = jSONException.getMessage();
+                    if (message != null && message.length() > 0) {
+                        u33Var = new u33(new i1((byte) 4), message);
+                    } else {
+                        u33Var = new u33(new i1((byte) 4), "Unknown error");
+                    }
+                    j43Var2.F(u33Var);
                     return;
-                } else {
-                    yv5.e("callback");
-                    throw null;
                 }
+                dw5.e("callback");
+                throw null;
         }
     }
 }

@@ -1,16 +1,12 @@
 package defpackage;
-public interface j9c {
-    void a(long j, int i, int i2, int i3, i9c i9cVar);
+public final class j9c {
+    public final boolean a;
+    public final String b;
+    public final o9c c;
+    public final short d;
+    public final byte[] e;
 
-    void b(l48 l48Var, int i, int i2);
-
-    int c(y83 y83Var, int i, boolean z);
-
-    void d(long j);
-
-    void e(int i, l48 l48Var);
-
-    int f(y83 y83Var, int i, boolean z);
-
-    void g(mr4 mr4Var);
+    public j9c(boolean r5, java.lang.String r6, int r7, byte[] r8, int r9, int r10, byte[] r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j9c.<init>(boolean, java.lang.String, int, byte[], int, int, byte[]):void");
+    }
 }

@@ -1,17 +1,14 @@
 package defpackage;
-public final class x60 implements gx7 {
+public final class x60 implements nx7 {
     public static final x60 a = new Object();
-
-    static {
-        ud4.c("clsId");
-    }
+    public static final yd4 b = yd4.c("files");
+    public static final yd4 c = yd4.c("orgId");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        g13 g13Var = (g13) obj;
+        ox7 ox7Var = (ox7) obj2;
+        ox7Var.a(b, ((l90) g13Var).a);
+        ox7Var.a(c, ((l90) g13Var).b);
     }
 }

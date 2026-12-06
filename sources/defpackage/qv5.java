@@ -1,34 +1,49 @@
 package defpackage;
 
-import android.content.Intent;
-import android.content.IntentSender;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class qv5 implements Parcelable {
-    public static final Parcelable.Creator<qv5> CREATOR = new f41((byte) 23);
-    public final IntentSender a;
-    public final Intent b;
-    public final int c;
-    public final int d;
+import java.util.Iterator;
+public final class qv5 implements Iterator {
+    public final int a;
+    public final int b;
+    public boolean c;
+    public int d;
 
-    public qv5(IntentSender intentSender, Intent intent, int i, int i2) {
-        this.a = intentSender;
-        this.b = intent;
-        this.c = i;
-        this.d = i2;
+    public qv5(int i, int i2, int i3) {
+        this.a = i3;
+        this.b = i2;
+        boolean z = false;
+        if (i3 <= 0 ? i >= i2 : i <= i2) {
+            z = true;
+        }
+        this.c = z;
+        this.d = z ? i : i2;
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
+    public final boolean hasNext() {
+        return this.c;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        parcel.writeParcelable(this.a, i);
-        parcel.writeParcelable(this.b, i);
-        parcel.writeInt(this.c);
-        parcel.writeInt(this.d);
+    public final Object next() {
+        return Integer.valueOf(nextInt());
+    }
+
+    public final int nextInt() {
+        int i = this.d;
+        if (i == this.b) {
+            if (this.c) {
+                this.c = false;
+                return i;
+            }
+            ka5.n();
+            return 0;
+        }
+        this.d = this.a + i;
+        return i;
+    }
+
+    @Override
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

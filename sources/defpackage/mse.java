@@ -1,10 +1,20 @@
 package defpackage;
 
-import android.text.InputFilter;
+import android.os.Build;
+import android.widget.EdgeEffect;
 public abstract class mse {
-    public abstract InputFilter[] a(InputFilter[] inputFilterArr);
+    public static float a(EdgeEffect edgeEffect) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            return nv3.b(edgeEffect);
+        }
+        return 0.0f;
+    }
 
-    public abstract void b(boolean z);
-
-    public abstract void c(boolean z);
+    public static float b(EdgeEffect edgeEffect, float f, float f2) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            return nv3.c(edgeEffect, f, f2);
+        }
+        mv3.a(edgeEffect, f, f2);
+        return f;
+    }
 }

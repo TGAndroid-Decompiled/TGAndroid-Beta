@@ -1,43 +1,39 @@
 package defpackage;
+public final class jdc {
+    public final sdc a;
+    public final vdc b;
 
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class jdc extends ke9 {
-    public final qdc a;
-
-    public jdc(qdc qdcVar) {
-        this.a = qdcVar;
+    public jdc(vdc vdcVar, sdc sdcVar) {
+        this.b = vdcVar;
+        this.a = sdcVar;
     }
 
-    @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        ke9 ke9Var = this.a.E;
-        if (ke9Var != null) {
-            ke9Var.a(recyclerView, i);
-        }
+    public final int a() {
+        return this.b.s.w;
     }
 
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        qdc qdcVar = this.a;
-        pdc pdcVar = qdcVar.s;
-        gdc gdcVar = qdcVar.n;
-        ke9 ke9Var = qdcVar.E;
-        if (ke9Var != null) {
-            ke9Var.b(gdcVar, i, i2);
-        }
-        if (i2 > 0 && gdcVar.getAdapter() == pdcVar && qdcVar.K && !pdcVar.r && !pdcVar.s) {
-            if (qdcVar.r.M0() >= ((pdcVar.x + 1) - ((pdcVar.w + 1) * 10)) - 1) {
-                qdc qdcVar2 = pdcVar.y;
-                if (qdcVar2.K && !pdcVar.r && !pdcVar.s) {
-                    pdcVar.r = true;
-                    TLRPC.TL_messages_getOldFeaturedStickers tL_messages_getOldFeaturedStickers = new TLRPC.TL_messages_getOldFeaturedStickers();
-                    tL_messages_getOldFeaturedStickers.offset = pdcVar.n.size();
-                    tL_messages_getOldFeaturedStickers.limit = 40;
-                    ConnectionsManager.getInstance(qdcVar2.a).sendRequest(tL_messages_getOldFeaturedStickers, new lt9(pdcVar, (byte) 20));
-                }
+    public final void b(boolean z) {
+        vdc vdcVar = this.b;
+        ldc ldcVar = vdcVar.n;
+        if (z) {
+            ie9 adapter = ldcVar.getAdapter();
+            pcb pcbVar = vdcVar.w;
+            if (adapter != pcbVar) {
+                ldcVar.setAdapter(pcbVar);
+            } else {
+                return;
             }
+        } else {
+            ie9 adapter2 = ldcVar.getAdapter();
+            udc udcVar = vdcVar.s;
+            if (adapter2 != udcVar) {
+                ldcVar.setAdapter(udcVar);
+            } else {
+                return;
+            }
+        }
+        if (ldcVar.getAdapter().b() > 0) {
+            vdcVar.r.h1(0, ul.M(58.0f) + (-ldcVar.getPaddingTop()) + vdcVar.F, false);
         }
     }
 }

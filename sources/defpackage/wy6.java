@@ -1,21 +1,57 @@
 package defpackage;
 
-import java.util.Comparator;
-public final class wy6 implements Comparator {
-    public static final wy6 b = new wy6((byte) 0);
-    public static final wy6 c = new wy6((byte) 1);
-    public static final wy6 d = new wy6((byte) 2);
-    public static final wy6 e = new wy6((byte) 3);
-    public static final wy6 f = new wy6((byte) 12);
-    public static final wy6 h = new wy6((byte) 13);
+import android.media.MediaRouter2$RouteCallback;
+import java.util.List;
+public final class wy6 extends MediaRouter2$RouteCallback {
     public final byte a;
+    public final yy6 b;
 
-    public wy6(byte b2) {
-        this.a = b2;
+    public wy6(yy6 yy6Var, byte b) {
+        this.a = b;
+        this.b = yy6Var;
     }
 
-    @Override
-    public final int compare(java.lang.Object r6, java.lang.Object r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wy6.compare(java.lang.Object, java.lang.Object):int");
+    public final void onRoutesAdded(List list) {
+        switch (this.a) {
+            case 0:
+                this.b.q();
+                return;
+            default:
+                super.onRoutesAdded(list);
+                return;
+        }
+    }
+
+    public final void onRoutesChanged(List list) {
+        switch (this.a) {
+            case 0:
+                this.b.q();
+                return;
+            default:
+                super.onRoutesChanged(list);
+                return;
+        }
+    }
+
+    public final void onRoutesRemoved(List list) {
+        switch (this.a) {
+            case 0:
+                this.b.q();
+                return;
+            default:
+                super.onRoutesRemoved(list);
+                return;
+        }
+    }
+
+    public final void onRoutesUpdated(List list) {
+        switch (this.a) {
+            case 1:
+                this.b.q();
+                return;
+            default:
+                super.onRoutesUpdated(list);
+                return;
+        }
     }
 }

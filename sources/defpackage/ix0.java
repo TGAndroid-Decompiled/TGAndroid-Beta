@@ -1,48 +1,68 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.ActionBar.a;
-public final class ix0 implements ValueAnimator.AnimatorUpdateListener {
-    public final boolean a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final vx0 f;
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.messenger.voip.VoIPGroupNotification;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_feed;
+import org.telegram.ui.LaunchActivity;
+public final class ix0 implements RequestDelegate {
+    public final byte a;
+    public final int b;
 
-    public ix0(vx0 vx0Var, boolean z, float f, float f2, float f3, float f4) {
-        this.f = vx0Var;
-        this.a = z;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = f4;
+    public ix0(int i, byte b) {
+        this.a = b;
+        this.b = i;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        vx0 vx0Var = this.f;
-        nx0 nx0Var = vx0Var.E;
-        sx0 sx0Var = vx0Var.Y;
-        mx0 mx0Var = vx0Var.x;
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        vx0Var.i0 = floatValue;
-        if (!this.a) {
-            floatValue = 1.0f - floatValue;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        int i = this.b;
+        switch (b) {
+            case 0:
+                ul.e3(new jx0(i, (byte) 0));
+                return;
+            case 1:
+                String str = LaunchActivity.C1;
+                ul.e3(new n56(tLObject, i, (byte) 1));
+                return;
+            case 2:
+                String str2 = LaunchActivity.C1;
+                ul.e3(new n56(tLObject, i, (byte) 0));
+                return;
+            case 3:
+                if (tLObject instanceof TL_feed.FeedSettings) {
+                    ks7.a(i, (TL_feed.FeedSettings) tLObject);
+                    return;
+                }
+                return;
+            case 4:
+                if (tLObject instanceof TL_feed.FeedSettings) {
+                    ks7.a(i, (TL_feed.FeedSettings) tLObject);
+                    return;
+                }
+                return;
+            case 5:
+                OpusDred.lambda$download$8(i, tLObject, tL_error);
+                return;
+            case 6:
+                ul.e3(new n56(i, tLObject));
+                return;
+            case 7:
+                VoIPGroupNotification.lambda$decline$3(i, tLObject, tL_error);
+                return;
+            case 8:
+                if (tLObject instanceof TLRPC.TL_updates) {
+                    qh7.s1(i).Z3((TLRPC.TL_updates) tLObject, false);
+                    return;
+                }
+                return;
+            default:
+                VoIPPreNotificationService.lambda$decline$4(i, tLObject, tL_error);
+                return;
         }
-        vx0Var.h0 = floatValue;
-        sx0Var.setAlpha(1.0f - floatValue);
-        sx0Var.setTranslationY((-a.getCurrentActionBarHeight()) * vx0Var.h0);
-        float f = this.b;
-        float f2 = vx0Var.i0;
-        float f3 = this.c;
-        mx0Var.setTranslationY(pl.T1(f, f3, f2));
-        mx0Var.setTranslationX(pl.T1(this.d, 0.0f, vx0Var.i0));
-        vx0Var.n0.setTranslationX(pl.T1(this.e, 0.0f, vx0Var.i0));
-        vx0Var.o0.setAlpha(vx0Var.h0);
-        vx0Var.f.invalidate();
-        nx0Var.setViewPortHeightOffset(mx0Var.getTranslationY() - f3);
-        nx0Var.l(false, false);
-        vx0Var.H();
     }
 }

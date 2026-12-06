@@ -1,39 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class e15 extends d2b {
-    public final byte u3 = 1;
-    public final mz0 v3;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class e15 implements mkc {
+    public final byte a;
+    public final e b;
 
-    public e15(q15 q15Var, Context context, int i, long j, hvb hvbVar) {
-        super(context, i, j, hvbVar, null);
-        this.v3 = q15Var;
+    public e15(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
     }
 
     @Override
-    public final int K() {
-        switch (this.u3) {
-            case 1:
-                return ((d2b) this.v3).K();
-            default:
-                return super.K();
-        }
-    }
-
-    @Override
-    public final c41 j() {
-        switch (this.u3) {
+    public final void a(Object obj) {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
             case 0:
-                q15 q15Var = (q15) this.v3;
-                return new c41(q15Var.c, q15Var.H0);
+                ?? obj2 = new Object();
+                obj2.a = true;
+                eVar.showAsSheet((e) obj, obj2);
+                return;
             default:
-                return super.j();
+                Long l = (Long) obj;
+                if (!eVar.isFinished) {
+                    if (l != null && l.longValue() != Long.MAX_VALUE) {
+                        eVar.presentFragment(ProfileActivity.a3(l.longValue()), true);
+                        return;
+                    } else {
+                        ul.e3(new hl6((byte) 17));
+                        return;
+                    }
+                }
+                return;
         }
-    }
-
-    public e15(d2b d2bVar, Context context, int i, long j, hvb hvbVar, View view) {
-        super(context, i, j, hvbVar, view);
-        this.v3 = d2bVar;
     }
 }

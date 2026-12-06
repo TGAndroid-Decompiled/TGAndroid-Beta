@@ -1,19 +1,34 @@
 package defpackage;
 
-import java.io.File;
-import org.telegram.tgnet.TLRPC;
-public final class qrb {
-    public final File a;
-    public long b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public TLRPC.InputFile f;
-    public TLRPC.InputEncryptedFile g;
-    public byte[] h;
-    public byte[] i;
+import java.util.concurrent.TimeUnit;
+public abstract class qrb {
+    public static final String a;
+    public static final long b;
+    public static final int c;
+    public static final int d;
+    public static final long e;
+    public static final lff f;
 
-    public qrb(File file) {
-        this.a = file;
+    static {
+        String str;
+        int i = tob.a;
+        try {
+            str = System.getProperty("kotlinx.coroutines.scheduler.default.name");
+        } catch (SecurityException unused) {
+            str = null;
+        }
+        if (str == null) {
+            str = "DefaultDispatcher";
+        }
+        a = str;
+        b = j8f.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
+        int i2 = tob.a;
+        if (i2 < 2) {
+            i2 = 2;
+        }
+        c = j8f.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
+        d = j8f.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
+        e = TimeUnit.SECONDS.toNanos(j8f.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
+        f = lff.d;
     }
 }

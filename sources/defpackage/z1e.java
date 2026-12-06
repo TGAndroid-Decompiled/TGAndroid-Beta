@@ -1,17 +1,9 @@
 package defpackage;
-public final class z1e implements gx7 {
-    public static final z1e a = new Object();
 
-    static {
-        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)), 3)));
-    }
+import android.graphics.Canvas;
+public abstract class z1e {
+    public abstract void b(Canvas canvas, l35 l35Var);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public void a() {
     }
 }

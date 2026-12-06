@@ -1,44 +1,22 @@
 package defpackage;
 
-import android.view.KeyEvent;
-public final class k96 implements nd, l8 {
-    public final byte a;
-    public final r96 b;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class k96 implements Parcelable {
+    public static final Parcelable.Creator<k96> CREATOR = new k41((byte) 24);
+    public int a;
+    public int b;
+    public boolean c;
 
-    public k96(r96 r96Var, byte b) {
-        this.a = b;
-        this.b = r96Var;
+    @Override
+    public final int describeContents() {
+        return 0;
     }
 
     @Override
-    public final void m(KeyEvent keyEvent) {
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
-            r96 r96Var = this.b;
-            if (r96Var.s.isShowing()) {
-                r96Var.s.d(true);
-            }
-        }
-    }
-
-    @Override
-    public final void n(qd qdVar, int i) {
-        byte b = this.a;
-        r96 r96Var = this.b;
-        switch (b) {
-            case 0:
-                q96 q96Var = r96Var.r;
-                if (q96Var != null) {
-                    q96Var.h();
-                    return;
-                }
-                return;
-            default:
-                q96 q96Var2 = r96Var.r;
-                if (q96Var2 != null) {
-                    q96Var2.e();
-                    return;
-                }
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
+        parcel.writeInt(this.b);
+        parcel.writeInt(this.c ? 1 : 0);
     }
 }

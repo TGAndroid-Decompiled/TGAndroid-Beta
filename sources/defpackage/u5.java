@@ -3,8 +3,9 @@ package defpackage;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Rect;
 import org.telegram.ui.ActionBar.a;
-public final class u5 extends r6 {
+public final class u5 extends s6 {
     public final a h;
 
     public u5(a aVar, Context context, a aVar2) {
@@ -14,36 +15,15 @@ public final class u5 extends r6 {
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
         a aVar = this.h;
         Paint paint = aVar.N0;
+        Rect rect = aVar.O0;
         if (aVar.M0 && this.a && aVar.x != 0) {
-            aVar.O0.set(0, 0, getMeasuredWidth(), getMeasuredHeight());
+            rect.set(0, 0, getMeasuredWidth(), getMeasuredHeight());
             paint.setColor(aVar.x);
-            canvas2 = canvas;
-            aVar.L0.I(canvas2, 0.0f, aVar.O0, paint, true);
-        } else {
-            canvas2 = canvas;
+            aVar.L0.h(canvas, 0.0f, rect, paint);
         }
-        super.dispatchDraw(canvas2);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        bua buaVar = this.h.L0;
-        if (buaVar != null) {
-            buaVar.R.add(this);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        bua buaVar = this.h.L0;
-        if (buaVar != null) {
-            buaVar.R.remove(this);
-        }
+        super.dispatchDraw(canvas);
     }
 
     @Override

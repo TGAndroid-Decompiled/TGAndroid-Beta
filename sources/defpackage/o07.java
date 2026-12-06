@@ -1,16 +1,19 @@
 package defpackage;
-public final class o07 implements Runnable {
-    public final byte a;
-    public final p07 b;
+public abstract class o07 {
+    public abstract void f(int i);
 
-    public o07(p07 p07Var, byte b) {
-        this.a = b;
-        this.b = p07Var;
+    public void h(int i) {
+        g();
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        this.b.m();
+    public abstract void i(int i);
+
+    public void d() {
+    }
+
+    public void e() {
+    }
+
+    public void g() {
     }
 }

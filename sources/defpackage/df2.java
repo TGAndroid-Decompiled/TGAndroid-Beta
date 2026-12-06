@@ -1,8 +1,29 @@
 package defpackage;
+public final class df2 implements Runnable {
+    public final byte a;
+    public final lf2 b;
+    public final long c;
 
-import org.telegram.tgnet.TLRPC;
-public interface df2 {
-    void a(TLRPC.User user);
+    public df2(lf2 lf2Var, long j, byte b) {
+        this.a = b;
+        this.b = lf2Var;
+        this.c = j;
+    }
 
-    void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        lf2 lf2Var = this.b;
+        switch (b) {
+            case 0:
+                lf2Var.n = j;
+                lf2Var.r = true;
+                lf2Var.d0();
+                return;
+            default:
+                lf2Var.i0(j);
+                return;
+        }
+    }
 }

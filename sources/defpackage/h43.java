@@ -1,56 +1,91 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class h43 extends c4 {
-    public static final Parcelable.Creator<h43> CREATOR = new f41((byte) 13);
-    public final String a;
-    public final Bundle b;
-    public final Bundle c;
-    public final String d;
-    public final String e;
-    public final String f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Typeface;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class h43 extends FrameLayout {
+    public final tta a;
+    public final ImageView b;
+    public boolean c;
+    public byte d;
 
-    public h43(String str, Bundle bundle, Bundle bundle2, String str2, String str3, String str4) {
-        boolean z;
-        str.getClass();
-        bundle.getClass();
-        bundle2.getClass();
-        str2.getClass();
-        str3.getClass();
-        str4.getClass();
-        this.a = str;
-        this.b = bundle;
-        this.c = bundle2;
-        this.d = str2;
-        this.e = str3;
-        this.f = str4;
-        boolean z2 = true;
-        if (!nkb.h(str3) && !nkb.h(str4)) {
-            z = true;
+    public h43(int i, nvb nvbVar, Context context) {
+        super(context);
+        int i2;
+        this.d = i;
+        tta ttaVar = new tta(context);
+        this.a = ttaVar;
+        ttaVar.setTextSize(16);
+        if (fg6.a0) {
+            i2 = 5;
         } else {
-            z = false;
+            i2 = 3;
         }
-        z2 = (!nkb.h(str) && str3.length() == 0 && str4.length() == 0) ? z2 : false;
-        if (!z && !z2) {
-            StringBuilder sb = new StringBuilder(String.valueOf(str4).length() + String.valueOf(str).length() + 31 + String.valueOf(str3).length() + 19 + 69);
-            wx6.v(sb, "Either type: ", str, ", or requestType: ", str3);
-            zf6.i(wx6.p(" and protocolType: ", str4, " must be specified, but at least one contains an invalid blank value.", sb));
-            throw null;
+        ttaVar.setGravity(i2);
+        int i3 = svb.o6;
+        qwb.W(ttaVar, i3, nvbVar);
+        ttaVar.setTag(Integer.valueOf(i3));
+        addView(ttaVar);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView);
+        setWillNotDraw(false);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.c) {
+            canvas.drawLine(ul.M(this.d), getMeasuredHeight() - 1, ul.M(23.0f) + getMeasuredWidth(), getMeasuredHeight(), svb.j0);
         }
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = q6f.r(parcel, 20293);
-        q6f.l(parcel, 1, this.a);
-        q6f.b(parcel, 2, this.b);
-        q6f.b(parcel, 3, this.c);
-        q6f.l(parcel, 4, this.d);
-        q6f.l(parcel, 5, this.e);
-        q6f.l(parcel, 6, this.f);
-        q6f.s(parcel, r);
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        float f;
+        int M;
+        int measuredWidth;
+        float f2;
+        int i5 = i3 - i;
+        tta ttaVar = this.a;
+        int textHeight = ((i4 - i2) - ttaVar.getTextHeight()) / 2;
+        boolean z2 = fg6.a0;
+        ImageView imageView = this.b;
+        if (z2) {
+            int measuredWidth2 = getMeasuredWidth() - ttaVar.getMeasuredWidth();
+            if (imageView.getVisibility() == 0) {
+                f2 = this.d;
+            } else {
+                f2 = 25.0f;
+            }
+            M = measuredWidth2 - ul.M(f2);
+        } else {
+            if (imageView.getVisibility() == 0) {
+                f = this.d;
+            } else {
+                f = 25.0f;
+            }
+            M = ul.M(f);
+        }
+        ttaVar.layout(M, textHeight, ttaVar.getMeasuredWidth() + M, ttaVar.getMeasuredHeight() + textHeight);
+        if (!fg6.a0) {
+            measuredWidth = (ul.M(this.d) - imageView.getMeasuredWidth()) / 2;
+        } else {
+            measuredWidth = (i5 - imageView.getMeasuredWidth()) - ul.M(25.0f);
+        }
+        imageView.layout(measuredWidth, 0, imageView.getMeasuredWidth() + measuredWidth, imageView.getMeasuredHeight());
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        Typeface typeface = ul.a;
+        this.a.measure(er8.f(94.0f, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(ul.M(20.0f), 1073741824));
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(ul.M(50.0f), 1073741824));
+        setMeasuredDimension(size, ul.M(50.0f));
     }
 }

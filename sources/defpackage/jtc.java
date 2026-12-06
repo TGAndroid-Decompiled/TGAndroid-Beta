@@ -1,36 +1,40 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class jtc implements RequestDelegate {
+public final class jtc implements Runnable {
     public final byte a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final Runnable d;
+    public final VoIPService b;
+    public final int c;
 
-    public jtc(ArrayList arrayList, ArrayList arrayList2, Runnable runnable, byte b) {
+    public jtc(VoIPService voIPService, int i, byte b) {
         this.a = b;
-        this.b = arrayList;
-        this.c = arrayList2;
-        this.d = runnable;
+        this.b = voIPService;
+        this.c = i;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        Runnable runnable = this.d;
-        ArrayList arrayList = this.c;
-        ArrayList arrayList2 = this.b;
-        itc itcVar = (itc) runnable;
+        int i = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                VoIPService.lambda$startConferenceGroupCall$52(arrayList2, arrayList, itcVar, tLObject, tL_error);
+                voIPService.lambda$startGroupCall$28(i);
+                return;
+            case 1:
+                voIPService.lambda$onSignalBarCountChanged$119(i);
+                return;
+            case 2:
+                voIPService.lambda$onConnectionStateChanged$116(i);
+                return;
+            case 3:
+                voIPService.lambda$startConferenceGroupCall$39(i);
+                return;
+            case 4:
+                voIPService.lambda$startScreenCapture$60(i);
                 return;
             default:
-                VoIPService.lambda$startConferenceGroupCall$44(arrayList2, arrayList, itcVar, tLObject, tL_error);
+                voIPService.lambda$updateConnectionState$78(i);
                 return;
         }
     }

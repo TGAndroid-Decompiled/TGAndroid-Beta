@@ -1,37 +1,28 @@
 package defpackage;
 
-import android.view.View;
-public final class f0b implements View.OnClickListener {
+import org.telegram.tgnet.TLRPC;
+public final class f0b implements Runnable {
     public final byte a;
-    public final d2b b;
+    public final m2b b;
+    public final TLRPC.TL_payments_paymentResult c;
 
-    public f0b(d2b d2bVar, byte b) {
+    public f0b(m2b m2bVar, TLRPC.TL_payments_paymentResult tL_payments_paymentResult, byte b) {
         this.a = b;
-        this.b = d2bVar;
+        this.b = m2bVar;
+        this.c = tL_payments_paymentResult;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        d2b d2bVar = this.b;
+        TLRPC.TL_payments_paymentResult tL_payments_paymentResult = this.c;
+        m2b m2bVar = this.b;
         switch (b) {
             case 0:
-                d2bVar.Y1();
-                return;
-            case 1:
-                d2bVar.onBackPressed();
-                return;
-            case 2:
-                d2bVar.O1(false);
-                return;
-            case 3:
-                d2bVar.a2();
-                return;
-            case 4:
-                d2bVar.onBackPressed();
+                qh7.s1(m2bVar.a).Z3(tL_payments_paymentResult.updates, false);
                 return;
             default:
-                d2bVar.S1();
+                qh7.s1(m2bVar.a).Z3(tL_payments_paymentResult.updates, false);
                 return;
         }
     }

@@ -1,29 +1,40 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class ej3 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final rl3 b;
-    public final float c;
+import java.util.ArrayList;
+import java.util.HashSet;
+public final class ej3 implements Runnable {
+    public final byte a = 0;
+    public final xl3 b;
+    public final ArrayList c;
+    public final int d;
+    public final boolean e;
+    public final HashSet f;
 
-    public ej3(rl3 rl3Var, float f, byte b) {
-        this.a = b;
-        this.b = rl3Var;
-        this.c = f;
+    public ej3(xl3 xl3Var, int i, ArrayList arrayList, boolean z, HashSet hashSet) {
+        this.b = xl3Var;
+        this.d = i;
+        this.c = arrayList;
+        this.e = z;
+        this.f = hashSet;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.c;
-        rl3 rl3Var = this.b;
-        switch (b) {
+    public final void run() {
+        switch (this.a) {
             case 0:
-                rl3Var.f4(f, valueAnimator);
+                this.b.Y3(this.d, this.c, this.e, this.f);
                 return;
             default:
-                rl3Var.T3(f, valueAnimator);
+                this.b.K4(this.c, this.d, false, this.e, this.f);
                 return;
         }
+    }
+
+    public ej3(xl3 xl3Var, ArrayList arrayList, int i, boolean z, HashSet hashSet) {
+        this.b = xl3Var;
+        this.c = arrayList;
+        this.d = i;
+        this.e = z;
+        this.f = hashSet;
     }
 }

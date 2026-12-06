@@ -1,19 +1,17 @@
 package defpackage;
+public final class mxd implements nx7 {
+    public static final mxd a = new Object();
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class mxd extends yze {
-    public final TaskCompletionSource b;
-
-    public mxd(TaskCompletionSource taskCompletionSource) {
-        this.b = taskCompletionSource;
+    static {
+        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)));
     }
 
     @Override
-    public final void t(uie uieVar) {
-        i8f.a(uieVar.a, Boolean.TRUE, this.b);
-    }
-
-    @Override
-    public final void zze() {
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,17 +1,20 @@
 package defpackage;
-public final class q9f implements gx7 {
-    public static final q9f a = new Object();
 
-    static {
-        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class q9f extends c4 {
+    public static final Parcelable.Creator<q9f> CREATOR = new fdf((byte) 3);
+    public final int a;
+
+    public q9f(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        u6f.s(parcel, r);
     }
 }

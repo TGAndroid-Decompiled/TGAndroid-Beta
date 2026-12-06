@@ -1,62 +1,160 @@
 package defpackage;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class l1d implements Runnable {
-    public final byte a;
-    public final x1d b;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class l1d extends FrameLayout {
+    public final ImageView a;
+    public final zwc b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public int h;
+    public float n;
+    public float r;
+    public boolean s;
+    public ValueAnimator w;
+    public jxa x;
 
-    public l1d(x1d x1dVar, byte b) {
-        this.a = b;
-        this.b = x1dVar;
+    public l1d(Context context) {
+        super(context);
+        this.e = 1.0f;
+        this.h = -1;
+        setClipChildren(false);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setImageResource(2131231964);
+        imageView.setScaleX(0.7407407f);
+        imageView.setScaleY(0.7407407f);
+        addView(imageView, n0f.c(-1.0f, -1));
+        zwc zwcVar = new zwc(this, context, new unc(this, (byte) 24));
+        this.b = zwcVar;
+        addView(zwcVar, n0f.c(-1.0f, -1));
+    }
+
+    public final void a(float f) {
+        if (this.x == null) {
+            jxa jxaVar = new jxa(new ao4(this.e));
+            this.x = jxaVar;
+            kxa kxaVar = new kxa(f);
+            kxaVar.a(0.55f);
+            kxaVar.b(280.0f);
+            jxaVar.m = kxaVar;
+            this.x.f(0.001f);
+            this.x.b(new l20(this, (byte) 19));
+        }
+        this.x.c(f);
+    }
+
+    public final void b() {
+        this.h = -1;
+        if (getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(false);
+        }
+        this.f = (float) Math.IEEEremainder((this.f + this.c) - c(), 6.283185307179586d);
+        this.s = true;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.w = ofFloat;
+        ofFloat.setDuration(350L);
+        this.w.setInterpolator(n63.h);
+        this.w.addUpdateListener(new xn1(this, (float) Math.IEEEremainder(this.d, 6.283185307179586d), (byte) 9));
+        this.w.start();
+        a(1.0f);
+    }
+
+    public final float c() {
+        return ((float) (((SystemClock.uptimeMillis() / 1000.0d) * 0.5961171984672546d) % 6.283185307179586d)) + this.f;
     }
 
     @Override
-    public final void run() {
-        EditTextBoldCursor editTextBoldCursor;
-        byte b = this.a;
-        x1d x1dVar = this.b;
-        switch (b) {
-            case 0:
-                if (x1dVar.J && (editTextBoldCursor = x1dVar.I) != null && editTextBoldCursor.isAttachedToWindow() && x1dVar.I.hasWindowFocus()) {
-                    x1dVar.I.requestFocus();
-                    if (pl.G3(x1dVar.I)) {
-                        x1dVar.J = false;
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                float f = x1dVar.c0;
-                if (f < 1.0f && x1dVar.b0 == null) {
-                    axa axaVar = new axa(new zn4(f));
-                    x1dVar.b0 = axaVar;
-                    bxa bxaVar = new bxa(1.0f);
-                    bxaVar.a(0.55f);
-                    bxaVar.b(65.0f);
-                    axaVar.m = bxaVar;
-                    x1dVar.b0.f(0.001f);
-                    x1dVar.b0.b(new g20(x1dVar, (byte) 20));
-                    x1dVar.b0.a(new gx0(x1dVar, (byte) 15));
-                    x1dVar.b0.h();
-                    return;
-                }
-                return;
-            case 2:
-                x1dVar.e0.setLoading(false);
-                return;
-            case 3:
-                x1dVar.e0.setLoading(false);
-                return;
-            case 4:
-                x1dVar.v0();
-                return;
-            case 5:
-                x1dVar.presentFragment(bw1.ga(x1dVar.f.id));
-                return;
-            default:
-                zt2.u(null, 2131742793, c41.b0(x1dVar), 2131623994, 36);
-                return;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.b.setPaused(false);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        this.b.setPaused(true);
+        ValueAnimator valueAnimator = this.w;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
+        jxa jxaVar = this.x;
+        if (jxaVar != null) {
+            jxaVar.d();
+        }
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        zwc zwcVar = this.b;
+        int i = 0;
+        if (zwcVar.n && zwcVar.getVisibility() == 0) {
+            int actionMasked = motionEvent.getActionMasked();
+            if (actionMasked != 0) {
+                if (actionMasked != 1) {
+                    if (actionMasked != 2) {
+                        if (actionMasked != 3) {
+                            if (actionMasked != 6) {
+                                if (this.h != -1) {
+                                }
+                            } else if (motionEvent.getPointerId(motionEvent.getActionIndex()) == this.h) {
+                                if (motionEvent.getActionIndex() == 0) {
+                                    i = 1;
+                                }
+                                this.h = motionEvent.getPointerId(i);
+                                this.n = motionEvent.getX(i);
+                                this.r = motionEvent.getY(i);
+                                return true;
+                            }
+                            return true;
+                        }
+                    } else {
+                        int i2 = this.h;
+                        if (i2 != -1) {
+                            int findPointerIndex = motionEvent.findPointerIndex(i2);
+                            if (findPointerIndex < 0) {
+                                b();
+                                return true;
+                            }
+                            float f = 0.013962634f / ul.p;
+                            this.c = xg4.A(motionEvent.getX(findPointerIndex), this.n, f, this.c);
+                            this.d = xg4.A(motionEvent.getY(findPointerIndex), this.r, f, this.d);
+                            this.n = motionEvent.getX(findPointerIndex);
+                            this.r = motionEvent.getY(findPointerIndex);
+                            return true;
+                        }
+                    }
+                }
+                if (this.h != -1) {
+                    b();
+                }
+                return true;
+            }
+            if (!this.s && this.e <= 1.001f) {
+                this.c = c();
+                this.d = 0.0f;
+            }
+            ValueAnimator valueAnimator = this.w;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.w = null;
+            }
+            this.s = false;
+            this.h = motionEvent.getPointerId(0);
+            this.n = motionEvent.getX();
+            this.r = motionEvent.getY();
+            if (getParent() != null) {
+                getParent().requestDisallowInterceptTouchEvent(true);
+            }
+            a(3.0f);
+            return true;
+        }
+        return false;
     }
 }

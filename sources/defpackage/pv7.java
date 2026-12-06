@@ -1,30 +1,22 @@
 package defpackage;
 
-import android.util.Pair;
-import java.util.HashMap;
-public final class pv7 {
-    public final long a;
-    public String b;
-    public final HashMap c;
-    public boolean d;
-    public long e;
+import java.util.ArrayList;
+import org.telegram.messenger.support.LongSparseIntArray;
+public final class pv7 implements Runnable {
+    public final byte a;
+    public final xv7 b;
+    public final LongSparseIntArray c;
+    public final ArrayList d;
 
-    public pv7(String str, long j, int i, long j2, long j3) {
-        HashMap hashMap = new HashMap();
-        this.c = hashMap;
-        this.a = j;
-        this.b = str;
-        hashMap.put(Integer.valueOf(i), new Pair(Long.valueOf(j2), Long.valueOf(j3)));
-        this.e = j2;
+    public pv7(xv7 xv7Var, LongSparseIntArray longSparseIntArray, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = xv7Var;
+        this.c = longSparseIntArray;
+        this.d = arrayList;
     }
 
-    public final long a() {
-        long j = -1;
-        for (Pair pair : this.c.values()) {
-            if (j == -1 || j > ((Long) pair.first).longValue()) {
-                j = ((Long) pair.first).longValue();
-            }
-        }
-        return j;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pv7.run():void");
     }
 }

@@ -1,36 +1,22 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
+import android.os.Bundle;
+import android.view.View;
 public final class sp {
-    public static final PorterDuff.Mode b = PorterDuff.Mode.SRC_IN;
-    public static sp c;
-    public mk9 a;
-
-    public static synchronized sp a() {
-        sp spVar;
-        synchronized (sp.class) {
-            if (c == null) {
-                c();
-            }
-            spVar = c;
-        }
-        return spVar;
-    }
-
-    public static synchronized void c() {
-        synchronized (sp.class) {
-            if (c == null) {
-                ?? obj = new Object();
-                c = obj;
-                obj.a = mk9.d();
-                c.a.l(new rp((byte) 0));
-            }
-        }
-    }
-
-    public final synchronized Drawable b(Context context, int i) {
-        return this.a.g(context, i);
-    }
+    public int a;
+    public int b;
+    public byte c;
+    public int d;
+    public rp e;
+    public View f;
+    public View g;
+    public u67 h;
+    public ac6 i;
+    public az2 j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
+    public Bundle p;
 }

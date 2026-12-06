@@ -1,3 +1,3 @@
 package defpackage;
-public final class ygd extends bcd {
+public final class ygd {
 }

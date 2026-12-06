@@ -1,32 +1,43 @@
 package defpackage;
-public final class bb7 implements Runnable {
-    public final byte a;
-    public final cb7 b;
 
-    public bb7(cb7 cb7Var, byte b) {
-        this.a = b;
-        this.b = cb7Var;
+import android.content.Context;
+public final class bb7 extends h02 {
+    public final boolean A0;
+    public final kb7 B0;
+    public final h02 z0;
+
+    public bb7(kb7 kb7Var, Context context, int i, nvb nvbVar, h02 h02Var, boolean z) {
+        super(i, nvbVar, context, false);
+        this.B0 = kb7Var;
+        this.z0 = h02Var;
+        this.A0 = z;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        cb7 cb7Var = this.b;
-        switch (b) {
-            case 0:
-                cb7Var.W = null;
-                if (e21.a) {
-                    ef4.b("chatItemAnimator enable notifications");
-                    return;
-                }
-                return;
-            default:
-                cb7Var.W = null;
-                if (e21.a) {
-                    ef4.b("chatItemAnimator enable notifications");
-                    return;
-                }
-                return;
+    public final boolean b() {
+        return this.z0.b();
+    }
+
+    @Override
+    public final boolean c() {
+        return this.z0.c();
+    }
+
+    @Override
+    public final boolean f() {
+        if (this.A0 && this.B0.u0 && this.w <= 0) {
+            return false;
         }
+        return true;
+    }
+
+    @Override
+    public final int getFillColor() {
+        return this.z0.getFillColor();
+    }
+
+    @Override
+    public final boolean j() {
+        return this.z0.j();
     }
 }

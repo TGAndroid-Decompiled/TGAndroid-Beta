@@ -1,128 +1,148 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.ui.ActionBar.e;
-public final class eh1 implements fkc {
-    public final byte a = 0;
-    public final long b;
-    public final Object c;
-    public final int d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import androidx.profileinstaller.ProfileInstallerInitializer;
+import java.util.Random;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.utils.twidget.z;
+public final class eh1 implements Runnable {
+    public final byte a;
+    public final Context b;
 
-    public eh1(int i, long j, ly0 ly0Var, hvb hvbVar, Context context, TL_payments.connectedBotStarRef connectedbotstarref) {
-        this.d = i;
-        this.f = connectedbotstarref;
-        this.g = ly0Var;
-        this.c = context;
-        this.b = j;
-        this.e = hvbVar;
+    public eh1(ProfileInstallerInitializer profileInstallerInitializer, Context context) {
+        this.a = (byte) 6;
+        this.b = context;
     }
 
     @Override
-    public final void a(Object obj) {
-        int i;
-        SpannableStringBuilder U2;
+    public final void run() {
+        Handler handler;
         byte b = this.a;
-        long j = this.b;
-        Object obj2 = this.e;
-        Object obj3 = this.c;
-        Object obj4 = this.g;
-        Object obj5 = this.f;
+        Context context = this.b;
         switch (b) {
             case 0:
-                TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) obj5;
-                ly0 ly0Var = (ly0) obj4;
-                Context context = (Context) obj3;
-                hvb hvbVar = (hvb) obj2;
-                TL_payments.connectedBotStarRef connectedbotstarref2 = (TL_payments.connectedBotStarRef) obj;
-                int i2 = this.d;
-                long j2 = this.b;
-                if (connectedbotstarref2 == null) {
-                    TLRPC.User X1 = kh7.s1(i2).X1(Long.valueOf(connectedbotstarref.bot_id));
-                    if (X1 != null) {
-                        kh7.s1(i2).f3(X1, 0, true, new ch1(ly0Var, context, i2, j2, hvbVar, (byte) 1));
-                        return;
-                    }
-                    return;
-                }
-                ly0Var.dismiss();
-                oh1.K0(context, i2, connectedbotstarref2, j2, hvbVar);
+                q11.u(context, fg6.M0(2131752474, null));
                 return;
             case 1:
-                wh7 wh7Var = (wh7) obj5;
-                Context context2 = (Context) obj3;
-                hvb hvbVar2 = (hvb) obj2;
-                c41 c41Var = (c41) obj4;
-                String str = (String) obj;
-                if (str != null) {
-                    cz7.g(j);
-                    wh7Var.run();
-                    pz7.u(context2, this.d, hvbVar2, c41Var, str, null);
+                svb.J(context, false);
+                return;
+            case 2:
+                new gi5(context).show();
+                return;
+            case 3:
+                af5.k(context);
+                return;
+            case 4:
+                q11.u(context, fg6.M0(2131744565, null));
+                return;
+            case 5:
+                Activity X = ul.X(context);
+                if (X == null) {
+                    X = LaunchActivity.H1;
+                }
+                if (X != null && !X.isFinishing()) {
+                    X.moveTaskToBack(true);
                     return;
                 }
                 return;
-            default:
-                TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers = (TLRPC.TL_messages_invitedUsers) obj4;
-                int[] iArr = (int[]) obj3;
-                ArrayList arrayList = (ArrayList) obj2;
-                TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers2 = (TLRPC.TL_messages_invitedUsers) obj;
-                f7c f7cVar = ((q6c) obj5).b;
-                if (tL_messages_invitedUsers2 != null) {
-                    tL_messages_invitedUsers.missing_invitees.addAll(tL_messages_invitedUsers2.missing_invitees);
+            case 6:
+                if (Build.VERSION.SDK_INT >= 28) {
+                    handler = p19.a(Looper.getMainLooper());
+                } else {
+                    handler = new Handler(Looper.getMainLooper());
                 }
-                int i3 = iArr[0] + 1;
-                iArr[0] = i3;
-                if (i3 == this.d) {
-                    if (tL_messages_invitedUsers.missing_invitees.isEmpty()) {
-                        c41 b0 = c41.b0(f7cVar);
-                        TLRPC.Chat M0 = f7cVar.getMessagesController().M0(Long.valueOf(j));
-                        b0.getClass();
-                        if (arrayList.size() == 0) {
-                            U2 = null;
-                        } else if (arrayList.size() == 1) {
-                            if (ne2.V(M0)) {
-                                U2 = pl.U2(ag6.a0("HasBeenAddedToChannel", null, 2131749110, "**" + bjc.k((TLRPC.User) arrayList.get(0), true) + "**"));
-                            } else {
-                                U2 = pl.U2(ag6.a0("HasBeenAddedToGroup", null, 2131749109, "**" + bjc.k((TLRPC.User) arrayList.get(0), true) + "**"));
-                            }
-                        } else if (ne2.V(M0)) {
-                            U2 = pl.U2(ag6.G(arrayList.size(), "AddedMembersToChannel", new Object[0]));
-                        } else {
-                            U2 = pl.U2(ag6.G(arrayList.size(), "AddedSubscribersToChannel", new Object[0]));
-                        }
-                        b0.V(arrayList, U2, null, null).j();
-                        return;
-                    }
-                    TLRPC.Chat M02 = f7cVar.getMessagesController().M0(Long.valueOf(j));
-                    i = ((e) f7cVar).currentAccount;
-                    rj.f(i, M02, tL_messages_invitedUsers);
+                handler.postDelayed(new eh1(context, (byte) 7), new Random().nextInt(1000) + 5000);
+                return;
+            case 7:
+                new ThreadPoolExecutor(0, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue()).execute(new eh1(context, (byte) 8));
+                return;
+            case 8:
+                opd.b(context, new sc((byte) 1), opd.a, false);
+                return;
+            case 9:
+                q11.u(context, "https://promote.telegram.org/guidelines");
+                return;
+            case 10:
+                q11.u(context, "https://promote.telegram.org/guidelines");
+                return;
+            case 11:
+                q11.u(context, "https://promote.telegram.org/guidelines");
+                return;
+            case 12:
+                q11.u(context, "https://promote.telegram.org/guidelines");
+                return;
+            case 13:
+                q11.u(context, "https://promote.telegram.org/guidelines");
+                return;
+            case 14:
+                q11.u(context, "https://promote.telegram.org/guidelines");
+                return;
+            case 15:
+                new gi5(context).show();
+                return;
+            case 16:
+                q11.u(context, fg6.M0(2131744565, null));
+                return;
+            case 17:
+                q11.u(context, fg6.M0(2131744565, null));
+                return;
+            case 18:
+                q11.u(context, fg6.M0(2131747409, null));
+                return;
+            case 19:
+                q11.u(context, fg6.M0(2131744618, null));
+                return;
+            case 20:
+                q11.u(context, fg6.M0(2131744565, null));
+                return;
+            case 21:
+                q11.u(context, fg6.M0(2131744643, null));
+                return;
+            case 22:
+                Activity X2 = ul.X(context);
+                if (X2 instanceof LaunchActivity) {
+                    ((LaunchActivity) X2).t0(new PremiumPreviewFragment(0, z86.g1(10)));
                     return;
                 }
+                return;
+            case 23:
+                Activity X3 = ul.X(context);
+                if (X3 instanceof LaunchActivity) {
+                    ((LaunchActivity) X3).t0(new PremiumPreviewFragment(0, z86.g1(9)));
+                    return;
+                }
+                return;
+            case 24:
+                new gi5(context).show();
+                return;
+            case 25:
+                q11.w(context, fg6.M0(2131743791, null), false);
+                return;
+            case 26:
+                q11.w(context, fg6.M0(2131743791, null), false);
+                return;
+            case 27:
+                new yyc(context.getApplicationContext(), 2131232843, 46, new uc((byte) 10));
+                return;
+            case 28:
+                q11.u(context, fg6.M0(2131742443, null));
+                return;
+            default:
+                z.d(context);
                 return;
         }
     }
 
-    public eh1(long j, wh7 wh7Var, Context context, int i, hvb hvbVar, c41 c41Var) {
-        this.b = j;
-        this.f = wh7Var;
-        this.c = context;
-        this.d = i;
-        this.e = hvbVar;
-        this.g = c41Var;
-    }
-
-    public eh1(q6c q6cVar, TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers, int[] iArr, int i, ArrayList arrayList, long j) {
-        this.f = q6cVar;
-        this.g = tL_messages_invitedUsers;
-        this.c = iArr;
-        this.d = i;
-        this.e = arrayList;
-        this.b = j;
+    public eh1(Context context, byte b) {
+        this.a = b;
+        this.b = context;
     }
 }

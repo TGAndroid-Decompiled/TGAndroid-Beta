@@ -1,6 +1,12 @@
 package defpackage;
+
+import java.util.Date;
 public abstract class kqe {
-    public static defpackage.yq4 a(android.content.Context r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kqe.a(android.content.Context):yq4");
+    public static long a(Date date) {
+        return (date.getTime() / 1000) + 2082844800;
+    }
+
+    public static Date b(long j) {
+        return new Date((j - 2082844800) * 1000);
     }
 }

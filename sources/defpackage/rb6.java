@@ -1,16 +1,10 @@
 package defpackage;
-public abstract class rb6 {
-    public static final qb6 a;
-    public static final qb6 b;
+public final class rb6 {
+    public final qb6 a;
+    public final int b;
 
-    static {
-        f39 f39Var = f39.c;
-        qb6 qb6Var = null;
-        try {
-            qb6Var = (qb6) Class.forName("androidx.datastore.preferences.protobuf.ListFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        a = qb6Var;
-        b = new Object();
+    public rb6(qb6 qb6Var, int i) {
+        this.a = qb6Var;
+        this.b = i;
     }
 }

@@ -1,7 +1,9 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class i34 extends FrameLayout {
-    public TextView a;
+import android.view.View;
+public final class i34 {
+    public float a;
+    public float b;
+    public long c;
+    public View d;
 }

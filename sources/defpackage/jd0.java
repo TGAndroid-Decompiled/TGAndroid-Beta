@@ -1,198 +1,129 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.graphics.Paint;
+import android.text.Spannable;
+import android.text.style.ReplacementSpan;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
 import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class jd0 extends Drawable {
-    public final View a;
-    public final int b;
-    public boolean d;
+public final class jd0 extends ReplacementSpan {
+    public final Paint a;
+    public final ImageReceiver b;
+    public final uc0 c;
+    public float d;
     public final int e;
-    public final int f;
-    public final float g;
-    public final kb6 c = new kb6(new p35(this), j63.h, 380);
-    public final ArrayList h = new ArrayList();
-    public int i = 255;
+    public View f;
+    public boolean h;
+    public final jd n;
+    public float r;
+    public int s;
+    public boolean w;
 
-    public jd0(int i, View view, int i2, int i3, float f) {
-        this.b = i;
-        this.a = view;
-        this.e = i2;
-        this.f = i3;
-        this.g = f;
+    public jd0(float f, int i, View view) {
+        this.h = true;
+        this.n = new jd(this, (byte) 2);
+        this.s = 255;
+        this.w = true;
+        this.e = i;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.b = imageReceiver;
+        imageReceiver.K0 = true;
+        this.c = new uc0((nvb) null);
+        imageReceiver.q0(ul.M(f));
+        this.d = f;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setShadowLayer(ul.M(1.0f), 0.0f, ul.M(0.66f), 855638016);
+        d(view);
     }
 
-    public final void a() {
-        if (!this.d) {
-            this.d = true;
-            ArrayList arrayList = this.h;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                id0 id0Var = (id0) obj;
-                if (id0Var.c != 0 && !id0Var.d) {
-                    id0Var.d = true;
-                    id0Var.a.I();
-                }
+    public static void a(CharSequence charSequence, osb osbVar) {
+        if (charSequence != null && (charSequence instanceof Spannable)) {
+            Spannable spannable = (Spannable) charSequence;
+            for (jd0 jd0Var : (jd0[]) spannable.getSpans(0, spannable.length(), jd0.class)) {
+                jd0Var.d(osbVar);
             }
         }
     }
 
-    public final void b() {
-        if (this.d) {
-            this.d = false;
-            ArrayList arrayList = this.h;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                id0 id0Var = (id0) obj;
-                if (id0Var.d) {
-                    id0Var.d = false;
-                    id0Var.a.K();
+    public final void b(TLRPC.Chat chat) {
+        uc0 uc0Var = this.c;
+        uc0Var.p(chat);
+        this.b.U(chat, uc0Var, null);
+    }
+
+    public final void c(long j) {
+        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        int i2 = this.e;
+        if (i >= 0) {
+            e(qh7.s1(i2).X1(Long.valueOf(j)));
+        } else {
+            b(qh7.s1(i2).M0(Long.valueOf(-j)));
+        }
+    }
+
+    public final void d(View view) {
+        View view2 = this.f;
+        if (view2 != view) {
+            jd jdVar = this.n;
+            ImageReceiver imageReceiver = this.b;
+            if (view2 != null) {
+                view2.removeOnAttachStateChangeListener(jdVar);
+                if (this.f.isAttachedToWindow() && !view.isAttachedToWindow()) {
+                    imageReceiver.K();
                 }
+            }
+            View view3 = this.f;
+            if ((view3 == null || !view3.isAttachedToWindow()) && view != null && view.isAttachedToWindow()) {
+                imageReceiver.I();
+            }
+            this.f = view;
+            imageReceiver.p0(view);
+            if (view != null) {
+                view.addOnAttachStateChangeListener(jdVar);
             }
         }
     }
 
-    public final void c(Canvas canvas) {
-        Rect bounds = getBounds();
-        if (!bounds.isEmpty() && this.i != 0) {
-            float f = bounds.left;
-            float f2 = bounds.top;
-            kb6 kb6Var = this.c;
-            canvas.saveLayer(f, f2, f + kb6Var.d.f.a, f2 + this.e, null);
-            for (int size = kb6Var.b.size() - 1; size >= 0; size--) {
-                hb6 i = kb6Var.i(size);
-                RectF b = i.b();
-                Object obj = i.a;
-                float f3 = i.f.a;
-                float c = i.c();
-                float width = b.width() - f3;
-                float f4 = f + b.left + f3;
-                float f5 = width / 2.0f;
-                float f6 = f4 + f5;
-                float f7 = f2 + f5;
-                canvas.save();
-                canvas.scale(c, c, f6, f7);
-                canvas.drawCircle(f6, f7, f5 + this.g, lvb.Gm);
-                id0 id0Var = (id0) obj;
-                id0Var.a.i0(f4, f2, width, width);
-                id0Var.a.setAlpha((this.i / 255.0f) * i.c());
-                id0Var.a.h(canvas, null);
-                canvas.restore();
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2 = 1.0f;
+        if (this.h) {
+            int i6 = this.s;
+            int alpha = paint.getAlpha();
+            Paint paint2 = this.a;
+            if (i6 != alpha) {
+                int alpha2 = paint.getAlpha();
+                this.s = alpha2;
+                paint2.setAlpha(alpha2);
+                paint2.setShadowLayer(ul.M(1.0f), 0.0f, ul.M(0.66f), svb.r1(this.s / 255.0f, 855638016));
             }
-            canvas.restore();
+            canvas.drawCircle((ul.M(this.d) / 2.0f) + 0.0f + f, ((i3 + i5) / 2.0f) + this.r, ul.M(this.d) / 2.0f, paint2);
         }
-    }
-
-    public final void d(List list, boolean z) {
-        id0 id0Var;
-        kb6 kb6Var = this.c;
-        if (list != null && !list.isEmpty()) {
-            if (!z) {
-                kb6Var.m(null, false);
-            }
-            ArrayList arrayList = new ArrayList(list.size());
-            Iterator it = list.iterator();
-            while (it.hasNext()) {
-                long n = uh3.n((TLRPC.Peer) it.next());
-                ArrayList arrayList2 = this.h;
-                int size = arrayList2.size();
-                int i = 0;
-                while (true) {
-                    if (i < size) {
-                        Object obj = arrayList2.get(i);
-                        i++;
-                        id0Var = (id0) obj;
-                        if (id0Var.c == n) {
-                            break;
-                        }
-                    } else {
-                        id0Var = null;
-                        break;
-                    }
-                }
-                if (id0Var == null) {
-                    int size2 = arrayList2.size();
-                    int i2 = 0;
-                    while (true) {
-                        if (i2 < size2) {
-                            Object obj2 = arrayList2.get(i2);
-                            i2++;
-                            id0Var = (id0) obj2;
-                            if (id0Var.c == 0) {
-                                break;
-                            }
-                        } else {
-                            id0Var = null;
-                            break;
-                        }
-                    }
-                }
-                if (id0Var == null) {
-                    id0Var = new id0(this, this.a);
-                    arrayList2.add(id0Var);
-                }
-                id0 id0Var2 = id0Var;
-                ImageReceiver imageReceiver = id0Var2.a;
-                pc0 pc0Var = id0Var2.b;
-                if (id0Var2.c != n) {
-                    id0Var2.c = n;
-                    TLObject b2 = kh7.s1(this.b).b2(n);
-                    if (b2 != null) {
-                        pc0Var.o(b2);
-                        imageReceiver.U(b2, pc0Var, null);
-                    } else {
-                        pc0Var.j(n, "", "", null);
-                        imageReceiver.f();
-                    }
-                }
-                arrayList.add(id0Var2);
-                if (this.d && !id0Var2.d) {
-                    id0Var2.d = true;
-                    imageReceiver.I();
-                }
-            }
-            kb6Var.m(arrayList, z);
-            return;
+        float f3 = 0.0f + f;
+        float f4 = (i3 + i5) / 2.0f;
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.i0(f3, (f4 + this.r) - (ul.M(this.d) / 2.0f), ul.M(this.d), ul.M(this.d));
+        if (this.w) {
+            f2 = paint.getAlpha() / 255.0f;
         }
-        kb6Var.m(null, z);
+        imageReceiver.setAlpha(f2);
+        imageReceiver.h(canvas, null);
+    }
+
+    public final void e(TLRPC.User user) {
+        uc0 uc0Var = this.c;
+        uc0Var.q(user);
+        this.b.U(user, uc0Var, null);
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        c(canvas);
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return ul.M(this.d);
     }
 
-    @Override
-    public final int getAlpha() {
-        return this.i;
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.i = i;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public jd0(int i, View view) {
+        this(18.0f, i, view);
     }
 }

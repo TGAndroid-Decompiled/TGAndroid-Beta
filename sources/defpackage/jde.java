@@ -1,47 +1,17 @@
 package defpackage;
-public abstract class jde {
-    public static final ude a;
+public final class jde implements nx7 {
+    public static final jde a = new Object();
 
     static {
-        ude udeVar;
-        if (sce.f && sce.e) {
-            udeVar = new ude((byte) 1);
-        } else {
-            udeVar = new ude((byte) 0);
-        }
-        a = udeVar;
+        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)), 4)));
     }
 
-    public static int a(int i, int i2, byte[] bArr) {
-        int i3;
-        int i4 = bArr[i - 1];
-        int i5 = i2 - i;
-        if (i5 != 0) {
-            if (i5 != 1) {
-                if (i5 == 2) {
-                    int i6 = bArr[i];
-                    int i7 = bArr[i + 1];
-                    if (i4 > -12 || i6 > -65 || i7 > -65) {
-                        return -1;
-                    }
-                    i4 ^= i6 << 8;
-                    i3 = i7 << 16;
-                } else {
-                    ea5.h();
-                    return 0;
-                }
-            } else {
-                int i8 = bArr[i];
-                if (i4 > -12 || i8 > -65) {
-                    return -1;
-                }
-                i3 = i8 << 8;
-            }
-            return i4 ^ i3;
-        } else if (i4 > -12) {
-            return -1;
-        } else {
-            return i4;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

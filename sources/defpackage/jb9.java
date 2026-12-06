@@ -1,127 +1,106 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-public final class jb9 {
-    public static jb9 B;
-    public static jb9 C;
-    public static int D;
-    public static long E;
-    public boolean A;
-    public final int a;
-    public final hb9 b;
-    public final hb9 c;
-    public final hb9 d;
-    public final FrameLayout e;
-    public final jb9 f;
-    public float g;
-    public float h;
-    public final gb9 i;
-    public WindowManager k;
-    public boolean l;
-    public float m;
-    public final int n;
-    public final long o;
-    public final nb9 p;
-    public float q;
-    public float r;
-    public boolean s;
-    public final xa9 t;
-    public boolean u;
-    public final View v;
-    public boolean w;
-    public long y;
-    public boolean z;
-    public final int[] j = new int[2];
-    public final ArrayList x = new ArrayList();
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class jb9 extends be9 {
+    public final Context c;
+    public final nb9 d;
 
-    public jb9(android.content.Context r34, org.telegram.ui.ActionBar.e r35, defpackage.za9 r36, android.view.View r37, android.view.View r38, float r39, float r40, defpackage.nb9 r41, int r42, int r43, boolean r44) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jb9.<init>(android.content.Context, org.telegram.ui.ActionBar.e, za9, android.view.View, android.view.View, float, float, nb9, int, int, boolean):void");
+    public jb9(nb9 nb9Var, Context context) {
+        this.d = nb9Var;
+        this.c = context;
     }
 
-    public static String a() {
-        return e() + "_" + e() + "_nolimit_pcache";
-    }
-
-    public static void b(boolean z) {
-        jb9 jb9Var;
-        for (int i = 0; i < 2; i++) {
-            if (i == 0) {
-                jb9Var = B;
-            } else {
-                jb9Var = C;
-            }
-            if (jb9Var != null) {
-                if (z) {
-                    jb9Var.c();
-                } else {
-                    jb9Var.l = true;
-                }
-            }
+    @Override
+    public final boolean D(ef9 ef9Var) {
+        int i = ef9Var.f;
+        if (i != 3 && i != 2) {
+            return false;
         }
-        C = null;
-        B = null;
+        return true;
     }
 
-    public static void d(org.telegram.ui.ActionBar.e r14, defpackage.za9 r15, defpackage.hg0 r16, android.view.View r17, float r18, float r19, defpackage.nb9 r20, int r21, int r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jb9.d(org.telegram.ui.ActionBar.e, za9, hg0, android.view.View, float, float, nb9, int, int):void");
+    @Override
+    public final int b() {
+        int i;
+        nb9 nb9Var = this.d;
+        int i2 = nb9Var.f;
+        if (nb9Var.e < 0) {
+            i = nb9Var.getMediaDataController().h.size();
+        } else {
+            i = 0;
+        }
+        return i2 + i + 1;
     }
 
-    public static int e() {
-        return (int) ((pl.M(40.0f) * 2.0f) / pl.p);
+    @Override
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        nb9 nb9Var = this.d;
+        if (i == nb9Var.c) {
+            return 2;
+        }
+        if (i == nb9Var.e) {
+            return 3;
+        }
+        if (i != b() - 1) {
+            return 1;
+        }
+        return 4;
     }
 
-    public static void f() {
-        jb9 jb9Var = B;
-        if (jb9Var != null) {
-            jb9Var.s = true;
-            jb9Var.y = System.currentTimeMillis();
-            if (B.a == 0 && System.currentTimeMillis() - E > 200) {
-                E = System.currentTimeMillis();
-                B.v.performHapticFeedback(3);
-                return;
-            }
+    @Override
+    public final void t(ef9 ef9Var, int i) {
+        int i2;
+        int i3;
+        if (d(i) != 1) {
             return;
         }
-        g();
-        jb9 jb9Var2 = C;
-        if (jb9Var2 != null) {
-            View view = jb9Var2.v;
-            if (view instanceof ld2) {
-                ((ld2) view).O.b(jb9Var2.p);
-            } else if (view instanceof em1) {
-                ((em1) view).F0.b(jb9Var2.p);
-            }
-        }
+        nb9 nb9Var = this.d;
+        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) nb9Var.getMediaDataController().h.get(i - nb9Var.d);
+        String str = tL_availableReaction.reaction;
+        i2 = ((e) nb9Var).currentAccount;
+        boolean contains = str.contains(yw6.d0(i2).S());
+        i3 = ((e) nb9Var).currentAccount;
+        ((ac0) ef9Var.a).a(tL_availableReaction, contains, i3);
     }
 
-    public static void g() {
-        jb9 jb9Var = C;
-        if (jb9Var != null && !jb9Var.s) {
-            jb9Var.s = true;
-            jb9Var.y = System.currentTimeMillis();
-            if (C.a == 1 && System.currentTimeMillis() - E > 200) {
-                E = System.currentTimeMillis();
-                View view = C.v;
-                if (view != null) {
-                    view.performHapticFeedback(3);
+    @Override
+    public final ef9 x(ViewGroup viewGroup, int i) {
+        fp5 fp5Var;
+        mb9 mb9Var;
+        nb9 nb9Var = this.d;
+        Context context = this.c;
+        if (i == 0) {
+            fp5Var = ((e) nb9Var).parentLayout;
+            myb mybVar = new myb(context, fp5Var, 2);
+            mybVar.setImportantForAccessibility(4);
+            mybVar.x = nb9Var;
+            mb9Var = mybVar;
+        } else if (i != 2) {
+            if (i != 3) {
+                if (i != 4) {
+                    mb9Var = new ac0(context, true, true);
+                } else {
+                    View m82Var = new m82(context, (byte) 22);
+                    m82Var.setTag(-33024);
+                    mb9Var = m82Var;
                 }
-            }
-        }
-    }
-
-    public final void c() {
-        try {
-            boolean z = this.w;
-            gb9 gb9Var = this.i;
-            if (z) {
-                this.k.removeView(gb9Var);
             } else {
-                pl.D2(gb9Var);
+                mb9 mb9Var2 = new mb9(nb9Var, context);
+                mb9Var2.a(false);
+                mb9Var = mb9Var2;
             }
-        } catch (Exception unused) {
+        } else {
+            atb atbVar = new atb(context);
+            atbVar.setText(fg6.M0(2131751310, null));
+            mb9Var = atbVar;
         }
+        return new ef9(mb9Var);
     }
 }

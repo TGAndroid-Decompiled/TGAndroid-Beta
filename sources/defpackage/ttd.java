@@ -1,3 +1,18 @@
 package defpackage;
-public final class ttd extends du9 {
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class ttd {
+    public static final int a = 0;
+
+    static {
+        ttd.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
 }

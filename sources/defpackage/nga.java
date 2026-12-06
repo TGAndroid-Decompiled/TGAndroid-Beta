@@ -1,42 +1,19 @@
 package defpackage;
 
-import android.os.Bundle;
 import j$.util.Objects;
+import java.util.HashSet;
 public final class nga {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final String b;
-    public final Bundle c;
+    public static final nga b = new nga(new HashSet());
+    public static final String c;
+    public final kt5 a;
 
     static {
-        String str = wjc.a;
-        d = "0";
-        e = "1";
-        f = "2";
+        String str = dkc.a;
+        c = "0";
     }
 
-    public nga(String str, int i, Bundle bundle) {
-        boolean z = true;
-        if (i >= 0 && i != 1) {
-            z = false;
-        }
-        q4f.f(z);
-        this.a = i;
-        this.b = str;
-        this.c = bundle;
-    }
-
-    public final Bundle a() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(d, this.a);
-        bundle.putString(e, this.b);
-        Bundle bundle2 = this.c;
-        if (!bundle2.isEmpty()) {
-            bundle.putBundle(f, bundle2);
-        }
-        return bundle;
+    public nga(HashSet hashSet) {
+        this.a = kt5.q(hashSet);
     }
 
     public final boolean equals(Object obj) {
@@ -46,18 +23,10 @@ public final class nga {
         if (!(obj instanceof nga)) {
             return false;
         }
-        nga ngaVar = (nga) obj;
-        if (this.a == ngaVar.a && Objects.equals(this.b, ngaVar.b)) {
-            return true;
-        }
-        return false;
+        return this.a.equals(((nga) obj).a);
     }
 
     public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), this.b);
-    }
-
-    public nga(int i) {
-        this("no error message provided", i, Bundle.EMPTY);
+        return Objects.hash(this.a);
     }
 }

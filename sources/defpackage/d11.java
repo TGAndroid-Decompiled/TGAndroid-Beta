@@ -1,91 +1,30 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.messenger.voip.NativeInstance;
-public final class d11 {
-    public final NativeInstance a;
-    public volatile boolean f;
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final Set c = Collections.newSetFromMap(new ConcurrentHashMap());
-    public volatile Set d = Collections.EMPTY_SET;
-    public final CopyOnWriteArrayList e = new CopyOnWriteArrayList();
-    public final HashMap g = new HashMap();
-    public final HashMap h = new HashMap();
-    public final HashMap i = new HashMap();
-    public final HashSet j = new HashSet();
+import android.media.MediaDataSource;
+public final class d11 extends MediaDataSource {
+    public final byte[] a;
 
-    public d11(NativeInstance nativeInstance) {
-        this.a = nativeInstance;
+    public d11(byte[] bArr) {
+        this.a = bArr;
     }
 
-    public static java.lang.String c(java.lang.String r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d11.c(java.lang.String):java.lang.String");
+    @Override
+    public final long getSize() {
+        return this.a.length;
     }
 
-    public final boolean a(long r11, defpackage.v01 r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d11.a(long, v01):boolean");
+    @Override
+    public final int readAt(long j, byte[] bArr, int i, int i2) {
+        byte[] bArr2 = this.a;
+        if (j >= bArr2.length) {
+            return -1;
+        }
+        int min = (int) Math.min(i2, bArr2.length - j);
+        System.arraycopy(bArr2, (int) j, bArr, i, min);
+        return min;
     }
 
-    public final void b(String str, Throwable th) {
-        if (e21.a) {
-            ef4.e("[BroadcastHwVideo] " + str + " falls back to software", th);
-        }
-        this.c.add(str);
-        HashSet hashSet = new HashSet(this.d);
-        hashSet.remove(str);
-        this.d = hashSet;
-        e(str);
-    }
-
-    public final void d(long j, int i, long j2) {
-        long[] jArr = {j, j2, i};
-        CopyOnWriteArrayList copyOnWriteArrayList = this.e;
-        copyOnWriteArrayList.add(jArr);
-        long nanoTime = System.nanoTime() / 1000000;
-        while (copyOnWriteArrayList.size() > 2 && ((long[]) copyOnWriteArrayList.get(1))[1] <= nanoTime) {
-            copyOnWriteArrayList.remove(0);
-        }
-        Iterator it = copyOnWriteArrayList.iterator();
-        long[] jArr2 = null;
-        while (it.hasNext()) {
-            long[] jArr3 = (long[]) it.next();
-            if (jArr3[1] > nanoTime) {
-                break;
-            }
-            jArr2 = jArr3;
-        }
-        if (jArr2 != null) {
-            HashSet hashSet = this.j;
-            ArrayList arrayList = new ArrayList(hashSet);
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                String str = (String) obj;
-                HashMap hashMap = this.h;
-                Long l = (Long) hashMap.get(str);
-                if (l == null || jArr2[0] > l.longValue()) {
-                    hashSet.remove(str);
-                    hashMap.remove(str);
-                    this.i.remove(str);
-                    e(str);
-                }
-            }
-        }
-    }
-
-    public final void e(String str) {
-        c11 c11Var = (c11) this.b.remove(str);
-        if (c11Var != null) {
-            c11Var.c.post(new a11(c11Var, (byte) 0));
-        }
+    @Override
+    public final void close() {
     }
 }

@@ -1,183 +1,194 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Path;
+import android.content.Context;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.view.View;
+import android.widget.LinearLayout;
+import j$.util.Comparator$CC;
+import j$.util.Comparator$EL;
 import java.util.ArrayList;
-public abstract class cn extends Drawable {
-    public final TextPaint a;
-    public TextPaint b;
-    public StaticLayout c;
-    public CharSequence d;
-    public final ArrayList e;
-    public final ArrayList f;
-    private final Path g;
-    public final RectF h;
-    public final short i;
-    public final byte j;
-    public final short k;
-    public final float l;
-    public final float m;
-    public final j63 n;
-    public int o;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+public abstract class cn extends LinearLayout {
+    public static final Comparator r = Comparator$EL.thenComparingInt(Comparator$CC.comparingInt(new an((byte) 0)), new an((byte) 1));
+    public final HashMap a;
+    public final ArrayList b;
+    public final pb6 c;
+    public boolean d;
+    public int e;
+    public int f;
+    public Runnable h;
+    public float n;
 
-    public cn() {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.e = new ArrayList();
-        this.f = new ArrayList();
-        this.g = new Path();
-        this.h = new RectF();
-        this.i = (short) 260;
-        this.j = (byte) 14;
-        this.k = (short) 300;
-        this.l = 0.18f;
-        this.m = 0.18f;
-        this.n = j63.h;
-        this.o = 255;
-        textPaint.setTextSize(pl.M(16.0f));
+    public cn(Context context) {
+        super(context);
+        this.a = new HashMap();
+        this.b = new ArrayList();
+        this.c = new pb6(new m0(this, (byte) 17), n63.h, 420L);
     }
 
-    public final void a(ArrayList arrayList, StaticLayout staticLayout, CharSequence charSequence, int i, int i2, Class cls, boolean z) {
-        float primaryHorizontal;
-        int lineForOffset = staticLayout.getLineForOffset(i);
-        int lineForOffset2 = staticLayout.getLineForOffset(Math.max(i, i2 - 1));
-        for (int i3 = lineForOffset; i3 <= lineForOffset2; i3++) {
-            int max = Math.max(i, staticLayout.getLineStart(i3));
-            int min = Math.min(i2, staticLayout.getLineEnd(i3));
-            if (min > max) {
-                this.g.reset();
-                staticLayout.getSelectionPath(max, min, this.g);
-                Path path = this.g;
-                RectF rectF = this.h;
-                path.computeBounds(rectF, true);
-                if (rectF.width() <= 0.0f || rectF.height() <= 0.0f) {
-                    float primaryHorizontal2 = staticLayout.getPrimaryHorizontal(max);
-                    if (min >= staticLayout.getLineEnd(i3)) {
-                        primaryHorizontal = staticLayout.getLineRight(i3);
-                    } else {
-                        primaryHorizontal = staticLayout.getPrimaryHorizontal(min);
-                    }
-                    rectF.set(Math.min(primaryHorizontal2, primaryHorizontal), staticLayout.getLineTop(i3), Math.max(primaryHorizontal2, primaryHorizontal), staticLayout.getLineBottom(i3));
-                }
-                if (rectF.width() > 0.0f && rectF.height() > 0.0f) {
-                    arrayList.add(new bn(charSequence.subSequence(max, min).toString(), cls, i3, max, min, new RectF((float) Math.floor(rectF.left), staticLayout.getLineTop(i3), (float) Math.ceil(rectF.right), staticLayout.getLineBottom(i3)), z));
-                }
+    public final void a() {
+        this.f = 0;
+        this.e = 0;
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = getChildAt(i);
+            bn bnVar = (bn) this.a.get(childAt);
+            if (childAt.getVisibility() == 0 && bnVar != null && bnVar.b) {
+                this.e = childAt.getMeasuredWidth() + this.e;
+                this.f = childAt.getMeasuredHeight() + this.f;
             }
         }
     }
 
-    public final void b(Canvas canvas, StaticLayout staticLayout, RectF rectF, int i, float f, float f2, float f3, float f4, boolean z) {
-        int max = Math.max(0, Math.min(255, Math.round(this.o * f4)));
-        if (max <= 0) {
-            return;
-        }
-        float f5 = f - (rectF.left + 0.0f);
-        float f6 = rectF.top;
-        float f7 = f2 - f6;
-        if (i == 0) {
-            f6 -= pl.M(4.0f);
-        }
-        int lineCount = staticLayout.getLineCount() - 1;
-        float f8 = rectF.bottom;
-        if (i == lineCount) {
-            f8 += pl.M(4.0f);
-        }
-        canvas.save();
-        canvas.translate(f5, f7);
-        if (f3 != 1.0f) {
-            canvas.scale(f3, f3, rectF.centerX() + 0.0f, rectF.centerY());
-        }
-        canvas.translate(0.0f, 0.0f);
-        canvas.clipRect(rectF.left, f6, rectF.right, f8);
-        if (max < 255) {
-            if (z) {
-                int saveLayerAlpha = canvas.saveLayerAlpha(rectF.left, f6, rectF.right, f8, max, 31);
-                staticLayout.draw(canvas);
-                canvas.restoreToCount(saveLayerAlpha);
+    public final void b() {
+        ArrayList arrayList = this.c.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            mb6 mb6Var = (mb6) obj;
+            View view = ((bn) mb6Var.a).a;
+            RectF b = mb6Var.b();
+            if (getOrientation() == 1) {
+                view.setTranslationY((getPaddingTop() + b.top) - view.getTop());
             } else {
-                TextPaint paint = staticLayout.getPaint();
-                int alpha = paint.getAlpha();
-                paint.setAlpha((max * alpha) / 255);
-                staticLayout.draw(canvas);
-                paint.setAlpha(alpha);
+                view.setTranslationX((getPaddingLeft() + b.left) - view.getLeft());
             }
-        } else {
-            staticLayout.draw(canvas);
+            g(view, mb6Var.c());
         }
-        canvas.restore();
+        float f = getMetadata().g.a;
+        if (this.n != f) {
+            this.n = f;
+            Runnable runnable = this.h;
+            if (runnable != null) {
+                runnable.run();
+            }
+        }
     }
 
     public final float c(float f) {
-        if (f <= 0.0f) {
-            return 0.0f;
-        }
-        if (f >= 1.0f) {
-            return 1.0f;
-        }
-        j63 j63Var = this.n;
-        if (j63Var == null) {
-            return f;
-        }
-        return j63Var.getInterpolation(f);
+        return (f * getMetadata().c.a) + getMetadata().g.a;
     }
 
-    public final boolean d() {
-        if (!this.f.isEmpty()) {
+    public final boolean d(View view) {
+        bn bnVar = (bn) this.a.get(view);
+        if (bnVar != null && bnVar.b) {
             return true;
         }
-        long uptimeMillis = SystemClock.uptimeMillis();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i >= arrayList.size()) {
-                return false;
+        return false;
+    }
+
+    public abstract void e();
+
+    public void g(View view, float f) {
+        float T1 = ul.T1(0.95f, 1.0f, f);
+        view.setAlpha(f);
+        view.setScaleX(T1);
+        view.setScaleY(T1);
+    }
+
+    public float getAnimatedHeightWithPadding() {
+        return c(getPaddingBottom() + getPaddingTop());
+    }
+
+    public int getEntriesCount() {
+        return this.c.b.size();
+    }
+
+    public ob6 getMetadata() {
+        return this.c.d;
+    }
+
+    public int getSumHeightOfAllVisibleChild() {
+        return this.f;
+    }
+
+    public int getSumWidthOfAllVisibleChild() {
+        return this.e;
+    }
+
+    public final void h(View view) {
+        bn bnVar = (bn) this.a.get(view);
+    }
+
+    public final void i(int i, View view) {
+        bn bnVar = (bn) this.a.get(view);
+        if (bnVar != null) {
+            bnVar.d = i;
+        }
+    }
+
+    public final void j(View view, boolean z, boolean z2) {
+        bn bnVar;
+        if (view != null && (bnVar = (bn) this.a.get(view)) != null) {
+            View view2 = bnVar.a;
+            if (bnVar.b != z) {
+                bnVar.b = z;
+                if (z) {
+                    view2.setVisibility(0);
+                } else if (!bnVar.c) {
+                    view2.setVisibility(8);
+                }
+                if (!z2) {
+                    this.d = true;
+                }
+                requestLayout();
             }
-            if (((bn) arrayList.get(i)).a(uptimeMillis)) {
-                return true;
-            }
-            i++;
         }
     }
 
     @Override
-    public final void draw(android.graphics.Canvas r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cn.draw(android.graphics.Canvas):void");
-    }
-
-    public final void e() {
-        this.c = null;
-        this.d = null;
-        this.e.clear();
-        this.f.clear();
-    }
-
-    public final void f(android.text.StaticLayout r52, boolean r53) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cn.f(android.text.StaticLayout, boolean):void");
+    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        ArrayList arrayList = this.b;
+        arrayList.clear();
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            bn bnVar = (bn) this.a.get(childAt);
+            if (bnVar != null) {
+                bnVar.e = i5;
+                if (childAt.getVisibility() == 0 && bnVar.b) {
+                    arrayList.add(bnVar);
+                }
+            }
+        }
+        Collections.sort(arrayList, r);
+        this.c.m(arrayList, !this.d);
+        int size = arrayList.size();
+        int i6 = 0;
+        while (i6 < size) {
+            Object obj = arrayList.get(i6);
+            i6++;
+            ((bn) obj).c = true;
+        }
+        this.d = false;
+        b();
     }
 
     @Override
-    public final int getAlpha() {
-        return this.o;
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        a();
     }
 
     @Override
-    public final int getOpacity() {
-        return -3;
+    public final void onViewAdded(View view) {
+        super.onViewAdded(view);
+        view.setVisibility(8);
+        this.a.put(view, new bn(view));
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.o = Math.max(0, Math.min(255, i));
+    public final void onViewRemoved(View view) {
+        super.onViewRemoved(view);
+        this.a.remove(view);
     }
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    public void setOnAnimatedHeightChangedListener(Runnable runnable) {
+        this.h = runnable;
     }
 }

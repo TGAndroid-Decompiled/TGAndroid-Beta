@@ -1,402 +1,249 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import android.view.View;
-import j$.util.Objects;
+import android.content.Context;
+import android.content.res.AssetManager;
+import android.content.res.Resources;
+import android.graphics.Typeface;
+import android.graphics.fonts.FontVariationAxis;
+import android.net.Uri;
+import android.os.ParcelFileDescriptor;
+import android.util.Log;
+import j$.util.DesugarCollections;
+import java.io.IOException;
+import java.lang.reflect.Array;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.nio.ByteBuffer;
 import java.util.HashMap;
-import org.telegram.tgnet.TLObject;
-public final class rfc extends ka {
-    public static int K = 10000;
-    public static LongSparseArray L;
-    public static HashMap M;
-    public int A;
-    public float B;
-    public long C;
-    public fkc D;
-    public View.OnClickListener E;
-    public View.OnClickListener F;
-    public fkc G;
-    public Object H;
-    public Object I;
-    public boolean J;
-    public View c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public int i;
-    public boolean j;
-    public int k;
-    public qo2 l;
-    public CharSequence m;
-    public CharSequence n;
-    public CharSequence o;
-    public CharSequence p;
-    public String[] q;
-    public boolean r;
-    public boolean s;
-    public boolean t;
-    public boolean u;
-    public int v;
-    public int w;
-    public boolean x;
-    public long y;
-    public int z;
+import java.util.Map;
+public class rfc extends pfc {
+    public final Class f;
+    public final Constructor g;
+    public final Method h;
+    public final Method i;
+    public final Method j;
+    public final Method k;
+    public final Method l;
 
-    public rfc(int i) {
-        super(i, false);
-        this.g = true;
-        this.v = -1;
-        this.J = true;
-    }
-
-    public static rfc A(int i, CharSequence charSequence) {
-        rfc rfcVar = new rfc(35);
-        rfcVar.d = i;
-        rfcVar.m = charSequence;
-        return rfcVar;
-    }
-
-    public static rfc B(String str, CharSequence charSequence, int i) {
-        rfc rfcVar = new rfc(41);
-        rfcVar.d = i;
-        rfcVar.m = charSequence;
-        rfcVar.p = str;
-        return rfcVar;
-    }
-
-    public static rfc C(int i, CharSequence charSequence) {
-        rfc rfcVar = new rfc(7);
-        rfcVar.d = i;
-        rfcVar.m = charSequence;
-        return rfcVar;
-    }
-
-    public static rfc D(CharSequence charSequence) {
-        rfc rfcVar = new rfc(7);
-        rfcVar.m = charSequence;
-        return rfcVar;
-    }
-
-    public static rfc E(int i) {
-        rfc rfcVar = new rfc(28);
-        rfcVar.A = i;
-        return rfcVar;
-    }
-
-    public static rfc F(int i, int i2) {
-        rfc rfcVar = new rfc(28);
-        rfcVar.d = i;
-        rfcVar.A = i2;
-        return rfcVar;
-    }
-
-    public static rfc G(int i, String str) {
-        rfc rfcVar = new rfc(39);
-        rfcVar.d = i;
-        rfcVar.m = str;
-        rfcVar.A = 1;
-        return rfcVar;
-    }
-
-    public static qfc H(int i) {
-        LongSparseArray longSparseArray = L;
-        if (longSparseArray == null) {
-            return null;
+    public rfc() {
+        Method method;
+        Constructor<?> constructor;
+        Method method2;
+        Method method3;
+        Method method4;
+        Method method5;
+        Class<?> cls = null;
+        try {
+            Class<?> cls2 = Class.forName("android.graphics.FontFamily");
+            constructor = cls2.getConstructor(null);
+            method2 = k(cls2);
+            Class<?> cls3 = Integer.TYPE;
+            method3 = cls2.getMethod("addFontFromBuffer", ByteBuffer.class, cls3, FontVariationAxis[].class, cls3, cls3);
+            method4 = cls2.getMethod("freeze", null);
+            method5 = cls2.getMethod("abortCreation", null);
+            method = l(cls2);
+            cls = cls2;
+        } catch (ClassNotFoundException | NoSuchMethodException e) {
+            Log.e("TypefaceCompatApi26Impl", "Unable to collect necessary methods for class ".concat(e.getClass().getName()), e);
+            method = null;
+            constructor = null;
+            method2 = null;
+            method3 = null;
+            method4 = null;
+            method5 = null;
         }
-        return (qfc) longSparseArray.get(i);
+        this.f = cls;
+        this.g = constructor;
+        this.h = method2;
+        this.i = method3;
+        this.j = method4;
+        this.k = method5;
+        this.l = method;
     }
 
-    public static rfc L(Class cls) {
-        if (M == null) {
-            M = new HashMap();
-        }
-        if (L == null) {
-            L = new LongSparseArray();
-        }
-        qfc qfcVar = (qfc) M.get(cls);
-        if (qfcVar != null) {
-            return new rfc(qfcVar.a);
-        }
-        ucc.e(cls, "UItemFactory was not setuped: ");
-        return null;
-    }
-
-    public static rfc b(String str) {
-        rfc rfcVar = new rfc(1);
-        rfcVar.m = str;
-        return rfcVar;
-    }
-
-    public static rfc c(int i, int i2, String str) {
-        rfc rfcVar = new rfc(3);
-        rfcVar.d = i;
-        rfcVar.k = i2;
-        rfcVar.m = str;
-        return rfcVar;
-    }
-
-    public static rfc d(int i, int i2, String str, String str2) {
-        rfc rfcVar = new rfc(3);
-        rfcVar.d = i;
-        rfcVar.k = i2;
-        rfcVar.m = str;
-        rfcVar.o = str2;
-        return rfcVar;
-    }
-
-    public static rfc e(int i, String str) {
-        rfc rfcVar = new rfc(3);
-        rfcVar.d = i;
-        rfcVar.m = str;
-        return rfcVar;
-    }
-
-    public static rfc f(String str, CharSequence charSequence, int i) {
-        rfc rfcVar = new rfc(3);
-        rfcVar.d = i;
-        rfcVar.m = str;
-        rfcVar.o = charSequence;
-        return rfcVar;
-    }
-
-    public static rfc g(CharSequence charSequence) {
-        rfc rfcVar = new rfc(7);
-        rfcVar.m = charSequence;
-        rfcVar.r = true;
-        return rfcVar;
-    }
-
-    public static rfc h(int i, int i2, o8b o8bVar) {
-        rfc rfcVar = new rfc(i + 18);
-        rfcVar.A = i2;
-        rfcVar.H = o8bVar;
-        return rfcVar;
-    }
-
-    public static rfc i(int i, CharSequence charSequence) {
-        rfc rfcVar = new rfc(4);
-        rfcVar.d = i;
-        rfcVar.m = charSequence;
-        return rfcVar;
-    }
-
-    public static rfc j(int i, View view) {
-        rfc rfcVar = new rfc(-1);
-        rfcVar.d = i;
-        rfcVar.c = view;
-        rfcVar.A = -1;
-        return rfcVar;
-    }
-
-    public static rfc k(View view) {
-        rfc rfcVar = new rfc(-1);
-        rfcVar.c = view;
-        rfcVar.A = -1;
-        return rfcVar;
-    }
-
-    public static rfc l(int i, View view) {
-        rfc rfcVar = new rfc(-4);
-        rfcVar.d = i;
-        rfcVar.c = view;
-        rfcVar.A = -1;
-        return rfcVar;
-    }
-
-    public static rfc m(View view) {
-        rfc rfcVar = new rfc(-4);
-        rfcVar.c = view;
-        rfcVar.A = -1;
-        return rfcVar;
-    }
-
-    public static rfc n(View view, int i) {
-        rfc rfcVar = new rfc(-4);
-        rfcVar.c = view;
-        rfcVar.A = i;
-        return rfcVar;
-    }
-
-    public static rfc o(int i, String str, String str2) {
-        rfc rfcVar = new rfc(40);
-        rfcVar.d = i;
-        rfcVar.m = str;
-        rfcVar.p = str2;
-        return rfcVar;
-    }
-
-    public static rfc p(int i) {
-        rfc rfcVar = new rfc(34);
-        rfcVar.A = i;
-        return rfcVar;
-    }
-
-    public static rfc q(int i, int i2) {
-        rfc rfcVar = new rfc(34);
-        rfcVar.d = i;
-        rfcVar.A = i2;
-        return rfcVar;
-    }
-
-    public static rfc r(View view, boolean z) {
-        rfc rfcVar = new rfc(-3);
-        rfcVar.c = view;
-        rfcVar.A = 0;
-        rfcVar.z = z ? 1 : 0;
-        return rfcVar;
-    }
-
-    public static rfc s(String str) {
-        rfc rfcVar = new rfc(31);
-        rfcVar.m = str;
-        return rfcVar;
-    }
-
-    public static rfc t(String str, String str2, View.OnClickListener onClickListener) {
-        rfc rfcVar = new rfc(31);
-        rfcVar.m = str;
-        rfcVar.n = str2;
-        rfcVar.E = onClickListener;
-        return rfcVar;
-    }
-
-    public static rfc u(int i, String str) {
-        rfc rfcVar = new rfc(0);
-        rfcVar.d = i;
-        rfcVar.m = str;
-        return rfcVar;
-    }
-
-    public static rfc v(String str) {
-        rfc rfcVar = new rfc(0);
-        rfcVar.m = str;
-        return rfcVar;
-    }
-
-    public static rfc w(gk1 gk1Var) {
-        rfc rfcVar = new rfc(24);
-        rfcVar.H = gk1Var;
-        return rfcVar;
-    }
-
-    public static rfc x(TLObject tLObject) {
-        rfc rfcVar = new rfc(32);
-        rfcVar.H = tLObject;
-        return rfcVar;
-    }
-
-    public static rfc y(int i, CharSequence charSequence) {
-        rfc rfcVar = new rfc(10);
-        rfcVar.d = i;
-        rfcVar.m = charSequence;
-        return rfcVar;
-    }
-
-    public static rfc z(int i, String str, String str2) {
-        rfc rfcVar = new rfc(44);
-        rfcVar.d = i;
-        rfcVar.m = str;
-        rfcVar.o = str2;
-        return rfcVar;
-    }
-
-    public final boolean I(Class cls) {
-        HashMap hashMap;
-        qfc qfcVar;
-        if (this.a >= 10000 && (hashMap = M) != null && (qfcVar = (qfc) hashMap.get(cls)) != null && qfcVar.a == this.a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean J(defpackage.rfc r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rfc.J(rfc):boolean");
-    }
-
-    public final boolean K(rfc rfcVar) {
-        if (this.d == rfcVar.d && this.i == rfcVar.i && this.y == rfcVar.y && this.k == rfcVar.k && this.j == rfcVar.j && this.t == rfcVar.t && this.s == rfcVar.s && this.u == rfcVar.u && this.r == rfcVar.r && this.c == rfcVar.c && TextUtils.equals(this.m, rfcVar.m) && TextUtils.equals(this.n, rfcVar.n) && TextUtils.equals(this.o, rfcVar.o) && this.c == rfcVar.c && this.A == rfcVar.A && Math.abs(this.B - rfcVar.B) < 0.01f && this.C == rfcVar.C && this.l == rfcVar.l && Objects.equals(this.H, rfcVar.H) && Objects.equals(this.I, rfcVar.I)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void M(boolean z) {
-        this.e = z;
-        if (this.a == 11) {
-            this.a = 12;
-        }
+    public static Method k(Class cls) {
+        Class<?> cls2 = Integer.TYPE;
+        return cls.getMethod("addFontFromAssetManager", AssetManager.class, String.class, cls2, Boolean.TYPE, cls2, cls2, cls2, FontVariationAxis[].class);
     }
 
     @Override
-    public final boolean a(ka kaVar) {
-        qfc H;
-        if (this != kaVar) {
-            if (rfc.class == kaVar.getClass()) {
-                rfc rfcVar = (rfc) kaVar;
-                int i = this.a;
-                if (i == rfcVar.a) {
-                    if (i == 31) {
-                        if (TextUtils.equals(this.m, rfcVar.m) && TextUtils.equals(this.n, rfcVar.n)) {
-                            return true;
+    public final Typeface a(Context context, gr4 gr4Var, Resources resources, int i) {
+        Object obj;
+        if (this.h == null) {
+            Log.w("TypefaceCompatApi26Impl", "Unable to collect necessary private methods. Fallback to legacy implementation.");
+            return super.a(context, gr4Var, resources, i);
+        }
+        try {
+            obj = this.g.newInstance(null);
+        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
+            obj = null;
+        }
+        if (obj != null) {
+            hr4[] hr4VarArr = gr4Var.a;
+            int length = hr4VarArr.length;
+            int i2 = 0;
+            while (true) {
+                if (i2 < length) {
+                    hr4 hr4Var = hr4VarArr[i2];
+                    String str = hr4Var.a;
+                    int i3 = hr4Var.e;
+                    int i4 = hr4Var.b;
+                    boolean z = hr4Var.c;
+                    FontVariationAxis[] fromFontVariationSettings = FontVariationAxis.fromFontVariationSettings(hr4Var.d);
+                    rfc rfcVar = this;
+                    Context context2 = context;
+                    if (!rfcVar.h(context2, obj, str, i3, i4, z ? 1 : 0, fromFontVariationSettings)) {
+                        try {
+                            rfcVar.k.invoke(obj, null);
+                            break;
+                        } catch (IllegalAccessException | InvocationTargetException unused2) {
                         }
-                        return false;
-                    } else if (i == 28) {
-                        if (this.A == rfcVar.A) {
-                            return true;
-                        }
-                        return false;
-                    } else if (i != 35 && i != 37) {
-                        if (i >= 10000 && (H = H(i)) != null) {
-                            return H.c(this, rfcVar);
-                        }
-                        return J(rfcVar);
-                    } else if (this.d == rfcVar.d && TextUtils.equals(this.m, rfcVar.m) && this.e == rfcVar.e) {
-                        return true;
                     } else {
-                        return false;
+                        i2++;
+                        this = rfcVar;
+                        context = context2;
+                    }
+                } else {
+                    rfc rfcVar2 = this;
+                    if (rfcVar2.j(obj)) {
+                        return rfcVar2.i(obj);
                     }
                 }
-                return false;
             }
-            return false;
         }
-        return true;
+        return null;
     }
 
-    public final boolean equals(Object obj) {
-        qfc H;
-        if (this != obj) {
-            if (obj != null && rfc.class == obj.getClass()) {
-                rfc rfcVar = (rfc) obj;
-                int i = this.a;
-                if (i == rfcVar.a) {
-                    if (i != 36 && i != 35) {
-                        if (i == 28) {
-                            if (this.d == rfcVar.d) {
-                                return true;
-                            }
-                            return false;
-                        } else if (i == 31) {
-                            return TextUtils.equals(this.m, rfcVar.m);
-                        } else {
-                            if (i >= 10000 && (H = H(i)) != null) {
-                                return H.e(this, rfcVar);
-                            }
-                            return K(rfcVar);
+    @Override
+    public final Typeface b(Context context, kr4[] kr4VarArr, int i) {
+        Object obj;
+        Typeface i2;
+        boolean z;
+        if (kr4VarArr.length >= 1) {
+            if (this.h == null) {
+                Log.w("TypefaceCompatApi26Impl", "Unable to collect necessary private methods. Fallback to legacy implementation.");
+                kr4 e = paf.e(kr4VarArr, i);
+                try {
+                    ParcelFileDescriptor openFileDescriptor = context.getContentResolver().openFileDescriptor(e.a, "r", null);
+                    if (openFileDescriptor == null) {
+                        if (openFileDescriptor != null) {
+                            openFileDescriptor.close();
+                            return null;
                         }
-                    } else if (this.d == rfcVar.d) {
-                        return true;
                     } else {
-                        return false;
+                        Typeface build = new Typeface.Builder(openFileDescriptor.getFileDescriptor()).setWeight(e.c).setItalic(e.d).build();
+                        openFileDescriptor.close();
+                        return build;
+                    }
+                } catch (IOException | IllegalAccessException | InvocationTargetException unused) {
+                }
+            } else {
+                HashMap hashMap = new HashMap();
+                for (kr4 kr4Var : kr4VarArr) {
+                    if (kr4Var.e == 0) {
+                        Uri uri = kr4Var.a;
+                        if (!hashMap.containsKey(uri)) {
+                            hashMap.put(uri, qaf.d(context, uri));
+                        }
                     }
                 }
-                return false;
+                Map unmodifiableMap = DesugarCollections.unmodifiableMap(hashMap);
+                try {
+                    obj = this.g.newInstance(null);
+                } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused2) {
+                    obj = null;
+                }
+                if (obj != null) {
+                    int length = kr4VarArr.length;
+                    int i3 = 0;
+                    boolean z2 = false;
+                    while (true) {
+                        Method method = this.k;
+                        if (i3 < length) {
+                            kr4 kr4Var2 = kr4VarArr[i3];
+                            ByteBuffer byteBuffer = (ByteBuffer) unmodifiableMap.get(kr4Var2.a);
+                            if (byteBuffer != null) {
+                                try {
+                                    z = ((Boolean) this.i.invoke(obj, byteBuffer, Integer.valueOf(kr4Var2.b), null, Integer.valueOf(kr4Var2.c), Integer.valueOf(kr4Var2.d ? 1 : 0))).booleanValue();
+                                } catch (IllegalAccessException | InvocationTargetException unused3) {
+                                    z = false;
+                                }
+                                if (!z) {
+                                    method.invoke(obj, null);
+                                    break;
+                                }
+                                z2 = true;
+                            }
+                            i3++;
+                            z2 = z2;
+                        } else if (!z2) {
+                            method.invoke(obj, null);
+                        } else if (j(obj) && (i2 = i(obj)) != null) {
+                            return Typeface.create(i2, i);
+                        }
+                    }
+                }
             }
+        }
+        return null;
+    }
+
+    @Override
+    public final Typeface d(Context context, Resources resources, int i, String str, int i2) {
+        Object obj;
+        if (this.h == null) {
+            Log.w("TypefaceCompatApi26Impl", "Unable to collect necessary private methods. Fallback to legacy implementation.");
+            return super.d(context, resources, i, str, i2);
+        }
+        try {
+            obj = this.g.newInstance(null);
+        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
+            obj = null;
+        }
+        if (obj != null) {
+            if (!h(context, obj, str, 0, -1, -1, null)) {
+                try {
+                    this.k.invoke(obj, null);
+                } catch (IllegalAccessException | InvocationTargetException unused2) {
+                }
+            } else if (j(obj)) {
+                return i(obj);
+            }
+        }
+        return null;
+    }
+
+    public final boolean h(Context context, Object obj, String str, int i, int i2, int i3, FontVariationAxis[] fontVariationAxisArr) {
+        try {
+            return ((Boolean) this.h.invoke(obj, context.getAssets(), str, 0, Boolean.FALSE, Integer.valueOf(i), Integer.valueOf(i2), Integer.valueOf(i3), fontVariationAxisArr)).booleanValue();
+        } catch (IllegalAccessException | InvocationTargetException unused) {
             return false;
         }
-        return true;
+    }
+
+    public Typeface i(Object obj) {
+        try {
+            Object newInstance = Array.newInstance(this.f, 1);
+            Array.set(newInstance, 0, obj);
+            return (Typeface) this.l.invoke(null, newInstance, -1, -1);
+        } catch (IllegalAccessException | InvocationTargetException unused) {
+            return null;
+        }
+    }
+
+    public final boolean j(Object obj) {
+        try {
+            return ((Boolean) this.j.invoke(obj, null)).booleanValue();
+        } catch (IllegalAccessException | InvocationTargetException unused) {
+            return false;
+        }
+    }
+
+    public Method l(Class cls) {
+        Class cls2 = Integer.TYPE;
+        Method declaredMethod = Typeface.class.getDeclaredMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass(), cls2, cls2);
+        declaredMethod.setAccessible(true);
+        return declaredMethod;
     }
 }

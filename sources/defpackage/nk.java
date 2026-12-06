@@ -1,20 +1,29 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public final class nk extends ti6 {
+import android.net.Uri;
+public final class nk implements Runnable {
     public final byte a;
-    public Object b;
+    public final pk b;
+
+    public nk(pk pkVar, byte b) {
+        this.a = b;
+        this.b = pkVar;
+    }
 
     @Override
-    public final void b(String str) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        pk pkVar = this.b;
+        switch (b) {
             case 0:
-                Log.d("isoparser", ((String) this.b) + ":" + str);
+                pkVar.a.unregisterReceiver(pkVar.d);
+                return;
+            case 1:
+                pkVar.a();
                 return;
             default:
-                ((Logger) this.b).log(Level.FINE, str);
+                Uri uri = pk.g;
+                pkVar.b();
                 return;
         }
     }

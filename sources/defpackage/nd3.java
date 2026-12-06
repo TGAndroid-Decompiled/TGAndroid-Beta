@@ -1,116 +1,71 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-public final class nd3 extends mve implements Map {
-    public final Map b;
+import androidx.appcompat.widget.ActionBarContextView;
+import java.util.ArrayList;
+public final class nd3 implements arc {
+    public static final int[] d = {8, 13, 11, 2, 0, 1, 7};
+    public boolean a;
+    public byte b;
+    public Object c;
 
-    public nd3(Map map) {
-        this.b = map;
-    }
-
-    @Override
-    public final void clear() {
-        this.b.clear();
-    }
-
-    @Override
-    public final boolean containsKey(Object obj) {
-        if (obj != null && this.b.containsKey(obj)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean containsValue(Object obj) {
-        jac jacVar = new jac(entrySet().iterator());
-        if (obj == null) {
-            while (jacVar.hasNext()) {
-                if (jacVar.next() == null) {
-                    return true;
+    public static void d(int i, ArrayList arrayList) {
+        int i2 = 0;
+        while (true) {
+            if (i2 < 7) {
+                if (d[i2] == i) {
+                    break;
                 }
-            }
-            return false;
-        }
-        while (jacVar.hasNext()) {
-            if (obj.equals(jacVar.next())) {
-                return true;
+                i2++;
+            } else {
+                i2 = -1;
+                break;
             }
         }
-        return false;
-    }
-
-    @Override
-    public final Object d() {
-        return this.b;
-    }
-
-    @Override
-    public final Set entrySet() {
-        return f7f.b(this.b.entrySet(), new md3((byte) 0));
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj != null && k1f.b(this, obj)) {
-            return true;
+        if (i2 != -1 && !arrayList.contains(Integer.valueOf(i))) {
+            arrayList.add(Integer.valueOf(i));
         }
-        return false;
     }
 
     @Override
-    public final Object get(Object obj) {
-        if (obj == null) {
-            return null;
+    public final void a() {
+        this.a = true;
+    }
+
+    @Override
+    public final void b() {
+        super/*android.view.ViewGroup*/.setVisibility(0);
+        this.a = false;
+    }
+
+    @Override
+    public final void c() {
+        if (this.a) {
+            return;
         }
-        return (List) this.b.get(obj);
+        ActionBarContextView actionBarContextView = (ActionBarContextView) this.c;
+        actionBarContextView.f = null;
+        super/*android.view.ViewGroup*/.setVisibility(this.b);
     }
 
-    @Override
-    public final int hashCode() {
-        return f7f.c(entrySet());
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        Map map = this.b;
-        if (map.isEmpty() || (map.size() == 1 && map.containsKey(null))) {
-            return true;
+    public final or4 e(or4 or4Var) {
+        String str;
+        if (this.a && ((grf) this.c).j(or4Var)) {
+            nr4 a = or4Var.a();
+            String str2 = or4Var.l;
+            a.s = al7.n("application/x-media3-cues");
+            a.T = ((grf) this.c).y(or4Var);
+            StringBuilder sb = new StringBuilder();
+            sb.append(or4Var.t);
+            if (str2 != null) {
+                str = " ".concat(str2);
+            } else {
+                str = "";
+            }
+            sb.append(str);
+            a.k = sb.toString();
+            a.x = Long.MAX_VALUE;
+            return new or4(a);
         }
-        return false;
-    }
-
-    @Override
-    public final Set keySet() {
-        return f7f.b(this.b.keySet(), new md3((byte) 1));
-    }
-
-    @Override
-    public final Object put(Object obj, Object obj2) {
-        return this.b.put(obj, obj2);
-    }
-
-    @Override
-    public final void putAll(Map map) {
-        this.b.putAll(map);
-    }
-
-    @Override
-    public final Object remove(Object obj) {
-        return this.b.remove(obj);
-    }
-
-    @Override
-    public final int size() {
-        Map map = this.b;
-        return map.size() - (map.containsKey(null) ? 1 : 0);
-    }
-
-    @Override
-    public final Collection values() {
-        return this.b.values();
+        return or4Var;
     }
 }

@@ -1,41 +1,43 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class om3 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final pm3 b;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_bots;
+public final class om3 {
+    public final int a;
+    public final km3 b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public long f;
+    public String g;
+    public final ArrayList h = new ArrayList();
+    public boolean i = false;
 
-    public om3(pm3 pm3Var, byte b) {
-        this.a = b;
-        this.b = pm3Var;
+    public om3(int i, km3 km3Var) {
+        this.a = i;
+        this.b = km3Var;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        pm3 pm3Var = this.b;
-        switch (b) {
-            case 0:
-                Runnable runnable = pm3Var.b;
-                if (runnable != null) {
-                    runnable.run();
-                }
-                if (animator == pm3Var.e) {
-                    pm3Var.e = null;
-                    return;
-                }
+    public final void a() {
+        if (!this.c && !this.e) {
+            this.c = true;
+            boolean z = this.d;
+            int i = this.a;
+            if (!z) {
+                nm3 nm3Var = new nm3(this, (byte) 0);
+                gk7 a0 = gk7.a0(i);
+                a0.a.b(new ix2(this, a0, nm3Var, (byte) 6));
                 return;
-            default:
-                Runnable runnable2 = pm3Var.b;
-                if (runnable2 != null) {
-                    runnable2.run();
-                }
-                if (animator == pm3Var.e) {
-                    pm3Var.e = null;
-                    return;
-                }
-                return;
+            }
+            TL_bots.getPopularAppBots getpopularappbots = new TL_bots.getPopularAppBots();
+            getpopularappbots.limit = 20;
+            String str = this.g;
+            if (str == null) {
+                str = "";
+            }
+            getpopularappbots.offset = str;
+            ConnectionsManager.getInstance(i).sendRequest(getpopularappbots, new nf(this, (byte) 18));
         }
     }
 }

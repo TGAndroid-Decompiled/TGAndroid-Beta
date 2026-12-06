@@ -1,55 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-public final class sa2 extends dsb {
-    public final byte a0 = 0;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class sa2 implements RequestDelegate {
+    public final byte a;
+    public final za2 b;
 
-    public sa2(my8 my8Var, Context context, hvb hvbVar) {
-        super(18, hvbVar, context, false, false);
+    public sa2(za2 za2Var, byte b) {
+        this.a = b;
+        this.b = za2Var;
     }
 
     @Override
-    public final int e(int i) {
-        switch (this.a0) {
-            case 1:
-                RectF rectF = ProfileActivity.a7;
-                return i;
-            default:
-                return i;
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        switch (this.a0) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        za2 za2Var = this.b;
+        switch (b) {
             case 0:
-                if (ag6.a0) {
-                    M = 0.0f;
-                } else {
-                    M = pl.M(20.0f);
-                }
-                float f = M;
-                float measuredHeight = getMeasuredHeight() - 1;
-                int measuredWidth = getMeasuredWidth();
-                if (ag6.a0) {
-                    i = pl.M(20.0f);
-                } else {
-                    i = 0;
-                }
-                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, lvb.j0);
+                ul.e3(new to1(za2Var, tL_error, tLObject, (byte) 16));
+                return;
+            case 1:
+                ul.e3(new ua2(za2Var, (byte) 1));
                 return;
             default:
-                super.onDraw(canvas);
+                za2Var.getClass();
+                ul.e3(new ua2(za2Var, (byte) 4));
                 return;
         }
-    }
-
-    public sa2(Context context) {
-        super(context);
     }
 }

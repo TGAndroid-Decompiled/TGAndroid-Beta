@@ -1,53 +1,26 @@
 package defpackage;
+
+import org.telegram.messenger.a;
 public final class qs6 implements Runnable {
     public final byte a;
-    public final ss6 b;
-    public final int c;
+    public final String b;
+    public final float c;
 
-    public qs6(ss6 ss6Var, int i, byte b) {
+    public qs6(String str, float f, byte b) {
         this.a = b;
-        this.b = ss6Var;
-        this.c = i;
+        this.b = str;
+        this.c = f;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        ss6 ss6Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                try {
-                    ss6Var.b.n(i);
-                    return;
-                } catch (Exception e) {
-                    ef4.g(e, true);
-                    return;
-                }
-            case 1:
-                try {
-                    ss6Var.b.n(i);
-                    return;
-                } catch (Exception e2) {
-                    ef4.g(e2, true);
-                    return;
-                }
-            case 2:
-                try {
-                    ss6Var.b.n(i);
-                    return;
-                } catch (Exception e3) {
-                    ef4.g(e3, true);
-                    return;
-                }
+                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
+                return;
             default:
-                try {
-                    ss6Var.b.n(i);
-                    return;
-                } catch (Exception e4) {
-                    ef4.g(e4, true);
-                    return;
-                }
+                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
+                return;
         }
     }
 }

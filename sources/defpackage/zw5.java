@@ -1,42 +1,32 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class zw5 implements da6 {
-    public final ax5 a;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+public final class zw5 extends ClickableSpan {
+    public final qy0[] a;
+    public final TLRPC.TL_chatInviteImporter b;
 
-    public zw5(ax5 ax5Var) {
-        this.a = ax5Var;
+    public zw5(qy0[] qy0VarArr, TLRPC.TL_chatInviteImporter tL_chatInviteImporter) {
+        this.a = qy0VarArr;
+        this.b = tL_chatInviteImporter;
     }
 
     @Override
-    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
-        int i;
-        mg1 mg1Var = this.a.a.c.Z1;
-        if (mg1Var != null) {
-            TLRPC.TL_channelAdminLogEvent tL_channelAdminLogEvent = new TLRPC.TL_channelAdminLogEvent();
-            TLRPC.TL_channelAdminLogEventActionExportedInviteEdit tL_channelAdminLogEventActionExportedInviteEdit = new TLRPC.TL_channelAdminLogEventActionExportedInviteEdit();
-            tL_channelAdminLogEventActionExportedInviteEdit.new_invite = tL_chatInviteExported;
-            tL_channelAdminLogEventActionExportedInviteEdit.prev_invite = tL_chatInviteExported;
-            tL_channelAdminLogEvent.action = tL_channelAdminLogEventActionExportedInviteEdit;
-            tL_channelAdminLogEvent.date = (int) (System.currentTimeMillis() / 1000);
-            xg1 xg1Var = mg1Var.a;
-            tL_channelAdminLogEvent.user_id = nic.h(xg1Var.getAccountInstance().a).n;
-            i = ((e) xg1Var).currentAccount;
-            if (new e97(i, tL_channelAdminLogEvent, xg1Var.p0, xg1Var.o0, xg1Var.f, xg1Var.U, true).U >= 0) {
-                xg1Var.O0();
-                xg1Var.F.f();
-                xg1Var.Y0();
-            }
+    public final void onClick(View view) {
+        this.a[0].dismiss();
+        e S = LaunchActivity.S();
+        if (S != null) {
+            S.presentFragment(ProfileActivity.a3(this.b.user_id));
         }
     }
 
     @Override
-    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-    }
-
-    @Override
-    public final void c(TLObject tLObject) {
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

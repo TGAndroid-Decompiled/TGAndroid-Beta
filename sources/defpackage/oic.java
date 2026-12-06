@@ -1,38 +1,44 @@
 package defpackage;
 
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.PrivacyControlActivity;
-import org.telegram.ui.UserInfoActivity;
-public final class oic implements Runnable {
-    public final byte a;
-    public final UserInfoActivity b;
+import j$.util.Objects;
+public final class oic extends gq5 {
+    public final String b;
+    public final String c;
 
-    public oic(UserInfoActivity userInfoActivity, byte b) {
-        this.a = b;
-        this.b = userInfoActivity;
+    public oic(String str, String str2, String str3) {
+        super(str);
+        this.b = str2;
+        this.c = str3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && oic.class == obj.getClass()) {
+                oic oicVar = (oic) obj;
+                if (this.a.equals(oicVar.a) && Objects.equals(this.b, oicVar.b) && this.c.equals(oicVar.c)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int i;
+        int i2 = gu2.i(527, 31, this.a);
+        String str = this.b;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        return this.c.hashCode() + ((i2 + i) * 31);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        UserInfoActivity userInfoActivity = this.b;
-        switch (b) {
-            case 0:
-                userInfoActivity.presentFragment(new PrivacyControlActivity(9, true));
-                return;
-            case 1:
-                wa waVar = userInfoActivity.y;
-                if (waVar != null) {
-                    waVar.g3.O(true);
-                    return;
-                }
-                return;
-            case 2:
-                userInfoActivity.presentFragment(new PrivacyControlActivity(11, false));
-                return;
-            default:
-                userInfoActivity.presentFragment(new PremiumPreviewFragment(0, "add_account"));
-                return;
-        }
+    public final String toString() {
+        return this.a + ": url=" + this.c;
     }
 }

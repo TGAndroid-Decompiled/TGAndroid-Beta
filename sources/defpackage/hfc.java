@@ -1,41 +1,127 @@
 package defpackage;
 
-import android.content.res.Resources;
-import android.os.Build;
-import android.os.Trace;
-import android.util.Log;
-public abstract class hfc {
-    public static final jaf a;
-    public static final vm6 b;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.text.method.TransformationMethod;
+public final class hfc implements TextWatcher {
+    public final byte a;
+    public final lfc b;
 
-    static {
-        x9f.a("TypefaceCompat static init");
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 29) {
-            a = new jaf();
-        } else if (i >= 28) {
-            a = new kfc();
-        } else if (i >= 26) {
-            a = new kfc();
-        } else {
-            if (i >= 24) {
-                if (jfc.c == null) {
-                    Log.w("TypefaceCompatApi24Impl", "Unable to collect necessary private methods.Fallback to legacy implementation.");
-                } else {
-                    a = new jaf();
+    public hfc(lfc lfcVar, byte b) {
+        this.a = b;
+        this.b = lfcVar;
+    }
+
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        d99 d99Var;
+        byte b = this.a;
+        lfc lfcVar = this.b;
+        switch (b) {
+            case 0:
+                if (!lfcVar.N) {
+                    byte b2 = lfcVar.P;
+                    if (b2 == 0) {
+                        d99 animatedDrawable = lfcVar.a.getAnimatedDrawable();
+                        if (lfcVar.n.length() > 0) {
+                            TransformationMethod transformationMethod = lfcVar.n.getTransformationMethod();
+                            d99[] d99VarArr = lfcVar.g0;
+                            if (transformationMethod == null) {
+                                if (animatedDrawable != d99VarArr[3] && animatedDrawable != (d99Var = d99VarArr[5])) {
+                                    lfcVar.a.setAnimation(d99Var);
+                                    lfcVar.g0[5].P(false, 0.0f);
+                                    lfcVar.a.d();
+                                    return;
+                                }
+                                return;
+                            } else if (animatedDrawable != d99VarArr[3]) {
+                                d99 d99Var2 = d99VarArr[2];
+                                if (animatedDrawable != d99Var2) {
+                                    lfcVar.a.setAnimation(d99Var2);
+                                    lfcVar.g0[2].L(49);
+                                    lfcVar.g0[2].P(false, 0.0f);
+                                    lfcVar.a.d();
+                                    return;
+                                } else if (d99Var2.b0 < 49) {
+                                    d99Var2.L(49);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            } else {
+                                return;
+                            }
+                        }
+                        if (animatedDrawable != lfcVar.g0[3] || lfcVar.n.getTransformationMethod() != null) {
+                            d99[] d99VarArr2 = lfcVar.g0;
+                            if (animatedDrawable != d99VarArr2[5]) {
+                                d99VarArr2[2].L(-1);
+                                d99 d99Var3 = lfcVar.g0[2];
+                                if (animatedDrawable != d99Var3) {
+                                    lfcVar.a.setAnimation(d99Var3);
+                                    lfcVar.g0[2].J(49, false, false);
+                                }
+                                lfcVar.a.d();
+                                return;
+                            }
+                        }
+                        lfcVar.a.setAnimation(lfcVar.g0[4]);
+                        lfcVar.g0[4].P(false, 0.0f);
+                        lfcVar.a.d();
+                        return;
+                    } else if (b2 == 1) {
+                        try {
+                            lfcVar.g0[6].L((int) ((Math.min(1.0f, lfcVar.n.getLayout().getLineWidth(0) / lfcVar.n.getWidth()) * 142.0f) + 18.0f));
+                            lfcVar.a.d();
+                            return;
+                        } catch (Exception e) {
+                            if4.g(e, true);
+                            return;
+                        }
+                    } else if (b2 == 8 && editable.length() > 0) {
+                        lfcVar.M0(true);
+                        return;
+                    } else {
+                        return;
+                    }
                 }
-            }
-            a = new jaf();
+                return;
+            default:
+                if (lfcVar.G) {
+                    if (lfcVar.F.getVisibility() != 0 && !TextUtils.isEmpty(editable)) {
+                        ul.V3(lfcVar.F, true, 0.1f, true, true);
+                        return;
+                    } else if (lfcVar.F.getVisibility() != 8 && TextUtils.isEmpty(editable)) {
+                        ul.V3(lfcVar.F, false, 0.1f, true, true);
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+                return;
         }
-        b = new vm6(16);
-        Trace.endSection();
     }
 
-    public static android.graphics.Typeface a(android.content.Context r12, defpackage.dr4 r13, android.content.res.Resources r14, int r15, java.lang.String r16, int r17, int r18, defpackage.vq r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hfc.a(android.content.Context, dr4, android.content.res.Resources, int, java.lang.String, int, int, vq):android.graphics.Typeface");
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    public static String b(Resources resources, int i, String str, int i2, int i3) {
-        return resources.getResourcePackageName(i) + '-' + str + '-' + i2 + '-' + i + '-' + i3;
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

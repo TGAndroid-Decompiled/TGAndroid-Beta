@@ -1,24 +1,27 @@
 package defpackage;
+public final class ycb implements Runnable {
+    public final byte a;
+    public final vdb b;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.tgnet.tl.TL_stories;
-public final class ycb extends TL_stories.StoryItem {
-    public final zcb a;
+    public ycb(vdb vdbVar, byte b) {
+        this.a = b;
+        this.b = vdbVar;
+    }
 
-    public ycb(zcb zcbVar, long j, TL_bots.botPreviewMedia botpreviewmedia) {
-        this.a = zcbVar;
-        this.dialogId = j;
-        TLRPC.MessageMedia messageMedia = botpreviewmedia.media;
-        this.media = messageMedia;
-        TLRPC.Document document = messageMedia.document;
-        if (document != null) {
-            document.date = botpreviewmedia.date;
-            return;
-        }
-        TLRPC.Photo photo = messageMedia.photo;
-        if (photo != null) {
-            photo.date = botpreviewmedia.date;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        vdb vdbVar = this.b;
+        switch (b) {
+            case 0:
+                vdbVar.s = true;
+                vdbVar.l.edit().putBoolean("read_loaded", true).apply();
+                return;
+            case 1:
+            default:
+                vdbVar.R = false;
+                vdbVar.S = null;
+                return;
         }
     }
 }

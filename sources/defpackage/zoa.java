@@ -1,93 +1,167 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.GradientDrawable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class zoa extends FrameLayout implements evb {
-    public final hvb a;
-    public final t19 b;
-    public final View c;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class zoa extends vy5 {
+    public tna e;
+    public final oqa f;
 
-    public zoa(int i, Context context, boolean z, hvb hvbVar, yma ymaVar) {
-        super(context);
-        int i2;
-        int i3;
-        this.a = hvbVar;
-        t19 t19Var = new t19(context, hvbVar);
-        this.b = t19Var;
-        int i4 = lvb.i6;
-        fg0 f0 = lvb.f0(lvb.v0(i4, hvbVar), 2, -1);
-        fwb M = jwb.M(i4);
-        t19Var.setBackground(f0);
-        jwb.j(t19Var, f0, null, M, hvbVar);
-        addView(t19Var, j0f.c(-2.0f, -1));
-        View view = new View(context);
-        this.c = view;
-        GradientDrawable.Orientation orientation = GradientDrawable.Orientation.TOP_BOTTOM;
-        int i5 = lvb.d6;
-        view.setBackground(new GradientDrawable(orientation, new int[]{lvb.p1(0.4f, lvb.v0(i5, hvbVar)), lvb.v0(i5, hvbVar)}));
-        addView(view, j0f.c(60.0f, -1));
-        b61 b61Var = new b61(hvbVar, context, true);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        if (z) {
-            i2 = 2131748072;
+    public zoa(oqa oqaVar) {
+        this.f = oqaVar;
+    }
+
+    @Override
+    public final void a(RecyclerView recyclerView, ef9 ef9Var) {
+        super.a(recyclerView, ef9Var);
+        ef9Var.a.setPressed(false);
+    }
+
+    @Override
+    public final int f(RecyclerView recyclerView, ef9 ef9Var) {
+        lqa lqaVar;
+        ie9 adapter = recyclerView.getAdapter();
+        tna tnaVar = null;
+        if (adapter instanceof lqa) {
+            lqaVar = (lqa) adapter;
         } else {
-            i2 = 2131748070;
+            lqaVar = null;
         }
-        spannableStringBuilder.append((CharSequence) ag6.M0(i2, null));
-        spannableStringBuilder.append((CharSequence) " ");
-        SpannableString spannableString = new SpannableString("l");
-        spannableString.setSpan(new no2(2131232250, 0), 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) spannableString);
-        b61Var.i(spannableStringBuilder, false, true);
-        addView(b61Var, j0f.d(-1, 48.0f, 48, 14.0f, 38.0f, 14.0f, 0.0f));
-        b61Var.setOnClickListener(new au8(ymaVar, (byte) 27));
-        ya6 ya6Var = new ya6(context, hvbVar);
-        ya6Var.setTextSize(1, 13.0f);
-        ya6Var.setTextAlignment(4);
-        ya6Var.setGravity(17);
-        jwb.X(ya6Var, lvb.G6, hvbVar);
-        jwb.G(ya6Var, lvb.n6, hvbVar);
-        ya6Var.setLineSpacing(pl.M(3.0f), 1.0f);
-        if (z) {
-            i3 = 2131748071;
-        } else {
-            i3 = 2131748069;
-        }
-        SpannableStringBuilder P2 = pl.P2(ag6.M0(i3, null), -1, 2, new yma(ymaVar, (byte) 3), null);
-        SpannableString spannableString2 = new SpannableString(String.valueOf(kh7.s1(i).n4.c2.f()));
-        spannableString2.setSpan(new ofc(pl.o()), 0, spannableString2.length(), 33);
-        ya6Var.setText(pl.I2(P2, spannableString2, "%s"));
-        addView(ya6Var, j0f.d(-1, -2.0f, 49, 24.0f, 96.0f, 24.0f, 12.0f));
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(lvb.d6));
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(145.0f), 1073741824));
-    }
-
-    @Override
-    public final void updateColors() {
-        hvb hvbVar = this.a;
-        View view = this.c;
-        if (view != null) {
-            try {
-                if (view.getBackground() instanceof GradientDrawable) {
-                    int i = lvb.d6;
-                    ((GradientDrawable) view.getBackground()).setColors(new int[]{lvb.p1(0.4f, lvb.v0(i, hvbVar)), lvb.v0(i, hvbVar)});
-                }
-            } catch (Exception e) {
-                ef4.g(e, true);
+        if (l() && lqaVar != null && lqaVar.M(ef9Var.b())) {
+            jpa jpaVar = this.f.n0[0];
+            if (jpaVar != null) {
+                tnaVar = jpaVar.h;
             }
+            this.e = tnaVar;
+            if (tnaVar != null) {
+                tnaVar.setItemAnimator(jpaVar.d);
+            }
+            return vy5.m(15, 0);
         }
+        return vy5.m(0, 0);
+    }
+
+    @Override
+    public final boolean l() {
+        oqa oqaVar = this.f;
+        if (!oqaVar.F1) {
+            pna pnaVar = oqaVar.c0;
+            if (pnaVar == null || !pnaVar.f) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean o(RecyclerView recyclerView, ef9 ef9Var, ef9 ef9Var2) {
+        lqa lqaVar;
+        odb odbVar;
+        ArrayList arrayList;
+        ie9 adapter = recyclerView.getAdapter();
+        if (adapter instanceof lqa) {
+            lqaVar = (lqa) adapter;
+        } else {
+            lqaVar = null;
+        }
+        if (lqaVar == null || !lqaVar.M(ef9Var.b()) || !lqaVar.M(ef9Var2.b())) {
+            return false;
+        }
+        int b = ef9Var.b();
+        int b2 = ef9Var2.b();
+        ArrayList arrayList2 = lqaVar.E;
+        if (!lqaVar.h && (odbVar = lqaVar.s) != null && b >= 0 && b < odbVar.i.size() && b2 >= 0 && b2 < lqaVar.s.i.size()) {
+            if (!(lqaVar.s instanceof idb) && lqaVar.n <= 0) {
+                arrayList = new ArrayList(lqaVar.s.g);
+            } else {
+                arrayList = new ArrayList();
+                for (int i = 0; i < lqaVar.s.i.size(); i++) {
+                    arrayList.add(Integer.valueOf(((k97) lqaVar.s.i.get(i)).f1()));
+                }
+            }
+            if (!lqaVar.F) {
+                arrayList2.clear();
+                arrayList2.addAll(arrayList);
+                lqaVar.F = true;
+            }
+            k97 k97Var = (k97) lqaVar.s.i.get(b);
+            k97 k97Var2 = (k97) lqaVar.s.i.get(b2);
+            arrayList.remove(Integer.valueOf(k97Var.f1()));
+            arrayList.add(Utilities.j(b2, arrayList.size(), 0), Integer.valueOf(k97Var.f1()));
+            lqaVar.s.C(arrayList, false);
+            lqaVar.j(b, b2);
+        }
+        return true;
+    }
+
+    @Override
+    public final void q(ef9 ef9Var, int i) {
+        odb odbVar;
+        ArrayList arrayList;
+        boolean z;
+        tna tnaVar = this.e;
+        if (tnaVar != null && ef9Var != null) {
+            tnaVar.i1(false);
+        }
+        tna tnaVar2 = this.e;
+        if (i == 0) {
+            if (tnaVar2 != null && (tnaVar2.getAdapter() instanceof lqa)) {
+                lqa lqaVar = (lqa) this.e.getAdapter();
+                ArrayList arrayList2 = lqaVar.E;
+                if (!lqaVar.h && (odbVar = lqaVar.s) != null && lqaVar.F) {
+                    if (lqaVar.y) {
+                        lqaVar.F = false;
+                    } else {
+                        if (!(odbVar instanceof idb) && lqaVar.n <= 0) {
+                            arrayList = odbVar.g;
+                        } else {
+                            arrayList = new ArrayList();
+                            for (int i2 = 0; i2 < lqaVar.s.i.size(); i2++) {
+                                arrayList.add(Integer.valueOf(((k97) lqaVar.s.i.get(i2)).f1()));
+                            }
+                        }
+                        if (arrayList2.size() != arrayList.size()) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        if (!z) {
+                            int i3 = 0;
+                            while (true) {
+                                if (i3 >= arrayList2.size()) {
+                                    break;
+                                } else if (arrayList2.get(i3) != arrayList.get(i3)) {
+                                    z = true;
+                                    break;
+                                } else {
+                                    i3++;
+                                }
+                            }
+                        }
+                        if (z) {
+                            lqaVar.s.C(arrayList, true);
+                        }
+                        lqaVar.F = false;
+                    }
+                }
+            }
+            tna tnaVar3 = this.e;
+            if (tnaVar3 != null) {
+                tnaVar3.setItemAnimator(null);
+                return;
+            }
+            return;
+        }
+        if (tnaVar2 != null) {
+            tnaVar2.N0(false);
+        }
+        if (ef9Var != null) {
+            ef9Var.a.setPressed(true);
+        }
+    }
+
+    @Override
+    public final void r(ef9 ef9Var) {
     }
 }

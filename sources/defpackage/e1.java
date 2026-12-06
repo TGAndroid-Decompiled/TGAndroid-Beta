@@ -1,9 +1,9 @@
 package defpackage;
 
 import android.os.Looper;
-public final class e1 implements kr4 {
+public final class e1 implements mr4 {
     public final Thread c;
-    public final sc d;
+    public final uc d;
     public volatile boolean e;
     public volatile int f;
     public int g;
@@ -12,17 +12,17 @@ public final class e1 implements kr4 {
     public volatile int h = -1;
     public final d1 b = new d1(this, Looper.getMainLooper(), (byte) 0);
 
-    public e1(sc scVar) {
+    public e1(uc ucVar) {
         boolean z;
-        this.d = scVar;
-        hs hsVar = hs.f;
-        if (hsVar.a > 0) {
+        this.d = ucVar;
+        ms msVar = ms.f;
+        if (msVar.a > 0) {
             z = true;
         } else {
             z = false;
         }
         this.e = z;
-        hsVar.d.add(this);
+        msVar.d.add(this);
         Thread thread = new Thread(new c1(this, (byte) 0), "ANRDetector");
         this.c = thread;
         thread.start();

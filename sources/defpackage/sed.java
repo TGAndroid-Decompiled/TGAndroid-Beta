@@ -1,34 +1,18 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class sed {
-    public final uo a;
-    public final ab4 b;
+import android.os.Bundle;
+public interface sed {
+    void E0(int i);
 
-    public sed(uo uoVar, ab4 ab4Var) {
-        this.a = uoVar;
-        this.b = ab4Var;
-    }
+    void G1();
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof sed) {
-            sed sedVar = (sed) obj;
-            if (k3f.a(this.a, sedVar.a) && k3f.a(this.b, sedVar.b)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
+    void a();
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
+    mh0 c(mh0 mh0Var);
 
-    public final String toString() {
-        cq4 cq4Var = new cq4(this);
-        cq4Var.a(this.a, "key");
-        cq4Var.a(this.b, "feature");
-        return cq4Var.toString();
-    }
+    boolean f1();
+
+    void h(Bundle bundle);
+
+    void q1(wu2 wu2Var, so soVar, boolean z);
 }

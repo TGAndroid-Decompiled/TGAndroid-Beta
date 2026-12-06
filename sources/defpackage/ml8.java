@@ -1,3 +1,8 @@
 package defpackage;
-public abstract class ml8 {
+
+import android.text.StaticLayout;
+public final class ml8 {
+    public StaticLayout a;
+    public float b;
+    public float c;
 }

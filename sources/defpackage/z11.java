@@ -1,14 +1,60 @@
 package defpackage;
-public final class z11 extends vv4 implements jv4 {
-    public static final z11 a = new vv4(2, a21.class, "createSegment", "createSegment(JLkotlinx/coroutines/channels/ChannelSegment;)Lkotlinx/coroutines/channels/ChannelSegment;", 1);
 
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        long longValue = ((Number) obj).longValue();
-        rk1 rk1Var = (rk1) obj2;
-        rk1 rk1Var2 = a21.a;
-        y11 y11Var = rk1Var.g;
-        y11Var.getClass();
-        return new rk1(longValue, rk1Var, y11Var, 0);
+import java.util.Arrays;
+import java.util.List;
+public abstract class z11 {
+    public static final List a = Arrays.asList(new Object(), new Object(), new Object(), new Object(), new Object(), new Object());
+
+    public float a() {
+        return 0.85f;
+    }
+
+    public int b() {
+        return -16777216;
+    }
+
+    public float c() {
+        return 0.25f;
+    }
+
+    public int d() {
+        return 2131624129;
+    }
+
+    public float e() {
+        return 1.0f;
+    }
+
+    public float f() {
+        return 0.4f;
+    }
+
+    public float g() {
+        return 1.0f;
+    }
+
+    public String h(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
+                }
+                return "brush";
+            }
+            return "compositeWithMask";
+        }
+        return "blitWithMask";
+    }
+
+    public float i() {
+        return 1.0f;
+    }
+
+    public float j() {
+        return 0.15f;
+    }
+
+    public int k() {
+        return 2131232535;
     }
 }

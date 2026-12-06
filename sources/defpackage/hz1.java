@@ -1,12 +1,75 @@
 package defpackage;
-public final class hz1 extends e97 {
-    @Override
-    public final boolean P3() {
-        return true;
+
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.c;
+public final class hz1 implements wz4 {
+    public final byte a;
+    public final c b;
+    public final FrameLayout c;
+
+    public hz1(c cVar, FrameLayout frameLayout, byte b) {
+        this.a = b;
+        this.b = cVar;
+        this.c = frameLayout;
     }
 
     @Override
-    public final boolean p5() {
-        return false;
+    public final void a(Canvas canvas) {
+        byte b = this.a;
+        cs1 cs1Var = null;
+        FrameLayout frameLayout = this.c;
+        c cVar = this.b;
+        cVar.getClass();
+        switch (b) {
+            case 0:
+                int[] iArr = new int[2];
+                int[] iArr2 = new int[2];
+                frameLayout.getLocationInWindow(iArr);
+                ChatActivityEnterView chatActivityEnterView = cVar.a;
+                kua kuaVar = chatActivityEnterView.b2;
+                kuaVar.getLocationInWindow(iArr2);
+                canvas.save();
+                canvas.translate(iArr2[0] - iArr[0], iArr2[1] - iArr[1]);
+                Drawable backgroundImage = kuaVar.getBackgroundImage();
+                if (backgroundImage != null) {
+                    backgroundImage.draw(canvas);
+                }
+                gw1 gw1Var = chatActivityEnterView.E3;
+                if (gw1Var != null) {
+                    cs1Var = gw1Var.A0;
+                }
+                if (cs1Var != null && cs1Var.getWidth() > 0) {
+                    canvas.translate(cs1Var.getX(), cs1Var.getY());
+                    cs1Var.draw(canvas);
+                }
+                canvas.restore();
+                return;
+            default:
+                int[] iArr3 = new int[2];
+                int[] iArr4 = new int[2];
+                frameLayout.getLocationInWindow(iArr3);
+                ChatActivityEnterView chatActivityEnterView2 = cVar.a;
+                kua kuaVar2 = chatActivityEnterView2.b2;
+                kuaVar2.getLocationInWindow(iArr4);
+                canvas.save();
+                canvas.translate(iArr4[0] - iArr3[0], iArr4[1] - iArr3[1]);
+                Drawable backgroundImage2 = kuaVar2.getBackgroundImage();
+                if (backgroundImage2 != null) {
+                    backgroundImage2.draw(canvas);
+                }
+                gw1 gw1Var2 = chatActivityEnterView2.E3;
+                if (gw1Var2 != null) {
+                    cs1Var = gw1Var2.A0;
+                }
+                if (cs1Var != null && cs1Var.getWidth() > 0) {
+                    canvas.translate(cs1Var.getX(), cs1Var.getY());
+                    cs1Var.draw(canvas);
+                }
+                canvas.restore();
+                return;
+        }
     }
 }

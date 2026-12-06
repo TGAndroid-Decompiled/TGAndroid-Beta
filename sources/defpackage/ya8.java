@@ -1,26 +1,45 @@
 package defpackage;
 
-import org.webrtc.MediaStreamTrack;
+import org.webrtc.MediaStream;
 import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-public final class ya8 implements NativeLifecycleLock.NativePointerCallable {
+import org.webrtc.PeerConnection;
+public final class ya8 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeCallable {
     public final byte a;
-    public final MediaStreamTrack.MediaType b;
+    public final PeerConnection b;
+    public final MediaStream c;
 
-    public ya8(MediaStreamTrack.MediaType mediaType, byte b) {
+    public ya8(PeerConnection peerConnection, MediaStream mediaStream, byte b) {
         this.a = b;
-        this.b = mediaType;
+        this.b = peerConnection;
+        this.c = mediaStream;
+    }
+
+    @Override
+    public final Object call() {
+        Boolean lambda$addStream$17;
+        lambda$addStream$17 = this.b.lambda$addStream$17(this.c);
+        return lambda$addStream$17;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        MediaStream mediaStream = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                peerConnection.lambda$removeStream$19(mediaStream);
+                return;
+            default:
+                peerConnection.lambda$dispose$47(mediaStream);
+                return;
+        }
     }
 
     @Override
     public final Object call(long j) {
-        byte b = this.a;
-        MediaStreamTrack.MediaType mediaType = this.b;
-        switch (b) {
-            case 0:
-                return PeerConnectionFactory.f(mediaType, j);
-            default:
-                return PeerConnectionFactory.b(mediaType, j);
-        }
+        Boolean lambda$addStream$16;
+        lambda$addStream$16 = this.b.lambda$addStream$16(this.c, j);
+        return lambda$addStream$16;
     }
 }

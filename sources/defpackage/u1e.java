@@ -1,9 +1,17 @@
 package defpackage;
+public final class u1e implements nx7 {
+    public static final u1e a = new Object();
 
-import android.graphics.Canvas;
-public abstract class u1e {
-    public abstract void b(Canvas canvas, f35 f35Var);
+    static {
+        pvb.y(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, new ijd(1)), 2)), 3)));
+    }
 
-    public void a() {
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

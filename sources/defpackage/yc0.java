@@ -1,35 +1,229 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public abstract class yc0 {
-    public final xc0 a = new xc0(this, (byte) 0);
-    public final rt7 b = rt7.f(nic.t0);
-    public final TLObject c;
-    public final int d;
-    public final int e;
-    public ad0 f;
-    public boolean g;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.RadialProgress2;
+public final class yc0 extends FrameLayout {
+    public final byte a = 0;
+    public int b;
+    public boolean c;
+    public Object d;
+    public final Object e;
+    public Object f;
+    public Object h;
 
-    public yc0(int i, int i2, TLObject tLObject) {
-        this.c = tLObject;
-        this.d = i;
-        this.e = i2;
+    public yc0(Context context, nvb nvbVar) {
+        super(context);
+        this.b = ul.M(64.0f);
+        gf0 gf0Var = new gf0(context);
+        this.d = gf0Var;
+        gf0Var.setAspectFit(true);
+        gf0Var.setRoundRadius(ul.M(12.0f));
+        addView(gf0Var, n0f.c(-1.0f, -1));
+        RadialProgress2 radialProgress2 = new RadialProgress2(this, nvbVar);
+        this.e = radialProgress2;
+        radialProgress2.E = 0.0f;
+        radialProgress2.setIcon(10, false, false);
+        radialProgress2.setColors(1107296256, 1107296256, -1, -1);
     }
 
-    public void a() {
-        kh7.s1(nic.t0).e3(this.d, ((TLRPC.Chat) this.c).id, false);
-    }
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        oq6 oq6Var;
+        byte b = this.a;
+        float f = 1.0f;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                RadialProgress2 radialProgress2 = (RadialProgress2) obj;
+                super.dispatchDraw(canvas);
+                if (this.c) {
+                    Drawable t = ((gf0) this.d).getImageReceiver().t();
+                    if ((t instanceof ym) && ((ym) t).d[4] > 0) {
+                        ValueAnimator valueAnimator = (ValueAnimator) this.h;
+                        if (valueAnimator != null) {
+                            valueAnimator.cancel();
+                            if (radialProgress2.c) {
+                                oq6Var = radialProgress2.j;
+                            } else {
+                                oq6Var = radialProgress2.i;
+                            }
+                            if (oq6Var.w < 1.0f) {
+                                radialProgress2.o(true, 1.0f);
+                            }
+                            ValueAnimator ofFloat = ValueAnimator.ofFloat(((Float) ((ValueAnimator) this.h).getAnimatedValue()).floatValue(), 0.0f);
+                            this.f = ofFloat;
+                            ofFloat.addListener(new h0(this, (byte) 19));
+                            ((ValueAnimator) this.f).addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+                                public final yc0 b;
 
-    public void b(Object... objArr) {
-        boolean z;
-        TLRPC.ChatFull chatFull = (TLRPC.ChatFull) objArr[0];
-        if (chatFull != null && chatFull.id == ((TLRPC.Chat) this.c).id && (z = this.g)) {
-            if (z) {
-                this.g = false;
-                this.b.n(this.a, this.e);
-            }
-            this.f.accept(chatFull);
+                                {
+                                    this.b = this;
+                                }
+
+                                @Override
+                                public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                                    byte b2 = r2;
+                                    yc0 yc0Var = this.b;
+                                    switch (b2) {
+                                        case 0:
+                                            yc0Var.invalidate();
+                                            return;
+                                        default:
+                                            yc0Var.invalidate();
+                                            return;
+                                    }
+                                }
+                            });
+                            ((ValueAnimator) this.f).setDuration(250L);
+                            ((ValueAnimator) this.f).start();
+                        } else {
+                            this.c = false;
+                        }
+                    } else if (((ValueAnimator) this.h) == null) {
+                        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+                        this.h = ofFloat2;
+                        ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+                            public final yc0 b;
+
+                            {
+                                this.b = this;
+                            }
+
+                            @Override
+                            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                                byte b2 = r2;
+                                yc0 yc0Var = this.b;
+                                switch (b2) {
+                                    case 0:
+                                        yc0Var.invalidate();
+                                        return;
+                                    default:
+                                        yc0Var.invalidate();
+                                        return;
+                                }
+                            }
+                        });
+                        ((ValueAnimator) this.h).setStartDelay(250L);
+                        ((ValueAnimator) this.h).setDuration(250L);
+                        ((ValueAnimator) this.h).start();
+                    }
+                    ValueAnimator valueAnimator2 = (ValueAnimator) this.f;
+                    if (valueAnimator2 != null) {
+                        radialProgress2.E = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                        radialProgress2.draw(canvas);
+                        return;
+                    }
+                    ValueAnimator valueAnimator3 = (ValueAnimator) this.h;
+                    if (valueAnimator3 != null) {
+                        radialProgress2.E = ((Float) valueAnimator3.getAnimatedValue()).floatValue();
+                        radialProgress2.draw(canvas);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                Paint paint = (Paint) obj;
+                jyb jybVar = (jyb) this.h;
+                kxb kxbVar = jybVar.a;
+                if (this.c) {
+                    RectF rectF = ul.P;
+                    rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+                    canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+                    svb.s(this, jybVar.z0, kxbVar);
+                    Paint e = kxbVar.e("paintChatActionBackground");
+                    ColorFilter colorFilter = e.getColorFilter();
+                    e.setColorFilter((ColorMatrixColorFilter) this.f);
+                    zxb zxbVar = jybVar.z0;
+                    if (zxbVar != null && (zxbVar.getBackground() instanceof em7) && jybVar.n1 < 0.0f) {
+                        f = 0.33f;
+                    }
+                    int alpha = e.getAlpha();
+                    e.setAlpha((int) (alpha * f));
+                    canvas.drawRect(rectF, e);
+                    e.setAlpha(alpha);
+                    e.setColorFilter(colorFilter);
+                    if (jybVar.O1) {
+                        float f2 = jybVar.p1;
+                        if (f2 > 0.0f) {
+                            canvas.drawColor(qo2.o(-16777216, (int) (f2 * 255.0f * jybVar.q1)));
+                        }
+                    }
+                    canvas.save();
+                    if (((LinearGradient) this.d) == null || this.b != getHeight()) {
+                        int height = getHeight();
+                        this.b = height;
+                        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, height, new int[]{-1, 0}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                        this.d = linearGradient;
+                        paint.setShader(linearGradient);
+                    }
+                    canvas.drawRect(rectF, paint);
+                    canvas.restore();
+                    canvas.restore();
+                }
+                super.dispatchDraw(canvas);
+                return;
         }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                super.onLayout(z, i, i2, i3, i4);
+                int width = getWidth() / 2;
+                int height = getHeight() / 2;
+                int i5 = this.b;
+                ((RadialProgress2) this.e).p(width - i5, height - i5, width + i5, height + i5);
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                super.onMeasure(i, i2);
+                for (int i3 = 0; i3 < getChildCount(); i3++) {
+                    View childAt = getChildAt(i3);
+                    if (childAt.getMeasuredWidth() > ul.M(420.0f)) {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(ul.M(420.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getMeasuredHeight(), 1073741824));
+                    }
+                }
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    public yc0(jyb jybVar, Context context, boolean z) {
+        super(context);
+        this.h = jybVar;
+        this.c = z;
+        Paint paint = new Paint(3);
+        this.e = paint;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        ColorMatrix colorMatrix = new ColorMatrix();
+        ul.i(colorMatrix, 0.4f);
+        ul.n2(colorMatrix, 0.65f);
+        this.f = new ColorMatrixColorFilter(colorMatrix);
     }
 }

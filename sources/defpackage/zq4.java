@@ -1,47 +1,94 @@
 package defpackage;
 
 import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Handler;
 import j$.util.DesugarCollections;
 import j$.util.Objects;
 import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.Callable;
-public final class zq4 implements Callable {
-    public final byte a;
-    public final String b;
-    public final Context c;
-    public final int d;
-    public final Object e;
+import java.util.concurrent.LinkedBlockingDeque;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class zq4 implements oz3 {
+    public final Context a;
+    public final yq4 b;
+    public final Object c = new Object();
+    public Handler d;
+    public ThreadPoolExecutor e;
+    public ThreadPoolExecutor f;
+    public qse h;
 
-    public zq4(String str, Context context, Object obj, int i, byte b) {
-        this.a = b;
-        this.b = str;
-        this.c = context;
-        this.e = obj;
-        this.d = i;
+    public zq4(Context context, yq4 yq4Var) {
+        w4f.a(context, "Context cannot be null");
+        this.a = context.getApplicationContext();
+        this.b = yq4Var;
+    }
+
+    public final void a() {
+        synchronized (this.c) {
+            this.h = null;
+            Handler handler = this.d;
+            if (handler != null) {
+                handler.removeCallbacks(null);
+            }
+            this.d = null;
+            ThreadPoolExecutor threadPoolExecutor = this.f;
+            if (threadPoolExecutor != null) {
+                threadPoolExecutor.shutdown();
+            }
+            this.e = null;
+            this.f = null;
+        }
     }
 
     @Override
-    public final Object call() {
-        byte b = this.a;
-        int i = this.d;
-        Object obj = this.e;
-        Context context = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                Object[] objArr = {(wq4) obj};
-                ArrayList arrayList = new ArrayList(1);
-                Object obj2 = objArr[0];
-                Objects.requireNonNull(obj2);
-                arrayList.add(obj2);
-                return cr4.b(str, context, DesugarCollections.unmodifiableList(arrayList), i);
-            default:
-                try {
-                    return cr4.b(str, context, (List) obj, i);
-                } catch (Throwable unused) {
-                    return new br4(-3);
+    public final void b(qse qseVar) {
+        synchronized (this.c) {
+            this.h = qseVar;
+        }
+        c();
+    }
+
+    public final void c() {
+        synchronized (this.c) {
+            if (this.h == null) {
+                return;
+            }
+            ThreadPoolExecutor threadPoolExecutor = this.e;
+            if (threadPoolExecutor == null) {
+                ThreadPoolExecutor threadPoolExecutor2 = new ThreadPoolExecutor(0, 1, 15L, TimeUnit.SECONDS, new LinkedBlockingDeque(), new lt2("emojiCompat", (byte) 0));
+                threadPoolExecutor2.allowCoreThreadTimeOut(true);
+                this.f = threadPoolExecutor2;
+                this.e = threadPoolExecutor2;
+                threadPoolExecutor = threadPoolExecutor2;
+            }
+            threadPoolExecutor.execute(new sk4(this, (byte) 9));
+        }
+    }
+
+    public final kr4 d() {
+        try {
+            Context context = this.a;
+            Object[] objArr = {this.b};
+            ArrayList arrayList = new ArrayList(1);
+            Object obj = objArr[0];
+            Objects.requireNonNull(obj);
+            arrayList.add(obj);
+            jr4 a = xq4.a(context, DesugarCollections.unmodifiableList(arrayList));
+            boolean z = a.c;
+            if (!z) {
+                kr4[] kr4VarArr = (kr4[]) a.b.get(0);
+                if (kr4VarArr != null && kr4VarArr.length != 0) {
+                    return kr4VarArr[0];
                 }
+                ql4.i("fetchFonts failed (empty result)");
+                return null;
+            }
+            ql4.i(xg4.n(z ? 1 : 0, "fetchFonts failed (", ")"));
+            return null;
+        } catch (PackageManager.NameNotFoundException e) {
+            lec.g("provider not found", e);
+            return null;
         }
     }
 }

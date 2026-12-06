@@ -1,49 +1,79 @@
 package defpackage;
 
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-public final class bfc extends d6 {
-    public final efc a;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class bfc implements Runnable {
+    public final byte a;
+    public final lfc b;
 
-    public bfc(efc efcVar) {
-        this.a = efcVar;
+    public bfc(lfc lfcVar, byte b) {
+        this.a = b;
+        this.b = lfcVar;
     }
 
     @Override
-    public final void b(int i) {
-        String M0;
-        zo5 zo5Var;
-        efc efcVar = this.a;
-        if (i == -1) {
-            if (efcVar.H >= 0) {
-                zo5Var = ((e) efcVar).parentLayout;
-                if (zo5Var.getFragmentStack().size() == 1) {
-                    efcVar.N0();
+    public final void run() {
+        byte b = this.a;
+        int i = 0;
+        lfc lfcVar = this.b;
+        switch (b) {
+            case 0:
+                break;
+            case 1:
+                EditTextBoldCursor editTextBoldCursor = lfcVar.n;
+                if (editTextBoldCursor != null) {
+                    if (editTextBoldCursor.length() != 0) {
+                        lfcVar.g0[2].L(49);
+                        lfcVar.g0[2].P(false, 0.0f);
+                        lfcVar.a.d();
+                        return;
+                    }
+                    lfcVar.K0(true);
                     return;
                 }
-            }
-            efcVar.finishFragment();
-        } else if (i == 1) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(efcVar.getParentActivity());
-            TL_account.Password password = efcVar.V;
-            if (password != null && password.has_password) {
-                M0 = ag6.M0(2131752559, null);
+                return;
+            case 2:
+                EditTextBoldCursor editTextBoldCursor2 = lfcVar.n;
+                if (editTextBoldCursor2 != null && editTextBoldCursor2.getVisibility() == 0) {
+                    lfcVar.n.requestFocus();
+                    ul.G3(lfcVar.n);
+                    return;
+                }
+                return;
+            case 3:
+                tj6 tj6Var = lfcVar.x;
+                if (tj6Var != null && tj6Var.getVisibility() == 0) {
+                    lfcVar.x.f[0].requestFocus();
+                    return;
+                }
+                return;
+            case 4:
+                if (lfcVar.h0 != null) {
+                    lfcVar.K0(false);
+                    return;
+                }
+                return;
+            case 5:
+                lfcVar.v0();
+                return;
+            case 6:
+                ul.f3(new bfc(lfcVar, (byte) 7), 150L);
+                return;
+            default:
+                jm2[] jm2VarArr = lfcVar.x.f;
+                int length = jm2VarArr.length;
+                while (i < length) {
+                    jm2VarArr[i].B(0.0f);
+                    i++;
+                }
+                return;
+        }
+        while (true) {
+            jm2[] jm2VarArr2 = lfcVar.x.f;
+            if (i < jm2VarArr2.length) {
+                jm2VarArr2[i].B(0.0f);
+                i++;
             } else {
-                M0 = ag6.M0(2131752551, null);
-            }
-            String M02 = ag6.M0(2131752558, null);
-            String M03 = ag6.M0(2131754946, null);
-            qd qdVar = alertDialog$Builder.a;
-            qdVar.U = M0;
-            qdVar.S = M02;
-            alertDialog$Builder.j(M03, new t0c(this, (byte) 3));
-            alertDialog$Builder.g(ag6.M0(2131752562, null), null);
-            efcVar.showDialog(qdVar);
-            TextView textView = (TextView) qdVar.c(-1);
-            if (textView != null) {
-                jwb.X(textView, lvb.q7, null);
+                return;
             }
         }
     }

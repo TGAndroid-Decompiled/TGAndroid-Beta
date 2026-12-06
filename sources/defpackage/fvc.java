@@ -1,105 +1,74 @@
 package defpackage;
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.c;
-public final class fvc implements fkc {
-    public final byte a;
-    public final lvc b;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.zip.Inflater;
+public final class fvc implements jmb {
+    public static final s63 e;
+    public final r48 a = new r48();
+    public final r48 b = new r48();
+    public final evc c;
+    public Inflater d;
 
-    public fvc(lvc lvcVar, byte b) {
-        this.a = b;
-        this.b = lvcVar;
+    static {
+        ws5 ws5Var = ys5.b;
+        e = new s63(-9223372036854775807L, -9223372036854775807L, ig9.e);
+    }
+
+    public fvc(List list) {
+        String[] split;
+        int i;
+        evc evcVar = new evc();
+        this.c = evcVar;
+        String trim = new String((byte[]) list.get(0), StandardCharsets.UTF_8).trim();
+        String str = dkc.a;
+        for (String str2 : trim.split("\\r?\\n", -1)) {
+            if (str2.startsWith("palette: ")) {
+                String[] split2 = str2.substring(9).split(",", -1);
+                evcVar.f = new int[split2.length];
+                for (int i2 = 0; i2 < split2.length; i2++) {
+                    int[] iArr = evcVar.f;
+                    try {
+                        i = Integer.parseInt(split2[i2].trim(), 16);
+                    } catch (RuntimeException e2) {
+                        vnd.g("VobsubParser", "Parsing color failed", e2);
+                        i = 0;
+                    }
+                    iArr[i2] = i;
+                }
+            } else if (str2.startsWith("size: ")) {
+                String[] split3 = str2.substring(6).trim().split("x", -1);
+                if (split3.length != 2) {
+                    vnd.f("VobsubParser", "Ignoring malformed IDX size line: '" + str2 + "'");
+                } else {
+                    try {
+                        evcVar.g = Integer.parseInt(split3[0]);
+                        evcVar.h = Integer.parseInt(split3[1]);
+                        evcVar.d = true;
+                    } catch (RuntimeException e3) {
+                        vnd.g("VobsubParser", "Parsing IDX failed", e3);
+                    }
+                }
+            }
+        }
     }
 
     @Override
-    public final void a(Object obj) {
-        ovc ovcVar;
-        String str;
-        int I0;
-        byte b = this.a;
-        lvc lvcVar = this.b;
-        switch (b) {
-            case 0:
-                String str2 = (String) obj;
-                if (lvcVar.c == 3 && (ovcVar = lvcVar.h) != null) {
-                    ovcVar.setBusy(false);
-                    if (str2 != null && !str2.trim().isEmpty()) {
-                        lvcVar.n = str2;
-                        lvcVar.h.r(str2);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (!lvcVar.n.trim().isEmpty()) {
-                    c cVar = lvcVar.b;
-                    String trim = lvcVar.n.trim();
-                    if (!trim.isEmpty() && lvcVar.h != null) {
-                        pl.r(lvcVar.m0);
-                        pl.r(lvcVar.l0);
-                        Drawable drawable = null;
-                        if (ebf.a == lvcVar) {
-                            ebf.a = null;
-                        }
-                        eq3 eq3Var = lvcVar.f;
-                        if (eq3Var != null) {
-                            eq3Var.c();
-                            lvcVar.f = null;
-                        }
-                        to3 to3Var = lvcVar.d;
-                        if (to3Var != null) {
-                            to3Var.d();
-                            lvcVar.d = null;
-                        }
-                        lvcVar.e = null;
-                        lvcVar.c = (byte) 3;
-                        ef4.b("VoiceLive: review: voice paused, restyling " + trim.length() + " chars");
-                        lvcVar.h.setListening(false);
-                        cVar.e();
-                        if (lvcVar.H == null) {
-                            lvcVar.H = trim;
-                        }
-                        ovc ovcVar2 = lvcVar.h;
-                        boolean z = obj instanceof zn3;
-                        if (z) {
-                            str = ((zn3) obj).a();
-                        } else {
-                            str = null;
-                        }
-                        ovcVar2.setStyleLabel(str);
-                        ovc ovcVar3 = lvcVar.h;
-                        ChatActivityEnterView chatActivityEnterView = cVar.a;
-                        if (z) {
-                            zn3 zn3Var = (zn3) obj;
-                            long j = zn3Var.b;
-                            if (j != 0) {
-                                drawable = em.m(chatActivityEnterView.R, j, null, 2);
-                            } else if (zn3Var.d) {
-                                drawable = new pc(chatActivityEnterView.getContext());
-                                if (lvb.I.o()) {
-                                    I0 = -1;
-                                } else {
-                                    int i = lvb.G6;
-                                    int i2 = ChatActivityEnterView.Y7;
-                                    I0 = chatActivityEnterView.I0(i);
-                                }
-                                drawable.setColorFilter(new PorterDuffColorFilter(I0, PorterDuff.Mode.SRC_IN));
-                            }
-                        }
-                        ovcVar3.setStyleIcon(drawable);
-                        lvcVar.h.setReview(true);
-                        lvcVar.h.setBusy(true);
-                        cVar.f(obj, lvcVar.H, new fvc(lvcVar, (byte) 0));
-                        pl.f3(lvcVar.I, 400L);
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
+    public final zlb o(int i, int i2, byte[] bArr) {
+        return to9.c(this, bArr, i2);
+    }
+
+    @Override
+    public final void s(byte[] r26, int r27, int r28, defpackage.imb r29, defpackage.ov2 r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fvc.s(byte[], int, int, imb, ov2):void");
+    }
+
+    @Override
+    public final int u() {
+        return 2;
+    }
+
+    @Override
+    public final void reset() {
     }
 }

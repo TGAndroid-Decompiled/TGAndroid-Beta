@@ -1,58 +1,125 @@
 package defpackage;
 
+import android.os.Build;
 import android.view.View;
-import android.view.Window;
-import android.view.WindowInsetsController;
-public class wad extends rbf {
-    public final WindowInsetsController a;
-    public final Window b;
+import j$.util.Objects;
+public class wad {
+    public static final zad b;
+    public final zad a;
 
-    public wad(Window window, vp8 vp8Var) {
-        this.a = window.getInsetsController();
-        this.b = window;
-    }
-
-    @Override
-    public final void a() {
-        this.a.hide(519);
-    }
-
-    @Override
-    public final void b() {
-        g(16);
-        this.a.setSystemBarsAppearance(0, 16);
-    }
-
-    @Override
-    public final void c(boolean z) {
-        if (z) {
-            f(8192);
-            this.a.setSystemBarsAppearance(8, 8);
-            return;
+    static {
+        pad ladVar;
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 34) {
+            ladVar = new oad();
+        } else if (i >= 30) {
+            ladVar = new nad();
+        } else if (i >= 29) {
+            ladVar = new mad();
+        } else {
+            ladVar = new lad();
         }
-        g(8192);
-        this.a.setSystemBarsAppearance(0, 8);
+        b = ladVar.b().a.a().a.b().a.c();
     }
 
-    @Override
-    public void d() {
-        this.b.getDecorView().setTag(356039078, 2);
-        g(2048);
-        f(4096);
+    public wad(zad zadVar) {
+        this.a = zadVar;
     }
 
-    @Override
-    public final void e() {
-        this.a.show(519);
+    public zad a() {
+        return this.a;
     }
 
-    public final void f(int i) {
-        View decorView = this.b.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
+    public zad b() {
+        return this.a;
     }
 
-    public final void g(int i) {
-        View decorView = this.b.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
+    public zad c() {
+        return this.a;
+    }
+
+    public jr3 e() {
+        return null;
+    }
+
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof wad)) {
+            return false;
+        }
+        wad wadVar = (wad) obj;
+        if (o() == wadVar.o() && n() == wadVar.n() && Objects.equals(k(), wadVar.k()) && Objects.equals(i(), wadVar.i()) && Objects.equals(e(), wadVar.e())) {
+            return true;
+        }
+        return false;
+    }
+
+    public uu5 f(int i) {
+        return uu5.e;
+    }
+
+    public uu5 g(int i) {
+        if ((i & 8) == 0) {
+            return uu5.e;
+        }
+        eg6.i("Unable to query the maximum insets for IME");
+        return null;
+    }
+
+    public uu5 h() {
+        return k();
+    }
+
+    public int hashCode() {
+        return Objects.hash(Boolean.valueOf(o()), Boolean.valueOf(n()), k(), i(), e());
+    }
+
+    public uu5 i() {
+        return uu5.e;
+    }
+
+    public uu5 j() {
+        return k();
+    }
+
+    public uu5 k() {
+        return uu5.e;
+    }
+
+    public uu5 l() {
+        return k();
+    }
+
+    public zad m(int i, int i2, int i3, int i4) {
+        return b;
+    }
+
+    public boolean n() {
+        return false;
+    }
+
+    public boolean o() {
+        return false;
+    }
+
+    public boolean p(int i) {
+        return true;
+    }
+
+    public void d(View view) {
+    }
+
+    public void q(uu5[] uu5VarArr) {
+    }
+
+    public void r(zad zadVar) {
+    }
+
+    public void s(uu5 uu5Var) {
+    }
+
+    public void t(int i) {
     }
 }

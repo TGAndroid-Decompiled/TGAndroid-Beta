@@ -1,17 +1,11 @@
 package defpackage;
+public final class gb {
+    public final String a;
+    public long b;
+    public double c;
 
-import android.view.ViewTreeObserver;
-public final class gb implements ViewTreeObserver.OnPreDrawListener {
-    public final byte a;
-    public final Object b;
-
-    public gb(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final boolean onPreDraw() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gb.onPreDraw():boolean");
+    public gb(String str, long j) {
+        this.a = str;
+        this.b = j;
     }
 }

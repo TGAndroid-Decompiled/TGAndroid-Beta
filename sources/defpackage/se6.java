@@ -1,17 +1,54 @@
 package defpackage;
-public final class se6 {
-    public final byte a;
-    public final int b;
 
-    public se6(int i, long j) {
-        boolean z;
-        if (j >= 0) {
-            z = true;
-        } else {
-            z = false;
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
+public final class se6 implements Runnable {
+    public final byte a;
+    public final Surface b;
+    public final SurfaceTexture c;
+
+    public se6(Surface surface, SurfaceTexture surfaceTexture, byte b) {
+        this.a = b;
+        this.b = surface;
+        this.c = surfaceTexture;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        SurfaceTexture surfaceTexture = this.c;
+        Surface surface = this.b;
+        switch (b) {
+            case 0:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                return;
+            case 1:
+                if (surface != null) {
+                    surface.release();
+                }
+                if (surfaceTexture != null) {
+                    surfaceTexture.release();
+                    return;
+                }
+                return;
+            case 2:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                return;
+            case 3:
+                ul.e3(new se6(surface, surfaceTexture, (byte) 4));
+                return;
+            default:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                return;
         }
-        q4f.f(z);
-        this.a = i;
-        this.b = (int) j;
     }
 }

@@ -1,22 +1,16 @@
 package defpackage;
-
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.CancellationException;
 public abstract class j8f {
-    public static final Object a(Task task, ou5 ou5Var) {
-        if (task.isComplete()) {
-            Exception exception = task.getException();
-            if (exception == null) {
-                if (!task.isCanceled()) {
-                    return task.getResult();
-                }
-                throw new CancellationException("Task " + task + " was cancelled normally.");
-            }
-            throw exception;
+    public static final long a(java.lang.String r21, long r22, long r24, long r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j8f.a(java.lang.String, long, long, long):long");
+    }
+
+    public static int b(int i, int i2, String str) {
+        int i3;
+        if ((i2 & 8) != 0) {
+            i3 = Integer.MAX_VALUE;
+        } else {
+            i3 = 2097150;
         }
-        wb1 wb1Var = new wb1(1, hye.a(ou5Var));
-        wb1Var.s();
-        task.addOnCompleteListener(pq3.b, new e43(wb1Var));
-        return wb1Var.q();
+        return (int) a(str, i, 1L, i3);
     }
 }

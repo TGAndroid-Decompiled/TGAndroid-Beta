@@ -1,50 +1,62 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
+import android.graphics.Bitmap;
 import android.graphics.drawable.Drawable;
-import android.view.View;
 import org.telegram.ui.PhotoViewer;
 public final class bh8 implements Runnable {
-    public final PhotoViewer a;
-    public final View b;
-    public final ei8 c;
-    public final float d;
-    public final float e;
-    public final AnimatorSet f;
+    public final byte a;
+    public final PhotoViewer b;
+    public final Bitmap c;
 
-    public bh8(PhotoViewer photoViewer, View view, ei8 ei8Var, float f, float f2, AnimatorSet animatorSet) {
-        this.a = photoViewer;
-        this.b = view;
-        this.c = ei8Var;
-        this.d = f;
-        this.e = f2;
-        this.f = animatorSet;
+    public bh8(PhotoViewer photoViewer, Bitmap bitmap, byte b) {
+        this.a = b;
+        this.b = photoViewer;
+        this.c = bitmap;
     }
 
     @Override
     public final void run() {
-        Drawable[] drawableArr = PhotoViewer.e9;
-        View view = this.b;
-        ei8 ei8Var = this.c;
-        view.setOutlineProvider(ei8Var);
-        view.setClipToOutline(true);
-        PhotoViewer photoViewer = this.a;
-        photoViewer.x3.setOutlineProvider(ei8Var);
-        photoViewer.x3.setClipToOutline(true);
-        jj8 jj8Var = photoViewer.F2;
-        if (jj8Var != null) {
-            jj8Var.setOutlineProvider(ei8Var);
-            photoViewer.F2.setClipToOutline(true);
+        byte b = this.a;
+        Bitmap bitmap = this.c;
+        PhotoViewer photoViewer = this.b;
+        switch (b) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.e9;
+                photoViewer.f(bitmap);
+                ul.e3(new bh8(photoViewer, bitmap, (byte) 5));
+                return;
+            case 1:
+                Drawable[] drawableArr2 = PhotoViewer.e9;
+                photoViewer.f(bitmap);
+                ul.e3(new bh8(photoViewer, bitmap, (byte) 4));
+                return;
+            case 2:
+                Drawable[] drawableArr3 = PhotoViewer.e9;
+                photoViewer.f(bitmap);
+                ul.e3(new bh8(photoViewer, bitmap, (byte) 6));
+                return;
+            case 3:
+                Drawable[] drawableArr4 = PhotoViewer.e9;
+                photoViewer.f(bitmap);
+                return;
+            case 4:
+                Drawable[] drawableArr5 = PhotoViewer.e9;
+                photoViewer.B4.f0(bitmap);
+                photoViewer.s5.setUndoCutState(true);
+                photoViewer.k2(true, true);
+                return;
+            case 5:
+                Drawable[] drawableArr6 = PhotoViewer.e9;
+                photoViewer.B4.f0(bitmap);
+                photoViewer.s5.setUndoCutState(true);
+                photoViewer.k2(true, true);
+                return;
+            default:
+                Drawable[] drawableArr7 = PhotoViewer.e9;
+                photoViewer.B4.f0(bitmap);
+                photoViewer.s5.setUndoCutState(true);
+                photoViewer.k2(true, true);
+                return;
         }
-        photoViewer.x3.setTranslationY(this.d);
-        float f = this.e;
-        view.setTranslationY(f);
-        jj8 jj8Var2 = photoViewer.F2;
-        if (jj8Var2 != null) {
-            jj8Var2.setTranslationY(f);
-        }
-        photoViewer.X5 = 0.0f;
-        photoViewer.f0.invalidate();
-        this.f.start();
     }
 }

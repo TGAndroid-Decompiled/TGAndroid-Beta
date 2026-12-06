@@ -1,51 +1,62 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class s6a extends lp {
-    public final byte c;
-    public final g8a d;
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+public final class s6a implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final r8a b;
 
-    public s6a(g8a g8aVar, byte b) {
-        this.c = b;
-        this.d = g8aVar;
+    public s6a(r8a r8aVar, byte b) {
+        this.a = b;
+        this.b = r8aVar;
     }
 
     @Override
-    public final int i(int i) {
-        int i2;
-        byte b = this.c;
-        g8a g8aVar = this.d;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        r8a r8aVar = this.b;
         switch (b) {
             case 0:
-                if (g8aVar.x0.indexOfKey(i) < 0 && g8aVar.A0.indexOfKey(i) < 0 && i != g8aVar.f && i != g8aVar.E && i != g8aVar.n && i != g8aVar.h && i != g8aVar.w && i != g8aVar.a && i != g8aVar.y) {
-                    if ((i >= g8aVar.F && i < g8aVar.G) || g8aVar.R) {
-                        return 8;
-                    }
-                    return 5;
+                r8aVar.getClass();
+                r8aVar.E(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 1:
+                l7a l7aVar = r8aVar.b0;
+                float floatValue = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                r8aVar.setTranslationY((1.0f - floatValue) * ul.M(8.0f));
+                View view = r8aVar.n0;
+                if (view != null) {
+                    view.setAlpha(floatValue);
                 }
-                return g8aVar.s0.J;
+                m82 m82Var = r8aVar.o0;
+                if (m82Var != null) {
+                    m82Var.setAlpha(floatValue * floatValue);
+                }
+                l7aVar.setAlpha(floatValue);
+                l7aVar.invalidate();
+                r8aVar.invalidate();
+                return;
+            case 2:
+                r8aVar.l();
+                return;
             default:
-                q7a q7aVar = g8aVar.r0;
-                int d = q7aVar.d(i);
-                if (d == 6) {
-                    return g8aVar.s0.J;
+                View view2 = r8aVar.u0;
+                if (view2 != null) {
+                    view2.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 }
-                if (d == 5) {
-                    return 8;
+                int v = svb.v(svb.w0(svb.G8, r8aVar.a1), qo2.o(-16777216, (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f)));
+                View view3 = r8aVar.n0;
+                if (view3 != null) {
+                    view3.getBackground().setColorFilter(new PorterDuffColorFilter(v, PorterDuff.Mode.MULTIPLY));
                 }
-                g8a g8aVar2 = q7aVar.s;
-                if (g8aVar2.a0 == 14) {
-                    ArrayList arrayList = g8aVar2.D1;
-                    if (arrayList != null && i >= (i2 = q7aVar.c) && i - i2 < arrayList.size()) {
-                        return 8;
-                    }
-                } else {
-                    int i3 = q7aVar.c;
-                    if (i > i3 && (i - i3) - 1 < g8aVar2.E1.size()) {
-                        return 8;
-                    }
+                m82 m82Var2 = r8aVar.o0;
+                if (m82Var2 != null) {
+                    m82Var2.getBackground().setColorFilter(new PorterDuffColorFilter(v, PorterDuff.Mode.MULTIPLY));
+                    return;
                 }
-                return 5;
+                return;
         }
     }
 }

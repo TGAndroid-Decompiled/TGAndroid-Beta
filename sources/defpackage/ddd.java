@@ -1,43 +1,21 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class ddd extends qcd {
-    @Override
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i != 2) {
-            if (i != 3) {
-                if (i != 4) {
-                    if (i != 5) {
-                        return false;
-                    }
-                    Parcelable.Creator creator = Bundle.CREATOR;
-                    vcd.b(parcel);
-                    b((Bundle) vcd.a(parcel));
-                    return true;
+import android.util.Log;
+public final class ddd {
+    static {
+        String[] strArr = {"TestSessionManager"};
+        if (strArr.length != 0) {
+            StringBuilder sb = new StringBuilder();
+            sb.append('[');
+            for (String str : strArr) {
+                if (sb.length() > 1) {
+                    sb.append(",");
                 }
-                Parcelable.Creator creator2 = Bundle.CREATOR;
-                vcd.b(parcel);
-                d((Bundle) vcd.a(parcel));
-                return true;
+                sb.append(str);
             }
-            Parcelable.Creator creator3 = Bundle.CREATOR;
-            vcd.b(parcel);
-            c((Bundle) vcd.a(parcel));
-            return true;
+            sb.append("] ");
         }
-        Parcelable.Creator creator4 = Bundle.CREATOR;
-        vcd.b(parcel);
-        e((Bundle) vcd.a(parcel));
-        return true;
+        for (int i = 2; i <= 7 && !Log.isLoggable("fpnvsdk", i); i++) {
+        }
     }
-
-    public abstract void b(Bundle bundle);
-
-    public abstract void c(Bundle bundle);
-
-    public abstract void d(Bundle bundle);
-
-    public abstract void e(Bundle bundle);
 }

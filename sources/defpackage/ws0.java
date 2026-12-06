@@ -1,143 +1,131 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import java.util.HashSet;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class ws0 implements RequestDelegate {
-    public final byte a = 1;
-    public final int b;
-    public final long c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
-    public final Object h;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import org.json.JSONObject;
+public final class ws0 implements SensorEventListener {
+    public final byte a;
+    public long b;
+    public float[] c;
+    public final at0 d;
 
-    public ws0(int i, qd qdVar, Context context, long j, hvb hvbVar, av0 av0Var, p pVar) {
-        this.b = i;
-        this.d = qdVar;
-        this.e = context;
-        this.c = j;
-        this.f = hvbVar;
-        this.g = av0Var;
-        this.h = pVar;
-    }
-
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        int i = this.b;
-        Object obj = this.h;
-        Object obj2 = this.g;
-        Object obj3 = this.e;
-        Object obj4 = this.f;
-        Object obj5 = this.d;
+    public ws0(at0 at0Var, byte b) {
+        this.a = b;
         switch (b) {
-            case 0:
-                pl.e3(new zs0(tLObject, this.b, (qd) obj5, (Context) obj3, this.c, (hvb) obj4, (av0) obj2, (p) obj));
-                return;
             case 1:
-                pl.e3(new zs0(this.b, tL_error, (pt0) obj5, (TLRPC.TL_inputCheckPasswordSRP) obj3, (TwoStepVerificationActivity) obj4, (vz) obj2, (e) obj, this.c));
-                return;
-            case 2:
-                nd5 nd5Var = (nd5) obj5;
-                HashSet hashSet = (HashSet) obj3;
-                AtomicInteger atomicInteger = (AtomicInteger) obj4;
-                le2 le2Var = (le2) obj2;
-                String str = (String) obj;
-                boolean z = tLObject instanceof TLRPC.Updates;
-                long j = this.c;
-                if (z) {
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    kh7.s1(nd5Var.a).Z3(updates, false);
-                    pl.e3(new kg2(nd5Var, updates, j, (byte) 24));
-                } else {
-                    nd5Var.getClass();
-                    if (tL_error != null && "USER_PRIVACY_RESTRICTED".equalsIgnoreCase(tL_error.text)) {
-                        hashSet.add(Long.valueOf(j));
-                    }
-                }
-                if (atomicInteger.incrementAndGet() == i && !hashSet.isEmpty()) {
-                    pl.e3(new ia5(nd5Var, hashSet, le2Var, str, (byte) 1));
-                    return;
-                }
-                return;
-            case 3:
-                String str2 = LaunchActivity.C1;
-                pl.e3(new zs0((LaunchActivity) obj5, tLObject, this.b, (String) obj3, (String) obj4, (TLRPC.User) obj2, (String) obj, this.c));
+                this.d = at0Var;
+                this.c = new float[3];
                 return;
             default:
-                Activity activity = (Activity) obj5;
-                hvb hvbVar = (hvb) obj4;
-                byte[] bArr = (byte[]) obj3;
-                bw1 bw1Var = (bw1) obj2;
-                e97 e97Var = (e97) obj;
-                if (tLObject != null) {
-                    if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) {
-                        pl.e3(new bu6((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) tLObject, activity, hvbVar, this.c, bArr, bw1Var, e97Var, (byte) 4));
-                        return;
-                    } else if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported) {
-                        pl.f3(new th9(bw1Var, activity, hvbVar, e97Var, (byte) 0), 200L);
-                        return;
-                    } else if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultAdsHidden) {
-                        pl.f3(new vm1(bw1Var, i, e97Var), 200L);
-                        return;
-                    } else {
-                        return;
-                    }
-                } else if (tL_error != null && "AD_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                    pl.f3(new th9(bw1Var, activity, hvbVar, e97Var, (byte) 1), 200L);
-                    return;
-                } else {
-                    return;
-                }
+                this.d = at0Var;
+                return;
         }
     }
 
-    public ws0(int i, pt0 pt0Var, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, vz vzVar, e eVar, long j) {
-        this.b = i;
-        this.d = pt0Var;
-        this.e = tL_inputCheckPasswordSRP;
-        this.f = twoStepVerificationActivity;
-        this.g = vzVar;
-        this.h = eVar;
-        this.c = j;
+    public final void c() {
+        byte b = this.a;
+        at0 at0Var = this.d;
+        switch (b) {
+            case 0:
+                if (at0Var.k != null && this.c != null) {
+                    this.b = System.currentTimeMillis();
+                    try {
+                        JSONObject jSONObject = new JSONObject();
+                        jSONObject.put("x", -this.c[0]);
+                        jSONObject.put("y", -this.c[1]);
+                        jSONObject.put("z", -this.c[2]);
+                        qw0 qw0Var = at0Var.k;
+                        qw0Var.c("window.Telegram.WebView.receiveEvent('accelerometer_changed', " + jSONObject + ");");
+                        return;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                return;
+            default:
+                float[] fArr = this.c;
+                if (at0Var.k != null) {
+                    this.b = System.currentTimeMillis();
+                    try {
+                        JSONObject jSONObject2 = new JSONObject();
+                        jSONObject2.put("x", fArr[0]);
+                        jSONObject2.put("y", fArr[1]);
+                        jSONObject2.put("z", fArr[2]);
+                        qw0 qw0Var2 = at0Var.k;
+                        qw0Var2.c("window.Telegram.WebView.receiveEvent('gyroscope_changed', " + jSONObject2 + ");");
+                    } catch (Exception unused2) {
+                    }
+                    fArr[0] = 0.0f;
+                    fArr[1] = 0.0f;
+                    fArr[2] = 0.0f;
+                    return;
+                }
+                return;
+        }
     }
 
-    public ws0(nd5 nd5Var, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, le2 le2Var, String str) {
-        this.d = nd5Var;
-        this.c = j;
-        this.e = hashSet;
-        this.f = atomicInteger;
-        this.b = i;
-        this.g = le2Var;
-        this.h = str;
+    @Override
+    public final void onAccuracyChanged(Sensor sensor, int i) {
+        byte b = this.a;
     }
 
-    public ws0(Activity activity, hvb hvbVar, long j, byte[] bArr, bw1 bw1Var, e97 e97Var, int i) {
-        this.d = activity;
-        this.f = hvbVar;
-        this.c = j;
-        this.e = bArr;
-        this.g = bw1Var;
-        this.h = e97Var;
-        this.b = i;
+    @Override
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        byte b = this.a;
+        at0 at0Var = this.d;
+        switch (b) {
+            case 0:
+                k00 k00Var = at0Var.m;
+                if (k00Var != null) {
+                    ul.r(k00Var);
+                    at0Var.m = null;
+                }
+                if (!at0Var.l && at0Var.k != null) {
+                    long currentTimeMillis = System.currentTimeMillis() - this.b;
+                    this.c = sensorEvent.values;
+                    long j = at0Var.c;
+                    if (currentTimeMillis < j) {
+                        k00 k00Var2 = new k00(this, (byte) 27);
+                        at0Var.m = k00Var2;
+                        ul.f3(k00Var2, j - currentTimeMillis);
+                        return;
+                    }
+                    c();
+                    return;
+                }
+                return;
+            default:
+                k00 k00Var3 = at0Var.o;
+                if (k00Var3 != null) {
+                    ul.r(k00Var3);
+                    at0Var.o = null;
+                }
+                if (!at0Var.l && at0Var.k != null) {
+                    float[] fArr = this.c;
+                    float f = fArr[0];
+                    float[] fArr2 = sensorEvent.values;
+                    fArr[0] = f + fArr2[0];
+                    fArr[1] = fArr[1] + fArr2[1];
+                    fArr[2] = fArr[2] + fArr2[2];
+                    long currentTimeMillis2 = System.currentTimeMillis() - this.b;
+                    long j2 = at0Var.e;
+                    if (currentTimeMillis2 < j2) {
+                        k00 k00Var4 = new k00(this, (byte) 28);
+                        at0Var.o = k00Var4;
+                        ul.f3(k00Var4, j2 - currentTimeMillis2);
+                        return;
+                    }
+                    c();
+                    return;
+                }
+                return;
+        }
     }
 
-    public ws0(LaunchActivity launchActivity, int i, String str, String str2, TLRPC.User user, String str3, long j) {
-        this.d = launchActivity;
-        this.b = i;
-        this.e = str;
-        this.f = str2;
-        this.g = user;
-        this.h = str3;
-        this.c = j;
+    private final void a(Sensor sensor, int i) {
+    }
+
+    private final void b(Sensor sensor, int i) {
     }
 }

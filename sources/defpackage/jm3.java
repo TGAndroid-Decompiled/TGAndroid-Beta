@@ -1,84 +1,90 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import java.util.ArrayList;
-public class jm3 extends ahc {
-    public final int Q;
-    public final int R;
-    public final boolean S;
-    public final im3 T;
-    public final ArrayList U;
-    public final ArrayList V;
-    public final ArrayList W;
-    public boolean X;
-    public boolean Y;
-    public final SpannableStringBuilder Z;
-    public int a0;
-    public int b0;
-    public boolean c0;
-    public boolean d0;
-    public boolean e0;
-    public int f0;
-    public int g0;
-    public String h0;
-    public final em3 i0;
-    public boolean j0;
-    public final wl3 k0;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class jm3 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final boolean d;
+    public final Object e;
+    public final Object f;
 
-    public jm3(td9 td9Var, Context context, int i, int i2, boolean z, hvb hvbVar) {
-        super(td9Var, context, i, 0, true, null, hvbVar);
-        this.U = new ArrayList();
-        this.V = new ArrayList();
-        this.W = new ArrayList();
-        this.i0 = new em3(this, (byte) 0);
-        this.j0 = true;
-        this.k0 = new wl3(this, (byte) 1);
-        this.w = new ba2(this, (byte) 19);
-        this.Q = i;
-        this.R = i2;
-        this.S = z;
-        this.T = new im3(i, new em3(this, (byte) 1));
-        this.Z = pl.F2(pl.P2(ag6.M0(2131754162, null), -1, 0, new ff0(this, hvbVar, context), null), true);
-        O(false);
-        sw6.d0(i).P0(true);
+    public jm3(int i, String str, boolean z, TLRPC.WallPaper wallPaper, f82 f82Var) {
+        this.a = (byte) 8;
+        this.b = i;
+        this.f = str;
+        this.d = z;
+        this.c = wallPaper;
+        this.e = f82Var;
     }
 
-    public final void W() {
-        boolean isEmpty = TextUtils.isEmpty(this.h0);
-        td9 td9Var = this.d;
-        if (!isEmpty) {
-            if (this.e0 && !this.c0 && td9Var != null) {
-                int i = 0;
-                while (true) {
-                    if (i >= td9Var.getChildCount()) {
-                        break;
-                    } else if (td9Var.getChildAt(i) instanceof vn4) {
-                        if (this.e0 && !this.c0 && !TextUtils.isEmpty(this.h0)) {
-                            X(true);
-                        }
-                    } else {
-                        i++;
-                    }
-                }
-            }
-        } else {
-            if (!this.j0) {
-                if (td9Var != null) {
-                    for (int i2 = 0; i2 < td9Var.getChildCount(); i2++) {
-                        if (!(td9Var.getChildAt(i2) instanceof vn4)) {
-                        }
-                    }
-                }
-            }
-            this.T.a();
-            break;
-        }
-        this.j0 = false;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jm3.run():void");
     }
 
-    public final void X(boolean r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jm3.X(boolean):void");
+    public jm3(e37 e37Var, f37 f37Var, int i, d37 d37Var, boolean z) {
+        this.a = (byte) 2;
+        this.f = e37Var;
+        this.c = f37Var;
+        this.b = i;
+        this.e = d37Var;
+        this.d = z;
+    }
+
+    public jm3(qh7 qh7Var, TLRPC.Chat chat, boolean z, int i, zn1 zn1Var) {
+        this.a = (byte) 3;
+        this.f = qh7Var;
+        this.c = chat;
+        this.d = z;
+        this.b = i;
+        this.e = zn1Var;
+    }
+
+    public jm3(a48 a48Var, z78 z78Var, int i, boolean z, hu5 hu5Var) {
+        this.a = (byte) 4;
+        this.f = a48Var;
+        this.c = z78Var;
+        this.b = i;
+        this.d = z;
+        this.e = hu5Var;
+    }
+
+    public jm3(vea veaVar, TLObject tLObject, hea heaVar, boolean z, int i) {
+        this.a = (byte) 5;
+        this.f = veaVar;
+        this.e = tLObject;
+        this.c = heaVar;
+        this.d = z;
+        this.b = i;
+    }
+
+    public jm3(o4b o4bVar, int[] iArr, TLObject tLObject, int i, boolean z) {
+        this.a = (byte) 6;
+        this.f = o4bVar;
+        this.c = iArr;
+        this.e = tLObject;
+        this.b = i;
+        this.d = z;
+    }
+
+    public jm3(hhc hhcVar, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject, byte b) {
+        this.a = b;
+        this.f = hhcVar;
+        this.b = i;
+        this.c = tL_messages_searchGlobal;
+        this.d = z;
+        this.e = tLObject;
+    }
+
+    public jm3(boolean z, int i, String str, ImageReceiver imageReceiver, boolean[] zArr) {
+        this.a = (byte) 7;
+        this.d = z;
+        this.b = i;
+        this.f = str;
+        this.c = imageReceiver;
+        this.e = zArr;
     }
 }

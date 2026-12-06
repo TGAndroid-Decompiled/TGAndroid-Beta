@@ -1,37 +1,17 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-public final class lb8 extends qo2 {
-    public final byte E;
+import android.view.View;
+public final class lb8 implements View.OnClickListener {
+    public final byte a;
+    public final dd8 b;
 
-    public lb8(Drawable drawable, Drawable drawable2, int i, int i2) {
-        super(drawable, drawable2, i, i2);
-        this.E = (byte) 3;
+    public lb8(dd8 dd8Var, byte b) {
+        this.a = b;
+        this.b = dd8Var;
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.E;
-    }
-
-    public lb8(Drawable drawable, Drawable drawable2, byte b) {
-        super(drawable, drawable2);
-        this.E = b;
-    }
-
-    private final void a(ColorFilter colorFilter) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
-    }
-
-    private final void d(ColorFilter colorFilter) {
-    }
-
-    private final void e(ColorFilter colorFilter) {
+    public final void onClick(android.view.View r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lb8.onClick(android.view.View):void");
     }
 }

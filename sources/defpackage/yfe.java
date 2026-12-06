@@ -1,7 +1,17 @@
 package defpackage;
+public final class yfe implements nx7 {
+    public static final yfe a = new Object();
 
-import java.util.List;
-import java.util.RandomAccess;
-public interface yfe extends List, RandomAccess {
-    yfe zzd(int i);
+    static {
+        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -1,11 +1,17 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-public abstract class qx3 extends Drawable {
-    public boolean a = false;
-    public int b = 268435456;
+import android.webkit.JavascriptInterface;
+public final class qx3 {
+    public final rx3 a;
 
-    public abstract boolean a();
+    public qx3(rx3 rx3Var) {
+        this.a = rx3Var;
+    }
 
-    public abstract void b();
+    @JavascriptInterface
+    public void postEvent(String str, String str2) {
+        if ("loaded".equals(str)) {
+            ul.e3(new hf3(this, (byte) 28));
+        }
+    }
 }

@@ -1,6 +1,12 @@
 package defpackage;
+public interface x18 {
+    void D();
 
-import java.util.ArrayList;
-public final class x18 {
-    public ArrayList a;
+    void a();
+
+    void b();
+
+    void c(int i);
+
+    void t();
 }

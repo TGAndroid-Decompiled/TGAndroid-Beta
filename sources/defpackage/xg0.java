@@ -1,84 +1,47 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class xg0 implements q21 {
-    public final byte a;
-    public final e b;
+import java.util.Arrays;
+public final class xg0 {
+    public final String a;
+    public final char[] b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
+    public final boolean h;
 
-    public xg0(e eVar, byte b) {
-        this.a = b;
-        this.b = eVar;
+    public xg0(java.lang.String r5, char[] r6, byte[] r7, boolean r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xg0.<init>(java.lang.String, char[], byte[], boolean):void");
     }
 
-    @Override
-    public final boolean a() {
-        byte b = this.a;
-        return true;
-    }
-
-    @Override
-    public final void b(float f) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void c(u31 u31Var) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final boolean d() {
-        byte b = this.a;
-        return true;
-    }
-
-    @Override
-    public final int e(int i) {
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                if (eVar.isSupportEdgeToEdge()) {
-                    return pl.n;
-                }
-                return 0;
-            default:
-                return eVar.getBottomInset();
+    public final boolean equals(Object obj) {
+        if (obj instanceof xg0) {
+            xg0 xg0Var = (xg0) obj;
+            if (this.h == xg0Var.h && Arrays.equals(this.b, xg0Var.b)) {
+                return true;
+            }
+            return false;
         }
-    }
-
-    @Override
-    public final boolean f(int i) {
-        byte b = this.a;
         return false;
     }
 
-    @Override
-    public final void g(u31 u31Var) {
-        byte b = this.a;
+    public final int hashCode() {
+        int i;
+        int hashCode = Arrays.hashCode(this.b);
+        if (this.h) {
+            i = 1231;
+        } else {
+            i = 1237;
+        }
+        return hashCode + i;
     }
 
-    @Override
-    public final int h(int i) {
-        byte b = this.a;
-        return 0;
+    public final String toString() {
+        return this.a;
     }
 
-    private final void i(float f) {
-    }
-
-    private final void j(float f) {
-    }
-
-    private final void k(u31 u31Var) {
-    }
-
-    private final void l(u31 u31Var) {
-    }
-
-    private final void m(u31 u31Var) {
-    }
-
-    private final void n(u31 u31Var) {
+    public xg0(java.lang.String r10, char[] r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xg0.<init>(java.lang.String, char[]):void");
     }
 }

@@ -1,78 +1,179 @@
 package defpackage;
 
-import java.security.cert.CertificateParsingException;
-import java.security.cert.X509Certificate;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
-import java.util.Locale;
-import java.util.regex.Pattern;
-import javax.net.ssl.HostnameVerifier;
-import javax.net.ssl.SSLException;
-import javax.net.ssl.SSLSession;
-public final class tx7 implements HostnameVerifier {
-    public static final tx7 a = new Object();
-    public static final Pattern b = Pattern.compile("([0-9a-fA-F]*:[0-9a-fA-F:.]*)|([\\d.]+)");
+import java.nio.ByteBuffer;
+public final class tx7 {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final int f;
+    public final int g;
+    public final boolean h;
 
-    public static List a(X509Certificate x509Certificate, int i) {
-        Integer num;
-        String str;
-        ArrayList arrayList = new ArrayList();
-        try {
-            Collection<List<?>> subjectAlternativeNames = x509Certificate.getSubjectAlternativeNames();
-            if (subjectAlternativeNames == null) {
-                return Collections.EMPTY_LIST;
-            }
-            for (List<?> list : subjectAlternativeNames) {
-                if (list != null && list.size() >= 2 && (num = (Integer) list.get(0)) != null && num.intValue() == i && (str = (String) list.get(1)) != null) {
-                    arrayList.add(str);
-                }
-            }
-            return arrayList;
-        } catch (CertificateParsingException unused) {
-            return Collections.EMPTY_LIST;
+    public tx7(sx7 sx7Var) {
+        boolean z;
+        boolean z2;
+        boolean e;
+        boolean z3;
+        boolean z4;
+        byte b;
+        byte b2;
+        byte b3;
+        byte b4 = sx7Var.a;
+        ByteBuffer byteBuffer = sx7Var.b;
+        boolean z5 = true;
+        if (b4 == 1) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    public static boolean b(java.lang.String r18, java.security.cert.X509Certificate r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tx7.b(java.lang.String, java.security.cert.X509Certificate):boolean");
-    }
-
-    public static boolean c(String str, String str2) {
-        if (str != null && str.length() != 0 && !str.startsWith(".") && !str.endsWith("..") && str2 != null && str2.length() != 0 && !str2.startsWith(".") && !str2.endsWith("..")) {
-            if (!str.endsWith(".")) {
-                str = str.concat(".");
-            }
-            if (!str2.endsWith(".")) {
-                str2 = str2.concat(".");
-            }
-            String lowerCase = str2.toLowerCase(Locale.US);
-            if (!lowerCase.contains("*")) {
-                return str.equals(lowerCase);
-            }
-            if (lowerCase.startsWith("*.") && lowerCase.indexOf(42, 1) == -1 && str.length() >= lowerCase.length() && !"*.".equals(lowerCase)) {
-                String substring = lowerCase.substring(1);
-                if (str.endsWith(substring)) {
-                    int length = str.length() - substring.length();
-                    if (length <= 0 || str.lastIndexOf(46, length - 1) == -1) {
-                        return true;
+        u4f.f(z);
+        int remaining = byteBuffer.remaining();
+        byte[] bArr = new byte[remaining];
+        byteBuffer.asReadOnlyBuffer().get(bArr);
+        ef1 ef1Var = new ef1(remaining, bArr);
+        this.g = ef1Var.f(3);
+        ef1Var.m();
+        boolean e2 = ef1Var.e();
+        this.a = e2;
+        if (e2) {
+            ef1Var.f(5);
+            this.b = false;
+            this.h = false;
+        } else {
+            if (ef1Var.e()) {
+                ef1Var.n(64);
+                if (ef1Var.e()) {
+                    int i = 0;
+                    while (!ef1Var.e()) {
+                        i++;
                     }
-                    return false;
+                    if (i < 32) {
+                        ef1Var.n(i);
+                    }
                 }
-                return false;
+                boolean e3 = ef1Var.e();
+                this.b = e3;
+                if (e3) {
+                    ef1Var.n(47);
+                }
+            } else {
+                this.b = false;
             }
-            return false;
+            this.h = ef1Var.e();
+            int f = ef1Var.f(5);
+            for (int i2 = 0; i2 <= f; i2++) {
+                ef1Var.n(12);
+                if (i2 == 0) {
+                    if (ef1Var.f(5) > 7) {
+                        ef1Var.e();
+                    }
+                } else if (ef1Var.f(5) > 7) {
+                    ef1Var.m();
+                }
+                if (this.b) {
+                    ef1Var.m();
+                }
+                if (this.h && ef1Var.e()) {
+                    if (i2 == 0) {
+                        ef1Var.f(4);
+                    } else {
+                        ef1Var.n(4);
+                    }
+                }
+            }
         }
-        return false;
-    }
-
-    @Override
-    public final boolean verify(String str, SSLSession sSLSession) {
-        try {
-            return b(str, (X509Certificate) sSLSession.getPeerCertificates()[0]);
-        } catch (SSLException unused) {
-            return false;
+        int f2 = ef1Var.f(4);
+        int f3 = ef1Var.f(4);
+        ef1Var.n(f2 + 1);
+        ef1Var.n(f3 + 1);
+        if (!this.a) {
+            z2 = ef1Var.e();
+            this.c = z2;
+        } else {
+            this.c = false;
+            z2 = false;
         }
+        if (z2) {
+            ef1Var.n(4);
+            ef1Var.n(3);
+        }
+        ef1Var.n(3);
+        if (this.a) {
+            this.e = true;
+            this.d = true;
+            this.f = 0;
+        } else {
+            ef1Var.n(4);
+            boolean e4 = ef1Var.e();
+            if (e4) {
+                ef1Var.n(2);
+            }
+            if (ef1Var.e()) {
+                this.d = true;
+                e = true;
+            } else {
+                e = ef1Var.e();
+                this.d = e;
+            }
+            if (e) {
+                if (ef1Var.e()) {
+                    this.e = true;
+                } else {
+                    this.e = ef1Var.e();
+                }
+            } else {
+                this.e = true;
+            }
+            if (e4) {
+                this.f = ef1Var.f(3) + 1;
+            } else {
+                this.f = 0;
+            }
+        }
+        ef1Var.n(3);
+        boolean e5 = ef1Var.e();
+        if (this.g == 2 && e5) {
+            z3 = ef1Var.e();
+        } else {
+            z3 = false;
+        }
+        if (this.g != 1) {
+            z4 = ef1Var.e();
+        } else {
+            z4 = false;
+        }
+        if (ef1Var.e()) {
+            b2 = (byte) ef1Var.f(8);
+            b3 = (byte) ef1Var.f(8);
+            b = (byte) ef1Var.f(8);
+        } else {
+            b = 0;
+            b2 = 0;
+            b3 = 0;
+        }
+        if (z4) {
+            ef1Var.m();
+        } else if (b2 != 1 || b3 != 13 || b != 0) {
+            ef1Var.m();
+            int i3 = this.g;
+            if (i3 == 0) {
+                r1 = true;
+            } else if (i3 == 1) {
+                z5 = false;
+            } else if (z3) {
+                boolean e6 = ef1Var.e();
+                z5 = e6 ? ef1Var.e() : false;
+                r1 = e6;
+            } else {
+                z5 = false;
+                r1 = true;
+            }
+            if (r1 && z5) {
+                ef1Var.f(2);
+            }
+        }
+        ef1Var.m();
     }
 }

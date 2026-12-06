@@ -1,97 +1,436 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.ImageView;
-import org.telegram.messenger.Utilities;
-public final class b44 extends ImageView {
-    public int a;
-    public em b;
-    public boolean c;
-    public pm d;
-    public g34 e;
-    public final nr5[] f;
-    public float h;
-    public ValueAnimator n;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class b44 extends be9 {
+    public h24 F;
+    public boolean G;
+    public int H;
+    public int I;
+    public boolean L;
+    public final w44 M;
+    public final Context c;
+    public final boolean d;
+    public final d44 e;
+    public final int f;
+    public int h;
+    public TLRPC.User n;
+    public String r;
+    public boolean s;
+    public boolean w;
+    public String x;
+    public final ArrayList y = new ArrayList();
+    public final HashMap E = new HashMap();
+    public int J = -1;
+    public int K = -1;
 
-    public b44(Context context) {
-        super(context);
-        this.f = new nr5[2];
-        setScaleType(ImageView.ScaleType.CENTER);
-        int i = lvb.i6;
-        fg0 Y = lvb.Y(lvb.w0(null, i, false), pl.M(2.0f), pl.M(2.0f));
-        fwb M = jwb.M(i);
-        setBackground(Y);
-        jwb.j(this, Y, null, M, null);
-    }
-
-    public final void a(qx3 qx3Var, boolean z) {
-        setImageDrawable(qx3Var);
-        this.c = z;
-    }
-
-    public pm getSpan() {
-        return this.d;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (isPressed()) {
-            float f = this.h;
-            if (f != 1.0f) {
-                float min = (Math.min(40.0f, 1000.0f / pl.r) / 100.0f) + f;
-                this.h = min;
-                this.h = Utilities.i(min, 1.0f, 0.0f);
-                invalidate();
-            }
+    public b44(w44 w44Var, Context context, boolean z, int i) {
+        d44 d44Var;
+        this.M = w44Var;
+        this.c = context;
+        this.d = z;
+        this.f = i;
+        if (z) {
+            d44Var = null;
+        } else {
+            d44Var = new d44(w44Var, context);
         }
-        float f2 = ((1.0f - this.h) * 0.2f) + 0.8f;
-        canvas.save();
-        canvas.scale(f2, f2, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        super.onDraw(canvas);
-        canvas.restore();
+        this.e = d44Var;
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.view.View");
+    public final boolean D(ef9 ef9Var) {
+        if (ef9Var.f == 0) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i));
-    }
-
-    @Override
-    public void setPressed(boolean z) {
-        ValueAnimator valueAnimator;
-        if (isPressed() != z) {
-            super.setPressed(z);
-            invalidate();
-            if (z && (valueAnimator = this.n) != null) {
-                valueAnimator.removeAllListeners();
-                this.n.cancel();
+    public final void E(String str, String str2, boolean z, boolean z2, boolean z3, String str3, TLObject tLObject) {
+        boolean z4;
+        w44 w44Var = this.M;
+        z14 z14Var = w44Var.i0;
+        HashMap hashMap = w44Var.m0;
+        b44 b44Var = w44Var.o0;
+        if (str != null && str.equals(this.x)) {
+            this.h = 0;
+            if (z3 && (!(tLObject instanceof TLRPC.messages_BotResults) || ((TLRPC.messages_BotResults) tLObject).results.isEmpty())) {
+                F(str, str2, z, z2, false);
+                return;
             }
-            if (!z) {
-                float f = this.h;
-                if (f != 0.0f) {
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                    this.n = ofFloat;
-                    ofFloat.addUpdateListener(new gt1(this, (byte) 27));
-                    this.n.addListener(new ei2(this, (byte) 20));
-                    a10.o(5.0f, this.n);
-                    this.n.setDuration(350L);
-                    this.n.start();
+            HashMap hashMap2 = this.E;
+            boolean z5 = this.d;
+            ArrayList arrayList = this.y;
+            if (!z5 && TextUtils.isEmpty(str2)) {
+                arrayList.clear();
+                hashMap2.clear();
+                w44Var.p0.d(false);
+            }
+            if (tLObject instanceof TLRPC.messages_BotResults) {
+                int size = arrayList.size();
+                TLRPC.messages_BotResults messages_botresults = (TLRPC.messages_BotResults) tLObject;
+                if (!hashMap.containsKey(str3)) {
+                    hashMap.put(str3, messages_botresults);
+                }
+                if (!z3 && messages_botresults.cache_time != 0) {
+                    gk7.a0(w44Var.d1).x1(str3, messages_botresults);
+                }
+                this.r = messages_botresults.next_offset;
+                int i = 0;
+                for (int i2 = 0; i2 < messages_botresults.results.size(); i2++) {
+                    TLRPC.BotInlineResult botInlineResult = messages_botresults.results.get(i2);
+                    if (!hashMap2.containsKey(botInlineResult.id)) {
+                        botInlineResult.query_id = messages_botresults.query_id;
+                        arrayList.add(botInlineResult);
+                        hashMap2.put(botInlineResult.id, botInlineResult);
+                        i++;
+                    }
+                }
+                if (size != arrayList.size() && !TextUtils.isEmpty(this.r)) {
+                    z4 = false;
+                } else {
+                    z4 = true;
+                }
+                this.s = z4;
+                if (i != 0) {
+                    if (z2 && size == 0) {
+                        f();
+                    } else {
+                        I();
+                        if (z5) {
+                            int i3 = this.I;
+                            if (size != 0) {
+                                b44Var.getClass();
+                                g(i3 + size);
+                                int i4 = this.I;
+                                b44Var.getClass();
+                                p(i4 + size + 1, i);
+                            } else {
+                                b44Var.getClass();
+                                p(i3, i + 1);
+                            }
+                        } else {
+                            if (size != 0) {
+                                g(size);
+                            }
+                            b44Var.getClass();
+                            p(size, i);
+                        }
+                    }
+                } else if (arrayList.isEmpty()) {
+                    f();
+                }
+            } else {
+                f();
+            }
+            if (!z5) {
+                if (z14Var.getAdapter() != this) {
+                    z14Var.setAdapter(this);
+                }
+                if (z2 && !TextUtils.isEmpty(str) && TextUtils.isEmpty(str2)) {
+                    w44Var.j0.g1(0, 0);
+                    w44Var.D(2);
                 }
             }
         }
     }
 
-    public void setSpan(pm pmVar) {
-        this.d = pmVar;
+    public final void F(final String str, final String str2, final boolean z, final boolean z2, final boolean z3) {
+        w44 w44Var = this.M;
+        HashMap hashMap = w44Var.m0;
+        z14 z14Var = w44Var.i0;
+        b24 b24Var = w44Var.p0;
+        int i = w44Var.d1;
+        int i2 = this.h;
+        if (i2 != 0) {
+            if (i2 >= 0) {
+                ConnectionsManager.getInstance(i).cancelRequest(this.h, true);
+            }
+            this.h = 0;
+        }
+        this.x = str;
+        this.w = z2;
+        d44 d44Var = this.e;
+        if (d44Var != null) {
+            d44Var.a(z2);
+        }
+        TLObject c2 = qh7.s1(i).c2(qh7.s1(i).r3);
+        boolean z4 = c2 instanceof TLRPC.User;
+        boolean z5 = this.d;
+        if (!z4) {
+            if (z) {
+                if (!this.G) {
+                    this.G = true;
+                    TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
+                    tL_contacts_resolveUsername.username = qh7.s1(i).r3;
+                    ConnectionsManager.getInstance(i).sendRequest(tL_contacts_resolveUsername, new nf(this, (byte) 24));
+                }
+                if (!z5) {
+                    b24Var.d(true);
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        if (!z5 && TextUtils.isEmpty(str2)) {
+            b24Var.d(true);
+        }
+        this.n = (TLRPC.User) c2;
+        final String q = xg4.q("gif_search_", str, "_", str2);
+        RequestDelegate requestDelegate = new RequestDelegate() {
+            @Override
+            public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+                final b44 b44Var = b44.this;
+                final String str3 = str;
+                final String str4 = str2;
+                final boolean z6 = z;
+                final boolean z7 = z2;
+                final boolean z8 = z3;
+                final String str5 = q;
+                ul.e3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        b44.this.E(str3, str4, z6, z7, z8, str5, tLObject);
+                    }
+                });
+            }
+        };
+        if (!z3 && !z5 && z2 && TextUtils.isEmpty(str2)) {
+            this.y.clear();
+            this.E.clear();
+            if (z14Var.getAdapter() != this) {
+                z14Var.setAdapter(this);
+            }
+            f();
+            w44Var.j0.g1(0, 0);
+            w44Var.D(2);
+        }
+        if (z3 && hashMap.containsKey(q)) {
+            E(str, str2, z, z2, true, q, (TLObject) hashMap.get(q));
+        } else if (w44Var.l0.a.contains(q)) {
+        } else {
+            if (z3) {
+                this.h = -1;
+                gk7.a0(i).N(q, requestDelegate);
+                return;
+            }
+            TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
+            if (str == null) {
+                str = "";
+            }
+            tL_messages_getInlineBotResults.query = str;
+            tL_messages_getInlineBotResults.bot = qh7.s1(i).q1(this.n);
+            tL_messages_getInlineBotResults.offset = str2;
+            tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
+            this.h = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getInlineBotResults, requestDelegate);
+        }
+    }
+
+    public final void G(String str, boolean z) {
+        long j;
+        w44 w44Var = this.M;
+        z14 z14Var = w44Var.i0;
+        int i = w44Var.d1;
+        if (!this.d) {
+            int i2 = this.h;
+            if (i2 != 0) {
+                if (i2 >= 0) {
+                    ConnectionsManager.getInstance(i).cancelRequest(this.h, true);
+                }
+                this.h = 0;
+            }
+            this.w = false;
+            d44 d44Var = this.e;
+            if (d44Var != null) {
+                d44Var.a(false);
+            }
+            h24 h24Var = this.F;
+            if (h24Var != null) {
+                ul.r(h24Var);
+            }
+            if (TextUtils.isEmpty(str)) {
+                this.x = null;
+                if (this.L) {
+                    F("", "", true, true, true);
+                    return;
+                }
+                int currentPosition = w44Var.q0.getCurrentPosition();
+                if (currentPosition != w44Var.s0 && currentPosition != w44Var.t0) {
+                    H((String) qh7.s1(i).A3.get(currentPosition - w44Var.u0));
+                    return;
+                }
+                ie9 adapter = z14Var.getAdapter();
+                b44 b44Var = w44Var.o0;
+                if (adapter != b44Var) {
+                    z14Var.setAdapter(b44Var);
+                    return;
+                }
+                return;
+            }
+            String lowerCase = str.toLowerCase();
+            this.x = lowerCase;
+            if (!TextUtils.isEmpty(lowerCase)) {
+                h24 h24Var2 = new h24(this, str, (byte) 6);
+                this.F = h24Var2;
+                if (z) {
+                    j = 300;
+                } else {
+                    j = 0;
+                }
+                ul.f3(h24Var2, j);
+            }
+        }
+    }
+
+    public final void H(String str) {
+        if (this.w && TextUtils.equals(this.x, str)) {
+            this.M.j0.g1(0, 0);
+        } else {
+            F(str, "", true, true, true);
+        }
+    }
+
+    public final void I() {
+        this.J = -1;
+        this.K = -1;
+        this.H = 0;
+        boolean z = this.d;
+        if (z) {
+            this.H = this.I;
+        }
+        ArrayList arrayList = this.y;
+        if (!arrayList.isEmpty()) {
+            if (z && this.I > 0) {
+                int i = this.H;
+                this.H = i + 1;
+                this.J = i;
+            }
+            int i2 = this.H;
+            this.K = i2;
+            this.H = arrayList.size() + i2;
+        } else if (!z) {
+            this.H++;
+        }
+    }
+
+    @Override
+    public final int b() {
+        return this.H;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (this.d) {
+            if (i == this.J) {
+                return 2;
+            }
+            return 0;
+        } else if (this.y.isEmpty()) {
+            return 3;
+        } else {
+            return 0;
+        }
+    }
+
+    @Override
+    public final void f() {
+        int i;
+        w44 w44Var = this.M;
+        z14 z14Var = w44Var.i0;
+        if (this.d && (i = this.f) != 0) {
+            if (i == Integer.MAX_VALUE) {
+                this.I = w44Var.j1.size();
+            } else {
+                c44 c44Var = w44Var.j0;
+                if (z14Var.getMeasuredWidth() != 0) {
+                    int measuredWidth = z14Var.getMeasuredWidth();
+                    int i2 = c44Var.J;
+                    int M = ul.M(100.0f);
+                    this.I = 0;
+                    int size = w44Var.j1.size();
+                    int i3 = i2;
+                    int i4 = 0;
+                    int i5 = 0;
+                    for (int i6 = 0; i6 < size; i6++) {
+                        TLRPC.Document document = (TLRPC.Document) w44Var.j1.get(i6);
+                        fua A1 = v94.A1(c44Var.D1(document, document.attributes));
+                        int min = Math.min(i2, (int) Math.floor((((A1.a / A1.b) * M) / measuredWidth) * i2));
+                        if (i3 < min) {
+                            this.I += i4;
+                            i5++;
+                            if (i5 == i) {
+                                break;
+                            }
+                            i3 = i2;
+                            i4 = 0;
+                        }
+                        i4++;
+                        i3 -= min;
+                    }
+                    if (i5 < i) {
+                        this.I += i4;
+                    }
+                }
+            }
+        }
+        I();
+        super.f();
+    }
+
+    @Override
+    public final void t(ef9 ef9Var, int i) {
+        if (ef9Var.f != 0) {
+            return;
+        }
+        xy2 xy2Var = (xy2) ef9Var.a;
+        int i2 = this.K;
+        if (i2 >= 0 && i >= i2) {
+            xy2Var.e((TLRPC.BotInlineResult) this.y.get(i - i2), this.n, true, false, false, true);
+            return;
+        }
+        TLRPC.Document document = (TLRPC.Document) this.M.j1.get(i);
+        xy2Var.getClass();
+        xy2Var.d(0, "gif" + document, document);
+    }
+
+    @Override
+    public final ef9 x(ViewGroup viewGroup, int i) {
+        View view;
+        if (i != 0) {
+            w44 w44Var = this.M;
+            if (i != 1) {
+                if (i != 2) {
+                    qe9 qe9Var = new qe9(-1, -2);
+                    view = this.e;
+                    view.setLayoutParams(qe9Var);
+                } else {
+                    kbb kbbVar = new kbb(this.c, false, false, w44Var.a2, w44Var.j2);
+                    kbbVar.a(0, fg6.M0(2131750792, null));
+                    qe9 qe9Var2 = new qe9(-1, -2);
+                    ((ViewGroup.MarginLayoutParams) qe9Var2).topMargin = ul.M(2.5f);
+                    ((ViewGroup.MarginLayoutParams) qe9Var2).bottomMargin = ul.M(5.5f);
+                    kbbVar.setLayoutParams(qe9Var2);
+                    view = kbbVar;
+                }
+            } else {
+                view = new View(w44Var.getContext());
+                view.setLayoutParams(new qe9(-1, w44Var.c1));
+            }
+        } else {
+            xy2 xy2Var = new xy2(this.c);
+            xy2Var.setIsKeyboard(true);
+            xy2Var.setCanPreviewGif(true);
+            view = xy2Var;
+        }
+        return new ef9(view);
     }
 }

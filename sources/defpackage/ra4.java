@@ -1,71 +1,63 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class ra4 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final float b;
-    public final float c;
-    public final Object d;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+public final class ra4 implements TextView.OnEditorActionListener {
+    public final qa4 a;
+    public final int b;
+    public final k97 c;
+    public final boolean d;
+    public final wd[] e;
+    public final View f;
+    public final ua4 g;
 
-    public ra4(Object obj, float f, float f2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = f;
-        this.c = f2;
-    }
-
-    public final void a() {
-        ta4 ta4Var = (ta4) this.d;
-        if (ta4Var.h) {
-            ta4Var.d(this.b + this.c, 1.0f);
-            if (ta4Var.h) {
-                ta4Var.h = false;
-            }
-            ta4Var.b.J(ta4Var.f, ta4Var.a);
-        }
+    public ra4(ua4 ua4Var, qa4 qa4Var, int i, k97 k97Var, boolean z, wd[] wdVarArr, View view) {
+        this.g = ua4Var;
+        this.a = qa4Var;
+        this.b = i;
+        this.c = k97Var;
+        this.d = z;
+        this.e = wdVarArr;
+        this.f = view;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 0:
-                a();
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        String charSequence;
+        if (i != 6) {
+            return false;
         }
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        switch (this.a) {
-            case 0:
-                a();
-                return;
-            default:
-                mrc mrcVar = (mrc) this.d;
-                mrcVar.P = false;
-                mrcVar.N = true;
-                mrcVar.a0 = this.b;
-                mrcVar.b0 = this.c;
-                mrcVar.requestLayout();
-                return;
+        qa4 qa4Var = this.a;
+        if (qa4Var.getText().toString().length() > this.b) {
+            ul.B3(qa4Var);
+            return true;
         }
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        CharSequence[] charSequenceArr = {qa4Var.getText()};
+        ua4 ua4Var = this.g;
+        tL_textWithEntities.entities = yw6.d0(ua4Var.a).Y(charSequenceArr, true, true);
+        CharSequence charSequence2 = charSequenceArr[0];
+        if (charSequence2 == null) {
+            charSequence = "";
+        } else {
+            charSequence = charSequence2.toString();
         }
-    }
-
-    private final void b(Animator animator) {
+        tL_textWithEntities.text = charSequence;
+        ua4Var.a(this.c, tL_textWithEntities, this.d);
+        wd[] wdVarArr = this.e;
+        wd wdVar = wdVarArr[0];
+        if (wdVar != null) {
+            wdVar.dismiss();
+        }
+        if (wdVarArr[0] == ua4.i) {
+            ua4.i = null;
+        }
+        View view = this.f;
+        if (view != null) {
+            view.requestFocus();
+        }
+        return true;
     }
 }

@@ -1,3 +1,8 @@
 package defpackage;
-public final class c16 extends e16 {
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+@Retention(RetentionPolicy.RUNTIME)
+public @interface c16 {
+    String discriminator();
 }

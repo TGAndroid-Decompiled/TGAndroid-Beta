@@ -1,8 +1,6 @@
 package defpackage;
-public final class xy4 extends i43 {
-    public final String e;
-
-    public xy4(java.lang.String r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xy4.<init>(java.lang.String):void");
+public final class xy4 extends wy4 {
+    public xy4(CharSequence charSequence) {
+        super(charSequence, "android.credentials.GetCredentialException.TYPE_INTERRUPTED");
     }
 }

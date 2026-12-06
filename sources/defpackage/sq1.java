@@ -1,24 +1,25 @@
 package defpackage;
-public final class sq1 implements tp8 {
-    public boolean a = true;
-    public final za9 b;
 
-    public sq1(za9 za9Var) {
-        this.b = za9Var;
+import org.telegram.tgnet.TLRPC;
+public final class sq1 extends qj8 {
+    public final gw1 a;
+
+    public sq1(gw1 gw1Var) {
+        this.a = gw1Var;
     }
 
     @Override
-    public final void a(float f, float f2) {
-        int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-        za9 za9Var = this.b;
-        if (i == 0 && !this.a) {
-            za9Var.p(false);
-            this.a = true;
-        } else if (f == 1.0f && this.a) {
-            za9Var.setAlpha(1.0f - f2);
-            if (f2 == 1.0f) {
-                this.a = false;
+    public final void L(int i, lmc lmcVar, boolean z, int i2, int i3, boolean z2) {
+        if (i >= 0) {
+            gw1 gw1Var = this.a;
+            if (i < gw1Var.hb.size()) {
+                gw1Var.zb((TLRPC.BotInlineResult) gw1Var.hb.get(i), z, i2, 0L);
             }
         }
+    }
+
+    @Override
+    public final defpackage.xj8 M(defpackage.k97 r4, org.telegram.tgnet.TLRPC.FileLocation r5, int r6, boolean r7, boolean r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sq1.M(k97, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):xj8");
     }
 }

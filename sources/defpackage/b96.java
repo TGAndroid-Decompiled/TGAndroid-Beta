@@ -1,377 +1,128 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.res.TypedArray;
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.util.AttributeSet;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.LinearLayout;
-public abstract class b96 extends ViewGroup {
-    public int E;
-    public int F;
-    public boolean a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public float h;
-    public boolean n;
-    public int[] r;
-    public int[] s;
-    public Drawable w;
-    public int x;
-    public int y;
+import android.view.animation.DecelerateInterpolator;
+public final class b96 extends View {
+    public static DecelerateInterpolator w;
+    public static Paint x;
+    public long a;
+    public float b;
+    public float c;
+    public long d;
+    public float e;
+    public float f;
+    public int h;
+    public int n;
+    public final RectF r;
+    public mf1 s;
 
-    public b96(Context context, AttributeSet attributeSet, int i) {
-        super(context, attributeSet, i);
-        this.a = true;
-        this.b = -1;
-        this.c = 0;
-        this.e = 8388659;
-        int[] iArr = p89.n;
-        du9 u = du9.u(context, attributeSet, iArr, i);
-        zoc.k(this, context, iArr, attributeSet, (TypedArray) u.c, i);
-        TypedArray typedArray = (TypedArray) u.c;
-        int i2 = typedArray.getInt(1, -1);
-        if (i2 >= 0) {
-            setOrientation(i2);
+    public b96(Context context) {
+        super(context);
+        this.f = 1.0f;
+        this.r = new RectF();
+        if (w == null) {
+            w = new DecelerateInterpolator();
+            Paint paint = new Paint(1);
+            x = paint;
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            x.setStrokeWidth(ul.M(2.0f));
         }
-        int i3 = typedArray.getInt(0, -1);
-        if (i3 >= 0) {
-            setGravity(i3);
-        }
-        boolean z = typedArray.getBoolean(2, true);
+    }
+
+    public final void a(boolean z, float f) {
         if (!z) {
-            setBaselineAligned(z);
+            this.e = f;
+            this.c = f;
+        } else {
+            this.c = this.e;
         }
-        this.h = typedArray.getFloat(4, -1.0f);
-        this.b = typedArray.getInt(3, -1);
-        this.n = typedArray.getBoolean(7, false);
-        setDividerDrawable(u.l(5));
-        this.E = typedArray.getInt(8, 0);
-        this.F = typedArray.getDimensionPixelSize(6, 0);
-        u.x();
-    }
-
-    public final void c(Canvas canvas, int i) {
-        this.w.setBounds(getPaddingLeft() + this.F, i, (getWidth() - getPaddingRight()) - this.F, this.y + i);
-        this.w.draw(canvas);
-    }
-
-    @Override
-    public boolean checkLayoutParams(ViewGroup.LayoutParams layoutParams) {
-        return layoutParams instanceof a96;
-    }
-
-    public final void d(Canvas canvas, int i) {
-        this.w.setBounds(i, getPaddingTop() + this.F, this.x + i, (getHeight() - getPaddingBottom()) - this.F);
-        this.w.draw(canvas);
-    }
-
-    @Override
-    public a96 generateDefaultLayoutParams() {
-        int i = this.d;
-        if (i == 0) {
-            return new LinearLayout.LayoutParams(-2, -2);
+        if (f != 1.0f) {
+            this.f = 1.0f;
         }
-        if (i == 1) {
-            return new LinearLayout.LayoutParams(-1, -2);
-        }
-        return null;
+        this.b = f;
+        this.d = 0L;
+        this.a = System.currentTimeMillis();
+        invalidate();
     }
 
-    @Override
-    public a96 generateLayoutParams(AttributeSet attributeSet) {
-        return new LinearLayout.LayoutParams(getContext(), attributeSet);
-    }
-
-    @Override
-    public a96 generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
-        return new LinearLayout.LayoutParams(layoutParams);
-    }
-
-    @Override
-    public int getBaseline() {
-        int i;
-        if (this.b < 0) {
-            return super.getBaseline();
-        }
-        int childCount = getChildCount();
-        int i2 = this.b;
-        if (childCount > i2) {
-            View childAt = getChildAt(i2);
-            int baseline = childAt.getBaseline();
-            if (baseline == -1) {
-                if (this.b == 0) {
-                    return -1;
-                }
-                ol4.i("mBaselineAlignedChildIndex of LinearLayout points to a View that doesn't know how to get its baseline.");
-                return 0;
-            }
-            int i3 = this.c;
-            if (this.d == 1 && (i = this.e & 112) != 48) {
-                if (i != 16) {
-                    if (i == 80) {
-                        i3 = ((getBottom() - getTop()) - getPaddingBottom()) - this.f;
-                    }
-                } else {
-                    i3 = xq8.g(((getBottom() - getTop()) - getPaddingTop()) - getPaddingBottom(), this.f, 2, i3);
-                }
-            }
-            return i3 + ((LinearLayout.LayoutParams) ((a96) childAt.getLayoutParams())).topMargin + baseline;
-        }
-        ol4.i("mBaselineAlignedChildIndex of LinearLayout set to an index that is out of bounds.");
-        return 0;
-    }
-
-    public int getBaselineAlignedChildIndex() {
+    public float getCurrentProgress() {
         return this.b;
-    }
-
-    public Drawable getDividerDrawable() {
-        return this.w;
-    }
-
-    public int getDividerPadding() {
-        return this.F;
-    }
-
-    public int getDividerWidth() {
-        return this.x;
-    }
-
-    public int getGravity() {
-        return this.e;
-    }
-
-    public int getOrientation() {
-        return this.d;
-    }
-
-    public int getShowDividers() {
-        return this.E;
-    }
-
-    public int getVirtualChildCount() {
-        return getChildCount();
-    }
-
-    public float getWeightSum() {
-        return this.h;
-    }
-
-    public final boolean h(int i) {
-        if (i == 0) {
-            if ((this.E & 1) == 0) {
-                return false;
-            }
-            return true;
-        }
-        int childCount = getChildCount();
-        int i2 = this.E;
-        if (i == childCount) {
-            if ((i2 & 4) == 0) {
-                return false;
-            }
-            return true;
-        }
-        if ((i2 & 2) != 0) {
-            for (int i3 = i - 1; i3 >= 0; i3--) {
-                if (getChildAt(i3).getVisibility() != 8) {
-                    return true;
-                }
-            }
-        }
-        return false;
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        int right;
-        int left;
-        int i;
-        int left2;
-        int bottom;
-        if (this.w != null) {
-            int i2 = 0;
-            if (this.d == 1) {
-                int virtualChildCount = getVirtualChildCount();
-                while (i2 < virtualChildCount) {
-                    View childAt = getChildAt(i2);
-                    if (childAt != null && childAt.getVisibility() != 8 && h(i2)) {
-                        c(canvas, (childAt.getTop() - ((LinearLayout.LayoutParams) ((a96) childAt.getLayoutParams())).topMargin) - this.y);
-                    }
-                    i2++;
-                }
-                if (h(virtualChildCount)) {
-                    View childAt2 = getChildAt(virtualChildCount - 1);
-                    if (childAt2 == null) {
-                        bottom = (getHeight() - getPaddingBottom()) - this.y;
-                    } else {
-                        bottom = childAt2.getBottom() + ((LinearLayout.LayoutParams) ((a96) childAt2.getLayoutParams())).bottomMargin;
-                    }
-                    c(canvas, bottom);
-                    return;
-                }
-                return;
+        int i = this.h;
+        RectF rectF = this.r;
+        if (i != 0 && this.e != 1.0f) {
+            x.setColor(i);
+            x.setAlpha((int) (this.f * 255.0f));
+            getWidth();
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas.drawRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, x);
+        }
+        x.setColor(this.n);
+        x.setAlpha((int) (this.f * 255.0f));
+        rectF.set(0.0f, 0.0f, getWidth() * this.e, getHeight());
+        canvas.drawRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, x);
+        if (this.f > 0.0f) {
+            mf1 mf1Var = this.s;
+            if (mf1Var == null) {
+                mf1Var = new mf1(160, 0);
+                this.s = mf1Var;
+                mf1Var.k = false;
+                mf1Var.n = 0.8f;
+                mf1Var.m = 1.2f;
             }
-            int virtualChildCount2 = getVirtualChildCount();
-            boolean a = wqc.a(this);
-            while (i2 < virtualChildCount2) {
-                View childAt3 = getChildAt(i2);
-                if (childAt3 != null && childAt3.getVisibility() != 8 && h(i2)) {
-                    a96 a96Var = (a96) childAt3.getLayoutParams();
-                    if (a) {
-                        left2 = childAt3.getRight() + ((LinearLayout.LayoutParams) a96Var).rightMargin;
+            mf1Var.f = getMeasuredWidth();
+            this.s.a(getHeight() / 2.0f, canvas, rectF, null);
+            invalidate();
+        }
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.a;
+        this.a = currentTimeMillis;
+        float f = this.e;
+        if (f != 1.0f) {
+            float f2 = this.b;
+            if (f != f2) {
+                float f3 = this.c;
+                float f4 = f2 - f3;
+                if (f4 > 0.0f) {
+                    long j2 = this.d + j;
+                    this.d = j2;
+                    if (j2 >= 300) {
+                        this.e = f2;
+                        this.c = f2;
+                        this.d = 0L;
                     } else {
-                        left2 = (childAt3.getLeft() - ((LinearLayout.LayoutParams) a96Var).leftMargin) - this.x;
-                    }
-                    d(canvas, left2);
-                }
-                i2++;
-            }
-            if (h(virtualChildCount2)) {
-                View childAt4 = getChildAt(virtualChildCount2 - 1);
-                if (childAt4 == null) {
-                    if (a) {
-                        right = getPaddingLeft();
-                    } else {
-                        left = getWidth() - getPaddingRight();
-                        i = this.x;
-                        right = left - i;
-                    }
-                } else {
-                    a96 a96Var2 = (a96) childAt4.getLayoutParams();
-                    if (a) {
-                        left = childAt4.getLeft() - ((LinearLayout.LayoutParams) a96Var2).leftMargin;
-                        i = this.x;
-                        right = left - i;
-                    } else {
-                        right = childAt4.getRight() + ((LinearLayout.LayoutParams) a96Var2).rightMargin;
+                        this.e = (w.getInterpolation(((float) j2) / 300.0f) * f4) + f3;
                     }
                 }
-                d(canvas, right);
+                invalidate();
+            }
+        }
+        int i2 = (this.e > 1.0f ? 1 : (this.e == 1.0f ? 0 : -1));
+        if (i2 >= 0 && i2 == 0) {
+            float f5 = this.f;
+            if (f5 != 0.0f) {
+                float f6 = f5 - (((float) j) / 200.0f);
+                this.f = f6;
+                if (f6 <= 0.0f) {
+                    this.f = 0.0f;
+                }
+                invalidate();
             }
         }
     }
 
-    @Override
-    public final void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
-        super.onInitializeAccessibilityEvent(accessibilityEvent);
-        accessibilityEvent.setClassName("androidx.appcompat.widget.LinearLayoutCompat");
+    public void setBackColor(int i) {
+        this.h = i;
     }
 
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("androidx.appcompat.widget.LinearLayoutCompat");
-    }
-
-    @Override
-    public void onLayout(boolean r23, int r24, int r25, int r26, int r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b96.onLayout(boolean, int, int, int, int):void");
-    }
-
-    @Override
-    public void onMeasure(int r39, int r40) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b96.onMeasure(int, int):void");
-    }
-
-    public void setBaselineAligned(boolean z) {
-        this.a = z;
-    }
-
-    public void setBaselineAlignedChildIndex(int i) {
-        if (i >= 0 && i < getChildCount()) {
-            this.b = i;
-            return;
-        }
-        int childCount = getChildCount();
-        throw new IllegalArgumentException("base aligned child index out of range (0, " + childCount + ")");
-    }
-
-    public void setDividerDrawable(Drawable drawable) {
-        if (drawable == this.w) {
-            return;
-        }
-        this.w = drawable;
-        boolean z = false;
-        if (drawable != null) {
-            this.x = drawable.getIntrinsicWidth();
-            this.y = drawable.getIntrinsicHeight();
-        } else {
-            this.x = 0;
-            this.y = 0;
-            z = true;
-        }
-        setWillNotDraw(z);
-        requestLayout();
-    }
-
-    public void setDividerPadding(int i) {
-        this.F = i;
-    }
-
-    public void setGravity(int i) {
-        if (this.e != i) {
-            if ((8388615 & i) == 0) {
-                i |= 8388611;
-            }
-            if ((i & 112) == 0) {
-                i |= 48;
-            }
-            this.e = i;
-            requestLayout();
-        }
-    }
-
-    public void setHorizontalGravity(int i) {
-        int i2 = i & 8388615;
-        int i3 = this.e;
-        if ((8388615 & i3) != i2) {
-            this.e = (i3 & (-8388616)) | i2;
-            requestLayout();
-        }
-    }
-
-    public void setMeasureWithLargestChildEnabled(boolean z) {
-        this.n = z;
-    }
-
-    public void setOrientation(int i) {
-        if (this.d != i) {
-            this.d = i;
-            requestLayout();
-        }
-    }
-
-    public void setShowDividers(int i) {
-        if (i != this.E) {
-            requestLayout();
-        }
-        this.E = i;
-    }
-
-    public void setVerticalGravity(int i) {
-        int i2 = i & 112;
-        int i3 = this.e;
-        if ((i3 & 112) != i2) {
-            this.e = (i3 & (-113)) | i2;
-            requestLayout();
-        }
-    }
-
-    public void setWeightSum(float f) {
-        this.h = Math.max(0.0f, f);
-    }
-
-    @Override
-    public final boolean shouldDelayChildPressedState() {
-        return false;
+    public void setProgressColor(int i) {
+        this.n = i;
     }
 }

@@ -1,19 +1,23 @@
 package defpackage;
-public final class o70 implements gx7 {
+public final class o70 implements nx7 {
     public static final o70 a = new Object();
-    public static final ud4 b = ud4.c("platform");
-    public static final ud4 c = ud4.c("version");
-    public static final ud4 d = ud4.c("buildVersion");
-    public static final ud4 e = ud4.c("jailbroken");
+    public static final yd4 b = yd4.c("timestamp");
+    public static final yd4 c = yd4.c("type");
+    public static final yd4 d = yd4.c("app");
+    public static final yd4 e = yd4.c("device");
+    public static final yd4 f = yd4.c("log");
+    public static final yd4 g = yd4.c("rollouts");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        v13 v13Var = (v13) obj;
-        hx7 hx7Var = (hx7) obj2;
-        hx7Var.e(b, ((ka0) v13Var).a);
-        ka0 ka0Var = (ka0) v13Var;
-        hx7Var.a(c, ka0Var.b);
-        hx7Var.a(d, ka0Var.c);
-        hx7Var.d(e, ka0Var.d);
+        z13 z13Var = (z13) obj;
+        ox7 ox7Var = (ox7) obj2;
+        ox7Var.g(b, ((w90) z13Var).a);
+        w90 w90Var = (w90) z13Var;
+        ox7Var.a(c, w90Var.b);
+        ox7Var.a(d, w90Var.c);
+        ox7Var.a(e, w90Var.d);
+        ox7Var.a(f, w90Var.e);
+        ox7Var.a(g, w90Var.f);
     }
 }

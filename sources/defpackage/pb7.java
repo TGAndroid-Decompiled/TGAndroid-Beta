@@ -1,205 +1,45 @@
 package defpackage;
 
-import android.view.ViewPropertyAnimator;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class pb7 extends ly0 {
-    public final gf0 h1;
-    public final boolean i1;
-    public final boolean j1;
-    public final q08 k1;
-    public final EditTextBoldCursor l1;
-    public final wt0 m1;
-    public final b61 n1;
-    public final vn o1;
-    public final wj p1;
-    public final wj q1;
-    public wj r1;
-    public long s1;
-    public int t1;
-    public boolean u1;
-    public final no2[] v1;
-    public boolean w1;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+public final class pb7 extends y92 {
+    public final tb7 B0;
 
-    public pb7(android.content.Context r38, int r39, long r40, defpackage.qb7 r42, defpackage.bw1 r43, defpackage.hvb r44, int r45, defpackage.fkc r46) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pb7.<init>(android.content.Context, int, long, qb7, bw1, hvb, int, fkc):void");
+    public pb7(tb7 tb7Var, Context context) {
+        super(context, null, false, null);
+        this.B0 = tb7Var;
     }
 
-    public static String A0(long j) {
-        if (j <= 0) {
-            return ag6.M0(2131746766, null);
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        tb7 tb7Var = this.B0;
+        tb7Var.X.i0(tb7Var.c0.getAvatarImageView().getX(), tb7Var.c0.getAvatarImageView().getY(), tb7Var.c0.getAvatarImageView().getWidth(), tb7Var.c0.getAvatarImageView().getHeight());
+        if (tb7Var.Z) {
+            canvas.save();
+            canvas.scale(0.9f, 0.9f, tb7Var.X.r(), tb7Var.X.s());
+            tb7Var.X.h(canvas, null);
+            canvas.restore();
         }
-        String x = ag6.x(j, true);
-        if (!x.isEmpty()) {
-            return Character.toUpperCase(x.charAt(0)) + x.substring(1);
-        }
-        return x;
-    }
-
-    public final void B0(wj wjVar, boolean z, boolean z2, boolean z3) {
-        int i;
-        boolean z4;
-        boolean z5;
-        float f;
-        wj wjVar2 = this.r1;
-        int i2 = this.t1;
-        this.t1 = 0;
-        if (wjVar != null) {
-            this.r1 = wjVar;
-            i = 0;
-        } else {
-            wjVar = wj.j(0L, xj.a);
-            this.r1 = wjVar;
-            i = this.t1 | 1;
-            this.t1 = i;
-        }
-        if (this.q1.b < wjVar.b) {
-            this.t1 = i | 4;
-        }
-        if (!wjVar.l() && this.p1.b > this.r1.b) {
-            this.t1 |= 2;
-        }
-        if (!z2 && wjVar2.b == this.r1.b) {
-            z4 = false;
-        } else {
-            z4 = true;
-        }
-        if (!z2 && i2 == this.t1) {
-            z5 = false;
-        } else {
-            z5 = true;
-        }
-        if (z5) {
-            q08 q08Var = this.k1;
-            if (this.t1 == 0) {
-                f = 0.0f;
-            } else {
-                f = 1.0f;
-            }
-            q08Var.a(f);
-            q08 q08Var2 = this.k1;
-            int i3 = this.t1;
-            if ((i3 & 4) != 0) {
-                q08Var2.setText(ag6.a0(null, null, 2131744012, this.q1.g()));
-            } else if ((i3 & 2) != 0) {
-                q08Var2.setText(ag6.a0(null, null, 2131744011, this.p1.g()));
-            } else {
-                q08Var2.setText(ag6.M0(2131746751, null));
-            }
-        }
-        if (z4 || z5) {
-            b61 b61Var = this.n1;
-            if (!this.j1) {
-                if (!this.r1.l()) {
-                    b61Var.i(t6b.Z0(false, ag6.a0(null, null, 2131746755, ag6.E(this.r1.a(), ',')), this.v1), z3, true);
-                } else {
-                    b61Var.i(ag6.M0(2131746756, null), z3, true);
-                }
-            } else {
-                b61Var.i(ag6.M0(2131746757, null), z3, true);
-            }
-            z0(z3);
-        }
-        if (z4) {
-            StringBuilder sb = new StringBuilder(10);
-            sb.append('~');
-            bj0.h();
-            sb.append(bj0.f("USD", 2, (long) (this.r1.c() * kh7.s1(this.a).n4.D3.i * 1.0E-5d * 100.0d), false));
-            this.o1.c(sb, z3, true);
-        }
-        if (z && z4) {
-            String b = this.r1.b();
-            this.l1.setText(b);
-            this.l1.setSelection(b.length());
+        if (tb7Var.Y) {
+            int r = (int) (tb7Var.X.r() - (svb.T0.getIntrinsicWidth() / 2));
+            int s = (int) (tb7Var.X.s() - (svb.T0.getIntrinsicHeight() / 2));
+            Drawable drawable = svb.T0;
+            drawable.setBounds(r, s, drawable.getIntrinsicWidth() + r, svb.T0.getIntrinsicHeight() + s);
+            svb.T0.draw(canvas);
         }
     }
 
     @Override
-    public final boolean R(float f, float f2) {
-        gf0 gf0Var;
-        if (this.u1 && (gf0Var = this.h1) != null && f >= gf0Var.getX() && f <= gf0Var.getX() + gf0Var.getWidth() && f2 >= gf0Var.getY() && f2 <= gf0Var.getY() + gf0Var.getHeight()) {
-            return false;
-        }
-        return super.R(f, f2);
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.B0.X.I();
     }
 
     @Override
-    public final void a0(float f) {
-        super.a0(f);
-        y0();
-    }
-
-    @Override
-    public final void i0() {
-        this.w1 = true;
-        y0();
-    }
-
-    @Override
-    public final void show() {
-        super.show();
-        pl.f3(new ob7(this, (byte) 0), 50L);
-    }
-
-    public final void y0() {
-        boolean z;
-        float f;
-        boolean z2 = this.w1;
-        gf0 gf0Var = this.h1;
-        if (z2 && !this.I && gf0Var != null && this.b.getY() > pl.M(32.0f)) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (this.u1 != z) {
-            this.u1 = z;
-            if (gf0Var != null) {
-                gf0Var.setEnabled(z);
-                gf0Var.setClickable(z);
-                ViewPropertyAnimator animate = gf0Var.animate();
-                float f2 = 0.6f;
-                float f3 = 1.0f;
-                if (z) {
-                    f = 1.0f;
-                } else {
-                    f = 0.6f;
-                }
-                ViewPropertyAnimator scaleX = animate.scaleX(f);
-                if (z) {
-                    f2 = 1.0f;
-                }
-                ViewPropertyAnimator scaleY = scaleX.scaleY(f2);
-                if (!z) {
-                    f3 = 0.0f;
-                }
-                xq8.s(scaleY, f3, 180L);
-            }
-        }
-    }
-
-    public final void z0(boolean z) {
-        boolean z2;
-        if (this.t1 == 0 && (this.r1.b >= 0 || this.s1 > 0)) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        b61 b61Var = this.n1;
-        if (b61Var.e0 != z2) {
-            b61Var.setEnabled(z2);
-            b61Var.setClickable(z2);
-            float f = 0.6f;
-            if (z) {
-                ViewPropertyAnimator animate = b61Var.animate();
-                if (z2) {
-                    f = 1.0f;
-                }
-                xq8.s(animate, f, 180L);
-                return;
-            }
-            if (z2) {
-                f = 1.0f;
-            }
-            b61Var.setAlpha(f);
-        }
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.B0.X.K();
     }
 }

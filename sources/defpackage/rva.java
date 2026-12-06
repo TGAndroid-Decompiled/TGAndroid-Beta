@@ -1,19 +1,40 @@
 package defpackage;
 
-import android.media.Spatializer;
-import android.media.Spatializer$OnSpatializerStateChangedListener;
-public final class rva implements Spatializer$OnSpatializerStateChangedListener {
-    public final Runnable a;
+import java.nio.ByteBuffer;
+public interface rva {
+    void a(int i, ByteBuffer byteBuffer);
 
-    public rva(Runnable runnable) {
-        this.a = runnable;
-    }
+    void b(int i, ByteBuffer byteBuffer);
 
-    public final void onSpatializerAvailableChanged(Spatializer spatializer, boolean z) {
-        this.a.run();
-    }
+    void c(int i, int i2);
 
-    public final void onSpatializerEnabledChanged(Spatializer spatializer, boolean z) {
-        this.a.run();
-    }
+    void d(int i, int i2);
+
+    int e(int i, int i2, int i3);
+
+    void f();
+
+    void flush();
+
+    Object g();
+
+    Object h();
+
+    void i(int i);
+
+    boolean j();
+
+    void k(long j, int i, long j2);
+
+    Object l();
+
+    void m(int i, int i2, int i3, int i4, int i5);
+
+    void n(int i);
+
+    int o();
+
+    void p(int i);
+
+    int q(int i, int i2);
 }

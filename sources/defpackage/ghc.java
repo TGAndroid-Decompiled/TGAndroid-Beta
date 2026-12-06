@@ -1,20 +1,23 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.util.logging.Logger;
-public final class ghc extends rg0 {
-    public ByteBuffer d;
+import android.graphics.Canvas;
+import android.graphics.drawable.ColorDrawable;
+public final class ghc extends ColorDrawable {
+    public final int a;
+    public final nvb b;
 
-    static {
-        Logger.getLogger(ghc.class.getName());
+    public ghc(int i, nvb nvbVar) {
+        super(svb.w0(i, nvbVar));
+        this.a = i;
+        this.b = nvbVar;
     }
 
     @Override
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = (ByteBuffer) byteBuffer.slice().limit(this.b);
-    }
-
-    public final String toString() {
-        return "UnknownDescriptor{tag=" + this.a + ", sizeOfInstance=" + this.b + ", data=" + this.d + '}';
+    public final void draw(Canvas canvas) {
+        int w0 = svb.w0(this.a, this.b);
+        if (getColor() != w0) {
+            setColor(w0);
+        }
+        super.draw(canvas);
     }
 }

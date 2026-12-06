@@ -1,143 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-public abstract class l18 extends td9 {
-    public static final Paint k3;
-    public static final Paint l3;
-    private static Path m3;
-    public static final Paint n3;
-    public final Paint f3;
-    public final Paint g3;
-    public int h3;
-    public id8 i3;
-    public lv2 j3;
+import java.util.ArrayList;
+public final class l18 implements Runnable {
+    public final byte a;
+    public final n18 b;
 
-    static {
-        Paint paint = new Paint(1);
-        k3 = paint;
-        Paint paint2 = new Paint(1);
-        l3 = paint2;
-        paint.setColor(-2013265920);
-        paint2.setColor(-1996488705);
-        m3 = new Path();
-        n3 = new Paint(1);
+    public l18(n18 n18Var, byte b) {
+        this.a = b;
+        this.b = n18Var;
     }
 
-    public l18(Context context) {
-        super(context, null);
-        this.f3 = new Paint(1);
-        Paint paint = new Paint(1);
-        this.g3 = paint;
-        this.h3 = -1;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(pl.M(2.0f));
-        setPadding(pl.M(8.0f), pl.M(8.0f), pl.M(8.0f), pl.M(8.0f));
-        setLayoutManager(new v95(7));
-        setAdapter(new j18(this, context));
-        setOverScrollMode(2);
-        setOnItemClickListener(new fk4(this, (byte) 14));
-    }
-
-    public static void F1(Canvas canvas, RectF rectF, int i) {
-        float f = rectF.left;
-        while (f <= rectF.right) {
-            float f2 = rectF.top;
-            while (f2 <= rectF.bottom) {
-                float f3 = i;
-                float f4 = f + f3;
-                float f5 = f2 + f3;
-                Paint paint = k3;
-                Canvas canvas2 = canvas;
-                canvas2.drawRect(f, f2, f4, f5, paint);
-                float f6 = i << 1;
-                float f7 = f + f6;
-                Paint paint2 = l3;
-                float f8 = f2;
-                canvas2.drawRect(f4, f8, f7, f5, paint2);
-                float f9 = f8 + f6;
-                canvas2.drawRect(f4, f5, f7, f9, paint);
-                canvas2.drawRect(f, f5, f4, f9, paint2);
-                canvas = canvas2;
-                f2 = f9;
-            }
-            f += i << 1;
-            canvas = canvas;
-        }
-    }
-
-    public static void G1(float f, float f2, float f3, int i, Canvas canvas) {
-        Paint paint = n3;
-        paint.setColor(i);
-        if (paint.getAlpha() != 255) {
-            RectF rectF = pl.P;
-            rectF.set(f - f3, f2 - f3, f + f3, f2 + f3);
-            paint.setAlpha(255);
-            canvas.drawArc(rectF, -45.0f, -180.0f, true, paint);
-            m3.rewind();
-            m3.moveTo(rectF.centerX(), rectF.centerY());
-            m3.lineTo((float) (((rectF.width() / 2.0f) * 6.123233995736766E-17d) + rectF.centerX()), (float) (((rectF.height() / 2.0f) * (-1.0d)) + rectF.centerY()));
-            m3.moveTo(rectF.centerX(), rectF.centerY());
-            m3.lineTo((float) (((rectF.width() / 2.0f) * (-1.8369701987210297E-16d)) + rectF.centerX()), (float) (((rectF.height() / 2.0f) * (-1.0d)) + rectF.centerY()));
-            m3.addArc(rectF, -45.0f, 180.0f);
-            canvas.save();
-            canvas.clipPath(m3);
-            F1(canvas, rectF, pl.M(4.0f));
-            canvas.restore();
-            paint.setColor(i);
-            canvas.drawArc(rectF, -45.0f, 180.0f, true, paint);
-            return;
-        }
-        canvas.drawCircle(f, f2, f3, paint);
-    }
-
-    public final void H1(boolean z, float f) {
-        float interpolation;
-        float f2;
-        if (z) {
-            interpolation = j63.g.getInterpolation(f);
-        } else {
-            interpolation = j63.i.getInterpolation(f);
-        }
-        float childCount = 1.0f / (getChildCount() - 1);
-        for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
-            if (i == 0) {
-                if (interpolation == 1.0f) {
-                    f2 = 1.0f;
-                } else {
-                    f2 = 0.0f;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        n18 n18Var = this.b;
+        switch (b) {
+            case 0:
+                n18Var.invalidate();
+                n18Var.b();
+                return;
+            default:
+                ArrayList arrayList = n18Var.e;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((d99) obj).y(true);
                 }
-                childAt.setAlpha(f2);
-            } else {
-                float f3 = i * childCount;
-                float min = Math.min(interpolation, f3) / f3;
-                childAt.setScaleX(min);
-                childAt.setScaleY(min);
-            }
+                arrayList.clear();
+                return;
         }
-        invalidate();
-    }
-
-    public int getSelectedColorIndex() {
-        return this.h3;
-    }
-
-    public void setColorListener(lv2 lv2Var) {
-        this.j3 = lv2Var;
-    }
-
-    public void setColorPalette(id8 id8Var) {
-        this.i3 = id8Var;
-        getAdapter().f();
-    }
-
-    public void setSelectedColorIndex(int i) {
-        this.h3 = i;
-        getAdapter().f();
     }
 }

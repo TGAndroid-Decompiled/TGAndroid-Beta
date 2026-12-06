@@ -1,26 +1,96 @@
 package defpackage;
-public abstract class dt {
-    public static final int a;
 
-    static {
-        Object xk9Var;
-        int i;
-        try {
-            String property = System.getProperty("kotlinx.serialization.json.pool.size");
-            property.getClass();
-            xk9Var = ukb.b(property);
-        } catch (Throwable th) {
-            xk9Var = new xk9(th);
+import java.util.AbstractSet;
+import java.util.Iterator;
+import java.util.Map;
+public final class dt extends AbstractSet {
+    public final byte a;
+    public final Map b;
+
+    public dt(Map map, byte b) {
+        this.a = b;
+        this.b = map;
+    }
+
+    @Override
+    public final boolean add(Object obj) {
+        switch (this.a) {
+            case 1:
+                Map.Entry entry = (Map.Entry) obj;
+                if (!contains(entry)) {
+                    ((bva) this.b).put((Comparable) entry.getKey(), entry.getValue());
+                    return true;
+                }
+                return false;
+            default:
+                return super.add(obj);
         }
-        if (xk9Var instanceof xk9) {
-            xk9Var = null;
+    }
+
+    @Override
+    public final void clear() {
+        switch (this.a) {
+            case 1:
+                ((bva) this.b).clear();
+                return;
+            default:
+                super.clear();
+                return;
         }
-        Integer num = (Integer) xk9Var;
-        if (num != null) {
-            i = num.intValue();
-        } else {
-            i = 2097152;
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        switch (this.a) {
+            case 1:
+                Map.Entry entry = (Map.Entry) obj;
+                Object obj2 = ((bva) this.b).get(entry.getKey());
+                Object value = entry.getValue();
+                if (obj2 != value && (obj2 == null || !obj2.equals(value))) {
+                    return false;
+                }
+                return true;
+            default:
+                return super.contains(obj);
         }
-        a = i;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        byte b = this.a;
+        Map map = this.b;
+        switch (b) {
+            case 0:
+                return new gt((ht) map);
+            default:
+                return new dva((bva) map);
+        }
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        switch (this.a) {
+            case 1:
+                Map.Entry entry = (Map.Entry) obj;
+                if (contains(entry)) {
+                    ((bva) this.b).remove(entry.getKey());
+                    return true;
+                }
+                return false;
+            default:
+                return super.remove(obj);
+        }
+    }
+
+    @Override
+    public final int size() {
+        byte b = this.a;
+        Map map = this.b;
+        switch (b) {
+            case 0:
+                return ((ht) map).c;
+            default:
+                return ((bva) map).size();
+        }
     }
 }

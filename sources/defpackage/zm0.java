@@ -1,217 +1,159 @@
 package defpackage;
 
-import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.SurfaceTexture;
+import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
 import android.view.View;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.ProfileActivity;
-public final class zm0 implements fkc {
-    public final byte a;
+public final class zm0 extends Drawable {
+    public float a = 1.0f;
+    public final Paint b = new Paint(1);
+    public final Rect c = new Rect();
+    private final Path d = new Path();
+    public final float e;
+    public final float f;
+    public final Drawable g;
+    public final float h;
+    public final an0 i;
 
-    public zm0(xi1 xi1Var) {
-        this.a = (byte) 3;
+    public zm0(an0 an0Var, float f, float f2, Drawable drawable, float f3) {
+        this.i = an0Var;
+        this.e = f;
+        this.f = f2;
+        this.g = drawable;
+        this.h = f3;
     }
 
     @Override
-    public final void a(Object obj) {
-        e97 messageObject;
-        e97 messageObject2;
-        int i;
-        switch (this.a) {
-            case 0:
-                View view = (View) obj;
-                if (view instanceof cb) {
-                    ((cb) view).setChecked(false);
-                    return;
-                }
+    public final void draw(Canvas canvas) {
+        Bitmap b;
+        an0 an0Var = this.i;
+        wm0 wm0Var = an0Var.a;
+        Matrix matrix = an0Var.p;
+        Paint paint = null;
+        if (wm0Var != null && (b = wm0Var.b()) != null) {
+            if (an0Var.o == null || an0Var.n != b) {
+                an0Var.n = b;
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                BitmapShader bitmapShader = new BitmapShader(b, tileMode, tileMode);
+                an0Var.o = bitmapShader;
+                an0Var.h.setShader(bitmapShader);
+            }
+            matrix.reset();
+            matrix.postTranslate((-0.0f) - this.e, (-0.0f) - this.f);
+            View view = wm0Var.b;
+            if (view != null) {
+                matrix.preScale(view.getWidth() / b.getWidth(), wm0Var.b.getHeight() / b.getHeight());
+            }
+            an0Var.o.setLocalMatrix(matrix);
+            an0Var.h.setAlpha((int) (this.a * 255.0f));
+            paint = an0Var.h;
+        }
+        Paint paint2 = paint;
+        Rect bounds = getBounds();
+        Drawable drawable = this.g;
+        Paint paint3 = this.b;
+        float f = this.h;
+        if (paint2 == null && (wm0Var == null || !wm0Var.c())) {
+            if (drawable != null) {
+                drawable.setBounds(bounds);
+                drawable.draw(canvas);
                 return;
-            case 1:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
+            }
+            paint3.setColor(-14145495);
+            if (f > 0.0f) {
+                RectF rectF = ul.P;
+                rectF.set(bounds);
+                canvas.drawRoundRect(rectF, f, f, paint3);
                 return;
-            case 2:
-                Boolean bool = (Boolean) obj;
-                return;
-            case 3:
-                xi1.f1((View) obj);
-                return;
-            case 4:
-                View view2 = (View) obj;
-                if ((view2 instanceof ld2) && (messageObject = ((ld2) view2).getMessageObject()) != null) {
-                    messageObject.M1 = true;
-                    messageObject.H = true;
-                    return;
-                }
-                return;
-            case 5:
-                View view3 = (View) obj;
-                if ((view3 instanceof ld2) && (messageObject2 = ((ld2) view3).getMessageObject()) != null) {
-                    messageObject2.M1 = true;
-                    return;
-                }
-                return;
-            case 6:
-                View view4 = (View) obj;
-                if (view4 instanceof p79) {
-                    ((p79) view4).c.invalidate();
-                    return;
-                }
-                return;
-            case 7:
-                View view5 = (View) obj;
-                view5.setAlpha(1.0f);
-                view5.setTranslationX(0.0f);
-                view5.setTranslationY(0.0f);
-                return;
-            case 8:
-                ((View) obj).setTranslationY(0.0f);
-                return;
-            case 9:
-                ((mi3) ((View) obj)).invalidate();
-                return;
-            case 10:
-                SurfaceTexture surfaceTexture = (SurfaceTexture) obj;
-                return;
-            case 11:
-                View view6 = (View) obj;
-                if (view6 instanceof fy0) {
-                    ((fy0) view6).getTextView().invalidate();
-                    return;
+            }
+            canvas.drawRect(bounds, paint3);
+        } else if (drawable != null) {
+            canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, 255, 31);
+            drawable.setBounds(bounds);
+            drawable.draw(canvas);
+            Rect rect = this.c;
+            if (wm0Var != null && wm0Var.c()) {
+                canvas.save();
+                getPadding(rect);
+                RectF rectF2 = ul.P;
+                rectF2.set(bounds.left + rect.left, bounds.top + rect.top, bounds.right - rect.right, bounds.bottom - rect.bottom);
+                this.d.rewind();
+                this.d.addRoundRect(rectF2, f, f, Path.Direction.CW);
+                canvas.clipPath(this.d);
+                an0Var.b(canvas, false);
+                canvas.restore();
+            } else {
+                canvas.drawRect(bounds, paint2);
+            }
+            canvas.restore();
+            getPadding(rect);
+            RectF rectF3 = ul.P;
+            rectF3.set(bounds.left + rect.left, bounds.top + rect.top, bounds.right - rect.right, bounds.bottom - rect.bottom);
+            paint3.setColor(1711276032);
+            canvas.drawRoundRect(rectF3, f, f, paint3);
+        } else {
+            int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
+            if (i > 0) {
+                RectF rectF4 = ul.P;
+                rectF4.set(bounds);
+                if (wm0Var != null && wm0Var.c()) {
+                    canvas.save();
+                    this.d.rewind();
+                    this.d.addRoundRect(rectF4, f, f, Path.Direction.CW);
+                    canvas.clipPath(this.d);
+                    an0Var.b(canvas, false);
+                    canvas.restore();
                 } else {
-                    view6.invalidate();
-                    return;
+                    canvas.drawRoundRect(rectF4, f, f, paint2);
                 }
-            case 12:
-                ((View) obj).invalidate();
+            } else if (wm0Var != null && wm0Var.c()) {
+                canvas.save();
+                canvas.clipRect(bounds);
+                an0Var.b(canvas, false);
+                canvas.restore();
+            } else {
+                canvas.drawRect(bounds, paint2);
+            }
+            paint3.setColor(1711276032);
+            if (i > 0) {
+                RectF rectF5 = ul.P;
+                rectF5.set(bounds);
+                canvas.drawRoundRect(rectF5, f, f, paint3);
                 return;
-            case 13:
-                ((n95) obj).a();
-                return;
-            case 14:
-                ((n95) obj).b();
-                return;
-            case 15:
-                ((Boolean) obj).getClass();
-                return;
-            case 16:
-                View view7 = (View) obj;
-                if (view7 instanceof cb) {
-                    ((cb) view7).setChecked(false);
-                    return;
-                }
-                return;
-            case 17:
-                Integer num = (Integer) obj;
-                return;
-            case 18:
-                View view8 = (View) obj;
-                if (view8 instanceof o57) {
-                    o57 o57Var = (o57) view8;
-                    o57Var.b.invalidate();
-                    o57Var.c.invalidate();
-                    return;
-                } else if (view8 instanceof p79) {
-                    ((p79) view8).c.invalidate();
-                    return;
-                } else {
-                    view8.invalidate();
-                    return;
-                }
-            case 19:
-                Long l = (Long) obj;
-                if (l != null && l.longValue() != Long.MAX_VALUE) {
-                    e S = LaunchActivity.S();
-                    if (S != null) {
-                        S.presentFragment(ProfileActivity.Q2(l.longValue()));
-                        return;
-                    }
-                    return;
-                }
-                pl.e3(new cl6((byte) 7));
-                return;
-            case 20:
-                SurfaceTexture surfaceTexture2 = (SurfaceTexture) obj;
-                Drawable[] drawableArr = PhotoViewer.e9;
-                return;
-            case 21:
-                SurfaceTexture surfaceTexture3 = (SurfaceTexture) obj;
-                Drawable[] drawableArr2 = PhotoViewer.e9;
-                if (surfaceTexture3 != null) {
-                    surfaceTexture3.release();
-                    return;
-                }
-                return;
-            case 22:
-                Boolean bool2 = (Boolean) obj;
-                RectF rectF = ProfileActivity.a7;
-                return;
-            case 23:
-                View view9 = (View) obj;
-                if (view9 instanceof p79) {
-                    ((p79) view9).d.a(false, true);
-                    return;
-                }
-                return;
-            case 24:
-                HashSet hashSet = (HashSet) obj;
-                String str = ag6.D0().B.f;
-                hashSet.addAll(vk9.c0());
-                SharedPreferences.Editor edit = kh7.e1().edit();
-                if (hashSet.size() == 1 && TextUtils.equals((CharSequence) hashSet.iterator().next(), str)) {
-                    edit.remove("translate_button_restricted_languages");
-                } else {
-                    edit.putStringSet("translate_button_restricted_languages", hashSet);
-                }
-                edit.putInt("translate_button_restricted_languages_version", 2).apply();
-                vk9.s = false;
-                for (int i2 = 0; i2 < 4; i2++) {
-                    try {
-                        kh7.s1(i2).l4.g();
-                    } catch (Exception unused) {
-                    }
-                }
-                return;
-            case 25:
-                rt7 e = rt7.e();
-                if (((Boolean) obj).booleanValue()) {
-                    i = 101;
-                } else {
-                    i = 102;
-                }
-                e.k(i, 4);
-                return;
-            case 26:
-                View view10 = (View) obj;
-                view10.setScaleX(1.0f);
-                view10.setScaleY(1.0f);
-                return;
-            case 27:
-                String str2 = (String) obj;
-                return;
-            case 28:
-                View view11 = (View) obj;
-                if (view11 instanceof eab) {
-                    ((eab) view11).a(true);
-                    return;
-                }
-                return;
-            default:
-                View view12 = (View) obj;
-                if (view12 instanceof eab) {
-                    ((eab) view12).c(true);
-                    return;
-                }
-                return;
+            }
+            canvas.drawRect(bounds, paint3);
         }
     }
 
-    public zm0(byte b) {
-        this.a = b;
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final boolean getPadding(Rect rect) {
+        Drawable drawable = this.g;
+        if (drawable != null) {
+            return drawable.getPadding(rect);
+        }
+        rect.set(0, 0, 0, 0);
+        return true;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a = i / 255.0f;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

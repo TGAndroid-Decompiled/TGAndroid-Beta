@@ -1,28 +1,47 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class bmd extends n3 implements Serializable {
-    public final Object b;
-    public final m3 c;
+import java.util.HashMap;
+public final class bmd implements u54 {
+    public final byte a;
+    public final HashMap b;
+    public final HashMap c;
 
-    public bmd(Object obj, m3 m3Var) {
-        super((byte) 2, false);
-        this.b = obj;
-        this.c = m3Var;
+    public bmd(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new HashMap();
+                this.c = new HashMap();
+                return;
+            case 2:
+                this.b = new HashMap();
+                this.c = new HashMap();
+                return;
+            default:
+                this.b = new HashMap();
+                this.c = new HashMap();
+                return;
+        }
     }
 
     @Override
-    public final Object getKey() {
-        return this.b;
-    }
-
-    @Override
-    public final Object getValue() {
-        return this.c;
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException();
+    public final u54 a(Class cls, nx7 nx7Var) {
+        byte b = this.a;
+        HashMap hashMap = this.c;
+        HashMap hashMap2 = this.b;
+        switch (b) {
+            case 0:
+                hashMap2.put(cls, nx7Var);
+                hashMap.remove(cls);
+                return this;
+            case 1:
+                hashMap2.put(cls, nx7Var);
+                hashMap.remove(cls);
+                return this;
+            default:
+                hashMap2.put(cls, nx7Var);
+                hashMap.remove(cls);
+                return this;
+        }
     }
 }

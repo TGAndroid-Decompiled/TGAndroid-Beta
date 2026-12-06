@@ -1,3 +1,4 @@
 package defpackage;
-public final class bkd extends bcd implements mkd {
+public interface bkd {
+    int zza();
 }

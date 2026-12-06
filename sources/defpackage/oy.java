@@ -1,69 +1,48 @@
 package defpackage;
-
-import android.view.animation.DecelerateInterpolator;
-import android.view.inputmethod.InputMethodManager;
-public final class oy implements Runnable {
+public final class oy implements n39 {
     public final byte a;
-    public final xy b;
 
-    public oy(xy xyVar, byte b) {
-        this.a = b;
-        this.b = xyVar;
+    public oy(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        xy xyVar = this.b;
-        switch (b) {
-            case 0:
-                xyVar.b.invalidate();
-                f22 f22Var = xyVar.d;
-                if (f22Var != null) {
-                    f22Var.invalidate();
-                    return;
+    public final Class annotationType() {
+        return n39.class;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof n39) {
+                n39 n39Var = (n39) obj;
+                if (this.a == n39Var.tag() && m39.a.equals(n39Var.intEncoding())) {
+                    return true;
                 }
-                return;
-            case 1:
-                xyVar.q();
-                return;
-            case 2:
-                xyVar.U = false;
-                if (!xyVar.N) {
-                    xyVar.q();
-                    return;
-                }
-                return;
-            case 3:
-                if (!xyVar.N) {
-                    if (xyVar.b0 >= 0 && xyVar.T.g > 0) {
-                        xyVar.t();
-                        return;
-                    } else {
-                        xyVar.f();
-                        return;
-                    }
-                }
-                return;
-            default:
-                DecelerateInterpolator decelerateInterpolator = xy.q0;
-                uy uyVar = xyVar.b;
-                if (xyVar.b0 >= 0 && uyVar.getWindowToken() != null) {
-                    try {
-                        InputMethodManager inputMethodManager = (InputMethodManager) uyVar.getContext().getSystemService("input_method");
-                        if (inputMethodManager != null && !inputMethodManager.hideSoftInputFromWindow(uyVar.getWindowToken(), 0, new sy(xyVar, xyVar.c0)) && !xyVar.d0) {
-                            oy oyVar = xyVar.e0;
-                            pl.r(oyVar);
-                            pl.f3(oyVar, 2500L);
-                            return;
-                        }
-                        return;
-                    } catch (Exception e) {
-                        ef4.g(e, true);
-                        return;
-                    }
-                }
-                return;
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (m39.a.hashCode() ^ 2041407134);
+    }
+
+    @Override
+    public final m39 intEncoding() {
+        return m39.a;
+    }
+
+    @Override
+    public final int tag() {
+        return this.a;
+    }
+
+    @Override
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + m39.a + ')';
     }
 }

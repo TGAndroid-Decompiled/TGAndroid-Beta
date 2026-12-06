@@ -1,73 +1,128 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class oj1 implements Runnable {
+import java.util.concurrent.atomic.AtomicInteger;
+public final class oj1 extends pnb implements ov4 {
     public final byte a;
-    public final jk1 b;
+    public boolean b;
+    public Object c;
+    public final Object d;
+    public final Object e;
 
-    public oj1(jk1 jk1Var, byte b) {
+    public oj1(Object obj, Object obj2, bz2 bz2Var, byte b) {
+        super(2, bz2Var);
         this.a = b;
-        this.b = jk1Var;
+        this.d = obj;
+        this.e = obj2;
     }
 
     @Override
-    public final void run() {
-        boolean z;
+    public final bz2 create(Object obj, bz2 bz2Var) {
         byte b = this.a;
-        boolean z2 = false;
-        jk1 jk1Var = this.b;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
         switch (b) {
             case 0:
-                l11.u(jk1Var.getContext(), ag6.M0(2131748147, null));
-                return;
-            case 1:
-                l11.u(jk1Var.getContext(), ag6.M0(2131748113, null));
-                return;
-            case 2:
-                fhc fhcVar = jk1Var.X0;
-                if (fhcVar != null) {
-                    boolean z3 = jk1Var.f0;
-                    if (jk1Var.R0 != -1) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    ahc ahcVar = fhcVar.g3;
-                    if (z == jk1Var.a1.a()) {
-                        z2 = true;
-                    }
-                    ahcVar.O(z2);
-                    if (z3 && jk1Var.R0 != -1) {
-                        jk1Var.a();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 3:
-                jk1Var.k1 = jk1Var.j1;
-                return;
-            case 4:
-                jk1Var.J0.setLoading(false);
-                return;
-            case 5:
-                jk1Var.Y0.setVisibility(8);
-                return;
-            case 6:
-                jk1Var.Y0.setVisibility(8);
-                return;
+                oj1 oj1Var = new oj1((rp4) obj3, (qj1) obj2, bz2Var, (byte) 0);
+                oj1Var.c = obj;
+                return oj1Var;
             default:
-                int i = jk1Var.o0;
-                pl.r(jk1Var.s1);
-                if (jk1Var.j1 != jk1Var.k1) {
-                    TLRPC.TL_channels_restrictSponsoredMessages tL_channels_restrictSponsoredMessages = new TLRPC.TL_channels_restrictSponsoredMessages();
-                    tL_channels_restrictSponsoredMessages.channel = kh7.s1(i).h1(-jk1Var.p0);
-                    tL_channels_restrictSponsoredMessages.restricted = jk1Var.j1;
-                    ConnectionsManager.getInstance(i).sendRequest(tL_channels_restrictSponsoredMessages, new sj1(jk1Var, (byte) 0));
-                    return;
+                oj1 oj1Var2 = new oj1((sa3) obj3, (ov4) obj2, bz2Var, (byte) 1);
+                oj1Var2.c = obj;
+                return oj1Var2;
+        }
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        chc chcVar = chc.a;
+        wz2 wz2Var = (wz2) obj;
+        bz2 bz2Var = (bz2) obj2;
+        switch (b) {
+            case 0:
+                return ((oj1) create(wz2Var, bz2Var)).invokeSuspend(chcVar);
+            default:
+                return ((oj1) create(wz2Var, bz2Var)).invokeSuspend(chcVar);
+        }
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.e;
+        xz2 xz2Var = xz2.a;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                chc chcVar = chc.a;
+                if (z) {
+                    if (z) {
+                        i6f.b(obj);
+                    } else {
+                        fpb.c("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                } else {
+                    i6f.b(obj);
+                    wz2 wz2Var = (wz2) this.c;
+                    rp4 rp4Var = (rp4) obj3;
+                    qj1 qj1Var = (qj1) obj2;
+                    oz2 oz2Var = qj1Var.a;
+                    int i = qj1Var.b;
+                    if (i == -3) {
+                        i = -2;
+                    }
+                    b21 b21Var = qj1Var.c;
+                    ov4 pj1Var = new pj1(qj1Var, null, (byte) 0);
+                    ov8 ov8Var = new ov8(jme.b(wz2Var, oz2Var), h4e.a(i, b21Var, 4));
+                    ov8Var.R(zz2.b, ov8Var, pj1Var);
+                    this.b = true;
+                    Object a = bve.a(rp4Var, ov8Var, true, this);
+                    if (a != xz2Var) {
+                        a = chcVar;
+                    }
+                    if (a == xz2Var) {
+                        return xz2Var;
+                    }
                 }
-                return;
+                return chcVar;
+            default:
+                sa3 sa3Var = (sa3) obj3;
+                boolean z2 = this.b;
+                if (z2) {
+                    if (z2) {
+                        i6f.b(obj);
+                        return obj;
+                    }
+                    fpb.c("call to 'resume' before 'invoke' with coroutine");
+                } else {
+                    i6f.b(obj);
+                    qr2 a2 = a7e.a();
+                    z77 z77Var = new z77((ov4) obj2, a2, sa3Var.h.G(), ((wz2) this.c).c());
+                    z6d z6dVar = sa3Var.l;
+                    Object d = ((d21) z6dVar.d).d(z77Var);
+                    if (d instanceof uk1) {
+                        Throwable th = ((uk1) d).a;
+                        if (th == null) {
+                            throw new IllegalStateException("Channel was closed normally");
+                        }
+                        throw th;
+                    } else if (!(d instanceof vk1)) {
+                        if (((AtomicInteger) ((mhd) z6dVar.e).a).getAndIncrement() == 0) {
+                            e3e.b((wz2) z6dVar.b, new km4(z6dVar, null));
+                        }
+                        this.b = true;
+                        Object h = a2.h(this);
+                        if (h == xz2Var) {
+                            return xz2Var;
+                        }
+                        return h;
+                    } else {
+                        fpb.c("Check failed.");
+                    }
+                }
+                return null;
         }
     }
 }

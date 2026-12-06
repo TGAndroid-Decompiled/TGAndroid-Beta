@@ -1,48 +1,17 @@
 package defpackage;
-public final class gsf extends ckf {
-    public static final gsf r = new gsf(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
 
-    public gsf(int i, Object[] objArr) {
-        super((byte) 2);
-        this.h = objArr;
-        this.n = i;
-    }
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+public abstract class gsf {
+    public static final Charset a;
+    public static final byte[] b;
 
-    @Override
-    public final Object get(int i) {
-        uef.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int i() {
-        return this.n;
-    }
-
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    static {
+        Charset.forName("US-ASCII");
+        a = Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
     }
 }

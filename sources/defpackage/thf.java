@@ -1,26 +1,31 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-import java.util.ArrayList;
-public final class thf extends c4 implements zk9 {
-    public static final Parcelable.Creator<thf> CREATOR = new zcf((byte) 12);
-    public Status a;
-    public ArrayList b;
-    public String[] c;
+import android.content.Context;
+public final class thf implements bhf {
+    public final u66 a;
+    public final kgf b;
 
-    @Override
-    public final Status a() {
-        return this.a;
+    public thf(Context context, kgf kgfVar) {
+        this.b = kgfVar;
+        u61 u61Var = u61.e;
+        adc.b(context);
+        ycc c = adc.a().c(u61Var);
+        if (u61.d.contains(new v54("json"))) {
+            new u66(new mbf(c, (byte) 4));
+        }
+        this.a = new u66(new mbf(c, (byte) 5));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.k(parcel, 1, this.a, i);
-        q6f.p(parcel, 2, this.b);
-        q6f.m(parcel, 3, this.c);
-        q6f.s(parcel, r);
+    public final void a(jy jyVar) {
+        sa0 sa0Var;
+        this.b.getClass();
+        zcc zccVar = (zcc) this.a.get();
+        if (jyVar.b) {
+            sa0Var = sa0.a(jyVar.k());
+        } else {
+            sa0Var = new sa0(null, jyVar.k(), mt8.b, null);
+        }
+        zccVar.a(sa0Var, new fpb((byte) 26));
     }
 }

@@ -1,49 +1,77 @@
 package defpackage;
 
-import java.util.function.IntSupplier;
-public final class xt2 extends rt2 {
-    public int d;
-    public IntSupplier e;
-    public int f;
-    public int g;
-    public Integer h;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.TLRPC;
+public final class xt2 extends yt2 {
+    public final double d;
+    public final double e;
+    public final double f;
+    public final double g;
+    public final int h;
+    public volatile double i;
 
-    public final void u() {
-        this.h = 25;
+    public xt2(String str, double d, double d2, double d3, double d4, int i) {
+        super(str);
+        this.d = d;
+        this.e = d2;
+        this.f = d3;
+        this.g = d4;
+        this.h = i;
+        this.i = d;
     }
 
-    public final yt2 v(fu2 fu2Var) {
-        boolean z;
-        gx9 gx9Var;
-        IntSupplier intSupplier = this.e;
-        if (intSupplier != null) {
-            gx9Var = intSupplier;
-        } else {
-            int i = this.d;
-            if (i >= this.f && i <= this.g) {
-                z = true;
-            } else {
-                z = false;
+    @Override
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        if (jSONValue instanceof TLRPC.TL_jsonNumber) {
+            double d = ((TLRPC.TL_jsonNumber) jSONValue).value;
+            if (!Double.isNaN(d) && !Double.isInfinite(d)) {
+                double max = Math.max(this.e, Math.min(this.f, d));
+                if (max != this.i && Math.abs(max - this.i) >= this.g) {
+                    this.i = max;
+                    editor.putLong(e(), Double.doubleToRawLongBits(max));
+                    return true;
+                }
+                return false;
             }
-            r(z, Integer.valueOf(i));
-            gx9Var = new gx9(this.d);
+            return false;
         }
-        yt2 yt2Var = new yt2(s(), gx9Var, this.f, this.g, this.h, this.a);
-        q(fu2Var, yt2Var);
-        return yt2Var;
+        return false;
     }
 
-    public final void w(int i) {
-        this.d = i;
-        this.e = null;
+    @Override
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.h == 2) {
+            double d = this.i;
+            double d2 = this.d;
+            if (d != d2) {
+                this.i = d2;
+                editor.remove(e());
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 
-    public final void x(int i, int i2) {
-        if (i <= i2) {
-            this.f = i;
-            this.g = i2;
+    @Override
+    public final void d(SharedPreferences sharedPreferences) {
+        if (!sharedPreferences.contains(e())) {
+            this.i = this.d;
             return;
         }
-        zf6.i(a10.h(i, i2, "range ", ".."));
+        try {
+            try {
+                this.i = Math.max(this.e, Math.min(this.f, Double.longBitsToDouble(sharedPreferences.getLong(e(), 0L))));
+            } catch (ClassCastException e) {
+                if4.g(e, true);
+                this.i = this.d;
+            }
+        } catch (ClassCastException unused) {
+            this.i = Math.max(this.e, Math.min(this.f, sharedPreferences.getFloat(e(), (float) this.d)));
+        }
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.i;
     }
 }

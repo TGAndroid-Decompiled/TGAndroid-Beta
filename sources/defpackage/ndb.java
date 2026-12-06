@@ -1,11 +1,22 @@
 package defpackage;
-public final class ndb extends h55 {
-    public int n;
-    public int o;
+
+import java.util.List;
+public final class ndb implements nkc {
+    public final odb a;
+    public final boolean b;
+    public final int c;
+    public final List d;
+
+    public ndb(odb odbVar, boolean z, int i, List list) {
+        this.a = odbVar;
+        this.b = z;
+        this.c = i;
+        this.d = list;
+    }
 
     @Override
-    public final void e() {
-        d(lvb.w0(null, this.n, false), lvb.w0(null, this.o, false), 0, 0);
-        super.e();
+    public final Object a(Object obj) {
+        Integer num = (Integer) obj;
+        return Boolean.valueOf(this.a.q(this.c, this.d, this.b));
     }
 }

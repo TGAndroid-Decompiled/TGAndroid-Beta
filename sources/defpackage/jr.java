@@ -1,12 +1,19 @@
 package defpackage;
+public final class jr extends in6 {
+    public final kr e;
 
-import android.text.StaticLayout;
-import android.text.TextDirectionHeuristic;
-import android.text.TextDirectionHeuristics;
-import android.widget.TextView;
-public class jr extends lr {
+    public jr(kr krVar) {
+        super(krVar);
+        this.e = krVar;
+    }
+
     @Override
-    public void a(StaticLayout.Builder builder, TextView textView) {
-        builder.setTextDirection((TextDirectionHeuristic) mr.e(textView, TextDirectionHeuristics.FIRSTSTRONG_LTR, "getTextDirectionHeuristic"));
+    public final void r(int i) {
+        super/*android.widget.TextView*/.setLastBaselineToBottomHeight(i);
+    }
+
+    @Override
+    public final void s(int i) {
+        super/*android.widget.TextView*/.setFirstBaselineToTopHeight(i);
     }
 }

@@ -1,80 +1,113 @@
 package defpackage;
 
-import android.opengl.GLES20;
-public class pd0 {
-    public int a;
-    public int b;
-    public int c;
+import java.util.ArrayList;
+public final class pd0 {
+    public final ArrayList a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final int j;
+    public final float k;
+    public final String l;
 
-    public pd0(String str, String str2) {
-        int l = yu9.l(35633, str);
-        this.b = l;
-        int l2 = yu9.l(35632, str2);
-        this.c = l2;
-        int glCreateProgram = GLES20.glCreateProgram();
-        GLES20.glAttachShader(glCreateProgram, l);
-        GLES20.glAttachShader(glCreateProgram, l2);
-        GLES20.glBindAttribLocation(glCreateProgram, 0, "aPosition");
-        GLES20.glBindAttribLocation(glCreateProgram, 1, "aTextureCoord");
-        GLES20.glLinkProgram(glCreateProgram);
-        int[] iArr = new int[1];
-        GLES20.glGetProgramiv(glCreateProgram, 35714, iArr, 0);
-        if (iArr[0] != 0) {
-            this.a = glCreateProgram;
-            int glGetUniformLocation = GLES20.glGetUniformLocation(glCreateProgram, "sTexture");
-            GLES20.glUseProgram(glCreateProgram);
-            GLES20.glUniform1i(glGetUniformLocation, 0);
-            return;
-        }
-        String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
-        GLES20.glDeleteProgram(glCreateProgram);
-        xob.c(a10.i("Unable to link program: ", glGetProgramInfoLog));
-        throw null;
+    public pd0(ArrayList arrayList, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, float f, String str) {
+        this.a = arrayList;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = i5;
+        this.g = i6;
+        this.h = i7;
+        this.i = i8;
+        this.j = i9;
+        this.k = f;
+        this.l = str;
     }
 
-    public static pd0 a(int i, byte[] bArr) {
-        ?? obj = new Object();
-        obj.a = bArr;
-        obj.b = Math.min(i, bArr.length);
-        if (obj.b() == -1590787827) {
-            obj.c();
-            obj.b();
-            int b = obj.b();
-            if (!obj.d && b > 0) {
-                int b2 = obj.b();
-                obj.c();
-                int b3 = obj.b();
-                obj.b();
-                if (!obj.d && b2 >= 0) {
-                    long j = obj.c + b2;
-                    if (j <= i) {
-                        int i2 = (int) j;
-                        return new pd0(b3, i2, i - i2);
-                    }
-                    return null;
+    public static pd0 a(r48 r48Var) {
+        String str;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        float f;
+        int i7;
+        int i8;
+        try {
+            r48Var.O(4);
+            int A = (r48Var.A() & 3) + 1;
+            if (A != 3) {
+                ArrayList arrayList = new ArrayList();
+                int A2 = r48Var.A() & 31;
+                for (int i9 = 0; i9 < A2; i9++) {
+                    int H = r48Var.H();
+                    int i10 = r48Var.b;
+                    r48Var.O(H);
+                    byte[] bArr = r48Var.a;
+                    byte[] bArr2 = new byte[H + 4];
+                    System.arraycopy(mm2.a, 0, bArr2, 0, 4);
+                    System.arraycopy(bArr, i10, bArr2, 4, H);
+                    arrayList.add(bArr2);
                 }
-                return null;
+                int A3 = r48Var.A();
+                for (int i11 = 0; i11 < A3; i11++) {
+                    int H2 = r48Var.H();
+                    int i12 = r48Var.b;
+                    r48Var.O(H2);
+                    byte[] bArr3 = r48Var.a;
+                    byte[] bArr4 = new byte[H2 + 4];
+                    System.arraycopy(mm2.a, 0, bArr4, 0, 4);
+                    System.arraycopy(bArr3, i12, bArr4, 4, H2);
+                    arrayList.add(bArr4);
+                }
+                if (A2 > 0) {
+                    zo7 k = fod.k(4, ((byte[]) arrayList.get(0)).length, (byte[]) arrayList.get(0));
+                    int i13 = k.e;
+                    int i14 = k.f;
+                    int i15 = k.p;
+                    int i16 = k.q;
+                    int i17 = k.r;
+                    int i18 = k.s;
+                    float f2 = k.g;
+                    int i19 = k.a;
+                    int i20 = k.b;
+                    int i21 = k.c;
+                    byte[] bArr5 = mm2.a;
+                    str = String.format("avc1.%02X%02X%02X", Integer.valueOf(i19), Integer.valueOf(i20), Integer.valueOf(i21));
+                    i6 = i18;
+                    f = f2;
+                    i7 = i16;
+                    i8 = i17;
+                    i4 = k.i + 8;
+                    i5 = i15;
+                    i2 = i14;
+                    i3 = k.h + 8;
+                    i = i13;
+                } else {
+                    str = null;
+                    i = -1;
+                    i2 = -1;
+                    i3 = -1;
+                    i4 = -1;
+                    i5 = -1;
+                    i6 = 16;
+                    f = 1.0f;
+                    i7 = -1;
+                    i8 = -1;
+                }
+                return new pd0(arrayList, A, i, i2, i3, i4, i5, i7, i8, i6, f, str);
             }
-            return null;
+            throw new IllegalStateException();
+        } catch (ArrayIndexOutOfBoundsException e) {
+            throw u48.a("Error parsing AVC config", e);
         }
-        return null;
-    }
-
-    public final void b() {
-        GLES20.glDeleteProgram(this.a);
-        GLES20.glDeleteShader(this.b);
-        GLES20.glDeleteShader(this.c);
-    }
-
-    public pd0(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-    }
-
-    public pd0() {
-        this.a = 0;
-        this.b = 0;
-        this.c = 0;
     }
 }

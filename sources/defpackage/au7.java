@@ -1,34 +1,42 @@
 package defpackage;
 
-import android.app.Notification;
 import android.app.PendingIntent;
+import android.os.Bundle;
 import androidx.core.graphics.drawable.IconCompat;
-public abstract class au7 {
-    public static Notification.BubbleMetadata a(cu7 cu7Var) {
-        PendingIntent pendingIntent;
-        boolean z;
-        if (cu7Var == null || (pendingIntent = cu7Var.a) == null) {
-            return null;
+public final class au7 {
+    public final Bundle a;
+    public IconCompat b;
+    public final tg9[] c;
+    public final boolean d;
+    public final boolean e;
+    public final byte f;
+    public final int g;
+    public final CharSequence h;
+    public final PendingIntent i;
+
+    public au7(IconCompat iconCompat, CharSequence charSequence, PendingIntent pendingIntent, Bundle bundle, tg9[] tg9VarArr, boolean z, int i, boolean z2) {
+        this.e = true;
+        this.b = iconCompat;
+        if (iconCompat != null && iconCompat.i() == 2) {
+            this.g = iconCompat.g();
         }
-        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder();
-        IconCompat iconCompat = cu7Var.b;
-        iconCompat.getClass();
-        Notification.BubbleMetadata.Builder deleteIntent = builder.setIcon(zxe.a(iconCompat, null)).setIntent(pendingIntent).setDeleteIntent(null);
-        boolean z2 = true;
-        if ((cu7Var.d & 1) != 0) {
-            z = true;
-        } else {
-            z = false;
+        this.h = lu7.c(charSequence);
+        this.i = pendingIntent;
+        this.a = bundle;
+        this.c = tg9VarArr;
+        this.d = z;
+        this.f = i;
+        this.e = z2;
+    }
+
+    public final IconCompat a() {
+        int i;
+        IconCompat iconCompat = this.b;
+        if (iconCompat == null && (i = this.g) != 0) {
+            IconCompat e = IconCompat.e(null, "", i);
+            this.b = e;
+            return e;
         }
-        Notification.BubbleMetadata.Builder autoExpandBubble = deleteIntent.setAutoExpandBubble(z);
-        if ((cu7Var.d & 2) == 0) {
-            z2 = false;
-        }
-        Notification.BubbleMetadata.Builder suppressNotification = autoExpandBubble.setSuppressNotification(z2);
-        int i = cu7Var.c;
-        if (i != 0) {
-            suppressNotification.setDesiredHeight(i);
-        }
-        return suppressNotification.build();
+        return iconCompat;
     }
 }

@@ -1,18 +1,8 @@
 package defpackage;
 
-import android.widget.AbsListView;
-import java.lang.reflect.Field;
+import android.view.View;
 public abstract class xt3 {
-    public static final Field a;
-
-    static {
-        Field field = null;
-        try {
-            field = AbsListView.class.getDeclaredField("mIsChildViewEnabled");
-            field.setAccessible(true);
-        } catch (NoSuchFieldException e) {
-            e.printStackTrace();
-        }
-        a = field;
+    public static void a(View view, float f, float f2) {
+        view.drawableHotspotChanged(f, f2);
     }
 }

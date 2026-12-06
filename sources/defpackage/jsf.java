@@ -1,30 +1,31 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
 import android.os.Parcel;
-public final class jsf extends bcd implements lsf {
-    public final hsf Z(ix7 ix7Var, rsf rsfVar) {
-        hsf bcdVar;
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        int i = vtd.a;
-        obtain.writeStrongBinder(ix7Var);
-        obtain.writeInt(1);
-        rsfVar.writeToParcel(obtain, 0);
-        Parcel T = T(obtain, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        if (readStrongBinder == null) {
-            bcdVar = 0;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenter");
-            if (queryLocalInterface instanceof hsf) {
-                bcdVar = (hsf) queryLocalInterface;
-            } else {
-                bcdVar = new bcd(readStrongBinder, "com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenter", (byte) 8);
-            }
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class jsf extends c4 {
+    public static final Parcelable.Creator<jsf> CREATOR = new zsf((byte) 4);
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof jsf)) {
+            return false;
         }
-        T.recycle();
-        return bcdVar;
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.FALSE});
+    }
+
+    public final String toString() {
+        return "DevicePublicKeyExtension{devicePublicKey=false}";
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 1, 4);
+        parcel.writeInt(0);
+        u6f.s(parcel, r);
     }
 }

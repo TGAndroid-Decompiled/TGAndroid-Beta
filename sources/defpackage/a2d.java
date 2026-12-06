@@ -1,63 +1,67 @@
 package defpackage;
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.text.TextUtils;
-import android.view.View;
-public final class a2d implements View.OnClickListener {
-    public final byte a;
-    public final f2d b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class a2d extends ReplacementSpan {
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public float d;
+    public int e;
+    public int f;
+    public c2d h;
+    public c2d n;
+    public final d2d r;
 
-    public a2d(f2d f2dVar, byte b) {
-        this.a = b;
-        this.b = f2dVar;
+    public a2d(d2d d2dVar, String str, boolean z, boolean z2) {
+        String str2;
+        this.r = d2dVar;
+        this.a = str;
+        if (z) {
+            str2 = d2dVar.Q;
+        } else {
+            str2 = "";
+        }
+        this.b = str2;
+        this.c = z2;
+    }
+
+    public final int a() {
+        int i = this.e;
+        return Math.round((d2d.T.getInterpolation(this.r.J) * (this.f - i)) + i);
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        f2d f2dVar = this.b;
-        switch (b) {
-            case 0:
-                if (f2dVar.y != null) {
-                    pl.v1(f2dVar.O);
-                    f2dVar.m0(f2dVar.y, null);
-                    return;
-                }
-                return;
-            case 1:
-                if (f2dVar.y != null) {
-                    pl.v1(f2dVar.O);
-                    f2dVar.m0(f2dVar.y, null);
-                    return;
-                }
-                return;
-            case 2:
-                ClipboardManager clipboardManager = (ClipboardManager) f2dVar.getParentActivity().getSystemService("clipboard");
-                if (clipboardManager != null && clipboardManager.hasPrimaryClip()) {
-                    ClipData primaryClip = clipboardManager.getPrimaryClip();
-                    if (primaryClip != null && primaryClip.getItemCount() != 0) {
-                        CharSequence coerceToText = primaryClip.getItemAt(0).coerceToText(f2dVar.getParentActivity());
-                        if (!TextUtils.isEmpty(coerceToText)) {
-                            f2dVar.O.setText(coerceToText.toString().trim());
-                            m7 m7Var = f2dVar.O;
-                            m7Var.setSelection(m7Var.length());
-                            return;
-                        }
-                        f2dVar.T = false;
-                        f2dVar.p0(true);
-                        return;
-                    }
-                    f2dVar.T = false;
-                    f2dVar.p0(true);
-                    return;
-                }
-                f2dVar.T = false;
-                f2dVar.p0(true);
-                return;
-            default:
-                f2dVar.i0();
-                return;
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        Canvas canvas2;
+        Paint paint2;
+        int i6;
+        float textSize = paint.getTextSize();
+        if (this.c) {
+            paint.setTextSize((28.0f * textSize) / 44.0f);
         }
+        float f2 = f - this.d;
+        c2d c2dVar = this.n;
+        if (c2dVar != null) {
+            paint2 = paint;
+            i6 = i4;
+            canvas2 = canvas;
+            c2dVar.b(canvas2, paint2, this.b, f2, i6);
+        } else {
+            canvas2 = canvas;
+            paint2 = paint;
+            i6 = i4;
+        }
+        this.h.b(canvas2, paint2, this.a, f2, i6);
+        paint2.setTextSize(textSize);
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
+        }
+        return a();
     }
 }

@@ -1,29 +1,95 @@
 package defpackage;
-public final class mxa implements wy2, tz2 {
-    public final wy2 a;
-    public final jz2 b;
 
-    public mxa(wy2 wy2Var, jz2 jz2Var) {
-        this.a = wy2Var;
-        this.b = jz2Var;
-    }
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class mxa implements jmb {
+    public static final Pattern h = Pattern.compile("(?:(\\d+):)?(\\d+):(\\d+)[:.](\\d+)");
+    public final boolean a;
+    public final pu3 b;
+    public LinkedHashMap d;
+    public float e = -3.4028235E38f;
+    public float f = -3.4028235E38f;
+    public final r48 c = new r48();
 
-    @Override
-    public final tz2 getCallerFrame() {
-        wy2 wy2Var = this.a;
-        if (wy2Var instanceof tz2) {
-            return (tz2) wy2Var;
+    public mxa(List list) {
+        if (list != null && !list.isEmpty()) {
+            this.a = true;
+            String r = dkc.r((byte[]) list.get(0));
+            u4f.f(r.startsWith("Format:"));
+            pu3 a = pu3.a(r);
+            a.getClass();
+            this.b = a;
+            b(new r48((byte[]) list.get(1)), StandardCharsets.UTF_8);
+            return;
         }
-        return null;
+        this.a = false;
+        this.b = null;
+    }
+
+    public static int a(long j, ArrayList arrayList, ArrayList arrayList2) {
+        int i;
+        ArrayList arrayList3;
+        int size = arrayList.size() - 1;
+        while (true) {
+            if (size >= 0) {
+                if (((Long) arrayList.get(size)).longValue() == j) {
+                    return size;
+                }
+                if (((Long) arrayList.get(size)).longValue() < j) {
+                    i = size + 1;
+                    break;
+                }
+                size--;
+            } else {
+                i = 0;
+                break;
+            }
+        }
+        arrayList.add(i, Long.valueOf(j));
+        if (i == 0) {
+            arrayList3 = new ArrayList();
+        } else {
+            arrayList3 = new ArrayList((Collection) arrayList2.get(i - 1));
+        }
+        arrayList2.add(i, arrayList3);
+        return i;
+    }
+
+    public static long c(String str) {
+        Matcher matcher = h.matcher(str.trim());
+        if (!matcher.matches()) {
+            return -9223372036854775807L;
+        }
+        String group = matcher.group(1);
+        String str2 = dkc.a;
+        return (Long.parseLong(matcher.group(4)) * 10000) + (Long.parseLong(matcher.group(3)) * 1000000) + (Long.parseLong(matcher.group(2)) * 60000000) + (Long.parseLong(group) * 3600000000L);
+    }
+
+    public final void b(defpackage.r48 r39, java.nio.charset.Charset r40) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mxa.b(r48, java.nio.charset.Charset):void");
     }
 
     @Override
-    public final jz2 getContext() {
-        return this.b;
+    public final zlb o(int i, int i2, byte[] bArr) {
+        return to9.c(this, bArr, i2);
     }
 
     @Override
-    public final void resumeWith(Object obj) {
-        this.a.resumeWith(obj);
+    public final void s(byte[] r44, int r45, int r46, defpackage.imb r47, defpackage.ov2 r48) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mxa.s(byte[], int, int, imb, ov2):void");
+    }
+
+    @Override
+    public final int u() {
+        return 1;
+    }
+
+    @Override
+    public final void reset() {
     }
 }

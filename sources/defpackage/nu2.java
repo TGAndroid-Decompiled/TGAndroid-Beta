@@ -1,63 +1,50 @@
 package defpackage;
-public final class nu2 implements Runnable {
-    public final byte a;
-    public final g27 b;
-    public final f17 c;
 
-    public nu2(g27 g27Var, f17 f17Var, byte b) {
-        this.a = b;
-        this.b = g27Var;
-        this.c = f17Var;
+import java.util.concurrent.TimeUnit;
+import java.util.function.LongSupplier;
+public final class nu2 extends vt2 {
+    public int d;
+    public xr e;
+    public TimeUnit f;
+
+    public final ou2 u(ju2 ju2Var) {
+        boolean z;
+        if (this.e == null) {
+            long j = this.d;
+            if (j >= 0 && j <= Long.MAX_VALUE) {
+                z = true;
+            } else {
+                z = false;
+            }
+            r(z, Long.valueOf(j));
+        }
+        if (this.f != null) {
+            String s = s();
+            xr xrVar = this.e;
+            if (xrVar == null) {
+                final long j2 = this.d;
+                xrVar = new LongSupplier(j2) {
+                    public final int a;
+
+                    {
+                        this.a = (int) j2;
+                    }
+
+                    @Override
+                    public final long getAsLong() {
+                        return this.a;
+                    }
+                };
+            }
+            ou2 ou2Var = new ou2(s, xrVar, this.f, this.a);
+            q(ju2Var, ou2Var);
+            return ou2Var;
+        }
+        throw new IllegalStateException("ConfigTime " + s() + " without a unit");
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        f17 f17Var = this.c;
-        g27 g27Var = this.b;
-        switch (b) {
-            case 0:
-                if (!g27Var.i()) {
-                    if (g27Var.x) {
-                        if (!g27.j(f17Var)) {
-                            if (g27Var.h(f17Var)) {
-                                g27Var.x = false;
-                            }
-                        } else {
-                            return;
-                        }
-                    }
-                    g27Var.e.getClass();
-                    return;
-                }
-                return;
-            case 1:
-                g27Var.g.S(f17Var, Integer.MIN_VALUE, 1, a47.X(new m37((byte) 7)));
-                return;
-            case 2:
-                g27Var.g.S(f17Var, Integer.MIN_VALUE, 9, a47.X(new m37((byte) 12)));
-                return;
-            case 3:
-                g27Var.g.S(f17Var, Integer.MIN_VALUE, 7, a47.X(new m37((byte) 9)));
-                return;
-            case 4:
-                g27Var.g.S(f17Var, Integer.MIN_VALUE, 12, a47.X(new m37((byte) 11)));
-                return;
-            case 5:
-                g27Var.g.S(f17Var, Integer.MIN_VALUE, 11, a47.X(new m37((byte) 8)));
-                return;
-            case 6:
-                g27Var.g.S(f17Var, Integer.MIN_VALUE, 3, a47.X(new m37((byte) 13)));
-                return;
-            case 7:
-                g27Var.g.S(f17Var, Integer.MIN_VALUE, 1, a47.X(new m37((byte) 7)));
-                return;
-            case 8:
-                g27Var.g.Q(f17Var, Integer.MIN_VALUE);
-                return;
-            default:
-                g27Var.g.Q(f17Var, Integer.MIN_VALUE);
-                return;
-        }
+    public final void v(long j) {
+        this.d = (int) j;
+        this.e = null;
     }
 }

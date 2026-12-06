@@ -1,39 +1,19 @@
 package defpackage;
-public final class zg9 implements Runnable {
-    public final byte a;
-    public final ah9 b;
+public final class zg9 extends cz2 {
+    public qo7 a;
+    public Object b;
+    public final ah9 c;
+    public int d;
 
-    public zg9(ah9 ah9Var, byte b) {
-        this.a = b;
-        this.b = ah9Var;
+    public zg9(ah9 ah9Var, cz2 cz2Var) {
+        super(cz2Var);
+        this.c = ah9Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ah9 ah9Var = this.b;
-        switch (b) {
-            case 0:
-                ch9 ch9Var = ah9Var.b.d;
-                if (ch9Var != null) {
-                    ch9Var.postRunnable(ch9Var.x);
-                    return;
-                }
-                return;
-            case 1:
-                ch9 ch9Var2 = ah9Var.b.d;
-                if (ch9Var2 != null) {
-                    ch9Var2.postRunnable(ch9Var2.x);
-                    return;
-                }
-                return;
-            default:
-                eh9 eh9Var = ah9Var.b;
-                ch9 ch9Var3 = eh9Var.d;
-                ch9Var3.getClass();
-                ch9Var3.postRunnable(new bh9(ch9Var3, (byte) 1));
-                eh9Var.d = null;
-                return;
-        }
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= Integer.MIN_VALUE;
+        return this.c.a(this);
     }
 }

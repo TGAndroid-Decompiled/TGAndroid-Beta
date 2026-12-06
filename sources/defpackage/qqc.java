@@ -1,50 +1,63 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.RectF;
 import android.view.View;
-import java.lang.ref.WeakReference;
-public final class qqc {
-    public final WeakReference a;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class qqc extends View {
+    public pqc a;
+    public int b;
+    public final RectF c;
+    public CharSequence d;
+    public hsb e;
+    public boolean f;
+    public yja h;
+    public final zm n;
+    public final sqc r;
 
-    public qqc(View view) {
-        this.a = new WeakReference(view);
+    public qqc(sqc sqcVar, Context context) {
+        super(context);
+        this.r = sqcVar;
+        this.c = new RectF();
+        this.n = new zm(360L, this, n63.h);
     }
 
-    public final void a(float f) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().alpha(f);
-        }
+    @Override
+    public int getId() {
+        return this.a.a;
     }
 
-    public final void b() {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().cancel();
-        }
+    @Override
+    public final void onDraw(android.graphics.Canvas r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qqc.onDraw(android.graphics.Canvas):void");
     }
 
-    public final void c(long j) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().setDuration(j);
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        boolean z;
+        int i;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        pqc pqcVar = this.a;
+        if (pqcVar != null && (i = this.r.H) != -1 && pqcVar.a == i) {
+            z = true;
+        } else {
+            z = false;
         }
+        accessibilityNodeInfo.setSelected(z);
     }
 
-    public final void d(tqc tqcVar) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            if (tqcVar != null) {
-                view.animate().setListener(new ik8((Object) tqcVar, view, (byte) 21));
-            } else {
-                view.animate().setListener(null);
-            }
-        }
+    @Override
+    public final void onMeasure(int i, int i2) {
+        pqc pqcVar = this.a;
+        sqc sqcVar = this.r;
+        setMeasuredDimension(ul.M(sqcVar.r << 1) + pqcVar.a(sqcVar.c) + sqcVar.J, View.MeasureSpec.getSize(i2));
     }
 
-    public final void e(float f) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().translationY(f);
+    public void setReordering(boolean z) {
+        if (this.f == z) {
+            return;
         }
+        this.f = z;
+        invalidate();
     }
 }

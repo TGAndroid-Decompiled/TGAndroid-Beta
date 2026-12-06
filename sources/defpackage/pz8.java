@@ -1,90 +1,185 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.PointF;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class pz8 implements tpc {
-    public final wz8 a;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ProfileActivity;
+public final class pz8 extends View {
+    public static final String[] s = {"🎉", "🎆", "🎈"};
+    public final ProfileActivity a;
+    public mz8 b;
+    public mz8 c;
+    public final PointF d;
+    public boolean e;
+    public boolean f;
+    public float h;
+    public long n;
+    public boolean r;
 
-    public pz8(wz8 wz8Var) {
-        this.a = wz8Var;
+    public pz8(ProfileActivity profileActivity, mz8 mz8Var) {
+        super(profileActivity.getParentActivity());
+        this.d = new PointF();
+        this.h = 1.0f;
+        this.r = false;
+        this.a = profileActivity;
+        this.b = mz8Var;
+    }
+
+    public final boolean a() {
+        mz8 mz8Var = this.b;
+        if (!mz8Var.b || this.h < 1.0f) {
+            return false;
+        }
+        if (mz8Var.c.y() != null) {
+            this.b.c.y().J(0, false, false);
+            this.b.c.y().D(true);
+        }
+        this.r = true;
+        this.h = 0.0f;
+        invalidate();
+        return true;
+    }
+
+    public final void b(mz8 mz8Var) {
+        if (this.b != mz8Var && mz8Var != null) {
+            ArrayList arrayList = mz8Var.e;
+            if (this.r) {
+                this.c = mz8Var;
+                return;
+            }
+            if (this.f) {
+                for (int i = 0; i < this.b.e.size(); i++) {
+                    ((oz8) this.b.e.get(i)).p0(null);
+                }
+                this.f = false;
+            }
+            mz8 mz8Var2 = this.b;
+            ArrayList arrayList2 = mz8Var2.j;
+            arrayList2.remove(this);
+            if (arrayList2.isEmpty() && mz8Var2.i) {
+                mz8Var2.b(true);
+                mz8Var2.i = false;
+            }
+            this.b = mz8Var;
+            if (!this.f) {
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    ((oz8) arrayList.get(i2)).p0(this);
+                }
+                this.f = true;
+            }
+        }
     }
 
     @Override
-    public final void a(int i) {
-        boolean z;
-        wz8 wz8Var = this.a;
-        int i2 = wz8Var.p1;
-        int i3 = 0;
-        if (i >= i2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (i != i2) {
-            wz8Var.p1 = i;
-        }
-        tg7 tg7Var = wz8Var.T0;
-        if (tg7Var != null) {
-            vz8 vz8Var = wz8Var.E0;
-            if (vz8Var != null) {
-                i3 = vz8Var.j();
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.b.j.add(this);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        if (this.f) {
+            for (int i = 0; i < this.b.e.size(); i++) {
+                ((oz8) this.b.e.get(i)).p0(null);
             }
-            tg7Var.b(i - i3, z);
+            this.f = false;
+        }
+        mz8 mz8Var = this.b;
+        ArrayList arrayList = mz8Var.j;
+        arrayList.remove(this);
+        if (arrayList.isEmpty() && mz8Var.i) {
+            mz8Var.b(true);
+            mz8Var.i = false;
         }
     }
 
     @Override
-    public final void b(float f, int i, int i2) {
-        lr5 lr5Var;
-        wz8 wz8Var = this.a;
-        wz8Var.B(f, i);
-        if (i2 == 0) {
-            int k = wz8Var.E0.k(i);
-            if (wz8Var.j1) {
-                k--;
-            }
-            wz8Var.getCurrentItemView();
-            int childCount = wz8Var.getChildCount();
-            for (int i3 = 0; i3 < childCount; i3++) {
-                View childAt = wz8Var.getChildAt(i3);
-                if (childAt instanceof bf0) {
-                    vz8 vz8Var = wz8Var.E0;
-                    int k2 = vz8Var.k(vz8Var.d.indexOf(childAt));
-                    if (wz8Var.j1) {
-                        k2--;
-                    }
-                    ImageReceiver imageReceiver = ((bf0) childAt).getImageReceiver();
-                    boolean z = imageReceiver.u0;
-                    if (k2 >= 0 && k2 < wz8Var.X0.size()) {
-                        if (k2 == k) {
-                            if (!z) {
-                                imageReceiver.u0 = true;
-                                imageReceiver.w0(false);
-                            }
-                            lr5 lr5Var2 = (lr5) wz8Var.X0.get(k2);
-                            if (lr5Var2 != null) {
-                                ze4 H = ze4.H(wz8Var.M0);
-                                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = lr5Var2.f;
-                                if (tL_fileLocationToBeDeprecated != null) {
-                                    ze4.K.b(new d24(H, tL_fileLocationToBeDeprecated, (byte) 19));
-                                }
-                            }
-                        } else if (z) {
-                            tm m = imageReceiver.m();
-                            if (m != null && (lr5Var = (lr5) wz8Var.X0.get(k2)) != null) {
-                                m.y(lr5Var.j, false, true);
-                            }
-                            imageReceiver.u0 = false;
-                            imageReceiver.x0();
-                        }
-                    }
+    public final void onDraw(Canvas canvas) {
+        if (this.b.b) {
+            boolean z = true;
+            if (!this.f) {
+                for (int i = 0; i < this.b.e.size(); i++) {
+                    ((oz8) this.b.e.get(i)).p0(this);
+                }
+                this.f = true;
+                if (!this.e) {
+                    this.e = true;
+                    post(new dk8(this, (byte) 20));
                 }
             }
+            if (!this.r) {
+                return;
+            }
+            long currentTimeMillis = System.currentTimeMillis();
+            this.h = Utilities.i(this.h + (((float) Utilities.k(currentTimeMillis - this.n, 20L, 0L)) / 4200.0f), 1.0f, 0.0f);
+            this.n = currentTimeMillis;
+            ProfileActivity profileActivity = this.a;
+            xw8 xw8Var = profileActivity.a;
+            int i2 = profileActivity.V2;
+            PointF pointF = this.d;
+            float f = 2.0f;
+            if (i2 >= 0) {
+                int i3 = 0;
+                while (true) {
+                    if (i3 >= xw8Var.getChildCount()) {
+                        break;
+                    }
+                    View childAt = xw8Var.getChildAt(i3);
+                    if (i2 == RecyclerView.S(childAt) && (childAt instanceof usb)) {
+                        hxa hxaVar = ((usb) childAt).a;
+                        pointF.set(hxaVar.getX() + childAt.getX() + xw8Var.getX() + ul.M(12.0f), (hxaVar.getMeasuredHeight() / 2.0f) + hxaVar.getY() + childAt.getY() + xw8Var.getY());
+                        break;
+                    }
+                    i3++;
+                }
+            }
+            float f2 = cy3.f();
+            this.b.c.i0((getWidth() - ul.M(f2)) / 2.0f, Math.max(0.0f, pointF.y - (ul.M(f2) * 0.5f)), ul.M(f2), ul.M(f2));
+            canvas.save();
+            canvas.scale(-1.0f, 1.0f, getWidth() / 2.0f, 0.0f);
+            mz8 mz8Var = null;
+            this.b.c.h(canvas, null);
+            this.b.c.setAlpha(1.0f - ((this.h - 0.9f) / 0.1f));
+            canvas.restore();
+            int M = ul.M(110.0f);
+            int size = this.b.d.size() - 1;
+            while (size >= 0) {
+                oz8 oz8Var = (oz8) this.b.d.get(size);
+                float f3 = size;
+                float s2 = ul.s(this.h, f3, this.b.d.size(), 1.8f);
+                float f4 = M;
+                boolean z2 = z;
+                float f5 = f4 * 0.88f;
+                float c = f10.c(f5, this.b.d.size() - 1, getWidth(), f);
+                float f6 = pointF.x;
+                float f7 = f;
+                float f8 = pointF.y;
+                float f9 = ((c - f6) * s2) + (f5 * f3) + f6;
+                double d = this.h;
+                PointF pointF2 = pointF;
+                float interpolation = n63.h.getInterpolation(Utilities.i(s2 / 0.4f, 1.0f, 0.0f));
+                float f10 = (f4 / f7) * interpolation;
+                float f11 = f4 * interpolation;
+                oz8Var.i0(f9 - f10, (f8 - ((f8 + f4) * ((float) Math.pow(d, 2.0d)))) - f10, f11, f11);
+                oz8Var.h(canvas, null);
+                size--;
+                mz8Var = null;
+                pointF = pointF2;
+                z = z2;
+                f = f7;
+            }
+            mz8 mz8Var2 = mz8Var;
+            if (this.h >= 1.0f) {
+                this.r = false;
+                b(this.c);
+                this.c = mz8Var2;
+                return;
+            }
+            invalidate();
         }
-    }
-
-    @Override
-    public final void c(int i) {
     }
 }

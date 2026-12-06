@@ -1,42 +1,68 @@
 package defpackage;
-public final class iv2 {
-    public String a;
 
-    public static iv2 a(l48 l48Var) {
-        String str;
-        String str2;
-        l48Var.O(2);
-        int A = l48Var.A();
-        int i = A >> 1;
-        int A2 = ((A & 1) << 5) | ((l48Var.A() >> 3) & 31);
-        if (i != 4 && i != 5 && i != 7 && i != 8) {
-            if (i == 9) {
-                str = "dvav";
-            } else if (i == 10) {
-                str = "dav1";
-            } else {
-                return null;
-            }
-        } else {
-            str = "dvhe";
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import java.io.Serializable;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+public final class iv2 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final Serializable e;
+    public final Object f;
+
+    public iv2(int i, int i2, int i3, Serializable serializable, Object obj, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = serializable;
+        this.f = obj;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.f;
+        Serializable serializable = this.e;
+        int i = this.d;
+        int i2 = this.c;
+        int i3 = this.b;
+        switch (b) {
+            case 0:
+                ConnectionsManager.lambda$onCaptchaCheck$28(i3, i2, i, (String) serializable, (String) obj);
+                return;
+            default:
+                Bitmap[] bitmapArr = (Bitmap[]) serializable;
+                mkc mkcVar = (mkc) obj;
+                Bitmap createBitmap = Bitmap.createBitmap(i3, i2, Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(createBitmap);
+                Path path = new Path();
+                RectF rectF = new RectF();
+                rectF.set(0.0f, 0.0f, createBitmap.getWidth(), createBitmap.getHeight());
+                float f = i;
+                path.addRoundRect(rectF, f, f, Path.Direction.CW);
+                canvas.clipPath(path);
+                for (int i4 = 0; i4 < bitmapArr.length; i4++) {
+                    if (bitmapArr[i4] != null) {
+                        canvas.save();
+                        canvas.translate(createBitmap.getWidth() / 2.0f, createBitmap.getHeight() / 2.0f);
+                        float max = Math.max(createBitmap.getWidth() / bitmapArr[i4].getWidth(), createBitmap.getHeight() / bitmapArr[i4].getHeight());
+                        canvas.scale(max, max);
+                        canvas.translate((-bitmapArr[i4].getWidth()) / 2.0f, (-bitmapArr[i4].getHeight()) / 2.0f);
+                        canvas.drawBitmap(bitmapArr[i4], 0.0f, 0.0f, (Paint) null);
+                        canvas.restore();
+                        ul.y2(bitmapArr[i4]);
+                    }
+                }
+                Utilities.stackBlurBitmap(createBitmap, 1);
+                ul.e3(new yo8(mkcVar, createBitmap, (byte) 5));
+                return;
         }
-        StringBuilder sb = new StringBuilder(str);
-        String str3 = ".";
-        if (i >= 10) {
-            str2 = ".";
-        } else {
-            str2 = ".0";
-        }
-        sb.append(str2);
-        sb.append(i);
-        if (A2 < 10) {
-            str3 = ".0";
-        }
-        sb.append(str3);
-        sb.append(A2);
-        String sb2 = sb.toString();
-        ?? obj = new Object();
-        obj.a = sb2;
-        return obj;
     }
 }

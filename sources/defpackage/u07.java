@@ -1,15 +1,16 @@
 package defpackage;
+public final class u07 implements Runnable {
+    public final byte a;
+    public final v07 b;
 
-import android.os.Build;
-import android.os.Bundle;
-public final class u07 {
-    public byte a = 1;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public Bundle e;
+    public u07(v07 v07Var, byte b) {
+        this.a = b;
+        this.b = v07Var;
+    }
 
-    public u07() {
-        this.b = Build.VERSION.SDK_INT >= 30;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        this.b.m();
     }
 }

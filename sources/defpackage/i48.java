@@ -1,43 +1,105 @@
 package defpackage;
-public final class i48 extends y1 {
-    public final h48 a = new jn6();
-    public final sa6 b = new sa6();
 
-    @Override
-    public final void a(java.lang.CharSequence r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i48.a(java.lang.CharSequence):void");
+import android.graphics.Color;
+import java.util.Arrays;
+public final class i48 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public boolean f;
+    public int g;
+    public int h;
+    public float[] i;
+
+    public i48(int i, int i2) {
+        this.a = Color.red(i);
+        this.b = Color.green(i);
+        this.c = Color.blue(i);
+        this.d = i;
+        this.e = i2;
     }
 
-    @Override
-    public final boolean c() {
-        return true;
-    }
-
-    @Override
-    public final void d() {
-        if (this.b.b.length() == 0) {
-            this.a.g();
+    public final void a() {
+        int o;
+        int o2;
+        if (!this.f) {
+            int i = this.d;
+            int i2 = qo2.i(4.5f, -1, i);
+            int i3 = qo2.i(3.0f, -1, i);
+            if (i2 != -1 && i3 != -1) {
+                this.h = qo2.o(-1, i2);
+                this.g = qo2.o(-1, i3);
+                this.f = true;
+                return;
+            }
+            int i4 = qo2.i(4.5f, -16777216, i);
+            int i5 = qo2.i(3.0f, -16777216, i);
+            if (i4 != -1 && i5 != -1) {
+                this.h = qo2.o(-16777216, i4);
+                this.g = qo2.o(-16777216, i5);
+                this.f = true;
+                return;
+            }
+            if (i2 != -1) {
+                o = qo2.o(-1, i2);
+            } else {
+                o = qo2.o(-16777216, i4);
+            }
+            this.h = o;
+            if (i3 != -1) {
+                o2 = qo2.o(-1, i3);
+            } else {
+                o2 = qo2.o(-16777216, i5);
+            }
+            this.g = o2;
+            this.f = true;
         }
     }
 
-    @Override
-    public final fl0 e() {
-        return this.a;
+    public final float[] b() {
+        float[] fArr = this.i;
+        if (fArr == null) {
+            fArr = new float[3];
+            this.i = fArr;
+        }
+        qo2.c(this.a, this.b, this.c, fArr);
+        return this.i;
     }
 
-    @Override
-    public final void g(vt5 vt5Var) {
-        StringBuilder sb = this.b.b;
-        if (sb.length() > 0) {
-            vt5Var.a(sb.toString(), this.a);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && i48.class == obj.getClass()) {
+            i48 i48Var = (i48) obj;
+            if (this.e == i48Var.e && this.d == i48Var.d) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override
-    public final hm2 h(pr3 pr3Var) {
-        if (!pr3Var.h) {
-            return hm2.a(pr3Var.b);
-        }
-        return null;
+    public final int hashCode() {
+        return (this.d * 31) + this.e;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(i48.class.getSimpleName());
+        sb.append(" [RGB: #");
+        sb.append(Integer.toHexString(this.d));
+        sb.append("] [HSL: ");
+        sb.append(Arrays.toString(b()));
+        sb.append("] [Population: ");
+        sb.append(this.e);
+        sb.append("] [Title Text: #");
+        a();
+        sb.append(Integer.toHexString(this.g));
+        sb.append("] [Body Text: #");
+        a();
+        sb.append(Integer.toHexString(this.h));
+        sb.append(']');
+        return sb.toString();
     }
 }

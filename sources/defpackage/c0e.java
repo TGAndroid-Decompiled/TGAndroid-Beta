@@ -1,83 +1,60 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class c0e {
-    public final byte a;
-    public Object b;
-    public Object c;
-    public Object d;
+import java.util.Iterator;
+public final class c0e extends qvd {
+    public final transient Object s;
 
-    public c0e(String str, byte b) {
-        this.a = b;
-        switch (b) {
-            case 5:
-                du9 du9Var = new du9((byte) 29, false);
-                this.c = du9Var;
-                this.d = du9Var;
-                this.b = str;
-                return;
-            default:
-                du9 du9Var2 = new du9((byte) 27, false);
-                this.c = du9Var2;
-                this.d = du9Var2;
-                this.b = str;
-                return;
-        }
+    public c0e(Object obj) {
+        super((byte) 4);
+        this.s = obj;
     }
 
-    public final String toString() {
-        String str = "";
-        switch (this.a) {
-            case 0:
-                StringBuilder sb = new StringBuilder(32);
-                sb.append((String) this.b);
-                sb.append('{');
-                du9 du9Var = (du9) ((du9) this.c).d;
-                while (du9Var != null) {
-                    Object obj = du9Var.c;
-                    sb.append(str);
-                    String str2 = (String) du9Var.b;
-                    if (str2 != null) {
-                        sb.append(str2);
-                        sb.append('=');
-                    }
-                    if (obj != null && obj.getClass().isArray()) {
-                        String deepToString = Arrays.deepToString(new Object[]{obj});
-                        sb.append((CharSequence) deepToString, 1, deepToString.length() - 1);
-                    } else {
-                        sb.append(obj);
-                    }
-                    du9Var = (du9) du9Var.d;
-                    str = ", ";
-                }
-                sb.append('}');
-                return sb.toString();
-            case 5:
-                StringBuilder sb2 = new StringBuilder(32);
-                sb2.append((String) this.b);
-                sb2.append('{');
-                du9 du9Var2 = (du9) ((du9) this.c).d;
-                while (du9Var2 != null) {
-                    Object obj2 = du9Var2.c;
-                    sb2.append(str);
-                    String str3 = (String) du9Var2.b;
-                    if (str3 != null) {
-                        sb2.append(str3);
-                        sb2.append('=');
-                    }
-                    if (obj2 != null && obj2.getClass().isArray()) {
-                        String deepToString2 = Arrays.deepToString(new Object[]{obj2});
-                        sb2.append((CharSequence) deepToString2, 1, deepToString2.length() - 1);
-                    } else {
-                        sb2.append(obj2);
-                    }
-                    du9Var2 = (du9) du9Var2.d;
-                    str = ", ";
-                }
-                sb2.append('}');
-                return sb2.toString();
-            default:
-                return super.toString();
+    @Override
+    public final bvd A() {
+        Object[] objArr = {this.s};
+        for (int i = 0; i < 1; i++) {
+            htd htdVar = bvd.n;
+            if (objArr[i] == null) {
+                i8d.i(to9.k(i, "at index "));
+                return null;
+            }
         }
+        return bvd.A(1, objArr);
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        return this.s.equals(obj);
+    }
+
+    @Override
+    public final int hashCode() {
+        return this.s.hashCode();
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new kxd(this.s);
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        objArr[0] = this.s;
+        return 1;
+    }
+
+    @Override
+    public final int size() {
+        return 1;
+    }
+
+    @Override
+    public final String toString() {
+        return xg4.y("[", this.s.toString(), "]");
+    }
+
+    @Override
+    public final rhc u() {
+        return new kxd(this.s);
     }
 }

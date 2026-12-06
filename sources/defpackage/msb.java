@@ -1,37 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-public final class msb extends ya6 {
-    public final byte M;
-    public final nsb N;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class msb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final int b;
+    public final osb c;
 
-    public msb(nsb nsbVar, Context context, hvb hvbVar, byte b) {
-        super(context, hvbVar);
-        this.M = b;
-        this.N = nsbVar;
+    public msb(osb osbVar, int i, byte b) {
+        this.a = b;
+        this.c = osbVar;
+        this.b = i;
     }
 
     @Override
-    public final int c() {
-        byte b = this.M;
-        nsb nsbVar = this.N;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        int i = this.b;
+        osb osbVar = this.c;
         switch (b) {
             case 0:
-                return nsbVar.a(super.c());
+                osbVar.r = 0;
+                osbVar.setBackgroundColor(i);
+                osbVar.invalidate();
+                return;
             default:
-                return nsbVar.a(super.c());
-        }
-    }
-
-    @Override
-    public final int d(int i) {
-        byte b = this.M;
-        nsb nsbVar = this.N;
-        switch (b) {
-            case 0:
-                return nsbVar.a(i);
-            default:
-                return nsbVar.a(i);
+                osbVar.setBackgroundColor(i);
+                osbVar.r = 0;
+                osbVar.invalidate();
+                return;
         }
     }
 }

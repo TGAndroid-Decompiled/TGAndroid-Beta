@@ -1,4 +1,6 @@
 package defpackage;
-public final class lkc {
-    public static final lkc a = new Object();
+
+import android.view.View;
+public interface lkc {
+    Boolean h(yfc yfcVar, View view, Integer num, Float f, Float f2);
 }

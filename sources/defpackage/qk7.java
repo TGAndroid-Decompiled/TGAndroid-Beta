@@ -1,184 +1,115 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-public final class qk7 extends th0 implements Handler.Callback {
-    public final fcf K;
-    public final o84 L;
-    public final Handler M;
-    public final nk7 N;
-    public l7f O;
-    public boolean P;
-    public boolean Q;
-    public long R;
-    public lk7 S;
-    public long T;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.util.Log;
+import java.util.List;
+public final class qk7 {
+    public byte a;
+    public int b;
+    public String c;
+    public Object d;
+    public Object e;
 
-    public qk7(o84 o84Var, Looper looper) {
-        super(5);
-        Handler handler;
-        fcf fcfVar = fcf.d;
-        this.L = o84Var;
-        if (looper == null) {
-            handler = null;
-        } else {
-            String str = wjc.a;
-            handler = new Handler(looper, this);
+    public static String b(ol4 ol4Var) {
+        ol4Var.a();
+        dm4 dm4Var = ol4Var.c;
+        String str = dm4Var.e;
+        if (str != null) {
+            return str;
         }
-        this.M = handler;
-        this.K = fcfVar;
-        this.N = new nk7();
-        this.T = -9223372036854775807L;
-    }
-
-    @Override
-    public final void B(long r12, long r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qk7.B(long, long):void");
-    }
-
-    @Override
-    public final int G(mr4 mr4Var) {
-        int i;
-        if (this.K.m(mr4Var)) {
-            if (mr4Var.X == 0) {
-                i = 4;
-            } else {
-                i = 2;
-            }
-            return wx6.a(i, 0, 0, 0);
+        ol4Var.a();
+        String str2 = dm4Var.b;
+        if (!str2.startsWith("1:")) {
+            return str2;
         }
-        return wx6.a(0, 0, 0, 0);
+        String[] split = str2.split(":");
+        if (split.length < 2) {
+            return null;
+        }
+        String str3 = split[1];
+        if (str3.isEmpty()) {
+            return null;
+        }
+        return str3;
     }
 
-    public final void K(lk7 lk7Var, ArrayList arrayList) {
-        int i = 0;
-        while (true) {
-            jk7[] jk7VarArr = lk7Var.a;
-            if (i < jk7VarArr.length) {
-                mr4 a = jk7VarArr[i].a();
-                if (a != null) {
-                    fcf fcfVar = this.K;
-                    if (fcfVar.m(a)) {
-                        l7f e = fcfVar.e(a);
-                        byte[] c = jk7VarArr[i].c();
-                        c.getClass();
-                        nk7 nk7Var = this.N;
-                        nk7Var.clear();
-                        nk7Var.b(c.length);
-                        ByteBuffer byteBuffer = nk7Var.c;
-                        String str = wjc.a;
-                        byteBuffer.put(c);
-                        nk7Var.c();
-                        lk7 a2 = e.a(nk7Var);
-                        if (a2 != null) {
-                            K(a2, arrayList);
+    public final synchronized String a() {
+        if (this.c == null) {
+            f();
+        }
+        return this.c;
+    }
+
+    public final synchronized int c() {
+        PackageInfo d;
+        if (this.b == 0 && (d = d("com.google.android.gms")) != null) {
+            this.b = d.versionCode;
+        }
+        return this.b;
+    }
+
+    public final PackageInfo d(String str) {
+        try {
+            return ((Context) this.d).getPackageManager().getPackageInfo(str, 0);
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.w("FirebaseMessaging", "Failed to find package " + e);
+            return null;
+        }
+    }
+
+    public final boolean e() {
+        byte b;
+        synchronized (this) {
+            b = this.a;
+            if (b == 0) {
+                PackageManager packageManager = ((Context) this.d).getPackageManager();
+                if (packageManager.checkPermission("com.google.android.c2dm.permission.SEND", "com.google.android.gms") == -1) {
+                    Log.e("FirebaseMessaging", "Google Play services missing or without correct permission.");
+                    b = 0;
+                } else {
+                    if (!m4f.a()) {
+                        Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
+                        intent.setPackage("com.google.android.gms");
+                        List<ResolveInfo> queryIntentServices = packageManager.queryIntentServices(intent, 0);
+                        if (queryIntentServices != null && queryIntentServices.size() > 0) {
+                            this.a = (byte) 1;
+                            b = 1;
                         }
-                        i++;
+                    }
+                    Intent intent2 = new Intent("com.google.iid.TOKEN_REQUEST");
+                    intent2.setPackage("com.google.android.gms");
+                    List<ResolveInfo> queryBroadcastReceivers = packageManager.queryBroadcastReceivers(intent2, 0);
+                    if (queryBroadcastReceivers != null && queryBroadcastReceivers.size() > 0) {
+                        this.a = (byte) 2;
+                        b = 2;
+                    } else {
+                        Log.w("FirebaseMessaging", "Failed to resolve IID implementation package, falling back");
+                        if (m4f.a()) {
+                            this.a = (byte) 2;
+                            b = 2;
+                        } else {
+                            this.a = (byte) 1;
+                            b = 1;
+                        }
                     }
                 }
-                arrayList.add(jk7VarArr[i]);
-                i++;
-            } else {
-                return;
             }
         }
-    }
-
-    public final long L(long j) {
-        boolean z;
-        boolean z2 = false;
-        if (j != -9223372036854775807L) {
-            z = true;
-        } else {
-            z = false;
-        }
-        q4f.p(z);
-        if (this.T != -9223372036854775807L) {
-            z2 = true;
-        }
-        q4f.p(z2);
-        return j - this.T;
-    }
-
-    public final void M(lk7 lk7Var) {
-        o84 o84Var = this.L;
-        t84 t84Var = o84Var.a;
-        vx6 vx6Var = t84Var.o0;
-        nc6 nc6Var = t84Var.m;
-        tx6 a = vx6Var.a();
-        int i = 0;
-        while (true) {
-            jk7[] jk7VarArr = lk7Var.a;
-            if (i >= jk7VarArr.length) {
-                break;
-            }
-            jk7VarArr[i].b(a);
-            i++;
-        }
-        t84Var.o0 = new vx6(a);
-        vx6 S0 = t84Var.S0();
-        if (!S0.equals(t84Var.Q)) {
-            t84Var.Q = S0;
-            nc6Var.c(14, new kw3(o84Var, (byte) 12));
-        }
-        nc6Var.c(28, new kw3(lk7Var, (byte) 13));
-        nc6Var.b();
-    }
-
-    @Override
-    public final boolean handleMessage(Message message) {
-        if (message.what == 1) {
-            M((lk7) message.obj);
+        if (b != 0) {
             return true;
         }
-        xob.b();
         return false;
     }
 
-    @Override
-    public final String l() {
-        return "MetadataRenderer";
-    }
-
-    @Override
-    public final boolean n() {
-        return this.Q;
-    }
-
-    @Override
-    public final boolean o() {
-        return true;
-    }
-
-    @Override
-    public final void q() {
-        this.S = null;
-        this.O = null;
-        this.T = -9223372036854775807L;
-    }
-
-    @Override
-    public final void s(long j, boolean z, boolean z2) {
-        this.S = null;
-        this.P = false;
-        this.Q = false;
-    }
-
-    @Override
-    public final void y(mr4[] mr4VarArr, long j, long j2, d47 d47Var) {
-        this.O = this.K.e(mr4VarArr[0]);
-        lk7 lk7Var = this.S;
-        if (lk7Var != null) {
-            long j3 = lk7Var.b;
-            long j4 = (this.T + j3) - j2;
-            if (j3 != j4) {
-                lk7Var = new lk7(j4, lk7Var.a);
-            }
-            this.S = lk7Var;
+    public final synchronized void f() {
+        PackageInfo d = d(((Context) this.d).getPackageName());
+        if (d != null) {
+            this.c = Integer.toString(d.versionCode);
+            this.e = d.versionName;
         }
-        this.T = j2;
     }
 }

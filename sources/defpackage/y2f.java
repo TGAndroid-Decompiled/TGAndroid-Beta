@@ -1,9 +1,8 @@
 package defpackage;
 public abstract class y2f {
-    public static void a() {
-        for (int i = 0; i < 4; i++) {
-            kh7.s1(i).a4.edit().remove("news_src_archive_answered").remove("news_src_folders_answered").remove("news_tr_answered").remove("news_pinch_done").apply();
-            pl.e3(new ex0(i, (byte) 6));
-        }
+    public static long a(long j) {
+        long j2 = (j ^ (j >>> 33)) * (-49064778989728563L);
+        long j3 = (j2 ^ (j2 >>> 33)) * (-4265267296055464877L);
+        return j3 ^ (j3 >>> 33);
     }
 }

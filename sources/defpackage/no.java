@@ -1,12 +1,12 @@
 package defpackage;
-public final class no {
-    public final vv5 a;
-    public final lo b;
-    public final String c;
 
-    public no(String str, vv5 vv5Var, lo loVar) {
-        this.c = str;
-        this.a = vv5Var;
-        this.b = loVar;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.OvershootInterpolator;
+public abstract class no {
+    public static final DecelerateInterpolator a = new DecelerateInterpolator();
+
+    static {
+        new DecelerateInterpolator(1.78f);
+        new OvershootInterpolator(3.2f);
     }
 }

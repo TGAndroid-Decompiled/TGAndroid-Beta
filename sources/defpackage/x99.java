@@ -1,29 +1,44 @@
 package defpackage;
+public final class x99 {
+    public final hy4 a;
+    public final String b;
+    public final Object[] c;
+    public final int d;
 
-import org.telegram.tgnet.TLObject;
-public final class x99 implements Runnable {
-    public final byte a;
-    public final ga9 b;
-    public final TLObject c;
-
-    public x99(ga9 ga9Var, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = ga9Var;
-        this.c = tLObject;
+    public x99(hy4 hy4Var, String str, Object[] objArr) {
+        this.a = hy4Var;
+        this.b = str;
+        this.c = objArr;
+        char charAt = str.charAt(0);
+        if (charAt < 55296) {
+            this.d = charAt;
+            return;
+        }
+        int i = charAt & 8191;
+        int i2 = 13;
+        int i3 = 1;
+        while (true) {
+            int i4 = i3 + 1;
+            char charAt2 = str.charAt(i3);
+            if (charAt2 >= 55296) {
+                i |= (charAt2 & 8191) << i2;
+                i2 += 13;
+                i3 = i4;
+            } else {
+                this.d = i | (charAt2 << i2);
+                return;
+            }
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        TLObject tLObject = this.c;
-        ga9 ga9Var = this.b;
-        switch (b) {
-            case 0:
-                rt7.f(ga9Var.b).d(new x99(ga9Var, tLObject, (byte) 1));
-                return;
-            default:
-                ga9Var.b(tLObject);
-                return;
+    public final int a() {
+        int i = this.d;
+        if ((i & 1) != 0) {
+            return 1;
         }
+        if ((i & 4) == 4) {
+            return 3;
+        }
+        return 2;
     }
 }

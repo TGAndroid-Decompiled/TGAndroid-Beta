@@ -1,6 +1,10 @@
 package defpackage;
 public interface i47 {
-    Object a();
+    i47 a();
 
-    nzb b();
+    i47 b();
+
+    i47 c(grf grfVar);
+
+    uh0 d(tx6 tx6Var);
 }

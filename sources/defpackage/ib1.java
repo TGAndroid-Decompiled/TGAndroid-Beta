@@ -1,56 +1,84 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-public final class ib1 extends ly0 {
-    public final hb1 h1;
-    public final zo5[] i1;
-    public final lb1 j1;
+import java.nio.ByteBuffer;
+public final class ib1 extends yh0 {
+    public final wb3 K;
+    public final r48 L;
+    public t84 M;
+    public long N;
 
-    public ib1(Activity activity, zo5[] zo5VarArr, int i, lb1 lb1Var) {
-        super(activity, false);
-        this.i1 = zo5VarArr;
-        this.j1 = lb1Var;
-        zo5VarArr[0].setFragmentStack(new ArrayList());
-        hb1 hb1Var = new hb1(this, i);
-        this.h1 = hb1Var;
-        hb1Var.E = true;
-        ((ActionBarLayout) zo5VarArr[0]).b(-1, hb1Var);
-        ((ActionBarLayout) zo5VarArr[0]).e0();
-        ViewGroup view = zo5VarArr[0].getView();
-        int i2 = this.s0;
-        view.setPadding(i2, 0, i2, 0);
-        hb1Var.O = lb1Var;
-        if (lb1Var.V() != null) {
-            hb1Var.c.setText(lb1Var.V());
+    public ib1() {
+        super(6);
+        this.K = new wb3(1, 0);
+        this.L = new r48();
+    }
+
+    @Override
+    public final void B(long j, long j2) {
+        boolean z;
+        float[] fArr;
+        while (!m() && this.N < 100000 + j) {
+            wb3 wb3Var = this.K;
+            wb3Var.clear();
+            xp4 xp4Var = this.c;
+            xp4Var.b();
+            if (A(xp4Var, wb3Var, 0) == -4 && !wb3Var.isEndOfStream()) {
+                long j3 = wb3Var.e;
+                this.N = j3;
+                if (j3 < this.x) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (this.M != null && !z) {
+                    wb3Var.e();
+                    ByteBuffer byteBuffer = wb3Var.c;
+                    String str = dkc.a;
+                    if (byteBuffer.remaining() != 16) {
+                        fArr = null;
+                    } else {
+                        byte[] array = byteBuffer.array();
+                        int limit = byteBuffer.limit();
+                        r48 r48Var = this.L;
+                        r48Var.L(limit, array);
+                        r48Var.N(byteBuffer.arrayOffset() + 4);
+                        float[] fArr2 = new float[3];
+                        for (int i = 0; i < 3; i++) {
+                            fArr2[i] = Float.intBitsToFloat(r48Var.o());
+                        }
+                        fArr = fArr2;
+                    }
+                    if (fArr != null) {
+                        this.M.a();
+                    }
+                }
+            } else {
+                return;
+            }
         }
-        this.b = zo5VarArr[0].getView();
-        this.u0 = false;
-        setOnDismissListener(new o1(this, (byte) 10));
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.i1[0] = null;
-        this.j1.onDismiss();
-    }
-
-    @Override
-    public final void onBackPressed() {
-        zo5[] zo5VarArr = this.i1;
-        zo5 zo5Var = zo5VarArr[0];
-        if (zo5Var != null && zo5Var.getFragmentStack().size() > 1) {
-            ((ActionBarLayout) zo5VarArr[0]).G();
-        } else {
-            super.onBackPressed();
+    public final void d(int i, Object obj) {
+        if (i == 8) {
+            this.M = (t84) obj;
         }
     }
 
     @Override
-    public final boolean z() {
-        return false;
+    public final void q() {
+        t84 t84Var = this.M;
+        if (t84Var != null) {
+            t84Var.c();
+        }
+    }
+
+    @Override
+    public final void s(long j, boolean z, boolean z2) {
+        this.N = Long.MIN_VALUE;
+        t84 t84Var = this.M;
+        if (t84Var != null) {
+            t84Var.c();
+        }
     }
 }

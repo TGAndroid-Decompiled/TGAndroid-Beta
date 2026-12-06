@@ -1,4 +1,8 @@
 package defpackage;
+
+import java.util.ArrayList;
 public interface ke8 {
-    void d(le8 le8Var);
+    void F();
+
+    void h(ArrayList arrayList);
 }

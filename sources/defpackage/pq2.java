@@ -1,35 +1,50 @@
 package defpackage;
+public final class pq2 extends ee3 {
+    public final qq2 F;
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-public final class pq2 implements DialogInterface.OnCancelListener {
-    public final byte a;
-    public final int b;
-    public final int c;
-    public final Object d;
-
-    public pq2(int i, int i2, Object obj, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
-        this.d = obj;
+    public pq2(qq2 qq2Var) {
+        this.F = qq2Var;
     }
 
     @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        Object obj = this.d;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                ((qd[]) obj)[0] = null;
-                return;
-            default:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                ((yjc) obj).a(null, "CANCELLED");
-                return;
-        }
+    public final void M() {
+        qq2 qq2Var = this.F;
+        sq2 sq2Var = qq2Var.f;
+        int i = sq2.L1;
+        sq2Var.b.invalidate();
+        qq2Var.c.invalidate();
+    }
+
+    @Override
+    public final void O() {
+        qq2 qq2Var = this.F;
+        sq2 sq2Var = qq2Var.f;
+        int i = sq2.L1;
+        sq2Var.b.invalidate();
+        qq2Var.c.invalidate();
+    }
+
+    @Override
+    public final void P(ef9 ef9Var) {
+        qq2 qq2Var = this.F;
+        sq2 sq2Var = qq2Var.f;
+        int i = sq2.L1;
+        sq2Var.b.invalidate();
+        qq2Var.c.invalidate();
+        qq2Var.d.invalidate();
+    }
+
+    @Override
+    public final void Q() {
+        qq2 qq2Var = this.F;
+        sq2 sq2Var = qq2Var.f;
+        int i = sq2.L1;
+        sq2Var.b.invalidate();
+        qq2Var.c.invalidate();
+    }
+
+    @Override
+    public final boolean t(ef9 ef9Var) {
+        return true;
     }
 }

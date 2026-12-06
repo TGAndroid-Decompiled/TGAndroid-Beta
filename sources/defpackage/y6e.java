@@ -1,15 +1,17 @@
 package defpackage;
-public final class y6e implements gx7 {
+public final class y6e implements nx7 {
     public static final y6e a = new Object();
-    public static final ud4 b = new ud4("identifyLanguageConfidenceThreshold", a10.n(wub.p(ild.class, new akd(1))));
-    public static final ud4 c = new ud4("identifyAllLanguagesConfidenceThreshold", a10.n(wub.p(ild.class, new akd(2))));
-    public static final ud4 d = new ud4("confidenceThreshold", a10.n(wub.p(ild.class, new akd(3))));
+
+    static {
+        pvb.y(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, new ijd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
 
     @Override
     public final void a(Object obj, Object obj2) {
-        hx7 hx7Var = (hx7) obj2;
-        hx7Var.a(b, null);
-        hx7Var.a(c, null);
-        hx7Var.a(d, ((jte) obj).a);
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

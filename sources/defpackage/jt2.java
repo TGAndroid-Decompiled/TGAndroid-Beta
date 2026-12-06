@@ -1,82 +1,67 @@
 package defpackage;
 
-import sun.misc.Unsafe;
+import android.graphics.Paint;
+import android.util.Pair;
+import java.util.Arrays;
+import java.util.List;
 public abstract class jt2 {
-    public static final long a;
-    public static final long b;
-    public static final int c = 0;
-    private volatile Object _next$volatile;
-    private volatile Object _prev$volatile;
+    public static final List a = Arrays.asList("🏻", "🏼", "🏽", "🏾", "🏿");
+    public static final Paint b = new Paint(2);
 
-    static {
-        Unsafe unsafe = rx.a;
-        a = unsafe.objectFieldOffset(jt2.class.getDeclaredField("_next$volatile"));
-        b = unsafe.objectFieldOffset(jt2.class.getDeclaredField("_prev$volatile"));
-    }
-
-    public jt2(a6a a6aVar) {
-        this._prev$volatile = a6aVar;
-    }
-
-    public final void b() {
-        rx.a.putObjectVolatile(this, b, (Object) null);
-    }
-
-    public final jt2 c() {
-        Object objectVolatile = rx.a.getObjectVolatile(this, a);
-        if (objectVolatile == tf3.a) {
-            return null;
-        }
-        return (jt2) objectVolatile;
-    }
-
-    public abstract boolean d();
-
-    public final void e() {
-        jt2 jt2Var;
-        jt2 jt2Var2;
-        Unsafe unsafe;
-        if (c() == null) {
-            return;
-        }
-        while (true) {
-            Unsafe unsafe2 = rx.a;
-            long j = b;
-            jt2 jt2Var3 = (jt2) unsafe2.getObjectVolatile(this, j);
-            while (jt2Var3 != null && jt2Var3.d()) {
-                jt2Var3 = (jt2) rx.a.getObjectVolatile(jt2Var3, j);
+    public static ht2 a(String str, Integer num, Integer num2) {
+        Pair c;
+        if (str != null && (c = c(str)) != null) {
+            if (num == null) {
+                num = (Integer) c.first;
             }
-            jt2 c2 = c();
-            c2.getClass();
-            do {
-                jt2Var = c2;
-                if (!jt2Var.d()) {
-                    break;
-                }
-                c2 = jt2Var.c();
-            } while (c2 != null);
-            while (true) {
-                Object objectVolatile = rx.a.getObjectVolatile(jt2Var, j);
-                if (((jt2) objectVolatile) == null) {
-                    jt2Var2 = null;
-                } else {
-                    jt2Var2 = jt2Var3;
-                }
-                do {
-                    unsafe = rx.a;
-                    if (unsafe.compareAndSwapObject(jt2Var, b, objectVolatile, jt2Var2)) {
-                        break;
+            it2 it2Var = new it2(num.intValue(), 0);
+            if (num2 == null) {
+                num2 = (Integer) c.second;
+            }
+            it2 it2Var2 = new it2(num2.intValue(), 1);
+            ?? ux3Var = new ux3();
+            ux3Var.c = it2Var;
+            ux3Var.d = it2Var2;
+            return ux3Var;
+        }
+        return null;
+    }
+
+    public static int b(String str) {
+        if (str == null) {
+            return -1;
+        }
+        return a.indexOf(str.substring(str.length() - 2));
+    }
+
+    public static Pair c(String str) {
+        int i;
+        String[] split;
+        int i2 = -1;
+        if (str.startsWith("🤝")) {
+            if (str.length() != 2) {
+                if (str.length() == 4) {
+                    i = b(str);
+                    if (i >= 0) {
+                        i2 = i;
                     }
-                } while (unsafe.getObjectVolatile(jt2Var, j) == objectVolatile);
-            }
-            if (jt2Var3 != null) {
-                unsafe.putObjectVolatile(jt2Var3, a, jt2Var);
-            }
-            if (!jt2Var.d() || jt2Var.c() == null) {
-                if (jt2Var3 == null || !jt2Var3.d()) {
-                    return;
+                    split = str.split("\u200d");
+                    if (split.length != 2 && split[0].startsWith("🫱") && split[1].startsWith("🫲")) {
+                        if (split[0].length() == 2 || (split[0].length() == 4 && (i = b(split[0])) >= 0)) {
+                            if (split[1].length() == 2 || (split[1].length() == 4 && (i2 = b(split[1])) >= 0)) {
+                                return new Pair(Integer.valueOf(i), Integer.valueOf(i2));
+                            }
+                            return null;
+                        }
+                        return null;
+                    }
+                    return null;
                 }
             }
+            return new Pair(Integer.valueOf(i2), Integer.valueOf(i2));
         }
+        i = -1;
+        split = str.split("\u200d");
+        return split.length != 2 ? null : null;
     }
 }

@@ -1,92 +1,53 @@
 package defpackage;
 
-import android.window.BackEvent;
-import android.window.OnBackAnimationCallback;
+import android.os.Bundle;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class h66 implements OnBackAnimationCallback {
-    public boolean b;
-    public boolean e;
-    public final LaunchActivity f;
-    public final co a = new co((int[]) null);
-    public boolean c = false;
-    public boolean d = false;
+public final class h66 implements fh7 {
+    public final uh5 a;
+    public final boolean[] b;
+    public final Bundle c;
+    public final TLRPC.ChatInvite d;
+    public final LaunchActivity e;
 
-    public h66(LaunchActivity launchActivity) {
-        this.f = launchActivity;
+    public h66(LaunchActivity launchActivity, uh5 uh5Var, boolean[] zArr, Bundle bundle, TLRPC.ChatInvite chatInvite) {
+        this.e = launchActivity;
+        this.a = uh5Var;
+        this.b = zArr;
+        this.c = bundle;
+        this.d = chatInvite;
     }
 
-    public final void onBackCancelled() {
-        ActionBarLayout actionBarLayout;
-        this.c = false;
-        this.d = false;
-        if (this.b) {
-            this.a.e();
-            this.b = false;
+    @Override
+    public final void a() {
+        LaunchActivity launchActivity = this.e;
+        if (!launchActivity.isFinishing()) {
+            xj.r0((e) f10.g(1, launchActivity.e0), null, fg6.M0(2131748822, null), null);
         }
-        if (!pl.Q1() && (actionBarLayout = this.f.p0) != null && actionBarLayout.j1) {
-            actionBarLayout.j1 = false;
-            actionBarLayout.d(true);
-        }
-    }
-
-    public final void onBackInvoked() {
-        this.d = true;
-        if (this.b) {
-            this.a.e();
-            this.b = false;
-        }
-        boolean Q1 = pl.Q1();
-        LaunchActivity launchActivity = this.f;
-        if (Q1) {
-            launchActivity.onBackPressed();
-        } else if (!launchActivity.d0(true)) {
-        } else {
-            ActionBarLayout actionBarLayout = launchActivity.p0;
-            if (actionBarLayout != null) {
-                if (!actionBarLayout.j1) {
-                    actionBarLayout.G();
-                    return;
-                }
-                actionBarLayout.j1 = false;
-                actionBarLayout.d(false);
-                return;
-            }
-            launchActivity.onBackPressed();
+        try {
+            this.a.run();
+        } catch (Exception e) {
+            if4.g(e, true);
         }
     }
 
-    public final void onBackProgressed(BackEvent backEvent) {
-        ActionBarLayout actionBarLayout;
-        ActionBarLayout actionBarLayout2;
-        if (!this.c || !this.d) {
-            float progress = backEvent.getProgress();
-            boolean z = this.e;
-            LaunchActivity launchActivity = this.f;
-            boolean z2 = false;
-            if (!z && progress > 0.015f) {
-                this.e = true;
-                if (!pl.Q1() && launchActivity.d0(false) && (actionBarLayout2 = launchActivity.p0) != null && actionBarLayout2.H(backEvent.getTouchX(), backEvent.getTouchY()) && !this.b) {
-                    this.a.d();
-                    this.b = true;
-                }
-            }
-            float max = Math.max(0.0f, progress - 0.015f) / 0.985f;
-            if (!pl.Q1() && (actionBarLayout = launchActivity.p0) != null && actionBarLayout.j1) {
-                float interpolation = j63.l.getInterpolation(max) * pl.M(56.0f);
-                if (max > 0.0f) {
-                    z2 = true;
-                }
-                actionBarLayout.l1 = z2;
-                actionBarLayout.s.setTranslationX(interpolation);
-                actionBarLayout.setInnerTranslationX(interpolation);
-            }
+    @Override
+    public final void m(boolean z) {
+        try {
+            this.a.run();
+        } catch (Exception e) {
+            if4.g(e, true);
         }
-    }
-
-    public final void onBackStarted(BackEvent backEvent) {
-        this.c = true;
-        this.d = false;
-        this.e = false;
+        if (this.b[0]) {
+            return;
+        }
+        gw1 gw1Var = new gw1(this.c);
+        TLRPC.ChatInvite chatInvite = this.d;
+        if (chatInvite instanceof TLRPC.TL_chatInvitePeek) {
+            gw1Var.c6 = chatInvite;
+        }
+        ((ActionBarLayout) this.e.N()).S(gw1Var);
     }
 }

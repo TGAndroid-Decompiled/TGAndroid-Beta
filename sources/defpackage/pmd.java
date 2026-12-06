@@ -1,131 +1,84 @@
 package defpackage;
 
-import android.util.Log;
+import android.os.Parcelable;
+import com.google.android.gms.cast.MediaError;
 import com.google.android.gms.cast.MediaInfo;
-import java.util.regex.Pattern;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class pmd extends oqd {
-    public final byte r;
-    public final kg9 s;
-    public final Object t;
+import com.google.android.gms.identity.intents.model.UserAddress;
+public final class pmd implements Parcelable.Creator {
+    public final byte a;
 
-    public pmd(kg9 kg9Var, int[] iArr) {
-        super(kg9Var, true);
-        this.r = (byte) 0;
-        this.s = kg9Var;
-        this.t = iArr;
+    public pmd(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void n() {
-        byte b = this.r;
-        Object obj = this.t;
-        kg9 kg9Var = this.s;
-        switch (b) {
-            case 0:
-                zld zldVar = kg9Var.c;
-                gmd o = o();
-                int[] iArr = (int[]) obj;
-                zldVar.getClass();
-                JSONObject jSONObject = new JSONObject();
-                long l = zldVar.l();
-                try {
-                    jSONObject.put("requestId", l);
-                    jSONObject.put("type", "QUEUE_GET_ITEMS");
-                    jSONObject.put("mediaSessionId", zldVar.p());
-                    JSONArray jSONArray = new JSONArray();
-                    for (int i : iArr) {
-                        jSONArray.put(i);
-                    }
-                    jSONObject.put("itemIds", jSONArray);
-                } catch (JSONException unused) {
-                }
-                zldVar.n(l, jSONObject.toString());
-                zldVar.s.a(l, o);
-                return;
-            case 1:
-                zld zldVar2 = kg9Var.c;
-                gmd o2 = o();
-                sx6 sx6Var = (sx6) obj;
-                zldVar2.getClass();
-                MediaInfo mediaInfo = sx6Var.a;
-                my6 my6Var = sx6Var.b;
-                if (mediaInfo == null && my6Var == null) {
-                    zf6.i("MediaInfo and MediaQueueData should not be both null");
-                    return;
-                }
-                long[] jArr = sx6Var.f;
-                JSONObject jSONObject2 = new JSONObject();
-                try {
-                    MediaInfo mediaInfo2 = sx6Var.a;
-                    if (mediaInfo2 != null) {
-                        jSONObject2.put("media", mediaInfo2.b());
-                    }
-                    if (my6Var != null) {
-                        jSONObject2.put("queueData", my6Var.b());
-                    }
-                    jSONObject2.putOpt("autoplay", sx6Var.c);
-                    long j = sx6Var.d;
-                    if (j != -1) {
-                        Pattern pattern = re1.a;
-                        jSONObject2.put("currentTime", j / 1000.0d);
-                    }
-                    jSONObject2.put("playbackRate", sx6Var.e);
-                    jSONObject2.putOpt("credentials", sx6Var.r);
-                    jSONObject2.putOpt("credentialsType", sx6Var.s);
-                    jSONObject2.putOpt("atvCredentials", sx6Var.w);
-                    jSONObject2.putOpt("atvCredentialsType", sx6Var.x);
-                    if (jArr != null) {
-                        JSONArray jSONArray2 = new JSONArray();
-                        for (int i2 = 0; i2 < jArr.length; i2++) {
-                            jSONArray2.put(i2, jArr[i2]);
-                        }
-                        jSONObject2.put("activeTrackIds", jSONArray2);
-                    }
-                    jSONObject2.putOpt("customData", sx6Var.n);
-                    jSONObject2.put("requestId", sx6Var.y);
-                } catch (JSONException e) {
-                    ui6 ui6Var = sx6.E;
-                    Log.e(ui6Var.a, ui6Var.d("Error transforming MediaLoadRequestData into JSONObject", e));
-                    jSONObject2 = new JSONObject();
-                }
-                long l2 = zldVar2.l();
-                try {
-                    jSONObject2.put("requestId", l2);
-                    jSONObject2.put("type", "LOAD");
-                } catch (JSONException unused2) {
-                }
-                zldVar2.n(l2, jSONObject2.toString());
-                zldVar2.j.a(l2, o2);
-                return;
-            default:
-                zld zldVar3 = kg9Var.c;
-                gmd o3 = o();
-                zldVar3.getClass();
-                JSONObject jSONObject3 = new JSONObject();
-                long l3 = zldVar3.l();
-                long j2 = ((a17) obj).a;
-                try {
-                    jSONObject3.put("requestId", l3);
-                    jSONObject3.put("type", "SEEK");
-                    jSONObject3.put("mediaSessionId", zldVar3.p());
-                    Pattern pattern2 = re1.a;
-                    jSONObject3.put("currentTime", j2 / 1000.0d);
-                } catch (JSONException unused3) {
-                }
-                zldVar3.n(l3, jSONObject3.toString());
-                zldVar3.g = Long.valueOf(j2);
-                zldVar3.m.a(l3, new dkb(zldVar3, o3, (byte) 13));
-                return;
-        }
+    public final java.lang.Object createFromParcel(android.os.Parcel r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pmd.createFromParcel(android.os.Parcel):java.lang.Object");
     }
 
-    public pmd(kg9 kg9Var, Object obj, byte b) {
-        super(kg9Var, false);
-        this.r = b;
-        this.s = kg9Var;
-        this.t = obj;
+    @Override
+    public final Object[] newArray(int i) {
+        switch (this.a) {
+            case 0:
+                return new i53[i];
+            case 1:
+                return new c59[i];
+            case 2:
+                return new d59[i];
+            case 3:
+                return new smd[i];
+            case 4:
+                return new ymd[i];
+            case 5:
+                return new rk9[i];
+            case 6:
+                return new hnd[i];
+            case 7:
+                return new nnd[i];
+            case 8:
+                return new t1c[i];
+            case 9:
+                return new v1c[i];
+            case 10:
+                return new iz[i];
+            case 11:
+                return new UserAddress[i];
+            case 12:
+                return new r74[i];
+            case 13:
+                return new xhd[i];
+            case 14:
+                return new cg0[i];
+            case 15:
+                return new aid[i];
+            case 16:
+                return new fid[i];
+            case 17:
+                return new l0e[i];
+            case 18:
+                return new eb4[i];
+            case 19:
+                return new ca[i];
+            case 20:
+                return new qjc[i];
+            case 21:
+                return new rjc[i];
+            case 22:
+                return new tkc[i];
+            case 23:
+                return new ukc[i];
+            case 24:
+                return new zpd[i];
+            case 25:
+                return new trd[i];
+            case 26:
+                return new r66[i];
+            case 27:
+                return new wsd[i];
+            case 28:
+                return new MediaError[i];
+            default:
+                return new MediaInfo[i];
+        }
     }
 }

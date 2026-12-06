@@ -1,42 +1,39 @@
 package defpackage;
-public final class aj6 implements Runnable {
-    public final byte a = 1;
-    public final dm6 b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
 
-    public aj6(dm6 dm6Var, int i, boolean z, boolean z2) {
-        this.b = dm6Var;
-        this.c = i;
-        this.d = z;
-        this.e = z2;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class aj6 implements Runnable {
+    public final byte a;
+    public final im6 b;
+
+    public aj6(im6 im6Var, byte b) {
+        this.a = b;
+        this.b = im6Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        boolean z = this.e;
-        boolean z2 = this.d;
-        boolean z3 = this.c;
-        dm6 dm6Var = this.b;
+        im6 im6Var = this.b;
         switch (b) {
             case 0:
-                dm6Var.L1(z3, z2, z);
+                im6Var.d0 = false;
+                return;
+            case 1:
+                im6Var.y0 = false;
+                im6Var.N1(true, true);
                 return;
             default:
-                boolean z4 = dm6Var.K;
-                dm6Var.K = z3;
-                dm6Var.L1(z2, z, true);
-                dm6Var.K = z4;
+                if (im6Var.getParentActivity() != null && !im6Var.getParentActivity().isFinishing() && im6Var.getParentActivity() != null) {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(im6Var.getParentActivity());
+                    String M0 = fg6.M0(2131745743, null);
+                    wd wdVar = alertDialog$Builder.a;
+                    wdVar.S = M0;
+                    wdVar.U = fg6.M0(2131745622, null);
+                    alertDialog$Builder.j(fg6.M0(2131747506, null), new cj6(im6Var, (byte) 1));
+                    alertDialog$Builder.o();
+                    return;
+                }
                 return;
         }
-    }
-
-    public aj6(dm6 dm6Var, boolean z, boolean z2, boolean z3) {
-        this.b = dm6Var;
-        this.c = z;
-        this.d = z2;
-        this.e = z3;
     }
 }

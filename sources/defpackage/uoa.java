@@ -1,50 +1,18 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class uoa implements Runnable {
-    public final byte a;
-    public final voa b;
-    public final String c;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class uoa extends qla {
+    public final e Q2;
 
-    public uoa(voa voaVar, String str, byte b) {
-        this.a = b;
-        this.b = voaVar;
-        this.c = str;
+    public uoa(Context context, String str, String str2, nvb nvbVar, e eVar) {
+        super(context, null, str, false, str2, false, nvbVar);
+        this.Q2 = eVar;
     }
 
     @Override
-    public final void run() {
-        long j;
-        switch (this.a) {
-            case 0:
-                voa voaVar = this.b;
-                String str = this.c;
-                voaVar.getClass();
-                pl.e3(new uoa(voaVar, str, (byte) 1));
-                return;
-            default:
-                voa voaVar2 = this.b;
-                String str2 = this.c;
-                ArrayList arrayList = null;
-                voaVar2.f = null;
-                if (!ne2.T(voaVar2.n) && voaVar2.s.g1 != null) {
-                    arrayList = new ArrayList(voaVar2.s.g1.participants.participants);
-                }
-                voaVar2.r = 2;
-                if (arrayList != null) {
-                    Utilities.g.b(new ts9(voaVar2, str2, arrayList, (byte) 23));
-                } else {
-                    voaVar2.r = 1;
-                }
-                j2a j2aVar = voaVar2.e;
-                if (ne2.T(voaVar2.n)) {
-                    j = voaVar2.n.id;
-                } else {
-                    j = 0;
-                }
-                j2aVar.g(str2, false, false, true, false, j, false, 2, 1);
-                return;
-        }
+    public final void G0(qm6 qm6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        ul.f3(new j69(this.Q2, qm6Var, i, (byte) 9), 100L);
     }
 }

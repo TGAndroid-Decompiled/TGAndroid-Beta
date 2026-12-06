@@ -1,239 +1,131 @@
 package defpackage;
 
-import java.io.IOException;
+import java.lang.reflect.Array;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 public abstract class mff {
-    public static int a(int i, byte[] bArr) {
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
-    }
-
-    public static int b(int i, byte[] bArr, int i2, int i3, i2f i2fVar, tnd tndVar) {
-        u0f u0fVar = (u0f) i2fVar;
-        int h = h(bArr, i2, tndVar);
-        u0fVar.i(tndVar.a);
-        while (h < i3) {
-            int h2 = h(bArr, h, tndVar);
-            if (i != tndVar.a) {
-                break;
-            }
-            h = h(bArr, h2, tndVar);
-            u0fVar.i(tndVar.a);
-        }
-        return h;
-    }
-
-    public static int c(int i, byte[] bArr, int i2, int i3, ncf ncfVar, tnd tndVar) {
-        if ((i >>> 3) != 0) {
-            int i4 = i & 7;
-            if (i4 != 0) {
-                if (i4 != 1) {
-                    if (i4 != 2) {
-                        if (i4 != 3) {
-                            if (i4 == 5) {
-                                ncfVar.a(i, Integer.valueOf(a(i2, bArr)));
-                                return i2 + 4;
-                            }
-                            throw new IOException("Protocol message contained an invalid tag (zero).");
-                        }
-                        ncf b = ncf.b();
-                        int i5 = (i & (-8)) | 4;
-                        int i6 = 0;
-                        while (true) {
-                            if (i2 >= i3) {
-                                break;
-                            }
-                            int h = h(bArr, i2, tndVar);
-                            int i7 = tndVar.a;
-                            if (i7 != i5) {
-                                i2 = c(i7, bArr, h, i3, b, tndVar);
-                                i6 = i7;
-                            } else {
-                                i6 = i7;
-                                i2 = h;
-                                break;
-                            }
-                        }
-                        if (i2 <= i3 && i6 == i5) {
-                            ncfVar.a(i, b);
-                            return i2;
-                        }
-                        throw new IOException("Failed to parse the message.");
-                    }
-                    int h2 = h(bArr, i2, tndVar);
-                    int i8 = tndVar.a;
-                    if (i8 >= 0) {
-                        if (i8 <= bArr.length - h2) {
-                            if (i8 == 0) {
-                                ncfVar.a(i, pve.c);
-                            } else {
-                                ncfVar.a(i, pve.j(h2, i8, bArr));
-                            }
-                            return h2 + i8;
-                        }
-                        throw d2f.a();
-                    }
-                    throw d2f.b();
+    public static void a(String str, Object obj, StringBuffer stringBuffer, StringBuffer stringBuffer2) {
+        Field[] fields;
+        String str2;
+        String str3;
+        int length;
+        if (obj != null) {
+            if (obj instanceof ohe) {
+                int length2 = stringBuffer.length();
+                if (str != null) {
+                    stringBuffer2.append(stringBuffer);
+                    stringBuffer2.append(b(str));
+                    stringBuffer2.append(" <\n");
+                    stringBuffer.append("  ");
                 }
-                ncfVar.a(i, Long.valueOf(j(i2, bArr)));
-                return i2 + 8;
-            }
-            int i9 = i(bArr, i2, tndVar);
-            ncfVar.a(i, Long.valueOf(tndVar.b));
-            return i9;
-        }
-        throw new IOException("Protocol message contained an invalid tag (zero).");
-    }
-
-    public static int d(int i, byte[] bArr, int i2, tnd tndVar) {
-        int i3 = i & 127;
-        int i4 = i2 + 1;
-        byte b = bArr[i2];
-        if (b >= 0) {
-            tndVar.a = i3 | (b << 7);
-            return i4;
-        }
-        int i5 = i3 | ((b & Byte.MAX_VALUE) << 7);
-        int i6 = i2 + 2;
-        byte b2 = bArr[i4];
-        if (b2 >= 0) {
-            tndVar.a = i5 | (b2 << 14);
-            return i6;
-        }
-        int i7 = i5 | ((b2 & Byte.MAX_VALUE) << 14);
-        int i8 = i2 + 3;
-        byte b3 = bArr[i6];
-        if (b3 >= 0) {
-            tndVar.a = i7 | (b3 << 21);
-            return i8;
-        }
-        int i9 = i7 | ((b3 & Byte.MAX_VALUE) << 21);
-        int i10 = i2 + 4;
-        byte b4 = bArr[i8];
-        if (b4 >= 0) {
-            tndVar.a = i9 | (b4 << 28);
-            return i10;
-        }
-        int i11 = i9 | ((b4 & Byte.MAX_VALUE) << 28);
-        while (true) {
-            int i12 = i10 + 1;
-            if (bArr[i10] >= 0) {
-                tndVar.a = i11;
-                return i12;
-            }
-            i10 = i12;
-        }
-    }
-
-    public static int e(u9f u9fVar, int i, byte[] bArr, int i2, int i3, i2f i2fVar, tnd tndVar) {
-        int g = g(u9fVar, bArr, i2, i3, tndVar);
-        i2fVar.add(tndVar.c);
-        while (g < i3) {
-            int h = h(bArr, g, tndVar);
-            if (i != tndVar.a) {
-                break;
-            }
-            g = g(u9fVar, bArr, h, i3, tndVar);
-            i2fVar.add(tndVar.c);
-        }
-        return g;
-    }
-
-    public static int f(u9f u9fVar, byte[] bArr, int i, int i2, int i3, tnd tndVar) {
-        o7f o7fVar = (o7f) u9fVar;
-        Object zza = o7fVar.zza();
-        int j = o7fVar.j(zza, bArr, i, i2, i3, tndVar);
-        o7fVar.b(zza);
-        tndVar.c = zza;
-        return j;
-    }
-
-    public static int g(u9f u9fVar, byte[] bArr, int i, int i2, tnd tndVar) {
-        int i3 = i + 1;
-        int i4 = bArr[i];
-        if (i4 < 0) {
-            i3 = d(i4, bArr, i3, tndVar);
-            i4 = tndVar.a;
-        }
-        int i5 = i3;
-        if (i4 >= 0 && i4 <= i2 - i5) {
-            Object zza = u9fVar.zza();
-            int i6 = i5 + i4;
-            u9fVar.d(zza, bArr, i5, i6, tndVar);
-            u9fVar.b(zza);
-            tndVar.c = zza;
-            return i6;
-        }
-        throw d2f.a();
-    }
-
-    public static int h(byte[] bArr, int i, tnd tndVar) {
-        int i2 = i + 1;
-        byte b = bArr[i];
-        if (b >= 0) {
-            tndVar.a = b;
-            return i2;
-        }
-        return d(b, bArr, i2, tndVar);
-    }
-
-    public static int i(byte[] bArr, int i, tnd tndVar) {
-        byte b;
-        int i2 = i + 1;
-        long j = bArr[i];
-        if (j >= 0) {
-            tndVar.b = j;
-            return i2;
-        }
-        int i3 = i + 2;
-        byte b2 = bArr[i2];
-        long j2 = (j & 127) | ((b2 & Byte.MAX_VALUE) << 7);
-        int i4 = 7;
-        while (b2 < 0) {
-            int i5 = i3 + 1;
-            i4 += 7;
-            j2 |= (b & Byte.MAX_VALUE) << i4;
-            b2 = bArr[i3];
-            i3 = i5;
-        }
-        tndVar.b = j2;
-        return i3;
-    }
-
-    public static long j(int i, byte[] bArr) {
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
-    }
-
-    public static int k(byte[] bArr, int i, tnd tndVar) {
-        int h = h(bArr, i, tndVar);
-        int i2 = tndVar.a;
-        if (i2 >= 0) {
-            if (i2 == 0) {
-                tndVar.c = "";
-                return h;
-            }
-            tndVar.c = new String(bArr, h, i2, e1f.a);
-            return h + i2;
-        }
-        throw d2f.b();
-    }
-
-    public static int l(byte[] r17, int r18, defpackage.tnd r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mff.l(byte[], int, tnd):int");
-    }
-
-    public static int m(byte[] bArr, int i, tnd tndVar) {
-        int h = h(bArr, i, tndVar);
-        int i2 = tndVar.a;
-        if (i2 >= 0) {
-            if (i2 <= bArr.length - h) {
-                if (i2 == 0) {
-                    tndVar.c = pve.c;
-                    return h;
+                Class<?> cls = obj.getClass();
+                for (Field field : cls.getFields()) {
+                    int modifiers = field.getModifiers();
+                    String name = field.getName();
+                    if (!"cachedSize".equals(name) && (modifiers & 1) == 1 && (modifiers & 8) != 8 && !name.startsWith("_") && !name.endsWith("_")) {
+                        Class<?> type = field.getType();
+                        Object obj2 = field.get(obj);
+                        if (type.isArray() && type.getComponentType() != Byte.TYPE) {
+                            if (obj2 == null) {
+                                length = 0;
+                            } else {
+                                length = Array.getLength(obj2);
+                            }
+                            for (int i = 0; i < length; i++) {
+                                a(name, Array.get(obj2, i), stringBuffer, stringBuffer2);
+                            }
+                        } else {
+                            a(name, obj2, stringBuffer, stringBuffer2);
+                        }
+                    }
                 }
-                tndVar.c = pve.j(h, i2, bArr);
-                return h + i2;
+                for (Method method : cls.getMethods()) {
+                    String name2 = method.getName();
+                    if (name2.startsWith("set")) {
+                        String substring = name2.substring(3);
+                        try {
+                            if (substring.length() != 0) {
+                                str2 = "has".concat(substring);
+                            } else {
+                                str2 = new String("has");
+                            }
+                            if (((Boolean) cls.getMethod(str2, null).invoke(obj, null)).booleanValue()) {
+                                if (substring.length() != 0) {
+                                    str3 = "get".concat(substring);
+                                } else {
+                                    str3 = new String("get");
+                                }
+                                a(substring, cls.getMethod(str3, null).invoke(obj, null), stringBuffer, stringBuffer2);
+                            }
+                        } catch (NoSuchMethodException unused) {
+                        }
+                    }
+                }
+                if (str != null) {
+                    stringBuffer.setLength(length2);
+                    stringBuffer2.append(stringBuffer);
+                    stringBuffer2.append(">\n");
+                    return;
+                }
+                return;
             }
-            throw d2f.a();
+            String b = b(str);
+            stringBuffer2.append(stringBuffer);
+            stringBuffer2.append(b);
+            stringBuffer2.append(": ");
+            if (obj instanceof String) {
+                String str4 = (String) obj;
+                if (!str4.startsWith("http") && str4.length() > 200) {
+                    str4 = str4.substring(0, 200).concat("[...]");
+                }
+                int length3 = str4.length();
+                StringBuilder sb = new StringBuilder(length3);
+                for (int i2 = 0; i2 < length3; i2++) {
+                    char charAt = str4.charAt(i2);
+                    if (charAt >= ' ' && charAt <= '~' && charAt != '\"' && charAt != '\'') {
+                        sb.append(charAt);
+                    } else {
+                        sb.append(String.format("\\u%04x", Integer.valueOf(charAt)));
+                    }
+                }
+                String sb2 = sb.toString();
+                stringBuffer2.append("\"");
+                stringBuffer2.append(sb2);
+                stringBuffer2.append("\"");
+            } else if (obj instanceof byte[]) {
+                stringBuffer2.append('\"');
+                for (byte b2 : (byte[]) obj) {
+                    int i3 = b2 & 255;
+                    if (i3 != 92 && i3 != 34) {
+                        if (i3 < 32 || i3 >= 127) {
+                            stringBuffer2.append(String.format("\\%03o", Integer.valueOf(i3)));
+                        }
+                    } else {
+                        stringBuffer2.append('\\');
+                    }
+                    stringBuffer2.append((char) i3);
+                }
+                stringBuffer2.append('\"');
+            } else {
+                stringBuffer2.append(obj);
+            }
+            stringBuffer2.append("\n");
         }
-        throw d2f.b();
+    }
+
+    public static String b(String str) {
+        StringBuffer stringBuffer = new StringBuffer();
+        for (int i = 0; i < str.length(); i++) {
+            char charAt = str.charAt(i);
+            if (i != 0) {
+                if (Character.isUpperCase(charAt)) {
+                    stringBuffer.append('_');
+                }
+                stringBuffer.append(charAt);
+            }
+            charAt = Character.toLowerCase(charAt);
+            stringBuffer.append(charAt);
+        }
+        return stringBuffer.toString();
     }
 }

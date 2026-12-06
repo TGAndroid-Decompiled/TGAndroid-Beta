@@ -1,41 +1,20 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class wmb implements vmb, Serializable {
-    public final transient Object a = new Object();
-    public final vmb b;
-    public volatile transient boolean c;
-    public transient Object d;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class wmb {
+    public final TextView a;
+    public final TextView b;
+    public final ImageView c;
+    public final ImageView d;
+    public final ImageView e;
 
-    public wmb(vmb vmbVar) {
-        this.b = vmbVar;
-    }
-
-    @Override
-    public final Object get() {
-        if (!this.c) {
-            synchronized (this.a) {
-                if (!this.c) {
-                    Object obj = this.b.get();
-                    this.d = obj;
-                    this.c = true;
-                    return obj;
-                }
-            }
-        }
-        return this.d;
-    }
-
-    public final String toString() {
-        Object obj;
-        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
-        if (this.c) {
-            obj = "<supplier that returned " + this.d + ">";
-        } else {
-            obj = this.b;
-        }
-        sb.append(obj);
-        sb.append(")");
-        return sb.toString();
+    public wmb(View view) {
+        this.a = (TextView) view.findViewById(16908308);
+        this.b = (TextView) view.findViewById(16908309);
+        this.c = (ImageView) view.findViewById(16908295);
+        this.d = (ImageView) view.findViewById(16908296);
+        this.e = (ImageView) view.findViewById(2131296422);
     }
 }

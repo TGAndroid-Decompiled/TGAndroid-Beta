@@ -1,54 +1,35 @@
 package defpackage;
+public final class ra3 extends pnb implements ov4 {
+    public mf9 a;
+    public byte b;
+    public Object c;
+    public final mf9 d;
+    public final sa3 e;
+    public final Object f;
+    public final boolean h;
 
-import android.text.TextUtils;
-public final class ra3 extends ka {
-    public final int c;
-    public final int d;
-    public final int e;
-    public final CharSequence f;
-    public final String g;
-    public final int h;
-
-    public ra3(int i, int i2, int i3, int i4, CharSequence charSequence, String str) {
-        super(2, false);
-        this.h = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = charSequence;
-        this.g = str;
+    public ra3(mf9 mf9Var, sa3 sa3Var, Object obj, boolean z, bz2 bz2Var) {
+        super(2, bz2Var);
+        this.d = mf9Var;
+        this.e = sa3Var;
+        this.f = obj;
+        this.h = z;
     }
 
-    public static ra3 b(CharSequence charSequence, String str) {
-        return new ra3(-1, 0, 0, 0, charSequence, str);
+    @Override
+    public final bz2 create(Object obj, bz2 bz2Var) {
+        ra3 ra3Var = new ra3(this.d, this.e, this.f, this.h, bz2Var);
+        ra3Var.c = obj;
+        return ra3Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ra3)) {
-            return false;
-        }
-        ra3 ra3Var = (ra3) obj;
-        CharSequence charSequence = ra3Var.f;
-        int i = ra3Var.a;
-        int i2 = this.a;
-        if (i != i2) {
-            return false;
-        }
-        CharSequence charSequence2 = this.f;
-        if (i2 != 1 && i2 != 4 && i2 != 3 && i2 != 5) {
-            if (i2 != 2) {
-                return true;
-            }
-            if (ra3Var.h != this.h || !TextUtils.equals(charSequence2, charSequence) || ra3Var.d != this.d || ra3Var.e != this.e || ra3Var.c != this.c) {
-                return false;
-            }
-            return true;
-        }
-        return TextUtils.equals(charSequence2, charSequence);
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        return ((ra3) create((wg4) obj, (bz2) obj2)).invokeSuspend(chc.a);
     }
 
-    public ra3(int i, String str) {
-        super(i, false);
-        this.f = str;
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ra3.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

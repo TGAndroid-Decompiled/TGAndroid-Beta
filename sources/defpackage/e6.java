@@ -1,18 +1,8 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.TextView;
-public final class e6 extends TextView implements ug3 {
-    public final f6 a;
-
-    public e6(f6 f6Var, Context context) {
-        super(context);
-        this.a = f6Var;
-    }
-
-    @Override
-    public final void a() {
-        pl.D2(this);
-        this.a.b.F(this);
-    }
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+public interface e6 {
+    void h(Canvas canvas, float f, Rect rect, Paint paint);
 }

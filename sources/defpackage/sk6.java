@@ -1,184 +1,44 @@
 package defpackage;
+public final class sk6 implements Runnable {
+    public final byte a;
+    public final tk6 b;
 
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.widget.TextView;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import org.telegram.messenger.b;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class sk6 extends hua {
-    public GoogleSignInAccount E;
-    public final dm6 F;
-    public final q08 a;
-    public final EditTextBoldCursor b;
-    public final TextView c;
-    public final ya6 d;
-    public final TextView e;
-    public final em6 f;
-    public final x89 h;
-    public Bundle n;
-    public boolean r;
-    public String s;
-    public String w;
-    public String x;
-    public String y;
-
-    public sk6(defpackage.dm6 r26, android.content.Context r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sk6.<init>(dm6, android.content.Context):void");
+    public sk6(tk6 tk6Var, byte b) {
+        this.a = b;
+        this.b = tk6Var;
     }
 
     @Override
-    public final boolean b() {
-        return !this.F.i0;
-    }
-
-    @Override
-    public String getHeaderName() {
-        return ag6.M0(2131754434, "AddEmailTitle");
-    }
-
-    @Override
-    public final void h(String str) {
-        String obj;
-        int i;
-        int i2;
-        if (this.r) {
-            return;
+    public final void run() {
+        byte b = this.a;
+        tk6 tk6Var = this.b;
+        switch (b) {
+            case 0:
+                uk6 uk6Var = tk6Var.d;
+                if (tk6Var.b) {
+                    boolean z = uk6Var.M;
+                    d99 d99Var = uk6Var.L;
+                    kj1 kj1Var = uk6Var.n;
+                    if (z && System.currentTimeMillis() - tk6Var.a >= 10000) {
+                        kj1Var.setAnimation(d99Var);
+                        d99Var.J(0, false, false);
+                        d99Var.u0 = new sk6(tk6Var, (byte) 1);
+                        kj1Var.d();
+                        tk6Var.a = System.currentTimeMillis();
+                    }
+                    kj1Var.postDelayed(tk6Var.c, 1000L);
+                    return;
+                }
+                return;
+            case 1:
+                ul.e3(new sk6(tk6Var, (byte) 2));
+                return;
+            default:
+                uk6 uk6Var2 = tk6Var.d;
+                d99 d99Var2 = uk6Var2.K;
+                d99Var2.J(0, false, false);
+                uk6Var2.n.setAnimation(d99Var2);
+                return;
         }
-        GoogleSignInAccount googleSignInAccount = this.E;
-        if (googleSignInAccount != null) {
-            obj = googleSignInAccount.c;
-        } else {
-            obj = this.b.getText().toString();
-        }
-        Bundle bundle = new Bundle();
-        bundle.putString("phone", this.s);
-        bundle.putString("ephone", this.w);
-        bundle.putString("phoneFormated", this.x);
-        bundle.putString("phoneHash", this.y);
-        bundle.putString("email", obj);
-        bundle.putBoolean("setup", true);
-        GoogleSignInAccount googleSignInAccount2 = this.E;
-        dm6 dm6Var = this.F;
-        if (googleSignInAccount2 != null) {
-            TL_account.verifyEmail verifyemail = new TL_account.verifyEmail();
-            if (dm6Var.G == 3) {
-                verifyemail.purpose = new TLRPC.TL_emailVerifyPurposeLoginChange();
-            } else {
-                TLRPC.TL_emailVerifyPurposeLoginSetup tL_emailVerifyPurposeLoginSetup = new TLRPC.TL_emailVerifyPurposeLoginSetup();
-                tL_emailVerifyPurposeLoginSetup.phone_number = this.x;
-                tL_emailVerifyPurposeLoginSetup.phone_code_hash = this.y;
-                verifyemail.purpose = tL_emailVerifyPurposeLoginSetup;
-            }
-            TLRPC.TL_emailVerificationGoogle tL_emailVerificationGoogle = new TLRPC.TL_emailVerificationGoogle();
-            tL_emailVerificationGoogle.token = this.E.b;
-            verifyemail.verification = tL_emailVerificationGoogle;
-            this.E = null;
-            i2 = ((e) dm6Var).currentAccount;
-            ConnectionsManager.getInstance(i2).sendRequest(verifyemail, new oa5(this, bundle, verifyemail, (byte) 8), 10);
-        } else if (TextUtils.isEmpty(obj)) {
-            n();
-        } else {
-            this.r = true;
-            dm6Var.B1(0, true);
-            TL_account.sendVerifyEmailCode sendverifyemailcode = new TL_account.sendVerifyEmailCode();
-            if (dm6Var.G == 3) {
-                sendverifyemailcode.purpose = new TLRPC.TL_emailVerifyPurposeLoginChange();
-            } else {
-                TLRPC.TL_emailVerifyPurposeLoginSetup tL_emailVerifyPurposeLoginSetup2 = new TLRPC.TL_emailVerifyPurposeLoginSetup();
-                tL_emailVerifyPurposeLoginSetup2.phone_number = this.x;
-                tL_emailVerifyPurposeLoginSetup2.phone_code_hash = this.y;
-                sendverifyemailcode.purpose = tL_emailVerifyPurposeLoginSetup2;
-            }
-            sendverifyemailcode.email = obj;
-            i = ((e) dm6Var).currentAccount;
-            ConnectionsManager.getInstance(i).sendRequest(sendverifyemailcode, new oa5(this, bundle, sendverifyemailcode, (byte) 9), 10);
-        }
-    }
-
-    @Override
-    public final void j() {
-        pl.f3(new rk6(this, (byte) 0), dm6.A0);
-    }
-
-    @Override
-    public final void k(Bundle bundle) {
-        Bundle bundle2 = bundle.getBundle("emailsetup_params");
-        this.n = bundle2;
-        if (bundle2 != null) {
-            m(bundle2, true);
-        }
-        String string = bundle.getString("emailsetup_email");
-        if (string != null) {
-            this.b.setText(string);
-        }
-    }
-
-    @Override
-    public final void l(Bundle bundle) {
-        String obj = this.b.getText().toString();
-        if (obj != null && obj.length() != 0) {
-            bundle.putString("emailsetup_email", obj);
-        }
-        Bundle bundle2 = this.n;
-        if (bundle2 != null) {
-            bundle.putBundle("emailsetup_params", bundle2);
-        }
-    }
-
-    @Override
-    public final void m(Bundle bundle, boolean z) {
-        int i;
-        if (bundle == null) {
-            return;
-        }
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        editTextBoldCursor.setText("");
-        this.n = bundle;
-        this.s = bundle.getString("phone");
-        this.w = this.n.getString("ephone");
-        this.x = this.n.getString("phoneFormated");
-        this.y = this.n.getString("phoneHash");
-        if (bundle.getBoolean("googleSignInAllowed") && b.b.hasServices()) {
-            i = 0;
-        } else {
-            i = 8;
-        }
-        this.f.setVisibility(i);
-        this.e.setVisibility(i);
-        this.F.M1(editTextBoldCursor);
-        editTextBoldCursor.requestFocus();
-    }
-
-    public final void n() {
-        q08 q08Var = this.a;
-        if (this.F.getParentActivity() == null) {
-            return;
-        }
-        try {
-            q08Var.performHapticFeedback(3, 2);
-        } catch (Exception unused) {
-        }
-        this.b.requestFocus();
-        dm6.E1(q08Var, true);
-        postDelayed(new rk6(this, (byte) 1), 300L);
-    }
-
-    @Override
-    public final void updateColors() {
-        int i = lvb.G6;
-        this.c.setTextColor(lvb.w0(null, i, false));
-        int w0 = lvb.w0(null, lvb.D6, false);
-        ya6 ya6Var = this.d;
-        ya6Var.setTextColor(w0);
-        ya6Var.setLinkTextColor(lvb.w0(null, lvb.Xc, false));
-        this.b.setTextColor(lvb.w0(null, i, false));
-        this.e.setTextColor(lvb.w0(null, lvb.q6, false));
-        this.f.updateColors();
-        this.a.invalidate();
     }
 }

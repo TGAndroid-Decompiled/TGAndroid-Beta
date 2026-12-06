@@ -1,50 +1,93 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
 import android.graphics.Point;
+import android.view.View;
+import android.view.WindowManager;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.a;
 public final class qi extends LinearLayout {
-    public boolean a;
-    public final pw7 b;
-    public final pw7 c;
-    public final pw7 d;
+    public final byte a = 0;
+    public boolean b;
+    public final View c;
+    public final View d;
 
-    public qi(Context context, pw7 pw7Var, pw7 pw7Var2, pw7 pw7Var3) {
+    public qi(Context context, nvb nvbVar) {
         super(context);
-        this.b = pw7Var;
-        this.c = pw7Var2;
-        this.d = pw7Var3;
-        this.a = false;
+        TextView textView = new TextView(context);
+        this.c = textView;
+        View imageView = new ImageView(context);
+        this.d = imageView;
+        setOrientation(1);
+        setGravity(17);
+        addView(imageView, n0f.o(-2, -2));
+        qwb.X(textView, svb.z6, nvbVar);
+        textView.setGravity(17);
+        textView.setTextSize(1, 17.0f);
+        textView.setPadding(ul.M(40.0f), 0, ul.M(40.0f), ul.M(128.0f));
+        addView(textView, n0f.t(-2, -2, 17, 0, 24, 0, 0));
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        int i3;
-        this.a = true;
-        Point point = pl.q;
-        if (point.x > point.y) {
-            i3 = 3;
-        } else {
-            i3 = 5;
+        int i3 = 3;
+        switch (this.a) {
+            case 0:
+                pi piVar = (pi) this.d;
+                ni niVar = (ni) this.c;
+                this.b = true;
+                Point point = ul.q;
+                if (point.x <= point.y) {
+                    i3 = 5;
+                }
+                niVar.setItemCount(i3);
+                piVar.setItemCount(i3);
+                niVar.getLayoutParams().height = ul.M(42.0f) * i3;
+                piVar.getLayoutParams().height = ul.M(42.0f) * i3;
+                this.b = false;
+                super.onMeasure(i, i2);
+                return;
+            default:
+                int rotation = ((WindowManager) a.b.getSystemService("window")).getDefaultDisplay().getRotation();
+                this.b = true;
+                if (ul.Q1()) {
+                    ((TextView) this.c).setPadding(ul.M(40.0f), 0, ul.M(40.0f), ul.M(128.0f));
+                } else if (rotation != 3 && rotation != 1) {
+                    ((TextView) this.c).setPadding(ul.M(40.0f), 0, ul.M(40.0f), ul.M(128.0f));
+                } else {
+                    ((TextView) this.c).setPadding(ul.M(40.0f), 0, ul.M(40.0f), 0);
+                }
+                this.b = false;
+                super.onMeasure(i, i2);
+                return;
         }
-        pw7 pw7Var = this.b;
-        pw7Var.setItemCount(i3);
-        pw7 pw7Var2 = this.c;
-        pw7Var2.setItemCount(i3);
-        pw7 pw7Var3 = this.d;
-        pw7Var3.setItemCount(i3);
-        pw7Var.getLayoutParams().height = pl.M(42.0f) * i3;
-        pw7Var2.getLayoutParams().height = pl.M(42.0f) * i3;
-        pw7Var3.getLayoutParams().height = pl.M(42.0f) * i3;
-        this.a = false;
-        super.onMeasure(i, i2);
     }
 
     @Override
     public final void requestLayout() {
-        if (this.a) {
-            return;
+        switch (this.a) {
+            case 0:
+                if (!this.b) {
+                    super.requestLayout();
+                    return;
+                }
+                return;
+            default:
+                if (!this.b) {
+                    super.requestLayout();
+                    return;
+                }
+                return;
         }
-        super.requestLayout();
+    }
+
+    public qi(Activity activity, ni niVar, pi piVar) {
+        super(activity);
+        this.c = niVar;
+        this.d = piVar;
+        this.b = false;
     }
 }

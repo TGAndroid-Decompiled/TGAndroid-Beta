@@ -1,66 +1,46 @@
 package defpackage;
 
-import android.os.Handler;
-import java.util.ArrayList;
-public final class gob {
-    public static final ArrayList b = new ArrayList(50);
-    public final Handler a;
+import java.nio.ByteBuffer;
+public final class gob extends h2 {
+    public static final xu4 f;
+    public static final xu4 h;
+    public long[] e;
 
-    public gob(Handler handler) {
-        this.a = handler;
+    static {
+        ya4 ya4Var = new ya4(gob.class, "SyncSampleBox.java");
+        ya4Var.e(ya4Var.d("getSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "[J"));
+        f = ya4Var.e(ya4Var.d("toString", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "java.lang.String"));
+        h = ya4Var.e(ya4Var.d("setSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "[J", "sampleNumber", "void"));
     }
 
-    public static fob d() {
-        fob fobVar;
-        ArrayList arrayList = b;
-        synchronized (arrayList) {
-            if (arrayList.isEmpty()) {
-                fobVar = new Object();
-            } else {
-                fobVar = (fob) arrayList.remove(arrayList.size() - 1);
-            }
+    @Override
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = z3e.a(pye.g(byteBuffer));
+        this.e = new long[a];
+        for (int i = 0; i < a; i++) {
+            this.e[i] = pye.g(byteBuffer);
         }
-        return fobVar;
     }
 
-    public final fob a(int i) {
-        fob d = d();
-        d.a = this.a.obtainMessage(i);
-        return d;
-    }
-
-    public final fob b(int i, int i2, int i3) {
-        fob d = d();
-        d.a = this.a.obtainMessage(i, i2, i3);
-        return d;
-    }
-
-    public final fob c(int i, Object obj) {
-        fob d = d();
-        d.a = this.a.obtainMessage(i, obj);
-        return d;
-    }
-
-    public final void e(Runnable runnable) {
-        this.a.post(runnable);
-    }
-
-    public final void f() {
-        this.a.removeCallbacksAndMessages(null);
-    }
-
-    public final void g(int i) {
-        boolean z;
-        if (i != 0) {
-            z = true;
-        } else {
-            z = false;
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.e.length);
+        for (long j : this.e) {
+            byteBuffer.putInt((int) j);
         }
-        q4f.f(z);
-        this.a.removeMessages(i);
     }
 
-    public final void h(int i) {
-        this.a.sendEmptyMessage(i);
+    @Override
+    public final long getContentSize() {
+        return (this.e.length << 2) + 8;
+    }
+
+    public final String toString() {
+        z6d b = ya4.b(f, this, this);
+        bj9.a().getClass();
+        bj9.b(b);
+        return to9.l(new StringBuilder("SyncSampleBox[entryCount="), this.e.length, "]");
     }
 }

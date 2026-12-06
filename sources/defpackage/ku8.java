@@ -1,394 +1,261 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.os.Bundle;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.a;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.ProxyListActivity;
-import org.telegram.ui.SaveToGallerySettingsActivity;
-import org.telegram.ui.SecretMediaViewer;
-import org.telegram.ui.SessionsActivity;
-import org.telegram.ui.StickersActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
-import org.telegram.ui.UserInfoActivity;
-import org.telegram.ui.UsersSelectActivity;
-public final class ku8 extends d6 {
-    public final byte a;
-    public final Object b;
+import org.telegram.ui.PrivacyControlActivity;
+public final class ku8 extends be9 {
+    public final Context c;
+    public final PrivacyControlActivity d;
 
-    public ku8(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ku8(PrivacyControlActivity privacyControlActivity, Context context) {
+        this.d = privacyControlActivity;
+        this.c = context;
     }
 
     @Override
-    public final void b(int i) {
-        wx8 wx8Var;
-        a aVar;
-        a aVar2;
-        int intValue;
-        String str;
-        String str2;
-        String str3;
-        byte b = this.a;
-        d6 d6Var = null;
-        boolean z = true;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                if (i == -1) {
-                    ((mu8) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 1:
-                if (i == -1) {
-                    ((qu8) obj).a(false, false);
-                    return;
-                }
-                return;
-            case 2:
-                if (i == -1) {
-                    ((yrc) obj).a(false, false);
-                    return;
-                }
-                return;
-            case 3:
-                ProfileActivity profileActivity = (ProfileActivity) obj;
-                if (i == 1592593678) {
-                    wx8 wx8Var2 = profileActivity.O;
-                    if (wx8Var2 != null) {
-                        ana anaVar = wx8Var2.b0;
-                        if (anaVar != null && anaVar.h()) {
-                            anaVar.j();
-                        }
-                        dna dnaVar = wx8Var2.c0;
-                        if (dnaVar != null && dnaVar.f) {
-                            wx8Var2.v1(true);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                } else if (i != -1) {
-                    aVar = ((e) profileActivity).actionBar;
-                    if (aVar != null) {
-                        aVar2 = ((e) profileActivity).actionBar;
-                        d6Var = aVar2.getActionBarMenuOnItemClick();
-                    }
-                    if (d6Var != null) {
-                        d6Var.b(i);
-                        return;
-                    }
-                    return;
-                } else {
-                    wx8 wx8Var3 = profileActivity.O;
-                    if (wx8Var3 == null || !wx8Var3.F(true)) {
-                        if (!profileActivity.J0 && (wx8Var = profileActivity.O) != null && wx8Var.s0()) {
-                            profileActivity.onBackPressed(true);
-                            return;
-                        } else if (profileActivity.J0) {
-                            Bundle bundle = new Bundle();
-                            bundle.putLong("chat_id", profileActivity.f1);
-                            bundle.putLong("user_id", profileActivity.e1);
-                            profileActivity.presentFragment(new l69(bundle));
-                            return;
-                        } else {
-                            profileActivity.finishFragment();
-                            return;
-                        }
-                    }
-                    return;
-                }
-            case 4:
-                if (i == -1) {
-                    ((ProxyListActivity) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 5:
-                h49 h49Var = (h49) obj;
-                boolean z2 = h49Var.J;
-                sla slaVar = h49Var.K;
-                if (i == -1) {
-                    h49Var.finishFragment();
-                    return;
-                } else if (i == 1 && h49Var.getParentActivity() != null) {
-                    va6 a = b49.a();
-                    a.o(h49Var.w);
-                    String obj2 = h49Var.a[0].getText().toString();
-                    String str4 = "";
-                    if (obj2 == null) {
-                        obj2 = "";
-                    }
-                    a.c = obj2;
-                    if (h49Var.w == 3) {
-                        intValue = 0;
-                    } else {
-                        intValue = Utilities.z(h49Var.a[1].getText().toString()).intValue();
-                    }
-                    a.b = intValue;
-                    if (h49Var.w != 1) {
-                        str = "";
-                    } else {
-                        str = h49Var.a[2].getText().toString();
-                    }
-                    if (str == null) {
-                        str = "";
-                    }
-                    a.d = str;
-                    if (h49Var.w != 1) {
-                        str2 = "";
-                    } else {
-                        str2 = h49Var.a[3].getText().toString();
-                    }
-                    if (str2 == null) {
-                        str2 = "";
-                    }
-                    a.e = str2;
-                    if (h49Var.w == 1) {
-                        str3 = "";
-                    } else {
-                        str3 = h49Var.a[4].getText().toString();
-                    }
-                    if (str3 != null) {
-                        str4 = str3;
-                    }
-                    a.f = str4;
-                    slaVar.a = a.c();
-                    SharedPreferences e1 = kh7.e1();
-                    SharedPreferences.Editor edit = e1.edit();
-                    if (z2) {
-                        tla.a(slaVar);
-                        tla.w1 = slaVar;
-                        edit.putBoolean("proxy_enabled", true);
-                    } else {
-                        z = e1.getBoolean("proxy_enabled", false);
-                        tla.y();
-                    }
-                    if (z2 || tla.w1 == slaVar) {
-                        slaVar.a.i(edit);
-                        ConnectionsManager.setProxySettings(z, slaVar.a);
-                    }
-                    edit.commit();
-                    rt7.e().k(283, new Object[0]);
-                    h49Var.finishFragment();
-                    return;
-                } else {
-                    return;
-                }
-            case 6:
-                q79 q79Var = (q79) obj;
-                ArrayList arrayList = q79Var.b;
-                if (i == -1) {
-                    if (arrayList.isEmpty()) {
-                        q79Var.finishFragment();
-                        return;
-                    } else {
-                        q79Var.e0();
-                        return;
-                    }
-                } else if (i == 1) {
-                    if (arrayList.size() == 1) {
-                        int intValue2 = ((Integer) arrayList.get(0)).intValue();
-                        t79 c = u79.f(q79.Z(q79Var)).c(intValue2);
-                        if (c != null) {
-                            q79.h0(q79Var.getParentActivity(), q79.a0(q79Var), null, c, q79.b0(q79Var), new hr0(this, intValue2, (byte) 4));
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                } else if (i == 2) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, q79Var.getResourceProvider(), q79Var.getParentActivity());
-                    String G = ag6.G(arrayList.size(), "BusinessRepliesDeleteTitle", new Object[0]);
-                    qd qdVar = alertDialog$Builder.a;
-                    qdVar.S = G;
-                    qdVar.U = ag6.G(arrayList.size(), "BusinessRepliesDeleteMessage", new Object[0]);
-                    alertDialog$Builder.j(ag6.M0(2131745995, null), new r58(this, (byte) 23));
-                    alertDialog$Builder.g(ag6.M0(2131752562, null), null);
-                    q79Var.showDialog(qdVar);
-                    return;
-                } else {
-                    return;
-                }
-            case 7:
-                if (i == -1) {
-                    ((eb9) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 8:
-                if (i == -1) {
-                    ((ek9) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 9:
-                if (i == -1) {
-                    ((vk9) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 10:
-                if (i == -1) {
-                    ((bw9) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 11:
-                if (i == -1) {
-                    ((SaveToGallerySettingsActivity) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 12:
-                if (i == -1) {
-                    ((SecretMediaViewer) obj).c(true, false);
-                    return;
-                }
-                return;
-            case 13:
-                if (i == -1) {
-                    ((SessionsActivity) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 14:
-                nia niaVar = (nia) obj;
-                if (i == -1) {
-                    if (niaVar.O) {
-                        Bundle bundle2 = new Bundle();
-                        bundle2.putLong("user_id", niaVar.getUserConfig().e());
-                        bundle2.putBoolean("immediate", true);
-                        niaVar.presentFragment(new l69(bundle2));
-                        return;
-                    }
-                    niaVar.finishFragment();
-                    return;
-                } else if (i == 2) {
-                    niaVar.k0(new e(null));
-                    return;
-                } else {
-                    return;
-                }
-            case 15:
-                ((fla) obj).onBackPressed();
-                return;
-            case 16:
-                if (i == -1) {
-                    ((c9b) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 17:
-                StickersActivity stickersActivity = (StickersActivity) obj;
-                if (i == -1) {
-                    if (stickersActivity.onBackPressed(true)) {
-                        stickersActivity.finishFragment();
-                        return;
-                    }
-                    return;
-                }
-                stickersActivity.o0(i);
-                return;
-            case 18:
-                if (i == -1) {
-                    ((kmb) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 19:
-                lyb lybVar = (lyb) obj;
-                if (i == -1) {
-                    lybVar.finishFragment();
-                    return;
-                } else if (i == 1) {
-                    lybVar.e0();
-                    return;
-                } else {
-                    return;
-                }
-            case 20:
-                if (i == -1) {
-                    ((i0c) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 21:
-                if (i == -1) {
-                    ((o4c) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 22:
-                if (i == -1) {
-                    ((l7c) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 23:
-                if (i == -1) {
-                    TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) obj;
-                    if (twoStepVerificationActivity.Y >= 0) {
-                        twoStepVerificationActivity.C0();
-                        return;
-                    } else {
-                        twoStepVerificationActivity.finishFragment();
-                        return;
-                    }
-                }
-                return;
-            case 24:
-                if (i == -1) {
-                    ((chc) obj).finishFragment();
-                    return;
-                }
-                return;
-            case 25:
-                UserInfoActivity userInfoActivity = (UserInfoActivity) obj;
-                if (i == -1) {
-                    if (userInfoActivity.onBackPressed(true)) {
-                        userInfoActivity.finishFragment();
-                        return;
-                    }
-                    return;
-                } else if (i == 1) {
-                    userInfoActivity.h0(true);
-                    return;
-                } else {
-                    return;
-                }
-            case 26:
-                UsersSelectActivity usersSelectActivity = (UsersSelectActivity) obj;
-                if (i == -1) {
-                    usersSelectActivity.finishFragment();
-                    return;
-                } else if (i == 1) {
-                    usersSelectActivity.c0();
-                    return;
-                } else {
-                    return;
-                }
-            default:
-                x1d x1dVar = (x1d) obj;
-                if (i == -1) {
-                    x1dVar.finishFragment();
-                    return;
-                } else if (i == 2) {
-                    pyc.O0(x1d.d0(x1dVar), x1dVar.getResourceProvider(), x1dVar.getParentActivity());
-                    return;
-                } else if (i == 3) {
-                    x1dVar.t0();
-                    return;
-                } else {
-                    return;
-                }
+    public final boolean D(ef9 ef9Var) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int b = ef9Var.b();
+        PrivacyControlActivity privacyControlActivity = this.d;
+        if (b == privacyControlActivity.d0) {
+            i7 = ((e) privacyControlActivity).currentAccount;
+            if (!nx2.r(i7).t(3)) {
+                return true;
+            }
         }
+        i = privacyControlActivity.currentPhotoForRestRow;
+        if (b != i && b != privacyControlActivity.b0) {
+            i2 = privacyControlActivity.photoForRestRow;
+            if (b != i2) {
+                i3 = privacyControlActivity.readRow;
+                if (b != i3) {
+                    i4 = privacyControlActivity.showGiftIconRow;
+                    if (b != i4 && b != privacyControlActivity.g0 && b != privacyControlActivity.p0 && b != privacyControlActivity.q0 && b != privacyControlActivity.r0 && b != privacyControlActivity.o0 && b != privacyControlActivity.n0) {
+                        if (privacyControlActivity.E != 12 || !privacyControlActivity.y0()) {
+                            i5 = privacyControlActivity.nobodyRow;
+                            if (b != i5 && b != privacyControlActivity.Q && b != privacyControlActivity.i0) {
+                                i6 = privacyControlActivity.everybodyRow;
+                                if (b != i6 && b != privacyControlActivity.V && b != privacyControlActivity.U) {
+                                    return false;
+                                }
+                                return true;
+                            }
+                            return true;
+                        }
+                        return false;
+                    }
+                    return true;
+                }
+                return true;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    public final int E(ArrayList arrayList) {
+        int i = 0;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            long longValue = ((Long) arrayList.get(i2)).longValue();
+            if (longValue > 0) {
+                i++;
+            } else {
+                TLRPC.Chat M0 = this.d.getMessagesController().M0(Long.valueOf(-longValue));
+                if (M0 != null) {
+                    i += M0.participants_count;
+                }
+            }
+        }
+        return i;
+    }
+
+    @Override
+    public final int b() {
+        return this.d.t0;
+    }
+
+    @Override
+    public final int d(int i) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        int i10;
+        PrivacyControlActivity privacyControlActivity = this.d;
+        if (i != privacyControlActivity.U && i != privacyControlActivity.V && i != privacyControlActivity.d0 && i != privacyControlActivity.g0) {
+            if (i != privacyControlActivity.W && i != privacyControlActivity.R && i != privacyControlActivity.S && i != privacyControlActivity.l0 && i != privacyControlActivity.e0 && i != privacyControlActivity.b0 && i != privacyControlActivity.f0 && i != privacyControlActivity.h0) {
+                i2 = privacyControlActivity.setBirthdayRow;
+                if (i != i2 && i != privacyControlActivity.m0 && i != privacyControlActivity.s0) {
+                    if (i != privacyControlActivity.P && i != privacyControlActivity.j0 && i != privacyControlActivity.T && i != privacyControlActivity.c0 && i != privacyControlActivity.X) {
+                        i3 = privacyControlActivity.giftTypesHeaderRow;
+                        if (i != i3) {
+                            i4 = privacyControlActivity.everybodyRow;
+                            if (i != i4 && i != privacyControlActivity.Q) {
+                                i5 = privacyControlActivity.nobodyRow;
+                                if (i != i5 && i != privacyControlActivity.i0 && i != privacyControlActivity.Y && i != privacyControlActivity.Z) {
+                                    if (i == privacyControlActivity.O) {
+                                        return 4;
+                                    }
+                                    if (i != privacyControlActivity.a0) {
+                                        i6 = privacyControlActivity.photoForRestRow;
+                                        if (i != i6) {
+                                            i7 = privacyControlActivity.currentPhotoForRestRow;
+                                            if (i != i7) {
+                                                i8 = privacyControlActivity.readRow;
+                                                if (i != i8) {
+                                                    i9 = privacyControlActivity.showGiftIconRow;
+                                                    if (i != i9 && i != privacyControlActivity.p0 && i != privacyControlActivity.q0 && i != privacyControlActivity.r0 && i != privacyControlActivity.n0 && i != privacyControlActivity.o0) {
+                                                        i10 = privacyControlActivity.priceRow;
+                                                        if (i == i10) {
+                                                            return 9;
+                                                        }
+                                                        if (i == privacyControlActivity.k0) {
+                                                            return 10;
+                                                        }
+                                                        return 0;
+                                                    }
+                                                    return 8;
+                                                }
+                                                return 8;
+                                            }
+                                            return 7;
+                                        }
+                                        return 6;
+                                    }
+                                    return 5;
+                                }
+                                return 3;
+                            }
+                            return 3;
+                        }
+                        return 2;
+                    }
+                    return 2;
+                }
+                return 1;
+            }
+            return 1;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void t(defpackage.ef9 r17, int r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ku8.t(ef9, int):void");
+    }
+
+    @Override
+    public final ef9 x(ViewGroup viewGroup, int i) {
+        int i2;
+        int i3;
+        nvb nvbVar;
+        nvb nvbVar2;
+        nvb nvbVar3;
+        View view;
+        Context context = this.c;
+        PrivacyControlActivity privacyControlActivity = this.d;
+        switch (i) {
+            case 0:
+                iub iubVar = new iub(context);
+                iubVar.setCanDisable(true);
+                view = iubVar;
+                break;
+            case 1:
+                view = new atb(context);
+                break;
+            case 2:
+                view = new vj5(context);
+                break;
+            case 3:
+                view = new k99(context, null);
+                break;
+            case 4:
+                view = privacyControlActivity.d;
+                break;
+            case 5:
+            default:
+                view = new xja(context, (to9) null);
+                break;
+            case 6:
+                ksb ksbVar = new ksb(privacyControlActivity.getParentActivity());
+                privacyControlActivity.w0 = ksbVar;
+                if (privacyControlActivity.z0 == null) {
+                    ksbVar.o(2131232055, fg6.a0(null, null, 2131745190, new Object[0]), false);
+                } else {
+                    ksbVar.o(2131232055, fg6.a0("UpdatePhotoForRest", null, 2131743414, new Object[0]), true);
+                }
+                privacyControlActivity.w0.setBackgroundDrawable(svb.M0(false));
+                privacyControlActivity.w0.g(svb.v6, svb.u6);
+                privacyControlActivity.v0 = new d99(2131623965, ul.M(50.0f), ul.M(50.0f), false, null);
+                privacyControlActivity.w0.e.setTranslationX(-ul.M(8.0f));
+                privacyControlActivity.w0.e.setAnimation(privacyControlActivity.v0);
+                view = privacyControlActivity.w0;
+                break;
+            case 7:
+                privacyControlActivity.x0 = new gf0(privacyControlActivity.getParentActivity());
+                privacyControlActivity.y0 = new bw2(this, privacyControlActivity.getParentActivity());
+                TLRPC.PhotoSize photoSize = privacyControlActivity.z0;
+                if (photoSize != null) {
+                    TLRPC.Photo photo = privacyControlActivity.A0;
+                    gf0 gf0Var = privacyControlActivity.x0;
+                    if (photo != null) {
+                        sr5 i4 = sr5.i(photoSize, photo);
+                        i3 = ((e) privacyControlActivity).currentAccount;
+                        gf0Var.n(i4, "50_50", null, uic.h(i3).f());
+                    } else {
+                        sr5 e = sr5.e(photoSize.location);
+                        i2 = ((e) privacyControlActivity).currentAccount;
+                        gf0Var.n(e, "50_50", null, uic.h(i2).f());
+                    }
+                }
+                privacyControlActivity.y0.addView(privacyControlActivity.x0, n0f.d(30, 30.0f, 16, 21.0f, 0.0f, 21.0f, 0.0f));
+                privacyControlActivity.y0.k(fg6.M0(2131745964, null), false);
+                privacyControlActivity.y0.getImageView().setVisibility(0);
+                privacyControlActivity.y0.setBackgroundDrawable(svb.M0(false));
+                bw2 bw2Var = privacyControlActivity.y0;
+                int i5 = svb.p7;
+                bw2Var.g(i5, i5);
+                view = privacyControlActivity.y0;
+                break;
+            case 8:
+                nvbVar = ((e) privacyControlActivity).resourceProvider;
+                view = new osb(context, nvbVar);
+                break;
+            case 9:
+                nvbVar2 = ((e) privacyControlActivity).resourceProvider;
+                view = new pua(context, nvbVar2);
+                break;
+            case 10:
+                FrameLayout frameLayout = new FrameLayout(context);
+                nvbVar3 = ((e) privacyControlActivity).resourceProvider;
+                g61 g61Var = new g61(nvbVar3, context, true);
+                g61Var.setRoundRadius(24);
+                ro2 ro2Var = new ro2(2131232251, 0);
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(fg6.M0(2131746429, null));
+                spannableStringBuilder.append((CharSequence) " l");
+                spannableStringBuilder.setSpan(ro2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
+                g61Var.i(spannableStringBuilder, false, true);
+                g61Var.setOnClickListener(new gu8(this, (byte) 0));
+                frameLayout.addView(g61Var, n0f.d(-1, 48.0f, 119, 18.0f, 0.0f, 18.0f, 16.0f));
+                view = frameLayout;
+                break;
+        }
+        return new ef9(view);
     }
 }

@@ -1,7 +1,57 @@
 package defpackage;
+public final class sb0 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final byte e;
+    public final fj2 f;
 
-import java.util.regex.Pattern;
-public final class sb0 extends yt5 {
-    public static final Pattern e = Pattern.compile("^<([a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*)>");
-    public static final Pattern f = Pattern.compile("^<[a-zA-Z][a-zA-Z0-9.+-]{1,31}:[^<>\u0000- ]*>");
+    public sb0(String str, String str2, String str3, String str4, int i, fj2 fj2Var) {
+        if (str != null) {
+            this.a = str;
+            if (str2 != null) {
+                this.b = str2;
+                if (str3 != null) {
+                    this.c = str3;
+                    if (str4 != null) {
+                        this.d = str4;
+                        this.e = i;
+                        this.f = fj2Var;
+                        return;
+                    }
+                    i8d.i("Null installUuid");
+                    throw null;
+                }
+                i8d.i("Null versionName");
+                throw null;
+            }
+            i8d.i("Null versionCode");
+            throw null;
+        }
+        i8d.i("Null appIdentifier");
+        throw null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof sb0) {
+            sb0 sb0Var = (sb0) obj;
+            if (this.a.equals(sb0Var.a) && this.b.equals(sb0Var.b) && this.c.equals(sb0Var.c) && this.d.equals(sb0Var.d) && this.e == sb0Var.e && this.f == sb0Var.f) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((((((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e) * 1000003) ^ this.f.hashCode();
+    }
+
+    public final String toString() {
+        return "AppData{appIdentifier=" + this.a + ", versionCode=" + this.b + ", versionName=" + this.c + ", installUuid=" + this.d + ", deliveryMechanism=" + ((int) this.e) + ", developmentPlatformProvider=" + this.f + "}";
+    }
 }

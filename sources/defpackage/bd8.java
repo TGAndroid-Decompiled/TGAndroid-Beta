@@ -1,62 +1,92 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.nio.ByteBuffer;
-import java.util.zip.Deflater;
-import java.util.zip.DeflaterOutputStream;
-public final class bd8 extends z6d {
-    public static final byte[] e = {0, 0, -1, -1};
-    public int c;
-    public md d;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+public final class bd8 {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final Drawable d;
+    public final Drawable e;
+    public final ColorDrawable f;
+    public final wp g = new wp((byte) 1);
+    public final RectF h = new RectF();
+    public final RectF i = new RectF();
+    public final RectF j = new RectF();
+    public final RectF k = new RectF();
+    public final Paint l = new Paint();
+    public final Drawable m;
+    public final Drawable n;
+    public final Drawable o;
+    public final Drawable p;
+    public final Drawable q;
+    public final Drawable r;
+    public final Drawable s;
+    public final d99 t;
+    public final d99 u;
 
-    public static byte[] a(byte[] r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bd8.a(byte[]):byte[]");
+    public bd8(Context context) {
+        this.m = context.getDrawable(2131231764);
+        this.o = context.getDrawable(2131231750);
+        this.n = context.getDrawable(2131231761);
+        Drawable drawable = context.getDrawable(2131231751);
+        this.p = drawable;
+        drawable.setColorFilter(new PorterDuffColorFilter(-53704, PorterDuff.Mode.MULTIPLY));
+        this.q = context.getDrawable(2131231756);
+        this.r = context.getDrawable(2131231903);
+        this.s = context.getDrawable(2131232116);
+        this.u = new d99(2131624090, ul.M(28.0f), ul.M(28.0f), true, null);
+        d99 d99Var = new d99(2131624090, ul.M(28.0f), ul.M(28.0f), true, null);
+        this.t = d99Var;
+        d99Var.J(20, false, true);
+        d99Var.stop();
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(1442840575);
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        paint2.setColor(-1);
+        int o = qo2.o(-16777216, 102);
+        this.d = context.getDrawable(2131232746);
+        this.e = context.getDrawable(2131232745);
+        Paint paint3 = new Paint();
+        this.c = paint3;
+        paint3.setColor(o);
+        this.f = new ColorDrawable(qo2.f(0.1f, -16777216, -1));
     }
 
-    public final byte[] b(byte[] bArr) {
-        int i = this.c;
-        if (i == 32768 || bArr.length < i) {
-            try {
-                ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-                Deflater deflater = new Deflater(-1, true);
-                DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
-                deflaterOutputStream.write(bArr, 0, bArr.length);
-                deflaterOutputStream.close();
-                deflater.end();
-                return a(byteArrayOutputStream.toByteArray());
-            } catch (Exception e2) {
-                throw new y6d(42, a10.i("Failed to compress the message: ", e2.getMessage()), e2);
+    public final void a(boolean z, boolean z2) {
+        int i;
+        int i2 = 20;
+        d99 d99Var = this.u;
+        if (!z2) {
+            if (z) {
+                i = 20;
+            } else {
+                i = 0;
             }
-        }
-        return bArr;
-    }
-
-    public final byte[] c(byte[] bArr) {
-        md mdVar = new md(bArr.length + 4, (byte) 3);
-        mdVar.p0(bArr);
-        mdVar.p0(e);
-        md mdVar2 = this.d;
-        if (mdVar2 == null) {
-            mdVar2 = new md(0, (byte) 3);
-            this.d = mdVar2;
-        }
-        int i = mdVar2.b;
-        try {
-            tf3.a(mdVar, mdVar2);
-            md mdVar3 = this.d;
-            byte[] t0 = mdVar3.t0(i, mdVar3.b);
-            md mdVar4 = this.d;
-            if (((ByteBuffer) mdVar4.c).capacity() > 0) {
-                int i2 = mdVar4.b;
-                byte[] t02 = mdVar4.t0(i2, i2);
-                ByteBuffer wrap = ByteBuffer.wrap(t02);
-                mdVar4.c = wrap;
-                wrap.position(t02.length);
-                mdVar4.b = t02.length;
+            d99Var.J(i, false, false);
+            if (!z) {
+                i2 = 0;
             }
-            return t0;
-        } catch (Exception e2) {
-            throw new y6d(43, a10.i("Failed to decompress the message: ", e2.getMessage()), e2);
+            d99Var.L(i2);
+        } else if (z) {
+            if (d99Var.b0 > 20) {
+                d99Var.J(0, false, false);
+            }
+            d99Var.L(20);
+            d99Var.start();
+        } else {
+            int i3 = d99Var.b0;
+            if (i3 != 0 && i3 < 43) {
+                d99Var.L(43);
+                d99Var.start();
+            }
         }
     }
 }

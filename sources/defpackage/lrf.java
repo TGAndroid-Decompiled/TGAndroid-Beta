@@ -1,14 +1,30 @@
 package defpackage;
-public abstract class lrf {
-    public static final krf a = new Object();
-    public static final krf b;
 
-    static {
-        krf krfVar = null;
-        try {
-            krfVar = (krf) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+import android.content.Context;
+import java.lang.ref.WeakReference;
+import org.telegram.ui.LaunchActivity;
+public final class lrf {
+    public static WeakReference b;
+    public final wd4 a;
+
+    public lrf(Context context) {
+        this.a = new g45(context, g6e.a, po.g, new grf((byte) 19));
+    }
+
+    public static synchronized lrf a(LaunchActivity launchActivity) {
+        lrf lrfVar;
+        synchronized (lrf.class) {
+            WeakReference weakReference = b;
+            if (weakReference == null) {
+                lrfVar = null;
+            } else {
+                lrfVar = (lrf) weakReference.get();
+            }
+            if (lrfVar == null) {
+                lrfVar = new lrf(launchActivity.getApplicationContext());
+                b = new WeakReference(lrfVar);
+            }
         }
-        b = krfVar;
+        return lrfVar;
     }
 }

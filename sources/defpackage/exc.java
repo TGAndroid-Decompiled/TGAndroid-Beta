@@ -1,45 +1,39 @@
 package defpackage;
 
-import android.text.TextUtils;
-public final class exc implements fkc {
-    public final byte a;
-    public final b61 b;
-    public final ly0 c;
-    public final hvb d;
+import android.content.Intent;
+import android.net.Uri;
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.messenger.a;
+public final class exc implements td, kkc, lkc {
+    public final wyc a;
 
-    public exc(b61 b61Var, ly0 ly0Var, hvb hvbVar, byte b) {
-        this.a = b;
-        this.b = b61Var;
-        this.c = ly0Var;
-        this.d = hvbVar;
+    public exc(wyc wycVar) {
+        this.a = wycVar;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        hvb hvbVar = this.d;
-        ly0 ly0Var = this.c;
-        b61 b61Var = this.b;
-        String str = (String) obj;
-        switch (b) {
-            case 0:
-                b61Var.setLoading(false);
-                if (!TextUtils.isEmpty(str)) {
-                    new c41(ly0Var.E, hvbVar).f0(str, false);
-                    return;
-                } else {
-                    ly0Var.dismiss();
-                    return;
-                }
-            default:
-                b61Var.setLoading(false);
-                if (str != null) {
-                    new c41(ly0Var.E, hvbVar).f0(str, false);
-                    return;
-                } else {
-                    ly0Var.dismiss();
-                    return;
-                }
+    public final Boolean h(yfc yfcVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.c0(yfcVar, view));
+    }
+
+    @Override
+    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.b0((yfc) obj, (View) obj2);
+    }
+
+    @Override
+    public final void r(wd wdVar, int i) {
+        wyc wycVar = this.a;
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+            wycVar.getParentActivity().startActivity(intent);
+        } catch (Exception e) {
+            if4.g(e, true);
         }
     }
 }

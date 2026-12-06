@@ -1,56 +1,42 @@
 package defpackage;
 
-import j$.util.Objects;
-import org.telegram.tgnet.tl.TL_stories;
-public final class ip0 extends ka {
-    public final String c;
-    public final TL_stories.Boost d;
-    public TL_stories.PrepaidGiveaway e;
-    public boolean f;
-    public final int g;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+public final class ip0 extends View {
+    public final byte a = 0;
+    public final xj2 b;
 
-    public ip0(TL_stories.Boost boost, boolean z, int i) {
-        super(5, true);
-        this.d = boost;
-        this.f = z;
-        this.g = i;
+    public ip0(Activity activity) {
+        super(activity);
+        this.b = new xj2(ul.M(30.0f), ul.M(3.0f), svb.x0(null, svb.m5, false));
     }
 
-    public final boolean equals(Object obj) {
-        TL_stories.PrepaidGiveaway prepaidGiveaway;
-        boolean z = this.f;
-        if (this != obj) {
-            if (obj != null && ip0.class == obj.getClass()) {
-                ip0 ip0Var = (ip0) obj;
-                TL_stories.Boost boost = ip0Var.d;
-                boolean z2 = ip0Var.f;
-                TL_stories.PrepaidGiveaway prepaidGiveaway2 = this.e;
-                if (prepaidGiveaway2 != null && (prepaidGiveaway = ip0Var.e) != null) {
-                    if (prepaidGiveaway2.id == prepaidGiveaway.id && z == z2) {
-                        return true;
-                    }
-                    return false;
-                }
-                TL_stories.Boost boost2 = this.d;
-                if (boost2 != null && boost != null) {
-                    if (boost2.id.hashCode() == boost.id.hashCode() && z == z2 && this.g == ip0Var.g) {
-                        return true;
-                    }
-                    return false;
-                }
-                return true;
-            }
-            return false;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        byte b = this.a;
+        xj2 xj2Var = this.b;
+        switch (b) {
+            case 0:
+                xj2Var.setBounds(0, 0, getWidth(), getHeight());
+                xj2Var.b(svb.x0(null, svb.m5, false));
+                xj2Var.setAlpha(255);
+                xj2Var.draw(canvas);
+                invalidate();
+                super.onDraw(canvas);
+                return;
+            default:
+                int M = ul.M(1.0f);
+                xj2Var.setBounds(M, M, (getWidth() - M) - M, (getHeight() - M) - M);
+                xj2Var.draw(canvas);
+                invalidate();
+                return;
         }
-        return true;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
-    }
-
-    public ip0(int i, String str) {
-        super(i, false);
-        this.c = str;
+    public ip0(Context context) {
+        super(context);
+        this.b = new xj2(ul.M(36.0f), ul.M(2.0f), -13522392);
     }
 }

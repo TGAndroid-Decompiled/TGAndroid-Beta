@@ -1,18 +1,22 @@
 package defpackage;
-public abstract class g6a {
-    public final g99 a;
-    public final long b;
-    public final long c;
-
-    public g6a(g99 g99Var, long j, long j2) {
-        this.a = g99Var;
-        this.b = j;
-        this.c = j2;
+public final class g6a extends td0 implements h6a {
+    @Override
+    public final long a() {
+        return -1L;
     }
 
-    public abstract g6a a();
+    @Override
+    public final long b() {
+        return 0L;
+    }
 
-    public g99 b(li9 li9Var) {
-        return this.a;
+    @Override
+    public final long e(long j) {
+        return 0L;
+    }
+
+    @Override
+    public final int g() {
+        return -2147483647;
     }
 }

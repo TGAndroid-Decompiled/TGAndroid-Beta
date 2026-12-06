@@ -1,35 +1,24 @@
 package defpackage;
+public final class as0 extends qp {
+    public final byte c;
+    public final js0 d;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-public final class as0 extends vn4 {
-    public final Paint V;
-    public final es0 W;
-
-    public as0(es0 es0Var, Context context) {
-        super(context, null);
-        this.W = es0Var;
-        this.V = new Paint();
+    public as0(js0 js0Var, byte b) {
+        this.c = b;
+        this.d = js0Var;
     }
 
     @Override
-    public final int getColumnsCount() {
-        return this.W.d;
-    }
-
-    @Override
-    public final int getViewType() {
-        setIsSingleCell(false);
-        return 27;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int v0 = lvb.v0(lvb.d6, this.W.a0.c);
-        Paint paint = this.V;
-        paint.setColor(v0);
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
-        super.onDraw(canvas);
+    public final int i(int i) {
+        byte b = this.c;
+        js0 js0Var = this.d;
+        switch (b) {
+            case 0:
+                js0Var.w.getClass();
+                return 1;
+            default:
+                js0Var.w.getClass();
+                return 1;
+        }
     }
 }

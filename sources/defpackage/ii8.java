@@ -1,81 +1,74 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import org.telegram.messenger.video.VideoFramesRewinder;
-import org.telegram.messenger.video.VideoPlayerRewinder;
-import org.telegram.ui.PhotoViewer;
-public final class ii8 extends VideoPlayerRewinder {
-    public final PhotoViewer a;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
+public final class ii8 extends af9 {
+    public final float k;
+    public final LinearInterpolator i = new LinearInterpolator();
+    public final DecelerateInterpolator j = new DecelerateInterpolator(1.5f);
+    public int l = 0;
+    public int m = 0;
 
-    public ii8(PhotoViewer photoViewer, VideoFramesRewinder videoFramesRewinder) {
-        super(videoFramesRewinder);
-        this.a = photoViewer;
+    public ii8(Context context) {
+        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
     }
 
     @Override
-    public final void onRewindCanceled() {
-        zo4 zo4Var;
-        MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-        Drawable[] drawableArr = PhotoViewer.e9;
-        PhotoViewer photoViewer = this.a;
-        photoViewer.h1(obtain);
-        photoViewer.A1.d(false);
-        zk8 zk8Var = photoViewer.V8;
-        if (zk8Var != null && (zo4Var = zk8Var.e) != null) {
-            zo4Var.I.d(false);
+    public final PointF a(int i) {
+        pe9 pe9Var = this.c;
+        if (pe9Var instanceof l96) {
+            return ((l96) pe9Var).D0(i);
+        }
+        return null;
+    }
+
+    @Override
+    public final void d(int i, int i2, ze9 ze9Var) {
+        if (this.b.y.r() == 0) {
+            h();
+            return;
+        }
+        int i3 = this.l;
+        int i4 = i3 - i;
+        int i5 = 0;
+        if (i3 * i4 <= 0) {
+            i4 = 0;
+        }
+        this.l = i4;
+        int i6 = this.m;
+        int i7 = i6 - i2;
+        if (i6 * i7 > 0) {
+            i5 = i7;
+        }
+        this.m = i5;
+        if (i4 == 0 && i5 == 0) {
+            PointF a = a(this.a);
+            if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
+                af9.b(a);
+                this.l = (int) (a.x * 10000.0f);
+                this.m = (int) (a.y * 10000.0f);
+                ze9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
+                return;
+            }
+            ze9Var.d = this.a;
+            h();
         }
     }
 
     @Override
-    public final void onRewindStart(boolean z) {
-        zo4 zo4Var;
-        PhotoViewer photoViewer = this.a;
-        photoViewer.A1.c(false);
-        boolean z2 = !z;
-        photoViewer.A1.b(z2);
-        photoViewer.A1.d(true);
-        photoViewer.f0.invalidate();
-        zk8 zk8Var = photoViewer.V8;
-        if (zk8Var != null && (zo4Var = zk8Var.e) != null) {
-            hmc hmcVar = zo4Var.I;
-            hmcVar.c(false);
-            hmcVar.b(z2);
-            hmcVar.d(true);
-            xo4 xo4Var = zo4Var.q;
-            if (xo4Var != null) {
-                xo4Var.invalidate();
-            }
-            ro4 ro4Var = zo4Var.o;
-            if (ro4Var != null) {
-                ro4Var.invalidate();
-            }
-        }
+    public final void f() {
+        this.m = 0;
+        this.l = 0;
     }
 
     @Override
-    public final void updateRewindProgressUi(long j, float f, boolean z) {
-        zo4 zo4Var;
-        PhotoViewer photoViewer = this.a;
-        photoViewer.A1.e(Math.abs(j));
-        if (z) {
-            photoViewer.q3.h(false, f);
-            photoViewer.r3.invalidate();
-        }
-        zk8 zk8Var = photoViewer.V8;
-        if (zk8Var != null && (zo4Var = zk8Var.e) != null) {
-            zo4Var.I.e(0L);
-            if (z) {
-                zo4Var.L = f;
-                xo4 xo4Var = zo4Var.q;
-                if (xo4Var != null) {
-                    xo4Var.invalidate();
-                }
-                ro4 ro4Var = zo4Var.o;
-                if (ro4Var != null) {
-                    ro4Var.invalidate();
-                }
-            }
-        }
+    public final void g(android.view.View r8, defpackage.ze9 r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ii8.g(android.view.View, ze9):void");
+    }
+
+    @Override
+    public final void e() {
     }
 }

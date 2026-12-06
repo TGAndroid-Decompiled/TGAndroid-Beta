@@ -1,3 +1,7 @@
 package defpackage;
-public final class b0e extends bcd {
+
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+public interface b0e extends Future {
+    void c(Runnable runnable, Executor executor);
 }

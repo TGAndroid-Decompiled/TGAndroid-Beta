@@ -1,111 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-public final class soa extends sd9 {
-    public final Context c;
-    public final bqa d;
+import org.telegram.ui.ActionBar.e;
+public final class soa implements jma {
+    public final oqa a;
 
-    public soa(bqa bqaVar, Context context) {
-        this.d = bqaVar;
-        this.c = context;
+    public soa(oqa oqaVar) {
+        this.a = oqaVar;
     }
 
     @Override
-    public final boolean D(ue9 ue9Var) {
-        qpa[] qpaVarArr = this.d.w1;
-        if (qpaVarArr[5].a.size() == 0 && !qpaVarArr[5].g) {
-            return false;
+    public final void a(TLRPC.WebPage webPage, k97 k97Var) {
+        oqa oqaVar = this.a;
+        rx3.D0(oqaVar.y1, k97Var, oqaVar.u1, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
+    }
+
+    @Override
+    public final boolean b() {
+        return !this.a.F1;
+    }
+
+    @Override
+    public final void c(String str, boolean z) {
+        oqa oqaVar = this.a;
+        e eVar = oqaVar.y1;
+        if (z) {
+            qy0 i = er8.i(eVar.getParentActivity(), false, 1, null);
+            i.O = str;
+            i.P = false;
+            CharSequence[] charSequenceArr = {fg6.M0(2131747492, "Open"), fg6.M0(2131751725, "Copy")};
+            ci ciVar = new ci(this, str, (byte) 13);
+            i.L = charSequenceArr;
+            i.K = ciVar;
+            eVar.showDialog(i);
+            return;
         }
-        return true;
-    }
-
-    @Override
-    public final int b() {
-        qpa[] qpaVarArr = this.d.w1;
-        if (qpaVarArr[5].a.size() == 0 && !qpaVarArr[5].g) {
-            return 1;
-        }
-        return qpaVarArr[5].a.size();
-    }
-
-    @Override
-    public final long c(int i) {
-        return i;
-    }
-
-    @Override
-    public final int d(int i) {
-        qpa[] qpaVarArr = this.d.w1;
-        if (qpaVarArr[5].a.size() == 0 && !qpaVarArr[5].g) {
-            return 11;
-        }
-        return 12;
-    }
-
-    @Override
-    public final void t(ue9 ue9Var, int i) {
-        char c;
-        if (ue9Var.f == 12) {
-            bqa bqaVar = this.d;
-            e97 e97Var = (e97) bqaVar.w1[5].a.get(i);
-            TLRPC.Document F0 = e97Var.F0();
-            if (F0 != null) {
-                View view = ue9Var.a;
-                if (view instanceof sy2) {
-                    sy2 sy2Var = (sy2) view;
-                    sy2Var.d(e97Var.k.date, e97Var, F0);
-                    boolean z = false;
-                    if (bqaVar.F1) {
-                        SparseArray[] sparseArrayArr = bqaVar.c1;
-                        if (e97.B0(e97Var.k) == bqaVar.m1) {
-                            c = 0;
-                        } else {
-                            c = 1;
-                        }
-                        if (sparseArrayArr[c].indexOfKey(e97Var.f1()) >= 0) {
-                            z = true;
-                        }
-                        sy2Var.c(z, !bqaVar.e1);
-                        return;
-                    }
-                    sy2Var.c(false, !bqaVar.e1);
-                }
-            }
-        }
-    }
-
-    @Override
-    public final ue9 x(ViewGroup viewGroup, int i) {
-        bqa bqaVar = this.d;
-        hvb hvbVar = bqaVar.I1;
-        Context context = this.c;
-        if (i == 11) {
-            ki H = bqa.H(5, bqaVar.m1, hvbVar, context);
-            H.setLayoutParams(new ge9(-1, -1));
-            return new ue9(H);
-        }
-        sy2 sy2Var = new sy2(hvbVar, context, true);
-        sy2Var.setCanPreviewGif(true);
-        return new ue9(sy2Var);
-    }
-
-    @Override
-    public final void y(ue9 ue9Var) {
-        View view = ue9Var.a;
-        if (view instanceof sy2) {
-            ImageReceiver photoImage = ((sy2) view).getPhotoImage();
-            if (this.d.n0[0].F == 5) {
-                photoImage.u0 = true;
-                photoImage.w0(false);
-                return;
-            }
-            photoImage.u0 = false;
-            photoImage.x0();
-        }
+        oqaVar.c1(str);
     }
 }

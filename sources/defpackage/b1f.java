@@ -1,30 +1,70 @@
 package defpackage;
-
-import android.os.Build;
-import android.util.Log;
 public abstract class b1f {
-    public static void a(Object obj, String str, String str2) {
-        String c = c(str);
-        if (Log.isLoggable(c, 3)) {
-            Log.d(c, String.format(str2, obj));
-        }
+    public static int a(int r7, java.lang.CharSequence r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b1f.a(int, java.lang.CharSequence):int");
     }
 
-    public static void b(String str, String str2, Exception exc) {
-        String c = c(str);
-        if (Log.isLoggable(c, 6)) {
-            Log.e(c, str2, exc);
-        }
-    }
-
-    public static String c(String str) {
-        if (Build.VERSION.SDK_INT < 26) {
-            String concat = "TRuntime.".concat(str);
-            if (concat.length() > 23) {
-                return concat.substring(0, 23);
+    public static int b(int i, CharSequence charSequence) {
+        while (i < charSequence.length()) {
+            switch (charSequence.charAt(i)) {
+                case '[':
+                    return -1;
+                case '\\':
+                    int i2 = i + 1;
+                    if (!z3f.a(i2, charSequence)) {
+                        break;
+                    } else {
+                        i = i2;
+                        break;
+                    }
+                case ']':
+                    return i;
             }
-            return concat;
+            i++;
         }
-        return "TRuntime.".concat(str);
+        return charSequence.length();
+    }
+
+    public static int c(int i, CharSequence charSequence) {
+        if (i >= charSequence.length()) {
+            return -1;
+        }
+        char charAt = charSequence.charAt(i);
+        char c = '\"';
+        if (charAt != '\"') {
+            c = '\'';
+            if (charAt != '\'') {
+                if (charAt != '(') {
+                    return -1;
+                }
+                c = ')';
+            }
+        }
+        int d = d(charSequence, i + 1, c);
+        if (d == -1 || d >= charSequence.length() || charSequence.charAt(d) != c) {
+            return -1;
+        }
+        return d + 1;
+    }
+
+    public static int d(CharSequence charSequence, int i, char c) {
+        while (i < charSequence.length()) {
+            char charAt = charSequence.charAt(i);
+            if (charAt == '\\') {
+                int i2 = i + 1;
+                if (z3f.a(i2, charSequence)) {
+                    i = i2;
+                    i++;
+                }
+            }
+            if (charAt == c) {
+                return i;
+            }
+            if (c == ')' && charAt == '(') {
+                return -1;
+            }
+            i++;
+        }
+        return charSequence.length();
     }
 }

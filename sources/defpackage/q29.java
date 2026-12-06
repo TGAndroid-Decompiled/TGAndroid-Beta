@@ -1,148 +1,123 @@
 package defpackage;
 
-import android.net.Uri;
-import java.io.InterruptedIOException;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
-public final class q29 implements ze6 {
-    public final t29 E;
-    public final Uri b;
-    public final h9b c;
-    public final z17 d;
-    public final t29 e;
-    public final kt2 f;
-    public volatile boolean n;
-    public long s;
-    public j9c x;
-    public boolean y;
-    public final u21 h = new Object();
-    public boolean r = true;
-    public final long a = ue6.h.getAndIncrement();
-    public m93 w = b(0, null);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class q29 extends FrameLayout {
+    public final s29 a;
 
-    public q29(t29 t29Var, Uri uri, g93 g93Var, z17 z17Var, t29 t29Var2, kt2 kt2Var) {
-        this.E = t29Var;
-        this.b = uri;
-        this.c = new h9b(g93Var);
-        this.d = z17Var;
-        this.e = t29Var2;
-        this.f = kt2Var;
+    public q29(s29 s29Var, Context context) {
+        super(context);
+        this.a = s29Var;
     }
 
     @Override
-    public final void a() {
-        y83 y83Var;
-        ea4 ea4Var;
-        int i;
-        int i2 = 0;
-        String str = null;
-        while (i2 == 0 && !this.n) {
-            try {
-                long j = this.h.a;
-                m93 b = b(j, str);
-                this.w = b;
-                long open = this.c.open(b);
-                if (this.n) {
-                    return;
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        s29 s29Var = this.a;
+        uo3 uo3Var = s29Var.M;
+        RectF rectF = s29Var.N;
+        RectF rectF2 = s29Var.O;
+        jzc jzcVar = s29Var.r;
+        if (view == jzcVar && s29Var.K > 0.0f) {
+            rectF2.set(0.0f, 0.0f, jzcVar.getWidth(), jzcVar.getHeight());
+            jzcVar.getMatrix().mapRect(rectF2);
+            rectF2.offset(jzcVar.getLeft(), jzcVar.getTop());
+            rectF2.inset(-ul.M(4.0f), -ul.M(4.0f));
+            float M = ul.M(28.0f);
+            if (rectF2.top < s29Var.K + M && rectF2.intersect(0.0f, 0.0f, getWidth(), getHeight())) {
+                int saveLayer = canvas.saveLayer(rectF2, null);
+                boolean drawChild = super.drawChild(canvas, view, j);
+                rectF.set(rectF2.left, rectF2.top, rectF2.right, Math.min(rectF2.bottom, s29Var.K));
+                if (rectF.height() > 0.0f) {
+                    canvas.drawRect(rectF, uo3Var.w(1.0f, 1));
                 }
-                List list = (List) this.c.a.getResponseHeaders().get("ETag");
-                if (list != null && !list.isEmpty()) {
-                    str = (String) list.get(0);
-                } else {
-                    str = null;
-                }
-                if (open != -1) {
-                    open += j;
-                    t29 t29Var = this.E;
-                    t29Var.I.post(new n29(t29Var, (byte) 0));
-                }
-                long j2 = open;
-                this.E.K = up5.d(this.c.a.getResponseHeaders());
-                h9b h9bVar = this.c;
-                up5 up5Var = this.E.K;
-                if (up5Var != null && (i = up5Var.f) != -1) {
-                    y83Var = new sp5(h9bVar, i, this);
-                    j9c y = this.E.y(new s29(0, true));
-                    this.x = y;
-                    y.g(t29.m0);
-                } else {
-                    y83Var = h9bVar;
-                }
-                this.d.X(y83Var, this.b, this.c.a.getResponseHeaders(), j, j2, this.e);
-                if (this.E.K != null && (ea4Var = (ea4) this.d.c) != null) {
-                    ea4 a = ea4Var.a();
-                    if (a instanceof em7) {
-                        ((em7) a).t = true;
-                    }
-                }
-                if (this.r) {
-                    z17 z17Var = this.d;
-                    long j3 = this.s;
-                    ea4 ea4Var2 = (ea4) z17Var.c;
-                    ea4Var2.getClass();
-                    ea4Var2.d(j, j3);
-                    this.r = false;
-                }
-                while (i2 == 0 && !this.n) {
-                    try {
-                        kt2 kt2Var = this.f;
-                        synchronized (kt2Var) {
-                            while (!kt2Var.b) {
-                                kt2Var.a.getClass();
-                                kt2Var.wait();
-                            }
-                        }
-                        z17 z17Var2 = this.d;
-                        u21 u21Var = this.h;
-                        ea4 ea4Var3 = (ea4) z17Var2.c;
-                        ea4Var3.getClass();
-                        bd3 bd3Var = (bd3) z17Var2.d;
-                        bd3Var.getClass();
-                        i2 = ea4Var3.b(bd3Var, u21Var);
-                        long P = this.d.P();
-                        if (P > this.E.s + j) {
-                            this.f.d();
-                            t29 t29Var2 = this.E;
-                            t29Var2.I.post(t29Var2.H);
-                            j = P;
-                        }
-                    } catch (InterruptedException unused) {
-                        throw new InterruptedIOException();
-                    }
-                }
-                if (i2 == 1) {
-                    i2 = 0;
-                } else if (this.d.P() != -1) {
-                    this.h.a = this.d.P();
-                }
-                rpe.a(this.c);
-            } finally {
-                if (i2 != 1 && this.d.P() != -1) {
-                    this.h.a = this.d.P();
-                }
-                rpe.a(this.c);
+                float f = rectF2.left;
+                float f2 = s29Var.K;
+                rectF.set(f, f2, rectF2.right, M + f2);
+                uo3Var.r(canvas, rectF, 1, 1.0f);
+                canvas.restoreToCount(saveLayer);
+                return drawChild;
             }
         }
-    }
-
-    public final m93 b(long j, String str) {
-        Map map = t29.l0;
-        if (str != null && !str.startsWith("W/")) {
-            xp xpVar = new xp(4);
-            xpVar.y(map.entrySet());
-            xpVar.x("If-Range", str);
-            map = xpVar.f();
-        }
-        Map map2 = Collections.EMPTY_MAP;
-        String str2 = this.E.r;
-        Uri uri = this.b;
-        q4f.l(uri, "The uri must be set.");
-        return new m93(uri, 1, null, map, j, -1L, str2, 6);
+        return super.drawChild(canvas, view, j);
     }
 
     @Override
-    public final void e() {
-        this.n = true;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        s29 s29Var = this.a;
+        TextView textView = s29Var.x;
+        gy8 gy8Var = s29Var.w;
+        jzc jzcVar = s29Var.r;
+        getLocationOnScreen(s29Var.W);
+        int i7 = s29Var.I.a;
+        int width = getWidth();
+        uu5 uu5Var = s29Var.I;
+        int g = er8.g(width - uu5Var.a, uu5Var.c, 2, i7);
+        int height = (getHeight() - s29Var.I.d) - ul.M(16.0f);
+        if (s29Var.c()) {
+            i5 = gy8Var.getMeasuredHeight();
+        } else {
+            i5 = 0;
+        }
+        int i8 = height - i5;
+        gy8Var.layout(g - (gy8Var.getMeasuredWidth() / 2), i8, ((gy8Var.getMeasuredWidth() + 1) / 2) + g, gy8Var.getMeasuredHeight() + i8);
+        int M = ul.M(36.0f) + Math.max(s29Var.I.b, ul.m);
+        textView.layout(g - (textView.getMeasuredWidth() / 2), M, ((textView.getMeasuredWidth() + 1) / 2) + g, textView.getMeasuredHeight() + M);
+        s29Var.d();
+        int M2 = ul.M(24.0f) + Math.max(s29Var.I.b, ul.m);
+        if (textView.getVisibility() == 0) {
+            i6 = textView.getMeasuredHeight() + ul.M(12.0f);
+        } else {
+            i6 = 0;
+        }
+        int i9 = i6 + M2;
+        int max = Math.max(i9, Math.min(Math.max(i9, (i8 - ul.M(24.0f)) - jzcVar.getMeasuredHeight()), (getHeight() - jzcVar.getMeasuredHeight()) / 2));
+        int measuredWidth = g - (jzcVar.getMeasuredWidth() / 2);
+        jzcVar.layout(measuredWidth, max, jzcVar.getMeasuredWidth() + measuredWidth, jzcVar.getMeasuredHeight() + max);
+        s29Var.s.layout(0, 0, getWidth(), getHeight());
+        s29Var.n.layout(0, 0, getWidth(), getHeight());
+        yl0.d(s29Var.F, this);
+        s29Var.e();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        s29 s29Var = this.a;
+        jzc jzcVar = s29Var.r;
+        uu5 uu5Var = s29Var.I;
+        int max = Math.max(1, (size - uu5Var.a) - uu5Var.c);
+        s29Var.w.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, max - ul.M(24.0f)), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(ul.M(60.0f), 1073741824));
+        TextView textView = s29Var.x;
+        float f = 48.0f;
+        textView.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, max - ul.M(48.0f)), Integer.MIN_VALUE), 0);
+        int min = Math.min(ul.M(420.0f), Math.max(1, max - ul.M(24.0f)));
+        int max2 = (size2 - Math.max(s29Var.I.b, ul.m)) - s29Var.I.d;
+        if (s29Var.c()) {
+            f = 120.0f;
+        }
+        int M = max2 - ul.M(f);
+        if (textView.getVisibility() == 0) {
+            i3 = textView.getMeasuredHeight() + ul.M(12.0f);
+        } else {
+            i3 = 0;
+        }
+        int max3 = Math.max(1, M - i3);
+        jzcVar.measure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), 0);
+        if (jzcVar.getMeasuredHeight() > max3) {
+            int paddingRight = jzcVar.getPaddingRight() + jzcVar.getPaddingLeft();
+            int paddingBottom = jzcVar.getPaddingBottom() + jzcVar.getPaddingTop();
+            jzcVar.measure(View.MeasureSpec.makeMeasureSpec(Math.max(1, Math.round((Math.max(0, max3 - paddingBottom) * (min - paddingRight)) / Math.max(1, jzcVar.getMeasuredHeight() - paddingBottom)) + paddingRight), 1073741824), 0);
+        }
+        s29Var.s.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
+        s29Var.n.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
     }
 }

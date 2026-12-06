@@ -1,19 +1,68 @@
 package defpackage;
 
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class q78 extends TwoStepVerificationActivity {
-    public final g54 e0;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class q78 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public ImageView c;
+    public boolean d;
 
-    public q78(g54 g54Var) {
-        this.e0 = g54Var;
+    public final void a(String str, boolean z) {
+        this.a.setText(str);
+        this.b.setText("");
+        this.d = z;
+        setWillNotDraw(!z);
     }
 
     @Override
-    public final void onFragmentDestroy() {
-        g54 g54Var = this.e0;
-        if ((((qk4) g54Var.c) != null || ((z55) g54Var.d) != null) && !g54Var.b) {
-            g54Var.f();
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.d) {
+            if (fg6.a0) {
+                M = 0.0f;
+            } else {
+                M = ul.M(20.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (fg6.a0) {
+                i = ul.M(20.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, svb.j0);
         }
-        super.onFragmentDestroy();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(64.0f) + (this.d ? 1 : 0), 1073741824));
+    }
+
+    public void setChecked(boolean z) {
+        int i;
+        ImageView imageView = this.c;
+        if (z) {
+            i = 0;
+        } else {
+            i = 4;
+        }
+        imageView.setVisibility(i);
+    }
+
+    public void setNeedDivider(boolean z) {
+        this.d = z;
+        setWillNotDraw(!z);
+        invalidate();
+    }
+
+    public void setValue(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

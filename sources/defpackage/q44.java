@@ -1,152 +1,70 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.view.ViewGroup;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class q44 extends sd9 {
-    public final boolean c;
-    public final s44 d;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+public final class q44 implements Runnable {
+    public String a;
+    public int b;
+    public final ArrayList c = new ArrayList();
+    public final HashMap d = new HashMap();
+    public final HashMap e = new HashMap();
+    public final HashMap f = new HashMap();
+    public final ArrayList h = new ArrayList();
+    public final ArrayList n = new ArrayList();
+    public final ArrayList r = new ArrayList(0);
+    public final ArrayList s = new ArrayList(0);
+    public final LongSparseArray w = new LongSparseArray(0);
+    public final r44 x;
 
-    public q44(s44 s44Var, boolean z) {
-        this.d = s44Var;
-        this.c = z;
+    public q44(r44 r44Var) {
+        this.x = r44Var;
     }
 
-    @Override
-    public final boolean D(ue9 ue9Var) {
-        return true;
-    }
-
-    @Override
-    public final int b() {
-        ArrayList arrayList;
-        boolean z = this.c;
-        s44 s44Var = this.d;
-        if (z) {
-            arrayList = s44Var.o1;
-        } else {
-            arrayList = s44Var.n1;
-        }
-        return arrayList.size();
-    }
-
-    @Override
-    public final int d(int i) {
-        return 0;
-    }
-
-    @Override
-    public final void t(ue9 ue9Var, int i) {
-        ArrayList arrayList;
-        ArrayList<TLRPC.Document> arrayList2;
-        lr5 k;
-        int i2;
+    public final void a(Runnable runnable, boolean z) {
         String str;
-        ColorFilter colorFilter;
-        bf0 bf0Var = (bf0) ue9Var.a;
-        boolean z = this.c;
-        s44 s44Var = this.d;
-        if (z) {
-            arrayList = s44Var.o1;
+        String[] G0 = ul.G0();
+        if (G0.length == 0) {
+            str = "";
         } else {
-            arrayList = s44Var.n1;
+            str = G0[0];
         }
-        TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList.get(i);
-        bf0Var.setTag(stickerSetCovered);
-        if (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) {
-            arrayList2 = ((TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents;
-        } else if (stickerSetCovered instanceof TLRPC.TL_stickerSetNoCovered) {
-            TLRPC.TL_messages_stickerSet n0 = sw6.d0(s44Var.d1).n0(sw6.b0(stickerSetCovered.set), false);
-            if (n0 == null) {
-                arrayList2 = null;
-            } else {
-                arrayList2 = n0.documents;
-            }
-        } else {
-            arrayList2 = stickerSetCovered.covers;
-        }
-        TLRPC.Document document = stickerSetCovered.cover;
-        if (document == null) {
-            if (arrayList2 != null && !arrayList2.isEmpty()) {
-                if (stickerSetCovered.set != null) {
-                    for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                        if (arrayList2.get(i3).id == stickerSetCovered.set.thumb_document_id) {
-                            document = arrayList2.get(i3);
-                            break;
-                        }
-                    }
-                }
-                document = null;
-                if (document == null) {
-                    document = arrayList2.get(0);
-                }
-            } else {
-                document = null;
-            }
-        }
-        if (document != null) {
-            if (z) {
-                if (e97.C4(document)) {
-                    colorFilter = lvb.n0(s44Var.a2);
-                } else {
-                    colorFilter = null;
-                }
-                bf0Var.setColorFilter(colorFilter);
-            }
-            TLObject x = ze4.x(stickerSetCovered.set.thumbs, 90, false, null, false);
-            pnb d = nr3.d(stickerSetCovered.set.thumbs, lvb.c7, 0.2f, false);
-            if (d != null) {
-                d.e = 512;
-                d.f = 512;
-            }
-            if (x == null || e97.N4(document)) {
-                x = document;
-            }
-            boolean z2 = x instanceof TLRPC.Document;
-            if (z2) {
-                k = lr5.c(ze4.x(document.thumbs, 90, false, null, false), document);
-            } else if (x instanceof TLRPC.PhotoSize) {
-                k = lr5.k((TLRPC.PhotoSize) x, document, stickerSetCovered.set.thumb_version);
-            } else {
-                return;
-            }
-            lr5 lr5Var = k;
-            if (lr5Var != null) {
-                if (z) {
-                    i2 = 16388;
-                } else {
-                    i2 = 1;
-                }
-                if (!rc6.e(i2)) {
-                    str = "30_30_firstframe";
-                } else {
-                    str = "30_30";
-                }
-                String str2 = str;
-                if (z2 && (e97.L2(document, true) || e97.N4(document))) {
-                    if (d != null) {
-                        bf0Var.q(lr5.b(document), str2, d, stickerSetCovered);
-                    } else {
-                        bf0Var.j(lr5.b(document), str2, lr5Var, null, 0, stickerSetCovered);
-                    }
-                } else if (lr5Var.p == 1) {
-                    bf0Var.o(lr5Var, str2, "tgs", d, stickerSetCovered);
-                } else {
-                    bf0Var.o(lr5Var, null, "webp", d, stickerSetCovered);
-                }
-            }
-        }
+        yw6.d0(this.x.R.d1).c2(false, str, this.a, new t62(this, z, runnable, (byte) 1), z);
     }
 
     @Override
-    public final ue9 x(ViewGroup viewGroup, int i) {
-        p44 p44Var = new p44(this, this.d.getContext());
-        p44Var.u(pl.M(24.0f), pl.M(24.0f));
-        p44Var.setLayerNum(1);
-        p44Var.setAspectFit(true);
-        p44Var.setLayoutParams(new ge9(pl.M(34.0f), pl.M(34.0f)));
-        return new ue9(p44Var);
+    public final void run() {
+        r44 r44Var = this.x;
+        w44 w44Var = r44Var.R;
+        if (TextUtils.isEmpty(r44Var.O)) {
+            ie9 adapter = w44Var.E0.getAdapter();
+            o44 o44Var = w44Var.z0;
+            if (adapter != o44Var) {
+                w44Var.E0.setAdapter(o44Var);
+            }
+            r44Var.f();
+            return;
+        }
+        int i = r44Var.N + 1;
+        r44Var.N = i;
+        this.b = i;
+        this.a = r44Var.O;
+        r44Var.E = false;
+        this.c.clear();
+        this.d.clear();
+        this.e.clear();
+        this.f.clear();
+        this.h.clear();
+        this.r.clear();
+        this.s.clear();
+        this.w.clear();
+        w44Var.H0.d(true);
+        if ("premium".equalsIgnoreCase(this.a)) {
+            Utilities.B(new d24(this, (byte) 1), new p44(this, (byte) 1));
+        } else {
+            Utilities.B(new d24(this, (byte) 1), new p44(this, (byte) 2), new p44(this, (byte) 3), new p44(this, (byte) 4), new p44(this, (byte) 5), new p44(this, (byte) 6), new p44(this, (byte) 7));
+        }
     }
 }

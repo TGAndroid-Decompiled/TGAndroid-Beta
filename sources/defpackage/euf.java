@@ -1,10 +1,29 @@
 package defpackage;
 public final class euf {
-    public static void a(int i, int i2) {
-        throw new ArrayIndexOutOfBoundsException("Failed writing " + ((char) i) + ((Object) " at index ") + i2);
+    public static final euf e = new euf(new int[0], new Object[0], false);
+    public final int[] a;
+    public final Object[] b;
+    public int c = -1;
+    public boolean d;
+
+    public euf(int[] iArr, Object[] objArr, boolean z) {
+        this.a = iArr;
+        this.b = objArr;
+        this.d = z;
     }
 
-    public static void b(long j) {
-        throw new IllegalArgumentException("UTF-8 length does not fit in int: " + j);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || !(obj instanceof euf)) {
+            return false;
+        }
+        euf eufVar = (euf) obj;
+        return true;
+    }
+
+    public final int hashCode() {
+        return 506991;
     }
 }

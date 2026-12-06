@@ -1,8 +1,15 @@
 package defpackage;
 public final class kpc {
-    public final xo4 a;
+    public static final rd d = new rd(20, (byte) 11);
+    public int a;
+    public n79 b;
+    public n79 c;
 
-    public kpc(xo4 xo4Var) {
-        this.a = xo4Var;
+    public static kpc a() {
+        kpc kpcVar = (kpc) d.V();
+        if (kpcVar == null) {
+            return new Object();
+        }
+        return kpcVar;
     }
 }

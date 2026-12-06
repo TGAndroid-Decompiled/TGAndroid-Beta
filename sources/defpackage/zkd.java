@@ -1,4 +1,3 @@
 package defpackage;
-public abstract class zkd extends acd implements fld {
-    public static final int b = 0;
+public final class zkd extends hcd implements kld {
 }

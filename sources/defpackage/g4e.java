@@ -1,17 +1,19 @@
 package defpackage;
-public final class g4e implements gx7 {
-    public static final g4e a = new Object();
-
-    static {
-        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
+public abstract class g4e {
+    public static final Object a(oz2 oz2Var, Object obj, Object obj2, ov4 ov4Var, bz2 bz2Var) {
+        Object c = qqd.c(oz2Var, obj2);
+        try {
+            vxa vxaVar = new vxa(bz2Var, oz2Var);
+            nfc.a(2, ov4Var);
+            Object invoke = ov4Var.invoke(obj, vxaVar);
+            qqd.a(oz2Var, c);
+            if (invoke == xz2.a) {
+                bz2Var.getClass();
+            }
+            return invoke;
+        } catch (Throwable th) {
+            qqd.a(oz2Var, c);
+            throw th;
         }
-        throw new ClassCastException();
     }
 }

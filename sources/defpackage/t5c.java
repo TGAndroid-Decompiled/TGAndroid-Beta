@@ -1,46 +1,44 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-public final class t5c implements Runnable {
-    public final byte a;
-    public final e6c b;
+import android.util.Log;
+import j$.util.Objects;
+import java.util.regex.Pattern;
+public final class t5c {
+    public static final Pattern d = Pattern.compile("[a-zA-Z0-9-_.~%]{1,900}");
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public t5c(e6c e6cVar, byte b) {
-        this.a = b;
-        this.b = e6cVar;
+    public t5c(String str, String str2) {
+        String str3;
+        if (str2 != null && str2.startsWith("/topics/")) {
+            Log.w("FirebaseMessaging", "Format /topics/topic-name is deprecated. Only 'topic-name' should be used in " + str + ".");
+            str3 = str2.substring(8);
+        } else {
+            str3 = str2;
+        }
+        if (str3 != null && d.matcher(str3).matches()) {
+            this.a = str3;
+            this.b = str;
+            this.c = xg4.p(str, "!", str2);
+            return;
+        }
+        eg6.i(xg4.y("Invalid topic name: ", str3, " does not match the allowed format [a-zA-Z0-9-_.~%]{1,900}."));
+        throw null;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        e6c e6cVar = this.b;
-        switch (b) {
-            case 0:
-                rt7 f = rt7.f(e6cVar.currentAccount);
-                int i = kh7.u5;
-                f.k(2, 512);
-                return;
-            default:
-                e6cVar.a.b();
-                e6cVar.b.b();
-                e6cVar.d.clear();
-                SharedPreferences.Editor edit = e6cVar.getUserConfig().j().edit();
-                for (String str : e6cVar.getUserConfig().j().getAll().keySet()) {
-                    if (str.startsWith("topics_load_offset_message_id_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_load_offset_date_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_load_offset_topic_id_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_end_reached_")) {
-                        edit.remove(str);
-                    }
-                }
-                edit.apply();
-                return;
+    public final boolean equals(Object obj) {
+        if (obj instanceof t5c) {
+            t5c t5cVar = (t5c) obj;
+            if (this.a.equals(t5cVar.a) && this.b.equals(t5cVar.b)) {
+                return true;
+            }
+            return false;
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.b, this.a);
     }
 }

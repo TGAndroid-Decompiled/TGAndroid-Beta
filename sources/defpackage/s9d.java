@@ -1,14 +1,10 @@
 package defpackage;
 
-import android.view.ActionMode;
-import android.view.SearchEvent;
-import android.view.Window;
-public abstract class s9d {
-    public static boolean a(Window.Callback callback, SearchEvent searchEvent) {
-        return callback.onSearchRequested(searchEvent);
-    }
-
-    public static ActionMode b(Window.Callback callback, ActionMode.Callback callback2, int i) {
-        return callback.onWindowStartingActionMode(callback2, i);
-    }
+import java.util.ArrayList;
+public final class s9d {
+    public float c;
+    public float a = Float.MAX_VALUE;
+    public float b = -3.4028235E38f;
+    public final StringBuilder d = new StringBuilder();
+    public final ArrayList e = new ArrayList();
 }

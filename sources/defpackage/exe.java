@@ -1,12 +1,17 @@
 package defpackage;
+public final class exe implements nx7 {
+    public static final exe a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class exe {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
+    static {
+        pvb.y(pvb.p(kvd.class, new ftd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
         }
-        return null;
+        throw new ClassCastException();
     }
 }

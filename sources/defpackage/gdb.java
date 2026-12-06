@@ -1,19 +1,21 @@
 package defpackage;
 
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class gdb {
-    public int a;
-    public String b;
-    public TLRPC.Photo c;
-    public TLRPC.Document d;
+public final class gdb implements RequestDelegate {
+    public final long a;
+    public final mkc b;
+    public final vdb c;
 
-    public static gdb a(TL_stories.TL_storyAlbum tL_storyAlbum) {
-        ?? obj = new Object();
-        obj.a = tL_storyAlbum.album_id;
-        obj.b = tL_storyAlbum.title;
-        obj.c = tL_storyAlbum.icon_photo;
-        obj.d = tL_storyAlbum.icon_video;
-        return obj;
+    public gdb(vdb vdbVar, long j, mkc mkcVar) {
+        this.c = vdbVar;
+        this.a = j;
+        this.b = mkcVar;
+    }
+
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        ul.e3(new b89(this, tLObject, this.a, this.b, (byte) 12));
     }
 }

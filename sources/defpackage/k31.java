@@ -1,65 +1,68 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class k31 extends FrameLayout {
-    public final um a;
-    public final um b;
-    public final Paint c;
-    public final RectF d;
-    public final long e;
-    public final l31 f;
+import org.telegram.messenger.support.SparseLongArray;
+import org.telegram.ui.ActionBar.e;
+public final class k31 extends g31 implements ut7 {
+    public final h31 d;
+    public SparseLongArray e;
+    public final e f;
+    public final int h;
+    public z31 n;
 
-    public k31(l31 l31Var, Activity activity) {
-        super(activity);
-        this.f = l31Var;
-        j63 j63Var = j63.h;
-        this.a = new um(320L, this, j63Var);
-        this.b = new um(320L, this, j63Var);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(268435455);
-        paint.setStrokeWidth(pl.M(1.66f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        this.d = new RectF();
-        this.e = System.currentTimeMillis();
+    public k31(int i, e eVar) {
+        super(eVar.getContext(), eVar.getResourceProvider());
+        this.f = eVar;
+        this.h = i;
+        this.b.setLayoutParams(n0f.i(-2.0f, -2.0f, 8388659, 56.0f, 6.0f, 8.0f, 0.0f));
+        this.a.setLayoutParams(n0f.h(56.0f, 48.0f, 8388659));
+        h31 h31Var = new h31(this, eVar, getContext(), eVar.getCurrentAccount(), eVar.getResourceProvider());
+        this.d = h31Var;
+        h31Var.setPadding(ul.M(4.0f), ul.M(24.0f), ul.M(4.0f), ul.M(0.0f));
+        this.d.setDelegate(new j31(this));
+        this.d.setTop(true);
+        this.d.setClipChildren(false);
+        this.d.setClipToPadding(false);
+        this.d.setVisibility(0);
+        this.d.setBubbleOffset(-ul.M(80.0f));
+        this.d.setHint(fg6.M0(2131745548, null));
+        addView(this.d, n0f.d(-2, 92.5f, 1, 0.0f, 36.0f, 0.0f, 0.0f));
+        this.d.m(null, null, true);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        boolean z;
-        int i;
-        l31 l31Var = this.f;
-        float e = this.a.e(false, l31Var.a);
-        if (l31Var.a >= 1.0f) {
-            z = true;
-        } else {
-            z = false;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == yt7.n3) {
+            this.e = (SparseLongArray) objArr[0];
         }
-        float d = this.b.d(z);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        RectF rectF = this.d;
-        rectF.set(width - pl.O(13.0f), height - pl.O(13.0f), pl.O(13.0f) + width, pl.O(13.0f) + height);
-        float currentTimeMillis = (((float) (System.currentTimeMillis() - this.e)) * 0.45f) % 5400.0f;
-        float max = Math.max(0.0f, ((1520.0f * currentTimeMillis) / 5400.0f) - 20.0f);
-        for (int i2 = 0; i2 < 4; i2++) {
-            xa4 xa4Var = sj2.h;
-            xa4Var.getInterpolation((currentTimeMillis - (i2 * 1350)) / 667.0f);
-            max += xa4Var.getInterpolation((currentTimeMillis - (i + 667)) / 667.0f) * 250.0f;
+    }
+
+    @Override
+    public int getMeasuredBackgroundHeight() {
+        return ul.M(30.0f) + this.b.getMeasuredHeight();
+    }
+
+    public final void j() {
+        if (this.d.getReactionsWindow() != null) {
+            this.d.b();
+            if (this.d.getReactionsWindow().a != null) {
+                this.d.getReactionsWindow().a.animate().alpha(0.0f).setDuration(180L).start();
+            }
         }
-        int p1 = lvb.p1((1.0f - d) * 1.0f, -1);
-        Paint paint = this.c;
-        paint.setColor(p1);
-        canvas.drawArc(rectF, (-90.0f) - max, Math.max(0.02f, e) * (-360.0f), false, paint);
-        if (e < 1.0f && d < 1.0f) {
-            invalidate();
-        }
-        super.onDraw(canvas);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        yt7.f(uic.t0).b(this, yt7.n3);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        yt7.f(uic.t0).n(this, yt7.n3);
+    }
+
+    public void setBulletin(z31 z31Var) {
+        this.n = z31Var;
     }
 }

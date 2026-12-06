@@ -1,15 +1,24 @@
 package defpackage;
-public abstract class qyb {
-    public static final ThreadLocal a = new ThreadLocal();
 
-    public static a74 a() {
-        ThreadLocal threadLocal = a;
-        a74 a74Var = (a74) threadLocal.get();
-        if (a74Var == null) {
-            ol0 ol0Var = new ol0(Thread.currentThread());
-            threadLocal.set(ol0Var);
-            return ol0Var;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.ui.Components.UndoView;
+public final class qyb implements View.OnTouchListener {
+    public final byte a;
+
+    @Override
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+                break;
+            case 4:
+            default:
+                int i = UndoView.j0;
+                break;
         }
-        return a74Var;
+        return true;
     }
 }

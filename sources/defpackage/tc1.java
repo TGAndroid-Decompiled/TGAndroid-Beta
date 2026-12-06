@@ -1,32 +1,24 @@
 package defpackage;
-public final class tc1 implements Runnable {
-    public final byte a;
-    public final uc1 b;
-    public final boolean c;
+public final class tc1 extends zn {
+    public final byte e0;
+    public final uc1 f0;
 
-    public tc1(uc1 uc1Var, boolean z, byte b) {
-        this.a = b;
-        this.b = uc1Var;
-        this.c = z;
+    public tc1(uc1 uc1Var, byte b) {
+        super(true, false, false);
+        this.e0 = b;
+        this.f0 = uc1Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        uc1 uc1Var = this.b;
+    public final void invalidateSelf() {
+        byte b = this.e0;
+        uc1 uc1Var = this.f0;
         switch (b) {
             case 0:
-                if (!z) {
-                    uc1Var.V0.setVisibility(8);
-                    return;
-                }
+                uc1Var.invalidateSelf();
                 return;
             default:
-                if (!z) {
-                    uc1Var.Z0.setVisibility(8);
-                    return;
-                }
+                uc1Var.invalidateSelf();
                 return;
         }
     }

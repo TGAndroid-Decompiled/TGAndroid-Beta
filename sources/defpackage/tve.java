@@ -1,43 +1,17 @@
 package defpackage;
+public final class tve implements nx7 {
+    public static final tve a = new Object();
 
-import java.util.concurrent.Future;
-public abstract class tve {
-    public static Object a(Future future) {
-        Object obj;
-        boolean z = false;
-        if (future.isDone()) {
-            while (true) {
-                try {
-                    obj = future.get();
-                    break;
-                } catch (InterruptedException unused) {
-                    z = true;
-                } catch (Throwable th) {
-                    if (z) {
-                        Thread.currentThread().interrupt();
-                    }
-                    throw th;
-                }
-            }
-            if (z) {
-                Thread.currentThread().interrupt();
-            }
-            return obj;
-        }
-        xob.c(t7f.a("Future was expected to be done: %s", future));
-        return null;
+    static {
+        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 3)), 4)));
     }
 
-    public static es5 b(RuntimeException runtimeException) {
-        ?? obj = new Object();
-        obj.m(runtimeException);
-        return obj;
-    }
-
-    public static fs5 c(Object obj) {
+    @Override
+    public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            return fs5.b;
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
         }
-        return new fs5(obj);
+        throw new ClassCastException();
     }
 }

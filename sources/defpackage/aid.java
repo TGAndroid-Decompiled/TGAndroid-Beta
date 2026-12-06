@@ -1,56 +1,37 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public abstract class aid {
-    public static final ui6 a = new ui6("MetadataUtils", null);
-    public static final String[] b;
-    public static final String c;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class aid extends c4 {
+    public static final Parcelable.Creator<aid> CREATOR = new pmd((byte) 15);
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public String h;
+    public String n;
+    public String r;
+    public boolean s;
+    public String w;
 
-    static {
-        String[] strArr = {"Z", "+hh", "+hhmm", "+hh:mm"};
-        b = strArr;
-        c = "yyyyMMdd'T'HHmmss".concat(String.valueOf(strArr[0]));
-    }
-
-    public static java.util.Calendar a(java.lang.String r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.aid.a(java.lang.String):java.util.Calendar");
-    }
-
-    public static JSONArray b(ArrayList arrayList) {
-        arrayList.getClass();
-        JSONArray jSONArray = new JSONArray();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            r5d r5dVar = (r5d) obj;
-            r5dVar.getClass();
-            JSONObject jSONObject = new JSONObject();
-            try {
-                jSONObject.put("url", r5dVar.b.toString());
-                jSONObject.put("width", r5dVar.c);
-                jSONObject.put("height", r5dVar.d);
-            } catch (JSONException unused) {
-            }
-            jSONArray.put(jSONObject);
-        }
-        return jSONArray;
-    }
-
-    public static void c(ArrayList arrayList, JSONArray jSONArray) {
-        try {
-            arrayList.clear();
-            for (int i = 0; i < jSONArray.length(); i++) {
-                try {
-                    arrayList.add(new r5d(jSONArray.getJSONObject(i)));
-                } catch (IllegalArgumentException unused) {
-                }
-            }
-        } catch (JSONException unused2) {
-        }
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.l(parcel, 2, this.a);
+        u6f.l(parcel, 3, this.b);
+        u6f.l(parcel, 4, this.c);
+        u6f.l(parcel, 5, this.d);
+        u6f.l(parcel, 6, this.e);
+        u6f.l(parcel, 7, this.f);
+        u6f.l(parcel, 8, this.h);
+        u6f.l(parcel, 9, this.n);
+        u6f.l(parcel, 10, this.r);
+        boolean z = this.s;
+        u6f.q(parcel, 11, 4);
+        parcel.writeInt(z ? 1 : 0);
+        u6f.l(parcel, 12, this.w);
+        u6f.s(parcel, r);
     }
 }

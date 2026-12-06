@@ -1,6 +1,3 @@
 package defpackage;
-public interface q19 {
-    void b(dw7 dw7Var);
-
-    void d();
+public abstract class q19 extends wg0 {
 }

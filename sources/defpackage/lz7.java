@@ -1,57 +1,44 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class lz7 implements nt7 {
-    public final String a;
-    public final int b;
-    public final long c;
-    public final hz7 d;
+import android.content.Context;
+public final class lz7 implements mkc {
+    public final byte a;
+    public final Context b;
+    public final int c;
+    public final nvb d;
+    public final az7 e;
+    public final Boolean f;
 
-    public lz7(String str, int i, long j, hz7 hz7Var) {
-        this.a = str;
-        this.b = i;
-        this.c = j;
-        this.d = hz7Var;
+    public lz7(Context context, int i, nvb nvbVar, az7 az7Var, Boolean bool, byte b) {
+        this.a = b;
+        this.b = context;
+        this.c = i;
+        this.d = nvbVar;
+        this.e = az7Var;
+        this.f = bool;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
-        TLRPC.Message message;
-        if (i == 1 && objArr.length >= 2) {
-            Object obj = objArr[1];
-            if (obj instanceof ArrayList) {
-                ArrayList arrayList = (ArrayList) obj;
-                int size = arrayList.size();
-                int i3 = 0;
-                while (i3 < size) {
-                    Object obj2 = arrayList.get(i3);
-                    i3++;
-                    if ((obj2 instanceof e97) && (message = ((e97) obj2).k) != null) {
-                        TLRPC.MessageAction messageAction = message.action;
-                        if (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) {
-                            TL_stars.StarGift starGift = ((TLRPC.TL_messageActionStarGiftUnique) messageAction).gift;
-                            if (starGift instanceof TL_stars.TL_starGiftUnique) {
-                                String str = ((TL_stars.TL_starGiftUnique) starGift).slug;
-                                String str2 = this.a;
-                                if (TextUtils.equals(str2, str)) {
-                                    o4b v = o4b.v(this.b, false);
-                                    v.O(str2);
-                                    v.M(this.c);
-                                    this.d.run();
-                                    return;
-                                }
-                            } else {
-                                continue;
-                            }
-                        } else {
-                            continue;
-                        }
-                    }
-                }
-            }
+    public final void a(Object obj) {
+        byte b = this.a;
+        az7 az7Var = this.e;
+        switch (b) {
+            case 0:
+                h41 j = az7Var.j();
+                wz7.u(this.b, this.c, this.d, j, (String) obj, this.f);
+                return;
+            case 1:
+                h41 j2 = az7Var.j();
+                wz7.u(this.b, this.c, this.d, j2, (String) obj, this.f);
+                return;
+            case 2:
+                h41 j3 = az7Var.j();
+                wz7.u(this.b, this.c, this.d, j3, (String) obj, this.f);
+                return;
+            default:
+                h41 j4 = az7Var.j();
+                wz7.u(this.b, this.c, this.d, j4, (String) obj, this.f);
+                return;
         }
     }
 }

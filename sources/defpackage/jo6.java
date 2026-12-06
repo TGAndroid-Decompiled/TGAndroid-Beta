@@ -1,34 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-public final class jo6 extends fla {
-    public final ko6 Q2;
+import android.view.View;
+public final class jo6 implements Runnable {
+    public final to6 a;
 
-    public jo6(ko6 ko6Var, Context context, String str, String str2, hvb hvbVar) {
-        super(context, null, str, false, str2, false, hvbVar);
-        this.Q2 = ko6Var;
+    public jo6(to6 to6Var) {
+        this.a = to6Var;
     }
 
     @Override
-    public final void G0(lm6 lm6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        String a0;
-        no6 no6Var = this.Q2.L;
-        if (!z) {
+    public final void run() {
+        to6 to6Var = this.a;
+        if (to6Var.b == null) {
             return;
         }
-        if (lm6Var != null && lm6Var.m() == 1) {
-            long j = ((TLRPC.Dialog) lm6Var.n(0)).id;
-            if (j != 0 && j != no6Var.getUserConfig().e()) {
-                a0 = ag6.a0(null, null, 2131748930, no6Var.getMessagesController().A1(j, true));
-            } else {
-                a0 = ag6.M0(2131748931, null);
+        for (int i = 0; i < to6Var.b.getChildCount(); i++) {
+            View childAt = to6Var.b.getChildAt(i);
+            if (childAt instanceof qo6) {
+                qo6 qo6Var = (qo6) childAt;
+                if (qo6Var.J) {
+                    qo6Var.b(qo6Var.n, qo6Var.r);
+                }
             }
-        } else {
-            a0 = ag6.a0(null, null, 2131748933, ag6.G(i, "Chats", new Object[0]));
         }
-        u31 Q = c41.b0(no6Var).Q(2131624029, 36, pl.U2(a0));
-        Q.s = false;
-        Q.k(true);
+        ul.f3(this, 500L);
     }
 }

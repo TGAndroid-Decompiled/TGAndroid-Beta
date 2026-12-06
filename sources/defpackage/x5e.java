@@ -1,56 +1,28 @@
 package defpackage;
-public abstract class x5e {
-    public static String a(int i) {
-        switch (i) {
-            case -1:
-                return "SUCCESS_CACHE";
-            case 0:
-                return "SUCCESS";
-            case 1:
-            case 9:
-            case 11:
-            case 12:
-            default:
-                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 21);
-                sb.append("unknown status code: ");
-                sb.append(i);
-                return sb.toString();
-            case 2:
-                return "SERVICE_VERSION_UPDATE_REQUIRED";
-            case 3:
-                return "SERVICE_DISABLED";
-            case 4:
-                return "SIGN_IN_REQUIRED";
-            case 5:
-                return "INVALID_ACCOUNT";
-            case 6:
-                return "RESOLUTION_REQUIRED";
-            case 7:
-                return "NETWORK_ERROR";
-            case 8:
-                return "INTERNAL_ERROR";
-            case 10:
-                return "DEVELOPER_ERROR";
-            case 13:
-                return "ERROR";
-            case 14:
-                return "INTERRUPTED";
-            case 15:
-                return "TIMEOUT";
-            case 16:
-                return "CANCELED";
-            case 17:
-                return "API_NOT_CONNECTED";
-            case 18:
-                return "DEAD_CLIENT";
-            case 19:
-                return "REMOTE_EXCEPTION";
-            case 20:
-                return "CONNECTION_SUSPENDED_DURING_CALL";
-            case 21:
-                return "RECONNECTION_TIMED_OUT_DURING_UPDATE";
-            case 22:
-                return "RECONNECTION_TIMED_OUT";
-        }
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class x5e extends c4 {
+    public static final Parcelable.Creator<x5e> CREATOR = new u2e((byte) 11);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+
+    public x5e(int i, boolean z, boolean z2) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        u6f.q(parcel, 3, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        u6f.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        u6f.s(parcel, r);
     }
 }

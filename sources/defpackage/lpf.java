@@ -1,60 +1,22 @@
 package defpackage;
 
-import java.util.concurrent.Delayed;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class lpf extends yef implements ScheduledFuture, gc6, Future {
-    public final rof b;
-    public final ScheduledFuture c;
+import java.util.concurrent.locks.AbstractOwnableSynchronizer;
+public final class lpf extends AbstractOwnableSynchronizer implements Runnable {
+    public final zdc a;
 
-    public lpf(rof rofVar, ScheduledFuture scheduledFuture) {
-        this.b = rofVar;
-        this.c = scheduledFuture;
+    public lpf(zdc zdcVar) {
+        this.a = zdcVar;
+    }
+
+    public static void a(lpf lpfVar, Thread thread) {
+        lpfVar.setExclusiveOwnerThread(thread);
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 
     @Override
-    public final void b(Runnable runnable, Executor executor) {
-        this.b.b(runnable, executor);
-    }
-
-    @Override
-    public final boolean cancel(boolean z) {
-        boolean cancel = this.b.cancel(z);
-        if (cancel) {
-            this.c.cancel(z);
-        }
-        return cancel;
-    }
-
-    @Override
-    public final int compareTo(Delayed delayed) {
-        return this.c.compareTo(delayed);
-    }
-
-    @Override
-    public final Object get() {
-        return this.b.get();
-    }
-
-    @Override
-    public final long getDelay(TimeUnit timeUnit) {
-        return this.c.getDelay(timeUnit);
-    }
-
-    @Override
-    public final boolean isCancelled() {
-        return this.b.a instanceof jof;
-    }
-
-    @Override
-    public final boolean isDone() {
-        return this.b.isDone();
-    }
-
-    @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
+    public final void run() {
     }
 }

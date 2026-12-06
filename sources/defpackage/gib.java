@@ -1,43 +1,30 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.messenger.Utilities;
-public final class gib extends eu3 {
-    public final bjb c0;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class gib extends fo7 {
+    private final Path O;
+    public final kjb P;
 
-    public gib(bjb bjbVar, Context context, boolean z) {
-        super(context, z);
-        this.c0 = bjbVar;
+    public gib(kjb kjbVar, Activity activity, b83 b83Var, wm0 wm0Var) {
+        super(activity, b83Var, wm0Var);
+        this.P = kjbVar;
+        this.O = new Path();
     }
 
     @Override
-    public final void k0(boolean z) {
-        bjb bjbVar = this.c0;
-        bjbVar.p1.b(bjbVar.d1.getText());
-        bjbVar.p1.a(false, z, bjbVar.l0);
-    }
-
-    @Override
-    public final void receivedAmplitude(double d) {
-        lc9 lc9Var = this.c0.P0;
-        if (lc9Var != null) {
-            lc9Var.h0 = Utilities.i((float) (d / 1800.0d), 1.0f, 0.0f);
+    public final void a(an0 an0Var, Canvas canvas, RectF rectF, float f) {
+        if (!canvas.isHardwareAccelerated()) {
+            return;
         }
-    }
-
-    @Override
-    public final void toggleDual() {
-        int i;
-        super.toggleDual();
-        bjb bjbVar = this.c0;
-        bjbVar.G0.setValue(isDual());
-        c1c c1cVar = bjbVar.G0;
-        if (isDual()) {
-            i = 2131754882;
-        } else {
-            i = 2131754883;
-        }
-        c1cVar.setContentDescription(ag6.M0(i, null));
-        bjbVar.e0(bjbVar.B());
+        canvas.save();
+        this.O.rewind();
+        this.O.addRoundRect(rectF, f, f, Path.Direction.CW);
+        canvas.clipPath(this.O);
+        canvas.translate(0.0f, 0.0f);
+        an0Var.b(canvas, true);
+        canvas.restore();
     }
 }

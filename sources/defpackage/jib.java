@@ -1,32 +1,50 @@
 package defpackage;
-public final class jib implements sn4 {
-    public final bjb a;
+public final class jib implements Runnable {
+    public final byte a = 1;
+    public final kib b;
+    public final Runnable c;
+    public final boolean d;
 
-    public jib(bjb bjbVar) {
-        this.a = bjbVar;
+    public jib(kib kibVar, Runnable runnable, boolean z) {
+        this.b = kibVar;
+        this.c = runnable;
+        this.d = z;
     }
 
     @Override
-    public final void setInvert(float f) {
-        boolean z;
-        bjb bjbVar = this.a;
-        ajb ajbVar = bjbVar.n;
-        int i = (f > 0.5f ? 1 : (f == 0.5f ? 0 : -1));
-        boolean z2 = false;
-        if (i > 0) {
-            z = true;
-        } else {
-            z = false;
+    public final void run() {
+        int i;
+        byte b = this.a;
+        boolean z = this.d;
+        Runnable runnable = this.c;
+        kib kibVar = this.b;
+        switch (b) {
+            case 0:
+                kibVar.g(runnable, z);
+                return;
+            default:
+                runnable.run();
+                kjb kjbVar = kibVar.a;
+                qk5 qk5Var = kjbVar.U0;
+                if (z) {
+                    i = 2131744256;
+                } else {
+                    i = 2131744257;
+                }
+                qk5Var.a.t(fg6.M0(i, null), false, true);
+                qk5Var.invalidate();
+                kjbVar.f(true, true);
+                kjbVar.d0(true);
+                kjbVar.J0.a(false, true);
+                kjbVar.K0.b(true, true);
+                kjbVar.i0(true, true);
+                return;
         }
-        pl.l3(ajbVar, z);
-        ajb ajbVar2 = bjbVar.n;
-        if (i > 0) {
-            z2 = true;
-        }
-        pl.o3(ajbVar2, z2);
     }
 
-    @Override
-    public final void invalidate() {
+    public jib(kib kibVar, boolean z, Runnable runnable) {
+        this.b = kibVar;
+        this.d = z;
+        this.c = runnable;
     }
 }

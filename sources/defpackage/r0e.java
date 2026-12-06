@@ -1,17 +1,16 @@
 package defpackage;
-public final class r0e implements gx7 {
-    public static final r0e a = new Object();
+public final class r0e extends gcd {
+    public kh0 b;
+    public final int c;
 
-    static {
-        wub.z(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, new akd(1)), 2)), 3)));
+    public r0e(kh0 kh0Var, int i) {
+        super("com.google.android.gms.common.internal.IGmsCallbacks", (byte) 6);
+        this.b = kh0Var;
+        this.c = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final boolean d(int r8, android.os.Parcel r9, android.os.Parcel r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.r0e.d(int, android.os.Parcel, android.os.Parcel):boolean");
     }
 }

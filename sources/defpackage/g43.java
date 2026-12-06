@@ -1,78 +1,74 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import android.os.CancellationSignal;
-import java.util.concurrent.Executor;
-import java.util.concurrent.LinkedBlockingDeque;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public final class g43 implements tq6, kz3 {
-    public final Context a;
+import android.os.Bundle;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+public abstract class g43 {
+    public Object a;
 
-    public g43(Context context, byte b) {
+    public g43(byte b) {
         switch (b) {
-            case 1:
-                this.a = context;
-                return;
             case 2:
-                this.a = context.getApplicationContext();
+                this.a = new Object();
                 return;
+            case 3:
             default:
-                context.getClass();
-                this.a = context;
+                this.a = new LinkedHashMap();
+                return;
+            case 4:
+                this.a = new HashMap();
                 return;
         }
     }
 
-    @Override
-    public final uq6 a(rp rpVar) {
-        Context context;
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 31 || ((context = this.a) != null && i >= 28 && context.getPackageManager().hasSystemFeature("com.amazon.hardware.tv_screen"))) {
-            int h = uk7.h(((mr4) rpVar.c).t);
-            qnd.e("DMCodecAdapterFactory", "Creating an asynchronous MediaCodec adapter for track type ".concat(wjc.K(h)));
-            ey eyVar = new ey(new dy(h, (byte) 0), new dy(h, (byte) 1));
-            eyVar.b = true;
-            return eyVar.a(rpVar);
-        }
-        return new il7((byte) 27).a(rpVar);
+    public abstract Object a(Object obj);
+
+    public Object b(f43 f43Var) {
+        return null;
     }
 
-    @Override
-    public final void b(lse lseVar) {
-        ht2 ht2Var = new ht2("EmojiCompatInitializer", (byte) 0);
-        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(0, 1, 15L, TimeUnit.SECONDS, new LinkedBlockingDeque(), ht2Var);
-        threadPoolExecutor.allowCoreThreadTimeOut(true);
-        threadPoolExecutor.execute(new dx2(this, lseVar, threadPoolExecutor, (byte) 20));
+    public final Object c(Object obj) {
+        synchronized (((HashMap) this.a)) {
+            if (((HashMap) this.a).containsKey(obj)) {
+                return ((HashMap) this.a).get(obj);
+            }
+            Object a = a(obj);
+            ((HashMap) this.a).put(obj, a);
+            return a;
+        }
     }
 
-    public final Object c(Context context, q33 q33Var, y58 y58Var) {
-        wb1 wb1Var = new wb1(1, hye.a(y58Var));
-        wb1Var.s();
-        CancellationSignal cancellationSignal = new CancellationSignal();
-        wb1Var.u(new d43(cancellationSignal, (byte) 0));
-        e43 e43Var = new e43(wb1Var);
-        qc qcVar = new qc((byte) 1);
-        context.getClass();
-        j43 r = qt9.r(new qt9(this.a), q33Var);
-        if (r == null) {
-            e43Var.a(new r23("createCredentialAsync no provider dependencies found - please ensure the desired provider dependencies are added", (byte) 1));
-        } else if (context.getPackageManager().hasSystemFeature("android.hardware.type.watch")) {
-            e43Var.a(new r23("createCredential is not supported on this device", (byte) 3));
-        } else {
-            r.onCreateCredential(context, q33Var, cancellationSignal, qcVar, e43Var);
+    public void d() {
+        synchronized (this.a) {
         }
-        return wb1Var.q();
     }
 
-    public final void d(Context context, sy4 sy4Var, CancellationSignal cancellationSignal, Executor executor, f43 f43Var) {
-        executor.getClass();
-        j43 r = qt9.r(new qt9(context), sy4Var);
-        if (r == null) {
-            f43Var.a(new py4("getCredentialAsync no provider dependencies found - please ensure the desired provider dependencies are added", (byte) 1));
-        } else {
-            r.onGetCredential(context, sy4Var, cancellationSignal, executor, f43Var);
+    public final void e() {
+        synchronized (this) {
         }
+    }
+
+    public final void f() {
+        synchronized (this) {
+        }
+        e();
+    }
+
+    public final void g() {
+        synchronized (this) {
+        }
+    }
+
+    public g43(Object obj) {
+        this.a = obj;
+    }
+
+    public g43(String str, Bundle bundle) {
+        bundle.getClass();
+        this.a = bundle;
+    }
+
+    public g43(e7d e7dVar, String str, zj5 zj5Var) {
+        this.a = e7dVar;
     }
 }

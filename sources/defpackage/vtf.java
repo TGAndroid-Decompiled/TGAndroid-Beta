@@ -1,35 +1,18 @@
 package defpackage;
+public interface vtf {
+    void a(Object obj);
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.util.Log;
-public final class vtf {
-    public final Context a;
-    public int b;
-    public byte c = 0;
+    boolean b(xrf xrfVar, xrf xrfVar2);
 
-    public vtf(Context context) {
-        this.a = context;
-    }
+    void c(Object obj, crd crdVar);
 
-    public final synchronized int a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vtf.a():int");
-    }
+    void d(Object obj, Object obj2);
 
-    public final synchronized int b() {
-        PackageInfo packageInfo;
-        if (this.b == 0) {
-            try {
-                packageInfo = obd.a(this.a).c(0, "com.google.android.gms");
-            } catch (PackageManager.NameNotFoundException e) {
-                Log.w("Metadata", "Failed to find package ".concat(e.toString()));
-                packageInfo = null;
-            }
-            if (packageInfo != null) {
-                this.b = packageInfo.versionCode;
-            }
-        }
-        return this.b;
-    }
+    int e(xrf xrfVar);
+
+    int f(xrf xrfVar);
+
+    boolean g(Object obj);
+
+    xrf zzc();
 }

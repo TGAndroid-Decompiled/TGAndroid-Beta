@@ -1,30 +1,71 @@
 package defpackage;
 
+import android.graphics.Bitmap;
+import android.media.MediaDescription;
 import android.net.Uri;
-public final class zw6 {
-    public static final String b;
-    public final Uri a;
-
-    static {
-        String str = wjc.a;
-        b = "0";
+import android.os.Bundle;
+public abstract class zw6 {
+    public static MediaDescription a(MediaDescription.Builder builder) {
+        return builder.build();
     }
 
-    public zw6(qj4 qj4Var) {
-        this.a = (Uri) qj4Var.b;
+    public static MediaDescription.Builder b() {
+        return new MediaDescription.Builder();
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if ((obj instanceof zw6) && this.a.equals(((zw6) obj).a)) {
-                return true;
-            }
-            return false;
-        }
-        return true;
+    public static CharSequence c(MediaDescription mediaDescription) {
+        return mediaDescription.getDescription();
     }
 
-    public final int hashCode() {
-        return this.a.hashCode() * 31;
+    public static Bundle d(MediaDescription mediaDescription) {
+        return mediaDescription.getExtras();
+    }
+
+    public static Bitmap e(MediaDescription mediaDescription) {
+        return mediaDescription.getIconBitmap();
+    }
+
+    public static Uri f(MediaDescription mediaDescription) {
+        return mediaDescription.getIconUri();
+    }
+
+    public static String g(MediaDescription mediaDescription) {
+        return mediaDescription.getMediaId();
+    }
+
+    public static CharSequence h(MediaDescription mediaDescription) {
+        return mediaDescription.getSubtitle();
+    }
+
+    public static CharSequence i(MediaDescription mediaDescription) {
+        return mediaDescription.getTitle();
+    }
+
+    public static void j(MediaDescription.Builder builder, CharSequence charSequence) {
+        builder.setDescription(charSequence);
+    }
+
+    public static void k(MediaDescription.Builder builder, Bundle bundle) {
+        builder.setExtras(bundle);
+    }
+
+    public static void l(MediaDescription.Builder builder, Bitmap bitmap) {
+        builder.setIconBitmap(bitmap);
+    }
+
+    public static void m(MediaDescription.Builder builder, Uri uri) {
+        builder.setIconUri(uri);
+    }
+
+    public static void n(MediaDescription.Builder builder, String str) {
+        builder.setMediaId(str);
+    }
+
+    public static void o(MediaDescription.Builder builder, CharSequence charSequence) {
+        builder.setSubtitle(charSequence);
+    }
+
+    public static void p(MediaDescription.Builder builder, CharSequence charSequence) {
+        builder.setTitle(charSequence);
     }
 }

@@ -1,18 +1,23 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-public final class or8 extends BitmapDrawable {
-    public int[] a;
-    public Drawable b;
+import android.content.Context;
+import android.widget.Scroller;
+public final class or8 extends Scroller {
+    public final pr8 a;
 
-    @Override
-    public final void setColorFilter(int i, PorterDuff.Mode mode) {
+    public or8(pr8 pr8Var, Context context) {
+        super(context);
+        this.a = pr8Var;
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void startScroll(int i, int i2, int i3, int i4, int i5) {
+        int i6;
+        if (this.a.y0) {
+            i6 = 3;
+        } else {
+            i6 = 1;
+        }
+        super.startScroll(i, i2, i3, i4, i5 * i6);
     }
 }

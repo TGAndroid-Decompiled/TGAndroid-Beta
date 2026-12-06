@@ -2,73 +2,111 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.KeyEvent;
-import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
-public final class dq7 extends AnimatedPhoneNumberEditText {
-    public final byte d2;
-    public final eq7 e2;
+import android.graphics.Paint;
+import android.view.ViewGroup;
+import java.util.HashSet;
+public class dq7 extends rz0 implements kvb {
+    public hhc O1;
+    public final ViewGroup P1;
+    public final Paint Q1;
+    public float R1;
 
-    public dq7(eq7 eq7Var, Context context, byte b) {
-        super(context);
-        this.d2 = b;
-        this.e2 = eq7Var;
+    public dq7(Context context, ViewGroup viewGroup, nvb nvbVar) {
+        super(context, null, true, false, nvbVar);
+        this.Q1 = new Paint();
+        this.q1 = 0.1f;
+        this.P1 = viewGroup;
+        ce9 ce9Var = this.j1;
+        int i = this.s0;
+        ce9Var.setPadding(i, 0, i, 0);
+        updateColors();
+        this.O1.O(false);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.d2) {
-            case 1:
-                this.N1.setColor(lvb.w0(null, lvb.H6, false));
-                super.onDraw(canvas);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
+    public final be9 B0(ce9 ce9Var) {
+        hhc hhcVar = new hhc(ce9Var, getContext(), this.a, 0, true, new ox4(this, (byte) 22), this.H0);
+        this.O1 = hhcVar;
+        return hhcVar;
+    }
+
+    @Override
+    public final CharSequence E0() {
+        return null;
+    }
+
+    @Override
+    public void J0(float f) {
+        this.R1 = f;
+        if (this.E != null) {
+            this.E.setTranslationY(Math.max((this.b.getY() + f) + this.r0, this.E.getHeight() + (ul.M(56.0f) + ul.m)) - this.E.getBottom());
         }
     }
 
     @Override
-    public final void onFocusChanged(boolean z, int i, Rect rect) {
-        byte b = this.d2;
-        float f = 1.0f;
-        eq7 eq7Var = this.e2;
-        switch (b) {
-            case 0:
-                super.onFocusChanged(z, i, rect);
-                q08 q08Var = eq7Var.o1;
-                if (!z && !eq7Var.F1.isFocused()) {
-                    f = 0.0f;
-                }
-                q08Var.b(f, f, true);
-                return;
-            default:
-                super.onFocusChanged(z, i, rect);
-                q08 q08Var2 = eq7Var.o1;
-                if (!z && !eq7Var.D1.isFocused()) {
-                    f = 0.0f;
-                }
-                q08Var2.b(f, f, true);
-                return;
+    public final void T(Canvas canvas) {
+        float width;
+        float f;
+        hy0 hy0Var = this.c;
+        float height = hy0Var.getHeight();
+        float max = Math.max(height - ul.n, this.b.getY() + this.R1 + this.r0);
+        if (max >= height) {
+            return;
+        }
+        if (this.b.getWidth() < hy0Var.getWidth()) {
+            f = this.b.getX() + this.s0;
+            width = (this.b.getX() + this.b.getWidth()) - this.s0;
+        } else {
+            width = hy0Var.getWidth();
+            f = 0.0f;
+        }
+        canvas.drawRect(f, max, width, height, this.Q1);
+    }
+
+    public int T0() {
+        return svb.w0(svb.a7, this.H0);
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(svb.a7));
+    }
+
+    @Override
+    public void show() {
+        boolean z;
+        if (getWindow() != null) {
+            ul.T(getWindow());
+        }
+        super.show();
+        int T0 = T0();
+        t0(T0);
+        if (ul.B(T0) > 0.721f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        ul.k3(this, z);
+        if (getWindow() != null) {
+            getWindow().getDecorView().requestApplyInsets();
         }
     }
 
     @Override
-    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
-        switch (this.d2) {
-            case 1:
-                if (i == 67) {
-                    eq7 eq7Var = this.e2;
-                    if (eq7Var.F1.length() == 0) {
-                        eq7Var.D1.requestFocus();
-                        dq7 dq7Var = eq7Var.D1;
-                        dq7Var.setSelection(dq7Var.length());
-                        eq7Var.D1.dispatchKeyEvent(keyEvent);
-                    }
-                }
-                return super.onKeyDown(i, keyEvent);
-            default:
-                return super.onKeyDown(i, keyEvent);
+    public final void t0(int i) {
+        super.t0(i);
+        ul.q3(this, 0, false, null);
+    }
+
+    @Override
+    public final void updateColors() {
+        int T0 = T0();
+        this.Q1.setColor(T0);
+        o0(T0);
+        G(T0);
+        ViewGroup viewGroup = this.P1;
+        if (viewGroup != null) {
+            viewGroup.invalidate();
         }
     }
 }

@@ -1,32 +1,43 @@
 package defpackage;
 public final class dqb {
-    public final int a;
-    public final int b;
+    public final byte a;
 
-    public dqb(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public dqb(byte b) {
+        this.a = b;
     }
 
-    public final int a() {
-        return this.b - this.a;
+    public final int a(kqb kqbVar, int i) {
+        switch (this.a) {
+            case 0:
+            case 3:
+            default:
+                return Integer.MIN_VALUE;
+            case 1:
+                return 0;
+            case 2:
+                return i;
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final int b(kqb kqbVar, int i) {
+        switch (this.a) {
+            case 0:
+                return Integer.MIN_VALUE;
+            case 1:
+            case 3:
+            default:
+                return 0;
+            case 2:
+                return i;
         }
-        if (obj == null || dqb.class != obj.getClass()) {
-            return false;
-        }
-        dqb dqbVar = (dqb) obj;
-        if (this.b == dqbVar.b && this.a == dqbVar.a) {
-            return true;
-        }
-        return false;
     }
 
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
+    public final int c(int i, int i2) {
+        switch (this.a) {
+            case 4:
+                return i2;
+            default:
+                return i;
+        }
     }
 }

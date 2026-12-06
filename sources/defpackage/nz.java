@@ -1,94 +1,36 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.text.InputFilter;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class nz extends h7b {
-    public final tz n0;
+public final class nz implements View.OnClickListener {
+    public final byte a;
+    public final yz b;
 
-    public nz(tz tzVar, Context context, hvb hvbVar) {
-        super(context, hvbVar);
-        this.n0 = tzVar;
+    public nz(yz yzVar, byte b) {
+        this.a = b;
+        this.b = yzVar;
     }
 
     @Override
-    public final boolean d(float f) {
-        if (getProgress() <= 0.99d && f <= getMeasuredWidth() * 0.9f) {
-            return false;
+    public final void onClick(View view) {
+        byte b = this.a;
+        yz yzVar = this.b;
+        switch (b) {
+            case 0:
+                yzVar.dismiss();
+                return;
+            case 1:
+                int value = yzVar.T1.getValue();
+                int e = (int) yzVar.c2.e();
+                if (value < e) {
+                    ul.B3(yzVar.R1);
+                    f10.v(fg6.G(e, "Gift2AuctionMinimumBidIncreased", new Object[0]), new h41(yzVar.c, yzVar.H0), 2131624069, 36);
+                    return;
+                }
+                yzVar.W0(value);
+                return;
+            default:
+                yzVar.T1.setValueAnimated((int) yzVar.c2.e());
+                return;
         }
-        tz tzVar = this.n0;
-        Context context = tzVar.getContext();
-        Activity X = pl.X(context);
-        e Q = LaunchActivity.Q();
-        if (X != null) {
-            X.getCurrentFocus();
-        }
-        View[] viewArr = new View[1];
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, tzVar.H0, context);
-        String M0 = ag6.M0(2131750296, null);
-        qd qdVar = alertDialog$Builder.a;
-        qdVar.S = M0;
-        qdVar.U = ag6.a0(null, null, 2131750295, Integer.valueOf(tzVar.c2.d.gifts_per_round));
-        pz pzVar = new pz(context, tzVar.H0, a10.e(context, 2131232783));
-        pzVar.setTextSize(1, 18.0f);
-        jwb.X(pzVar, lvb.j5, tzVar.H0);
-        jwb.l(pzVar, 34, lvb.Oi, tzVar.H0);
-        pzVar.setHintText(ag6.M0(2131750294, null));
-        pzVar.setFocusable(true);
-        pzVar.setInputType(2);
-        pzVar.setFilters(new InputFilter[]{new InputFilter.LengthFilter(9)});
-        jwb.F(pzVar, lvb.k6, lvb.l6, lvb.p7, tzVar.H0);
-        pzVar.setImeOptions(268435462);
-        pzVar.setBackgroundDrawable(null);
-        pzVar.l1 = pl.M(24.0f);
-        pzVar.setPadding(pl.M(24.0f), pl.M(6.0f), 0, pl.M(6.0f));
-        pzVar.addTextChangedListener(new qz(tzVar, viewArr, (byte) 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.addView(pzVar, j0f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
-        alertDialog$Builder.b();
-        alertDialog$Builder.n(linearLayout);
-        qdVar.a = pl.M(300.0f);
-        alertDialog$Builder.j(ag6.M0(2131750298, null), new o(tzVar, pzVar, (byte) 15));
-        alertDialog$Builder.g(ag6.M0(2131752562, null), new jg((byte) 29));
-        qd[] qdVarArr = {qdVar};
-        if (Q != null) {
-            pl.W2(X, Q.getClassGuid());
-        }
-        qdVarArr[0].setOnDismissListener(new lf(pzVar, Q, X, (byte) 2));
-        qdVarArr[0].setOnShowListener(new qg(pzVar, (byte) 1));
-        qdVarArr[0].show();
-        View c = qdVarArr[0].c(-1);
-        viewArr[0] = c;
-        c.setAlpha(0.6f);
-        qdVarArr[0].k0 = false;
-        pzVar.setSelection(pzVar.getText().length());
-        return true;
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() > getMeasuredHeight() - pl.M(48.0f)) {
-            return false;
-        }
-        super.dispatchTouchEvent(motionEvent);
-        return true;
-    }
-
-    @Override
-    public final void e(int i) {
-        this.n0.V0(i);
-    }
-
-    @Override
-    public final void setValue(int i) {
-        super.setValue(i);
-        this.n0.V0(i);
     }
 }

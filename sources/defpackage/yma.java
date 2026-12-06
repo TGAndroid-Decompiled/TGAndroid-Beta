@@ -1,20 +1,33 @@
 package defpackage;
 public final class yma implements Runnable {
     public final byte a;
-    public final Object b;
+    public final oqa b;
+    public final boolean c;
 
-    public yma(wy3 wy3Var, int i) {
-        this.a = (byte) 27;
-        this.b = wy3Var;
+    public yma(oqa oqaVar, boolean z, byte b) {
+        this.a = b;
+        this.b = oqaVar;
+        this.c = z;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yma.run():void");
-    }
-
-    public yma(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+        byte b = this.a;
+        boolean z = this.c;
+        oqa oqaVar = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    oqaVar.p0.setVisibility(8);
+                    return;
+                }
+                return;
+            default:
+                if (!z) {
+                    oqaVar.t0.setVisibility(8);
+                    return;
+                }
+                return;
+        }
     }
 }

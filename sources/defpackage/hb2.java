@@ -1,87 +1,33 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
-public final class hb2 extends sd9 {
-    public final ib2 c;
+import android.content.Context;
+public final class hb2 implements v96 {
+    public final Context a;
+    public final ob2 b;
 
-    public hb2(ib2 ib2Var) {
-        this.c = ib2Var;
+    public hb2(ob2 ob2Var, Context context) {
+        this.b = ob2Var;
+        this.a = context;
     }
 
     @Override
-    public final boolean D(ue9 ue9Var) {
-        if (ue9Var.f == 1) {
-            return true;
-        }
-        return false;
+    public final void e() {
+        this.b.d0(true);
     }
 
     @Override
-    public final int b() {
-        return this.c.i3.O.size() + 2;
+    public final void g() {
+        ob2 ob2Var = this.b;
+        lx5 lx5Var = new lx5(this.a, ob2Var.m0, ob2Var.Z, ob2Var.p0, ob2Var, ob2Var.a0, true, se2.T(ob2Var.Y));
+        ob2Var.q0 = lx5Var;
+        lx5Var.show();
     }
 
     @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        if (i <= this.c.i3.O.size()) {
-            return 1;
-        }
-        return 2;
+    public final void a() {
     }
 
     @Override
-    public final void t(ue9 ue9Var, int i) {
-        ib2 ib2Var = this.c;
-        jb2 jb2Var = ib2Var.i3;
-        int i2 = ue9Var.f;
-        View view = ue9Var.a;
-        if (i2 != 0) {
-            boolean z = true;
-            if (i2 != 1) {
-                if (i2 == 2) {
-                    ((tsb) view).setText(ag6.M0(2131743239, null));
-                    return;
-                }
-                return;
-            }
-            TLRPC.TL_username tL_username = (TLRPC.TL_username) jb2Var.O.get(i - 1);
-            sf1 sf1Var = (sf1) view;
-            if (sf1Var.I) {
-                jb2Var.P = null;
-            }
-            if (i >= jb2Var.O.size()) {
-                z = false;
-            }
-            sf1Var.a(tL_username, z, false, 0L);
-            if (tL_username != null && tL_username.editable) {
-                jb2Var.P = sf1Var;
-                return;
-            }
-            return;
-        }
-        pj5 pj5Var = (pj5) view;
-        jwb.h(lvb.d6, ib2Var.o2, pj5Var);
-        pj5Var.setText(ag6.M0(2131743240, null));
-    }
-
-    @Override
-    public final ue9 x(ViewGroup viewGroup, int i) {
-        ib2 ib2Var = this.c;
-        hvb hvbVar = ib2Var.o2;
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    return null;
-                }
-                return new ue9(new tsb(12, hvbVar, ib2Var.getContext()));
-            }
-            return new ue9(new of1(this, ib2Var.getContext(), hvbVar));
-        }
-        return new ue9(new pj5(ib2Var.getContext(), hvbVar));
+    public final void h() {
     }
 }

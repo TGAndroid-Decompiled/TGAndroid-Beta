@@ -26,7 +26,7 @@ public final class k1 implements View.OnClickListener {
     public final void onClick(View view) {
         int i;
         int i2;
-        un unVar;
+        zn znVar;
         String str;
         byte b = this.a;
         Object obj = this.b;
@@ -35,251 +35,251 @@ public final class k1 implements View.OnClickListener {
                 ((t1) obj).h();
                 return;
             case 1:
-                ((qj7) obj).run();
+                ((wj7) obj).run();
                 return;
             case 2:
                 ((p5) obj).dismiss();
                 return;
             case 3:
-                r6 r6Var = (r6) obj;
-                a aVar = r6Var.b;
-                s7 s7Var = (s7) view;
-                if (s7Var.t()) {
+                s6 s6Var = (s6) obj;
+                a aVar = s6Var.b;
+                t7 t7Var = (t7) view;
+                if (t7Var.t()) {
                     if (aVar.v0.a()) {
-                        s7Var.U(null, null);
+                        t7Var.U(null, null);
                         return;
                     }
                     return;
-                } else if (s7Var.v()) {
-                    aVar.F(s7Var.T(true));
+                } else if (t7Var.v()) {
+                    aVar.F(t7Var.T(true));
                     return;
                 } else {
-                    r6Var.o(((Integer) view.getTag()).intValue());
+                    s6Var.o(((Integer) view.getTag()).intValue());
                     return;
                 }
             case 4:
-                m9 m9Var = (m9) obj;
-                if (m9Var.e.size() == 1) {
-                    new tz(m9Var.getContext(), null, null, (cz4) m9Var.e.get(0)).show();
+                n9 n9Var = (n9) obj;
+                if (n9Var.e.size() == 1) {
+                    new yz(n9Var.getContext(), null, null, (iz4) n9Var.e.get(0)).show();
                     return;
                 } else {
-                    new k9(m9Var.getContext()).show();
+                    new l9(n9Var.getContext()).show();
                     return;
                 }
             case 5:
-                fb fbVar = (fb) obj;
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(fbVar.getContext());
-                String M0 = ag6.M0(2131742413, null);
-                qd qdVar = alertDialog$Builder.a;
-                qdVar.S = M0;
-                qdVar.U = ag6.M0(2131742414, null);
-                alertDialog$Builder.j(ag6.M0(2131747505, null), new ua(fbVar));
-                alertDialog$Builder.g(ag6.M0(2131752562, null), null);
+                hb hbVar = (hb) obj;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(hbVar.getContext());
+                String M0 = fg6.M0(2131742414, null);
+                wd wdVar = alertDialog$Builder.a;
+                wdVar.S = M0;
+                wdVar.U = fg6.M0(2131742415, null);
+                alertDialog$Builder.j(fg6.M0(2131747506, null), new wa(hbVar));
+                alertDialog$Builder.g(fg6.M0(2131752563, null), null);
                 alertDialog$Builder.o();
                 return;
             case 6:
-                jb jbVar = (jb) obj;
-                TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter = jbVar.P1;
+                lb lbVar = (lb) obj;
+                TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter = lbVar.P1;
                 if (tL_channelAdminLogEventsFilter.join && tL_channelAdminLogEventsFilter.leave && tL_channelAdminLogEventsFilter.edit_rank && tL_channelAdminLogEventsFilter.invite && tL_channelAdminLogEventsFilter.ban && tL_channelAdminLogEventsFilter.unban && tL_channelAdminLogEventsFilter.kick && tL_channelAdminLogEventsFilter.unkick && tL_channelAdminLogEventsFilter.promote && tL_channelAdminLogEventsFilter.demote && tL_channelAdminLogEventsFilter.info && tL_channelAdminLogEventsFilter.settings && tL_channelAdminLogEventsFilter.pinned && tL_channelAdminLogEventsFilter.edit && tL_channelAdminLogEventsFilter.delete && tL_channelAdminLogEventsFilter.group_call && tL_channelAdminLogEventsFilter.invites) {
-                    jbVar.P1 = null;
+                    lbVar.P1 = null;
                 }
-                lm6 lm6Var = jbVar.R1;
-                if (lm6Var != null && jbVar.Q1 != null && lm6Var.m() >= jbVar.Q1.size()) {
-                    jbVar.R1 = null;
+                qm6 qm6Var = lbVar.R1;
+                if (qm6Var != null && lbVar.Q1 != null && qm6Var.m() >= lbVar.Q1.size()) {
+                    lbVar.R1 = null;
                 }
-                cg1 cg1Var = jbVar.X1;
-                TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter2 = jbVar.P1;
-                lm6 lm6Var2 = jbVar.R1;
-                xg1 xg1Var = cg1Var.a;
-                xg1Var.w0 = tL_channelAdminLogEventsFilter2;
-                xg1Var.y0 = lm6Var2;
-                if (tL_channelAdminLogEventsFilter2 == null && lm6Var2 == null) {
-                    xg1Var.J.setSubtitle(ag6.M0(2131751031, null));
+                ig1 ig1Var = lbVar.X1;
+                TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter2 = lbVar.P1;
+                qm6 qm6Var2 = lbVar.R1;
+                dh1 dh1Var = ig1Var.a;
+                dh1Var.w0 = tL_channelAdminLogEventsFilter2;
+                dh1Var.y0 = qm6Var2;
+                if (tL_channelAdminLogEventsFilter2 == null && qm6Var2 == null) {
+                    dh1Var.J.setSubtitle(fg6.M0(2131751032, null));
                 } else {
-                    xg1Var.J.setSubtitle(ag6.M0(2131750869, null));
+                    dh1Var.J.setSubtitle(fg6.M0(2131750870, null));
                 }
-                xg1Var.X0(true);
-                jbVar.dismiss();
+                dh1Var.X0(true);
+                lbVar.dismiss();
                 return;
             case 7:
-                ((wd) obj).dismiss();
+                ((ce) obj).dismiss();
                 return;
             case 8:
                 AtomicBoolean atomicBoolean = (AtomicBoolean) obj;
                 atomicBoolean.set(!atomicBoolean.get());
-                ((ii2) view).c(atomicBoolean.get(), true);
+                ((ni2) view).c(atomicBoolean.get(), true);
                 return;
             case 9:
-                ((bf3) obj).run();
+                ((hf3) obj).run();
                 return;
             case 10:
-                ((rs) obj).toggle();
+                ((ws) obj).toggle();
                 return;
             case 11:
-                lw0 webView = ((m) obj).f.getWebView();
+                qw0 webView = ((m) obj).f.getWebView();
                 if (webView != null) {
                     webView.reload();
                     return;
                 }
                 return;
             case 12:
-                ((m00) obj).dismiss();
+                ((r00) obj).dismiss();
                 return;
             case 13:
-                u70 u70Var = (u70) obj;
-                if (view == u70Var.e) {
-                    rj.k(u70Var.getParentActivity(), null, new qt9(u70Var, (byte) 8));
+                z70 z70Var = (z70) obj;
+                if (view == z70Var.e) {
+                    xj.k(z70Var.getParentActivity(), null, new bu9(z70Var, (byte) 8));
                     return;
                 }
-                int i3 = ((t70) view).e;
-                if (u70Var.Z() == 0 && i3 > 0) {
-                    AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(u70Var.getParentActivity());
-                    String M02 = ag6.M0(2131748330, null);
-                    qd qdVar2 = alertDialog$Builder2.a;
-                    qdVar2.S = M02;
-                    qdVar2.U = ag6.a0("AutoDeleteConfirmMessage", null, 2131753850, ag6.c0(i3 * 60));
-                    alertDialog$Builder2.g(ag6.M0(2131752562, null), new w00((byte) 7));
-                    alertDialog$Builder2.j(ag6.M0(2131751117, null), new o(u70Var, view, (byte) 16));
+                int i3 = ((y70) view).e;
+                if (z70Var.Z() == 0 && i3 > 0) {
+                    AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(z70Var.getParentActivity());
+                    String M02 = fg6.M0(2131748331, null);
+                    wd wdVar2 = alertDialog$Builder2.a;
+                    wdVar2.S = M02;
+                    wdVar2.U = fg6.a0("AutoDeleteConfirmMessage", null, 2131753850, fg6.c0(i3 * 60));
+                    alertDialog$Builder2.g(fg6.M0(2131752563, null), new b10((byte) 7));
+                    alertDialog$Builder2.j(fg6.M0(2131751118, null), new o(z70Var, view, (byte) 16));
                     alertDialog$Builder2.o();
                     return;
                 }
-                u70Var.b0(view, true);
+                z70Var.b0(view, true);
                 return;
             case 14:
-                ((mc0) obj).k0();
+                ((rc0) obj).k0();
                 return;
             case 15:
-                ((bd0) obj).b(false);
+                ((gd0) obj).b(false);
                 return;
             case 16:
-                ((mz) obj).run();
+                ((rz) obj).run();
                 return;
             case 17:
-                ((mz) obj).run();
+                ((rz) obj).run();
                 return;
             case 18:
-                ChatActivityEnterView chatActivityEnterView = ((gx1) ((mr0) obj).d).a;
-                int i4 = ChatActivityEnterView.Y7;
+                ChatActivityEnterView chatActivityEnterView = ((lx1) ((rr0) obj).d).a;
+                int i4 = ChatActivityEnterView.W7;
                 chatActivityEnterView.b1((TL_keyboard.KeyboardButton) view.getTag());
                 return;
             case 19:
-                ((f00) obj).run();
+                ((k00) obj).run();
                 return;
             case 20:
-                ((mic) obj).run();
+                ((tic) obj).run();
                 return;
             case 21:
-                ((os0) obj).w.g0(1);
+                ((ts0) obj).w.g0(1);
                 return;
             case 22:
-                ms0 ms0Var = ((qs0) obj).d;
-                ps0 ps0Var = ms0Var.a;
-                ps0 ps0Var2 = ms0Var.a;
-                TLRPC.Dialog S0 = ps0Var.getMessagesController().S0(ps0Var.a);
-                if (S0 != null && S0.top_message != 0 && !ps0Var2.e0()) {
-                    TLRPC.User X1 = ps0Var2.getMessagesController().X1(Long.valueOf(ps0Var2.a));
+                rs0 rs0Var = ((vs0) obj).d;
+                us0 us0Var = rs0Var.a;
+                us0 us0Var2 = rs0Var.a;
+                TLRPC.Dialog S0 = us0Var.getMessagesController().S0(us0Var.a);
+                if (S0 != null && S0.top_message != 0 && !us0Var2.e0()) {
+                    TLRPC.User X1 = us0Var2.getMessagesController().X1(Long.valueOf(us0Var2.a));
                     if (X1 != null && X1.bot_has_main_app) {
-                        ps0Var2.getMessagesController().H3(ps0Var2, ps0Var2.getMessagesController().X1(Long.valueOf(ps0Var2.a)), null, ps0Var2.getClassGuid(), null, false, false);
+                        us0Var2.getMessagesController().H3(us0Var2, us0Var2.getMessagesController().X1(Long.valueOf(us0Var2.a)), null, us0Var2.getClassGuid(), null, false, false);
                         return;
                     } else {
-                        ps0Var2.h0(false);
+                        us0Var2.h0(false);
                         return;
                     }
                 }
-                js0 js0Var = new js0(ps0Var2, (byte) 1);
-                if (ps0Var2.e0()) {
-                    ps0Var2.getMessagesController().u5(js0Var, ps0Var2.a);
+                os0 os0Var = new os0(us0Var2, (byte) 1);
+                if (us0Var2.e0()) {
+                    us0Var2.getMessagesController().u5(os0Var, us0Var2.a);
                     return;
                 } else {
-                    js0Var.run();
+                    os0Var.run();
                     return;
                 }
             case 23:
-                ((f31) ((c31) obj).o1).j();
-                u31.e();
+                ((k31) ((h31) obj).o1).j();
+                z31.e();
                 return;
             case 24:
-                ((s31) obj).f();
+                ((x31) obj).f();
                 return;
             case 25:
-                w41 w41Var = (w41) obj;
-                vn vnVar = w41Var.f;
-                int i5 = w41Var.a;
-                boolean z = w41Var.r;
-                w41Var.r = !z;
-                tk2 tk2Var = w41Var.h;
+                b51 b51Var = (b51) obj;
+                ao aoVar = b51Var.f;
+                int i5 = b51Var.a;
+                boolean z = b51Var.r;
+                b51Var.r = !z;
+                yk2 yk2Var = b51Var.h;
                 if (!z) {
                     i = 2131753686;
                 } else {
                     i = 2131753683;
                 }
-                tk2Var.c(ag6.M0(i, null), true, true);
-                vnVar.a();
-                if (w41Var.r) {
+                yk2Var.c(fg6.M0(i, null), true, true);
+                aoVar.a();
+                if (b51Var.r) {
                     i2 = 2131753684;
                 } else {
                     i2 = 2131753685;
                 }
-                vnVar.c(ag6.M0(i2, null), true, true);
-                boolean z2 = w41Var.r;
-                int i6 = w41Var.x;
+                aoVar.c(fg6.M0(i2, null), true, true);
+                boolean z2 = b51Var.r;
+                int i6 = b51Var.x;
                 if (z2) {
-                    w41Var.x = i6 | 1;
+                    b51Var.x = i6 | 1;
                 } else {
-                    w41Var.x = i6 & (-2);
+                    b51Var.x = i6 & (-2);
                 }
-                kh7.s1(i5).Z3.edit().putInt("dialog_botflags" + w41Var.s, w41Var.x).apply();
+                qh7.s1(i5).Z3.edit().putInt("dialog_botflags" + b51Var.s, b51Var.x).apply();
                 TL_account.toggleConnectedBotPaused toggleconnectedbotpaused = new TL_account.toggleConnectedBotPaused();
-                toggleconnectedbotpaused.peer = kh7.s1(i5).j1(w41Var.s);
-                toggleconnectedbotpaused.paused = w41Var.r;
+                toggleconnectedbotpaused.peer = qh7.s1(i5).j1(b51Var.s);
+                toggleconnectedbotpaused.paused = b51Var.r;
                 ConnectionsManager.getInstance(i5).sendRequest(toggleconnectedbotpaused, null);
                 return;
             case 26:
-                TL_account.TL_businessChatLink tL_businessChatLink = ((k51) obj).f;
+                TL_account.TL_businessChatLink tL_businessChatLink = ((p51) obj).f;
                 if (tL_businessChatLink != null) {
-                    pl.g(tL_businessChatLink.link);
-                    c41.b0(LaunchActivity.Q()).k(false).j();
+                    ul.g(tL_businessChatLink.link);
+                    h41.b0(LaunchActivity.Q()).k(false).j();
                     return;
                 }
                 return;
             case 27:
-                q71 q71Var = (q71) obj;
-                AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(q71Var.getContext());
-                String M03 = ag6.M0(2131752055, null);
-                if (TextUtils.isEmpty(q71Var.c.i)) {
+                v71 v71Var = (v71) obj;
+                AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(v71Var.getContext());
+                String M03 = fg6.M0(2131752056, null);
+                if (TextUtils.isEmpty(v71Var.c.i)) {
                     str = "";
                 } else {
-                    str = " (" + ((Object) unVar.i) + ")";
+                    str = " (" + ((Object) znVar.i) + ")";
                 }
                 String concat = M03.concat(str);
-                qd qdVar3 = alertDialog$Builder3.a;
-                qdVar3.S = concat;
-                qdVar3.U = ag6.M0(2131744412, null);
-                alertDialog$Builder3.j(q71Var.b.i, new bh0(q71Var, (byte) 23));
-                alertDialog$Builder3.g(ag6.M0(2131752562, null), null);
-                q71Var.d.showDialog(qdVar3);
-                View c = qdVar3.c(-1);
-                if (c instanceof TextView) {
-                    int i7 = lvb.p7;
-                    jwb.X((TextView) c, i7, null);
-                    c.setBackground(lvb.H0(pl.M(6.0f), lvb.p1(0.12f, lvb.w0(null, i7, false))));
+                wd wdVar3 = alertDialog$Builder3.a;
+                wdVar3.S = concat;
+                wdVar3.U = fg6.M0(2131744413, null);
+                alertDialog$Builder3.j(v71Var.b.i, new wh0(v71Var, (byte) 22));
+                alertDialog$Builder3.g(fg6.M0(2131752563, null), null);
+                v71Var.d.showDialog(wdVar3);
+                View f = wdVar3.f(-1);
+                if (f instanceof TextView) {
+                    int i7 = svb.p7;
+                    qwb.X((TextView) f, i7, null);
+                    f.setBackground(svb.I0(ul.M(6.0f), svb.r1(0.12f, svb.x0(null, i7, false))));
                     return;
                 }
                 return;
             case 28:
-                y71 y71Var = (y71) ((w71) obj).f;
-                y71Var.M = !y71Var.M;
-                y71Var.A0(true);
-                y71Var.y0();
+                d81 d81Var = (d81) ((b81) obj).f;
+                d81Var.M = !d81Var.M;
+                d81Var.A0(true);
+                d81Var.y0();
                 return;
             default:
-                m81 m81Var = (m81) obj;
-                switch (m81Var.f) {
+                r81 r81Var = (r81) obj;
+                switch (r81Var.f) {
                     case 0:
-                        ((n81) m81Var.h).r.G.i(null, (b81) m81Var.getTag(), true);
+                        ((s81) r81Var.h).r.G.g(null, (g81) r81Var.getTag(), true);
                         return;
                     default:
-                        ((s81) m81Var.h).n.G.i(null, (b81) m81Var.getTag(), true);
+                        ((x81) r81Var.h).n.G.g(null, (g81) r81Var.getTag(), true);
                         return;
                 }
         }

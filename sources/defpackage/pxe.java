@@ -1,25 +1,12 @@
 package defpackage;
 
-import java.util.Collections;
-import java.util.Map;
-public final class pxe {
-    public static volatile pxe a;
-    public static volatile pxe b;
-    public static final pxe c;
-
-    static {
-        ?? obj = new Object();
-        Map map = Collections.EMPTY_MAP;
-        c = obj;
-    }
-
-    public static void a() {
-        if (a == null) {
-            synchronized (pxe.class) {
-                if (a == null) {
-                    a = c;
-                }
-            }
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class pxe {
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
         }
+        return null;
     }
 }

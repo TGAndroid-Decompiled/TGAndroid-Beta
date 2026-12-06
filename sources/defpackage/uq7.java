@@ -1,43 +1,33 @@
 package defpackage;
-public final class uq7 implements Runnable {
-    public final byte a;
-    public final lr7 b;
-    public final mr7 c;
 
-    public uq7(lr7 lr7Var, mr7 mr7Var, byte b) {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class uq7 implements RequestDelegate {
+    public final byte a;
+    public final rr7 b;
+
+    public uq7(rr7 rr7Var, byte b) {
         this.a = b;
-        this.b = lr7Var;
-        this.c = mr7Var;
+        this.b = rr7Var;
     }
 
     @Override
-    public final void run() {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        mr7 mr7Var = this.c;
-        lr7 lr7Var = this.b;
+        rr7 rr7Var = this.b;
         switch (b) {
             case 0:
-                lr7Var.w0(mr7Var.g);
-                return;
-            case 1:
-                lr7Var.w0(mr7Var.h);
-                return;
-            case 2:
-                lr7Var.w0(mr7Var.d);
+                ul.e3(new sj7(rr7Var, tLObject, (byte) 7));
                 return;
             default:
-                lr7Var.getClass();
-                if (!mr7Var.j) {
-                    mr7Var.j = true;
-                    for (int i = 0; i < 2; i++) {
-                        gr7 gr7Var = lr7Var.b[i].g;
-                        if (gr7Var != null) {
-                            gr7Var.g3.O(true);
-                        }
-                    }
+                if (tLObject instanceof TLRPC.Updates) {
+                    rr7Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                    return;
+                } else {
+                    rr7Var.getClass();
                     return;
                 }
-                return;
         }
     }
 }

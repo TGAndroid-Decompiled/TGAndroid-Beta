@@ -1,41 +1,61 @@
 package defpackage;
 
-import android.os.SystemClock;
-public final class qm9 implements Runnable {
-    public final byte a;
-    public final tm9 b;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
+public final class qm9 implements dub {
+    public final Layout a;
+    public final int b;
+    public final int c;
+    public final sm9 d;
 
-    public qm9(tm9 tm9Var, byte b) {
-        this.a = b;
-        this.b = tm9Var;
+    public qm9(sm9 sm9Var, Layout layout, int i, int i2) {
+        this.d = sm9Var;
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        tm9 tm9Var = this.b;
-        switch (b) {
-            case 0:
-                if (tm9Var.A2 >= 0) {
-                    long uptimeMillis = (tm9Var.z2 + 500) - SystemClock.uptimeMillis();
-                    if (uptimeMillis > 0 && tm9Var.isFocused()) {
-                        tm9Var.postDelayed(this, uptimeMillis);
-                        return;
-                    }
-                    int i = tm9Var.A2;
-                    tm9Var.A2 = -1;
-                    tm9Var.setInputType(i);
-                    return;
-                }
-                return;
-            default:
-                if (lvb.f1()) {
-                    tm9Var.postDelayed(this, 100L);
-                    return;
-                } else {
-                    tm9Var.K();
-                    return;
-                }
+    public final Layout a() {
+        return this.a;
+    }
+
+    @Override
+    public final Rect c() {
+        return null;
+    }
+
+    @Override
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override
+    public final int getRow() {
+        return 0;
+    }
+
+    @Override
+    public final CharSequence getText() {
+        ql0 ql0Var = this.d.f;
+        if (ql0Var != null) {
+            TL_iv.PageBlock pageBlock = ql0Var.b;
+            if (pageBlock instanceof TL_iv.pageBlockDetails) {
+                return mt9.r(((TL_iv.pageBlockDetails) pageBlock).title, null, true);
+            }
+            return "";
         }
+        return "";
+    }
+
+    @Override
+    public final int getX() {
+        return this.b;
+    }
+
+    @Override
+    public final int getY() {
+        return this.c;
     }
 }

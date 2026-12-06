@@ -1,58 +1,60 @@
 package defpackage;
+public final class qs7 extends ee3 {
+    public final ss7 F;
 
-import java.io.File;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class qs7 implements Runnable {
-    public final byte a;
-    public final rs7 b;
-
-    public qs7(rs7 rs7Var, byte b) {
-        this.a = b;
-        this.b = rs7Var;
+    public qs7(ss7 ss7Var) {
+        this.F = ss7Var;
     }
 
     @Override
-    public final void run() {
-        int i;
-        byte b = this.a;
-        rs7 rs7Var = this.b;
-        switch (b) {
-            case 0:
-                rs7Var.f = null;
-                Utilities.e.b(new mj7(rs7Var, new ArrayList(rs7Var.b.entrySet()), (byte) 16));
-                return;
-            default:
-                LinkedHashMap linkedHashMap = new LinkedHashMap();
-                try {
-                    File a = rs7Var.a();
-                    if (a.exists()) {
-                        SerializedData serializedData = new SerializedData(a);
-                        if (serializedData.readInt32(false) == 1) {
-                            i = serializedData.readInt32(false);
-                        } else {
-                            i = 0;
-                        }
-                        for (int i2 = 0; i2 < i; i2++) {
-                            String readString = serializedData.readString(false);
-                            ?? obj = new Object();
-                            obj.a = serializedData.readString(false);
-                            TLRPC.TL_textWithEntities TLdeserialize = TLRPC.TL_textWithEntities.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-                            obj.b = TLdeserialize;
-                            if (readString != null && TLdeserialize != null) {
-                                linkedHashMap.put(readString, obj);
-                            }
-                        }
-                        serializedData.cleanup();
-                    }
-                } catch (Exception e) {
-                    ef4.g(e, true);
-                }
-                pl.e3(new mj7(rs7Var, linkedHashMap, (byte) 17));
-                return;
+    public final long K(long j, long j2, long j3) {
+        long j4;
+        long j5 = 0;
+        if (j > 0) {
+            j4 = 150;
+        } else {
+            j4 = 0;
+        }
+        if (j2 > 0 || j3 > 0) {
+            j5 = 150;
+        }
+        return j4 + j5;
+    }
+
+    @Override
+    public final long L() {
+        return 150L;
+    }
+
+    @Override
+    public final void M() {
+        ya yaVar = this.F.a;
+        if (yaVar != null) {
+            yaVar.invalidate();
+        }
+    }
+
+    @Override
+    public final void O() {
+        ya yaVar = this.F.a;
+        if (yaVar != null) {
+            yaVar.invalidate();
+        }
+    }
+
+    @Override
+    public final void P(ef9 ef9Var) {
+        ya yaVar = this.F.a;
+        if (yaVar != null) {
+            yaVar.invalidate();
+        }
+    }
+
+    @Override
+    public final void Q() {
+        ya yaVar = this.F.a;
+        if (yaVar != null) {
+            yaVar.invalidate();
         }
     }
 }

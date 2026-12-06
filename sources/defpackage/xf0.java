@@ -1,52 +1,27 @@
 package defpackage;
 
-import android.graphics.Point;
 import android.os.Parcel;
 import android.os.Parcelable;
 public final class xf0 extends c4 {
-    public static final Parcelable.Creator<xf0> CREATOR = new kmd((byte) 14);
-    public pf0 E;
-    public byte[] F;
-    public boolean G;
-    public int a;
+    public static final Parcelable.Creator<xf0> CREATOR = new tue((byte) 2);
+    public String a;
     public String b;
     public String c;
-    public int d;
-    public Point[] e;
-    public qf0 f;
-    public tf0 h;
-    public uf0 n;
-    public wf0 r;
-    public vf0 s;
-    public rf0 w;
-    public nf0 x;
-    public of0 y;
+    public String d;
+    public String e;
+    public String f;
+    public String h;
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        int i2 = this.a;
-        q6f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        q6f.l(parcel, 3, this.b);
-        q6f.l(parcel, 4, this.c);
-        int i3 = this.d;
-        q6f.q(parcel, 5, 4);
-        parcel.writeInt(i3);
-        q6f.o(parcel, 6, this.e, i);
-        q6f.k(parcel, 7, this.f, i);
-        q6f.k(parcel, 8, this.h, i);
-        q6f.k(parcel, 9, this.n, i);
-        q6f.k(parcel, 10, this.r, i);
-        q6f.k(parcel, 11, this.s, i);
-        q6f.k(parcel, 12, this.w, i);
-        q6f.k(parcel, 13, this.x, i);
-        q6f.k(parcel, 14, this.y, i);
-        q6f.k(parcel, 15, this.E, i);
-        q6f.c(parcel, 16, this.F);
-        boolean z = this.G;
-        q6f.q(parcel, 17, 4);
-        parcel.writeInt(z ? 1 : 0);
-        q6f.s(parcel, r);
+        int r = u6f.r(parcel, 20293);
+        u6f.l(parcel, 2, this.a);
+        u6f.l(parcel, 3, this.b);
+        u6f.l(parcel, 4, this.c);
+        u6f.l(parcel, 5, this.d);
+        u6f.l(parcel, 6, this.e);
+        u6f.l(parcel, 7, this.f);
+        u6f.l(parcel, 8, this.h);
+        u6f.s(parcel, r);
     }
 }

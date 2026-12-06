@@ -1,128 +1,40 @@
 package defpackage;
+public final class rd8 {
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final float f;
+    public final float g;
+    public final float h;
+    public final float i;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-public final class rd8 extends FrameLayout {
-    public final RectF a;
-    public boolean b;
-    public final Activity c;
-    public final zd8 d;
-
-    public rd8(zd8 zd8Var, Activity activity, Activity activity2) {
-        super(activity);
-        this.d = zd8Var;
-        this.c = activity2;
-        this.a = new RectF();
+    public rd8(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9) {
+        this.a = f;
+        this.b = f4;
+        this.c = f7;
+        this.d = f2;
+        this.e = f5;
+        this.f = f8;
+        this.g = f3;
+        this.h = f6;
+        this.i = f9;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        zd8 zd8Var = this.d;
-        Paint paint = zd8Var.q1;
-        int i = zd8Var.r1 - zd8Var.r0;
-        int M = pl.M(30.0f) + getMeasuredHeight() + zd8Var.r0;
-        float M2 = pl.M(12.0f);
-        int i2 = zd8Var.r0;
-        if (i + i2 < M2) {
-            f = 1.0f - Math.min(1.0f, ((M2 - i) - i2) / M2);
-        } else {
-            f = 1.0f;
+    public static rd8 a(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
+        float f9 = ((f - f3) + f5) - f7;
+        float f10 = ((f2 - f4) + f6) - f8;
+        if (f9 == 0.0f && f10 == 0.0f) {
+            return new rd8(f3 - f, f5 - f3, f, f4 - f2, f6 - f4, f2, 0.0f, 0.0f, 1.0f);
         }
-        int i3 = pl.m;
-        int i4 = i + i3;
-        zd8Var.q0.setBounds(0, i4, getMeasuredWidth(), M - i3);
-        zd8Var.q0.draw(canvas);
-        if (f != 1.0f) {
-            paint.setColor(lvb.v0(lvb.h5, zd8Var.H0));
-            int i5 = zd8Var.r0 + i4;
-            RectF rectF = this.a;
-            rectF.set(zd8Var.s0, zd8Var.r0 + i4, getMeasuredWidth() - zd8Var.s0, pl.M(24.0f) + i5);
-            float f2 = M2 * f;
-            canvas.drawRoundRect(rectF, f2, f2, paint);
-        }
-        int v0 = lvb.v0(lvb.h5, zd8Var.H0);
-        paint.setColor(Color.argb((int) (zd8Var.k1.getAlpha() * 255.0f), (int) (Color.red(v0) * 0.8f), (int) (Color.green(v0) * 0.8f), (int) (Color.blue(v0) * 0.8f)));
-        canvas.drawRect(zd8Var.s0, 0.0f, getMeasuredWidth() - zd8Var.s0, pl.m, paint);
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            zd8 zd8Var = this.d;
-            if (zd8Var.r1 != 0 && motionEvent.getY() < zd8Var.r1 && zd8Var.k1.getAlpha() == 0.0f) {
-                zd8Var.dismiss();
-                return true;
-            }
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        zd8 zd8Var = this.d;
-        zd8Var.p1 = true;
-        super.onLayout(z, i, i2, i3, i4);
-        zd8Var.p1 = false;
-        zd8Var.z0(false);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int size = View.MeasureSpec.getSize(i2);
-        this.b = true;
-        zd8 zd8Var = this.d;
-        sd8 sd8Var = zd8Var.i1;
-        int i4 = zd8Var.s0;
-        setPadding(i4, pl.m, i4, 0);
-        this.b = false;
-        int paddingTop = size - getPaddingTop();
-        View.MeasureSpec.getSize(i);
-        ((FrameLayout.LayoutParams) zd8Var.l1.getLayoutParams()).topMargin = a.getCurrentActionBarHeight();
-        this.b = true;
-        int M = pl.M(80.0f);
-        ap3 ap3Var = zd8Var.h1;
-        int i5 = ((zd8) ap3Var.a).u1;
-        for (int i6 = 0; i6 < i5; i6++) {
-            ViewGroup y = ap3Var.y(this.c, i6);
-            y.measure(i, 0);
-            M += y.getMeasuredHeight();
-        }
-        if (M < paddingTop) {
-            i3 = paddingTop - M;
-        } else {
-            i3 = paddingTop / 5;
-        }
-        if (sd8Var.getPaddingTop() != i3) {
-            sd8Var.getPaddingTop();
-            sd8Var.setPadding(0, i3, 0, 0);
-        }
-        this.b = false;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, 1073741824));
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.d.I && super.onTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.b) {
-            return;
-        }
-        super.requestLayout();
+        float f11 = f3 - f5;
+        float f12 = f7 - f5;
+        float f13 = f4 - f6;
+        float f14 = f8 - f6;
+        float f15 = (f11 * f14) - (f12 * f13);
+        float c = f10.c(f12, f10, f14 * f9, f15);
+        float c2 = f10.c(f9, f13, f11 * f10, f15);
+        return new rd8((c * f3) + (f3 - f), (c2 * f7) + (f7 - f), f, (c * f4) + (f4 - f2), (c2 * f8) + (f8 - f2), f2, c, c2, 1.0f);
     }
 }

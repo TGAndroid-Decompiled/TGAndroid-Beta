@@ -1,92 +1,27 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.PhotoViewer;
-public final class ls6 implements zmc {
-    public final int a;
-    public final e97 b;
-    public final int[] c;
-    public final boolean d;
-    public final MediaController e;
+import java.io.File;
+public final class ls6 extends File {
+    public final byte a;
 
-    public ls6(MediaController mediaController, int i, e97 e97Var, int[] iArr, boolean z) {
-        this.e = mediaController;
-        this.a = i;
-        this.b = e97Var;
-        this.c = iArr;
-        this.d = z;
+    public ls6(File file, String str, byte b) {
+        super(file, str);
+        this.a = b;
     }
 
     @Override
-    public final void onError(bnc bncVar, Exception exc) {
-        ef4.g(exc, true);
-    }
-
-    @Override
-    public final void onRenderedFirstFrame() {
-        ConcurrentHashMap concurrentHashMap = MediaController.W1;
-        MediaController mediaController = this.e;
-        mediaController.E();
-        vx vxVar = mediaController.M0;
-        if (vxVar != null && !vxVar.d) {
-            mediaController.N0 = true;
-            vxVar.setDrawingReady(true);
-            mediaController.O0.setTag(1);
+    public final boolean delete() {
+        switch (this.a) {
+            case 0:
+                if (j21.a) {
+                    if4.d("delete voice file (trimmed)");
+                }
+                return super.delete();
+            default:
+                if (j21.a) {
+                    if4.d("delete voice file (from resume)");
+                }
+                return super.delete();
         }
-        if (mediaController.F0 != null && to.w()) {
-            mediaController.F0.s0(true);
-        }
-    }
-
-    @Override
-    public final void onStateChanged(boolean z, int i) {
-        MediaController mediaController = this.e;
-        if (this.a != mediaController.n0) {
-            return;
-        }
-        mediaController.L0(this.b, this.c, this.d, z, i);
-    }
-
-    @Override
-    public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
-        if (this.e.F0 == null || !PhotoViewer.C0() || PhotoViewer.r0().S2 == null) {
-            return false;
-        }
-        PhotoViewer.r0().T2 = surfaceTexture;
-        return true;
-    }
-
-    @Override
-    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
-        float f2;
-        if (i2 == 0) {
-            f2 = 1.0f;
-        } else {
-            f2 = (i * f) / i2;
-        }
-        MediaController mediaController = this.e;
-        mediaController.P0 = f2;
-        vx vxVar = mediaController.M0;
-        if (vxVar != null) {
-            vxVar.a(f2, 0);
-        }
-    }
-
-    @Override
-    public final void onSeekFinished(ck ckVar) {
-    }
-
-    @Override
-    public final void onSeekStarted(ck ckVar) {
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-    }
-
-    @Override
-    public final void onRenderedFirstFrame(ck ckVar) {
     }
 }

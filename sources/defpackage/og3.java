@@ -1,12 +1,19 @@
 package defpackage;
-public interface og3 {
-    void a(bsb bsbVar, bsb bsbVar2, int i);
 
-    char b();
+import android.view.View;
+public final class og3 implements View.OnClickListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    int c();
+    public og3(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
 
-    int d(ng3 ng3Var, ng3 ng3Var2);
-
-    char e();
+    @Override
+    public final void onClick(android.view.View r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.og3.onClick(android.view.View):void");
+    }
 }

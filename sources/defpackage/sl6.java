@@ -1,53 +1,43 @@
 package defpackage;
-public final class sl6 implements Runnable {
-    public final byte a;
-    public final cm6 b;
 
-    public sl6(cm6 cm6Var, byte b) {
+import android.animation.ValueAnimator;
+import android.widget.FrameLayout;
+public final class sl6 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final wl6 b;
+
+    public sl6(wl6 wl6Var, byte b) {
         this.a = b;
-        this.b = cm6Var;
+        this.b = wl6Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        cm6 cm6Var = this.b;
+        wl6 wl6Var = this.b;
         switch (b) {
             case 0:
-                zl6 zl6Var = cm6Var.a;
-                dm6 dm6Var = cm6Var.h0;
-                zl6 zl6Var2 = cm6Var.b;
-                if (zl6Var2 != null) {
-                    if (dm6Var.d0) {
-                        zl6Var.clearFocus();
-                        zl6Var2.clearFocus();
-                    } else if (zl6Var.length() != 0) {
-                        zl6Var2.requestFocus();
-                        if (!cm6Var.U) {
-                            zl6Var2.setSelection(zl6Var2.length());
-                        }
-                        dm6Var.M1(zl6Var2);
-                    } else {
-                        zl6Var.requestFocus();
-                        dm6Var.M1(zl6Var);
-                    }
-                }
-                if (dm6Var.G == 0) {
-                    cm6Var.s();
-                    return;
-                }
-                return;
-            case 1:
-                cm6Var.postDelayed(new sl6(cm6Var, (byte) 2), 200L);
-                return;
-            case 2:
-                cm6Var.h(null);
-                return;
-            case 3:
-                cm6Var.t(true);
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wl6Var.d.setAlpha(floatValue);
+                wl6Var.e.setAlpha(floatValue);
+                wl6Var.f.setProgress(floatValue);
+                FrameLayout frameLayout = wl6Var.x;
+                frameLayout.setAlpha(floatValue);
+                float f = (floatValue * 0.5f) + 0.5f;
+                frameLayout.setScaleX(f);
+                frameLayout.setScaleY(f);
                 return;
             default:
-                cm6Var.h0.M1(cm6Var.b);
+                wl6Var.getClass();
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wl6Var.f.setProgress(floatValue2);
+                wl6Var.d.setAlpha(floatValue2);
+                wl6Var.e.setAlpha(floatValue2);
+                FrameLayout frameLayout2 = wl6Var.x;
+                frameLayout2.setAlpha(floatValue2);
+                float f2 = (floatValue2 * 0.5f) + 0.5f;
+                frameLayout2.setScaleX(f2);
+                frameLayout2.setScaleY(f2);
                 return;
         }
     }

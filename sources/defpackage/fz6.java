@@ -1,94 +1,67 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.net.Uri;
-import android.os.AsyncTask;
-import android.os.SystemClock;
-import android.support.v4.media.MediaDescriptionCompat;
-import android.util.Log;
-import j$.util.Objects;
-import java.io.BufferedInputStream;
-import java.io.InputStream;
-import java.net.URL;
-import java.net.URLConnection;
-public final class fz6 extends AsyncTask {
-    public final Bitmap a;
-    public final Uri b;
-    public int c;
-    public long d;
-    public final jz6 e;
+import android.view.animation.Animation;
+import androidx.mediarouter.app.OverlayListView;
+import java.util.ArrayList;
+public final class fz6 implements Animation.AnimationListener {
+    public final byte a;
+    public final pz6 b;
 
-    public fz6(jz6 jz6Var) {
-        Bitmap bitmap;
-        this.e = jz6Var;
-        MediaDescriptionCompat mediaDescriptionCompat = jz6Var.m0;
-        if (mediaDescriptionCompat == null) {
-            bitmap = null;
-        } else {
-            bitmap = mediaDescriptionCompat.e;
-        }
-        if (bitmap != null && bitmap.isRecycled()) {
-            Log.w("MediaRouteCtrlDialog", "Can't fetch the given art bitmap because it's already recycled.");
-            bitmap = null;
-        }
-        this.a = bitmap;
-        MediaDescriptionCompat mediaDescriptionCompat2 = jz6Var.m0;
-        this.b = mediaDescriptionCompat2 != null ? mediaDescriptionCompat2.f : null;
-    }
-
-    public final BufferedInputStream a(Uri uri) {
-        InputStream openInputStream;
-        String lowerCase = uri.getScheme().toLowerCase();
-        if (!"android.resource".equals(lowerCase) && !"content".equals(lowerCase) && !"file".equals(lowerCase)) {
-            URLConnection openConnection = new URL(uri.toString()).openConnection();
-            short s = jz6.G0;
-            openConnection.setConnectTimeout(s);
-            openConnection.setReadTimeout(s);
-            openInputStream = openConnection.getInputStream();
-        } else {
-            openInputStream = this.e.s.getContentResolver().openInputStream(uri);
-        }
-        if (openInputStream == null) {
-            return null;
-        }
-        return new BufferedInputStream(openInputStream);
+    public fz6(pz6 pz6Var, byte b) {
+        this.a = b;
+        this.b = pz6Var;
     }
 
     @Override
-    public final java.lang.Object doInBackground(java.lang.Object[] r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fz6.doInBackground(java.lang.Object[]):java.lang.Object");
+    public final void onAnimationEnd(Animation animation) {
+        switch (this.a) {
+            case 0:
+                this.b.j(true);
+                return;
+            default:
+                return;
+        }
     }
 
     @Override
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        jz6 jz6Var = this.e;
-        jz6Var.n0 = null;
-        Bitmap bitmap2 = jz6Var.o0;
-        Bitmap bitmap3 = this.a;
-        boolean equals = Objects.equals(bitmap2, bitmap3);
-        Uri uri = this.b;
-        if (equals && Objects.equals(jz6Var.p0, uri)) {
-            return;
-        }
-        jz6Var.o0 = bitmap3;
-        jz6Var.r0 = bitmap;
-        jz6Var.p0 = uri;
-        jz6Var.s0 = this.c;
-        boolean z = true;
-        jz6Var.q0 = true;
-        if (SystemClock.uptimeMillis() - this.d <= 120) {
-            z = false;
-        }
-        jz6Var.q(z);
+    public final void onAnimationRepeat(Animation animation) {
+        byte b = this.a;
     }
 
     @Override
-    public final void onPreExecute() {
-        this.d = SystemClock.uptimeMillis();
-        jz6 jz6Var = this.e;
-        jz6Var.q0 = false;
-        jz6Var.r0 = null;
-        jz6Var.s0 = 0;
+    public final void onAnimationStart(Animation animation) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                pz6 pz6Var = this.b;
+                OverlayListView overlayListView = pz6Var.V;
+                ArrayList arrayList = overlayListView.a;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    z08 z08Var = (z08) obj;
+                    if (!z08Var.j) {
+                        z08Var.i = overlayListView.getDrawingTime();
+                        z08Var.j = true;
+                    }
+                }
+                pz6Var.V.postDelayed(pz6Var.F0, pz6Var.y0);
+                return;
+        }
+    }
+
+    private final void a(Animation animation) {
+    }
+
+    private final void b(Animation animation) {
+    }
+
+    private final void c(Animation animation) {
+    }
+
+    private final void d(Animation animation) {
     }
 }

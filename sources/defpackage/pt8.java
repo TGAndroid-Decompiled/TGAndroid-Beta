@@ -1,36 +1,25 @@
 package defpackage;
+public final class pt8 {
+    public final et4 a;
+    public final long b;
 
-import java.util.Arrays;
-public final class pt8 extends zp5 {
-    public final String b;
-    public final byte[] c;
-
-    public pt8(String str, byte[] bArr) {
-        super("PRIV");
-        this.b = str;
-        this.c = bArr;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && pt8.class == obj.getClass()) {
-                pt8 pt8Var = (pt8) obj;
-                if (this.b.equals(pt8Var.b) && Arrays.equals(this.c, pt8Var.c)) {
-                    return true;
-                }
-                return false;
+    public pt8(rt8 rt8Var, et4 et4Var) {
+        long length;
+        long j;
+        this.a = et4Var;
+        long length2 = ((rt8Var.b.length() + rt8Var.a.length()) << 1) + 128;
+        v66 v66Var = (v66) et4Var.b;
+        if (v66Var == null) {
+            j = 1024;
+        } else {
+            long length3 = (((int[]) v66Var.b).length << 2) + 64;
+            if (((int[]) v66Var.c) == null) {
+                length = 0;
+            } else {
+                length = ((int[]) v66Var.c).length << 2;
             }
-            return false;
+            j = length + length3;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.c) + zt2.j(527, 31, this.b);
-    }
-
-    @Override
-    public final String toString() {
-        return this.a + ": owner=" + this.b;
+        this.b = length2 + j;
     }
 }

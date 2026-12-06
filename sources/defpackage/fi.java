@@ -1,38 +1,24 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.NumberTextView;
-public final class fi implements TextWatcher {
-    public final short a;
-    public final NumberTextView b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Region;
+public final class fi extends gf0 {
+    final Path H;
 
-    public fi(int i, NumberTextView numberTextView) {
-        this.a = i;
-        this.b = numberTextView;
+    public fi(Context context) {
+        super(context);
+        this.H = new Path();
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        boolean z = false;
-        int codePointCount = this.a - Character.codePointCount(editable, 0, editable.length());
-        NumberTextView numberTextView = this.b;
-        if (codePointCount < 30) {
-            if (numberTextView.getVisibility() == 0) {
-                z = true;
-            }
-            numberTextView.a(codePointCount, z);
-            pl.T3(numberTextView, true);
-            return;
-        }
-        pl.T3(numberTextView, false);
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        this.H.rewind();
+        this.H.addCircle(ul.M(54.0f), ul.M(53.0f), ul.M(14.0f), Path.Direction.CW);
+        canvas.clipPath(this.H, Region.Op.DIFFERENCE);
+        super.onDraw(canvas);
+        canvas.restore();
     }
 }

@@ -1,68 +1,66 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.messenger.a;
-public final class cl extends ClickableSpan {
+import android.graphics.Bitmap;
+import android.view.PixelCopy;
+import java.util.concurrent.CountDownLatch;
+public final class cl implements PixelCopy.OnPixelCopyFinishedListener {
     public final byte a;
     public final Object b;
     public final Object c;
-    public final Object d;
 
-    public cl(qd[] qdVarArr, Context context, String str) {
-        this.a = (byte) 2;
-        this.b = qdVarArr;
-        this.d = context;
-        this.c = str;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        switch (this.a) {
-            case 0:
-                vi0 vi0Var = (vi0) this.b;
-                if (vi0Var != null) {
-                    vi0Var.run();
-                }
-                l11.u(a.b, (String) this.c);
-                return;
-            case 1:
-                ((an5) this.b).a((qx) this.c, (atb) this.d);
-                return;
-            default:
-                qd qdVar = ((qd[]) this.b)[0];
-                if (qdVar != null) {
-                    qdVar.dismiss();
-                }
-                l11.u((Context) this.d, "https://t.me/" + ((String) this.c));
-                return;
-        }
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 0:
-                textPaint.setColor(lvb.v0(lvb.Xc, (hvb) this.d));
-                textPaint.setUnderlineText(false);
-                return;
-            case 1:
-            default:
-                super.updateDrawState(textPaint);
-                return;
-            case 2:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                return;
-        }
-    }
-
-    public cl(Object obj, Object obj2, Object obj3, byte b) {
+    public cl(Object obj, Object obj2, byte b) {
         this.a = b;
         this.b = obj;
         this.c = obj2;
-        this.d = obj3;
+    }
+
+    @Override
+    public final void onPixelCopyFinished(int i) {
+        boolean z;
+        switch (this.a) {
+            case 0:
+                boolean[] zArr = (boolean[]) this.b;
+                CountDownLatch countDownLatch = (CountDownLatch) this.c;
+                if (i == 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                zArr[0] = z;
+                countDownLatch.countDown();
+                return;
+            case 1:
+                us0 us0Var = (us0) this.b;
+                Bitmap bitmap = (Bitmap) this.c;
+                us0Var.getClass();
+                if (i == 0) {
+                    float f = 0.0f;
+                    for (int i2 = 0; i2 < 16; i2++) {
+                        for (int i3 = 0; i3 < 4; i3++) {
+                            f += ul.B(bitmap.getPixel(i2, i3));
+                        }
+                    }
+                    float f2 = f / 64.0f;
+                    bitmap.recycle();
+                    if (Math.abs(f2 - us0Var.r) >= 0.02f) {
+                        us0Var.r = f2;
+                        us0Var.checkSystemBarColors();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                ap6 ap6Var = (ap6) this.b;
+                Bitmap bitmap2 = (Bitmap) this.c;
+                ap6Var.h = false;
+                if (!ap6Var.i && i == 0) {
+                    ap6Var.f = ap6Var.e;
+                    ap6Var.e = bitmap2;
+                    ap6Var.a.run();
+                    return;
+                }
+                return;
+        }
     }
 }

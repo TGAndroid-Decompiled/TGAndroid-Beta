@@ -1,50 +1,30 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class vp5 implements jk7 {
-    public final byte[] a;
-    public final String b;
-    public final String c;
+import android.os.IInterface;
+public interface vp5 extends IInterface {
+    void B(int i, byte[] bArr);
 
-    public vp5(byte[] bArr, String str, String str2) {
-        this.a = bArr;
-        this.b = str;
-        this.c = str2;
-    }
+    void E(int i, int i2, byte[] bArr);
 
-    @Override
-    public final mr4 a() {
-        return null;
-    }
+    void I(byte[] bArr);
 
-    @Override
-    public final void b(tx6 tx6Var) {
-        String str = this.b;
-        if (str != null) {
-            tx6Var.a = str;
-        }
-    }
+    void J(int i, float f);
 
-    @Override
-    public final byte[] c() {
-        return null;
-    }
+    void O(int i);
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && vp5.class == obj.getClass()) {
-            return Arrays.equals(this.a, ((vp5) obj).a);
-        }
-        return false;
-    }
+    void m(int i, int i2, int i3, byte[] bArr);
 
-    public final int hashCode() {
-        return Arrays.hashCode(this.a);
-    }
+    byte[] n(int i, int i2, int i3, int i4, int i5);
 
-    public final String toString() {
-        return io9.k(wub.m("ICY: title=\"", this.b, "\", url=\"", this.c, "\", rawMetadata.length=\""), this.a.length, "\"");
-    }
+    void o(int i);
+
+    void p(byte[] bArr, byte[] bArr2, double d, int i, int i2, float f, float f2, int i3, int i4);
+
+    float[] q(int i, byte[] bArr, float f, int i2, boolean z, byte[] bArr2);
+
+    void w(byte[] bArr);
+
+    float y(int i, byte[] bArr);
+
+    void z(int i, int i2, int i3, int[] iArr);
 }

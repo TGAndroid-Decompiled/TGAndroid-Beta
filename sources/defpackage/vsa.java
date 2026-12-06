@@ -1,25 +1,55 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class vsa {
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout a;
-    public final Drawable b;
-    public final Drawable c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
+import android.view.View;
+public final class vsa implements View.OnClickListener {
+    public final byte a;
+    public final ata b;
 
-    public vsa(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        this.a = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackground();
-        this.c = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackgroundDrawable();
-        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackgroundColor();
-        this.e = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingLeft();
-        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingTop();
-        this.g = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingRight();
-        this.h = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingBottom();
+    public vsa(ata ataVar, byte b) {
+        this.a = b;
+        this.b = ataVar;
+    }
+
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        ata ataVar = this.b;
+        switch (b) {
+            case 0:
+                if (!ataVar.O && ataVar.N) {
+                    ataVar.x(true);
+                    return;
+                }
+                d6 d6Var = ataVar.k0;
+                if (d6Var != null) {
+                    d6Var.b(-1);
+                    return;
+                }
+                return;
+            case 1:
+                if (ataVar.s.length() != 0) {
+                    ataVar.s.setText("");
+                } else if (ataVar.K()) {
+                    while (ataVar.K()) {
+                        ataVar.W();
+                    }
+                } else if (ataVar.P()) {
+                    ataVar.u();
+                }
+                ataVar.s.requestFocus();
+                ul.G3(ataVar.s);
+                return;
+            default:
+                if (ataVar.s.length() != 0) {
+                    ataVar.s.setText("");
+                    return;
+                } else if (ataVar.P()) {
+                    ataVar.u();
+                    return;
+                } else {
+                    ataVar.x(true);
+                    return;
+                }
+        }
     }
 }

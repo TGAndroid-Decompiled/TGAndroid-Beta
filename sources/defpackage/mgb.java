@@ -1,120 +1,385 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.TextView;
-import androidx.recyclerview.widget.RecyclerView;
+import android.view.animation.LinearInterpolator;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class mgb extends ly0 implements nt7 {
-    public final int h1;
-    public ArrayList i1;
-    public final TLRPC.InputPeer j1;
-    public final td9 k1;
-    public final lgb l1;
-    public final TextView m1;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stories;
+public abstract class mgb extends FrameLayout implements View.OnClickListener {
+    public final zm E;
+    private final Path F;
+    public Bitmap G;
+    public boolean H;
+    public kgb a;
+    public kgb b;
+    public uk5 c;
+    public final FrameLayout d;
+    public final Matrix e;
+    public final float[] f;
+    public final kc8 h;
+    public final b83 n;
+    public ArrayList r;
+    public final Rect s;
+    public final RectF w;
+    public final Paint x;
+    public final zm y;
 
-    public mgb(Context context, final int i, boolean z, TLRPC.InputPeer inputPeer, final fkc fkcVar, final hvb hvbVar) {
-        super(1, hvbVar, context, false);
-        int i2;
-        F();
-        kh7.s1(i).O1().T();
-        this.h1 = i;
-        this.i1 = kh7.s1(i).O1().T;
-        this.j1 = inputPeer;
-        this.b = new jgb(this, context, hvbVar);
-        td9 td9Var = new td9(context, hvbVar);
-        this.k1 = td9Var;
-        int i3 = this.s0;
-        td9Var.setPadding(i3, 0, i3, 0);
-        lgb lgbVar = new lgb(this);
-        this.l1 = lgbVar;
-        td9Var.setAdapter(lgbVar);
-        td9Var.setLayoutManager(new g96());
-        this.b.addView(td9Var, j0f.e(-1, -1, 119));
-        td9Var.setOnItemClickListener(new hd9() {
-            @Override
-            public final void c(int i4, View view) {
-                if (i4 <= 1) {
-                    return;
+    public mgb(Context context, kc8 kc8Var, b83 b83Var) {
+        super(context);
+        this.a = null;
+        this.b = null;
+        this.c = null;
+        this.e = new Matrix();
+        this.f = new float[2];
+        this.s = new Rect();
+        this.w = new RectF();
+        Paint paint = new Paint(1);
+        this.x = paint;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        paint.setColor(-1);
+        this.F = new Path();
+        this.H = false;
+        this.h = kc8Var;
+        this.n = b83Var;
+        this.y = new zm(kc8Var, 0L, 120L, new LinearInterpolator());
+        this.E = new zm(kc8Var, 0L, 360L, n63.h);
+        setClipChildren(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.d = frameLayout;
+        addView(frameLayout);
+        setLayerType(2, null);
+    }
+
+    public static ArrayList a(ufb ufbVar) {
+        if (ufbVar != null && ufbVar.T0 != null) {
+            ArrayList arrayList = new ArrayList();
+            for (int i = 0; i < ufbVar.T0.size(); i++) {
+                if (((jmc) ufbVar.T0.get(i)).N instanceof TL_stories.TL_mediaAreaSuggestedReaction) {
+                    arrayList.add(((jmc) ufbVar.T0.get(i)).N);
                 }
-                mgb mgbVar = mgb.this;
-                TLRPC.InputPeer inputPeer2 = (TLRPC.InputPeer) mgbVar.i1.get(i4 - 2);
-                int i5 = (inputPeer2.channel_id > 0L ? 1 : (inputPeer2.channel_id == 0L ? 0 : -1));
-                fkc fkcVar2 = fkcVar;
-                if (i5 == 0 && inputPeer2.chat_id == 0) {
-                    fkcVar2.a(inputPeer2);
-                    mgbVar.dismiss();
-                    return;
-                }
-                Context context2 = mgbVar.getContext();
-                hvb hvbVar2 = hvbVar;
-                qd qdVar = new qd(3, hvbVar2, context2);
-                qdVar.q(200L);
-                kh7.s1(i).O1().j(uh3.m(inputPeer2), new xr7(qdVar, fkcVar2, inputPeer2, (byte) 13), true, hvbVar2);
-                mgbVar.dismiss();
             }
-        });
-        td9Var.setOnScrollListener(new kgb(this));
-        TextView textView = new TextView(getContext());
-        this.m1 = textView;
-        jwb.X(textView, lvb.G6, hvbVar);
-        textView.setTextSize(1, 20.0f);
-        textView.setPadding(pl.M(22.0f) + this.s0, pl.M(2.0f), pl.M(22.0f) + this.s0, pl.M(14.0f));
-        jwb.h(lvb.h5, hvbVar, textView);
-        textView.setTypeface(pl.o());
-        if (z) {
-            i2 = 2131744112;
+            return arrayList;
+        }
+        return null;
+    }
+
+    public abstract void b(boolean z);
+
+    public final void c(TL_stories.StoryItem storyItem, cy3 cy3Var) {
+        ArrayList<TL_stories.MediaArea> arrayList;
+        if (storyItem != null) {
+            arrayList = storyItem.media_areas;
         } else {
-            i2 = 2131744113;
+            arrayList = null;
         }
-        textView.setText(ag6.M0(i2, null));
-        this.b.addView(textView, j0f.c(-2.0f, -1));
+        d(storyItem, arrayList, cy3Var);
+    }
+
+    public final void d(TL_stories.StoryItem storyItem, ArrayList arrayList, cy3 cy3Var) {
+        FrameLayout frameLayout;
+        shb shbVar;
+        ArrayList arrayList2 = this.r;
+        if (arrayList != arrayList2 || (arrayList != null && arrayList2 != null && arrayList.size() != this.r.size())) {
+            uk5 uk5Var = this.c;
+            if (uk5Var != null) {
+                uk5Var.f(true);
+                this.c = null;
+            }
+            int i = 0;
+            while (true) {
+                int childCount = getChildCount();
+                frameLayout = this.d;
+                if (i >= childCount) {
+                    break;
+                }
+                View childAt = getChildAt(i);
+                if (childAt != frameLayout) {
+                    removeView(childAt);
+                    i--;
+                }
+                i++;
+            }
+            this.b = null;
+            this.E.e(true, 0.0f);
+            invalidate();
+            b(false);
+            this.r = arrayList;
+            if (arrayList == null) {
+                return;
+            }
+            this.H = false;
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                TL_stories.MediaArea mediaArea = (TL_stories.MediaArea) arrayList.get(i2);
+                if (mediaArea != null && mediaArea.coordinates != null) {
+                    if (mediaArea instanceof TL_stories.TL_mediaAreaSuggestedReaction) {
+                        shb shbVar2 = new shb(getContext(), this, (TL_stories.TL_mediaAreaSuggestedReaction) mediaArea, cy3Var);
+                        if (storyItem != null) {
+                            shbVar2.c(storyItem.views, false);
+                        }
+                        b7f.a(shbVar2);
+                        shbVar = shbVar2;
+                    } else if (mediaArea instanceof TL_stories.TL_mediaAreaWeather) {
+                        TL_stories.TL_mediaAreaWeather tL_mediaAreaWeather = (TL_stories.TL_mediaAreaWeather) mediaArea;
+                        ?? tLObject = new TLObject();
+                        tLObject.c = tL_mediaAreaWeather.emoji;
+                        tLObject.d = (float) tL_mediaAreaWeather.temperature_c;
+                        ci6 ci6Var = new ci6(getContext(), ul.p);
+                        ci6Var.setMaxWidth(ul.q.x);
+                        ci6Var.setIsVideo(true);
+                        ci6Var.d(uic.t0, tLObject.c);
+                        ci6Var.setText(tLObject.a());
+                        ci6Var.e(3, tL_mediaAreaWeather.color);
+                        shbVar = new lgb(getContext(), ci6Var, mediaArea);
+                    } else {
+                        shbVar = new kgb(getContext(), this.h, mediaArea);
+                    }
+                    shbVar.setOnClickListener(this);
+                    addView(shbVar);
+                    double d = mediaArea.coordinates.w;
+                }
+            }
+            frameLayout.bringToFront();
+        }
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == rt7.f3) {
-            this.i1 = kh7.s1(this.h1).O1().T;
-            this.l1.f();
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        boolean z;
+        boolean z2;
+        Canvas canvas2;
+        RectF rectF;
+        float f;
+        float f2;
+        kgb kgbVar;
+        float measuredHeight;
+        boolean z3;
+        if (view == this.d) {
+            kgb kgbVar2 = this.b;
+            if (kgbVar2 != null && kgbVar2.s && !kgbVar2.x) {
+                z = true;
+            } else {
+                z = false;
+            }
+            float d = this.y.d(z);
+            kgb kgbVar3 = this.b;
+            if (kgbVar3 != null && kgbVar3.x) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            float d2 = this.E.d(z2);
+            int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
+            RectF rectF2 = this.w;
+            if (i > 0) {
+                rectF = rectF2;
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), 255, 31);
+                canvas2.drawColor(svb.r1(d, 402653184));
+                for (int i2 = 0; i2 < getChildCount(); i2++) {
+                    View childAt = getChildAt(i2);
+                    if (childAt instanceof kgb) {
+                        zm zmVar = ((kgb) childAt).a;
+                        kgb kgbVar4 = this.b;
+                        if (childAt == kgbVar4 && kgbVar4.s) {
+                            z3 = true;
+                        } else {
+                            z3 = false;
+                        }
+                        float d3 = zmVar.d(z3);
+                        if (d3 > 0.0f) {
+                            canvas2.save();
+                            rectF.set(childAt.getX(), childAt.getY(), childAt.getX() + childAt.getMeasuredWidth(), childAt.getY() + childAt.getMeasuredHeight());
+                            canvas2.rotate(childAt.getRotation(), rectF.centerX(), rectF.centerY());
+                            int i3 = (int) (d3 * 255.0f);
+                            Paint paint = this.x;
+                            paint.setAlpha(i3);
+                            canvas2.drawRoundRect(rectF, rectF.height() * 0.2f, rectF.height() * 0.2f, paint);
+                            canvas2.restore();
+                        }
+                    }
+                }
+                f = 0.2f;
+                canvas2.restore();
+            } else {
+                canvas2 = canvas;
+                rectF = rectF2;
+                f = 0.2f;
+            }
+            if ((z2 || d2 > 0.0f) && this.a != null) {
+                Bitmap bitmap = this.G;
+                if (bitmap == null) {
+                    bitmap = ((hc8) this).J.getPlayingBitmap();
+                    this.G = bitmap;
+                }
+                if (bitmap != null) {
+                    canvas2.drawColor(svb.r1(d2, 805306368));
+                    canvas2.save();
+                    this.F.rewind();
+                    rectF.set(this.a.getX(), this.a.getY(), this.a.getX() + this.a.getMeasuredWidth(), this.a.getY() + this.a.getMeasuredHeight());
+                    kgb kgbVar5 = this.a;
+                    if (kgbVar5.y) {
+                        f2 = kgbVar5.r.a(0.05f);
+                    } else {
+                        f2 = 1.0f;
+                    }
+                    float T1 = ul.T1(1.0f, f2 * 1.05f, d2);
+                    canvas2.scale(T1, T1, rectF.centerX(), rectF.centerY());
+                    canvas2.rotate(this.a.getRotation(), rectF.centerX(), rectF.centerY());
+                    TL_stories.MediaAreaCoordinates mediaAreaCoordinates = this.a.b.coordinates;
+                    if ((mediaAreaCoordinates.flags & 1) != 0) {
+                        measuredHeight = (float) ((mediaAreaCoordinates.radius / 100.0d) * kgbVar.getMeasuredWidth());
+                    } else {
+                        measuredHeight = kgbVar.getMeasuredHeight() * f;
+                    }
+                    this.F.addRoundRect(rectF, measuredHeight, measuredHeight, Path.Direction.CW);
+                    canvas2.clipPath(this.F);
+                    RectF rectF3 = ul.P;
+                    rectF3.set(0.0f, 0.0f, getWidth(), getHeight());
+                    int width = this.G.getWidth();
+                    int height = this.G.getHeight();
+                    Rect rect = this.s;
+                    rect.set(0, 0, width, height);
+                    canvas2.rotate(-this.a.getRotation(), rectF.centerX(), rectF.centerY());
+                    canvas2.drawBitmap(this.G, rect, rectF3, (Paint) null);
+                    canvas2.restore();
+                    canvas2.save();
+                    canvas2.translate(this.a.getX(), this.a.getY());
+                    canvas2.rotate(this.a.getRotation(), this.a.getPivotX(), this.a.getPivotY());
+                    canvas2.scale(this.a.getScaleX() * T1, this.a.getScaleY() * T1, this.a.getPivotX(), this.a.getPivotY());
+                    this.a.b(canvas2);
+                    canvas2.restore();
+                }
+            } else {
+                Bitmap bitmap2 = this.G;
+                if (bitmap2 != null) {
+                    bitmap2.recycle();
+                    this.G = null;
+                }
+            }
+            invalidate();
+        } else if (view instanceof kgb) {
+            canvas.save();
+            canvas.translate(view.getLeft(), view.getTop());
+            canvas.concat(view.getMatrix());
+            ((kgb) view).a(canvas);
+            canvas.restore();
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    public final void e() {
+        if (!this.H) {
+            this.H = true;
+            for (int i = 0; i < getChildCount(); i++) {
+                View childAt = getChildAt(i);
+                if (childAt instanceof kgb) {
+                    kgb kgbVar = (kgb) childAt;
+                    rcb rcbVar = kgbVar.I;
+                    if (kgbVar.w) {
+                        ul.r(rcbVar);
+                        ul.f3(rcbVar, 400L);
+                    }
+                }
+            }
         }
     }
 
+    public Bitmap getPlayingBitmap() {
+        return null;
+    }
+
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        rt7.f(this.h1).b(this, rt7.f3);
+    public final void onClick(android.view.View r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mgb.onClick(android.view.View):void");
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        rt7.f(this.h1).n(this, rt7.f3);
+        Bitmap bitmap = this.G;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.G = null;
+        }
     }
 
-    public final float y0() {
-        int S;
-        float measuredHeight = this.b.getMeasuredHeight();
-        int i = 0;
-        while (true) {
-            td9 td9Var = this.k1;
-            if (i < td9Var.getChildCount()) {
-                View childAt = td9Var.getChildAt(i);
-                if (childAt != null && (S = RecyclerView.S(childAt)) != -1 && S > 0) {
-                    measuredHeight = Math.min(pl.T1(measuredHeight, childAt.getY(), childAt.getAlpha()), measuredHeight);
-                }
-                i++;
-            } else {
-                return measuredHeight;
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        for (int i5 = 0; i5 < getChildCount(); i5++) {
+            View childAt = getChildAt(i5);
+            if (childAt == this.d) {
+                childAt.layout(0, 0, i3 - i, i4 - i2);
+            } else if (childAt instanceof kgb) {
+                kgb kgbVar = (kgb) childAt;
+                TL_stories.MediaArea mediaArea = kgbVar.b;
+                int measuredWidth = kgbVar.getMeasuredWidth();
+                int measuredHeight = kgbVar.getMeasuredHeight();
+                kgbVar.layout((-measuredWidth) / 2, (-measuredHeight) / 2, measuredWidth / 2, measuredHeight / 2);
+                kgbVar.setTranslationX((float) ((mediaArea.coordinates.x / 100.0d) * getMeasuredWidth()));
+                kgbVar.setTranslationY((float) ((mediaArea.coordinates.y / 100.0d) * getMeasuredHeight()));
+                kgbVar.setRotation((float) mediaArea.coordinates.rotation);
+            } else if (childAt instanceof lgb) {
+                lgb lgbVar = (lgb) childAt;
+                TL_stories.MediaArea mediaArea2 = lgbVar.a;
+                int measuredWidth2 = lgbVar.getMeasuredWidth();
+                int measuredHeight2 = lgbVar.getMeasuredHeight();
+                lgbVar.layout((-measuredWidth2) / 2, (-measuredHeight2) / 2, measuredWidth2 / 2, measuredHeight2 / 2);
+                lgbVar.setTranslationX((float) ((mediaArea2.coordinates.x / 100.0d) * getMeasuredWidth()));
+                lgbVar.setTranslationY((float) ((mediaArea2.coordinates.y / 100.0d) * getMeasuredHeight()));
+                lgbVar.setRotation((float) mediaArea2.coordinates.rotation);
             }
         }
     }
 
     @Override
-    public final boolean z() {
-        if (y0() > ((int) (pl.q.y * 0.5f))) {
-            return true;
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            View childAt = getChildAt(i3);
+            FrameLayout frameLayout = this.d;
+            if (childAt == frameLayout) {
+                frameLayout.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
+            } else if (childAt instanceof kgb) {
+                kgb kgbVar = (kgb) getChildAt(i3);
+                kgbVar.measure(View.MeasureSpec.makeMeasureSpec((int) Math.ceil((kgbVar.b.coordinates.w / 100.0d) * size), 1073741824), View.MeasureSpec.makeMeasureSpec((int) Math.ceil((kgbVar.b.coordinates.h / 100.0d) * size2), 1073741824));
+            } else if (childAt instanceof lgb) {
+                lgb lgbVar = (lgb) getChildAt(i3);
+                lgbVar.measure(View.MeasureSpec.makeMeasureSpec((int) Math.ceil((lgbVar.a.coordinates.w / 100.0d) * size), 1073741824), View.MeasureSpec.makeMeasureSpec((int) Math.ceil((lgbVar.a.coordinates.h / 100.0d) * size2), 1073741824));
+            }
         }
-        return false;
+        setMeasuredDimension(size, size2);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        uk5 uk5Var;
+        if (getChildCount() == 0 || (uk5Var = this.c) == null || !uk5Var.W) {
+            return false;
+        }
+        if (motionEvent.getAction() == 1) {
+            uk5 uk5Var2 = this.c;
+            if (uk5Var2 != null) {
+                uk5Var2.f(true);
+                this.c = null;
+            }
+            this.b = null;
+            invalidate();
+            b(false);
+        }
+        super.onTouchEvent(motionEvent);
+        return true;
     }
 }

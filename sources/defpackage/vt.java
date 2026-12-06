@@ -1,15 +1,18 @@
 package defpackage;
 
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
 import org.telegram.ui.o;
-import org.telegram.ui.web.HttpGetFileTask;
 public final class vt implements Runnable {
     public final byte a;
     public final float b;
-    public final Object c;
+    public final ut7 c;
+    public final Object d;
 
-    public vt(Object obj, float f, byte b) {
+    public vt(ut7 ut7Var, Object obj, float f, byte b) {
         this.a = b;
-        this.c = obj;
+        this.c = ut7Var;
+        this.d = obj;
         this.b = f;
     }
 
@@ -17,50 +20,25 @@ public final class vt implements Runnable {
     public final void run() {
         byte b = this.a;
         float f = this.b;
-        Object obj = this.c;
+        Object obj = this.d;
+        ut7 ut7Var = this.c;
         switch (b) {
             case 0:
-                ((o) obj).i0.N.c(true, f);
-                return;
-            case 1:
-                k21 k21Var = (k21) obj;
-                if (k21Var.a.getTranslationX() == f) {
-                    k21Var.E.b();
-                    return;
-                }
-                return;
-            case 2:
-                HttpGetFileTask.a((HttpGetFileTask) obj, f);
-                return;
-            case 3:
-                tu8 tu8Var = (tu8) obj;
-                int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-                yrc yrcVar = tu8Var.c;
-                int i2 = yrcVar.x;
-                if (i > 0) {
-                    if (i2 < 2) {
-                        yrcVar.c(i2 + 1, true);
-                    }
-                } else if (i2 > 0) {
-                    yrcVar.c(i2 - 1, true);
-                }
-                tu8Var.b = false;
-                return;
-            case 4:
-                wx9 wx9Var = ((lx9) obj).a;
-                if (wx9Var.t0 != f) {
-                    wx9Var.t0 = f;
-                    wx9Var.r();
-                    wx9Var.f.requestLayout();
-                    return;
-                }
+                o oVar = (o) ut7Var;
+                sy5 sy5Var = (sy5) obj;
+                oVar.i0.N.c(true, 0.0f);
+                sy5Var.p = new au(oVar, f, (byte) 0);
+                sy5Var.c0();
                 return;
             default:
-                jy9 jy9Var = (jy9) obj;
-                jy9Var.i = f;
-                t84 t84Var = jy9Var.f;
-                if (t84Var != null) {
-                    t84Var.R(f);
+                MediaController mediaController = (MediaController) ut7Var;
+                k97 k97Var = (k97) obj;
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                if (mediaController.j0 != null && mediaController.v0 != null && !mediaController.h0) {
+                    if (mediaController.K(k97Var)) {
+                        mediaController.k0(mediaController.v0, f);
+                    }
+                    mediaController.j0.g0();
                     return;
                 }
                 return;

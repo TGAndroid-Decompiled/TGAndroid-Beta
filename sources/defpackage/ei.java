@@ -1,29 +1,23 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Vibrator;
-import android.text.Spanned;
-import org.telegram.ui.Components.NumberTextView;
-public final class ei extends pm2 {
-    public final Context b;
-    public final NumberTextView c;
+import android.app.Activity;
+import android.widget.FrameLayout;
+public final class ei extends FrameLayout {
+    public final ni2[] a;
 
-    public ei(int i, Context context, NumberTextView numberTextView) {
-        super(i);
-        this.b = context;
-        this.c = numberTextView;
+    public ei(Activity activity, ni2[] ni2VarArr) {
+        super(activity);
+        this.a = ni2VarArr;
     }
 
     @Override
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        CharSequence filter = super.filter(charSequence, i, i2, spanned, i3, i4);
-        if (filter != null && charSequence != null && filter.length() != charSequence.length()) {
-            Vibrator vibrator = (Vibrator) this.b.getSystemService("vibrator");
-            if (vibrator != null) {
-                vibrator.vibrate(200L);
-            }
-            pl.B3(this.c);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        ni2[] ni2VarArr = this.a;
+        if (ni2VarArr[0] != null) {
+            int measuredWidth = getMeasuredWidth();
+            int measuredHeight = getMeasuredHeight();
+            setMeasuredDimension(measuredWidth, ul.M(7.0f) + ni2VarArr[0].getMeasuredHeight() + measuredHeight);
         }
-        return filter;
     }
 }

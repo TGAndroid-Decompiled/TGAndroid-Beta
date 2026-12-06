@@ -1,5 +1,6 @@
 package defpackage;
 public final class e6a {
+    public static final e6a c = new e6a(0, 0);
     public final long a;
     public final long b;
 
@@ -23,5 +24,12 @@ public final class e6a {
 
     public final int hashCode() {
         return (((int) this.a) * 31) + ((int) this.b);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("[timeUs=");
+        sb.append(this.a);
+        sb.append(", position=");
+        return ez6.p(sb, this.b, "]");
     }
 }

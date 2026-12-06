@@ -1,127 +1,74 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class w8b extends LinearLayout implements evb {
-    public final TextView[] a;
-    public final TextView[] b;
-    public final TextView[] c;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.ui.ActionBar.e;
+public abstract class w8b extends v8b {
+    public final int w;
+    public final l9b x;
 
-    public w8b(Context context, int i) {
-        super(context);
-        int i2 = i << 1;
-        this.a = new TextView[i2];
-        this.b = new TextView[i2];
-        this.c = new TextView[i2];
-        setOrientation(1);
-        setPadding(pl.M(16.0f), 0, pl.M(16.0f), 0);
-        for (int i3 = 0; i3 < i; i3++) {
-            LinearLayout i4 = io9.i(context, 0);
-            for (int i5 = 0; i5 < 2; i5++) {
-                LinearLayout i6 = io9.i(context, 1);
-                LinearLayout i7 = io9.i(context, 0);
-                int i8 = (i3 << 1) + i5;
-                this.a[i8] = new TextView(context);
-                this.b[i8] = new TextView(context);
-                this.c[i8] = new TextView(context);
-                this.a[i8].setTypeface(pl.o());
-                this.a[i8].setTextSize(1, 17.0f);
-                this.c[i8].setTextSize(1, 13.0f);
-                this.c[i8].setGravity(3);
-                this.b[i8].setTextSize(1, 13.0f);
-                this.b[i8].setPadding(pl.M(4.0f), 0, 0, 0);
-                i7.addView(this.a[i8]);
-                i7.addView(this.b[i8]);
-                i6.addView(i7);
-                i6.addView(this.c[i8]);
-                i4.addView(i6, j0f.l(1.0f, -1, -2));
-            }
-            addView(i4, j0f.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, 16.0f));
-        }
-    }
-
-    public final void a(String str, int i, String str2, String str3) {
-        this.a[i].setText(str);
-        this.b[i].setText(str2);
-        this.c[i].setText(str3);
-        updateColors();
-    }
-
-    public void setData(y8b y8bVar) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        TextView[] textViewArr = this.a;
-        textViewArr[0].setText(y8bVar.b);
-        textViewArr[1].setText(y8bVar.f);
-        textViewArr[2].setText(y8bVar.j);
-        textViewArr[3].setText(y8bVar.n);
-        TextView[] textViewArr2 = this.b;
-        textViewArr2[0].setText(y8bVar.c);
-        TextView textView = textViewArr2[0];
-        if (y8bVar.d) {
-            i = lvb.x6;
-        } else {
-            i = lvb.p7;
-        }
-        textView.setTag(Integer.valueOf(i));
-        textViewArr2[1].setText(y8bVar.g);
-        TextView textView2 = textViewArr2[1];
-        if (y8bVar.h) {
-            i2 = lvb.x6;
-        } else {
-            i2 = lvb.p7;
-        }
-        textView2.setTag(Integer.valueOf(i2));
-        textViewArr2[2].setText(y8bVar.k);
-        TextView textView3 = textViewArr2[2];
-        if (y8bVar.l) {
-            i3 = lvb.x6;
-        } else {
-            i3 = lvb.p7;
-        }
-        textView3.setTag(Integer.valueOf(i3));
-        textViewArr2[3].setText(y8bVar.o);
-        TextView textView4 = textViewArr2[3];
-        if (y8bVar.p) {
-            i4 = lvb.x6;
-        } else {
-            i4 = lvb.p7;
-        }
-        textView4.setTag(Integer.valueOf(i4));
-        TextView[] textViewArr3 = this.c;
-        textViewArr3[0].setText(y8bVar.a);
-        textViewArr3[1].setText(y8bVar.e);
-        textViewArr3[2].setText(y8bVar.i);
-        textViewArr3[3].setText(y8bVar.m);
-        updateColors();
+    public w8b(l9b l9bVar, Context context, int i, int i2, rg0 rg0Var) {
+        super(context, i2, rg0Var, null);
+        this.x = l9bVar;
+        this.w = i;
     }
 
     @Override
-    public final void updateColors() {
-        TextView[] textViewArr;
-        TextView[] textViewArr2;
-        TextView[] textViewArr3 = this.a;
-        if (textViewArr3 != null && (textViewArr = this.b) != null && (textViewArr2 = this.c) != null) {
-            for (int i = 0; i < textViewArr3.length; i++) {
-                TextView textView = textViewArr3[i];
-                int i2 = lvb.G6;
-                textView.setTextColor(lvb.w0(null, i2, false));
-                textViewArr2[i].setTextColor(lvb.w0(null, lvb.z6, false));
-                Integer num = (Integer) textViewArr[i].getTag();
-                if (num != null) {
-                    textViewArr[i].setTextColor(lvb.w0(null, num.intValue(), false));
+    public final void b(x8b x8bVar) {
+        int i;
+        l9b l9bVar = this.x;
+        i = ((e) l9bVar).classGuid;
+        x8bVar.a(this.w, i, l9bVar.a.stats_dc, new dq1(l9bVar, this.r, (byte) 1));
+    }
+
+    @Override
+    public final void c() {
+        int i;
+        if (this.r.c <= 0) {
+            performClick();
+            sg0 sg0Var = this.b;
+            if (sg0Var.u0.H) {
+                long selectedDate = sg0Var.getSelectedDate();
+                x8b x8bVar = this.r;
+                if (this.s == 4) {
+                    x8bVar.e = new wxa(x8bVar.d, selectedDate);
+                    g(false);
+                } else if (x8bVar.g == null) {
                 } else {
-                    textViewArr[i].setTextColor(lvb.w0(null, i2, false));
+                    l9b l9bVar = this.x;
+                    l9bVar.c0();
+                    String str = this.r.g + "_" + selectedDate;
+                    vl1 vl1Var = (vl1) l9bVar.V.i(str);
+                    if (vl1Var != null) {
+                        this.r.e = vl1Var;
+                        g(false);
+                        return;
+                    }
+                    TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph = new TL_stats.TL_loadAsyncGraph();
+                    tL_loadAsyncGraph.token = this.r.g;
+                    if (selectedDate != 0) {
+                        tL_loadAsyncGraph.x = selectedDate;
+                        tL_loadAsyncGraph.flags |= 1;
+                    }
+                    ?? obj = new Object();
+                    l9bVar.Z = obj;
+                    l9bVar.T.getClass();
+                    obj.a = RecyclerView.S(this);
+                    sg0Var.u0.d(true, false);
+                    int i2 = this.w;
+                    int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(tL_loadAsyncGraph, new ju8(this, str, obj, (byte) 22), null, null, 0, l9bVar.a.stats_dc, 1, true);
+                    ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
+                    i = ((e) l9bVar).classGuid;
+                    connectionsManager.bindRequestToGuid(sendRequest, i);
                 }
             }
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void f() {
+        this.x.c0();
     }
 }

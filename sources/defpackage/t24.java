@@ -1,22 +1,36 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class t24 extends v95 {
-    public final s44 Q;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class t24 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final w44 c;
 
-    public t24(s44 s44Var) {
-        super(8);
-        this.Q = s44Var;
+    public t24(w44 w44Var, boolean z, byte b) {
+        this.a = b;
+        this.c = w44Var;
+        this.b = z;
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, re9 re9Var, int i) {
-        try {
-            gy3 gy3Var = new gy3((byte) 2, recyclerView.getContext(), this);
-            gy3Var.a = i;
-            v0(gy3Var);
-        } catch (Exception e) {
-            ef4.g(e, true);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        w44 w44Var = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    w44Var.y.setVisibility(4);
+                    return;
+                }
+                return;
+            default:
+                if (!z) {
+                    w44Var.E.setVisibility(4);
+                    return;
+                }
+                return;
         }
     }
 }

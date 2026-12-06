@@ -1,27 +1,25 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_account;
-public final class qi3 implements fkc {
-    public final byte a;
-    public final rl3 b;
+import j$.util.Objects;
+public final class qi3 extends ma {
+    public final long c;
 
-    public qi3(rl3 rl3Var, byte b) {
-        this.a = b;
-        this.b = rl3Var;
+    public qi3(long j) {
+        super(0, false);
+        this.c = j;
     }
 
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        rl3 rl3Var = this.b;
-        switch (b) {
-            case 0:
-                rl3Var.Q1 = (Long) obj;
-                rl3Var.q5();
-                return;
-            default:
-                rl3Var.q4((TL_account.TL_birthday) obj);
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if ((obj instanceof qi3) && this.c == ((qi3) obj).c) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.c));
     }
 }

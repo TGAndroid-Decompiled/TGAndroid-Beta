@@ -1,12 +1,10 @@
 package defpackage;
-public interface d9d {
-    void b(boolean z);
+public final class d9d {
+    public final r8d a;
+    public final int b;
 
-    void d();
-
-    void h();
-
-    void k();
-
-    void setCursor(String str);
+    public d9d(r8d r8dVar, int i) {
+        this.a = r8dVar;
+        this.b = i;
+    }
 }

@@ -1,19 +1,21 @@
 package defpackage;
-public final class ig2 implements yjc {
-    public final byte a;
-    public final boolean b;
-    public final Object c;
-    public final Object d;
 
-    public ig2(Object obj, Object obj2, boolean z, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = z;
+import android.graphics.drawable.Drawable;
+public final class ig2 {
+    public final m14 a;
+    public Drawable b;
+    public int c;
+    public boolean d;
+
+    public ig2(m14 m14Var) {
+        this.a = m14Var;
     }
 
-    @Override
-    public final void a(java.lang.Object r12, java.lang.Object r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ig2.a(java.lang.Object, java.lang.Object):void");
+    public final String a() {
+        m14 m14Var = this.a;
+        if (m14Var != null && !m14Var.a) {
+            return m14Var.e;
+        }
+        return null;
     }
 }

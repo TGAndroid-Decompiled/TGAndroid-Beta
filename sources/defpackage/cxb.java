@@ -1,115 +1,90 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.ui.Components.p;
-public final class cxb implements View.OnClickListener {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class cxb implements RequestDelegate {
     public final byte a;
-    public int b = 0;
-    public final cyb c;
+    public final jyb b;
 
-    public cxb(cyb cybVar, byte b) {
+    public cxb(jyb jybVar, byte b) {
         this.a = b;
-        this.c = cybVar;
+        this.b = jybVar;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        cyb cybVar = this.c;
+        final jyb jybVar = this.b;
         switch (b) {
             case 0:
-                cybVar.H0.setRotation(this.b);
-                this.b -= 45;
-                cybVar.H0.animate().rotationBy(-45.0f).setDuration(300L).setInterpolator(j63.g).start();
-                sxb[] sxbVarArr = cybVar.y0;
-                sxb sxbVar = sxbVarArr[0];
-                if (sxbVar != null) {
-                    Drawable background = sxbVar.getBackground();
-                    if (background instanceof yl7) {
-                        ((yl7) background).x(false);
-                    } else {
-                        jvb jvbVar = cybVar.w;
-                        if (cybVar.b == 2) {
-                            cybVar.j1 += 45;
-                            while (true) {
-                                int i = cybVar.j1;
-                                if (i >= 360) {
-                                    cybVar.j1 = i - 360;
-                                } else {
-                                    cybVar.f1(cybVar.b1, 0, true);
+                jybVar.getClass();
+                ul.e3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        jyb jybVar2 = jybVar;
+                        switch (b2) {
+                            case 0:
+                                jybVar2.a1(tLObject2);
+                                return;
+                            default:
+                                jybVar2.getClass();
+                                if (tLObject2 instanceof TLRPC.TL_wallPaper) {
+                                    TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) tLObject2;
+                                    if (tL_wallPaper.pattern) {
+                                        jybVar2.Y0 = tL_wallPaper;
+                                        jybVar2.g1(false);
+                                        jybVar2.o1();
+                                        jybVar2.W0.add(0, jybVar2.Y0);
+                                        hyb hybVar = jybVar2.S0;
+                                        if (hybVar != null) {
+                                            hybVar.f();
+                                            return;
+                                        }
+                                        return;
+                                    }
+                                    return;
                                 }
-                            }
-                        } else if (jvbVar != null) {
-                            jvbVar.n += 45;
-                            while (true) {
-                                int i2 = jvbVar.n;
-                                if (i2 >= 360) {
-                                    jvbVar.n = i2 - 360;
-                                } else {
-                                    lvb.r1(false, false);
-                                }
-                            }
+                                return;
                         }
                     }
-                }
-                sxb sxbVar2 = sxbVarArr[1];
-                if (sxbVar2 != null) {
-                    Drawable background2 = sxbVar2.getBackground();
-                    if (background2 instanceof yl7) {
-                        ((yl7) background2).x(false);
-                        return;
-                    }
-                    return;
-                }
+                });
                 return;
             default:
-                zub zubVar = cybVar.T;
-                cybVar.I0.setRotation(this.b);
-                this.b -= 45;
-                cybVar.I0.animate().rotationBy(-45.0f).setDuration(300L).setInterpolator(j63.g).start();
-                jvb jvbVar2 = cybVar.w;
-                if (jvbVar2.i) {
-                    if (zubVar.j() != null) {
-                        zubVar.j().x(false);
-                        return;
+                ul.e3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        jyb jybVar2 = jybVar;
+                        switch (b2) {
+                            case 0:
+                                jybVar2.a1(tLObject2);
+                                return;
+                            default:
+                                jybVar2.getClass();
+                                if (tLObject2 instanceof TLRPC.TL_wallPaper) {
+                                    TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) tLObject2;
+                                    if (tL_wallPaper.pattern) {
+                                        jybVar2.Y0 = tL_wallPaper;
+                                        jybVar2.g1(false);
+                                        jybVar2.o1();
+                                        jybVar2.W0.add(0, jybVar2.Y0);
+                                        hyb hybVar = jybVar2.S0;
+                                        if (hybVar != null) {
+                                            hybVar.f();
+                                            return;
+                                        }
+                                        return;
+                                    }
+                                    return;
+                                }
+                                return;
+                        }
                     }
-                    return;
-                }
-                int i3 = jvbVar2.h;
-                int i4 = jvbVar2.e;
-                if (i3 != 0) {
-                    if (i4 == 0) {
-                        i4 = jvbVar2.c;
-                    }
-                    jvbVar2.e = jvbVar2.f;
-                    jvbVar2.f = jvbVar2.g;
-                    jvbVar2.g = i3;
-                    jvbVar2.h = i4;
-                    i3 = i4;
-                } else {
-                    if (i4 == 0) {
-                        i4 = jvbVar2.c;
-                    }
-                    jvbVar2.e = jvbVar2.f;
-                    jvbVar2.f = jvbVar2.g;
-                    jvbVar2.g = i4;
-                }
-                cybVar.X.e(i3, 3);
-                cybVar.X.e(jvbVar2.g, 2);
-                cybVar.X.e(jvbVar2.f, 1);
-                p pVar = cybVar.X;
-                int i5 = jvbVar2.e;
-                if (i5 == 0) {
-                    i5 = jvbVar2.c;
-                }
-                pVar.e(i5, 0);
-                cybVar.M0[1].b(0, jvbVar2.e);
-                cybVar.M0[1].b(1, jvbVar2.f);
-                cybVar.M0[1].b(2, jvbVar2.g);
-                cybVar.M0[1].b(3, jvbVar2.h);
-                lvb.r1(true, true);
-                cybVar.w0.l1();
+                });
                 return;
         }
     }

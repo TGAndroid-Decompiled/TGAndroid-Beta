@@ -1,10 +1,21 @@
 package defpackage;
 
-import java.util.List;
-public interface osf extends List {
-    Object b(int i);
+import java.io.Serializable;
+public enum osf {
+    VOID(Void.class, null),
+    INT(Integer.class, 0),
+    LONG(Long.class, 0L),
+    FLOAT(Float.class, Float.valueOf(0.0f)),
+    DOUBLE(Double.class, Double.valueOf(0.0d)),
+    BOOLEAN(Boolean.class, Boolean.FALSE),
+    STRING(String.class, ""),
+    BYTE_STRING(zqf.class, zqf.c),
+    ENUM(Integer.class, null),
+    MESSAGE(Object.class, null);
+    
+    public final Class a;
 
-    osf zzd();
-
-    List zzh();
+    osf(Class cls, Serializable serializable) {
+        this.a = cls;
+    }
 }

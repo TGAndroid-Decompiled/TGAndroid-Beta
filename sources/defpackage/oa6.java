@@ -1,154 +1,73 @@
 package defpackage;
 
-import android.graphics.CornerPathEffect;
-import android.graphics.Path;
-import android.os.Build;
-import android.text.Layout;
-public class oa6 extends gz2 {
-    public static CornerPathEffect w;
-    public static int x;
-    public Layout h;
-    public int i;
-    public float k;
-    public float l;
-    public final boolean m;
-    public int o;
-    public int p;
-    public float q;
-    public float r;
-    public float t;
-    public float v;
-    public float j = -1.0f;
-    public boolean n = true;
-    public float s = Float.MAX_VALUE;
-    public float u = Float.MAX_VALUE;
-
-    public oa6(boolean z) {
-        this.m = z;
-        this.c = false;
-    }
-
-    public static CornerPathEffect c() {
-        if (w == null || x != pl.M(5.0f)) {
-            int M = pl.M(5.0f);
-            x = M;
-            w = new CornerPathEffect(M);
-        }
-        return w;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_update;
+import org.telegram.ui.LaunchActivity;
+public final class oa6 extends ah5 {
+    public oa6(sa6 sa6Var, Bundle bundle) {
+        super(bundle);
     }
 
     @Override
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        Layout layout = this.h;
-        if (layout == null) {
-            f(f, f2, f3, f4, direction);
-            return;
-        }
-        try {
-            float f5 = this.l;
-            float f6 = f2 + f5;
-            float f7 = f4 + f5;
-            float f8 = this.j;
-            if (f8 == -1.0f) {
-                this.j = f6;
-            } else if (f8 != f6) {
-                this.j = f6;
-                this.i++;
+    public final void r0(HashSet hashSet) {
+        if (hashSet.size() == 1) {
+            TLRPC.User X1 = getMessagesController().X1((Long) hashSet.iterator().next());
+            TLRPC.UserFull Y1 = getMessagesController().Y1(X1.id);
+            if (Y1 == null) {
+                TLRPC.TL_users_getFullUser tL_users_getFullUser = new TLRPC.TL_users_getFullUser();
+                tL_users_getFullUser.id = getMessagesController().o1(X1.id);
+                getConnectionsManager().sendRequest(tL_users_getFullUser, new vy3(this, X1, (byte) 17));
+                return;
             }
-            float lineRight = layout.getLineRight(this.i);
-            float lineLeft = this.h.getLineLeft(this.i);
-            if (f < lineRight) {
-                int i = (f > lineLeft ? 1 : (f == lineLeft ? 0 : -1));
-                if (i > 0 || f3 > lineLeft) {
-                    if (f3 > lineRight) {
-                        f3 = lineRight;
-                    }
-                    if (i < 0) {
-                        f = lineLeft;
-                    }
-                    float f9 = this.k;
-                    float f10 = f + f9;
-                    float f11 = f3 + f9;
-                    float f12 = 0.0f;
-                    if (Build.VERSION.SDK_INT >= 28) {
-                        if (f7 - f6 > this.p) {
-                            float f13 = this.l;
-                            if (f7 != this.h.getHeight()) {
-                                f12 = this.h.getLineBottom(this.i) - this.h.getSpacingAdd();
-                            }
-                            f7 = f13 + f12;
-                        }
-                    } else {
-                        if (f7 != this.h.getHeight()) {
-                            f12 = this.h.getSpacingAdd();
-                        }
-                        f7 -= f12;
-                    }
-                    int i2 = this.o;
-                    if (i2 < 0) {
-                        f7 += i2;
-                    } else if (i2 > 0) {
-                        f6 += i2;
-                    }
-                    if (this.m) {
-                        f(f10 - (pl.M(5.0f) / 2.0f), f6, f11 + (pl.M(5.0f) / 2.0f), f7, direction);
-                    } else {
-                        f(f10, f6, f11, f7, direction);
-                    }
-                }
+            xsc.m(X1, false, Y1.video_calls_available, getParentActivity(), Y1, getAccountInstance());
+        } else {
+            TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
+            createconferencecall.random_id = Utilities.b.nextInt();
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(createconferencecall, new vy3(this, hashSet, (byte) 18));
+        }
+        finishFragment();
+    }
+
+    public final void z0(TLObject tLObject, HashSet hashSet, TLRPC.TL_error tL_error) {
+        int i = 0;
+        if (tLObject instanceof TLRPC.Updates) {
+            TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+            qh7.s1(this.currentAccount).k4(updates.users, false);
+            qh7.s1(this.currentAccount).d4(updates.chats, false);
+            ArrayList z0 = qh7.z0(updates, TL_update.TL_updateGroupCall.class);
+            int size = z0.size();
+            TLRPC.GroupCall groupCall = null;
+            while (i < size) {
+                Object obj = z0.get(i);
+                i++;
+                groupCall = ((TL_update.TL_updateGroupCall) obj).call;
             }
-        } catch (Exception unused) {
+            if (LaunchActivity.H1 != null && groupCall != null) {
+                TLRPC.TL_inputGroupCall tL_inputGroupCall = new TLRPC.TL_inputGroupCall();
+                tL_inputGroupCall.id = groupCall.id;
+                tL_inputGroupCall.access_hash = groupCall.access_hash;
+                xsc.g(LaunchActivity.H1, this.currentAccount, tL_inputGroupCall, false, groupCall, hashSet);
+            }
+        } else if (tLObject instanceof TL_phone.groupCall) {
+            TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
+            qh7.s1(this.currentAccount).k4(groupcall.users, false);
+            qh7.s1(this.currentAccount).d4(groupcall.chats, false);
+            if (LaunchActivity.H1 != null) {
+                TLRPC.TL_inputGroupCall tL_inputGroupCall2 = new TLRPC.TL_inputGroupCall();
+                TLRPC.GroupCall groupCall2 = groupcall.call;
+                tL_inputGroupCall2.id = groupCall2.id;
+                tL_inputGroupCall2.access_hash = groupCall2.access_hash;
+                xsc.g(LaunchActivity.H1, this.currentAccount, tL_inputGroupCall2, false, groupCall2, hashSet);
+            }
+        } else if (tL_error != null) {
+            sa6.d().g0(tL_error, false);
         }
-    }
-
-    public final void d(Layout layout, int i, float f) {
-        e(layout, i, 0.0f, f);
-    }
-
-    public final void e(Layout layout, int i, float f, float f2) {
-        int lineCount;
-        if (layout == null) {
-            this.h = null;
-            this.i = 0;
-            this.j = -1.0f;
-            this.k = f;
-            this.l = f2;
-            return;
-        }
-        this.h = layout;
-        this.i = layout.getLineForOffset(i);
-        this.j = -1.0f;
-        this.k = f;
-        this.l = f2;
-        if (Build.VERSION.SDK_INT >= 28 && (lineCount = layout.getLineCount()) > 0) {
-            int i2 = lineCount - 1;
-            this.p = layout.getLineBottom(i2) - layout.getLineTop(i2);
-        }
-    }
-
-    public final void f(float f, float f2, float f3, float f4, Path.Direction direction) {
-        float f5 = this.r;
-        float f6 = f - f5;
-        float f7 = this.q;
-        float f8 = f2 - f7;
-        float f9 = f3 + f5;
-        float f10 = f4 + f7;
-        this.s = Math.min(this.s, Math.min(f6, f9));
-        this.u = Math.min(this.u, Math.min(f8, f10));
-        this.t = Math.max(this.t, Math.max(f6, f9));
-        this.v = Math.max(this.v, Math.max(f8, f10));
-        super.addRect(f6, f8, f9, f10, direction);
-    }
-
-    @Override
-    public final void reset() {
-        if (!this.n) {
-            return;
-        }
-        super.reset();
-    }
-
-    public oa6() {
-        this.c = false;
     }
 }

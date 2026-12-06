@@ -1,22 +1,17 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
-public final class iv7 implements Runnable {
-    public final byte a;
-    public final qv7 b;
-    public final LongSparseIntArray c;
-    public final ArrayList d;
+import android.content.Context;
+import org.telegram.ui.Components.Switch;
+public final class iv7 extends Switch {
+    public final jv7 b0;
 
-    public iv7(qv7 qv7Var, LongSparseIntArray longSparseIntArray, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = qv7Var;
-        this.c = longSparseIntArray;
-        this.d = arrayList;
+    public iv7(jv7 jv7Var, Context context, nvb nvbVar) {
+        super(context, nvbVar);
+        this.b0 = jv7Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iv7.run():void");
+    public final int a(int i) {
+        return this.b0.a(i);
     }
 }

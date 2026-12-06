@@ -1,122 +1,92 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import android.widget.TextView;
+import android.content.Context;
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class l81 extends h81 {
-    public final ArrayList f;
-    public final v81 h;
+import org.telegram.ui.ActionBar.e;
+public final class l81 extends kqc {
+    public o8 a;
+    public final Context b;
+    public final t25 c;
+    public final e d;
+    public final gsa e;
+    public final a91 f;
 
-    public l81(v81 v81Var) {
-        super(0);
-        this.h = v81Var;
-        this.f = new ArrayList();
+    public l81(a91 a91Var, Context context, t25 t25Var, e eVar, gsa gsaVar) {
+        this.f = a91Var;
+        this.b = context;
+        this.c = t25Var;
+        this.d = eVar;
+        this.e = gsaVar;
     }
 
     @Override
-    public final boolean D(ue9 ue9Var) {
-        return true;
-    }
-
-    @Override
-    public final void F() {
-        ArrayList arrayList = this.f;
-        arrayList.clear();
-        ArrayList arrayList2 = this.e;
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        v81 v81Var = this.h;
-        if (v81Var.h != null) {
-            for (int i = 0; i < v81Var.h.b.size(); i++) {
-                ?? kaVar = new ka(1, true);
-                kaVar.c = (s71) v81Var.h.b.get(i);
-                arrayList2.add(kaVar);
-            }
+    public final void b(View view, int i, int i2) {
+        a91 a91Var = this.f;
+        ce9 a = a91Var.a(view);
+        ArrayList arrayList = a91Var.f;
+        a.setAdapter(((y81) arrayList.get(i)).c);
+        if (((y81) arrayList.get(i)).b != 1 && ((y81) arrayList.get(i)).b != 4) {
+            view.getContext();
+            a.setLayoutManager(new l96());
+        } else {
+            view.getContext();
+            a.setLayoutManager(new ba5(3));
         }
-        E(arrayList, arrayList2);
-    }
-
-    @Override
-    public final void t(ue9 ue9Var, int i) {
-        boolean z;
-        String G;
-        float f;
-        boolean z2;
-        if (ue9Var.f == 1) {
-            x71 x71Var = (x71) ue9Var.a;
-            ArrayList arrayList = this.e;
-            s71 s71Var = ((o81) arrayList.get(i)).c;
-            v81 v81Var = this.h;
-            TLObject b2 = v81Var.e.getMessagesController().b2(s71Var.a);
-            s71 s71Var2 = x71Var.a;
-            if (s71Var2 != null && s71Var2.a == s71Var.a) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (s71Var.a == Long.MAX_VALUE) {
-                G = ag6.M0(2131752620, null);
-                x71Var.getImageView().getAvatarDrawable().f(14);
-                x71Var.getImageView().g(null, x71Var.getImageView().getAvatarDrawable());
-            } else {
-                bf0 imageView = x71Var.getImageView();
-                if (imageView != null) {
-                    G = uh3.G(imageView.getImageReceiver(), imageView.getAvatarDrawable(), b2);
-                } else {
-                    G = uh3.G(null, null, b2);
-                }
-            }
-            x71Var.a = s71Var;
-            bf0 imageView2 = x71Var.getImageView();
-            if ((b2 instanceof TLRPC.Chat) && ((TLRPC.Chat) b2).forum) {
-                f = 12.0f;
-            } else {
-                f = 19.0f;
-            }
-            imageView2.setRoundRadius(pl.M(f));
-            String j0 = pl.j0(s71Var.c, false, false);
-            if (i < arrayList.size() - 1) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            TextView textView = x71Var.c;
-            textView.setText(ux3.m(G, textView.getPaint().getFontMetricsInt(), false, null, 0));
-            vn vnVar = x71Var.d;
-            vnVar.c(j0, false, true);
-            vnVar.setVisibility(0);
-            x71Var.f = z2;
-            x71Var.setWillNotDraw(!z2);
-            x71Var.requestLayout();
-            boolean contains = v81Var.h.l.contains(Long.valueOf(s71Var.a));
-            if (x71Var.n == null) {
-                if (!contains) {
-                    return;
-                }
-                di2 di2Var = new di2(21, x71Var.b, x71Var.getContext());
-                x71Var.n = di2Var;
-                di2Var.b(-1, lvb.d6, lvb.k7);
-                x71Var.n.setDrawUnchecked(false);
-                int i2 = 3;
-                x71Var.n.setDrawBackgroundAsArc(3);
-                di2 di2Var2 = x71Var.n;
-                if (ag6.a0) {
-                    i2 = 5;
-                }
-                x71Var.addView(di2Var2, j0f.d(24, 24.0f, i2 | 48, 38.0f, 25.0f, 38.0f, 0.0f));
-            }
-            x71Var.n.a(contains, z);
+        a.setTag(Integer.valueOf(((y81) arrayList.get(i)).b));
+        view.setTag(Integer.valueOf(((y81) arrayList.get(i)).b));
+        if (this.e != null) {
+            ((fe9) a91Var.n).L(view);
         }
     }
 
     @Override
-    public final ue9 x(ViewGroup viewGroup, int i) {
-        x71 x71Var = null;
+    public final View d(int i) {
+        Context context = this.b;
+        ce9 ce9Var = new ce9(context, null);
+        t25 t25Var = this.c;
+        if (t25Var != null) {
+            t25Var.b(ce9Var);
+        }
+        ee3 ee3Var = (ee3) ce9Var.getItemAnimator();
+        ee3Var.C = false;
+        ee3Var.m = false;
+        ce9Var.setClipToPadding(false);
+        if (i != 1 && i != 4 && t25Var != null) {
+            ce9Var.setSections(false);
+        }
+        ce9Var.setCaptureSectionsDecoratorAllowed(true);
+        a91 a91Var = this.f;
         if (i == 1) {
-            x71Var = new x71(this.h.getContext(), null);
+            ce9Var.setPadding(ul.M(2.0f), 0, 0, a91Var.w);
+        } else {
+            ce9Var.setPadding(0, 0, 0, a91Var.w);
         }
-        return new ue9(x71Var);
+        ce9Var.setOnItemClickListener(new k81(this, ce9Var));
+        ce9Var.setOnItemLongClickListener(new we(this, ce9Var, this.d, (byte) 9));
+        if (this.e == null) {
+            return ce9Var;
+        }
+        return new z81(ce9Var, context);
+    }
+
+    @Override
+    public final int e() {
+        return this.f.f.size();
+    }
+
+    @Override
+    public final int f(int i) {
+        return ((y81) this.f.f.get(i)).b;
+    }
+
+    @Override
+    public final CharSequence g(int i) {
+        return ((y81) this.f.f.get(i)).a;
+    }
+
+    @Override
+    public final int h(int i) {
+        return ((y81) this.f.f.get(i)).b;
     }
 }

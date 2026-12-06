@@ -1,93 +1,39 @@
 package defpackage;
 
-import android.os.SystemClock;
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Random;
-import java.util.TimeZone;
-public final class ef0 {
-    public int a;
-    public boolean b;
-    public final Serializable c;
-    public final Serializable d;
-    public final Object e;
-    public Object f;
+import java.util.regex.Pattern;
+public final class ef0 extends fu5 {
+    public static final Pattern e = Pattern.compile("`+");
+    public static final Pattern f = Pattern.compile("^`+");
 
-    public ef0(qk2 qk2Var, byte[] bArr) {
-        this.f = qk2Var;
-        this.a = qk2Var.e;
-        this.c = qk2Var.d;
-        this.d = qk2Var.f;
-        ?? obj = new Object();
-        obj.a = 0L;
-        obj.b = 0L;
-        obj.c = 0;
-        if (vpe.a == null) {
-            synchronized (hie.a) {
-                if (vpe.a == null) {
-                    vpe.a = new vpe[0];
-                }
-            }
-        }
-        obj.d = vpe.a;
-        byte[] bArr2 = nud.b;
-        obj.e = bArr2;
-        obj.f = bArr2;
-        obj.h = "";
-        obj.n = "";
-        obj.r = "";
-        obj.s = 180000L;
-        obj.w = bArr2;
-        obj.x = "";
-        obj.y = nud.a;
-        obj.E = false;
-        this.e = obj;
-        this.b = false;
-        obj.E = fid.a(qk2Var.a);
-        qk2Var.h.getClass();
-        obj.a = System.currentTimeMillis();
-        qk2Var.h.getClass();
-        obj.b = SystemClock.elapsedRealtime();
-        obj.s = TimeZone.getDefault().getOffset(obj.a) / 1000;
-        obj.f = bArr;
-    }
-
-    public final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ef0.a():void");
-    }
-
-    public final Object b() {
-        ArrayList arrayList = (ArrayList) this.d;
-        if (((ArrayList) this.c).isEmpty()) {
+    @Override
+    public final pn6 b() {
+        String a;
+        String a2 = a(f);
+        if (a2 == null) {
             return null;
         }
-        Object obj = this.f;
-        if (this.a >= arrayList.size()) {
-            if (this.b) {
-                Collections.shuffle(arrayList, (Random) this.e);
-                this.a = 0;
-            } else {
-                this.a = 0;
+        int i = this.d;
+        do {
+            a = a(e);
+            if (a == null) {
+                this.d = i;
+                return e(a2);
+            }
+        } while (!a.equals(a2));
+        sl2 sl2Var = new sl2((byte) 0);
+        String replace = this.c.substring(i, this.d - a2.length()).replace('\n', ' ');
+        if (replace.length() >= 3 && replace.charAt(0) == ' ' && replace.charAt(replace.length() - 1) == ' ') {
+            int length = replace.length();
+            if (z3f.b(' ', replace, 0, length) != length) {
+                replace = gu2.m(1, 1, replace);
             }
         }
-        int i = this.a;
-        this.a = i + 1;
-        this.f = arrayList.get(i);
-        return obj;
+        sl2Var.h = replace;
+        return sl2Var;
     }
 
-    public ef0(ArrayList arrayList) {
-        this.b = true;
-        ArrayList arrayList2 = new ArrayList(arrayList == null ? new ArrayList() : arrayList);
-        this.c = arrayList2;
-        ArrayList arrayList3 = new ArrayList(arrayList2);
-        this.d = arrayList3;
-        this.a = 0;
-        Random random = new Random();
-        this.e = random;
-        Collections.shuffle(arrayList3, random);
-        this.a = 0;
-        b();
+    @Override
+    public final char c() {
+        return '`';
     }
 }

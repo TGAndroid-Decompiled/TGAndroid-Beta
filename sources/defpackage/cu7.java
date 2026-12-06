@@ -1,10 +1,12 @@
 package defpackage;
 
+import android.app.Notification;
 import android.app.PendingIntent;
-import androidx.core.graphics.drawable.IconCompat;
-public final class cu7 {
-    public PendingIntent a;
-    public IconCompat b;
-    public int c;
-    public int d;
+public abstract class cu7 {
+    public static Notification.MediaStyle a(Notification.MediaStyle mediaStyle, CharSequence charSequence, int i, PendingIntent pendingIntent, Boolean bool) {
+        if (bool.booleanValue()) {
+            mediaStyle.setRemotePlaybackInfo(charSequence, i, pendingIntent);
+        }
+        return mediaStyle;
+    }
 }

@@ -1,52 +1,45 @@
 package defpackage;
 
-import java.util.List;
-public final class i37 implements u37, v37 {
-    public final byte a;
-    public final a47 b;
+import android.text.TextUtils;
+import j$.util.Objects;
+public class i37 {
+    public final String a;
+    public final int b;
     public final int c;
 
-    public i37(a47 a47Var, int i, byte b) {
-        this.a = b;
-        this.b = a47Var;
-        this.c = i;
+    public i37(String str, int i, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override
-    public final void c(bn8 bn8Var, f17 f17Var, List list) {
-        byte b = this.a;
-        int i = this.c;
-        a47 a47Var = this.b;
-        switch (b) {
-            case 1:
-                bn8Var.Z(a47Var.f(f17Var, bn8Var, i), list);
-                return;
-            case 2:
-                if (list.size() == 1) {
-                    bn8Var.A0(a47Var.f(f17Var, bn8Var, i), (nx6) list.get(0));
-                    return;
-                } else {
-                    bn8Var.r0(list, a47Var.f(f17Var, bn8Var, i), a47Var.f(f17Var, bn8Var, i + 1));
-                    return;
-                }
-            default:
-                bn8Var.Z(a47Var.f(f17Var, bn8Var, i), list);
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof i37)) {
+            return false;
+        }
+        i37 i37Var = (i37) obj;
+        int i = i37Var.c;
+        String str = i37Var.a;
+        int i2 = i37Var.b;
+        int i3 = this.c;
+        String str2 = this.a;
+        int i4 = this.b;
+        if (i4 >= 0 && i2 >= 0) {
+            if (TextUtils.equals(str2, str) && i4 == i2 && i3 == i) {
+                return true;
+            }
+            return false;
+        } else if (TextUtils.equals(str2, str) && i3 == i) {
+            return true;
+        } else {
+            return false;
         }
     }
 
-    @Override
-    public final void d(bn8 bn8Var, f17 f17Var) {
-        byte b = this.a;
-        int i = this.c;
-        a47 a47Var = this.b;
-        switch (b) {
-            case 0:
-                bn8Var.W(a47Var.f(f17Var, bn8Var, i));
-                return;
-            default:
-                bn8Var.O(a47Var.f(f17Var, bn8Var, i));
-                return;
-        }
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.c));
     }
 }

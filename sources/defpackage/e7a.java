@@ -1,12 +1,16 @@
 package defpackage;
 
-import android.view.View;
-public final class e7a extends yd3 {
+import android.content.Context;
+public final class e7a extends t7a {
+    public final r8a o3;
+
+    public e7a(r8a r8aVar, Context context) {
+        super(r8aVar, context);
+        this.o3 = r8aVar;
+    }
+
     @Override
-    public final float A(View view) {
-        if (view instanceof k7a) {
-            return 0.6f;
-        }
-        return 0.0f;
+    public final void o0(int i) {
+        this.o3.f();
     }
 }

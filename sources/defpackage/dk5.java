@@ -1,167 +1,127 @@
 package defpackage;
 
-import java.util.Collections;
-import java.util.List;
+import android.content.Context;
+import android.os.Build;
+import j$.time.ZoneOffset;
+import j$.time.format.DateTimeFormatter;
+import j$.util.DateRetargetClass;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Date;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 public final class dk5 {
-    public final List a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final int j;
-    public final int k;
-    public final float l;
-    public final int m;
-    public final String n;
-    public final s6d o;
+    public static final vq8 b = new vq8("fire-global");
+    public static final vq8 c = new vq8("fire-count");
+    public static final vq8 d = new vq8("last-used-date");
+    public final nz5 a;
 
-    public dk5(List list, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, float f, int i11, String str, s6d s6dVar) {
-        this.a = list;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = i5;
-        this.g = i6;
-        this.h = i7;
-        this.i = i8;
-        this.j = i9;
-        this.k = i10;
-        this.l = f;
-        this.m = i11;
-        this.n = str;
-        this.o = s6dVar;
+    public dk5(Context context, String str) {
+        this.a = new nz5(context, "FirebaseHeartBeat".concat(str));
     }
 
-    public static dk5 a(l48 l48Var, boolean z, s6d s6dVar) {
-        String str;
-        boolean z2;
-        List singletonList;
-        e40 h;
-        int i;
-        int i2 = 4;
-        try {
-            if (z) {
-                l48Var.O(4);
-            } else {
-                l48Var.O(21);
-            }
-            int A = l48Var.A() & 3;
-            int A2 = l48Var.A();
-            int i3 = l48Var.b;
-            int i4 = 0;
-            int i5 = 0;
-            int i6 = 0;
-            while (true) {
-                z2 = true;
-                if (i5 >= A2) {
-                    break;
-                }
-                l48Var.O(1);
-                int H = l48Var.H();
-                for (int i7 = 0; i7 < H; i7++) {
-                    int H2 = l48Var.H();
-                    i6 += H2 + 4;
-                    l48Var.O(H2);
-                }
-                i5++;
-            }
-            l48Var.N(i3);
-            byte[] bArr = new byte[i6];
-            s6d s6dVar2 = s6dVar;
-            int i8 = -1;
-            int i9 = -1;
-            int i10 = -1;
-            int i11 = -1;
-            int i12 = -1;
-            int i13 = -1;
-            int i14 = -1;
-            int i15 = -1;
-            int i16 = -1;
-            int i17 = -1;
-            float f = 1.0f;
-            String str2 = null;
-            int i18 = 0;
-            int i19 = 0;
-            while (i18 < A2) {
-                int A3 = l48Var.A() & 63;
-                int H3 = l48Var.H();
-                int i20 = i4;
-                s6d s6dVar3 = s6dVar2;
-                while (i20 < H3) {
-                    boolean z3 = z2;
-                    int H4 = l48Var.H();
-                    int i21 = A;
-                    System.arraycopy(aod.a, i4, bArr, i19, i2);
-                    int i22 = i19 + 4;
-                    System.arraycopy(l48Var.a, l48Var.b, bArr, i22, H4);
-                    if (A3 == 32 && i20 == 0) {
-                        s6dVar3 = aod.j(i22, i22 + H4, bArr);
-                    } else {
-                        if (A3 == 33 && i20 == 0) {
-                            qo7 i23 = aod.i(bArr, i22, i22 + H4, s6dVar3);
-                            i8 = i23.a + 1;
-                            i9 = i23.g;
-                            int i24 = i23.h;
-                            i11 = i23.c + 8;
-                            i12 = i23.d + 8;
-                            int i25 = i23.k;
-                            i10 = i24;
-                            int i26 = i23.l;
-                            int i27 = i23.m;
-                            float f2 = i23.i;
-                            int i28 = i23.j;
-                            no7 no7Var = i23.b;
-                            if (no7Var != null) {
-                                i = i28;
-                                str2 = im2.a(no7Var.a, no7Var.c, no7Var.d, no7Var.f, no7Var.b, no7Var.e);
-                            } else {
-                                i = i28;
-                            }
-                            i17 = i;
-                            f = f2;
-                            i15 = i27;
-                            i14 = i26;
-                            i13 = i25;
-                        } else if (A3 == 39 && i20 == 0 && (h = aod.h(i22, i22 + H4, bArr)) != null && s6dVar3 != null) {
-                            i4 = 0;
-                            if (h.a == ((mo7) ((rs5) s6dVar3.b).get(0)).b) {
-                                i16 = 4;
-                            } else {
-                                i16 = 5;
-                            }
-                        }
-                        i4 = 0;
-                    }
-                    i19 = i22 + H4;
-                    l48Var.O(H4);
-                    i20++;
-                    z2 = z3;
-                    A = i21;
-                    i2 = 4;
-                }
-                i18++;
-                s6dVar2 = s6dVar3;
-                i2 = 4;
-            }
-            int i29 = A;
-            if (i6 == 0) {
-                singletonList = Collections.EMPTY_LIST;
-            } else {
-                singletonList = Collections.singletonList(bArr);
-            }
-            return new dk5(singletonList, i29 + 1, i8, i9, i10, i11, i12, i13, i14, i15, i16, f, i17, str2, s6dVar2);
-        } catch (ArrayIndexOutOfBoundsException e) {
-            if (z) {
-                str = "L-HEVC config";
-            } else {
-                str = "HEVC config";
-            }
-            throw o48.a("Error parsing".concat(str), e);
+    public static String c(long j) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            return DateRetargetClass.toInstant(new Date(j)).atOffset(ZoneOffset.UTC).toLocalDateTime().format(DateTimeFormatter.ISO_LOCAL_DATE);
         }
+        return new SimpleDateFormat("yyyy-MM-dd", Locale.UK).format(new Date(j));
+    }
+
+    public static vq8 d(ko7 ko7Var, String str) {
+        for (Map.Entry entry : ko7Var.a().entrySet()) {
+            if (entry.getValue() instanceof Set) {
+                for (String str2 : (Set) entry.getValue()) {
+                    if (str.equals(str2)) {
+                        String str3 = ((vq8) entry.getKey()).a;
+                        str3.getClass();
+                        return new vq8(str3);
+                    }
+                }
+                continue;
+            }
+        }
+        return null;
+    }
+
+    public static void f(ko7 ko7Var, String str) {
+        vq8 d2 = d(ko7Var, str);
+        if (d2 == null) {
+            return;
+        }
+        HashSet hashSet = new HashSet((Collection) tye.a(ko7Var, d2, new HashSet()));
+        hashSet.remove(str);
+        if (hashSet.isEmpty()) {
+            ko7Var.b();
+            ko7Var.a.remove(d2);
+            return;
+        }
+        ko7Var.d(d2, hashSet);
+    }
+
+    public final synchronized void a() {
+        this.a.a(new pz2(this));
+    }
+
+    public final synchronized ArrayList b() {
+        ArrayList arrayList;
+        arrayList = new ArrayList();
+        String c2 = c(System.currentTimeMillis());
+        for (Map.Entry entry : ((Map) z2e.a(new y93(this.a, null, (byte) 1))).entrySet()) {
+            if (entry.getValue() instanceof Set) {
+                HashSet hashSet = new HashSet((Set) entry.getValue());
+                hashSet.remove(c2);
+                if (!hashSet.isEmpty()) {
+                    arrayList.add(new za0(((vq8) entry.getKey()).a, new ArrayList(hashSet)));
+                }
+            }
+        }
+        j(System.currentTimeMillis());
+        return arrayList;
+    }
+
+    public final synchronized void e() {
+        this.a.a(new a2(this, c(System.currentTimeMillis())));
+    }
+
+    public final synchronized boolean g(long j) {
+        return h(b, j);
+    }
+
+    public final synchronized boolean h(vq8 vq8Var, long j) {
+        if (c(((Long) this.a.b(vq8Var, -1L)).longValue()).equals(c(j))) {
+            return false;
+        }
+        ko7 ko7Var = (ko7) z2e.a(new lz5(this.a, vq8Var, Long.valueOf(j), null, (byte) 1));
+        return true;
+    }
+
+    public final synchronized void i(long j, String str) {
+        try {
+            try {
+                String c2 = c(j);
+                str.getClass();
+                vq8 vq8Var = new vq8(str);
+                this.a.a(new o33(this, c2, str, vq8Var, (byte) 2));
+            } catch (Throwable th) {
+                th = th;
+                throw th;
+            }
+        } catch (Throwable th2) {
+            th = th2;
+            throw th;
+        }
+    }
+
+    public final synchronized void j(final long j) {
+        this.a.a(new av4() {
+            @Override
+            public final Object invoke(Object obj) {
+                ((ko7) obj).c(dk5.b, Long.valueOf(j));
+                return null;
+            }
+        });
     }
 }

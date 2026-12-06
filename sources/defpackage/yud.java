@@ -1,17 +1,34 @@
 package defpackage;
-public final class yud implements gx7 {
-    public static final yud a = new Object();
 
-    static {
-        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)), 3)));
+import j$.util.Objects;
+import java.util.AbstractMap;
+public final class yud extends jsd {
+    public final fvd c;
+
+    public yud(fvd fvdVar) {
+        this.c = fvdVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        fvd fvdVar = this.c;
+        pdf.a(i, fvdVar.e);
+        Object[] objArr = fvdVar.d;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + 1];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final boolean l() {
+        return true;
+    }
+
+    @Override
+    public final int size() {
+        return this.c.e;
     }
 }

@@ -1,46 +1,57 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
-public final class ox0 implements Runnable {
-    public final byte a;
-    public final qx0 b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.ActionBar.a;
+public final class ox0 extends AnimatorListenerAdapter {
+    public final boolean a;
+    public final float b;
+    public final float c;
+    public final ay0 d;
 
-    public ox0(qx0 qx0Var, byte b) {
-        this.a = b;
-        this.b = qx0Var;
+    public ox0(ay0 ay0Var, boolean z, float f, float f2) {
+        this.d = ay0Var;
+        this.a = z;
+        this.b = f;
+        this.c = f2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        qx0 qx0Var = this.b;
-        switch (b) {
-            case 0:
-                TL_bots.toggleUserEmojiStatusPermission toggleuseremojistatuspermission = new TL_bots.toggleUserEmojiStatusPermission();
-                vx0 vx0Var = qx0Var.d;
-                toggleuseremojistatuspermission.bot = kh7.s1(vx0Var.I).o1(vx0Var.J);
-                toggleuseremojistatuspermission.enabled = false;
-                ConnectionsManager.getInstance(vx0Var.I).sendRequest(toggleuseremojistatuspermission, new px0(qx0Var, (byte) 1));
-                return;
-            case 1:
-                vx0 vx0Var2 = qx0Var.d;
-                rr0.d(vx0Var2.getContext(), vx0Var2.I, vx0Var2.J).k(false, null);
-                return;
-            default:
-                vx0 vx0Var3 = qx0Var.d;
-                e S = LaunchActivity.S();
-                if (S != null && S.getParentLayout() != null) {
-                    zo5 parentLayout = S.getParentLayout();
-                    S.presentFragment(ProfileActivity.Q2(vx0Var3.J));
-                    pl.h3(parentLayout, "botPermissionLocation");
-                    vx0Var3.m(true);
-                    return;
-                }
-                return;
+    public final void onAnimationEnd(Animator animator) {
+        float f;
+        ay0 ay0Var = this.d;
+        sx0 sx0Var = ay0Var.E;
+        xx0 xx0Var = ay0Var.Y;
+        rx0 rx0Var = ay0Var.x;
+        ay0Var.j0 = false;
+        boolean z = this.a;
+        if (!z) {
+            ay0Var.I();
+            ay0Var.L();
+            float f2 = this.b;
+            rx0Var.setForceOffsetY(f2 - ul.M(24.0f));
+            rx0Var.setTopActionBarOffsetY(f2 - ul.M(24.0f));
+            rx0Var.setSwipeOffsetY(0.0f);
+            f = 1.0f - ay0Var.i0;
+        } else {
+            rx0Var.setForceOffsetY(-ul.M(24.0f));
+            rx0Var.setTopActionBarOffsetY(-ul.M(24.0f));
+            rx0Var.setSwipeOffsetY(0.0f);
+            f = ay0Var.i0;
         }
+        ay0Var.h0 = f;
+        xx0Var.setAlpha(1.0f - f);
+        xx0Var.setTranslationY((-a.getCurrentActionBarHeight()) * ay0Var.h0);
+        ay0Var.o0.setAlpha(ay0Var.h0);
+        if (z) {
+            xx0Var.setVisibility(8);
+        }
+        rx0Var.setSwipeOffsetAnimationDisallowed(false);
+        rx0Var.setTranslationX(ul.T1(this.c, 0.0f, ay0Var.i0));
+        ay0Var.n0.setTranslationX(0.0f);
+        ay0Var.f.invalidate();
+        sx0Var.setViewPortHeightOffset(0.0f);
+        sx0Var.l(true, true);
+        ay0Var.H();
     }
 }

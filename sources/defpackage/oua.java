@@ -1,38 +1,24 @@
 package defpackage;
-public final class oua implements Runnable {
-    public final byte a;
-    public final qua b;
+public final class oua {
+    public int a;
+    public int b;
+    public int[] c = null;
+    public byte d = 1;
+    public gkc e;
 
-    public oua(qua quaVar, byte b) {
-        this.a = b;
-        this.b = quaVar;
+    public final int a() {
+        int[] iArr = this.c;
+        if (iArr != null) {
+            return iArr[iArr.length - 1];
+        }
+        return this.b;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        qua quaVar = this.b;
-        switch (b) {
-            case 0:
-                quaVar.W0 = false;
-                if (!quaVar.Z0 && quaVar.X0) {
-                    quaVar.y(true);
-                    return;
-                }
-                return;
-            case 1:
-                quaVar.W0 = false;
-                return;
-            case 2:
-                quaVar.Z0 = false;
-                if (!quaVar.W0 && quaVar.X0) {
-                    quaVar.y(true);
-                    return;
-                }
-                return;
-            default:
-                quaVar.Z0 = false;
-                return;
+    public final int b() {
+        int[] iArr = this.c;
+        if (iArr != null) {
+            return iArr[0];
         }
+        return this.a;
     }
 }

@@ -1,90 +1,83 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-public final class bm9 {
-    public static ArrayList d;
-    public final int a;
-    public final String b;
-    public final List c;
+import android.content.Context;
+import android.widget.FrameLayout;
+public abstract class bm9 extends FrameLayout {
+    public ql0 a;
+    public final xe1 b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
 
-    public bm9(int i, String str, String... strArr) {
-        this.a = i;
-        this.b = str;
-        this.c = Arrays.asList(strArr);
+    public bm9(Context context) {
+        super(context);
+        ?? obj = new Object();
+        obj.b = Long.MIN_VALUE;
+        obj.a = -1;
+        this.b = obj;
     }
 
-    public static ArrayList a(String str) {
-        String trim;
-        if (str == null) {
-            trim = "";
+    public final void c(ql0 ql0Var) {
+        this.b.a(ql0Var, new am9(this, (byte) 0));
+    }
+
+    public int d() {
+        return 0;
+    }
+
+    public void e(int i) {
+        int d;
+        int i2;
+        int i3;
+        int i4;
+        int d2 = l6f.d(this.a);
+        int i5 = 0;
+        if (i <= 0 && d2 <= 0) {
+            d = 0;
         } else {
-            trim = str.trim();
+            d = d();
         }
-        if (trim.startsWith("/")) {
-            trim = trim.substring(1);
-        }
-        String lowerCase = trim.toLowerCase();
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = d;
-        if (arrayList2 == null) {
-            ArrayList arrayList3 = new ArrayList();
-            d = arrayList3;
-            arrayList3.add(new bm9(2131231565, ag6.M0(2131754015, null), "#", "/h1", "/header", "/title", "/heading"));
-            d.add(new bm9(2131231566, ag6.M0(2131754014, null), "##", "/h2"));
-            d.add(new bm9(2131231567, ag6.M0(2131754013, null), "###", "/h3"));
-            d.add(new bm9(2131231568, ag6.M0(2131754012, null), "####", "/h4"));
-            d.add(new bm9(2131231569, ag6.M0(2131754011, null), "#####", "/h5"));
-            d.add(new bm9(2131231570, ag6.M0(2131754010, null), "######", "/h6"));
-            d.add(new bm9(2131231587, ag6.M0(2131753981, null), "|", "/quote"));
-            d.add(new bm9(2131231586, ag6.M0(2131753982, null), "/pullquote"));
-            d.add(new bm9(2131231558, ag6.M0(2131754040, null), "```", "/code", "/pre", "/preformatted"));
-            d.add(new bm9(2131231561, ag6.M0(2131754017, null), "/footer"));
-            d.add(new bm9(2131231571, ag6.M0(2131754036, null), "-", "/list"));
-            d.add(new bm9(2131231583, ag6.M0(2131754033, null), "1."));
-            d.add(new bm9(2131231604, ag6.M0(2131753989, null), "[]", "/todo", "/checklist"));
-            d.add(new bm9(2131231559, ag6.M0(2131754031, null), ">", "/toggle", "/details"));
-            d.add(new bm9(2131231555, ag6.M0(2131745682, null), "/button"));
-            d.add(new bm9(2131231591, ag6.M0(2131754032, null), "/table"));
-            d.add(new bm9(2131231576, ag6.M0(2131754034, null), "/math", "/latex", "/expression"));
-            d.add(new bm9(2131231560, ag6.M0(2131754038, null), "---"));
-            d.add(new bm9(2131231577, ag6.M0(2131754037, null), "/image", "/pic", "/picture", "/photo", "/img", "/media"));
-            d.add(new bm9(2131231577, ag6.M0(2131754030, null), "/video", "/vid", "/media"));
-            d.add(new bm9(2131231553, ag6.M0(2131754039, null), "/audio", "/music", "/media"));
-            d.add(new bm9(2131231575, ag6.M0(2131754035, null), "/map", "/location", "/venue"));
-            arrayList2 = d;
-        }
-        int size = arrayList2.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            bm9 bm9Var = (bm9) obj;
-            if (!lowerCase.isEmpty()) {
-                String[] split = bm9Var.b.toLowerCase().split(" ");
-                int length = split.length;
-                int i2 = 0;
-                while (true) {
-                    if (i2 < length) {
-                        if (split[i2].startsWith(lowerCase)) {
-                            break;
-                        }
-                        i2++;
-                    } else {
-                        for (String str2 : bm9Var.c) {
-                            String lowerCase2 = str2.toLowerCase();
-                            if (lowerCase2.startsWith("/")) {
-                                lowerCase2 = lowerCase2.substring(1);
-                            }
-                            if (lowerCase2.startsWith(lowerCase)) {
-                            }
-                        }
-                    }
-                }
+        ql0 ql0Var = this.a;
+        if (ql0Var != null && ql0Var.n) {
+            if (ql0Var.l <= 0) {
+                i2 = 0;
+            } else {
+                i2 = ul.M(((i4 - 1) << 4) + 10);
             }
-            arrayList.add(bm9Var);
+        } else {
+            i2 = this.e;
         }
-        return arrayList;
+        ql0 ql0Var2 = this.a;
+        if (ql0Var2 != null && ql0Var2.o) {
+            if (ql0Var2.m > 0) {
+                i5 = ul.M(((i3 - 1) << 4) + 10);
+            }
+        } else {
+            i5 = this.h;
+        }
+        int i6 = i + d;
+        int i7 = d2 + d;
+        int i8 = this.d;
+        int i9 = this.f;
+        if (fg6.a0) {
+            setPadding(i8 + i7, i2, i9 + i6, i5);
+        } else {
+            setPadding(i8 + i6, i2, i9 + i7, i5);
+        }
+    }
+
+    public final void f(int i, int i2, int i3, int i4) {
+        this.d = i;
+        this.e = i2;
+        this.f = i3;
+        this.h = i4;
+        int i5 = this.c;
+        if (fg6.a0) {
+            setPadding(i, i2, i3 + i5, i4);
+        } else {
+            setPadding(i + i5, i2, i3, i4);
+        }
     }
 }

@@ -1,36 +1,57 @@
 package defpackage;
 
-import android.content.ComponentName;
+import android.os.Bundle;
 import java.util.ArrayList;
 public final class q07 {
-    public final j07 a;
-    public final ArrayList b = new ArrayList();
-    public final boolean c;
-    public final qj4 d;
-    public hr4 e;
+    public ArrayList a = new ArrayList();
 
-    public q07(j07 j07Var, boolean z) {
-        this.a = j07Var;
-        this.d = (qj4) j07Var.d;
-        this.c = z;
-    }
-
-    public final r07 a(String str) {
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            r07 r07Var = (r07) obj;
-            if (r07Var.b.equals(str)) {
-                return r07Var;
+    public final void a(ArrayList arrayList) {
+        if (!arrayList.isEmpty()) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                String str = (String) obj;
+                if (str != null) {
+                    ArrayList arrayList2 = this.a;
+                    if (arrayList2 == null) {
+                        arrayList2 = new ArrayList();
+                        this.a = arrayList2;
+                    }
+                    if (!arrayList2.contains(str)) {
+                        this.a.add(str);
+                    }
+                } else {
+                    eg6.i("category must not be null");
+                    return;
+                }
             }
         }
-        return null;
     }
 
-    public final String toString() {
-        return "MediaRouter.RouteProviderInfo{ packageName=" + ((ComponentName) this.d.b).getPackageName() + " }";
+    public final r07 b() {
+        if (this.a == null) {
+            return r07.c;
+        }
+        Bundle bundle = new Bundle();
+        bundle.putStringArrayList("controlCategories", this.a);
+        return new r07(bundle, this.a);
+    }
+
+    public final void c(StringBuilder sb) {
+        String str;
+        if (((Boolean) xg4.l(1, this.a)).booleanValue()) {
+            str = "</ol>";
+        } else {
+            str = "</ul>";
+        }
+        sb.append(str);
+    }
+
+    public final void d(StringBuilder sb) {
+        while (!this.a.isEmpty()) {
+            c(sb);
+        }
     }
 }

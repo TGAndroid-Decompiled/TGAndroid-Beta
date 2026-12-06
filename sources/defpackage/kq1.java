@@ -1,102 +1,69 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.SparseArray;
-import android.util.SparseIntArray;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.view.View;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
-public final class kq1 extends a18 {
-    public final int c;
-    public final SparseArray d;
-    public final boolean e;
-    public final List f;
-    public final e97 g;
-    public final u99 h;
-    public final e97 i;
-    public final SparseIntArray j;
-    public final int k;
-    public final vpc l;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout m;
-    public final int[] n;
-    public final int o;
-    public final bw1 p;
+import java.util.ArrayList;
+public final class kq1 extends AnimatorListenerAdapter {
+    public final boolean a;
+    public final boolean b;
+    public final gf0 c;
+    public final fw1 d;
+    public final tta e;
+    public final boolean f;
+    public final uv1 h;
+    public final gw1 n;
 
-    public kq1(bw1 bw1Var, int i, SparseArray sparseArray, boolean z, List list, e97 e97Var, u99 u99Var, e97 e97Var2, SparseIntArray sparseIntArray, int i2, vpc vpcVar, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr, int i3) {
-        this.p = bw1Var;
-        this.c = i;
-        this.d = sparseArray;
-        this.e = z;
-        this.f = list;
-        this.g = e97Var;
-        this.h = u99Var;
-        this.i = e97Var2;
-        this.j = sparseIntArray;
-        this.k = i2;
-        this.l = vpcVar;
-        this.m = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.n = iArr;
-        this.o = i3;
+    public kq1(gw1 gw1Var, boolean z, boolean z2, gf0 gf0Var, fw1 fw1Var, tta ttaVar, boolean z3, uv1 uv1Var) {
+        this.n = gw1Var;
+        this.a = z;
+        this.b = z2;
+        this.c = gf0Var;
+        this.d = fw1Var;
+        this.e = ttaVar;
+        this.f = z3;
+        this.h = uv1Var;
     }
 
     @Override
-    public final void a(vpc vpcVar, Object obj) {
-        vpcVar.removeView((View) obj);
+    public final void onAnimationCancel(Animator animator) {
+        gw1 gw1Var = this.n;
+        gw1Var.W2[1] = null;
+        gw1Var.Q2[1].setTranslationY(0.0f);
     }
 
     @Override
-    public final int b() {
-        return this.c;
-    }
-
-    @Override
-    public final Object e(vpc vpcVar, int i) {
-        int i2;
-        TLRPC.ReactionCount reactionCount;
-        int i3;
-        SparseArray sparseArray = this.d;
-        View view = (View) sparseArray.get(i);
-        if (view != null) {
-            vpcVar.addView(view);
-            return view;
+    public final void onAnimationEnd(Animator animator) {
+        Object[] objArr = this.n.W2;
+        if (animator.equals(objArr[1])) {
+            gf0 gf0Var = this.c;
+            boolean z = this.b;
+            boolean z2 = this.a;
+            if (!z2 && !z && gf0Var == null) {
+                objArr[1] = null;
+                return;
+            }
+            objArr[1] = new AnimatorSet();
+            objArr[1].setInterpolator(n63.h);
+            objArr[1].setDuration(360L);
+            ArrayList arrayList = new ArrayList();
+            if (z2) {
+                arrayList.add(ObjectAnimator.ofFloat(this.d, View.TRANSLATION_Y, 0.0f));
+            }
+            if (z) {
+                arrayList.add(ObjectAnimator.ofFloat(this.e, View.TRANSLATION_Y, 0.0f));
+            }
+            if (this.f) {
+                arrayList.add(ObjectAnimator.ofFloat(this.h, View.TRANSLATION_Y, 0.0f));
+            }
+            if (gf0Var != null) {
+                arrayList.add(ObjectAnimator.ofFloat(gf0Var, View.TRANSLATION_Y, 0.0f));
+            }
+            objArr[1].addListener(new f91(this, (byte) 7));
+            objArr[1].playTogether(arrayList);
+            objArr[1].start();
         }
-        if (this.e) {
-            i2 = i - 1;
-        } else {
-            i2 = i;
-        }
-        if (i2 >= 0) {
-            reactionCount = (TLRPC.ReactionCount) this.f.get(i2);
-        } else {
-            reactionCount = null;
-        }
-        TLRPC.ReactionCount reactionCount2 = reactionCount;
-        Context context = vpcVar.getContext();
-        bw1 bw1Var = this.p;
-        zv1 zv1Var = bw1Var.Da;
-        i3 = ((e) bw1Var).currentAccount;
-        ga9 ga9Var = new ga9(context, zv1Var, i3, this.g, reactionCount2, true);
-        u99 u99Var = this.h;
-        ga9Var.d(u99Var.getSeenUsers());
-        ga9Var.H = new se1(this, (byte) 7);
-        ga9Var.F = new g11(this, this.i, (byte) 16);
-        ga9Var.E = new on0(this.j, i, this.k, this.l, this.m, this.n);
-        if (i2 < 0) {
-            ga9Var.setPredictiveCount(this.o);
-            u99Var.setSeenCallback(new tw(ga9Var, (byte) 3));
-        }
-        vpcVar.addView(ga9Var);
-        sparseArray.put(i, ga9Var);
-        return ga9Var;
-    }
-
-    @Override
-    public final boolean f(View view, Object obj) {
-        if (view == obj) {
-            return true;
-        }
-        return false;
     }
 }

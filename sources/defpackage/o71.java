@@ -1,38 +1,13 @@
 package defpackage;
-public final class o71 implements Runnable {
-    public final byte a;
-    public final boolean[] b;
-    public final fu c;
-    public final long[] d;
-    public final p71 e;
+public final class o71 extends ee3 {
+    public final d81 F;
 
-    public o71(boolean[] zArr, fu fuVar, long[] jArr, p71 p71Var, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = fuVar;
-        this.d = jArr;
-        this.e = p71Var;
+    public o71(d81 d81Var) {
+        this.F = d81Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                pl.e3(new o71(this.b, this.c, this.d, this.e, (byte) 1));
-                return;
-            default:
-                this.b[0] = true;
-                this.c.f(1.0f);
-                long[] jArr = this.d;
-                int i = (jArr[0] > 0L ? 1 : (jArr[0] == 0L ? 0 : -1));
-                p71 p71Var = this.e;
-                if (i > 0) {
-                    pl.f3(new ts0(p71Var, (byte) 15), Math.max(0L, 1000 - (System.currentTimeMillis() - jArr[0])));
-                    return;
-                } else {
-                    p71Var.dismiss();
-                    return;
-                }
-        }
+    public final void P(ef9 ef9Var) {
+        this.F.b.invalidate();
     }
 }

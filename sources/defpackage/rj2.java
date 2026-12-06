@@ -1,54 +1,50 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.os.Parcel;
+import android.os.RemoteException;
 public final class rj2 {
-    public final RectF a = new RectF();
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public int[] i;
-    public int j;
-    public float k;
-    public float l;
-    public float m;
-    public boolean n;
-    Path o;
-    public float p;
-    public float q;
-    public int r;
-    public int s;
-    public int t;
-    public int u;
+    public final k9f a;
 
-    public rj2() {
-        Paint paint = new Paint();
-        this.b = paint;
-        Paint paint2 = new Paint();
-        this.c = paint2;
-        Paint paint3 = new Paint();
-        this.d = paint3;
-        this.e = 0.0f;
-        this.f = 0.0f;
-        this.g = 0.0f;
-        this.h = 5.0f;
-        this.p = 1.0f;
-        this.t = 255;
-        paint.setStrokeCap(Paint.Cap.SQUARE);
-        paint.setAntiAlias(true);
-        paint.setStyle(Paint.Style.STROKE);
-        paint2.setStyle(Paint.Style.FILL);
-        paint2.setAntiAlias(true);
-        paint3.setColor(0);
+    public rj2(k9f k9fVar) {
+        r4f.h(k9fVar);
+        this.a = k9fVar;
     }
 
-    public final void a(int i) {
-        this.j = i;
-        this.u = this.i[i];
+    public final boolean equals(Object obj) {
+        boolean z;
+        if (!(obj instanceof rj2)) {
+            return false;
+        }
+        try {
+            k9f k9fVar = this.a;
+            k9f k9fVar2 = ((rj2) obj).a;
+            qze qzeVar = (qze) k9fVar;
+            Parcel R = qzeVar.R();
+            wtd.c(R, k9fVar2);
+            Parcel Q = qzeVar.Q(R, 17);
+            if (Q.readInt() != 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            Q.recycle();
+            return z;
+        } catch (RemoteException e) {
+            i8d.j(e);
+            return false;
+        }
+    }
+
+    public final int hashCode() {
+        try {
+            qze qzeVar = (qze) this.a;
+            Parcel Q = qzeVar.Q(qzeVar.R(), 18);
+            int readInt = Q.readInt();
+            Q.recycle();
+            return readInt;
+        } catch (RemoteException e) {
+            i8d.j(e);
+            return 0;
+        }
     }
 }

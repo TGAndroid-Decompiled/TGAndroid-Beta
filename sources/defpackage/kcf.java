@@ -1,19 +1,17 @@
 package defpackage;
-public abstract class kcf {
-    public static String a(int i) {
-        if (i != 100) {
-            if (i != 102) {
-                if (i != 104) {
-                    if (i == 105) {
-                        return "PASSIVE";
-                    }
-                    ab8.i();
-                    return null;
-                }
-                return "LOW_POWER";
-            }
-            return "BALANCED_POWER_ACCURACY";
+public final class kcf implements nx7 {
+    public static final kcf a = new Object();
+
+    static {
+        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
         }
-        return "HIGH_ACCURACY";
+        throw new ClassCastException();
     }
 }

@@ -1,110 +1,76 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Point;
-import android.view.View;
-public final class nf8 extends bua {
-    public int q0;
-    public boolean r0;
-    public int s0;
-    public final sf8 t0;
+import android.graphics.Matrix;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+public final class nf8 implements TextureView.SurfaceTextureListener {
+    public final boolean a;
+    public final wm0 b;
+    public final rf8 c;
 
-    public nf8(sf8 sf8Var, Context context) {
-        super(context, null);
-        this.t0 = sf8Var;
+    public nf8(rf8 rf8Var, boolean z, wm0 wm0Var) {
+        this.c = rf8Var;
+        this.a = z;
+        this.b = wm0Var;
     }
 
     @Override
-    public final void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nf8.onLayout(boolean, int, int, int, int):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        pw3 pw3Var;
-        int size = View.MeasureSpec.getSize(i2);
-        int size2 = View.MeasureSpec.getSize(i);
-        boolean Q1 = pl.Q1();
-        sf8 sf8Var = this.t0;
-        if (Q1) {
-            sf8Var.h0 = (byte) 4;
-        } else {
-            Point point = pl.q;
-            if (point.x > point.y) {
-                sf8Var.h0 = (byte) 4;
-            } else {
-                sf8Var.h0 = (byte) 3;
-            }
-        }
-        this.r0 = true;
-        int M = ((size2 - pl.M(4.0f)) - pl.M(4.0f)) / sf8Var.h0;
-        sf8Var.S = M;
-        if (this.s0 != M) {
-            this.s0 = M;
-            pl.e3(new s58(this, (byte) 17));
-        }
-        boolean z = sf8Var.Z;
-        of8 of8Var = sf8Var.N;
-        if (z) {
-            of8Var.x1(1);
-        } else {
-            of8Var.x1(Math.max(1, ((sf8Var.h0 - 1) * pl.M(2.0f)) + (sf8Var.S * sf8Var.h0)));
-        }
-        this.r0 = false;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
-        int size3 = View.MeasureSpec.getSize(i);
-        int size4 = View.MeasureSpec.getSize(makeMeasureSpec);
-        setMeasuredDimension(size3, size4);
-        int R = R();
-        if (pl.M(20.0f) >= 0 && !pl.E && sf8Var.e0 != null && sf8Var.a0.getParent() == this) {
-            size4 -= sf8Var.e0.getEmojiPadding();
-            makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size4, 1073741824);
-        }
-        int i3 = size4;
-        int i4 = makeMeasureSpec;
-        if (R > pl.M(20.0f) && (pw3Var = sf8Var.e0) != null) {
-            this.r0 = true;
-            pw3Var.k();
-            this.r0 = false;
-        }
-        pw3 pw3Var2 = sf8Var.e0;
-        if (pw3Var2 != null && pw3Var2.e) {
-            sf8Var.fragmentView.setTranslationY(0.0f);
-            sf8Var.L.setTranslationY(0.0f);
-            sf8Var.O.setTranslationY(0.0f);
-        }
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            if (childAt != null && childAt.getVisibility() != 8) {
-                pw3 pw3Var3 = sf8Var.e0;
-                if (pw3Var3 != null && pw3Var3.n(childAt)) {
-                    if (!pl.E && !pl.Q1()) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, 1073741824));
-                    } else if (pl.Q1()) {
-                        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(size3, 1073741824);
-                        if (pl.Q1()) {
-                            f = 200.0f;
-                        } else {
-                            f = 320.0f;
-                        }
-                        childAt.measure(makeMeasureSpec2, View.MeasureSpec.makeMeasureSpec(Math.min(pl.M(f), getPaddingTop() + (i3 - pl.m)), 1073741824));
-                    } else {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(getPaddingTop() + (i3 - pl.m), 1073741824));
-                    }
-                } else {
-                    measureChildWithMargins(childAt, i, 0, i4, 0);
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        rf8 rf8Var = this.c;
+        TextureView textureView = rf8Var.j0;
+        if (rf8Var.m0 == null && surfaceTexture != null) {
+            zi4 zi4Var = new zi4(surfaceTexture, rf8Var.D0, rf8Var.I0, rf8Var.x0, this.a, this.b, i, i2);
+            rf8Var.m0 = zi4Var;
+            if (!this.a) {
+                zi4Var.f(rf8Var.K0, rf8Var.L0);
+                zi4 zi4Var2 = rf8Var.m0;
+                Matrix transform = textureView.getTransform(null);
+                int width = textureView.getWidth();
+                int height = textureView.getHeight();
+                bn0 bn0Var = zi4Var2.J;
+                if (bn0Var != null) {
+                    Matrix matrix = bn0Var.v;
+                    transform.invert(matrix);
+                    float f = width;
+                    float f2 = height;
+                    matrix.preScale(f, f2);
+                    matrix.postScale(1.0f / f, 1.0f / f2);
+                    bn0Var.c(matrix);
+                    zi4Var2.b(false, false, false);
                 }
             }
+            rf8Var.m0.c(rf8Var);
+            zi4 zi4Var3 = rf8Var.m0;
+            zi4Var3.getClass();
+            zi4Var3.postRunnable(new wi4(zi4Var3, i, i2, (byte) 1));
+            rf8Var.m0.b(true, true, false);
         }
     }
 
     @Override
-    public final void requestLayout() {
-        if (this.r0) {
-            return;
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        rf8 rf8Var = this.c;
+        zi4 zi4Var = rf8Var.m0;
+        if (zi4Var != null) {
+            zi4Var.postRunnable(new xi4(zi4Var, (byte) 0));
+            rf8Var.m0 = null;
+            return true;
         }
-        super.requestLayout();
+        return true;
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        rf8 rf8Var = this.c;
+        zi4 zi4Var = rf8Var.m0;
+        if (zi4Var != null) {
+            zi4Var.postRunnable(new wi4(zi4Var, i, i2, (byte) 1));
+            rf8Var.m0.b(false, true, false);
+            rf8Var.m0.postRunnable(new k58(this, (byte) 15));
+        }
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

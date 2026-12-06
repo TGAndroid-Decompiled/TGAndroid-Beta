@@ -1,6 +1,17 @@
 package defpackage;
 
-import android.os.IInterface;
-public interface cp5 extends IInterface {
-    public static final String g = "android$support$v4$app$INotificationSideChannel".replace('$', '.');
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
+public final class cp5 {
+    public final e a;
+    public boolean b;
+    public boolean c;
+    public boolean d = true;
+    public boolean e;
+    public ActionBarPopupWindow$ActionBarPopupWindowLayout f;
+    public boolean g;
+
+    public cp5(e eVar) {
+        this.a = eVar;
+    }
 }

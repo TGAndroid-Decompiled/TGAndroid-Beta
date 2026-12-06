@@ -1,17 +1,12 @@
 package defpackage;
-public final class eq5 extends w35 {
-    @Override
-    public final ab4[] f() {
-        return qrd.c;
-    }
+public final class eq5 {
+    public final short a;
+    public final boolean b;
+    public final int c;
 
-    @Override
-    public final boolean p() {
-        return true;
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+    public eq5(int i, int i2, boolean z) {
+        this.a = i;
+        this.b = z;
+        this.c = i2;
     }
 }

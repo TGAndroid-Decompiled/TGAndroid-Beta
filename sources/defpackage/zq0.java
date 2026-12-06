@@ -1,29 +1,40 @@
 package defpackage;
 
-import java.util.HashSet;
-import java.util.Iterator;
-import org.telegram.messenger.support.LongSparseLongArray;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class zq0 extends pg0 {
-    public static volatile zq0[] b = new zq0[4];
-    public final LongSparseLongArray a;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.util.LongSparseArray;
+import j$.util.DesugarCollections;
+import java.util.Collections;
+import java.util.List;
+import java.util.Set;
+import java.util.WeakHashMap;
+import org.telegram.messenger.a;
+public final class zq0 extends ug0 {
+    public static volatile zq0[] f = new zq0[4];
+    public final mhd a;
+    public final mhd b;
+    public final Set c;
+    public final LongSparseArray d;
+    public final SharedPreferences e;
 
     public zq0(int i) {
         super(i);
-        this.a = new LongSparseLongArray();
+        this.a = new mhd((byte) 12);
+        this.b = new mhd((byte) 12);
+        this.c = DesugarCollections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap()));
+        this.d = new LongSparseArray();
+        Context context = a.b;
+        this.e = context.getSharedPreferences("bot_drafts" + i, 0);
     }
 
     public static zq0 b(int i) {
         zq0 zq0Var;
-        zq0 zq0Var2 = b[i];
+        zq0 zq0Var2 = f[i];
         if (zq0Var2 == null) {
-            synchronized (uq0.class) {
-                zq0Var = b[i];
+            synchronized (zq0.class) {
+                zq0Var = f[i];
                 if (zq0Var == null) {
-                    zq0[] zq0VarArr = b;
+                    zq0[] zq0VarArr = f;
                     zq0 zq0Var3 = new zq0(i);
                     zq0VarArr[i] = zq0Var3;
                     zq0Var = zq0Var3;
@@ -34,53 +45,89 @@ public final class zq0 extends pg0 {
         return zq0Var2;
     }
 
-    public final void a(long j, long j2, TLRPC.JoinChatBotResult joinChatBotResult) {
-        this.a.get(j2, 0L);
-        getNotificationCenter().k(rt7.V5, new yq0(j, joinChatBotResult));
-        HashSet hashSet = vx0.b1;
-        if (hashSet != null) {
-            Iterator it = hashSet.iterator();
-            while (it.hasNext()) {
-                vx0 vx0Var = (vx0) it.next();
-                m7d m7dVar = vx0Var.x0;
-                if (m7dVar != null && m7dVar.g == 5) {
-                    long j3 = m7dVar.b;
-                    if (j3 == j || j3 == 0) {
-                        TLObject tLObject = m7dVar.q;
-                        if ((tLObject instanceof TLRPC.TL_webViewResultUrl) && ((TLRPC.TL_webViewResultUrl) tLObject).query_id == j2) {
-                            vx0Var.m(false);
-                            return;
-                        }
-                    }
+    public static boolean d(int i, long j) {
+        if (j > 0) {
+            return ijc.w(qh7.s1(i).X1(Long.valueOf(j)));
+        }
+        qh7.s1(i).M0(Long.valueOf(-j));
+        return false;
+    }
+
+    public final boolean a(final org.telegram.tgnet.TLObject r21, java.util.List r22, final java.lang.Runnable r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zq0.a(org.telegram.tgnet.TLObject, java.util.List, java.lang.Runnable):boolean");
+    }
+
+    public final boolean c(int i, long j) {
+        LongSparseArray x = this.a.x(j, i);
+        if (x != null && x.size() > 0) {
+            int size = x.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                if (!((uq0) x.valueAt(i2)).e) {
+                    return true;
                 }
+            }
+        }
+        return false;
+    }
+
+    public final boolean e(long j, long j2) {
+        return this.e.getBoolean(j + "_" + j2, false);
+    }
+
+    public final void f(long j, int i, long j2) {
+        long j3 = i;
+        uq0 uq0Var = (uq0) this.a.J(j, j3, j2);
+        if (uq0Var == null) {
+            return;
+        }
+        getNotificationCenter().k(yt7.Q5, new vq0(j, uq0Var.b, j3));
+    }
+
+    public final void g(int i, long j) {
+        LongSparseArray longSparseArray = this.d;
+        List<zj7> list = (List) longSparseArray.get(j);
+        if (list != null) {
+            longSparseArray.remove(j);
+            for (zj7 zj7Var : list) {
+                zj7Var.a(i);
             }
         }
     }
 
-    public final void c(long j, long j2, long j3, boolean z) {
-        e Q;
-        if (LaunchActivity.H1 == null || (Q = LaunchActivity.Q()) == null) {
-            return;
-        }
-        TLRPC.User X1 = getMessagesController().X1(Long.valueOf(j2));
-        if (!z) {
-            if (!j7f.b(this.currentAccount, j2) && !getMessagesController().V3.contains(Long.valueOf(j2))) {
-                rj.n(Q, X1, new xq0(this, j, j2, j3), new sc((byte) 10));
-                return;
-            } else {
-                c(j, j2, j3, true);
-                return;
+    public final void h(int i, long j) {
+        long j2;
+        mhd mhdVar;
+        long j3 = i;
+        mhd mhdVar2 = this.a;
+        long j4 = j;
+        LongSparseArray x = mhdVar2.x(j4, j3);
+        if (x != null) {
+            int size = x.size();
+            int i2 = 0;
+            while (i2 < size) {
+                uq0 uq0Var = (uq0) x.valueAt(i2);
+                if (uq0Var.e) {
+                    long j5 = j3;
+                    getNotificationCenter().k(yt7.Q5, new vq0(j4, uq0Var.b, j5));
+                    mhdVar = mhdVar2;
+                    mhdVar.J(j, j5, uq0Var.a);
+                    j2 = j5;
+                    i2--;
+                    size--;
+                } else {
+                    j2 = j3;
+                    mhdVar = mhdVar2;
+                }
+                i2++;
+                j4 = j;
+                mhdVar2 = mhdVar;
+                j3 = j2;
             }
         }
-        this.a.put(j3, j2);
-        e Q2 = LaunchActivity.Q();
-        m7d b2 = m7d.b(this.currentAccount, j, j2, null, null, 5, 0, 0L, null, false, null, null, 0, false, false);
-        b2.d = j3;
-        vx0 vx0Var = new vx0(LaunchActivity.H1, null);
-        vx0Var.B(false);
-        vx0Var.C0 = true;
-        vx0Var.m0 = LaunchActivity.H1;
-        vx0Var.x(Q2, b2);
-        vx0Var.show();
+    }
+
+    public final void i(long j, long j2, boolean z) {
+        SharedPreferences.Editor edit = this.e.edit();
+        edit.putBoolean(j + "_" + j2, z).apply();
     }
 }

@@ -1,38 +1,30 @@
 package defpackage;
 
-import android.view.MotionEvent;
+import android.util.SparseArray;
 import org.telegram.tgnet.TLRPC;
-public abstract class ndc {
-    public String[] a = new String[0];
+public final class ndc extends qp {
+    public final vdc c;
 
-    public boolean a() {
-        return false;
+    public ndc(vdc vdcVar) {
+        this.c = vdcVar;
     }
 
-    public String[] b() {
-        return this.a;
-    }
-
-    public boolean c() {
-        return false;
-    }
-
-    public boolean d(gdc gdcVar, MotionEvent motionEvent) {
-        return false;
-    }
-
-    public boolean e(gdc gdcVar, la9 la9Var, MotionEvent motionEvent) {
-        return false;
-    }
-
-    public abstract void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z);
-
-    public abstract void h(TLRPC.StickerSetCovered stickerSetCovered);
-
-    public void i(String[] strArr) {
-        this.a = strArr;
-    }
-
-    public void f(int i, Object obj, TLRPC.Document document, boolean z) {
+    @Override
+    public final int i(int i) {
+        vdc vdcVar = this.c;
+        ie9 adapter = vdcVar.n.getAdapter();
+        udc udcVar = vdcVar.s;
+        if (adapter == udcVar) {
+            if ((udcVar.d.get(i) instanceof Integer) || i >= udcVar.x) {
+                return udcVar.w;
+            }
+            return 1;
+        }
+        pcb pcbVar = vdcVar.w;
+        SparseArray sparseArray = pcbVar.s;
+        if (i != pcbVar.E && (sparseArray.get(i) == null || (sparseArray.get(i) instanceof TLRPC.Document))) {
+            return 1;
+        }
+        return pcbVar.e.a();
     }
 }

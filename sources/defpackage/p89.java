@@ -1,30 +1,225 @@
 package defpackage;
-public abstract class p89 {
-    public static final int[] a = {2130968630, 2130968632, 2130968633, 2130968737, 2130968738, 2130968739, 2130968740, 2130968741, 2130968742, 2130968747, 2130968756, 2130968757, 2130968777, 2130968802, 2130968803, 2130968804, 2130968805, 2130968806, 2130968813, 2130968818, 2130968849, 2130968883, 2130968899, 2130968902, 2130968903, 2130968945, 2130968948, 2130968976, 2130968985};
-    public static final int[] b = {16842931};
-    public static final int[] c = {16843071};
-    public static final int[] d = {2130968630, 2130968632, 2130968720, 2130968802, 2130968948, 2130968985};
-    public static final int[] e = {16842994, 2130968645, 2130968646, 2130968837, 2130968838, 2130968880, 2130968933, 2130968934};
-    public static final int[] f = {16843033, 2130968940, 2130968974, 2130968975};
-    public static final int[] g = {16843074, 2130968971, 2130968972, 2130968973};
-    public static final int[] h = {16842804, 16843117, 16843118, 16843119, 16843120, 16843666, 16843667};
-    public static final int[] i = {16842804, 2130968625, 2130968626, 2130968627, 2130968628, 2130968629, 2130968762, 2130968763, 2130968764, 2130968765, 2130968767, 2130968768, 2130968769, 2130968770, 2130968778, 2130968784, 2130968786, 2130968796, 2130968826, 2130968832, 2130968954, 2130968965};
-    public static final int[] j = {16842839, 16842926, 2130968576, 2130968577, 2130968578, 2130968579, 2130968580, 2130968581, 2130968582, 2130968583, 2130968584, 2130968585, 2130968586, 2130968587, 2130968588, 2130968590, 2130968591, 2130968592, 2130968593, 2130968594, 2130968595, 2130968596, 2130968597, 2130968598, 2130968599, 2130968600, 2130968601, 2130968602, 2130968603, 2130968604, 2130968605, 2130968606, 2130968607, 2130968608, 2130968611, 2130968612, 2130968613, 2130968614, 2130968615, 2130968624, 2130968637, 2130968638, 2130968639, 2130968640, 2130968641, 2130968642, 2130968648, 2130968649, 2130968716, 2130968717, 2130968724, 2130968725, 2130968726, 2130968727, 2130968728, 2130968729, 2130968730, 2130968731, 2130968732, 2130968734, 2130968744, 2130968753, 2130968754, 2130968755, 2130968758, 2130968760, 2130968772, 2130968773, 2130968774, 2130968775, 2130968776, 2130968804, 2130968812, 2130968833, 2130968834, 2130968835, 2130968836, 2130968839, 2130968840, 2130968841, 2130968842, 2130968843, 2130968844, 2130968845, 2130968846, 2130968847, 2130968892, 2130968893, 2130968894, 2130968898, 2130968900, 2130968907, 2130968908, 2130968909, 2130968910, 2130968918, 2130968924, 2130968925, 2130968926, 2130968937, 2130968938, 2130968952, 2130968955, 2130968956, 2130968957, 2130968958, 2130968959, 2130968960, 2130968961, 2130968962, 2130968963, 2130968964, 2130968987, 2130968988, 2130968990, 2130968991, 2130969010, 2130969018, 2130969019, 2130969020, 2130969021, 2130969022, 2130969023, 2130969024, 2130969025, 2130969026, 2130969027};
-    public static final int[] k = {2130968617};
-    public static final int[] l = {16843016, 2130968713, 2130968714, 2130968715};
-    public static final int[] m = {16843015, 2130968643, 2130968650, 2130968651};
-    public static final int[] n = {16842927, 16842948, 16843046, 16843047, 16843048, 2130968757, 2130968759, 2130968861, 2130968931};
-    public static final int[] o = {16843436, 16843437};
-    public static final int[] p = {16842766, 16842960, 16843156, 16843230, 16843231, 16843232};
-    public static final int[] q = {16842754, 16842766, 16842960, 16843014, 16843156, 16843230, 16843231, 16843233, 16843234, 16843235, 16843236, 16843237, 16843375, 2130968589, 2130968609, 2130968610, 2130968619, 2130968736, 2130968807, 2130968808, 2130968886, 2130968930, 2130968992};
-    public static final int[] r = {16842926, 16843052, 16843053, 16843054, 16843055, 16843056, 16843057, 2130968901, 2130968942};
-    public static final int[] s = {16843126, 16843465, 2130968887};
-    public static final int[] t = {2130968888, 2130968891};
-    public static final int[] u = {16842970, 16843039, 16843296, 16843364, 2130968719, 2130968735, 2130968752, 2130968801, 2130968809, 2130968831, 2130968904, 2130968905, 2130968915, 2130968916, 2130968943, 2130968949, 2130969011};
-    public static final int[] v = {16842930, 16843126, 16843131, 16843362, 2130968899};
-    public static final int[] w = {16842901, 16842902, 16842903, 16842904, 16842906, 16842907, 16843105, 16843106, 16843107, 16843108, 16843692, 16844165, 2130968786, 2130968796, 2130968954, 2130968965};
-    public static final int[] x = {16842927, 16843072, 2130968644, 2130968721, 2130968722, 2130968737, 2130968738, 2130968739, 2130968740, 2130968741, 2130968742, 2130968849, 2130968850, 2130968860, 2130968879, 2130968881, 2130968882, 2130968899, 2130968945, 2130968946, 2130968947, 2130968976, 2130968977, 2130968978, 2130968979, 2130968980, 2130968981, 2130968982, 2130968983, 2130968984};
-    public static final int[] y = {16842752, 16842970, 2130968889, 2130968890, 2130968966};
-    public static final int[] z = {16842964, 2130968634, 2130968635};
-    public static final int[] A = {16842960, 16842994, 16842995};
+
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.TextPaint;
+public final class p89 {
+    public final jw3 a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final t89 e;
+    public final TextPaint f;
+    public RectF g;
+
+    public p89(jw3 jw3Var, Layout layout, Spanned spanned, t89 t89Var) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        this.a = jw3Var;
+        this.e = t89Var;
+        this.f = layout.getPaint();
+        t89Var.c = spanned.getSpanStart(t89Var);
+        boolean z4 = t89Var.a;
+        int spanEnd = spanned.getSpanEnd(t89Var);
+        t89Var.d = spanEnd;
+        if (spanEnd - 1 >= 0 && spanEnd < spanned.length() && spanned.charAt(t89Var.d) != '\n' && spanned.charAt(t89Var.d - 1) == '\n') {
+            t89Var.d--;
+        }
+        int lineForOffset = layout.getLineForOffset(t89Var.c);
+        int lineForOffset2 = layout.getLineForOffset(t89Var.d);
+        if (lineForOffset2 - lineForOffset < 1) {
+            z = true;
+        } else {
+            z = false;
+        }
+        t89Var.f = z;
+        if (lineForOffset <= 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        t89Var.h = z2;
+        if (lineForOffset2 + 1 >= layout.getLineCount()) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        t89Var.n = z3;
+        if (z4) {
+            int lineTop = layout.getLineTop(lineForOffset);
+            if (t89Var.f) {
+                i4 = 0;
+            } else {
+                if (t89Var.h) {
+                    i3 = 2;
+                } else {
+                    i3 = 0;
+                }
+                i4 = i3 + 3;
+            }
+            this.b = ul.M(3 - i4) + lineTop;
+            int lineBottom = layout.getLineBottom(lineForOffset2);
+            if (t89Var.f) {
+                i6 = 0;
+            } else {
+                if (t89Var.n) {
+                    i5 = 2;
+                } else {
+                    i5 = 0;
+                }
+                i6 = i5 + 3;
+            }
+            this.c = lineBottom - ul.M(2 - i6);
+        } else {
+            int lineTop2 = layout.getLineTop(lineForOffset);
+            if (t89Var.f) {
+                i = 1;
+            } else {
+                i = 2;
+            }
+            this.b = ul.M(3 - i) + lineTop2;
+            int lineBottom2 = layout.getLineBottom(lineForOffset2);
+            if (t89Var.f) {
+                i2 = 1;
+            } else {
+                i2 = 2;
+            }
+            this.c = lineBottom2 - ul.M(2 - i2);
+        }
+        t89Var.r = false;
+        float f = 0.0f;
+        while (lineForOffset <= lineForOffset2) {
+            f = Math.max(f, layout.getLineRight(lineForOffset));
+            if (layout.getLineLeft(lineForOffset) > 0.0f) {
+                t89Var.r = true;
+            }
+            lineForOffset++;
+        }
+        this.d = (int) Math.ceil(f);
+        if (z4 && jw3Var != null && t89Var.K == null) {
+            t89Var.K = new ff4(jw3Var);
+        }
+    }
+
+    public final void a(Canvas canvas, int i, int i2) {
+        int M;
+        int i3;
+        Path path;
+        Path path2;
+        Path path3;
+        int i4;
+        float f;
+        Path path4;
+        Path path5;
+        Path path6;
+        t89 t89Var = this.e;
+        int i5 = t89Var.J;
+        float[] fArr = t89Var.E;
+        boolean z = t89Var.a;
+        Paint paint = t89Var.y;
+        Paint paint2 = t89Var.G;
+        float[] fArr2 = t89Var.H;
+        Drawable drawable = t89Var.x;
+        if (i5 != i2) {
+            t89Var.J = i2;
+            drawable.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
+            paint2.setColor(i2);
+            paint.setColor(qo2.o(i2, 30));
+        }
+        if (z) {
+            M = i;
+        } else {
+            M = ul.M(32.0f) + this.d;
+        }
+        if (M >= i * 0.95d) {
+            i3 = i;
+        } else {
+            i3 = M;
+        }
+        canvas.save();
+        canvas.translate(0.0f, 0.0f);
+        RectF rectF = ul.P;
+        int i6 = this.b;
+        float f2 = i6;
+        float f3 = i3;
+        int i7 = i3;
+        int i8 = this.c;
+        float f4 = i8;
+        rectF.set(0.0f, f2, f3, f4);
+        fArr[7] = 0.0f;
+        fArr[6] = 0.0f;
+        fArr[1] = 0.0f;
+        fArr[0] = 0.0f;
+        float M2 = ul.M(4.0f);
+        fArr[5] = M2;
+        fArr[4] = M2;
+        fArr[3] = M2;
+        fArr[2] = M2;
+        path = t89Var.F;
+        path.rewind();
+        path2 = t89Var.F;
+        Path.Direction direction = Path.Direction.CW;
+        path2.addRoundRect(rectF, fArr, direction);
+        path3 = t89Var.F;
+        canvas.drawPath(path3, paint);
+        if (z && this.a != null && t89Var.K != null) {
+            if (this.g == null) {
+                this.g = new RectF();
+            }
+            int M3 = ul.M(3.333f);
+            i4 = i8;
+            f = f2;
+            t89Var.K.c(canvas, this.g, i7 - M3, i8 - M3, i2, t89Var.e, b());
+        } else {
+            i4 = i8;
+            f = f2;
+        }
+        rectF.set(-ul.M(3.0f), f, 0.0f, f4);
+        float M4 = ul.M(4.0f);
+        fArr2[7] = M4;
+        fArr2[6] = M4;
+        fArr2[1] = M4;
+        fArr2[0] = M4;
+        fArr2[5] = 0.0f;
+        fArr2[4] = 0.0f;
+        fArr2[3] = 0.0f;
+        fArr2[2] = 0.0f;
+        path4 = t89Var.I;
+        path4.rewind();
+        path5 = t89Var.I;
+        path5.addRoundRect(rectF, fArr2, direction);
+        path6 = t89Var.I;
+        canvas.drawPath(path6, paint2);
+        if (!t89Var.r) {
+            int intrinsicHeight = (int) (((i6 + i4) - drawable.getIntrinsicHeight()) / 2.0f);
+            if (intrinsicHeight > ul.M(8.0f) + i6) {
+                intrinsicHeight = ul.M(4.0f) + i6;
+            }
+            drawable.setBounds((i7 - drawable.getIntrinsicWidth()) - ul.M(4.0f), intrinsicHeight, i7 - ul.M(4.0f), drawable.getIntrinsicHeight() + intrinsicHeight);
+            drawable.setAlpha(255);
+            drawable.draw(canvas);
+        }
+        canvas.restore();
+    }
+
+    public final boolean b() {
+        if (this.e.a && this.c - this.b > this.f.getTextSize() * 1.3f * 3.0f) {
+            return true;
+        }
+        return false;
+    }
 }

@@ -1,17 +1,32 @@
 package defpackage;
-public final class l5e implements gx7 {
-    public static final l5e a = new Object();
 
-    static {
-        wub.z(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, new bwd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+import java.util.Arrays;
+public final class l5e {
+    public final pif a;
+    public final Boolean b;
+    public final qpf c;
+
+    public l5e(g0e g0eVar) {
+        this.a = (pif) g0eVar.b;
+        this.b = (Boolean) g0eVar.c;
+        this.c = (qpf) g0eVar.d;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw new ClassCastException();
+        if (!(obj instanceof l5e)) {
+            return false;
+        }
+        l5e l5eVar = (l5e) obj;
+        if (o3f.a(this.a, l5eVar.a) && o3f.a(this.b, l5eVar.b) && o3f.a(null, null) && o3f.a(this.c, l5eVar.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
     }
 }

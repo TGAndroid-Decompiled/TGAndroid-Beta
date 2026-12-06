@@ -1,10 +1,10 @@
 package defpackage;
-public interface s5a {
-    boolean c();
+public final class s5a {
+    public final byte[] a;
+    public final byte[] b;
 
-    boolean d();
-
-    r5a e(long j);
-
-    long h();
+    public s5a(byte[] bArr, byte[] bArr2) {
+        this.a = bArr;
+        this.b = bArr2;
+    }
 }

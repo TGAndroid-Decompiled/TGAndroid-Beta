@@ -1,20 +1,30 @@
 package defpackage;
 
-import org.telegram.ui.PhotoViewer;
-public final class rh8 implements Runnable {
-    public final PhotoViewer a;
+import android.net.Uri;
+public final class rh8 implements mkc {
+    public final byte a;
+    public final wh8 b;
+    public final boolean c;
 
-    public rh8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    public rh8(wh8 wh8Var, boolean z, byte b) {
+        this.a = b;
+        this.b = wh8Var;
+        this.c = z;
     }
 
     @Override
-    public final void run() {
-        PhotoViewer photoViewer = this.a;
-        e97 e97Var = photoViewer.S4;
-        if (e97Var == null) {
-            return;
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = this.c;
+        wh8 wh8Var = this.b;
+        Uri uri = (Uri) obj;
+        switch (b) {
+            case 0:
+                h41.F(wh8Var.b.f0, z).j();
+                return;
+            default:
+                h41.F(wh8Var.b.f0, z).j();
+                return;
         }
-        ze4.H(e97Var.K1).d0(photoViewer.S4.F0(), true, false);
     }
 }

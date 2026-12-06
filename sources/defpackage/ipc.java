@@ -1,14 +1,8 @@
 package defpackage;
+public abstract class ipc {
+    public static final int a = 0;
 
-import java.util.LinkedHashMap;
-public final class ipc {
-    public final LinkedHashMap a = new LinkedHashMap();
-
-    public final void a() {
-        LinkedHashMap linkedHashMap = this.a;
-        for (epc epcVar : linkedHashMap.values()) {
-            epcVar.a();
-        }
-        linkedHashMap.clear();
+    static {
+        zad.b.g();
     }
 }

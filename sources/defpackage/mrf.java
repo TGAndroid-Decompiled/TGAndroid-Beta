@@ -1,4 +1,3 @@
 package defpackage;
-public interface mrf {
-    ey zza();
+public final class mrf extends hcd implements fn5 {
 }

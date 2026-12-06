@@ -1,67 +1,34 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class dg3 extends ata implements slb {
-    public final String r;
-    public final bmb s;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+public final class dg3 implements hg3 {
+    public final byte a;
+    public final gg3 b;
+    public final Runnable c;
+    public final long d;
+    public final long e;
+    public final TimeUnit f;
 
-    public dg3(String str, bmb bmbVar) {
-        super(new xlb[2], new ylb[2]);
-        this.r = str;
-        q(1024);
-        this.s = bmbVar;
+    public dg3(gg3 gg3Var, Runnable runnable, long j, long j2, TimeUnit timeUnit, byte b) {
+        this.a = b;
+        this.b = gg3Var;
+        this.c = runnable;
+        this.d = j;
+        this.e = j2;
+        this.f = timeUnit;
     }
 
     @Override
-    public final rb3 f() {
-        return new xlb();
-    }
-
-    @Override
-    public final tb3 g() {
-        return new fta(this);
-    }
-
-    @Override
-    public final String getName() {
-        return this.r;
-    }
-
-    @Override
-    public final pb3 h(Throwable th) {
-        return new Exception("Unexpected decode error", th);
-    }
-
-    @Override
-    public final pb3 i(rb3 rb3Var, tb3 tb3Var, boolean z) {
-        xlb xlbVar = (xlb) rb3Var;
-        ylb ylbVar = (ylb) tb3Var;
-        try {
-            ByteBuffer byteBuffer = xlbVar.c;
-            byteBuffer.getClass();
-            byte[] array = byteBuffer.array();
-            int limit = byteBuffer.limit();
-            bmb bmbVar = this.s;
-            if (z) {
-                bmbVar.reset();
-            }
-            rlb l = bmbVar.l(0, limit, array);
-            long j = xlbVar.e;
-            long j2 = xlbVar.r;
-            ylbVar.timeUs = j;
-            ylbVar.a = l;
-            if (j2 != Long.MAX_VALUE) {
-                j = j2;
-            }
-            ylbVar.b = j;
-            ylbVar.shouldBeSkipped = false;
-            return null;
-        } catch (tlb e) {
-            return e;
+    public final ScheduledFuture a(bu9 bu9Var) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        gg3 gg3Var = this.b;
+        switch (b) {
+            case 0:
+                return gg3Var.b.scheduleAtFixedRate(new eg3(gg3Var, runnable, bu9Var, (byte) 0), this.d, this.e, this.f);
+            default:
+                return gg3Var.b.scheduleWithFixedDelay(new eg3(gg3Var, runnable, bu9Var, (byte) 2), this.d, this.e, this.f);
         }
-    }
-
-    @Override
-    public final void b(long j) {
     }
 }

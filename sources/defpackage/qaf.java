@@ -1,47 +1,146 @@
 package defpackage;
 
 import android.content.Context;
-import com.google.android.gms.tasks.Task;
-import java.util.HashMap;
-public final class qaf {
-    public static puf j;
-    public static final bjd k;
-    public final String a;
-    public final String b;
-    public final w9f c;
-    public final hqa d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
-
-    static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        k = new bjd(objArr);
+import android.content.res.Resources;
+import android.net.Uri;
+import android.os.ParcelFileDescriptor;
+import android.os.Process;
+import android.os.StrictMode;
+import android.util.Log;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.MappedByteBuffer;
+import java.nio.channels.FileChannel;
+public abstract class qaf {
+    public static boolean a(File file, Resources resources, int i) {
+        InputStream inputStream;
+        try {
+            inputStream = resources.openRawResource(i);
+        } catch (Throwable th) {
+            th = th;
+            inputStream = null;
+        }
+        try {
+            boolean b = b(file, inputStream);
+            if (inputStream != null) {
+                try {
+                    inputStream.close();
+                } catch (IOException unused) {
+                }
+            }
+            return b;
+        } catch (Throwable th2) {
+            th = th2;
+            if (inputStream != null) {
+                try {
+                    inputStream.close();
+                } catch (IOException unused2) {
+                }
+            }
+            throw th;
+        }
     }
 
-    public qaf(Context context, hqa hqaVar, w9f w9fVar, String str) {
-        int i;
-        this.a = context.getPackageName();
-        this.b = yo2.a(context);
-        this.d = hqaVar;
-        this.c = w9fVar;
-        fcf.n();
-        this.g = str;
-        ng9.H0();
-        this.e = ng9.N0(new jl7(this, (byte) 5));
-        ng9.H0();
-        hqaVar.getClass();
-        this.f = ng9.N0(new faf(hqaVar, (byte) 0));
-        bjd bjdVar = k;
-        if (bjdVar.containsKey(str)) {
-            i = zu3.d(context, (String) bjdVar.get(str), false);
-        } else {
-            i = -1;
+    public static boolean b(File file, InputStream inputStream) {
+        FileOutputStream fileOutputStream;
+        StrictMode.ThreadPolicy allowThreadDiskWrites = StrictMode.allowThreadDiskWrites();
+        FileOutputStream fileOutputStream2 = null;
+        try {
+            try {
+                fileOutputStream = new FileOutputStream(file, false);
+            } catch (IOException e) {
+                e = e;
+            }
+        } catch (Throwable th) {
+            th = th;
         }
-        this.h = i;
+        try {
+            byte[] bArr = new byte[1024];
+            while (true) {
+                int read = inputStream.read(bArr);
+                if (read != -1) {
+                    fileOutputStream.write(bArr, 0, read);
+                } else {
+                    try {
+                        break;
+                    } catch (IOException unused) {
+                    }
+                }
+            }
+            fileOutputStream.close();
+            StrictMode.setThreadPolicy(allowThreadDiskWrites);
+            return true;
+        } catch (IOException e2) {
+            e = e2;
+            fileOutputStream2 = fileOutputStream;
+            Log.e("TypefaceCompatUtil", "Error copying resource contents to temp file: " + e.getMessage());
+            if (fileOutputStream2 != null) {
+                try {
+                    fileOutputStream2.close();
+                } catch (IOException unused2) {
+                }
+            }
+            StrictMode.setThreadPolicy(allowThreadDiskWrites);
+            return false;
+        } catch (Throwable th2) {
+            th = th2;
+            fileOutputStream2 = fileOutputStream;
+            if (fileOutputStream2 != null) {
+                try {
+                    fileOutputStream2.close();
+                } catch (IOException unused3) {
+                }
+            }
+            StrictMode.setThreadPolicy(allowThreadDiskWrites);
+            throw th;
+        }
+    }
+
+    public static File c(Context context) {
+        File cacheDir = context.getCacheDir();
+        if (cacheDir == null) {
+            return null;
+        }
+        String str = ".font" + Process.myPid() + "-" + Process.myTid() + "-";
+        for (int i = 0; i < 100; i++) {
+            File file = new File(cacheDir, to9.k(i, str));
+            if (file.createNewFile()) {
+                return file;
+            }
+        }
+        return null;
+    }
+
+    public static MappedByteBuffer d(Context context, Uri uri) {
+        ParcelFileDescriptor openFileDescriptor;
+        try {
+            openFileDescriptor = context.getContentResolver().openFileDescriptor(uri, "r", null);
+        } catch (IOException unused) {
+        }
+        if (openFileDescriptor == null) {
+            if (openFileDescriptor != null) {
+                openFileDescriptor.close();
+                return null;
+            }
+            return null;
+        }
+        FileInputStream fileInputStream = new FileInputStream(openFileDescriptor.getFileDescriptor());
+        try {
+            FileChannel channel = fileInputStream.getChannel();
+            MappedByteBuffer map = channel.map(FileChannel.MapMode.READ_ONLY, 0L, channel.size());
+            fileInputStream.close();
+            openFileDescriptor.close();
+            return map;
+        } catch (Throwable th) {
+            try {
+                fileInputStream.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
+        }
     }
 }

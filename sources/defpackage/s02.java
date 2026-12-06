@@ -1,16 +1,65 @@
 package defpackage;
 
-import android.graphics.RectF;
-import java.util.HashMap;
-public final class s02 {
-    public long c;
-    public long d;
-    public int e;
-    public float[] i;
-    public final RectF a = new RectF();
-    public final RectF b = new RectF();
-    public int f = Integer.MAX_VALUE;
-    public int g = Integer.MAX_VALUE;
-    public int h = -1;
-    public final HashMap j = new HashMap();
+import android.content.Context;
+import android.view.View;
+public final class s02 extends md0 {
+    public final byte e;
+
+    public s02(byte b, Context context, boolean z) {
+        super(context, z);
+        this.e = b;
+    }
+
+    @Override
+    public final void invalidate() {
+        switch (this.e) {
+            case 1:
+                if (bn5.c) {
+                    bn5.b.add(this);
+                    return;
+                } else {
+                    super.invalidate();
+                    return;
+                }
+            default:
+                super.invalidate();
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int j;
+        switch (this.e) {
+            case 0:
+                int i3 = this.a.n;
+                if (i3 == 0) {
+                    j = 0;
+                } else {
+                    j = iq1.j(i3, 1, 20, 24);
+                }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(ul.M(j), 1073741824), i2);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        switch (this.e) {
+            case 1:
+                if (bn5.c) {
+                    bn5.b.add(this);
+                    return;
+                } else {
+                    super.invalidate(i, i2, i3, i4);
+                    return;
+                }
+            default:
+                super.invalidate(i, i2, i3, i4);
+                return;
+        }
+    }
 }

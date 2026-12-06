@@ -1,83 +1,88 @@
 package defpackage;
 
-import java.lang.reflect.Modifier;
-import java.nio.ByteBuffer;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public abstract class fx7 {
-    public static final Logger a = Logger.getLogger(fx7.class.getName());
-    public static final HashMap b = new HashMap();
+import android.text.TextUtils;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class fx7 implements mkc {
+    public final int[] a;
+    public final g61 b;
+    public final g61 c;
+    public final TLRPC.TL_messages_requestUrlAuth d;
+    public final qy0 e;
+    public final boolean f;
+    public final String g;
+    public final TLRPC.UrlAuthResult h;
+    public final String[] i;
+    public final boolean j;
+    public final uw0 k;
+    public final String l;
+    public final nvb m;
 
-    static {
-        HashSet hashSet = new HashSet();
-        hashSet.add(wb3.class);
-        hashSet.add(qy9.class);
-        hashSet.add(rg0.class);
-        hashSet.add(t94.class);
-        hashSet.add(ex7.class);
-        hashSet.add(h19.class);
-        hashSet.add(w40.class);
-        hashSet.add(u94.class);
-        hashSet.add(ev3.class);
-        hashSet.add(nb3.class);
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            Class cls = (Class) it.next();
-            rg3 rg3Var = (rg3) cls.getAnnotation(rg3.class);
-            int[] tags = rg3Var.tags();
-            int objectTypeIndication = rg3Var.objectTypeIndication();
-            Map map = (Map) b.get(Integer.valueOf(objectTypeIndication));
-            if (map == null) {
-                map = new HashMap();
-            }
-            for (int i : tags) {
-                map.put(Integer.valueOf(i), cls);
-            }
-            b.put(Integer.valueOf(objectTypeIndication), map);
-        }
+    public fx7(int[] iArr, g61 g61Var, g61 g61Var2, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, qy0 qy0Var, boolean z, String str, TLRPC.UrlAuthResult urlAuthResult, String[] strArr, boolean z2, uw0 uw0Var, String str2, nvb nvbVar) {
+        this.a = iArr;
+        this.b = g61Var;
+        this.c = g61Var2;
+        this.d = tL_messages_requestUrlAuth;
+        this.e = qy0Var;
+        this.f = z;
+        this.g = str;
+        this.h = urlAuthResult;
+        this.i = strArr;
+        this.j = z2;
+        this.k = uw0Var;
+        this.l = str2;
+        this.m = nvbVar;
     }
 
-    public static rg0 a(int i, ByteBuffer byteBuffer) {
-        rg0 rg0Var;
-        int i2 = lye.i(byteBuffer);
-        Integer valueOf = Integer.valueOf(i);
-        HashMap hashMap = b;
-        Map map = (Map) hashMap.get(valueOf);
-        if (map == null) {
-            map = (Map) hashMap.get(-1);
+    @Override
+    public final void a(Object obj) {
+        int[] iArr = this.a;
+        g61 g61Var = this.b;
+        g61 g61Var2 = this.c;
+        final TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth = this.d;
+        final qy0 qy0Var = this.e;
+        final boolean z = this.f;
+        final String str = this.g;
+        final TLRPC.UrlAuthResult urlAuthResult = this.h;
+        final String[] strArr = this.i;
+        final boolean z2 = this.j;
+        final uw0 uw0Var = this.k;
+        final String str2 = this.l;
+        final nvb nvbVar = this.m;
+        final Integer num = (Integer) obj;
+        if (iArr[0] != num.intValue() && !g61Var.R && !g61Var2.R) {
+            final wd wdVar = new wd(3, null, a.b);
+            wdVar.t(200L);
+            ConnectionsManager.getInstance(num.intValue()).sendRequestTyped(tL_messages_requestUrlAuth, new sc((byte) 0), new fkc() {
+                @Override
+                public final void a(Object obj2, Object obj3) {
+                    CharSequence N2;
+                    TLRPC.UrlAuthResult urlAuthResult2 = (TLRPC.UrlAuthResult) obj2;
+                    TLRPC.TL_error tL_error = (TLRPC.TL_error) obj3;
+                    wd.this.dismiss();
+                    qy0 qy0Var2 = qy0Var;
+                    if (urlAuthResult2 != null) {
+                        qy0Var2.dismiss();
+                        ix7.b(z, num.intValue(), tL_messages_requestUrlAuth, urlAuthResult2, str, urlAuthResult, strArr[0], z2, uw0Var);
+                    } else if (tL_error != null) {
+                        if ("URL_EXPIRED".equalsIgnoreCase(tL_error.text)) {
+                            qy0Var2.dismiss();
+                            h41 a = ix7.a();
+                            String M0 = fg6.M0(2131753114, null);
+                            String str3 = str2;
+                            if (TextUtils.isEmpty(str3)) {
+                                N2 = fg6.M0(2131753115, null);
+                            } else {
+                                N2 = ul.N2(svb.w0(svb.vj, nvbVar), fg6.a0(null, null, 2131753116, str3));
+                            }
+                            a.I(2131624012, M0, N2).j();
+                            return;
+                        }
+                        er8.u(qy0Var2.E, qy0Var2.H0, tL_error, false);
+                    }
+                }
+            });
         }
-        Class cls = (Class) map.get(Integer.valueOf(i2));
-        Logger logger = a;
-        if (cls != null && !cls.isInterface() && !Modifier.isAbstract(cls.getModifiers())) {
-            try {
-                rg0Var = (rg0) cls.newInstance();
-            } catch (Exception e) {
-                logger.log(Level.SEVERE, "Couldn't instantiate BaseDescriptor class " + cls + " for objectTypeIndication " + i + " and tag " + i2, (Throwable) e);
-                xob.d(e);
-                return null;
-            }
-        } else {
-            logger.warning("No ObjectDescriptor found for objectTypeIndication " + Integer.toHexString(i) + " and tag " + Integer.toHexString(i2) + " found: " + cls);
-            rg0Var = new Object();
-        }
-        rg0Var.a = i2;
-        int a2 = lye.a(byteBuffer.get());
-        rg0Var.b = a2 & 127;
-        int i3 = 1;
-        while ((a2 >>> 7) == 1) {
-            a2 = lye.a(byteBuffer.get());
-            i3++;
-            rg0Var.b = (rg0Var.b << 7) | (a2 & 127);
-        }
-        rg0Var.c = i3;
-        ByteBuffer slice = byteBuffer.slice();
-        slice.limit(rg0Var.b);
-        rg0Var.b(slice);
-        byteBuffer.position(byteBuffer.position() + rg0Var.b);
-        return rg0Var;
     }
 }

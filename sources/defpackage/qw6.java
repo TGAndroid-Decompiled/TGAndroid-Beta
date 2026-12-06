@@ -1,32 +1,36 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class qw6 {
-    public final boolean a;
-    public final String b;
-    public final String c;
+import java.util.ArrayList;
+public final class qw6 implements Runnable {
+    public final byte a = 2;
+    public final Object b;
+    public final boolean c;
+    public final ArrayList d;
+    public final byte e;
 
-    public qw6(String str, String str2, boolean z) {
-        this.a = z;
-        this.b = str;
-        this.c = str2;
+    public qw6(yw6 yw6Var, boolean z, int i, ArrayList arrayList) {
+        this.b = yw6Var;
+        this.c = z;
+        this.e = i;
+        this.d = arrayList;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && qw6.class == obj.getClass()) {
-                qw6 qw6Var = (qw6) obj;
-                if (this.a == qw6Var.a && Objects.equals(this.b, qw6Var.b) && Objects.equals(this.c, qw6Var.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qw6.run():void");
     }
 
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.a), this.b, this.c);
+    public qw6(yw6 yw6Var, boolean z, ArrayList arrayList, int i) {
+        this.b = yw6Var;
+        this.c = z;
+        this.d = arrayList;
+        this.e = i;
+    }
+
+    public qw6(r78 r78Var, ArrayList arrayList, int i, boolean z) {
+        this.b = r78Var;
+        this.d = arrayList;
+        this.e = i;
+        this.c = z;
     }
 }

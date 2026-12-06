@@ -1,20 +1,25 @@
 package defpackage;
-public final class km6 implements n16 {
-    public static final km6 a = new Object();
-    public static final ft8 b = new ft8("kotlin.Long", et8.e);
+
+import android.view.View;
+public final class km6 implements rd9, td {
+    public final lm6 a;
 
     @Override
-    public final void b(a40 a40Var, Object obj) {
-        a40Var.e(((Number) obj).longValue());
+    public final void c(float f, float f2, int i, View view) {
+        this.a.Z(i);
     }
 
     @Override
-    public final Object c(etf etfVar) {
-        return Long.valueOf(etfVar.g());
+    public final boolean o0(View view) {
+        return false;
     }
 
     @Override
-    public final ifa d() {
-        return b;
+    public final void r(wd wdVar, int i) {
+        this.a.b0();
+    }
+
+    @Override
+    public final void Q(View view, float f, float f2) {
     }
 }

@@ -1,19 +1,21 @@
 package defpackage;
+public enum ti6 implements l39 {
+    REASON_UNKNOWN(0),
+    MESSAGE_TOO_OLD(1),
+    CACHE_FULL(2),
+    PAYLOAD_TOO_BIG(3),
+    MAX_RETRIES_REACHED(4),
+    INVALID_PAYLOD(5),
+    SERVER_ERROR(6);
+    
+    public final byte a;
 
-import java.util.logging.Logger;
-public abstract class ti6 {
-    public static ti6 a(Class cls) {
-        if (System.getProperty("java.vm.name").equalsIgnoreCase("Dalvik")) {
-            String simpleName = cls.getSimpleName();
-            nk nkVar = new nk((byte) 0);
-            nkVar.b = simpleName;
-            return nkVar;
-        }
-        String simpleName2 = cls.getSimpleName();
-        nk nkVar2 = new nk((byte) 1);
-        nkVar2.b = Logger.getLogger(simpleName2);
-        return nkVar2;
+    ti6(int i) {
+        this.a = i;
     }
 
-    public abstract void b(String str);
+    @Override
+    public final int a() {
+        return this.a;
+    }
 }

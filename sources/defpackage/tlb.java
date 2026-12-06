@@ -1,3 +1,10 @@
 package defpackage;
-public final class tlb extends pb3 {
+
+import java.util.ArrayList;
+public final class tlb {
+    public final ArrayList a;
+
+    public tlb(ArrayList arrayList) {
+        this.a = arrayList;
+    }
 }

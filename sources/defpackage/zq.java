@@ -1,13 +1,8 @@
 package defpackage;
 
-import android.os.LocaleList;
+import android.view.textclassifier.TextClassifier;
 import android.widget.TextView;
-public abstract class zq {
-    public static LocaleList a(String str) {
-        return LocaleList.forLanguageTags(str);
-    }
-
-    public static void b(TextView textView, LocaleList localeList) {
-        textView.setTextLocales(localeList);
-    }
+public final class zq {
+    public TextView a;
+    public TextClassifier b;
 }

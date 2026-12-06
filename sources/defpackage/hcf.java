@@ -1,57 +1,36 @@
 package defpackage;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import android.os.Bundle;
+import java.util.ArrayList;
 public abstract class hcf {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String j;
+    public static acf a;
+
+    public static final ArrayList a(ArrayList arrayList) {
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
         int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
-            }
-            Object obj = objArr[i2];
-            if (obj == null) {
-                j = "null";
-            } else {
-                try {
-                    j = obj.toString();
-                } catch (Exception e) {
-                    String o = wx6.o(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(o), (Throwable) e);
-                    j = a10.j("<", o, " threw ", e.getClass().getName(), ">");
-                }
-            }
-            objArr[i2] = j;
-            i2++;
-        }
-        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
-                break;
-            }
-            sb.append((CharSequence) str, i3, indexOf);
-            sb.append(objArr[i]);
+        while (i < size) {
+            Object obj = arrayList.get(i);
             i++;
-            i3 = indexOf + 2;
+            cdd cddVar = (cdd) obj;
+            Bundle bundle = new Bundle();
+            bundle.putInt("event_type", cddVar.a);
+            bundle.putLong("event_timestamp", cddVar.b);
+            arrayList2.add(bundle);
         }
-        sb.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb.append(" [");
-            sb.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb.append(", ");
-                sb.append(objArr[i4]);
+        return arrayList2;
+    }
+
+    public static synchronized waf b(j9f j9fVar) {
+        waf wafVar;
+        synchronized (hcf.class) {
+            acf acfVar = a;
+            if (acfVar == null) {
+                acfVar = new acf((byte) 0);
+                a = acfVar;
             }
-            sb.append(']');
+            wafVar = (waf) acfVar.c(j9fVar);
         }
-        return sb.toString();
+        return wafVar;
     }
 }

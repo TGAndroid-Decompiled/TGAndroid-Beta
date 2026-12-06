@@ -1,13 +1,17 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
-public final class v55 {
-    public final c a;
-    public final TL_wallet.walletTransaction b;
+import org.telegram.tgnet.RequestDelegate;
+public final class v55 implements RequestDelegate {
+    public final byte a;
+    public final Object b;
 
-    public v55(c cVar, TL_wallet.walletTransaction wallettransaction) {
-        this.a = cVar;
-        this.b = wallettransaction;
+    public v55(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final void run(org.telegram.tgnet.TLObject r19, org.telegram.tgnet.TLRPC.TL_error r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v55.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
     }
 }

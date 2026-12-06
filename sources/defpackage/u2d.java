@@ -2,235 +2,227 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.PorterDuff;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.os.SystemClock;
+import android.text.InputFilter;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
+import android.view.ViewPropertyAnimator;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.math.RoundingMode;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import org.telegram.ui.ActionBar.e;
-public final class u2d extends e {
-    public final String[] a;
-    public final int[] b;
-    public final nnc c;
-    public final ArrayList d;
-    public ScrollView e;
-    public ImageView f;
-    public b61 h;
-    public int n;
-    public int r;
-    public int s;
-    public int w;
-    public int x;
-    public boolean y;
+import java.util.Locale;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Wallet.c;
+public final class u2d extends jhc implements ut7 {
+    public db6 E;
+    public LinearLayout F;
+    public TextView G;
+    public TextView H;
+    public TextView I;
+    public g61 J;
+    public boolean K;
+    public String L;
+    public boolean M;
+    public boolean N;
+    public int P;
+    public int Q;
+    public int R;
+    public long S;
+    public DecimalFormat U;
+    public boolean V;
+    public final boolean e;
+    public d2d f;
+    public EditTextBoldCursor h;
+    public gwb n;
+    public FrameLayout r;
+    public ImageView s;
+    public TextView w;
+    public TextView x;
+    public TextView y;
+    public int O = 6;
+    public final od T = new od(this, (byte) 13);
 
-    public u2d(ArrayList arrayList, nnc nncVar) {
-        super(null);
-        this.b = new int[3];
-        this.d = new ArrayList();
-        int i = 0;
-        String[] strArr = (String[]) arrayList.toArray(new String[0]);
-        this.a = strArr;
-        if (strArr.length != 12 && strArr.length != 24) {
-            zf6.i("Expected a 12- or 24-word recovery phrase");
-            throw null;
+    public u2d(boolean z) {
+        this.e = z;
+    }
+
+    public static int d0(u2d u2dVar) {
+        return u2dVar.currentAccount;
+    }
+
+    public static void f0(SpannableStringBuilder spannableStringBuilder, int i, CharSequence charSequence) {
+        int length = spannableStringBuilder.length();
+        spannableStringBuilder.append((CharSequence) String.valueOf(i));
+        spannableStringBuilder.setSpan(new rrc(), length, spannableStringBuilder.length(), 33);
+        spannableStringBuilder.append(' ').append(charSequence);
+    }
+
+    public static String h0(long j) {
+        BigDecimal stripTrailingZeros;
+        BigDecimal scale = BigDecimal.valueOf(j, 9).setScale(2, RoundingMode.DOWN);
+        if (scale.signum() == 0) {
+            stripTrailingZeros = new BigDecimal(BigInteger.ZERO, 0);
+        } else {
+            stripTrailingZeros = scale.stripTrailingZeros();
         }
-        this.c = nncVar;
-        ArrayList arrayList2 = new ArrayList();
-        for (int i2 = 0; i2 < this.a.length; i2 = tg4.g(i2, i2, 1, arrayList2)) {
+        return stripTrailingZeros.toPlainString();
+    }
+
+    public static BigDecimal l0(String str) {
+        if (TextUtils.isEmpty(str)) {
+            return BigDecimal.ZERO;
         }
-        Collections.shuffle(arrayList2);
-        while (true) {
-            int[] iArr = this.b;
-            if (i < iArr.length) {
-                iArr[i] = ((Integer) arrayList2.get(i)).intValue();
-                i++;
-            } else {
-                Arrays.sort(iArr);
-                return;
+        try {
+            BigDecimal bigDecimal = new BigDecimal(str.replace(',', '.'));
+            if (bigDecimal.signum() < 0) {
+                return BigDecimal.ZERO;
             }
+            return bigDecimal;
+        } catch (NumberFormatException unused) {
+            return BigDecimal.ZERO;
         }
     }
 
-    public final void Z() {
-        boolean z;
+    @Override
+    public final CharSequence a0() {
         int i;
-        if (this.h == null) {
-            return;
-        }
-        ArrayList arrayList = this.d;
-        boolean z2 = false;
-        if (arrayList.size() == this.b.length) {
-            z = true;
+        if (this.e) {
+            i = 2131742474;
         } else {
-            z = false;
+            i = 2131742573;
         }
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            z &= !((b3d) obj).getWord().isEmpty();
-        }
-        b61 b61Var = this.h;
-        if (z) {
-            i = 0;
-        } else {
-            i = 4;
-        }
-        b61Var.setVisibility(i);
-        b61 b61Var2 = this.h;
-        if (z && !this.y) {
-            z2 = true;
-        }
-        b61Var2.setEnabled(z2);
+        return fg6.M0(i, null);
+    }
+
+    @Override
+    public final boolean c0(yfc yfcVar, View view) {
+        return false;
     }
 
     @Override
     public final View createView(Context context) {
         int i;
-        this.actionBar.setAddToContainer(false);
-        this.actionBar.setOccupyStatusBar(false);
-        bua buaVar = new bua(context, null);
-        buaVar.setDelegate(new ww0(this, (byte) 3));
-        jwb.h(lvb.d6, this.resourceProvider, buaVar);
-        this.fragmentView = buaVar;
-        ScrollView scrollView = new ScrollView(context);
-        this.e = scrollView;
-        scrollView.setFillViewport(true);
-        this.e.setVerticalScrollBarEnabled(false);
-        this.e.setClipToPadding(false);
-        this.e.setPadding(0, pl.M(96.0f), 0, 0);
-        buaVar.addView(this.e, j0f.c(-1.0f, -1));
+        View createView = super.createView(context);
+        this.fragmentView = createView;
+        createView.setFocusableInTouchMode(true);
+        this.a.setVisibility(8);
+        View view = this.fragmentView;
+        int i2 = svb.d6;
+        qwb.h(i2, getResourceProvider(), view);
+        qwb.h(i2, getResourceProvider(), this.actionBar);
+        this.actionBar.setCastShadows(false);
+        FrameLayout frameLayout = (FrameLayout) this.fragmentView;
+        frameLayout.setClipChildren(false);
+        frameLayout.setClipToPadding(false);
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.r = frameLayout2;
+        int M = ul.M(22.0f);
+        int i3 = svb.a7;
+        ShapeDrawable b0 = svb.b0(M, getThemedColor(i3));
+        mwb M2 = qwb.M(i3);
+        nvb resourceProvider = getResourceProvider();
+        frameLayout2.setBackground(b0);
+        qwb.j(frameLayout2, b0, M2, null, resourceProvider);
+        frameLayout.addView(this.r, n0f.d(-1, -2.0f, 48, 16.0f, 8.0f, 16.0f, 0.0f));
+        ImageView f = y2d.f(context, 40);
+        this.s = f;
+        this.r.addView(f, n0f.d(40, 40.0f, 19, 12.0f, 10.0f, 0.0f, 10.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        linearLayout.setPadding(pl.M(36.0f), 0, pl.M(36.0f), pl.M(24.0f));
-        linearLayout.setClipToPadding(false);
-        this.e.addView(linearLayout, new FrameLayout.LayoutParams(-1, -2));
-        ImageView imageView = new ImageView(context);
-        this.f = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        ImageView imageView2 = this.f;
-        int i2 = lvb.G6;
-        jwb.s(imageView2, i2, this.resourceProvider, PorterDuff.Mode.SRC_IN);
-        this.f.setImageResource(2131231247);
-        ImageView imageView3 = this.f;
-        int i3 = lvb.i6;
-        jwb.R(imageView3, lvb.f0(lvb.v0(i3, this.resourceProvider), 3, -1), null, jwb.M(i3), this.resourceProvider);
-        this.f.setOnClickListener(new View.OnClickListener(this) {
-            public final u2d b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                u2d u2dVar = this.b;
-                switch (b) {
-                    case 0:
-                        u2dVar.finishFragment();
-                        return;
-                    default:
-                        int[] iArr = u2dVar.b;
-                        ArrayList arrayList = u2dVar.d;
-                        if (!u2dVar.y && arrayList.size() == iArr.length) {
-                            boolean z = e21.a;
-                            int size = arrayList.size();
-                            int i4 = 0;
-                            while (i4 < size) {
-                                Object obj = arrayList.get(i4);
-                                i4++;
-                                if (((b3d) obj).getWord().isEmpty()) {
-                                    return;
-                                }
-                            }
-                            boolean z2 = true;
-                            for (int i5 = 0; i5 < iArr.length; i5++) {
-                                b3d b3dVar = (b3d) arrayList.get(i5);
-                                boolean equalsIgnoreCase = u2dVar.a[iArr[i5]].equalsIgnoreCase(b3dVar.getWord());
-                                if (!equalsIgnoreCase && b3dVar.w) {
-                                    pl.D3(b3dVar);
-                                }
-                                b3dVar.setError(!equalsIgnoreCase);
-                                z2 &= equalsIgnoreCase;
-                            }
-                            if (z2) {
-                                u2dVar.y = true;
-                                u2dVar.Z();
-                                pl.v1(u2dVar.fragmentView);
-                                nnc nncVar = u2dVar.c;
-                                if (nncVar != null) {
-                                    nncVar.run();
-                                    return;
-                                }
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                }
-            }
-        });
-        buaVar.addView(this.f, j0f.d(48, 48.0f, 51, 4.0f, 12.0f, 0.0f, 0.0f));
-        bf0 bf0Var = new bf0(context);
-        bf0Var.setAspectFit(true);
-        bf0Var.getImageReceiver().d = pl.u0();
-        sw6.d0(pl.u0()).f2(bf0Var, "RestrictedEmoji", "👨\u200d🏫", "100_100");
-        bf0Var.getImageReceiver().N(1);
-        linearLayout.addView(bf0Var, j0f.t(100, 100, 1, 0, 0, 0, 12));
+        this.r.addView(linearLayout, n0f.d(-1, -2.0f, 19, 64.0f, 10.0f, 48.0f, 10.0f));
         TextView textView = new TextView(context);
-        textView.setTextSize(1, 20.0f);
-        textView.setTypeface(pl.o());
-        textView.setGravity(1);
-        xq8.x(textView, i2, this.resourceProvider, null, 2131742518);
-        TextView m = xq8.m(linearLayout, textView, j0f.t(-1, -2, 1, 32, 0, 32, 10), context);
-        m.setTextSize(1, 14.0f);
-        m.setGravity(1);
-        jwb.X(m, lvb.z6, this.resourceProvider);
-        int[] iArr = this.b;
-        io9.q(null, null, 2131742517, new Object[]{Integer.valueOf(iArr[0] + 1), Integer.valueOf(iArr[1] + 1), Integer.valueOf(iArr[2] + 1)}, m);
-        linearLayout.addView(m, j0f.t(-1, -2, 1, 32, 0, 32, 8));
+        this.w = textView;
+        textView.setTextSize(1, 15.0f);
+        this.w.setTypeface(ul.o());
+        qwb.X(this.w, svb.G6, getResourceProvider());
+        linearLayout.addView(this.w, n0f.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        this.x = textView2;
+        textView2.setTextSize(1, 14.0f);
+        TextView textView3 = this.x;
+        int i4 = svb.z6;
+        qwb.X(textView3, i4, getResourceProvider());
+        linearLayout.addView(this.x, n0f.k(0.0f, 1.0f, 0.0f, 0.0f, -1, -2));
+        ImageView imageView = new ImageView(context);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(2131232190);
+        qwb.s(imageView, i4, getResourceProvider(), PorterDuff.Mode.SRC_IN);
+        int i5 = svb.i6;
+        kg0 f0 = svb.f0(getThemedColor(i5), 1, -1);
+        mwb M3 = qwb.M(i5);
+        nvb resourceProvider2 = getResourceProvider();
+        imageView.setBackground(f0);
+        qwb.j(imageView, f0, null, M3, resourceProvider2);
+        imageView.setOnClickListener(new vpb(this, context, (byte) 22));
+        this.r.addView(imageView, n0f.d(40, 40.0f, 21, 0.0f, 0.0f, 6.0f, 0.0f));
+        gwb gwbVar = new gwb((byte) 25, context, this);
+        this.n = gwbVar;
+        gwbVar.setOrientation(1);
+        this.n.setClipChildren(false);
+        this.n.setClipToPadding(false);
+        frameLayout.addView(this.n, n0f.e(-1, -2, 17));
+        d2d d2dVar = new d2d(0, getResourceProvider(), context);
+        this.f = d2dVar;
+        this.n.addView(d2dVar, n0f.t(-1, 64, 49, 16, 0, 16, 0));
+        this.f.d(c.D(this.currentAccount), false);
+        EditTextBoldCursor editText = this.f.getEditText();
+        this.h = editText;
+        editText.setFilters(new InputFilter[]{new gx1((byte) 1)});
+        this.h.setImeOptions(33554438);
+        this.h.setOnEditorActionListener(new r2d(this, (byte) 0));
+        this.h.addTextChangedListener(new fm6(this, (byte) 28));
+        TextView textView4 = new TextView(context);
+        this.y = textView4;
+        textView4.setTextSize(1, 14.0f);
+        this.y.setTypeface(ul.p1("fonts/gram.ttf"));
+        this.y.setGravity(17);
+        this.y.setPadding(ul.M(10.0f), 0, ul.M(10.0f), 0);
+        qwb.Y(this.y, qwb.p(i2, i4), getResourceProvider());
+        this.y.setBackground(svb.b0(ul.M(14.0f), svb.r1(0.08f, getThemedColor(i4))));
+        this.n.addView(this.y, n0f.t(-2, 28, 49, 0, 8, 0, 0));
+        db6 db6Var = new db6(context, getResourceProvider());
+        this.E = db6Var;
+        qwb.X(db6Var, svb.q7, getResourceProvider());
+        db6 db6Var2 = this.E;
+        int i6 = svb.Di;
+        qwb.G(db6Var2, i6, getResourceProvider());
+        this.E.setTextSize(1, 14.0f);
+        this.E.setGravity(17);
+        this.E.setTypeface(ul.o());
+        this.E.setPadding(ul.M(10.0f), 0, ul.M(10.0f), 0);
+        this.E.setAlpha(0.0f);
+        this.n.addView(this.E, n0f.t(-1, -2, 49, 16, 10, 16, 0));
         LinearLayout linearLayout2 = new LinearLayout(context);
+        this.F = linearLayout2;
         linearLayout2.setOrientation(1);
-        linearLayout2.setGravity(1);
-        linearLayout2.setClipChildren(false);
-        linearLayout.addView(linearLayout2, j0f.t(-1, -2, 1, 0, 16, 0, 0));
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = this.d;
-        int size = arrayList2.size();
-        int i4 = 0;
-        while (i4 < size) {
-            Object obj = arrayList2.get(i4);
-            i4++;
-            arrayList.add(((b3d) obj).getWord());
+        this.F.setPadding(ul.M(16.0f), 0, ul.M(16.0f), ul.M(12.0f));
+        this.F.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{svb.r1(0.0f, getThemedColor(i2)), getThemedColor(i2), getThemedColor(i2)}));
+        TextView textView5 = new TextView(context);
+        this.G = textView5;
+        textView5.setTextSize(1, 15.0f);
+        this.G.setGravity(17);
+        this.G.setPadding(ul.M(10.0f), ul.M(4.0f), ul.M(10.0f), ul.M(4.0f));
+        qwb.X(this.G, i6, getResourceProvider());
+        TextView textView6 = this.G;
+        if (this.e) {
+            i = 2131742483;
+        } else {
+            i = 2131742581;
         }
-        arrayList2.clear();
-        for (int i5 = 0; i5 < iArr.length; i5++) {
-            b3d b3dVar = new b3d(iArr[i5], this.resourceProvider, context, false);
-            if (i5 < arrayList.size()) {
-                b3dVar.setText((String) arrayList.get(i5));
-            }
-            b3dVar.setOnTextChangedListener(new nnc(this, (byte) 27));
-            b3dVar.setOnNextListener(new yic(this, i5, b3dVar, (byte) 5));
-            if (i5 == 0) {
-                i = 0;
-            } else {
-                i = 12;
-            }
-            linearLayout2.addView(b3dVar, j0f.t(-1, 50, 1, 0, i, 0, 0));
-            arrayList2.add(b3dVar);
-        }
-        linearLayout.addView(new View(context), j0f.l(1.0f, -1, 0));
-        b61 b61Var = new b61(this.resourceProvider, context, true);
-        this.h = b61Var;
-        b61Var.f();
-        this.h.setText(ag6.M0(2131742746, null));
-        this.h.setOnClickListener(new View.OnClickListener(this) {
+        textView6.setText(fg6.M0(i, null));
+        b7f.a(this.G);
+        this.G.setOnClickListener(new View.OnClickListener(this) {
             public final u2d b;
 
             {
@@ -238,57 +230,107 @@ public final class u2d extends e {
             }
 
             @Override
-            public final void onClick(View view) {
+            public final void onClick(View view2) {
                 byte b = r2;
                 u2d u2dVar = this.b;
                 switch (b) {
                     case 0:
-                        u2dVar.finishFragment();
+                        u2dVar.g0();
                         return;
                     default:
-                        int[] iArr2 = u2dVar.b;
-                        ArrayList arrayList3 = u2dVar.d;
-                        if (!u2dVar.y && arrayList3.size() == iArr2.length) {
-                            boolean z = e21.a;
-                            int size2 = arrayList3.size();
-                            int i42 = 0;
-                            while (i42 < size2) {
-                                Object obj2 = arrayList3.get(i42);
-                                i42++;
-                                if (((b3d) obj2).getWord().isEmpty()) {
-                                    return;
-                                }
-                            }
-                            boolean z2 = true;
-                            for (int i52 = 0; i52 < iArr2.length; i52++) {
-                                b3d b3dVar2 = (b3d) arrayList3.get(i52);
-                                boolean equalsIgnoreCase = u2dVar.a[iArr2[i52]].equalsIgnoreCase(b3dVar2.getWord());
-                                if (!equalsIgnoreCase && b3dVar2.w) {
-                                    pl.D3(b3dVar2);
-                                }
-                                b3dVar2.setError(!equalsIgnoreCase);
-                                z2 &= equalsIgnoreCase;
-                            }
-                            if (z2) {
-                                u2dVar.y = true;
-                                u2dVar.Z();
-                                pl.v1(u2dVar.fragmentView);
-                                nnc nncVar = u2dVar.c;
-                                if (nncVar != null) {
-                                    nncVar.run();
-                                    return;
-                                }
-                                return;
-                            }
-                            return;
-                        }
+                        u2dVar.n0();
                         return;
                 }
             }
         });
-        linearLayout.addView(this.h, j0f.t(-1, 48, 1, 0, 24, 0, 0));
-        Z();
+        TextView m = er8.m(this.F, this.G, n0f.t(-2, -2, 1, 0, 0, 0, 4), context);
+        this.H = m;
+        m.setTextSize(1, 14.0f);
+        this.H.setGravity(17);
+        qwb.X(this.H, i4, getResourceProvider());
+        TextView m2 = er8.m(this.F, this.H, n0f.k(16.0f, 0.0f, 16.0f, 0.0f, -1, -2), context);
+        this.I = m2;
+        m2.setTextSize(1, 13.0f);
+        this.I.setGravity(17);
+        qwb.X(this.I, i4, getResourceProvider());
+        this.I.setText(fg6.M0(2131742527, null));
+        this.I.setVisibility(8);
+        this.F.addView(this.I, n0f.k(16.0f, 4.0f, 16.0f, 0.0f, -1, -2));
+        g61 g61Var = new g61(getResourceProvider(), context, true);
+        g61Var.setRoundRadius(24);
+        this.J = g61Var;
+        g61Var.setOnClickListener(new View.OnClickListener(this) {
+            public final u2d b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view2) {
+                byte b = r2;
+                u2d u2dVar = this.b;
+                switch (b) {
+                    case 0:
+                        u2dVar.g0();
+                        return;
+                    default:
+                        u2dVar.n0();
+                        return;
+                }
+            }
+        });
+        this.F.addView(this.J, n0f.t(-1, 48, 87, 0, 14, 0, 0));
+        frameLayout.addView(this.F, n0f.e(-1, -2, 87));
+        q0();
         return this.fragmentView;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i != yt7.e4 && i != yt7.g4) {
+            return;
+        }
+        if (this.K && !this.M && this.h != null && k0() > 0 && !TextUtils.equals(this.L, h0(k0()))) {
+            g0();
+        } else {
+            q0();
+        }
+    }
+
+    public final long e0() {
+        EditTextBoldCursor editTextBoldCursor = this.h;
+        if (editTextBoldCursor == null) {
+            return 0L;
+        }
+        BigInteger bigInteger = l0(editTextBoldCursor.getText().toString()).movePointRight(9).toBigInteger();
+        if (bigInteger.compareTo(BigInteger.valueOf(Long.MAX_VALUE)) > 0) {
+            return Long.MAX_VALUE;
+        }
+        return bigInteger.longValue();
+    }
+
+    public final void g0() {
+        long k0 = k0();
+        if (k0 <= 0) {
+            by0.APP_ERROR.a();
+            return;
+        }
+        String h0 = h0(k0);
+        this.L = h0;
+        this.f.setAmountText(h0);
+        EditTextBoldCursor editTextBoldCursor = this.h;
+        editTextBoldCursor.setSelection(editTextBoldCursor.length());
+        this.K = true;
+        q0();
+    }
+
+    public final void i0(Context context) {
+        if (this.h != null) {
+            this.fragmentView.requestFocus();
+            ul.v1(this.h);
+        }
+        y2d.h(context, this.currentAccount, getResourceProvider(), null);
     }
 
     @Override
@@ -296,22 +338,612 @@ public final class u2d extends e {
         return true;
     }
 
+    public final void j0(long j, String str, boolean z) {
+        CharSequence V;
+        String M0;
+        if (c.N(str)) {
+            this.M = false;
+            q0();
+        } else if (str != null) {
+            this.M = false;
+            q0();
+            char c = 65535;
+            switch (str.hashCode()) {
+                case -2129816984:
+                    if (str.equals("WALLET_STAKING_DEPOSITS_CLOSED")) {
+                        c = 0;
+                        break;
+                    }
+                    break;
+                case -1687547353:
+                    if (str.equals("WALLET_STAKING_BUSY")) {
+                        c = 1;
+                        break;
+                    }
+                    break;
+                case -1565780446:
+                    if (str.equals("WALLET_STAKING_PREPARED_MISMATCH")) {
+                        c = 2;
+                        break;
+                    }
+                    break;
+                case -493888359:
+                    if (str.equals("WALLET_UNSTAKE_AMOUNT_TOO_SMALL")) {
+                        c = 3;
+                        break;
+                    }
+                    break;
+                case -456249281:
+                    if (str.equals("WALLET_CREATING")) {
+                        c = 4;
+                        break;
+                    }
+                    break;
+                case -175711421:
+                    if (str.equals("WALLET_STAKING_BALANCE_LOW")) {
+                        c = 5;
+                        break;
+                    }
+                    break;
+                case 189003327:
+                    if (str.equals("WALLET_STAKING_POOL_UNREACHABLE")) {
+                        c = 6;
+                        break;
+                    }
+                    break;
+                case 266232896:
+                    if (str.equals("WALLET_STAKE_AMOUNT_TOO_SMALL")) {
+                        c = 7;
+                        break;
+                    }
+                    break;
+                case 533675089:
+                    if (str.equals("WALLET_STAKING_TRANSFER_PENDING")) {
+                        c = '\b';
+                        break;
+                    }
+                    break;
+                case 704326570:
+                    if (str.equals("WALLET_STAKING_DISABLED")) {
+                        c = '\t';
+                        break;
+                    }
+                    break;
+                case 757830847:
+                    if (str.equals("WALLET_STAKING_NOTHING")) {
+                        c = '\n';
+                        break;
+                    }
+                    break;
+                case 890786357:
+                    if (str.equals("WALLET_STAKING_POOL_HALTED")) {
+                        c = 11;
+                        break;
+                    }
+                    break;
+                case 1149363434:
+                    if (str.equals("WALLET_UNAVAILABLE")) {
+                        c = '\f';
+                        break;
+                    }
+                    break;
+            }
+            switch (c) {
+                case 0:
+                    M0 = fg6.M0(2131742565, null);
+                    break;
+                case 1:
+                    M0 = fg6.M0(2131742527, null);
+                    break;
+                case 2:
+                    M0 = fg6.M0(2131742562, null);
+                    break;
+                case 3:
+                    M0 = fg6.M0(2131742471, null);
+                    break;
+                case 4:
+                    M0 = fg6.M0(2131749577, null);
+                    break;
+                case 5:
+                    M0 = fg6.M0(2131742566, null);
+                    break;
+                case 6:
+                    M0 = fg6.M0(2131742559, null);
+                    break;
+                case 7:
+                    M0 = fg6.M0(2131742560, null);
+                    break;
+                case '\b':
+                    M0 = fg6.M0(2131742526, null);
+                    break;
+                case '\t':
+                    M0 = fg6.M0(2131742564, null);
+                    break;
+                case '\n':
+                    M0 = fg6.M0(2131742561, null);
+                    break;
+                case 11:
+                    M0 = fg6.M0(2131742563, null);
+                    break;
+                case '\f':
+                    M0 = fg6.M0(2131742558, null);
+                    break;
+                default:
+                    M0 = null;
+                    break;
+            }
+            if (M0 != null) {
+                h41.b0(this).t(M0, null).j();
+            } else {
+                h41.b0(this).f0(str, false);
+            }
+            o75.c(this.currentAccount).g(true);
+        } else {
+            if (this.e) {
+                if (z) {
+                    V = fg6.M0(2131742472, null);
+                } else {
+                    V = fg6.V(null, null, 2131742470, c.w(j, false));
+                }
+            } else {
+                if (z) {
+                    j = k0();
+                }
+                V = fg6.V(null, null, 2131742537, c.w(j, false));
+            }
+            finishFragment();
+            h41.Y().Q(2131623990, 36, V).j();
+        }
+    }
+
+    public final long k0() {
+        int i = this.currentAccount;
+        if (this.e) {
+            TL_wallet.walletStakingInfo b = o75.c(i).b();
+            if (b == null) {
+                return 0L;
+            }
+            return b.staked;
+        }
+        return Math.max(0L, c.D(i).A() - 1060000000);
+    }
+
+    public final CharSequence m0(long j) {
+        TL_wallet.walletStakingInfo b = o75.c(this.currentAccount).b();
+        if (b != null) {
+            o75 c = o75.c(this.currentAccount);
+            long j2 = this.S;
+            if (c.b != null) {
+                long j3 = c.c;
+                if (j3 > 0 && j3 >= j2) {
+                    c D = c.D(this.currentAccount);
+                    if (D.I() && !D.J()) {
+                        return fg6.M0(2131742526, null);
+                    }
+                    if (b.halted) {
+                        return fg6.M0(2131742563, null);
+                    }
+                    boolean z = this.e;
+                    if (!z) {
+                        if (b.deposits_closed) {
+                            return fg6.M0(2131742565, null);
+                        }
+                    } else if (b.staked <= 0) {
+                        return fg6.M0(2131742561, null);
+                    } else {
+                        if (c.D(this.currentAccount).A() < 1055000000) {
+                            return r0(fg6.V(null, null, 2131742479, c.w(1050000000L, false)));
+                        }
+                    }
+                    if (j > 0) {
+                        if (z) {
+                            if (j < 100000000 && !o0(j)) {
+                                return fg6.V(null, null, 2131742575, c.w(100000000L, false));
+                            }
+                            long j4 = b.staked;
+                            if (j > j4 && !this.K) {
+                                return fg6.V(null, null, 2131742572, c.x(c.t(j4, false)));
+                            }
+                        } else if (j < 1000000000) {
+                            return fg6.V(null, null, 2131742575, c.w(1000000000L, false));
+                        } else {
+                            if (!this.K && j > k0()) {
+                                long A = ((((1060000000 + j) - c.D(this.currentAccount).A()) + 9999999) / 10000000) * 10000000;
+                                if (j <= c.D(this.currentAccount).A()) {
+                                    return r0(fg6.V(null, null, 2131742574, c.w(A, false)));
+                                }
+                                return r0(fg6.M0(2131742676, null));
+                            }
+                        }
+                        return null;
+                    }
+                    return "";
+                }
+                return "";
+            }
+            return "";
+        }
+        return "";
+    }
+
+    public final void n0() {
+        View view;
+        long min;
+        if (!this.M && this.J != null) {
+            long e0 = e0();
+            CharSequence m0 = m0(e0);
+            if (m0 == null) {
+                long j = 0;
+                if (e0 > 0 && !o75.c(this.currentAccount).f()) {
+                    final boolean o0 = o0(e0);
+                    if (this.h != null) {
+                        this.fragmentView.requestFocus();
+                        ul.v1(this.h);
+                    }
+                    this.M = true;
+                    q0();
+                    t2d t2dVar = new t2d(this, o0, e0);
+                    o75 c = o75.c(this.currentAccount);
+                    if (this.e) {
+                        TL_wallet.unstake unstakeVar = new TL_wallet.unstake();
+                        unstakeVar.withdraw_all = o0;
+                        if (o0) {
+                            e0 = 0;
+                        }
+                        unstakeVar.amount = e0;
+                        c.j(unstakeVar, true, new ql4((byte) 25), new ql4((byte) 26), new ql4((byte) 27), t2dVar);
+                        return;
+                    }
+                    if (o0) {
+                        min = 0;
+                    } else {
+                        min = Math.min(e0, k0());
+                    }
+                    final TL_wallet.stake stakeVar = new TL_wallet.stake();
+                    stakeVar.stake_all = o0;
+                    if (!o0) {
+                        j = 1000000000 + min;
+                    }
+                    stakeVar.amount = j;
+                    final long A = c.D(c.a).A();
+                    c.j(stakeVar, true, new m75() {
+                        @Override
+                        public final String mo24a(TL_wallet.walletStakingPrepared walletstakingprepared) {
+                            long j2 = walletstakingprepared.value;
+                            if (o0) {
+                                if (j2 > A || j2 <= 1000000000) {
+                                    return "WALLET_STAKING_PREPARED_MISMATCH";
+                                }
+                                return null;
+                            } else if (j2 != stakeVar.amount) {
+                                return "WALLET_STAKING_PREPARED_MISMATCH";
+                            } else {
+                                return null;
+                            }
+                        }
+                    }, new ql4((byte) 28), new ql4((byte) 29), t2dVar);
+                    return;
+                }
+            }
+            by0.APP_ERROR.a();
+            if (TextUtils.isEmpty(m0)) {
+                view = this.h;
+            } else {
+                view = this.E;
+            }
+            int i = -this.O;
+            this.O = i;
+            ul.C3(i, view, null);
+        }
+    }
+
+    public final boolean o0(long j) {
+        if (!this.K) {
+            if (this.e) {
+                long k0 = k0();
+                if (j >= k0 || k0 - j < 100000000) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        getNotificationCenter().a(this, yt7.e4);
+        getNotificationCenter().a(this, yt7.g4);
+        this.S = SystemClock.elapsedRealtime();
+        o75.c(this.currentAccount).g(true);
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        getNotificationCenter().n(this, yt7.e4);
+        getNotificationCenter().n(this, yt7.g4);
+        super.onFragmentDestroy();
+    }
+
     @Override
     public final void onInsets(int i, int i2, int i3, int i4) {
-        this.r = i;
-        this.s = i2;
-        this.w = i3;
-        this.x = i4;
-        ScrollView scrollView = this.e;
-        if (scrollView != null) {
-            scrollView.setPadding(i, pl.M(96.0f) + i2, i3, i4 + this.n);
+        this.P = i4;
+        if (this.F != null) {
+            int max = Math.max(0, this.Q - i4);
+            this.F.setPadding(ul.M(16.0f), 0, ul.M(16.0f), ul.M(12.0f) + this.P);
+            if (this.R != max) {
+                this.F.animate().cancel();
+                this.F.animate().translationY(-max).setDuration(320L).setInterpolator(n63.h).start();
+                this.R = max;
+            }
         }
-        ImageView imageView = this.f;
-        if (imageView != null) {
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) imageView.getLayoutParams();
-            layoutParams.leftMargin = pl.M(4.0f) + i;
-            layoutParams.topMargin = pl.M(12.0f) + i2;
-            this.f.setLayoutParams(layoutParams);
+    }
+
+    @Override
+    public final zad onInsetsInternal(View view, zad zadVar) {
+        this.Q = zadVar.a.f(8).d;
+        return super.onInsetsInternal(view, zadVar);
+    }
+
+    @Override
+    public final void onPause() {
+        if (this.h != null) {
+            this.fragmentView.requestFocus();
+            ul.v1(this.h);
         }
+        super.onPause();
+    }
+
+    @Override
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        EditTextBoldCursor editTextBoldCursor;
+        super.onTransitionAnimationEnd(z, z2);
+        if (z && !z2 && (editTextBoldCursor = this.h) != null) {
+            editTextBoldCursor.requestFocus();
+            ul.G3(this.h);
+        }
+    }
+
+    public final void p0(boolean z) {
+        int i;
+        if (this.V == z) {
+            return;
+        }
+        this.V = z;
+        ImageView imageView = this.s;
+        if (z) {
+            i = 2131232335;
+        } else {
+            i = 2131231130;
+        }
+        imageView.setImageResource(i);
+    }
+
+    public final void q0() {
+        double d;
+        long j;
+        boolean z;
+        String str;
+        int i;
+        boolean z2;
+        CharSequence V;
+        boolean z3;
+        ?? r8;
+        int i2;
+        float f;
+        float f2;
+        long j2;
+        long j3;
+        long j4;
+        long j5;
+        long j6;
+        String str2;
+        String a0;
+        String a02;
+        ?? r16;
+        if (this.J == null) {
+            return;
+        }
+        c D = c.D(this.currentAccount);
+        o75 c = o75.c(this.currentAccount);
+        TL_wallet.walletStakingInfo b = o75.c(this.currentAccount).b();
+        long e0 = e0();
+        if (b != null) {
+            d = b.apr;
+        } else {
+            d = 0.0d;
+        }
+        String b2 = y2d.b(d);
+        boolean z4 = this.e;
+        boolean z5 = true;
+        if (z4) {
+            if (b != null) {
+                j4 = b.staked;
+                j2 = 0;
+                j3 = Math.min(b.available, j4);
+            } else {
+                j2 = 0;
+                j3 = 0;
+                j4 = 0;
+            }
+            if (e0 > j2) {
+                j5 = j4;
+                j6 = Math.min(e0, j4);
+            } else {
+                j5 = j4;
+                j6 = j5;
+            }
+            long min = Math.min(j6, j3);
+            long j7 = j6 - min;
+            int k = c.k();
+            if (j7 <= j2) {
+                p0(false);
+                this.w.setText(fg6.M0(2131742480, null));
+                this.x.setText(fg6.M0(2131742481, null));
+                j = j2;
+                str2 = null;
+                r16 = 0;
+            } else {
+                j = j2;
+                boolean z6 = false;
+                if (min <= j2) {
+                    p0(true);
+                    str2 = null;
+                    this.w.setText(fg6.M0(2131742475, null));
+                    TextView textView = this.x;
+                    SpannableStringBuilder x = c.x(y2d.d(j7));
+                    if (k <= 0) {
+                        a02 = fg6.M0(2131742536, null);
+                    } else {
+                        a02 = fg6.a0(null, null, 2131742555, fg6.c0(Math.max(60, k)));
+                    }
+                    textView.setText(fg6.V(null, null, 2131742476, x, a02));
+                    r16 = z6;
+                } else {
+                    str2 = null;
+                    p0(true);
+                    this.w.setText(fg6.M0(2131742473, null));
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                    f0(spannableStringBuilder, 1, fg6.V(null, null, 2131742477, c.x(y2d.d(min))));
+                    spannableStringBuilder.append('\n');
+                    SpannableStringBuilder x2 = c.x(y2d.d(j7));
+                    if (k <= 0) {
+                        a0 = fg6.M0(2131742536, null);
+                    } else {
+                        a0 = fg6.a0(null, null, 2131742555, fg6.c0(Math.max(60, k)));
+                    }
+                    f0(spannableStringBuilder, 2, fg6.V(null, null, 2131742478, x2, a0));
+                    this.x.setText(spannableStringBuilder);
+                    r16 = z6;
+                }
+            }
+            TextView textView2 = this.H;
+            Object[] objArr = new Object[1];
+            objArr[r16] = c.x(y2d.d(j5));
+            textView2.setText(fg6.V(str2, str2, 2131742572, objArr));
+            z = r16;
+        } else {
+            j = 0;
+            p0(false);
+            if (e0 > 0 && b != null) {
+                this.w.setText(fg6.V(null, null, 2131742576, y2d.c(y2d.j(b.apr, e0))));
+                this.x.setText(fg6.a0(null, null, 2131742577, b2));
+            } else {
+                this.w.setText(fg6.a0(null, null, 2131742578, b2));
+                this.x.setText(fg6.M0(2131742579, null));
+            }
+            z = false;
+            this.H.setText(fg6.V(null, null, 2131742778, c.x(y2d.d(c.D(this.currentAccount).A()))));
+        }
+        this.y.setText("≈ " + ((Object) D.q(e0, z)));
+        CharSequence m0 = m0(e0);
+        boolean isEmpty = TextUtils.isEmpty(m0);
+        boolean z7 = !isEmpty;
+        if (!isEmpty) {
+            this.E.setText(m0);
+        }
+        float f3 = 1.0f;
+        if (z7 != this.N) {
+            this.N = z7;
+            ViewPropertyAnimator animate = this.E.animate();
+            if (!isEmpty) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            ViewPropertyAnimator alpha = animate.alpha(f);
+            float f4 = 0.6f;
+            if (!isEmpty) {
+                f2 = 1.0f;
+            } else {
+                f2 = 0.6f;
+            }
+            ViewPropertyAnimator scaleX = alpha.scaleX(f2);
+            if (!isEmpty) {
+                f4 = 1.0f;
+            }
+            scaleX.scaleY(f4).setDuration(320L).setInterpolator(n63.h).start();
+        }
+        DecimalFormat decimalFormat = this.U;
+        if (decimalFormat == null) {
+            decimalFormat = new DecimalFormat("#,##0.#########", new DecimalFormatSymbols(Locale.US));
+            this.U = decimalFormat;
+        }
+        int i3 = (e0 > j ? 1 : (e0 == j ? 0 : -1));
+        if (i3 > 0) {
+            str = decimalFormat.format(BigDecimal.valueOf(e0, 9));
+        } else {
+            str = "";
+        }
+        if (z4) {
+            i = 2131742482;
+        } else {
+            i = 2131742580;
+        }
+        g61 g61Var = this.J;
+        if (TextUtils.isEmpty(str)) {
+            if (z4) {
+                i2 = 2131742474;
+            } else {
+                i2 = 2131742573;
+            }
+            V = fg6.M0(i2, null);
+            z2 = false;
+        } else {
+            z2 = false;
+            V = fg6.V(null, null, i, y2d.e(str, true));
+        }
+        g61Var.i(V, true, true);
+        boolean f5 = c.f();
+        g61 g61Var2 = this.J;
+        if (m0 == null && i3 > 0 && !f5) {
+            z3 = true;
+        } else {
+            z3 = z2;
+        }
+        g61Var2.setEnabled(z3);
+        this.J.setLoading(this.M);
+        TextView textView3 = this.G;
+        if (k0() <= j) {
+            z5 = z2;
+        }
+        textView3.setEnabled(z5);
+        TextView textView4 = this.G;
+        if (k0() <= j) {
+            f3 = 0.5f;
+        }
+        textView4.setAlpha(f3);
+        ?? r1 = this.I;
+        if (f5 && !this.M && b != null) {
+            r8 = z2;
+        } else {
+            r8 = 8;
+        }
+        r1.setVisibility(r8);
+    }
+
+    public final SpannableStringBuilder r0(CharSequence charSequence) {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
+        spannableStringBuilder.append((CharSequence) " ");
+        int length = spannableStringBuilder.length();
+        spannableStringBuilder.append((CharSequence) fg6.M0(2131742730, null));
+        spannableStringBuilder.append((CharSequence) " >");
+        ro2 ro2Var = new ro2(2131232721, 0);
+        float O = ul.O(0.66f);
+        ro2Var.r = 0.0f;
+        ro2Var.s = O;
+        spannableStringBuilder.setSpan(ro2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
+        spannableStringBuilder.setSpan(new e41(this, (byte) 13), length, spannableStringBuilder.length(), 33);
+        return spannableStringBuilder;
+    }
+
+    @Override
+    public final void Z(ArrayList arrayList, hhc hhcVar) {
+    }
+
+    @Override
+    public final void b0(yfc yfcVar, View view) {
     }
 }

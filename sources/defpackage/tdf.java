@@ -1,26 +1,11 @@
 package defpackage;
-
-import android.content.Context;
-import java.util.ArrayList;
-public final class tdf implements mdf {
-    public final ArrayList a;
-
-    public tdf(Context context, hdf hdfVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        hdfVar.getClass();
-        arrayList.add(new qef(context, hdfVar));
-    }
-
-    @Override
-    public final void a(dkb dkbVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((mdf) obj).a(dkbVar);
+public abstract class tdf {
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                i8d.i(to9.k(i2, "at index "));
+                return;
+            }
         }
     }
 }

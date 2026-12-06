@@ -1,54 +1,32 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.Locale;
-public final class ki0 {
-    public int a;
-    public String b;
-    public String c;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class ki0 extends c4 {
+    public static final Parcelable.Creator<ki0> CREATOR = new eed((byte) 22);
+    public final boolean a;
 
-    public ki0(String str, String... strArr) {
-        String sb;
-        if (strArr.length == 0) {
-            sb = "";
-        } else {
-            StringBuilder sb2 = new StringBuilder();
-            sb2.append('[');
-            for (String str2 : strArr) {
-                if (sb2.length() > 1) {
-                    sb2.append(",");
-                }
-                sb2.append(str2);
-            }
-            sb2.append("] ");
-            sb = sb2.toString();
-        }
-        this.c = sb;
-        this.b = str;
-        int i = 2;
-        n4f.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
-        while (i <= 7 && !Log.isLoggable(this.b, i)) {
-            i++;
-        }
-        this.a = i;
+    public ki0(boolean z) {
+        this.a = z;
     }
 
-    public final void a(String str, Object... objArr) {
-        if (this.a <= 3) {
-            Log.d(this.b, b(str, objArr));
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ki0) || this.a != ((ki0) obj).a) {
+            return false;
         }
+        return true;
     }
 
-    public final String b(String str, Object... objArr) {
-        if (objArr.length > 0) {
-            str = String.format(Locale.US, str, objArr);
-        }
-        return this.c.concat(str);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
     }
 
-    public ki0(String str, int i, String str2) {
-        this.b = str;
-        this.a = i;
-        this.c = str2;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        u6f.s(parcel, r);
     }
 }

@@ -1,17 +1,21 @@
 package defpackage;
-public final class sh7 implements Runnable {
-    public final byte a;
-    public final ak7 b;
-    public final lm6 c;
 
-    public sh7(ak7 ak7Var, lm6 lm6Var, byte b) {
-        this.a = b;
-        this.b = ak7Var;
-        this.c = lm6Var;
+import android.content.Context;
+import android.view.View;
+public final class sh7 extends xfc {
+    public static final int b = 0;
+
+    static {
+        xfc.h(new xfc());
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sh7.run():void");
+    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
+        ((th7) view).a((jdb) yfcVar.H);
+    }
+
+    @Override
+    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
+        return new th7(context, nvbVar);
     }
 }

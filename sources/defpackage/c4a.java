@@ -1,8 +1,13 @@
 package defpackage;
-public interface c4a {
-    void C(mh3 mh3Var);
+public final class c4a extends ee3 {
+    public final el3 F;
 
-    void finish();
+    public c4a(el3 el3Var) {
+        this.F = el3Var;
+    }
 
-    void v(float f);
+    @Override
+    public final void P(ef9 ef9Var) {
+        this.F.invalidate();
+    }
 }

@@ -1,26 +1,15 @@
 package defpackage;
-
-import org.telegram.messenger.video.VideoAds;
-public final class tlc implements Runnable {
+public final class tlc {
     public final byte a;
-    public final VideoAds b;
+    public final byte b;
 
-    public tlc(VideoAds videoAds, byte b) {
-        this.a = b;
-        this.b = videoAds;
+    public tlc(int i) {
+        this.a = (byte) (i & 224);
+        this.b = (byte) (i & 31);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        VideoAds videoAds = this.b;
-        switch (b) {
-            case 0:
-                VideoAds.k(videoAds);
-                return;
-            default:
-                VideoAds.n(videoAds);
-                return;
-        }
+    public tlc(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 }

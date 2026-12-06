@@ -1,19 +1,23 @@
 package defpackage;
-public final class bq4 extends xy2 {
-    public Object a;
-    public int b;
-    public final cq4 c;
-    public yp4 d;
 
-    public bq4(cq4 cq4Var, wy2 wy2Var) {
-        super(wy2Var);
-        this.c = cq4Var;
+import java.io.Serializable;
+public final class bq4 implements rp4 {
+    public final byte a = 0;
+    public final rp4 b;
+    public final Serializable c;
+
+    public bq4(rp4 rp4Var, of9 of9Var) {
+        this.b = rp4Var;
+        this.c = of9Var;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= Integer.MIN_VALUE;
-        return this.c.k(null, this);
+    public final java.lang.Object c(java.lang.Object r10, defpackage.bz2 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bq4.c(java.lang.Object, bz2):java.lang.Object");
+    }
+
+    public bq4(z93 z93Var, rp4 rp4Var) {
+        this.c = z93Var;
+        this.b = rp4Var;
     }
 }

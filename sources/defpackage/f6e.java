@@ -1,22 +1,16 @@
 package defpackage;
 
-import java.util.concurrent.CancellationException;
-public final class f6e {
-    public static final f6e b;
-    public static final f6e c;
-    public final CancellationException a;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class f6e implements IInterface {
+    public final IBinder a;
 
-    static {
-        if (vhf.d) {
-            c = null;
-            b = null;
-            return;
-        }
-        c = new f6e(null);
-        b = new f6e(null);
+    public f6e(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    public f6e(CancellationException cancellationException) {
-        this.a = cancellationException;
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

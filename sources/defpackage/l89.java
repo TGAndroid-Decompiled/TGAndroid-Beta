@@ -1,6 +1,91 @@
 package defpackage;
-public abstract class l89 {
-    public static final int[] a = {16843036, 16843156, 16843157, 16843158, 16843532, 16843533};
-    public static final int[] b = {16842960, 16843161};
-    public static final int[] c = {16843161, 16843849, 16843850, 16843851};
+
+import android.app.Activity;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+public final class l89 extends View {
+    public final HashMap a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final int d;
+
+    public l89(Activity activity) {
+        super(activity);
+        this.a = new HashMap();
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = uic.t0;
+    }
+
+    public static String b(qd2 qd2Var) {
+        k97 messageObject = qd2Var.getMessageObject();
+        if (messageObject == null) {
+            return null;
+        }
+        return messageObject.x0() + "_" + messageObject.f1();
+    }
+
+    public final boolean a() {
+        for (Map.Entry entry : this.a.entrySet()) {
+            if (!((k89) entry.getValue()).P) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final void invalidateDrawable(Drawable drawable) {
+        super.invalidateDrawable(drawable);
+        if (drawable instanceof k89) {
+            invalidate();
+        }
+    }
+
+    @Override
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        HashMap hashMap = this.a;
+        for (Map.Entry entry : hashMap.entrySet()) {
+            ((k89) entry.getValue()).e();
+        }
+        hashMap.clear();
+        this.b.clear();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        HashMap hashMap = this.a;
+        for (Map.Entry entry : hashMap.entrySet()) {
+            ((k89) entry.getValue()).draw(canvas);
+        }
+        ArrayList arrayList = this.b;
+        if (!arrayList.isEmpty()) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                k89 k89Var = (k89) hashMap.remove((String) obj);
+                if (k89Var != null) {
+                    k89Var.e();
+                }
+            }
+            arrayList.clear();
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        for (Map.Entry entry : this.a.entrySet()) {
+            ((k89) entry.getValue()).setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+        }
+    }
 }

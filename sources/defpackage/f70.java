@@ -1,17 +1,25 @@
 package defpackage;
-public final class f70 implements gx7 {
+public final class f70 implements nx7 {
     public static final f70 a = new Object();
-    public static final ud4 b = ud4.c("name");
-    public static final ud4 c = ud4.c("importance");
-    public static final ud4 d = ud4.c("frames");
+    public static final yd4 b = yd4.c("execution");
+    public static final yd4 c = yd4.c("customAttributes");
+    public static final yd4 d = yd4.c("internalKeys");
+    public static final yd4 e = yd4.c("background");
+    public static final yd4 f = yd4.c("currentProcessDetails");
+    public static final yd4 g = yd4.c("appProcessDetails");
+    public static final yd4 h = yd4.c("uiOrientation");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        l13 l13Var = (l13) obj;
-        hx7 hx7Var = (hx7) obj2;
-        hx7Var.a(b, ((y90) l13Var).a);
-        y90 y90Var = (y90) l13Var;
-        hx7Var.e(c, y90Var.b);
-        hx7Var.a(d, y90Var.c);
+        t13 t13Var = (t13) obj;
+        ox7 ox7Var = (ox7) obj2;
+        ox7Var.a(b, ((y90) t13Var).a);
+        y90 y90Var = (y90) t13Var;
+        ox7Var.a(c, y90Var.b);
+        ox7Var.a(d, y90Var.c);
+        ox7Var.a(e, y90Var.d);
+        ox7Var.a(f, y90Var.e);
+        ox7Var.a(g, y90Var.f);
+        ox7Var.e(h, y90Var.g);
     }
 }

@@ -1,21 +1,26 @@
 package defpackage;
 
-import android.app.Activity;
-import android.widget.FrameLayout;
-public final class ci extends FrameLayout {
-    public final ii2[] a;
+import android.content.DialogInterface;
+import java.util.ArrayList;
+public final class ci implements DialogInterface.OnClickListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public ci(Activity activity, ii2[] ii2VarArr) {
-        super(activity);
-        this.a = ii2VarArr;
+    public ci(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        ii2[] ii2VarArr = this.a;
-        if (ii2VarArr[0] != null) {
-            setMeasuredDimension(getMeasuredWidth(), ii2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
-        }
+    public final void onClick(android.content.DialogInterface r23, int r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ci.onClick(android.content.DialogInterface, int):void");
+    }
+
+    public ci(Object obj, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = arrayList;
     }
 }

@@ -1,18 +1,19 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class j06 extends FrameLayout {
-    public View a;
-    public TextView b;
+import android.content.Context;
+public final class j06 extends ce9 {
+    public final n06 g3;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(80.0f), 1073741824));
+    public j06(n06 n06Var, Context context) {
+        super(context, null);
+        this.g3 = n06Var;
     }
 
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override
+    public final void requestLayout() {
+        if (this.g3.p1) {
+            return;
+        }
+        super.requestLayout();
     }
 }

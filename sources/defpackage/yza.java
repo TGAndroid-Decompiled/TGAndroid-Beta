@@ -1,26 +1,23 @@
 package defpackage;
-
-import android.content.DialogInterface;
-public final class yza implements DialogInterface.OnDismissListener {
+public final class yza implements Runnable {
     public final byte a;
-    public final d2b b;
+    public final Object b;
+    public final Object c;
 
-    public yza(d2b d2bVar, byte b) {
-        this.a = b;
-        this.b = d2bVar;
+    public yza(x4b x4bVar, boolean[] zArr, fkc fkcVar) {
+        this.a = (byte) 11;
+        this.b = zArr;
+        this.c = fkcVar;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        d2b d2bVar = this.b;
-        switch (b) {
-            case 0:
-                d2bVar.b2.setLoading(false);
-                return;
-            default:
-                d2bVar.b2.setLoading(false);
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yza.run():void");
+    }
+
+    public yza(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 }

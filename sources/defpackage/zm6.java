@@ -1,37 +1,62 @@
 package defpackage;
 
-import android.util.Base64InputStream;
-import java.io.BufferedInputStream;
-import java.io.File;
-import java.io.FilterInputStream;
-import java.util.HashMap;
-public final class zm6 {
-    public final HashMap a = new HashMap();
-    public File b;
-    public long c;
-    public long d;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class zm6 extends c4 {
+    public static final Parcelable.Creator<zm6> CREATOR = new fdf((byte) 20);
+    public ArrayList E;
+    public String F;
+    public String G;
+    public ArrayList H;
+    public boolean I;
+    public ArrayList J;
+    public ArrayList K;
+    public ArrayList L;
+    public xm6 M;
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public String h;
+    public String n;
+    public String r;
+    public String s;
+    public int w;
+    public ArrayList x;
+    public jzb y;
 
-    public final FilterInputStream a() {
-        String str;
-        BufferedInputStream bufferedInputStream = new BufferedInputStream(new ym6(this.c, this.d, this.b));
-        HashMap hashMap = this.a;
-        an6 an6Var = (an6) hashMap.get("content-transfer-encoding");
-        String str2 = null;
-        if (an6Var == null) {
-            str = null;
-        } else {
-            str = an6Var.a;
-        }
-        if ("base64".equals(str)) {
-            return new Base64InputStream(bufferedInputStream, 0);
-        }
-        an6 an6Var2 = (an6) hashMap.get("content-transfer-encoding");
-        if (an6Var2 != null) {
-            str2 = an6Var2.a;
-        }
-        if ("quoted-printable".equalsIgnoreCase(str2)) {
-            return new bn6(bufferedInputStream, (byte) 0);
-        }
-        return bufferedInputStream;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.l(parcel, 2, this.a);
+        u6f.l(parcel, 3, this.b);
+        u6f.l(parcel, 4, this.c);
+        u6f.l(parcel, 5, this.d);
+        u6f.l(parcel, 6, this.e);
+        u6f.l(parcel, 7, this.f);
+        u6f.l(parcel, 8, this.h);
+        u6f.l(parcel, 9, this.n);
+        u6f.l(parcel, 10, this.r);
+        u6f.l(parcel, 11, this.s);
+        int i2 = this.w;
+        u6f.q(parcel, 12, 4);
+        parcel.writeInt(i2);
+        u6f.p(parcel, 13, this.x);
+        u6f.k(parcel, 14, this.y, i);
+        u6f.p(parcel, 15, this.E);
+        u6f.l(parcel, 16, this.F);
+        u6f.l(parcel, 17, this.G);
+        u6f.p(parcel, 18, this.H);
+        boolean z = this.I;
+        u6f.q(parcel, 19, 4);
+        parcel.writeInt(z ? 1 : 0);
+        u6f.p(parcel, 20, this.J);
+        u6f.p(parcel, 21, this.K);
+        u6f.p(parcel, 22, this.L);
+        u6f.k(parcel, 23, this.M, i);
+        u6f.s(parcel, r);
     }
 }

@@ -1,62 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.net.ConnectivityManager;
-import android.net.LinkProperties;
-import android.net.Network;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-public final class n1e {
-    public static final ui6 j = new ui6("ConnectivityMonitor", null);
-    public final jpf a;
-    public final ConnectivityManager c;
-    public boolean f;
-    public final Context g;
-    public final Object h = new Object();
-    public final Set i = DesugarCollections.synchronizedSet(new HashSet());
-    public final Map d = DesugarCollections.synchronizedMap(new HashMap());
-    public final List e = DesugarCollections.synchronizedList(new ArrayList());
-    public final g1e b = new g1e(this);
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.location.LocationRequest;
+public final class n1e extends c4 {
+    public static final Parcelable.Creator<n1e> CREATOR = new mtd((byte) 28);
+    public final LocationRequest a;
 
-    public n1e(Context context, jpf jpfVar) {
-        this.a = jpfVar;
-        this.g = context;
-        this.c = (ConnectivityManager) context.getSystemService("connectivity");
+    public n1e(com.google.android.gms.location.LocationRequest r26, java.util.ArrayList r27, boolean r28, boolean r29, java.lang.String r30, boolean r31, boolean r32, java.lang.String r33, long r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n1e.<init>(com.google.android.gms.location.LocationRequest, java.util.ArrayList, boolean, boolean, java.lang.String, boolean, boolean, java.lang.String, long):void");
     }
 
-    public final void a(Network network, LinkProperties linkProperties) {
-        synchronized (this.h) {
-            if (this.d != null && this.e != null) {
-                j.b("a new network is available", new Object[0]);
-                if (this.d.containsKey(network)) {
-                    this.e.remove(network);
-                }
-                this.d.put(network, linkProperties);
-                this.e.add(network);
-                b();
-            }
+    public final boolean equals(Object obj) {
+        if (obj instanceof n1e) {
+            return o3f.a(this.a, ((n1e) obj).a);
         }
+        return false;
     }
 
-    public final void b() {
-        if (this.a == null) {
-            return;
-        }
-        synchronized (this.i) {
-            for (Object obj : this.i) {
-                if (obj == null) {
-                    if (!this.a.a.isShutdown()) {
-                        this.a.execute(new ppd(this, (byte) 2));
-                    }
-                } else {
-                    throw new ClassCastException();
-                }
-            }
-        }
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.k(parcel, 1, this.a, i);
+        u6f.s(parcel, r);
     }
 }

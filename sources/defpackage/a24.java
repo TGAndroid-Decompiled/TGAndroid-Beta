@@ -1,84 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import j$.util.Objects;
-public final class a24 extends vd9 {
-    public boolean g3;
-    public final s44 h3;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class a24 extends oe9 {
+    public final w44 a;
 
-    public a24(s44 s44Var, Context context) {
-        super(context, null);
-        this.h3 = s44Var;
+    public a24(w44 w44Var) {
+        this.a = w44Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        this.h3.n2.g();
-    }
-
-    @Override
-    public final void o0(int i) {
-        int i2;
-        s44 s44Var = this.h3;
-        n44 n44Var = s44Var.A0;
-        if (s44Var.D0 != null) {
-            f24 f24Var = s44Var.C0;
-            if (s44Var.E0.canScrollVertically(-1)) {
-                i2 = pl.g1();
-            } else {
-                i2 = 0;
-            }
-            f24Var.setUnderlineHeight(i2);
-        }
-        if (n44Var != null && getAdapter() == n44Var && n44Var.d == 0) {
-            n44 n44Var2 = n44Var.P.x;
-            if (!n44Var2.R.H0.G && !n44Var2.E) {
-                if (s44Var.F0.M0() + 50 > n44Var.b()) {
-                    m44 m44Var = n44Var.P;
-                    Objects.requireNonNull(m44Var);
-                    pl.e3(new z14(m44Var, (byte) 0));
-                }
-            }
-        }
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        s44 s44Var = this.h3;
-        if (!s44Var.f) {
-            oy2 e = oy2.e();
-            a24 a24Var = s44Var.E0;
-            s44Var.getMeasuredHeight();
-            boolean h = e.h(motionEvent, a24Var, s44Var.h2, this.o2);
-            if (!super.onInterceptTouchEvent(motionEvent) && !h) {
-                return false;
-            }
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        s44 s44Var = this.h3;
-        if (s44Var.J0 && s44Var.z0.b() > 0) {
-            this.g3 = true;
-            s44Var.F0.g1(0, 0);
-            s44Var.J0 = false;
-            this.g3 = false;
-        }
-        super.onLayout(z, i, i2, i3, i4);
-        s44Var.n(true);
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.g3) {
+    public final void d(Rect rect, View view, RecyclerView recyclerView, bf9 bf9Var) {
+        int S = RecyclerView.S(view);
+        w44 w44Var = this.a;
+        ie9 adapter = w44Var.i0.getAdapter();
+        b44 b44Var = w44Var.o0;
+        int i = 0;
+        if (adapter == b44Var && S == b44Var.J) {
+            rect.set(0, 0, 0, 0);
             return;
         }
-        super.requestLayout();
+        if (S == 0) {
+            b44Var.getClass();
+        }
+        rect.left = 0;
+        rect.bottom = 0;
+        rect.top = ul.M(2.0f);
+        c44 c44Var = w44Var.j0;
+        b44Var.getClass();
+        if (!c44Var.C1(S)) {
+            i = ul.M(2.0f);
+        }
+        rect.right = i;
     }
 }

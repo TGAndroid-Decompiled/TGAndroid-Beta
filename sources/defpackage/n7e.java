@@ -1,17 +1,12 @@
 package defpackage;
-public final class n7e implements gx7 {
-    public static final n7e a = new Object();
 
-    static {
-        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
+import android.content.res.Configuration;
+import android.os.Build;
+public abstract class n7e {
+    public static hg6 a(Configuration configuration) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            return new hg6(new kg6(oi0.j(configuration)));
         }
-        throw new ClassCastException();
+        return hg6.a(configuration.locale);
     }
 }

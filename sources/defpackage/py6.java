@@ -1,179 +1,173 @@
 package defpackage;
 
-import android.media.MediaRoute2Info;
-import android.media.MediaRouter2;
-import android.os.Bundle;
-import android.os.DeadObjectException;
-import android.os.Handler;
 import android.os.Looper;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.RemoteException;
-import android.util.Log;
-import android.util.SparseArray;
-import java.util.List;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class py6 extends h07 {
-    public final String f;
-    public final MediaRouter2.RoutingController g;
-    public final Messenger h;
-    public final Messenger i;
-    public final Handler k;
-    public mz6 o;
-    public final ty6 p;
-    public final SparseArray j = new SparseArray();
-    public final AtomicInteger l = new AtomicInteger(1);
-    public final ka6 m = new ka6(this, (byte) 23);
-    public int n = -1;
+import android.util.SparseIntArray;
+import com.google.android.gms.cast.MediaInfo;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import j$.util.DesugarCollections;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+public final class py6 {
+    public long b;
+    public final vg9 c;
+    public final fof f;
+    public BasePendingResult k;
+    public BasePendingResult l;
+    public final Set m = DesugarCollections.synchronizedSet(new HashSet());
+    public final zi6 a = new zi6("MediaQueue", null);
+    public ArrayList d = new ArrayList();
+    public final SparseIntArray e = new SparseIntArray();
+    public final ArrayList g = new ArrayList();
+    public final ArrayDeque h = new ArrayDeque(20);
+    public final ag9 i = new ag9(Looper.getMainLooper(), (byte) 3);
+    public final ez3 j = new ez3(this, (byte) 4);
 
-    public py6(ty6 ty6Var, MediaRouter2.RoutingController routingController, String str) {
-        Messenger messenger;
-        this.p = ty6Var;
-        this.g = routingController;
-        this.f = str;
-        Messenger n = ty6.n(routingController);
-        this.h = n;
-        if (n == null) {
-            messenger = null;
-        } else {
-            messenger = new Messenger(new d1(this));
-        }
-        this.i = messenger;
-        this.k = new Handler(Looper.getMainLooper());
+    public py6(vg9 vg9Var) {
+        this.c = vg9Var;
+        vg9Var.p(new eof(this, (byte) 1));
+        this.f = new fof(this);
+        this.b = d();
+        c();
     }
 
-    @Override
-    public final void d() {
-        this.g.release();
+    public static void a(py6 py6Var) {
+        SparseIntArray sparseIntArray = py6Var.e;
+        sparseIntArray.clear();
+        for (int i = 0; i < py6Var.d.size(); i++) {
+            sparseIntArray.put(((Integer) py6Var.d.get(i)).intValue(), i);
+        }
     }
 
-    @Override
-    public final void f(int i) {
-        MediaRouter2.RoutingController routingController = this.g;
-        if (routingController == null) {
-            return;
+    public final void b() {
+        h();
+        this.d.clear();
+        this.e.clear();
+        this.f.evictAll();
+        this.g.clear();
+        this.i.removeCallbacks(this.j);
+        this.h.clear();
+        BasePendingResult basePendingResult = this.l;
+        if (basePendingResult != null) {
+            basePendingResult.c();
+            this.l = null;
         }
-        routingController.setVolume(i);
-        this.n = i;
-        Handler handler = this.k;
-        ka6 ka6Var = this.m;
-        handler.removeCallbacks(ka6Var);
-        handler.postDelayed(ka6Var, 1000L);
+        BasePendingResult basePendingResult2 = this.k;
+        if (basePendingResult2 != null) {
+            basePendingResult2.c();
+            this.k = null;
+        }
+        f();
+        e();
     }
 
-    @Override
-    public final void i(int i) {
-        MediaRouter2.RoutingController routingController = this.g;
-        if (routingController == null) {
-            return;
-        }
-        int i2 = this.n;
-        if (i2 < 0) {
-            i2 = routingController.getVolume();
-        }
-        int max = Math.max(0, Math.min(i2 + i, this.g.getVolumeMax()));
-        this.n = max;
-        this.g.setVolume(max);
-        Handler handler = this.k;
-        ka6 ka6Var = this.m;
-        handler.removeCallbacks(ka6Var);
-        handler.postDelayed(ka6Var, 1000L);
-    }
-
-    @Override
-    public final void m(String str) {
-        if (str != null && !str.isEmpty()) {
-            MediaRoute2Info o = this.p.o(str);
-            if (o == null) {
-                Log.w("MR2Provider", "onAddMemberRoute: Specified route not found. routeId=".concat(str));
-                return;
+    public final void c() {
+        BasePendingResult basePendingResult;
+        BasePendingResult basePendingResult2;
+        r4f.e("Must be called from the main thread.");
+        if (this.b != 0 && (basePendingResult = this.l) == null) {
+            if (basePendingResult != null) {
+                basePendingResult.c();
+                this.l = null;
+            }
+            BasePendingResult basePendingResult3 = this.k;
+            if (basePendingResult3 != null) {
+                basePendingResult3.c();
+                this.k = null;
+            }
+            vg9 vg9Var = this.c;
+            vg9Var.getClass();
+            r4f.e("Must be called from the main thread.");
+            if (!vg9Var.w()) {
+                basePendingResult2 = vg9.t();
             } else {
-                this.g.selectRoute(o);
-                return;
+                cjd cjdVar = new cjd(vg9Var);
+                vg9.x(cjdVar);
+                basePendingResult2 = cjdVar;
             }
+            this.l = basePendingResult2;
+            basePendingResult2.i(new nif(this, (byte) 0));
         }
-        Log.w("MR2Provider", "onAddMemberRoute: Ignoring null or empty routeId.");
     }
 
-    @Override
-    public final void n(String str) {
-        if (str != null && !str.isEmpty()) {
-            MediaRoute2Info o = this.p.o(str);
-            if (o == null) {
-                Log.w("MR2Provider", "onRemoveMemberRoute: Specified route not found. routeId=".concat(str));
-                return;
+    public final long d() {
+        int i;
+        x47 e = this.c.e();
+        if (e != null) {
+            MediaInfo mediaInfo = e.a;
+            if (mediaInfo == null) {
+                i = -1;
             } else {
-                this.g.deselectRoute(o);
-                return;
+                i = mediaInfo.b;
             }
-        }
-        Log.w("MR2Provider", "onRemoveMemberRoute: Ignoring null or empty routeId.");
-    }
-
-    @Override
-    public final void o(List list) {
-        if (list != null && !list.isEmpty()) {
-            String str = (String) list.get(0);
-            ty6 ty6Var = this.p;
-            MediaRoute2Info o = ty6Var.o(str);
-            if (o == null) {
-                Log.w("MR2Provider", "onUpdateMemberRoutes: Specified route not found. routeId=" + str);
-                return;
+            int i2 = e.e;
+            int i3 = e.f;
+            int i4 = e.x;
+            if (i2 == 1) {
+                if (i3 != 1) {
+                    if (i3 != 2) {
+                        if (i3 != 3) {
+                            return 0L;
+                        }
+                    } else if (i != 2) {
+                        return 0L;
+                    }
+                }
+                if (i4 == 0) {
+                    return 0L;
+                }
             }
-            ty6Var.r.transferTo(o);
-            return;
+            return e.b;
         }
-        Log.w("MR2Provider", "onUpdateMemberRoutes: Ignoring null or empty routeIds.");
+        return 0L;
     }
 
-    public final String p() {
-        mz6 mz6Var = this.o;
-        if (mz6Var != null) {
-            return mz6Var.d();
-        }
-        return this.g.getId();
-    }
-
-    public final void q(int i, String str) {
-        Messenger messenger;
-        MediaRouter2.RoutingController routingController = this.g;
-        if (routingController != null && !routingController.isReleased() && (messenger = this.h) != null) {
-            int andIncrement = this.l.getAndIncrement();
-            Message obtain = Message.obtain();
-            obtain.what = 7;
-            obtain.arg1 = andIncrement;
-            Bundle bundle = new Bundle();
-            bundle.putInt("volume", i);
-            bundle.putString("routeId", str);
-            obtain.setData(bundle);
-            obtain.replyTo = this.i;
-            try {
-                messenger.send(obtain);
-            } catch (DeadObjectException unused) {
-            } catch (RemoteException e) {
-                Log.e("MR2Provider", "Could not send control request to service.", e);
+    public final void e() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() == null) {
+                    throw null;
+                }
+                throw new ClassCastException();
             }
         }
     }
 
-    public final void r(int i, String str) {
-        Messenger messenger;
-        MediaRouter2.RoutingController routingController = this.g;
-        if (routingController != null && !routingController.isReleased() && (messenger = this.h) != null) {
-            int andIncrement = this.l.getAndIncrement();
-            Message obtain = Message.obtain();
-            obtain.what = 8;
-            obtain.arg1 = andIncrement;
-            Bundle bundle = new Bundle();
-            bundle.putInt("volume", i);
-            bundle.putString("routeId", str);
-            obtain.setData(bundle);
-            obtain.replyTo = this.i;
-            try {
-                messenger.send(obtain);
-            } catch (DeadObjectException unused) {
-            } catch (RemoteException e) {
-                Log.e("MR2Provider", "Could not send control request to service.", e);
+    public final void f() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() == null) {
+                    throw null;
+                }
+                throw new ClassCastException();
+            }
+        }
+    }
+
+    public final void g() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() == null) {
+                    throw null;
+                }
+                throw new ClassCastException();
+            }
+        }
+    }
+
+    public final void h() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() == null) {
+                    throw null;
+                }
+                throw new ClassCastException();
             }
         }
     }

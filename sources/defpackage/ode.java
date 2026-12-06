@@ -1,118 +1,47 @@
 package defpackage;
+public abstract class ode {
+    public static final zde a;
 
-import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.text.TextUtils;
-import com.google.android.gms.common.api.Status;
-public final class ode extends ih0 {
-    public final byte q = 0;
-    public final byte[] r;
-    public final String s;
-    public final Object t;
-
-    public ode(ued uedVar, byte[] bArr, String str) {
-        super(jz9.a, uedVar);
-        this.r = bArr;
-        this.s = str;
-        this.t = new bmf(this);
-    }
-
-    @Override
-    public final void a(zk9 zk9Var) {
-        switch (this.q) {
-            case 0:
-                a(zk9Var);
-                return;
-            default:
-                a(zk9Var);
-                return;
+    static {
+        zde zdeVar;
+        if (xce.f && xce.e) {
+            zdeVar = new zde((byte) 1);
+        } else {
+            zdeVar = new zde((byte) 0);
         }
+        a = zdeVar;
     }
 
-    @Override
-    public final zk9 d(Status status) {
-        switch (this.q) {
-            case 0:
-                return new kfe(status, -1);
-            default:
-                return new fkf(status, null);
-        }
-    }
-
-    @Override
-    public final void n(w35 w35Var) {
-        Parcel obtain;
-        Parcel obtain2;
-        ApplicationInfo applicationInfo;
-        Bundle bundle;
-        byte b = this.q;
-        String str = this.s;
-        byte[] bArr = this.r;
-        Object obj = this.t;
-        switch (b) {
-            case 0:
-                jce jceVar = (jce) ((hxe) w35Var).k();
-                ?? vhdVar = new vhd();
-                vhdVar.b = this;
-                obtain = Parcel.obtain();
-                obtain.writeInterfaceToken(jceVar.c);
-                int i = aud.a;
-                obtain.writeStrongBinder(vhdVar);
-                obtain.writeString(str);
-                obtain.writeString((String) obj);
-                obtain.writeByteArray(bArr);
-                obtain2 = Parcel.obtain();
-                try {
-                    jceVar.b.transact(12, obtain, obtain2, 0);
-                    obtain2.readException();
-                    return;
-                } finally {
-                }
-            default:
-                mjd mjdVar = (mjd) w35Var;
-                bmf bmfVar = (bmf) obj;
-                if (TextUtils.isEmpty(str)) {
-                    Context context = mjdVar.F;
-                    str = "";
-                    try {
-                        PackageManager packageManager = context.getPackageManager();
-                        if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null) {
-                            String str2 = (String) bundle.get("com.google.android.safetynet.ATTEST_API_KEY");
-                            if (str2 != null) {
-                                str = str2;
-                            }
-                        }
-                    } catch (PackageManager.NameNotFoundException unused) {
+    public static int a(int i, int i2, byte[] bArr) {
+        int i3;
+        int i4 = bArr[i - 1];
+        int i5 = i2 - i;
+        if (i5 != 0) {
+            if (i5 != 1) {
+                if (i5 == 2) {
+                    int i6 = bArr[i];
+                    int i7 = bArr[i + 1];
+                    if (i4 > -12 || i6 > -65 || i7 > -65) {
+                        return -1;
                     }
-                }
-                dpe dpeVar = (dpe) mjdVar.k();
-                obtain = Parcel.obtain();
-                obtain.writeInterfaceToken("com.google.android.gms.safetynet.internal.ISafetyNetService");
-                int i2 = ytd.a;
-                if (bmfVar == null) {
-                    obtain.writeStrongBinder(null);
+                    i4 ^= i6 << 8;
+                    i3 = i7 << 16;
                 } else {
-                    obtain.writeStrongBinder(bmfVar);
+                    ka5.h();
+                    return 0;
                 }
-                obtain.writeByteArray(bArr);
-                obtain.writeString(str);
-                obtain2 = Parcel.obtain();
-                try {
-                    dpeVar.a.transact(7, obtain, obtain2, 0);
-                    obtain2.readException();
-                    return;
-                } finally {
+            } else {
+                int i8 = bArr[i];
+                if (i4 > -12 || i8 > -65) {
+                    return -1;
                 }
+                i3 = i8 << 8;
+            }
+            return i4 ^ i3;
+        } else if (i4 > -12) {
+            return -1;
+        } else {
+            return i4;
         }
-    }
-
-    public ode(ued uedVar, String str, String str2, byte[] bArr) {
-        super(t4d.a, uedVar);
-        this.s = str;
-        this.t = str2;
-        this.r = bArr;
     }
 }

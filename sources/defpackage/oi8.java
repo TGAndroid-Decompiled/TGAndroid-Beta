@@ -3,119 +3,140 @@ package defpackage;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.util.Property;
-import android.view.View;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.widget.ImageView;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
 public final class oi8 extends AnimatorListenerAdapter {
     public final byte a;
-    public final boolean b;
-    public final PhotoViewer c;
+    public final PhotoViewer b;
 
-    public oi8(PhotoViewer photoViewer, boolean z, byte b) {
+    public oi8(PhotoViewer photoViewer, byte b) {
         this.a = b;
-        this.c = photoViewer;
-        this.b = z;
-    }
-
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        PhotoViewer photoViewer = this.c;
-        switch (b) {
-            case 1:
-                if (animator.equals(photoViewer.x)) {
-                    photoViewer.x = null;
-                    return;
-                }
-                return;
-            case 2:
-                if (animator.equals(photoViewer.M)) {
-                    photoViewer.M = null;
-                    return;
-                }
-                return;
-            case 3:
-                photoViewer.a8 = null;
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
-        }
+        this.b = photoViewer;
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
-        int i;
+        boolean z;
+        boolean z2;
+        b32 b32Var;
         byte b = this.a;
-        boolean z = this.b;
-        PhotoViewer photoViewer = this.c;
+        PhotoViewer photoViewer = this.b;
         switch (b) {
             case 0:
-                if (!z) {
-                    photoViewer.i3.setVisibility(8);
+                photoViewer.o6 = null;
+                ze8 ze8Var = photoViewer.D1;
+                if (ze8Var != null) {
+                    boolean j = ze8Var.b.j();
+                    ImageView imageView = photoViewer.b1;
+                    if (j) {
+                        qwb.s(imageView, svb.og, photoViewer.w2, PorterDuff.Mode.MULTIPLY);
+                    } else {
+                        imageView.setColorFilter((ColorFilter) null);
+                    }
+                    photoViewer.f6 = 0.0f;
+                    photoViewer.f0.invalidate();
                     return;
                 }
                 return;
             case 1:
-                if (animator.equals(photoViewer.x)) {
-                    if (!z) {
-                        photoViewer.Y0.setVisibility(4);
-                    }
-                    photoViewer.x = null;
-                    return;
-                }
+                photoViewer.t3 = null;
                 return;
             case 2:
-                if (animator.equals(photoViewer.M)) {
-                    if (!z) {
-                        photoViewer.G.setVisibility(4);
-                        if (photoViewer.j0.getTag() != null) {
-                            photoViewer.j0.setVisibility(4);
-                        }
-                        if (photoViewer.R1.getTag() != null) {
-                            photoViewer.R1.setVisibility(4);
-                        }
+                Drawable[] drawableArr = PhotoViewer.e9;
+                photoViewer.q2();
+                return;
+            case 3:
+                photoViewer.M1.i0(false);
+                zi8 zi8Var = photoViewer.M1;
+                zi8Var.U0.setTypeface(pd8.e(zi8Var.p1).j);
+                zi8Var.z0.setVisibility(0);
+                zi8Var.w0.setVisibility(0);
+                zi8Var.x0.setVisibility(0);
+                d48 d48Var = photoViewer.x4;
+                d48Var.f = true;
+                int childCount = d48Var.getChildCount();
+                for (int i = 0; i < childCount; i++) {
+                    d48Var.getChildAt(i).setVisibility(4);
+                }
+                photoViewer.o6 = null;
+                photoViewer.t4 = (byte) 3;
+                c26 c26Var = photoViewer.d0().M;
+                if (photoViewer.t4 != 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                c26Var.b(z);
+                c26 c26Var2 = photoViewer.L1;
+                if (c26Var2 != null) {
+                    if (photoViewer.t4 != 3) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
                     }
-                    photoViewer.M = null;
+                    c26Var2.b(z2);
+                }
+                photoViewer.n6 = -1;
+                float z1 = photoViewer.z1(false);
+                photoViewer.Z5 = z1;
+                photoViewer.d6 = z1;
+                photoViewer.b6 = 0.0f;
+                photoViewer.c6 = 0.0f;
+                photoViewer.I2(z1);
+                photoViewer.u2 = true;
+                photoViewer.f0.invalidate();
+                wj8 wj8Var = photoViewer.d;
+                if (wj8Var == null || !wj8Var.P()) {
+                    photoViewer.W0();
                     return;
                 }
                 return;
-            default:
-                if (animator.equals(photoViewer.a8)) {
-                    photoViewer.a8 = new AnimatorSet();
-                    if (z) {
-                        photoViewer.U7.setVisibility(0);
-                        photoViewer.V7.setVisibility(0);
-                        AnimatorSet animatorSet = photoViewer.a8;
-                        qj8 qj8Var = photoViewer.U7;
-                        Property property = View.TRANSLATION_Y;
-                        animatorSet.playTogether(ObjectAnimator.ofFloat(qj8Var, property, 0.0f), ObjectAnimator.ofFloat(photoViewer.V7, property, 0.0f));
-                    } else {
-                        if (photoViewer.R4) {
-                            photoViewer.k0.setVisibility(8);
-                            photoViewer.k0.setAlpha(0.0f);
-                            View view = photoViewer.k0;
-                            if (photoViewer.d2 == 11) {
-                                i = -16777216;
-                            } else {
-                                i = 2130706432;
-                            }
-                            view.setBackgroundColor(i);
-                        }
-                        photoViewer.U7.setVisibility(4);
-                        photoViewer.V7.setVisibility(4);
-                        AnimatorSet animatorSet2 = photoViewer.a8;
-                        hp0 hp0Var = photoViewer.Q0;
-                        Property property2 = View.TRANSLATION_Y;
-                        animatorSet2.playTogether(ObjectAnimator.ofFloat(hp0Var, property2, 0.0f), ObjectAnimator.ofFloat(photoViewer.Q0, View.ALPHA, 1.0f), ObjectAnimator.ofFloat(photoViewer.T0, property2, 0.0f));
-                    }
-                    photoViewer.a8.addListener(new e58(this, (byte) 16));
-                    photoViewer.a8.setDuration(200L);
-                    photoViewer.a8.setInterpolator(pl.F);
-                    photoViewer.a8.start();
+            case 4:
+                AnimatorSet animatorSet = photoViewer.C1;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    photoViewer.p1.setVisibility(8);
+                    photoViewer.C1 = null;
                     return;
                 }
+                return;
+            case 5:
+                ul.e3(new k58(this, (byte) 26));
+                return;
+            case 6:
+                photoViewer.l6 = 1.0f;
+                Runnable runnable = photoViewer.o4;
+                if (runnable != null) {
+                    gw1 gw1Var = photoViewer.k4;
+                    if (gw1Var == null && (b32Var = photoViewer.b2) != null) {
+                        e eVar = b32Var.k1;
+                        if (eVar instanceof gw1) {
+                            gw1Var = (gw1) eVar;
+                        }
+                    }
+                    if (gw1Var != null) {
+                        b58 b58Var = new b58(this, runnable, (byte) 28);
+                        gw1Var.z6(b58Var);
+                        ul.f3(b58Var, 1000L);
+                        return;
+                    }
+                    runnable.run();
+                    photoViewer.o4 = null;
+                    return;
+                }
+                return;
+            case 7:
+                photoViewer.o6 = null;
+                photoViewer.f0.invalidate();
+                return;
+            case 8:
+                photoViewer.y3[0].setTag(null);
+                return;
+            default:
+                photoViewer.y3[0].setTag(null);
                 return;
         }
     }

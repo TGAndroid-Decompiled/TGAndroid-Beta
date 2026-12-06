@@ -1,11 +1,22 @@
 package defpackage;
+public final class ap5 {
+    public static final ap5 a;
+    public static final ap5 b;
+    public static final ap5[] c;
 
-import android.os.IBinder;
-public final class ap5 implements cp5 {
-    public IBinder a;
+    static {
+        ?? r0 = new Enum("BACK", 0);
+        a = r0;
+        ?? r1 = new Enum("MENU", 1);
+        b = r1;
+        c = new ap5[]{r0, r1};
+    }
 
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public static ap5 valueOf(String str) {
+        return (ap5) Enum.valueOf(ap5.class, str);
+    }
+
+    public static ap5[] values() {
+        return (ap5[]) c.clone();
     }
 }

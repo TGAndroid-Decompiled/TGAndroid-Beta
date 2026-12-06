@@ -4,9 +4,11 @@ import android.os.IBinder;
 import android.os.IInterface;
 public final class spf implements IInterface {
     public final IBinder a;
+    public final String b;
 
-    public spf(IBinder iBinder) {
+    public spf(IBinder iBinder, String str) {
         this.a = iBinder;
+        this.b = str;
     }
 
     @Override

@@ -1,121 +1,32 @@
 package defpackage;
-public final class ubd implements x5a {
-    public final long a;
-    public final int b;
-    public final long c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final long[] g;
 
-    public ubd(long j, int i, long j2, long j3, long[] jArr) {
-        this.a = j;
-        this.b = i;
-        this.c = j2;
-        this.d = p2f.a(j3 - i, j2);
-        this.e = j3;
-        this.g = jArr;
-        this.f = j3 != -1 ? j + j3 : -1L;
+import android.content.Context;
+public final class ubd {
+    public static final ubd b;
+    public x73 a;
+
+    static {
+        ?? obj = new Object();
+        obj.a = null;
+        b = obj;
     }
 
-    @Override
-    public final long a() {
-        return this.f;
-    }
-
-    @Override
-    public final long b() {
-        return this.a + this.b;
-    }
-
-    @Override
-    public final boolean c() {
-        if (this.g != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean d() {
-        return false;
-    }
-
-    @Override
-    public final r5a e(long j) {
-        double d;
-        double d2;
-        boolean c = c();
-        int i = this.b;
-        long j2 = this.a;
-        if (!c) {
-            u5a u5aVar = new u5a(0L, j2 + i);
-            return new r5a(u5aVar, u5aVar);
-        }
-        long j3 = wjc.j(j, 0L, this.c);
-        double d3 = (j3 * 100.0d) / this.c;
-        double d4 = 0.0d;
-        if (d3 <= 0.0d) {
-            d = 256.0d;
-        } else if (d3 >= 100.0d) {
-            d = 256.0d;
-            d4 = 256.0d;
-        } else {
-            int i2 = (int) d3;
-            long[] jArr = this.g;
-            jArr.getClass();
-            double d5 = jArr[i2];
-            if (i2 == 99) {
-                d = 256.0d;
-                d2 = 256.0d;
-            } else {
-                d = 256.0d;
-                d2 = jArr[i2 + 1];
+    public static x73 a(Context context) {
+        x73 x73Var;
+        ubd ubdVar = b;
+        synchronized (ubdVar) {
+            x73 x73Var2 = ubdVar.a;
+            x73Var = x73Var2;
+            if (x73Var2 == null) {
+                if (context.getApplicationContext() != null) {
+                    context = context.getApplicationContext();
+                }
+                ?? obj = new Object();
+                obj.a = context;
+                ubdVar.a = obj;
+                x73Var = obj;
             }
-            d4 = ((d2 - d5) * (d3 - i2)) + d5;
         }
-        long j4 = this.e;
-        u5a u5aVar2 = new u5a(j3, j2 + wjc.j(Math.round((d4 / d) * j4), i, j4 - 1));
-        return new r5a(u5aVar2, u5aVar2);
-    }
-
-    @Override
-    public final long f(long j) {
-        long j2;
-        double d;
-        long j3 = j - this.a;
-        if (c() && j3 > this.b) {
-            long[] jArr = this.g;
-            jArr.getClass();
-            double d2 = (j3 * 256.0d) / this.e;
-            int f = wjc.f(jArr, (long) d2, true);
-            long j4 = this.c;
-            long j5 = (f * j4) / 100;
-            long j6 = jArr[f];
-            int i = f + 1;
-            long j7 = (j4 * i) / 100;
-            if (f == 99) {
-                j2 = 256;
-            } else {
-                j2 = jArr[i];
-            }
-            if (j6 == j2) {
-                d = 0.0d;
-            } else {
-                d = (d2 - j6) / (j2 - j6);
-            }
-            return Math.round(d * (j7 - j5)) + j5;
-        }
-        return 0L;
-    }
-
-    @Override
-    public final int g() {
-        return this.d;
-    }
-
-    @Override
-    public final long h() {
-        return this.c;
+        return x73Var;
     }
 }

@@ -1,35 +1,121 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class om1 implements ValueAnimator.AnimatorUpdateListener {
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.tl.TL_stories;
+public final class om1 implements mkc {
     public final byte a;
-    public final bw1 b;
-    public final em1 c;
+    public final gw1 b;
 
-    public om1(bw1 bw1Var, em1 em1Var, byte b) {
+    public om1(gw1 gw1Var, byte b) {
         this.a = b;
-        this.b = bw1Var;
-        this.c = em1Var;
+        this.b = gw1Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void a(Object obj) {
         byte b = this.a;
-        em1 em1Var = this.c;
-        bw1 bw1Var = this.b;
+        gw1 gw1Var = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                bw1Var.Z9 = pl.M(30.0f) * floatValue;
-                bw1Var.N7();
-                em1Var.setAlpha(floatValue);
+                gw1Var.Xb(true, false);
+                if (((Boolean) obj).booleanValue()) {
+                    gw1Var.finishFragment();
+                    return;
+                }
+                return;
+            case 1:
+                gw1Var.sa((String) obj, false);
+                return;
+            case 2:
+            case 9:
+                gw1Var.gc((wb7) obj);
+                return;
+            case 3:
+                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
+                if (tL_premium_boostsStatus != null) {
+                    gw1Var.S1 = tL_premium_boostsStatus;
+                    gw1Var.getMessagesController().G0().b(gw1Var.l6, tL_premium_boostsStatus, new om1(gw1Var, (byte) 4));
+                    return;
+                }
+                return;
+            case 4:
+                gw1Var.T1 = (di1) obj;
+                return;
+            case 5:
+                View view = (View) obj;
+                if (view instanceof qd2) {
+                    qd2 qd2Var = (qd2) view;
+                    qd2Var.Y6 = gw1Var.R7();
+                    qd2Var.Z6 = gw1Var.e8();
+                    boolean d8 = gw1Var.d8();
+                    if (qd2Var.a7 != d8) {
+                        qd2Var.a7 = d8;
+                        gw1Var.A0.getClass();
+                        int S = RecyclerView.S(view);
+                        qd2Var.H6 = true;
+                        qd2Var.forceLayout();
+                        if (S >= 0) {
+                            gw1Var.D0.g(S);
+                        }
+                    }
+                    qd2Var.b7 = gw1Var.m7();
+                    int n7 = gw1Var.n7();
+                    if (qd2Var.c7 != n7) {
+                        qd2Var.c7 = n7;
+                        qd2Var.b4();
+                        qd2Var.invalidate();
+                        return;
+                    }
+                    return;
+                } else if (view instanceof km1) {
+                    km1 km1Var = (km1) view;
+                    km1Var.e0 = gw1Var.R7();
+                    km1Var.i0 = gw1Var.e8();
+                    gw1Var.d8();
+                    gw1Var.m7();
+                    int n72 = gw1Var.n7();
+                    if (km1Var.j0 != n72) {
+                        km1Var.j0 = n72;
+                        km1Var.invalidate();
+                        return;
+                    }
+                    return;
+                } else if (view instanceof wg2) {
+                    ((wg2) view).getTextView().setTranslationX(gw1Var.n7() / 2.0f);
+                    return;
+                } else if (view instanceof rp0) {
+                    view.invalidate();
+                    return;
+                } else if (view instanceof hr0) {
+                    view.invalidate();
+                    return;
+                } else {
+                    return;
+                }
+            case 6:
+                Long l = (Long) obj;
+                d9c d9cVar = gw1Var.g2;
+                if (d9cVar != null) {
+                    d9cVar.k(l.longValue(), true);
+                    return;
+                }
+                return;
+            case 7:
+                ts2 ts2Var = gw1Var.f0;
+                ts2Var.c.add(((t7) obj).getIconView());
+                return;
+            case 8:
+                wb7 wb7Var = (wb7) obj;
+                gw1 gw1Var2 = this.b;
+                gw1Var2.y5 = wb7Var;
+                gw1Var2.H5.k.suggested_post = wb7Var.c();
+                gw1Var2.bc(true, null, gw1Var2.H5, null, null, true, 0, null, false, 0L, null, true);
                 return;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                bw1Var.Z9 = pl.M(30.0f) * floatValue2;
-                bw1Var.N7();
-                bw1Var.P7();
-                em1Var.setAlpha(floatValue2);
+                int intValue = ((Integer) obj).intValue();
+                int i = gw1.Md;
+                gw1Var.Ta(intValue);
                 return;
         }
     }

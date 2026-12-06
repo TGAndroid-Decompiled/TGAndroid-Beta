@@ -1,6 +1,15 @@
 package defpackage;
-public interface c69 {
-    void H(d69 d69Var);
 
-    void z(String str);
+import java.util.ArrayList;
+public final class c69 {
+    public final byte a;
+    public final String b;
+    public final ArrayList c;
+    public int d;
+
+    public c69(int i, String str, ArrayList arrayList) {
+        this.a = i;
+        this.b = str;
+        this.c = arrayList;
+    }
 }

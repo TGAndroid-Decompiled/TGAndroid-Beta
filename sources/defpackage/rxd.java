@@ -1,17 +1,19 @@
 package defpackage;
-public final class rxd implements gx7 {
-    public static final rxd a = new Object();
 
-    static {
-        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)), 3)));
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class rxd extends c0f {
+    public final TaskCompletionSource b;
+
+    public rxd(TaskCompletionSource taskCompletionSource) {
+        this.b = taskCompletionSource;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void t(zie zieVar) {
+        n8f.a(zieVar.a, Boolean.TRUE, this.b);
+    }
+
+    @Override
+    public final void zze() {
     }
 }

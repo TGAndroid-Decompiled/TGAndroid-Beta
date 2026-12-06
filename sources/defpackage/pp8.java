@@ -1,227 +1,144 @@
 package defpackage;
 
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.PopupNotificationActivity;
-public final class pp8 implements zz1 {
-    public final PopupNotificationActivity a;
+public abstract class pp8 extends FrameLayout {
+    public final tm a;
+    public final TextView b;
+    public final li2 c;
+    public final rp8 d;
 
-    public pp8(PopupNotificationActivity popupNotificationActivity) {
-        this.a = popupNotificationActivity;
+    public pp8(rp8 rp8Var, Context context) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        this.d = rp8Var;
+        qwb.h(svb.i5, null, this);
+        tm tmVar = new tm(getContext());
+        this.a = tmVar;
+        tmVar.setTextSize(1, 14.0f);
+        tmVar.setTypeface(ul.o());
+        int i7 = svb.f7;
+        qwb.X(tmVar, i7, null);
+        tmVar.setSingleLine(true);
+        tmVar.setEllipsize(TextUtils.TruncateAt.END);
+        if (fg6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        tmVar.setGravity(i | 16);
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        textView.setTextSize(1, 14.0f);
+        qwb.X(textView, i7, null);
+        if (fg6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        textView.setGravity(i2 | 16);
+        li2 li2Var = new li2(this, getContext(), (byte) 3);
+        this.c = li2Var;
+        li2Var.setTextSize(ul.M(14.0f));
+        qwb.U(li2Var, i7, null);
+        if (fg6.a0) {
+            i3 = 3;
+        } else {
+            i3 = 5;
+        }
+        li2Var.setGravity(i3);
+        li2Var.setOnClickListener(new os7(this, (byte) 24));
+        boolean z = fg6.a0;
+        if (z) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        int i8 = i4 | 48;
+        if (z) {
+            i5 = 0;
+        } else {
+            i5 = 16;
+        }
+        addView(tmVar, n0f.d(-2, -1.0f, i8, i5, 0.0f, z ? 16 : 0, 0.0f));
+        if (fg6.a0) {
+            i6 = 5;
+        } else {
+            i6 = 3;
+        }
+        addView(textView, n0f.d(-2, -1.0f, i6 | 48, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(li2Var, n0f.d(-2, -1.0f, (fg6.a0 ? 3 : 5) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
     }
 
-    @Override
-    public final int A0() {
-        return 0;
-    }
-
-    @Override
-    public final TL_stories.StoryItem E0() {
-        return null;
-    }
-
-    @Override
-    public final boolean F0(long j) {
-        return false;
-    }
-
-    @Override
-    public final boolean G0() {
-        return false;
-    }
-
-    @Override
-    public final qv1 J() {
-        return null;
-    }
-
-    @Override
-    public final boolean S0() {
-        return false;
-    }
-
-    @Override
-    public final boolean b0() {
-        return true;
-    }
-
-    @Override
-    public final boolean d1() {
-        return false;
-    }
-
-    @Override
-    public final void h1() {
-        PopupNotificationActivity popupNotificationActivity = this.a;
-        e97 e97Var = popupNotificationActivity.R;
-        if (e97Var != null) {
-            kh7.s1(e97Var.K1).Q4(0, popupNotificationActivity.L, e97.B0(popupNotificationActivity.R.k), 0L, null);
+    public final void a(String str, ArrayList arrayList, int i, int i2, int i3, boolean z) {
+        SpannableStringBuilder spannableStringBuilder;
+        tm tmVar = this.a;
+        if (arrayList != null) {
+            yt7.i(tmVar);
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(str);
+            yw6.h(arrayList, str, spannableStringBuilder2, -1);
+            CharSequence m = yx3.m(spannableStringBuilder2, tmVar.getPaint().getFontMetricsInt(), false, null, 0);
+            k97.C5(m, arrayList, tmVar.getPaint().getFontMetricsInt(), false);
+            tmVar.setText(m);
+        } else {
+            tmVar.setText(yx3.m(str, tmVar.getPaint().getFontMetricsInt(), false, null, 0));
+        }
+        String format = String.format("%d", Integer.valueOf(i));
+        if (fg6.a0) {
+            spannableStringBuilder = new SpannableStringBuilder(iq1.p(i, "% – "));
+        } else {
+            spannableStringBuilder = new SpannableStringBuilder(xg4.n(i, " – ", "%"));
+        }
+        spannableStringBuilder.setSpan(new vfc(ul.o()), 3, format.length() + 3, 33);
+        this.b.setText(spannableStringBuilder);
+        li2 li2Var = this.c;
+        if (i3 == 0) {
+            if (this.d.o1.quiz) {
+                li2Var.c(fg6.G(i2, "Answer", new Object[0]), z, true);
+            } else {
+                li2Var.c(fg6.G(i2, "Vote", new Object[0]), z, true);
+            }
+        } else if (i3 == 1) {
+            li2Var.c(fg6.M0(2131746846, null), z, true);
+        } else {
+            li2Var.c(fg6.M0(2131746850, null), z, true);
         }
     }
 
     @Override
-    public final boolean i() {
-        return false;
-    }
-
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final TLRPC.Peer k() {
-        return null;
-    }
-
-    @Override
-    public final void w(CharSequence charSequence, boolean z, int i, int i2, long j) {
-        PopupNotificationActivity popupNotificationActivity = this.a;
-        ArrayList arrayList = popupNotificationActivity.b0;
-        if (popupNotificationActivity.R == null) {
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        boolean z2 = fg6.a0;
+        TextView textView = this.b;
+        tm tmVar = this.a;
+        if (z2) {
+            int left = tmVar.getLeft() - textView.getMeasuredWidth();
+            textView.layout(left, textView.getTop(), textView.getMeasuredWidth() + left, textView.getBottom());
             return;
         }
-        int i3 = popupNotificationActivity.T;
-        if (i3 >= 0 && i3 < arrayList.size()) {
-            arrayList.remove(popupNotificationActivity.T);
-        }
-        kh7.s1(popupNotificationActivity.R.K1).r3(e97.B0(popupNotificationActivity.R.k), popupNotificationActivity.R.f1(), Math.max(0, popupNotificationActivity.R.f1()), popupNotificationActivity.R.k.date, true, 0L, 0, true, 0);
-        popupNotificationActivity.R = null;
-        popupNotificationActivity.f();
+        int right = tmVar.getRight();
+        textView.layout(right, textView.getTop(), textView.getMeasuredWidth() + right, textView.getBottom());
     }
 
     @Override
-    public final TLRPC.TL_channels_sendAsPeers x() {
-        return null;
-    }
-
-    @Override
-    public final void B() {
-    }
-
-    @Override
-    public final void C(boolean z) {
-    }
-
-    @Override
-    public final void C1(int i) {
-    }
-
-    @Override
-    public final void D1() {
-    }
-
-    @Override
-    public final void E1(boolean z) {
-    }
-
-    @Override
-    public final void I() {
-    }
-
-    @Override
-    public final void I1() {
-    }
-
-    @Override
-    public final void L() {
-    }
-
-    @Override
-    public final void M0() {
-    }
-
-    @Override
-    public final void P1() {
-    }
-
-    @Override
-    public final void R1() {
-    }
-
-    @Override
-    public final void V0() {
-    }
-
-    @Override
-    public final void W0() {
-    }
-
-    @Override
-    public final void Y0() {
-    }
-
-    @Override
-    public final void c() {
-    }
-
-    @Override
-    public final void c1(CharSequence charSequence) {
-    }
-
-    @Override
-    public final void e() {
-    }
-
-    @Override
-    public final void e0() {
-    }
-
-    @Override
-    public final void e1() {
-    }
-
-    @Override
-    public final void f0() {
-    }
-
-    @Override
-    public final void m() {
-    }
-
-    @Override
-    public final void n(float f) {
-    }
-
-    @Override
-    public final void o(boolean z) {
-    }
-
-    @Override
-    public final void p0() {
-    }
-
-    @Override
-    public final void q() {
-    }
-
-    @Override
-    public final void v() {
-    }
-
-    @Override
-    public final void y1() {
-    }
-
-    @Override
-    public final void z0(int i) {
-    }
-
-    @Override
-    public final void y(float f, int i) {
-    }
-
-    @Override
-    public final void I0(CharSequence charSequence, boolean z, boolean z2) {
-    }
-
-    @Override
-    public final void a1(View view, CharSequence charSequence, boolean z) {
-    }
-
-    @Override
-    public final void F1(int i, int i2, int i3, long j, long j2, boolean z) {
+    public final void onMeasure(int i, int i2) {
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(ul.M(32.0f), 1073741824);
+        TextView textView = this.b;
+        measureChildWithMargins(textView, i, 0, makeMeasureSpec, 0);
+        li2 li2Var = this.c;
+        measureChildWithMargins(li2Var, i, 0, makeMeasureSpec, 0);
+        int measuredWidth = li2Var.getMeasuredWidth() + textView.getMeasuredWidth();
+        measureChildWithMargins(this.a, i, ul.M(32.0f) + measuredWidth, makeMeasureSpec, 0);
+        setMeasuredDimension(View.MeasureSpec.getSize(i), ul.M(32.0f));
     }
 }

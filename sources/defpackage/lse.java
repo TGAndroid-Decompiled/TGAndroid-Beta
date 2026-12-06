@@ -1,6 +1,12 @@
 package defpackage;
-public abstract class lse {
-    public abstract void a(Throwable th);
+public final class lse {
+    public final Long a;
+    public final due b;
+    public final Boolean c;
 
-    public abstract void b(ofa ofaVar);
+    public lse(g0e g0eVar) {
+        this.a = (Long) g0eVar.b;
+        this.b = (due) g0eVar.c;
+        this.c = (Boolean) g0eVar.d;
+    }
 }

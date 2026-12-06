@@ -1,47 +1,28 @@
 package defpackage;
+public final class tb5 implements aqc {
+    public final td5 a;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-public final class tb5 implements TextWatcher {
-    public final nd5 a;
-
-    public tb5(nd5 nd5Var) {
-        this.a = nd5Var;
+    public tb5(td5 td5Var) {
+        this.a = td5Var;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        String str;
-        int i;
-        nd5 nd5Var = this.a;
-        vn vnVar = nd5Var.B1;
-        nd5Var.l5.a(TextUtils.isEmpty(editable), true);
-        int codePointCount = Character.codePointCount(editable, 0, editable.length());
-        int i2 = nd5Var.S1;
-        if (codePointCount + 25 > i2) {
-            str = String.valueOf(i2 - codePointCount);
-        } else {
-            str = null;
-        }
-        vnVar.a();
-        vnVar.setText(str);
-        if (codePointCount >= i2) {
-            i = -1280137;
-        } else {
-            i = -1;
-        }
-        vnVar.setTextColor(i);
-        if (codePointCount > i2) {
-            wx0.APP_ERROR.a();
-        }
+    public final void a(int i) {
+        td5 td5Var = this.a;
+        td5Var.h1.E0.k(i);
+        pb5 pb5Var = td5Var.p4;
+        pb5Var.K = pb5Var.M;
+        pb5Var.L = pb5Var.N;
+        pb5Var.O = 0.0f;
+        pb5Var.P = 1;
+        pb5Var.invalidate();
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void c(int i) {
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void b(float f, int i, int i2) {
     }
 }

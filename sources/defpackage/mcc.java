@@ -1,8 +1,9 @@
 package defpackage;
 
-import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
 public final class mcc {
-    public HashSet a;
-    public HashSet b;
-    public HashSet c;
+    public int a;
+    public String b;
+    public String c;
+    public TLRPC.TL_textWithEntities d;
 }

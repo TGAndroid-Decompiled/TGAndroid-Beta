@@ -1,37 +1,44 @@
 package defpackage;
 
-import org.json.JSONObject;
-public final class yu0 implements fkc {
-    public final byte a;
-    public final pw0 b;
-    public final nw0 c;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class yu0 implements TextWatcher {
+    public boolean a;
+    public final EditTextBoldCursor b;
+    public final int c;
+    public final x08 d;
 
-    public yu0(pw0 pw0Var, nw0 nw0Var, byte b) {
-        this.a = b;
-        this.b = pw0Var;
-        this.c = nw0Var;
+    public yu0(EditTextBoldCursor editTextBoldCursor, int i, x08 x08Var) {
+        this.b = editTextBoldCursor;
+        this.c = i;
+        this.d = x08Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        nw0 nw0Var = this.c;
-        pw0 pw0Var = this.b;
-        switch (b) {
-            case 0:
-                pw0Var.u(nw0Var, "location_requested", (JSONObject) obj);
-                return;
-            case 1:
-                pw0Var.u(nw0Var, "location_requested", (JSONObject) obj);
-                return;
-            default:
-                if (((Boolean) obj).booleanValue()) {
-                    pw0Var.u(nw0Var, "home_screen_added", null);
-                    return;
-                } else {
-                    pw0Var.u(nw0Var, "home_screen_failed", pw0.x("UNSUPPORTED", "error"));
-                    return;
-                }
+    public final void afterTextChanged(Editable editable) {
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        CharSequence text = editTextBoldCursor.getText();
+        if (!this.a) {
+            int length = text.length();
+            int i = this.c;
+            if (length > i) {
+                this.a = true;
+                text = text.subSequence(0, i);
+                editTextBoldCursor.setText(text);
+                editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                this.a = false;
+            }
         }
+        this.d.c(editTextBoldCursor.isFocused(), !TextUtils.isEmpty(text));
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

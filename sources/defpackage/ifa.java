@@ -1,24 +1,17 @@
 package defpackage;
+public final class ifa implements rp4 {
+    public final ov8 a;
 
-import java.util.List;
-public interface ifa {
-    String a();
+    public ifa(ov8 ov8Var) {
+        this.a = ov8Var;
+    }
 
-    boolean c();
-
-    int d(String str);
-
-    c7f e();
-
-    int f();
-
-    String g(int i);
-
-    List getAnnotations();
-
-    List h(int i);
-
-    ifa i(int i);
-
-    boolean isInline();
+    @Override
+    public final Object c(Object obj, bz2 bz2Var) {
+        Object a = this.a.e.a(bz2Var, obj);
+        if (a == xz2.a) {
+            return a;
+        }
+        return chc.a;
+    }
 }

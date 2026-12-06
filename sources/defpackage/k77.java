@@ -1,6 +1,8 @@
 package defpackage;
-public interface k77 {
-    void a(s67 s67Var);
 
-    s67 getItemData();
+import android.content.res.Configuration;
+public abstract class k77 {
+    public static int a(Configuration configuration) {
+        return configuration.getLayoutDirection();
+    }
 }

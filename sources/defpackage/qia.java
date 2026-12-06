@@ -1,18 +1,16 @@
 package defpackage;
-public final class qia extends xy2 {
-    public Object a;
-    public final ria b;
-    public int c;
 
-    public qia(ria riaVar, xy2 xy2Var) {
-        super(xy2Var);
-        this.b = riaVar;
+import android.content.Context;
+public final class qia extends gz8 {
+    public final yia H;
+
+    public qia(yia yiaVar, yia yiaVar2, Context context) {
+        super(yiaVar2, context);
+        this.H = yiaVar;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= Integer.MIN_VALUE;
-        return this.b.c(null, this);
+    public final void f() {
+        this.H.c.h3.O(true);
     }
 }

@@ -1,13 +1,17 @@
 package defpackage;
-public abstract class azd {
-    public boolean a() {
-        return false;
+public final class azd implements nx7 {
+    public static final azd a = new Object();
+
+    static {
+        pvb.y(pvb.n(lkd.class, new ijd(1)));
     }
 
-    public abstract void c();
-
-    public abstract void d();
-
-    public void b() {
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,104 +1,185 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.Path;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public abstract class nr3 {
-    public static pnb a(int i) {
-        try {
-            pnb pnbVar = new pnb();
-            inb inbVar = new inb(256.0f, 256.0f, 204.8f);
-            pnbVar.a.add(inbVar);
-            pnbVar.b.put(inbVar, new Paint(1));
-            pnbVar.e = 512;
-            pnbVar.f = 512;
-            pnbVar.e(i, null, 0.65f, false);
-            return pnbVar;
-        } catch (Exception e) {
-            ef4.g(e, true);
-            return null;
-        }
+import javax.security.auth.x500.X500Principal;
+public final class nr3 {
+    public final String a;
+    public final int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public char[] g;
+
+    public nr3(X500Principal x500Principal) {
+        String name = x500Principal.getName("RFC2253");
+        this.a = name;
+        this.b = name.length();
     }
 
-    public static pnb b(int i) {
-        Path path = new Path();
-        path.addRect(0.0f, 0.0f, 512.0f, 512.0f, Path.Direction.CW);
-        path.close();
-        pnb pnbVar = new pnb();
-        pnbVar.a.add(path);
-        pnbVar.b.put(path, new Paint(1));
-        pnbVar.e = 512;
-        pnbVar.f = 512;
-        pnbVar.e(i, null, 1.0f, false);
-        return pnbVar;
-    }
-
-    public static pnb c(float f, int i) {
-        pnb g = qnb.g(2131624085, -65536);
-        if (g != null) {
-            g.e(i, null, f, false);
-        }
-        return g;
-    }
-
-    public static pnb d(ArrayList arrayList, int i, float f, boolean z) {
-        int size = arrayList.size();
-        int i2 = 512;
-        int i3 = 512;
-        TLRPC.TL_photoPathSize tL_photoPathSize = null;
-        for (int i4 = 0; i4 < size; i4++) {
-            TLRPC.PhotoSize photoSize = (TLRPC.PhotoSize) arrayList.get(i4);
-            if (photoSize instanceof TLRPC.TL_photoPathSize) {
-                tL_photoPathSize = (TLRPC.TL_photoPathSize) photoSize;
-            } else if ((photoSize instanceof TLRPC.TL_photoSize) && z) {
-                i2 = photoSize.w;
-                i3 = photoSize.h;
-            }
-        }
-        if (tL_photoPathSize == null || i2 == 0 || i3 == 0) {
-            return null;
-        }
-        pnb i5 = qnb.i(i2, i3, tL_photoPathSize.svgPath);
-        if (i5 != null) {
-            i5.e(i, null, f, false);
-        }
-        return i5;
-    }
-
-    public static pnb e(TLRPC.Document document, int i, float f) {
-        return f(document, i, f, null);
-    }
-
-    public static pnb f(TLRPC.Document document, int i, float f, hvb hvbVar) {
+    public final int a(int i) {
         int i2;
         int i3;
-        if (document != null) {
-            int size = document.thumbs.size();
-            for (int i4 = 0; i4 < size; i4++) {
-                TLRPC.PhotoSize photoSize = document.thumbs.get(i4);
-                if (photoSize instanceof TLRPC.TL_photoPathSize) {
-                    int size2 = document.attributes.size();
-                    for (int i5 = 0; i5 < size2; i5++) {
-                        TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i5);
-                        if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
-                            i2 = documentAttribute.w;
-                            i3 = documentAttribute.h;
-                            break;
+        int i4 = i + 1;
+        int i5 = this.b;
+        String str = this.a;
+        if (i4 < i5) {
+            char[] cArr = this.g;
+            char c = cArr[i];
+            if (c >= '0' && c <= '9') {
+                i2 = c - '0';
+            } else if (c >= 'a' && c <= 'f') {
+                i2 = c - 'W';
+            } else if (c >= 'A' && c <= 'F') {
+                i2 = c - '7';
+            } else {
+                fpb.c(f10.i("Malformed DN: ", str));
+                return 0;
+            }
+            char c2 = cArr[i4];
+            if (c2 >= '0' && c2 <= '9') {
+                i3 = c2 - '0';
+            } else if (c2 >= 'a' && c2 <= 'f') {
+                i3 = c2 - 'W';
+            } else if (c2 >= 'A' && c2 <= 'F') {
+                i3 = c2 - '7';
+            } else {
+                fpb.c(f10.i("Malformed DN: ", str));
+                return 0;
+            }
+            return (i2 << 4) + i3;
+        }
+        fpb.c(f10.i("Malformed DN: ", str));
+        return 0;
+    }
+
+    public final char b() {
+        int i;
+        int i2 = this.c + 1;
+        this.c = i2;
+        int i3 = this.b;
+        if (i2 != i3) {
+            char c = this.g[i2];
+            if (c != ' ' && c != '%' && c != '\\' && c != '_' && c != '\"' && c != '#') {
+                switch (c) {
+                    case '*':
+                    case '+':
+                    case ',':
+                        break;
+                    default:
+                        switch (c) {
+                            case ';':
+                            case '<':
+                            case '=':
+                            case '>':
+                                break;
+                            default:
+                                int a = a(i2);
+                                this.c++;
+                                if (a >= 128) {
+                                    if (a >= 192 && a <= 247) {
+                                        if (a <= 223) {
+                                            a &= 31;
+                                            i = 1;
+                                        } else if (a <= 239) {
+                                            a &= 15;
+                                            i = 2;
+                                        } else {
+                                            a &= 7;
+                                            i = 3;
+                                        }
+                                        for (int i4 = 0; i4 < i; i4++) {
+                                            int i5 = this.c;
+                                            int i6 = i5 + 1;
+                                            this.c = i6;
+                                            if (i6 != i3 && this.g[i6] == '\\') {
+                                                int i7 = i5 + 2;
+                                                this.c = i7;
+                                                int a2 = a(i7);
+                                                this.c++;
+                                                if ((a2 & 192) == 128) {
+                                                    a = (a << 6) + (a2 & 63);
+                                                } else {
+                                                    return '?';
+                                                }
+                                            } else {
+                                                return '?';
+                                            }
+                                        }
+                                    } else {
+                                        return '?';
+                                    }
+                                }
+                                return (char) a;
                         }
-                    }
-                    i2 = 512;
-                    i3 = 512;
-                    if (i2 != 0 && i3 != 0) {
-                        pnb i6 = qnb.i((int) (i2 * 1.0f), (int) (i3 * 1.0f), ((TLRPC.TL_photoPathSize) photoSize).svgPath);
-                        if (i6 != null) {
-                            i6.e(i, hvbVar, f, false);
-                        }
-                        return i6;
-                    }
-                    return null;
                 }
             }
+            return c;
+        }
+        ka5.o(this.a, "Unexpected end of DN: ");
+        return (char) 0;
+    }
+
+    public final String c() {
+        int i;
+        int i2;
+        int i3;
+        char c;
+        char c2;
+        char c3;
+        while (true) {
+            i = this.c;
+            i2 = this.b;
+            if (i >= i2 || this.g[i] != ' ') {
+                break;
+            }
+            this.c = i + 1;
+        }
+        if (i != i2) {
+            this.d = i;
+            this.c = i + 1;
+            while (true) {
+                i3 = this.c;
+                if (i3 >= i2 || (c3 = this.g[i3]) == '=' || c3 == ' ') {
+                    break;
+                }
+                this.c = i3 + 1;
+            }
+            String str = this.a;
+            if (i3 < i2) {
+                this.e = i3;
+                if (this.g[i3] == ' ') {
+                    while (true) {
+                        i3 = this.c;
+                        if (i3 >= i2 || (c2 = this.g[i3]) == '=' || c2 != ' ') {
+                            break;
+                        }
+                        this.c = i3 + 1;
+                    }
+                    if (this.g[i3] != '=' || i3 == i2) {
+                        fpb.c(f10.i("Unexpected end of DN: ", str));
+                        return null;
+                    }
+                }
+                this.c = i3 + 1;
+                while (true) {
+                    int i4 = this.c;
+                    if (i4 >= i2 || this.g[i4] != ' ') {
+                        break;
+                    }
+                    this.c = i4 + 1;
+                }
+                int i5 = this.e;
+                int i6 = this.d;
+                if (i5 - i6 > 4) {
+                    char[] cArr = this.g;
+                    if (cArr[i6 + 3] == '.' && (((c = cArr[i6]) == 'O' || c == 'o') && ((cArr[i6 + 1] == 'I' || cArr[i6 + 1] == 'i') && (cArr[i6 + 2] == 'D' || cArr[i6 + 2] == 'd')))) {
+                        i6 += 4;
+                        this.d = i6;
+                    }
+                }
+                return new String(this.g, i6, i5 - i6);
+            }
+            fpb.c(f10.i("Unexpected end of DN: ", str));
             return null;
         }
         return null;

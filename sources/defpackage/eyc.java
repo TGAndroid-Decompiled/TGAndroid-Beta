@@ -1,36 +1,42 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class eyc extends FrameLayout {
-    public View a;
-    public float b;
-    public int c;
-    public final et1 d;
-    public final pyc e;
+import android.widget.TextView;
+public final class eyc extends TextView {
+    public final unc a;
+    public final o75 b;
 
-    public eyc(pyc pycVar, Context context) {
+    public eyc(Context context, o75 o75Var) {
         super(context);
-        this.e = pycVar;
-        this.d = new et1(this, (byte) 9);
+        this.b = o75Var;
+        this.a = new unc(this, (byte) 18);
+    }
+
+    public final void a() {
+        String M0;
+        unc uncVar = this.a;
+        removeCallbacks(uncVar);
+        int k = this.b.k();
+        if (k > 0) {
+            M0 = fg6.a0(null, null, 2131742533, o75.a(k));
+        } else {
+            M0 = fg6.M0(2131742532, null);
+        }
+        setText(M0);
+        if (k > 0 && isAttachedToWindow()) {
+            postDelayed(uncVar, 1000L);
+        }
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        getViewTreeObserver().addOnPreDrawListener(this.d);
+        a();
     }
 
     @Override
     public final void onDetachedFromWindow() {
-        getViewTreeObserver().removeOnPreDrawListener(this.d);
+        removeCallbacks(this.a);
         super.onDetachedFromWindow();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.e.b1();
     }
 }

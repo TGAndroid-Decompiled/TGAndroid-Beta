@@ -1,19 +1,17 @@
 package defpackage;
+public final class pbe implements nx7 {
+    public static final pbe a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class pbe extends c4 {
-    public static final Parcelable.Creator<pbe> CREATOR = new obe((byte) 8);
-    public final String a;
-
-    public pbe(String str) {
-        this.a = str;
+    static {
+        pvb.y(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, new gwd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.l(parcel, 2, this.a);
-        q6f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

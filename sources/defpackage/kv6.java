@@ -1,36 +1,140 @@
 package defpackage;
 
+import java.util.ArrayList;
 import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLRPC;
 public final class kv6 implements Runnable {
-    public final sw6 a;
-    public final long b;
-    public final byte c;
-    public final double d;
+    public final byte a = 1;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final int f;
+    public final boolean h;
+    public final ug0 n;
+    public final Object r;
 
-    public kv6(sw6 sw6Var, long j, int i, double d) {
-        this.a = sw6Var;
-        this.b = j;
-        this.c = i;
-        this.d = d;
+    public kv6(yw6 yw6Var, int i, ArrayList arrayList, boolean z, long j, int i2, int i3, long j2) {
+        this.n = yw6Var;
+        this.b = i;
+        this.r = arrayList;
+        this.h = z;
+        this.c = j;
+        this.e = i2;
+        this.f = i3;
+        this.d = j2;
     }
 
     @Override
     public final void run() {
-        sw6 sw6Var = this.a;
-        long j = this.b;
-        byte b = this.c;
-        double d = this.d;
-        try {
-            SQLitePreparedStatement executeFast = sw6Var.getMessagesStorage().b.executeFast("REPLACE INTO chat_hints VALUES(?, ?, ?, ?)");
-            executeFast.requery();
-            executeFast.bindLong(1, j);
-            executeFast.bindInteger(2, b);
-            executeFast.bindDouble(3, d);
-            executeFast.bindInteger(4, ((int) System.currentTimeMillis()) / 1000);
-            executeFast.step();
-            executeFast.dispose();
-        } catch (Exception e) {
-            ef4.g(e, true);
+        SQLitePreparedStatement executeFast;
+        int i;
+        int i2;
+        int i3;
+        byte b = this.a;
+        Object obj = this.r;
+        ug0 ug0Var = this.n;
+        switch (b) {
+            case 0:
+                yw6 yw6Var = (yw6) ug0Var;
+                ArrayList arrayList = (ArrayList) obj;
+                int i4 = this.b;
+                boolean z = this.h;
+                long j = this.c;
+                int i5 = this.e;
+                int i6 = this.f;
+                long j2 = this.d;
+                if (i4 == 0) {
+                    try {
+                        if (arrayList.isEmpty() || z) {
+                            yw6Var.getMessagesStorage().G(i5, i6, j, j2);
+                            j2 = j2;
+                            i6 = i6;
+                            i5 = i5;
+                            j = j;
+                            if (arrayList.isEmpty()) {
+                                return;
+                            }
+                        }
+                    } catch (Exception e) {
+                        if4.g(e, true);
+                        return;
+                    }
+                }
+                yw6Var.getMessagesStorage().b.beginTransaction();
+                int i7 = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
+                if (i7 != 0) {
+                    executeFast = yw6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_topics VALUES(?, ?, ?, ?, ?, ?)");
+                } else {
+                    executeFast = yw6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_v4 VALUES(?, ?, ?, ?, ?)");
+                }
+                int size = arrayList.size();
+                int i8 = 0;
+                while (i8 < size) {
+                    Object obj2 = arrayList.get(i8);
+                    i8++;
+                    TLRPC.Message message = (TLRPC.Message) obj2;
+                    if (yw6.t(message)) {
+                        executeFast.requery();
+                        k97.r5(message);
+                        i2 = i7;
+                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(message.getObjectSize());
+                        message.serializeToStream(nativeByteBuffer);
+                        i3 = i4;
+                        executeFast.bindInteger(1, message.id);
+                        executeFast.bindLong(2, j);
+                        int i9 = 3;
+                        if (i2 != 0) {
+                            executeFast.bindLong(3, j2);
+                            i9 = 4;
+                        }
+                        executeFast.bindInteger(i9, message.date);
+                        executeFast.bindInteger(i9 + 1, i6);
+                        executeFast.bindByteBuffer(i9 + 2, nativeByteBuffer);
+                        executeFast.step();
+                        nativeByteBuffer.reuse();
+                    } else {
+                        i2 = i7;
+                        i3 = i4;
+                    }
+                    i7 = i2;
+                    i4 = i3;
+                }
+                int i10 = i4;
+                executeFast.dispose();
+                if (!z || i5 != 0 || i10 != 0) {
+                    if (z && i10 == 0) {
+                        i = 1;
+                    } else {
+                        i = ((TLRPC.Message) arrayList.get(arrayList.size() - 1)).id;
+                    }
+                    if (i10 != 0) {
+                        yw6Var.getMessagesStorage().u(j, i, ((TLRPC.Message) arrayList.get(0)).id, i6, j2);
+                    } else if (i5 != 0) {
+                        yw6Var.getMessagesStorage().u(j, i, i5, i6, j2);
+                    } else {
+                        yw6Var.getMessagesStorage().u(j, i, Integer.MAX_VALUE, i6, j2);
+                    }
+                }
+                yw6Var.getMessagesStorage().b.commitTransaction();
+                return;
+            default:
+                int i11 = this.f;
+                boolean z2 = this.h;
+                ((gk7) ug0Var).E0(this.b, this.e, i11, this.c, this.d, (TLRPC.messages_Messages) obj, z2);
+                return;
         }
+    }
+
+    public kv6(gk7 gk7Var, int i, TLRPC.messages_Messages messages_messages, long j, long j2, int i2, int i3, boolean z) {
+        this.n = gk7Var;
+        this.b = i;
+        this.r = messages_messages;
+        this.c = j;
+        this.d = j2;
+        this.e = i2;
+        this.f = i3;
+        this.h = z;
     }
 }

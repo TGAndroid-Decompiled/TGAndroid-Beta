@@ -1,15 +1,12 @@
 package defpackage;
+public interface wv5 {
+    Object a(ra3 ra3Var);
 
-import android.os.IInterface;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class wv5 extends acd implements IInterface {
-    public final byte b;
-    public final TaskCompletionSource c;
+    Object b(bz2 bz2Var);
 
-    public wv5(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 7, false);
-        this.b = b;
-        this.c = taskCompletionSource;
-        attachInterface(this, "com.google.android.gms.identitycredentials.internal.IIdentityCredentialCallbacks");
-    }
+    Object c(av4 av4Var, bz2 bz2Var);
+
+    qp4 d();
+
+    Object e(ov4 ov4Var, bz2 bz2Var);
 }

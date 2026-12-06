@@ -1,11 +1,7 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_aicompose;
-public final class mc {
-    public boolean a;
-    public boolean b;
-    public String c;
-    public TL_aicompose.InputAiComposeTone d;
-    public String e;
-    public int f;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+public abstract class mc {
+    public static final PorterDuffXfermode a = new PorterDuffXfermode(PorterDuff.Mode.SRC);
 }

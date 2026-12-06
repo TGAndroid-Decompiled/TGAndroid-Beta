@@ -1,19 +1,15 @@
 package defpackage;
+public final class wed implements se0 {
+    public final m45 a;
 
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-public interface wed {
-    void a();
+    public wed(m45 m45Var) {
+        this.a = m45Var;
+    }
 
-    boolean b(tgd tgdVar);
-
-    ih0 c(ih0 ih0Var);
-
-    void d();
-
-    void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr);
-
-    void f();
-
-    boolean g();
+    @Override
+    public final void a(boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        ag9 ag9Var = this.a.y;
+        ag9Var.sendMessage(ag9Var.obtainMessage(1, valueOf));
+    }
 }

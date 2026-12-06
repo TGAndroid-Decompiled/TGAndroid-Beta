@@ -1,21 +1,29 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.Set;
-public abstract class i43 {
-    public final String a;
-    public final Bundle b;
-    public final Bundle c;
-    public final Set d;
+import android.os.CancellationSignal;
+public final class i43 implements av4 {
+    public final byte a;
+    public final Object b;
 
-    public i43(String str, Bundle bundle, Bundle bundle2, boolean z, Set set) {
-        this.a = str;
-        this.b = bundle;
-        this.c = bundle2;
-        this.d = set;
-        bundle.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", z);
-        bundle2.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", z);
-        bundle.putInt("androidx.credentials.BUNDLE_KEY_TYPE_PRIORITY_VALUE", 100);
-        bundle2.putInt("androidx.credentials.BUNDLE_KEY_TYPE_PRIORITY_VALUE", 100);
+    public i43(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final Object invoke(Object obj) {
+        byte b = this.a;
+        chc chcVar = chc.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                Throwable th = (Throwable) obj;
+                ((CancellationSignal) obj2).cancel();
+                return chcVar;
+            default:
+                Throwable th2 = (Throwable) obj;
+                ((bc1) obj2).resumeWith(chcVar);
+                return chcVar;
+        }
     }
 }

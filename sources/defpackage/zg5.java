@@ -1,4 +1,10 @@
 package defpackage;
-public interface zg5 {
-    void a(ah5 ah5Var, long j);
+
+import org.telegram.tgnet.TLRPC;
+public final class zg5 extends TLRPC.TL_contact {
+    public final String a;
+
+    public zg5(String str) {
+        this.a = str;
+    }
 }

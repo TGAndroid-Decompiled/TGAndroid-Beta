@@ -1,17 +1,26 @@
 package defpackage;
-public final class eme implements gx7 {
-    public static final eme a = new Object();
-
-    static {
-        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+public abstract class eme {
+    public static mz2 a(mz2 mz2Var, nz2 nz2Var) {
+        nz2Var.getClass();
+        if (dw5.a(mz2Var.getKey(), nz2Var)) {
+            return mz2Var;
+        }
+        return null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
+    public static oz2 b(mz2 mz2Var, nz2 nz2Var) {
+        nz2Var.getClass();
+        if (dw5.a(mz2Var.getKey(), nz2Var)) {
+            return c54.a;
         }
-        throw new ClassCastException();
+        return mz2Var;
+    }
+
+    public static oz2 c(mz2 mz2Var, oz2 oz2Var) {
+        oz2Var.getClass();
+        if (oz2Var == c54.a) {
+            return mz2Var;
+        }
+        return (oz2) oz2Var.fold(mz2Var, new so2((byte) 1));
     }
 }

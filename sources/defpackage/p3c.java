@@ -1,35 +1,42 @@
 package defpackage;
-public enum p3c extends f4c {
+public enum p3c extends m4c {
     public p3c() {
-        super("DoctypePublicIdentifier_doubleQuoted", 56);
+        super("CommentEndBang", 49);
     }
 
     @Override
-    public final void c(p1c p1cVar, jl1 jl1Var) {
-        g1c g1cVar = p1cVar.m;
-        char d = jl1Var.d();
+    public final void c(w1c w1cVar, pl1 pl1Var) {
+        m1c m1cVar = w1cVar.n;
+        char d = pl1Var.d();
+        l3c l3cVar = m4c.k0;
         if (d != 0) {
-            if (d != '\"') {
-                a2c a2cVar = f4c.a;
+            if (d != '-') {
+                h2c h2cVar = m4c.a;
                 if (d != '>') {
                     if (d != 65535) {
-                        g1cVar.f.append(d);
+                        StringBuilder sb = m1cVar.e;
+                        sb.append("--!");
+                        sb.append(d);
+                        w1cVar.c = l3cVar;
                         return;
                     }
-                    p1cVar.l(this);
-                    p1cVar.j();
-                    p1cVar.c = a2cVar;
+                    w1cVar.l(this);
+                    w1cVar.i();
+                    w1cVar.c = h2cVar;
                     return;
                 }
-                p1cVar.m(this);
-                p1cVar.j();
-                p1cVar.c = a2cVar;
+                w1cVar.i();
+                w1cVar.c = h2cVar;
                 return;
             }
-            p1cVar.c = f4c.w0;
+            m1cVar.e.append("--!");
+            w1cVar.c = m4c.l0;
             return;
         }
-        p1cVar.m(this);
-        g1cVar.f.append((char) 65533);
+        w1cVar.m(this);
+        StringBuilder sb2 = m1cVar.e;
+        sb2.append("--!");
+        sb2.append((char) 65533);
+        w1cVar.c = l3cVar;
     }
 }

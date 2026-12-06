@@ -1,29 +1,38 @@
 package defpackage;
-public final class xi6 implements nd {
-    public final byte a;
-    public final dm6 b;
 
-    public xi6(dm6 dm6Var, byte b) {
-        this.a = b;
-        this.b = dm6Var;
+import android.util.Log;
+import java.io.Writer;
+public final class xi6 extends Writer {
+    public final StringBuilder b = new StringBuilder(128);
+    public final String a = "FragmentManager";
+
+    public final void a() {
+        StringBuilder sb = this.b;
+        if (sb.length() > 0) {
+            Log.d(this.a, sb.toString());
+            sb.delete(0, sb.length());
+        }
     }
 
     @Override
-    public final void n(qd qdVar, int i) {
-        byte b = this.a;
-        dm6 dm6Var = this.b;
-        switch (b) {
-            case 0:
-                dm6Var.b[dm6Var.a].e();
-                dm6Var.y1(true, true);
-                return;
-            default:
-                dm6Var.m0 = true;
-                if (dm6Var.a != 0) {
-                    dm6Var.J1(0, true, null, true);
-                    return;
-                }
-                return;
+    public final void close() {
+        a();
+    }
+
+    @Override
+    public final void flush() {
+        a();
+    }
+
+    @Override
+    public final void write(char[] cArr, int i, int i2) {
+        for (int i3 = 0; i3 < i2; i3++) {
+            char c = cArr[i + i3];
+            if (c == '\n') {
+                a();
+            } else {
+                this.b.append(c);
+            }
         }
     }
 }

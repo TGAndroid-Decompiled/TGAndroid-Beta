@@ -1,20 +1,50 @@
 package defpackage;
-public final class ar6 {
-    public static final ar6 i = new ar6(-9223372036854775807L, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, 0);
-    public final long a;
-    public final long b;
-    public final long c;
-    public long e;
-    public int f;
-    public boolean g;
-    public final vq d = new vq();
-    public long h = -9223372036854775807L;
 
-    public ar6(long j, long j2, long j3, long j4, int i2) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.e = j4;
-        this.f = i2;
-    }
+import android.media.MediaCodec;
+import android.media.MediaFormat;
+import android.os.Bundle;
+import android.os.Handler;
+import android.view.Surface;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+public interface ar6 {
+    void a(int i, j63 j63Var, long j, int i2);
+
+    void b(int i, int i2, int i3, long j);
+
+    void c(int i);
+
+    void d();
+
+    void e(int i, long j);
+
+    int f();
+
+    void flush();
+
+    boolean g(pm4 pm4Var);
+
+    ByteBuffer getInputBuffer(int i);
+
+    ByteBuffer getOutputBuffer(int i);
+
+    MediaFormat getOutputFormat();
+
+    int h(MediaCodec.BufferInfo bufferInfo);
+
+    void i(dzb dzbVar);
+
+    void j(int i);
+
+    void k(Surface surface);
+
+    void l(ArrayList arrayList);
+
+    void m(rr6 rr6Var, Handler handler);
+
+    void n(ArrayList arrayList);
+
+    void release();
+
+    void setParameters(Bundle bundle);
 }

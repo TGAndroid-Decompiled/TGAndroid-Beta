@@ -1,28 +1,18 @@
 package defpackage;
+public final class w80 implements nx7 {
+    public static final w80 a = new Object();
+    public static final yd4 b = yd4.c("processName");
+    public static final yd4 c = yd4.c("pid");
+    public static final yd4 d = yd4.c("importance");
+    public static final yd4 e = yd4.c("defaultProcess");
 
-import java.util.ArrayList;
-public final class w80 extends zh0 {
-    public final ArrayList a;
-
-    public w80(ArrayList arrayList) {
-        this.a = arrayList;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof zh0) {
-            return this.a.equals(((w80) ((zh0) obj)).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "BatchedLogRequest{logRequests=" + this.a + "}";
+    @Override
+    public final void a(Object obj, Object obj2) {
+        iv8 iv8Var = (iv8) obj;
+        ox7 ox7Var = (ox7) obj2;
+        ox7Var.a(b, iv8Var.a);
+        ox7Var.e(c, iv8Var.b);
+        ox7Var.e(d, iv8Var.c);
+        ox7Var.d(e, iv8Var.d);
     }
 }

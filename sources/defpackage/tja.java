@@ -1,168 +1,176 @@
 package defpackage;
-public final class tja extends wja {
-    public final byte f;
-    public final xja g;
 
-    public tja(xja xjaVar, byte b, boolean z) {
-        super(0);
-        this.f = b;
-        this.g = xjaVar;
-    }
-
-    @Override
-    public final void a() {
-        byte b = this.f;
-        xja xjaVar = this.g;
-        switch (b) {
-            case 0:
-                oja ojaVar = xjaVar.h;
-                double atan2 = Math.atan2(ojaVar.c - ojaVar.j, ojaVar.b - ojaVar.i) + 3.141592653589793d;
-                oja ojaVar2 = xjaVar.h;
-                double d = ojaVar2.k / 5.5f;
-                this.d = ojaVar2.b + ((float) (Math.cos(atan2) * d));
-                this.e = xjaVar.h.c + ((float) (Math.sin(atan2) * d));
-                return;
-            case 1:
-                oja ojaVar3 = xjaVar.h;
-                float f = ojaVar3.c;
-                this.d = ojaVar3.b + ojaVar3.d;
-                this.e = f;
-                return;
-            case 2:
-                oja ojaVar4 = xjaVar.h;
-                float min = Math.min(ojaVar4.d, ojaVar4.e);
-                oja ojaVar5 = xjaVar.h;
-                this.d = (0.95105654f * min) + ojaVar5.b;
-                this.e = ((-0.309017f) * min) + ojaVar5.c;
-                return;
-            case 3:
-                oja ojaVar6 = xjaVar.h;
-                this.d = ojaVar6.b;
-                this.e = ojaVar6.c - Math.abs(ojaVar6.e);
-                return;
-            case 4:
-                oja ojaVar7 = xjaVar.h;
-                float f2 = ojaVar7.i;
-                float f3 = ojaVar7.j;
-                ojaVar7.i = f2;
-                ojaVar7.j = f3;
-                this.d = f2;
-                this.e = f3;
-                return;
-            default:
-                oja ojaVar8 = xjaVar.h;
-                this.d = ojaVar8.b;
-                this.e = ojaVar8.c;
-                return;
+import android.app.Activity;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public abstract class tja {
+    public static void a(int i, long j, cv0 cv0Var) {
+        TLRPC.User X1 = qh7.s1(i).X1(Long.valueOf(j));
+        TLRPC.UserFull Y1 = qh7.s1(i).Y1(j);
+        if (Y1 == null) {
+            qh7.s1(i).f3(X1, 0, true, new m71(cv0Var, i, X1, (byte) 5));
+        } else {
+            b(i, X1, Y1, cv0Var);
         }
     }
 
-    @Override
-    public final void b(float f, float f2) {
-        byte b = this.f;
-        int i = 0;
-        xja xjaVar = this.g;
-        switch (b) {
-            case 0:
-                oja ojaVar = xjaVar.h;
-                double atan2 = Math.atan2(ojaVar.c - ojaVar.j, ojaVar.b - ojaVar.i) + 1.5707963267948966d;
-                oja ojaVar2 = xjaVar.h;
-                oja ojaVar3 = xjaVar.h;
-                float f3 = ojaVar3.b;
-                float f4 = ojaVar3.c;
-                xjaVar.getClass();
-                ojaVar3.k = Math.min((o1f.a(ojaVar2.b, ojaVar2.c, ojaVar2.i, ojaVar2.j) * 5.5f) / 2.0f, Math.max(100.0f, (-((float) ((Math.cos(atan2) * (f4 - f2)) - (Math.sin(atan2) * (f3 - f))))) * 5.5f));
-                a();
-                return;
-            case 1:
-                this.d = f;
-                this.e = f2;
-                oja ojaVar4 = xjaVar.h;
-                float a = o1f.a(ojaVar4.b, ojaVar4.c, f, f2);
-                ojaVar4.e = a;
-                ojaVar4.d = a;
-                return;
-            case 2:
-                oja ojaVar5 = xjaVar.h;
-                float a2 = o1f.a(ojaVar5.b, ojaVar5.c, f, f2);
-                ojaVar5.e = a2;
-                ojaVar5.d = a2;
-                oja ojaVar6 = xjaVar.h;
-                ojaVar6.h = (float) ((((float) Math.atan2(ojaVar6.c - f2, f - ojaVar6.b)) - 0.3141592653589793d) + ojaVar6.h);
-                a();
-                return;
-            case 3:
-                oja ojaVar7 = xjaVar.h;
-                ojaVar7.h = (float) ((((float) Math.atan2(ojaVar7.c - f2, f - ojaVar7.b)) - 1.5707963267948966d) + ojaVar7.h);
-                while (i < xjaVar.m.size()) {
-                    wja wjaVar = (wja) xjaVar.m.get(i);
-                    if (wjaVar instanceof vja) {
-                        wjaVar.a();
-                    }
-                    i++;
-                }
-                return;
-            case 4:
-                oja ojaVar8 = xjaVar.h;
-                ojaVar8.i = f;
-                ojaVar8.j = f2;
-                this.d = f;
-                this.e = f2;
-                float f5 = ojaVar8.c;
-                float f6 = ojaVar8.e;
-                float f7 = f5 - f6;
-                int i2 = (f2 > f7 ? 1 : (f2 == f7 ? 0 : -1));
-                if (i2 > 0 && f2 < f5 + f6) {
-                    float f8 = ojaVar8.b;
-                    if (f <= f8) {
-                        float f9 = f8 - ojaVar8.d;
-                        if (f > f9) {
-                            this.d = f9;
-                            f = f9;
-                        }
-                    }
-                    if (f > f5) {
-                        float f10 = f8 + ojaVar8.d;
-                        if (f < f10) {
-                            this.d = f10;
-                            f = f10;
-                        }
-                    }
-                }
-                float f11 = ojaVar8.b;
-                float f12 = ojaVar8.d;
-                if (f > f11 - f12 && f < f11 + f12) {
-                    if (f2 <= f5 && i2 > 0) {
-                        this.e = f7;
-                        f2 = f7;
-                    } else if (f2 > f5) {
-                        float f13 = f5 + f6;
-                        if (f2 < f13) {
-                            this.e = f13;
-                            f2 = f13;
-                        }
-                    }
-                }
-                ojaVar8.i = f;
-                ojaVar8.j = f2;
-                return;
+    public static void b(final int i, final TLRPC.User user, final TLRPC.UserFull userFull, final cv0 cv0Var) {
+        if (userFull.bot_can_manage_emoji_status) {
+            cv0Var.a(Boolean.FALSE, "allowed");
+            return;
         }
-        while (i < xjaVar.m.size()) {
-            wja wjaVar2 = (wja) xjaVar.m.get(i);
-            if (wjaVar2 != this) {
-                wjaVar2.a();
+        Context X = ul.X(LaunchActivity.H1);
+        if (X == null) {
+            X = a.b;
+        }
+        final Context context = X;
+        TLRPC.User f = uic.h(i).f();
+        final boolean[] zArr = new boolean[1];
+        final boolean[] zArr2 = new boolean[1];
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, context);
+        sja sjaVar = new sja(f);
+        int i2 = svb.L5;
+        int x0 = svb.x0(null, i2, false);
+        wd wdVar = alertDialog$Builder.a;
+        wdVar.c0 = sjaVar;
+        wdVar.d0 = x0;
+        wdVar.e0 = -1;
+        alertDialog$Builder.m(i2, null);
+        alertDialog$Builder.a.U = ul.U2(fg6.a0(null, null, 2131753074, ijc.r(user), ijc.r(user)));
+        alertDialog$Builder.j(fg6.M0(2131753076, null), new td() {
+            @Override
+            public final void r(wd wdVar2, int i3) {
+                int i4 = i;
+                boolean p = uic.h(i4).p();
+                boolean[] zArr3 = zArr2;
+                boolean[] zArr4 = zArr;
+                cv0 cv0Var2 = cv0Var;
+                if (!p) {
+                    new tr8(new e(null), 12, false).show();
+                    if (!zArr3[0] && !zArr4[0]) {
+                        zArr4[0] = true;
+                        cv0Var2.a(Boolean.TRUE, "cancelled");
+                        return;
+                    }
+                    return;
+                }
+                zArr3[0] = true;
+                TLRPC.User user2 = user;
+                tja.e(context, i4, user2.id);
+                TL_bots.toggleUserEmojiStatusPermission toggleuseremojistatuspermission = new TL_bots.toggleUserEmojiStatusPermission();
+                toggleuseremojistatuspermission.bot = qh7.s1(i4).q1(user2);
+                toggleuseremojistatuspermission.enabled = true;
+                ConnectionsManager.getInstance(i4).sendRequest(toggleuseremojistatuspermission, new ju8(zArr4, cv0Var2, userFull));
             }
-            i++;
-        }
-        oja ojaVar9 = xjaVar.h;
-        ojaVar9.b = f;
-        ojaVar9.c = f2;
-        this.d = f;
-        this.e = f2;
+        });
+        alertDialog$Builder.g(fg6.M0(2131753075, null), null);
+        wd wdVar2 = alertDialog$Builder.a;
+        wdVar2.show();
+        wdVar2.setOnDismissListener(new p23(zArr2, zArr, context, i, user, cv0Var));
     }
 
-    public tja(xja xjaVar, byte b) {
-        this.f = b;
-        this.g = xjaVar;
+    public static void c() {
+        Context context = a.b;
+        if (context != null) {
+            for (int i = 0; i < 4; i++) {
+                context.getSharedPreferences("botemojistatus_" + i, 0).edit().clear().apply();
+            }
+        }
+    }
+
+    public static boolean d(Activity activity, int i, long j) {
+        if (activity == null) {
+            return false;
+        }
+        return ez6.v("requested_", j, activity.getSharedPreferences("botemojistatus_" + i, 0), false);
+    }
+
+    public static void e(Context context, int i, long j) {
+        if (context == null) {
+            return;
+        }
+        SharedPreferences.Editor edit = context.getSharedPreferences("botemojistatus_" + i, 0).edit();
+        edit.putBoolean("requested_" + j, true).apply();
+    }
+
+    public static void f(final int i, final TLRPC.User user, long j, final int i2, final cv0 cv0Var) {
+        TLRPC.Document e = jm.e(i, j);
+        if (e != null) {
+            g(i, user, e, i2, new mja(cv0Var, e, (byte) 1));
+        } else {
+            jm.g(i).b(j, new gm() {
+                @Override
+                public final void a(TLRPC.Document document) {
+                    ul.e3(new l01(i, user, document, i2, cv0Var));
+                }
+            });
+        }
+    }
+
+    public static void g(int i, TLRPC.User user, TLRPC.Document document, int i2, mkc mkcVar) {
+        SpannableStringBuilder U2;
+        if (document instanceof TLRPC.TL_documentEmpty) {
+            mkcVar.a("SUGGESTED_EMOJI_INVALID");
+            return;
+        }
+        Context X = ul.X(LaunchActivity.H1);
+        if (X == null) {
+            X = a.b;
+        }
+        ConnectionsManager.getInstance(i).getCurrentTime();
+        TLRPC.User f = uic.h(i).f();
+        boolean[] zArr = new boolean[1];
+        boolean[] zArr2 = new boolean[1];
+        if (i2 > 0) {
+            int i3 = i2 / 86400;
+            int i4 = i2 - (86400 * i3);
+            int i5 = i4 / 3600;
+            int round = Math.round((i4 - (i5 * 3600)) / 60.0f);
+            StringBuilder sb = new StringBuilder();
+            if (i3 > 0) {
+                if (sb.length() > 0) {
+                    sb.append(" ");
+                }
+                sb.append(fg6.G(i3, "BotEmojiStatusSetRequestForDay", new Object[0]));
+            }
+            if (i5 > 0) {
+                if (sb.length() > 0) {
+                    sb.append(" ");
+                }
+                sb.append(fg6.G(i5, "BotEmojiStatusSetRequestForHour", new Object[0]));
+            }
+            if (round > 0) {
+                if (sb.length() > 0) {
+                    sb.append(" ");
+                }
+                sb.append(fg6.G(round, "BotEmojiStatusSetRequestForMinute", new Object[0]));
+            }
+            U2 = ul.U2(fg6.a0(null, null, 2131753071, ijc.r(user), sb));
+        } else {
+            U2 = ul.U2(fg6.a0(null, null, 2131753072, ijc.r(user)));
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, X);
+        sja sjaVar = new sja(f, document);
+        int i6 = svb.L5;
+        int x0 = svb.x0(null, i6, false);
+        wd wdVar = alertDialog$Builder.a;
+        wdVar.c0 = sjaVar;
+        wdVar.d0 = x0;
+        wdVar.e0 = -1;
+        alertDialog$Builder.m(i6, null);
+        alertDialog$Builder.a.U = U2;
+        alertDialog$Builder.j(fg6.M0(2131753077, null), new tn0(i, zArr2, document, i2, zArr, mkcVar));
+        alertDialog$Builder.g(fg6.M0(2131752563, null), null);
+        wd wdVar2 = alertDialog$Builder.a;
+        wdVar2.show();
+        wdVar2.setOnDismissListener(new rf(zArr2, zArr, mkcVar, (byte) 7));
     }
 }

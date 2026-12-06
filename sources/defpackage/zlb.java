@@ -1,10 +1,12 @@
 package defpackage;
+
+import java.util.List;
 public interface zlb {
-    public static final yrf B = new yrf((byte) 26);
+    int a(long j);
 
-    int I(mr4 mr4Var);
+    long d(int i);
 
-    boolean i(mr4 mr4Var);
+    List f(long j);
 
-    bmb w(mr4 mr4Var);
+    int g();
 }

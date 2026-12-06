@@ -1,23 +1,17 @@
 package defpackage;
+public final class x3e implements nx7 {
+    public static final x3e a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class x3e extends c4 {
-    public static final Parcelable.Creator<x3e> CREATOR = new p2e((byte) 3);
-    public final int a;
-    public final pld b;
-
-    public x3e(int i, pld pldVar) {
-        this.a = i;
-        this.b = pldVar;
+    static {
+        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        q6f.k(parcel, 3, this.b, i);
-        q6f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

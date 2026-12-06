@@ -1,55 +1,108 @@
 package defpackage;
 
-import android.graphics.RectF;
-public final class hb6 implements Comparable {
-    public final Object a;
-    public int b;
-    public final qkc c;
-    public final qkc d;
-    public final rkc e;
-    public final qkc f;
-    public boolean h = false;
+import java.util.List;
+public final class hb6 implements tfa {
+    public final tfa a;
+    public final tfa b;
 
-    public hb6(int i, Object obj, boolean z) {
-        float f;
-        this.a = obj;
-        this.b = i;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        this.d = new qkc(f);
-        this.c = new qkc(i);
-        this.e = new rkc();
-        this.f = new qkc(0.0f);
-        a(false);
-    }
-
-    public final void a(boolean z) {
-        this.c.c(z);
-        this.d.c(z);
-        this.e.c(z);
-        this.f.c(z);
-        Object obj = this.a;
-        if (obj instanceof rkc) {
-            ((rkc) obj).c(z);
-        }
-    }
-
-    public final RectF b() {
-        rkc rkcVar = this.e;
-        RectF rectF = rkcVar.e;
-        rectF.set(rkcVar.a.a, rkcVar.b.a, rkcVar.c.a, rkcVar.d.a);
-        return rectF;
-    }
-
-    public final float c() {
-        return p1f.a(this.d.a, 0.0f, 1.0f);
+    public hb6(tfa tfaVar, tfa tfaVar2) {
+        tfaVar.getClass();
+        tfaVar2.getClass();
+        this.a = tfaVar;
+        this.b = tfaVar2;
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        return Integer.compare(this.b, ((hb6) obj).b);
+    public final String a() {
+        return "kotlin.collections.LinkedHashMap";
+    }
+
+    @Override
+    public final boolean c() {
+        return false;
+    }
+
+    @Override
+    public final int d(String str) {
+        str.getClass();
+        Integer b = clb.b(str);
+        if (b != null) {
+            return b.intValue();
+        }
+        eg6.i(str.concat(" is not a valid map index"));
+        return 0;
+    }
+
+    @Override
+    public final g7f e() {
+        return llb.d;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof hb6) {
+                hb6 hb6Var = (hb6) obj;
+                if (!dw5.a(this.a, hb6Var.a) || !dw5.a(this.b, hb6Var.b)) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int f() {
+        return 2;
+    }
+
+    @Override
+    public final String g(int i) {
+        return String.valueOf(i);
+    }
+
+    @Override
+    public final List getAnnotations() {
+        return f54.a;
+    }
+
+    @Override
+    public final List h(int i) {
+        if (i >= 0) {
+            return f54.a;
+        }
+        dma.i(xg4.n(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
+        return null;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + ((this.a.hashCode() + 710441009) * 31);
+    }
+
+    @Override
+    public final tfa i(int i) {
+        if (i >= 0) {
+            int i2 = i % 2;
+            if (i2 != 0) {
+                if (i2 == 1) {
+                    return this.b;
+                }
+                fpb.c("Unreached");
+                return null;
+            }
+            return this.a;
+        }
+        dma.i(xg4.n(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
+        return null;
+    }
+
+    @Override
+    public final boolean isInline() {
+        return false;
+    }
+
+    public final String toString() {
+        return "kotlin.collections.LinkedHashMap(" + this.a + ", " + this.b + ')';
     }
 }

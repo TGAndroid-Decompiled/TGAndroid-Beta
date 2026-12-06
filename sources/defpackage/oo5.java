@@ -1,8 +1,22 @@
 package defpackage;
 
+import android.os.Bundle;
 import android.os.IBinder;
-public final class oo5 implements qo5 {
+import android.os.Parcel;
+public final class oo5 implements po5 {
     public IBinder a;
+
+    public final void a(int i, Bundle bundle) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            hxe.a(obtain, bundle);
+            this.a.transact(3001, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
 
     @Override
     public final IBinder asBinder() {

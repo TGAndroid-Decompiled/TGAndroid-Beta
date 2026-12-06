@@ -10,9 +10,9 @@ public final class m1 extends TextView {
     @Override
     public final void onDraw(Canvas canvas) {
         if (this.a) {
-            RectF rectF = pl.P;
+            RectF rectF = ul.P;
             rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            canvas.drawRoundRect(rectF, pl.M(4.0f), pl.M(4.0f), lvb.U1);
+            canvas.drawRoundRect(rectF, ul.M(4.0f), ul.M(4.0f), svb.U1);
         }
         super.onDraw(canvas);
     }

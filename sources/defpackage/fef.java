@@ -1,13 +1,28 @@
 package defpackage;
 
-import sun.misc.Unsafe;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
 public abstract class fef {
-    public static boolean a(Unsafe unsafe, zwd zwdVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(zwdVar, j, obj, obj2)) {
-            if (unsafe.getObject(zwdVar, j) != obj && unsafe.getObject(zwdVar, j) != obj) {
-                return false;
-            }
+    public static boolean a(kia kiaVar, Collection collection) {
+        collection.getClass();
+        if (collection instanceof dsd) {
+            collection = ((dsd) collection).zza();
         }
-        return true;
+        boolean z = false;
+        if ((collection instanceof Set) && collection.size() > kiaVar.size()) {
+            Iterator<E> it = kiaVar.iterator();
+            while (it.hasNext()) {
+                if (collection.contains(it.next())) {
+                    it.remove();
+                    z = true;
+                }
+            }
+            return z;
+        }
+        for (Object obj : collection) {
+            z |= kiaVar.remove(obj);
+        }
+        return z;
     }
 }

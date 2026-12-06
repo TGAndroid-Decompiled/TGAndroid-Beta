@@ -1,16 +1,8 @@
 package defpackage;
+public final class dz4 extends l43 {
+    public final String e;
 
-import java.util.ArrayList;
-public final class dz4 {
-    public final long a;
-    public cz4 b;
-    public ArrayList c;
-    public kg2 d;
-    public boolean e;
-    public boolean f;
-    public ArrayList g;
-
-    public dz4(long j) {
-        this.a = j;
+    public dz4(java.lang.String r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dz4.<init>(java.lang.String):void");
     }
 }

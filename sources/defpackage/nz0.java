@@ -1,26 +1,38 @@
 package defpackage;
 
-import java.lang.reflect.InvocationHandler;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import org.chromium.support_lib_boundary.FeatureFlagHolderBoundaryInterface;
-public final class nz0 implements InvocationHandler {
-    public final FeatureFlagHolderBoundaryInterface a;
+import android.content.Context;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.a;
+public final class nz0 extends a {
+    public final kua I1;
+    public final rz0 J1;
 
-    public nz0(FeatureFlagHolderBoundaryInterface featureFlagHolderBoundaryInterface) {
-        this.a = featureFlagHolderBoundaryInterface;
+    public nz0(rz0 rz0Var, Context context, kua kuaVar) {
+        super(context, null);
+        this.J1 = rz0Var;
+        this.I1 = kuaVar;
     }
 
     @Override
-    public final Object invoke(Object obj, Method method, Object[] objArr) {
-        FeatureFlagHolderBoundaryInterface featureFlagHolderBoundaryInterface = this.a;
-        try {
-            return Class.forName(method.getDeclaringClass().getName(), true, featureFlagHolderBoundaryInterface.getClass().getClassLoader()).getDeclaredMethod(method.getName(), method.getParameterTypes()).invoke(featureFlagHolderBoundaryInterface, objArr);
-        } catch (InvocationTargetException e) {
-            throw e.getTargetException();
-        } catch (ReflectiveOperationException e2) {
-            zv9.c("Reflection failed for method ", method, e2);
-            return null;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        rz0 rz0Var = this.J1;
+        if (rz0Var.B1 && rz0Var.C1) {
+            return false;
         }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        if (getAlpha() != f) {
+            super.setAlpha(f);
+            this.I1.invalidate();
+        }
+    }
+
+    @Override
+    public final void setTag(Object obj) {
+        super.setTag(obj);
+        this.J1.Q0();
     }
 }

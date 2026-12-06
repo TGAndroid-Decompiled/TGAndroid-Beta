@@ -1,148 +1,122 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.util.Property;
+import android.view.View;
 import org.telegram.ui.PhotoViewer;
-public final class wi8 extends ij8 {
-    public final or5 a;
-    public final oj8 b;
-    public final e97 c;
-    public final ws6 d;
-    public final boolean e;
-    public final boolean f;
-    public final PhotoViewer g;
+public final class wi8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final PhotoViewer c;
 
-    public wi8(PhotoViewer photoViewer, oj8 oj8Var, e97 e97Var, ws6 ws6Var, boolean z, boolean z2) {
-        this.g = photoViewer;
-        this.b = oj8Var;
-        this.c = e97Var;
-        this.d = ws6Var;
-        this.e = z;
-        this.f = z2;
-        this.a = photoViewer.B4.p();
+    public wi8(PhotoViewer photoViewer, boolean z, byte b) {
+        this.a = b;
+        this.c = photoViewer;
+        this.b = z;
     }
 
     @Override
-    public final void L(int i, emc emcVar, boolean z, int i2, int i3, boolean z2) {
-        e0(emcVar, z, i2, false, z2);
-    }
-
-    @Override
-    public final pj8 M(e97 e97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        oj8 oj8Var = this.b;
-        if (oj8Var != null) {
-            return oj8Var.M(this.c, null, 0, z, false);
-        }
-        return null;
-    }
-
-    @Override
-    public final e97 V() {
-        return this.c;
-    }
-
-    @Override
-    public final void c(emc emcVar) {
-        ws6 ws6Var = this.d;
-        if (!ws6Var.w && !ws6Var.v && !ws6Var.u && emcVar == null && TextUtils.isEmpty(ws6Var.a)) {
-            return;
-        }
-        e0(emcVar, false, 0, true, false);
-    }
-
-    public final void e0(emc emcVar, boolean z, int i, boolean z2, boolean z3) {
-        e97 e97Var;
-        PhotoViewer photoViewer = this.g;
-        if (photoViewer.k4 != null) {
-            qv1 qv1Var = null;
-            e97 e97Var2 = this.c;
-            if (z2) {
-                e97Var = e97Var2;
-            } else {
-                e97Var = null;
-            }
-            ws6 ws6Var = this.d;
-            if (e97Var != null && !TextUtils.isEmpty(ws6Var.a)) {
-                e97Var.y1 = ws6Var.a;
-                e97Var.z1 = ws6Var.n;
-            }
-            if (z2 || e97Var2 == null) {
-                bw1 bw1Var = photoViewer.k4;
-                e97Var2 = bw1Var.F5;
-                qv1Var = bw1Var.D5;
-            }
-            qv1 qv1Var2 = qv1Var;
-            e97 e97Var3 = e97Var2;
-            if (ws6Var.b) {
-                bw1 bw1Var2 = photoViewer.k4;
-                if (emcVar != null) {
-                    k5 accountInstance = bw1Var2.getAccountInstance();
-                    String str = ws6Var.I;
-                    long a = photoViewer.k4.a();
-                    bw1 bw1Var3 = photoViewer.k4;
-                    e97 e97Var4 = bw1Var3.m4;
-                    ArrayList arrayList = ws6Var.n;
-                    e97 e97Var5 = e97Var;
-                    int i2 = ws6Var.x;
-                    boolean z4 = ws6Var.M;
-                    kea.a0(i2, i, a, 0L, 0L, photoViewer.k4.j7(), accountInstance, qv1Var2, e97Var3, e97Var4, e97Var5, photoViewer.k4.y5, bw1Var3.X6(), emcVar, ws6Var.a, str, null, arrayList, null, null, z, z3, z4);
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        PhotoViewer photoViewer = this.c;
+        switch (b) {
+            case 1:
+                if (animator.equals(photoViewer.x)) {
+                    photoViewer.x = null;
                     return;
                 }
-                e97 e97Var6 = e97Var;
-                k5 accountInstance2 = bw1Var2.getAccountInstance();
-                String str2 = ws6Var.I;
-                long a2 = photoViewer.k4.a();
-                bw1 bw1Var4 = photoViewer.k4;
-                e97 e97Var7 = bw1Var4.m4;
-                ArrayList arrayList2 = ws6Var.n;
-                int i3 = ws6Var.x;
-                boolean z5 = ws6Var.M;
-                kea.a0(i3, i, a2, 0L, 0L, photoViewer.k4.j7(), accountInstance2, qv1Var2, e97Var3, e97Var7, e97Var6, photoViewer.k4.y5, bw1Var4.X6(), null, ws6Var.a, str2, null, arrayList2, null, null, z, z3, z5);
                 return;
-            }
-            e97 e97Var8 = e97Var;
-            if (ws6Var.h != null) {
-                k5 accountInstance3 = photoViewer.k4.getAccountInstance();
-                String str3 = ws6Var.h;
-                String str4 = ws6Var.c;
-                long a3 = photoViewer.k4.a();
-                bw1 bw1Var5 = photoViewer.k4;
-                kea.Y(accountInstance3, str3, str4, null, a3, e97Var3, bw1Var5.m4, qv1Var2, ws6Var.n, ws6Var.r, null, ws6Var.x, e97Var8, emcVar, z, i, z3, ws6Var.a, bw1Var5.X6(), 0L, 0L, photoViewer.k4.j7(), photoViewer.k4.y5);
-            } else if (ws6Var.I != null) {
-                k5 accountInstance4 = photoViewer.k4.getAccountInstance();
-                String str5 = ws6Var.I;
-                String str6 = ws6Var.c;
-                long a4 = photoViewer.k4.a();
-                bw1 bw1Var6 = photoViewer.k4;
-                kea.Y(accountInstance4, str5, str6, null, a4, e97Var3, bw1Var6.m4, qv1Var2, ws6Var.n, ws6Var.r, null, ws6Var.x, e97Var8, emcVar, z, i, z3, ws6Var.a, bw1Var6.X6(), 0L, 0L, photoViewer.k4.j7(), photoViewer.k4.y5);
-            }
+            case 2:
+                if (animator.equals(photoViewer.M)) {
+                    photoViewer.M = null;
+                    return;
+                }
+                return;
+            case 3:
+                photoViewer.a8 = null;
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
         }
     }
 
     @Override
-    public final boolean h() {
-        return false;
-    }
-
-    @Override
-    public final or5 k(int i) {
-        return this.a;
-    }
-
-    @Override
-    public final boolean o() {
-        if (this.b != null && this.e) {
-            return true;
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        byte b = this.a;
+        boolean z = this.b;
+        PhotoViewer photoViewer = this.c;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    photoViewer.i3.setVisibility(8);
+                    return;
+                }
+                return;
+            case 1:
+                if (animator.equals(photoViewer.x)) {
+                    if (!z) {
+                        photoViewer.Y0.setVisibility(4);
+                    }
+                    photoViewer.x = null;
+                    return;
+                }
+                return;
+            case 2:
+                if (animator.equals(photoViewer.M)) {
+                    if (!z) {
+                        photoViewer.G.setVisibility(4);
+                        if (photoViewer.j0.getTag() != null) {
+                            photoViewer.j0.setVisibility(4);
+                        }
+                        if (photoViewer.R1.getTag() != null) {
+                            photoViewer.R1.setVisibility(4);
+                        }
+                    }
+                    photoViewer.M = null;
+                    return;
+                }
+                return;
+            default:
+                if (animator.equals(photoViewer.a8)) {
+                    photoViewer.a8 = new AnimatorSet();
+                    if (z) {
+                        photoViewer.U7.setVisibility(0);
+                        photoViewer.V7.setVisibility(0);
+                        AnimatorSet animatorSet = photoViewer.a8;
+                        yj8 yj8Var = photoViewer.U7;
+                        Property property = View.TRANSLATION_Y;
+                        animatorSet.playTogether(ObjectAnimator.ofFloat(yj8Var, property, 0.0f), ObjectAnimator.ofFloat(photoViewer.V7, property, 0.0f));
+                    } else {
+                        if (photoViewer.R4) {
+                            photoViewer.k0.setVisibility(8);
+                            photoViewer.k0.setAlpha(0.0f);
+                            View view = photoViewer.k0;
+                            if (photoViewer.d2 == 11) {
+                                i = -16777216;
+                            } else {
+                                i = 2130706432;
+                            }
+                            view.setBackgroundColor(i);
+                        }
+                        photoViewer.U7.setVisibility(4);
+                        photoViewer.V7.setVisibility(4);
+                        AnimatorSet animatorSet2 = photoViewer.a8;
+                        mp0 mp0Var = photoViewer.Q0;
+                        Property property2 = View.TRANSLATION_Y;
+                        animatorSet2.playTogether(ObjectAnimator.ofFloat(mp0Var, property2, 0.0f), ObjectAnimator.ofFloat(photoViewer.Q0, View.ALPHA, 1.0f), ObjectAnimator.ofFloat(photoViewer.T0, property2, 0.0f));
+                    }
+                    photoViewer.a8.addListener(new m58(this, (byte) 16));
+                    photoViewer.a8.setDuration(200L);
+                    photoViewer.a8.setInterpolator(ul.F);
+                    photoViewer.a8.start();
+                    return;
+                }
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean q() {
-        if (this.b != null && this.f) {
-            return true;
-        }
-        return false;
     }
 }

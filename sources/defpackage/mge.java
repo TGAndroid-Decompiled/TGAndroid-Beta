@@ -1,46 +1,17 @@
 package defpackage;
-public final class mge extends sge {
-    public final transient int r;
-    public final transient int s;
-    public final sge w;
+public final class mge implements nx7 {
+    public static final mge a = new Object();
 
-    public mge(sge sgeVar, int i, int i2) {
-        super((byte) 5);
-        this.w = sgeVar;
-        this.r = i;
-        this.s = i2;
+    static {
+        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final Object get(int i) {
-        tef.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] x() {
-        return this.w.x();
-    }
-
-    @Override
-    public final sge subList(int i, int i2) {
-        tef.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,36 +1,12 @@
 package defpackage;
-public final class qs3 implements ms3 {
-    public long a;
-    public long b;
-    public final String c;
-    public final rs3 d;
+public interface qs3 {
+    void C(boolean z);
 
-    public qs3(rs3 rs3Var, String str) {
-        this.d = rs3Var;
-        this.c = str;
-    }
+    void O(String str);
 
-    @Override
-    public final int getObserverTag() {
-        return 0;
-    }
+    int getObserverTag();
 
-    @Override
-    public final void i(long j, long j2) {
-        this.b = j;
-        this.a = j2;
-        this.d.b();
-    }
+    void h(long j, long j2);
 
-    @Override
-    public final void C(boolean z) {
-    }
-
-    @Override
-    public final void O(String str) {
-    }
-
-    @Override
-    public final void m(long j, long j2) {
-    }
+    void m(long j, long j2);
 }

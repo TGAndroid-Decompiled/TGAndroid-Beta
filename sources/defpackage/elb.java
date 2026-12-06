@@ -1,73 +1,55 @@
 package defpackage;
 
-import android.os.SystemClock;
-import j$.util.Objects;
-public final class elb {
-    public final int a;
-    public Object b;
-    public int c;
-    public int d;
-    public long e;
-    public long f;
-    public boolean g;
-    public long h;
-    public final oa0 i;
+import android.os.AsyncTask;
+import java.util.Locale;
+import org.telegram.ui.p;
+public final class elb extends AsyncTask {
+    public final String a;
+    public final fe1 b;
+    public final ad3 c;
+    public final sg9 d;
 
-    public elb(oa0 oa0Var, int i) {
-        this.i = oa0Var;
-        this.a = i;
+    public elb(sg9 sg9Var, String str, fe1 fe1Var, ad3 ad3Var) {
+        this.d = sg9Var;
+        this.a = str;
+        this.b = fe1Var;
+        this.c = ad3Var;
     }
 
-    public final void a() {
-        Object l;
-        Object obj;
-        oa0 oa0Var = this.i;
-        gob gobVar = (gob) oa0Var.f;
-        t84 t84Var = (t84) oa0Var.a;
-        if (t84Var.h() == 2 && t84Var.s() && t84Var.v0() == 0) {
-            nzb y0 = t84Var.y0();
-            if (y0.p()) {
-                l = null;
-            } else {
-                l = y0.l(t84Var.A());
+    @Override
+    public final Object doInBackground(Object[] objArr) {
+        Void[] voidArr = (Void[]) objArr;
+        sg9 sg9Var = this.d;
+        try {
+            ou9 c = hlb.c(c8f.a(this.b), new sg9(this.a, (byte) 1));
+            Object obj = sg9Var.b;
+            return new flb(c, null);
+        } catch (ilb e) {
+            Object obj2 = sg9Var.b;
+            return new flb(null, e);
+        }
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        flb flbVar = (flb) obj;
+        Object obj2 = this.d.b;
+        ou9 ou9Var = flbVar.a;
+        ad3 ad3Var = this.c;
+        if (ou9Var != null) {
+            p pVar = (p) ad3Var.b;
+            if (pVar.R0) {
+                return;
             }
-            int k0 = t84Var.k0();
-            int L = t84Var.L();
-            long b0 = t84Var.b0();
-            long max = Math.max(0L, t84Var.o() - Math.max(0L, b0 - t84Var.k()));
-            if (l != null && k0 == -1) {
-                b0 -= wjc.i0(y0.g(l, (kzb) oa0Var.e).e);
-            }
-            ((eob) oa0Var.d).getClass();
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            boolean z = this.g;
-            int i = this.a;
-            if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
-                obj = l;
-                if (b0 == this.e && max == this.f) {
-                    if (elapsedRealtime - this.h >= i) {
-                        ((o84) oa0Var.c).a.t1(new f84(2, new ilb(1, i), 1003));
-                        return;
-                    }
-                    return;
-                }
-            } else {
-                obj = l;
-            }
-            this.g = true;
-            this.h = elapsedRealtime;
-            this.b = obj;
-            this.c = k0;
-            this.d = L;
-            this.e = b0;
-            this.f = max;
-            gobVar.g(1);
-            gobVar.a.sendEmptyMessageDelayed(1, i);
+            pVar.x0 = String.format(Locale.US, "{\"type\":\"%1$s\", \"id\":\"%2$s\"}", (String) ou9Var.c, (String) ou9Var.b);
+            ul.e3(new k58(ad3Var, (byte) 7));
             return;
         }
-        if (this.g) {
-            gobVar.g(1);
+        ilb ilbVar = flbVar.b;
+        if (ilbVar != null) {
+            ad3Var.R(ilbVar);
+        } else {
+            ad3Var.R(new RuntimeException("Somehow got neither a token response or an error response"));
         }
-        this.g = false;
     }
 }

@@ -1,45 +1,29 @@
 package defpackage;
-public final class hd4 {
-    public final Long a;
-    public final int b;
-    public final String c;
 
-    public hd4(Long l, int i, String str) {
-        this.a = l;
-        this.b = i;
-        this.c = str;
+import java.util.ArrayList;
+public final class hd4 implements Runnable {
+    public final byte a;
+    public final qf b;
+
+    public hd4(qf qfVar, byte b) {
+        this.a = b;
+        this.b = qfVar;
     }
 
-    public final boolean equals(Object obj) {
-        if ((obj instanceof hd4) && obj.toString().equals(toString())) {
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        qf qfVar = this.b;
+        switch (b) {
+            case 0:
+                ((pd4) qfVar.c).a(qfVar.b, -4, (ArrayList) qfVar.d);
+                return;
+            case 1:
+                ((pd4) qfVar.c).a(qfVar.b, -3, (ArrayList) qfVar.d);
+                return;
+            default:
+                ((pd4) qfVar.c).a(qfVar.b, -4, (ArrayList) qfVar.d);
+                return;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return toString().hashCode();
-    }
-
-    public final String toString() {
-        String l;
-        StringBuilder sb = new StringBuilder();
-        String str = "-";
-        Long l2 = this.a;
-        if (l2 == null) {
-            l = "-";
-        } else {
-            l = l2.toString();
-        }
-        sb.append(l);
-        sb.append("#");
-        sb.append(this.b);
-        sb.append(" ");
-        String str2 = this.c;
-        if (str2 != null) {
-            str = str2;
-        }
-        sb.append(str);
-        return sb.toString();
     }
 }

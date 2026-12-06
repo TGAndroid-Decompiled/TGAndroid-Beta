@@ -1,24 +1,17 @@
 package defpackage;
+public final class haf implements nx7 {
+    public static final haf a = new Object();
 
-import java.util.Arrays;
-public final class haf {
-    public final Float a;
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof haf)) {
-            return false;
-        }
-        haf hafVar = (haf) obj;
-        if (k3f.a(null, null) && k3f.a(this.a, hafVar.a) && k3f.a(null, null)) {
-            return true;
-        }
-        return false;
+    static {
+        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, this.a, null});
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

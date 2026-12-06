@@ -1,33 +1,21 @@
 package defpackage;
+public final class lq4 implements mkc {
+    public final byte a = 0;
+    public final yy1 b;
+    public final fp5 c;
 
-import android.animation.ValueAnimator;
-public final class lq4 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final nq4 b;
-
-    public lq4(nq4 nq4Var, byte b) {
-        this.a = b;
-        this.b = nq4Var;
+    public lq4(yy1 yy1Var, fp5 fp5Var) {
+        this.b = yy1Var;
+        this.c = fp5Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        nq4 nq4Var = this.b;
-        switch (b) {
-            case 0:
-                nq4Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nq4Var.invalidate();
-                return;
-            case 1:
-                nq4Var.getClass();
-                nq4Var.w = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                nq4Var.invalidate();
-                return;
-            default:
-                nq4Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nq4Var.invalidate();
-                return;
-        }
+    public final void a(java.lang.Object r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lq4.a(java.lang.Object):void");
+    }
+
+    public lq4(fp5 fp5Var, yy1 yy1Var) {
+        this.c = fp5Var;
+        this.b = yy1Var;
     }
 }

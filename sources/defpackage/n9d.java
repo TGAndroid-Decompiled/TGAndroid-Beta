@@ -1,21 +1,27 @@
 package defpackage;
-public final class n9d {
-    public final String a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int[] e;
-    public final int[] f;
-    public final float[][] g;
-    public o9d h;
 
-    public n9d(String str, int i, int i2, int i3, int[] iArr, int[] iArr2, float[][] fArr) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = iArr;
-        this.f = iArr2;
-        this.g = fArr;
+import android.content.Context;
+import org.telegram.messenger.Utilities;
+import org.telegram.utils.twidget.x;
+public final class n9d implements mr4 {
+    public final Context a;
+
+    public n9d(Context context) {
+        this.a = context;
+    }
+
+    @Override
+    public final void a() {
+        x xVar = x.w;
+        synchronized (xVar.a) {
+            xVar.l = false;
+        }
+        xVar.b.removeCallbacks(xVar.v);
+        xVar.b.postDelayed(xVar.v, 30000L);
+    }
+
+    @Override
+    public final void b() {
+        Utilities.e.b(new eh1(this.a, (byte) 29));
     }
 }

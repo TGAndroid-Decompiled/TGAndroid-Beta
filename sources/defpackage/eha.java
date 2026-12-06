@@ -1,35 +1,41 @@
 package defpackage;
 
-import android.media.session.MediaSession;
-import android.os.Bundle;
+import java.util.Locale;
+import java.util.UUID;
 public final class eha {
-    public static final String b;
-    public static final String c;
-    public final fha a;
+    public final mzb a;
+    public final skc b;
 
-    static {
-        ox6.a("media3.session");
-        String str = wjc.a;
-        b = "0";
-        c = "1";
+    public eha(mzb mzbVar, skc skcVar) {
+        mzbVar.getClass();
+        skcVar.getClass();
+        this.a = mzbVar;
+        this.b = skcVar;
     }
 
-    public eha(int i, String str, a47 a47Var, Bundle bundle, MediaSession.Token token) {
-        this.a = new fha(i, str, a47Var, bundle, token);
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof eha)) {
-            return false;
+    public final xga a(xga xgaVar) {
+        String str;
+        int i;
+        String str2;
+        this.b.getClass();
+        UUID randomUUID = UUID.randomUUID();
+        randomUUID.getClass();
+        String uuid = randomUUID.toString();
+        uuid.getClass();
+        String lowerCase = dlb.c(uuid, "-", "").toLowerCase(Locale.ROOT);
+        lowerCase.getClass();
+        if (xgaVar != null && (str2 = xgaVar.b) != null) {
+            str = str2;
+        } else {
+            str = lowerCase;
         }
-        return this.a.equals(((eha) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+        if (xgaVar != null) {
+            i = xgaVar.c + 1;
+        } else {
+            i = 0;
+        }
+        int i2 = i;
+        this.a.getClass();
+        return new xga(lowerCase, str, i2, mzb.a().b);
     }
 }

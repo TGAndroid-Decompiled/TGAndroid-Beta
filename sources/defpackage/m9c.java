@@ -1,40 +1,69 @@
 package defpackage;
 public final class m9c {
-    public static final m9c d = new m9c(new v02());
+    public static final m9c d = new m9c(new l9c[0]);
     public static final String e;
-    public static final String f;
-    public static final String g;
     public final int a;
-    public final boolean b;
-    public final boolean c;
+    public final ig9 b;
+    public int c;
 
     static {
-        String str = wjc.a;
-        e = "1";
-        f = "2";
-        g = "3";
+        String str = dkc.a;
+        e = "0";
     }
 
-    public m9c(v02 v02Var) {
-        this.a = v02Var.a;
-        this.b = v02Var.b;
-        this.c = v02Var.c;
+    public m9c(l9c... l9cVarArr) {
+        ig9 r = ys5.r(l9cVarArr);
+        this.b = r;
+        this.a = l9cVarArr.length;
+        int i = 0;
+        while (i < r.d) {
+            int i2 = i + 1;
+            for (int i3 = i2; i3 < r.d; i3++) {
+                if (((l9c) r.get(i)).equals(r.get(i3))) {
+                    vnd.d("TrackGroupArray", "", new IllegalArgumentException("Multiple identical TrackGroups added to one TrackGroupArray."));
+                }
+            }
+            i = i2;
+        }
+    }
+
+    public final l9c a(int i) {
+        return (l9c) this.b.get(i);
+    }
+
+    public final int b(l9c l9cVar) {
+        int indexOf = this.b.indexOf(l9cVar);
+        if (indexOf >= 0) {
+            return indexOf;
+        }
+        return -1;
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && m9c.class == obj.getClass()) {
-            m9c m9cVar = (m9c) obj;
-            if (this.a == m9cVar.a && this.b == m9cVar.b && this.c == m9cVar.c) {
-                return true;
+        if (this != obj) {
+            if (obj != null && m9c.class == obj.getClass()) {
+                m9c m9cVar = (m9c) obj;
+                if (this.a == m9cVar.a && this.b.equals(m9cVar.b)) {
+                    return true;
+                }
+                return false;
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        return ((((this.a + 31) * 31) + (this.b ? 1 : 0)) * 31) + (this.c ? 1 : 0);
+        int i = this.c;
+        if (i == 0) {
+            int hashCode = this.b.hashCode();
+            this.c = hashCode;
+            return hashCode;
+        }
+        return i;
+    }
+
+    public final String toString() {
+        return this.b.toString();
     }
 }

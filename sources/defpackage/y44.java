@@ -1,37 +1,31 @@
 package defpackage;
+public final class y44 implements qt5 {
+    public final boolean a;
 
-import java.io.Serializable;
-public final class y44 implements jz2, Serializable {
-    public static final y44 a = new Object();
+    public y44(boolean z) {
+        this.a = z;
+    }
 
     @Override
-    public final hz2 get(iz2 iz2Var) {
-        iz2Var.getClass();
+    public final ft7 b() {
         return null;
     }
 
-    public final int hashCode() {
-        return 0;
-    }
-
     @Override
-    public final jz2 minusKey(iz2 iz2Var) {
-        iz2Var.getClass();
-        return this;
-    }
-
-    @Override
-    public final jz2 plus(jz2 jz2Var) {
-        jz2Var.getClass();
-        return jz2Var;
+    public final boolean isActive() {
+        return this.a;
     }
 
     public final String toString() {
-        return "EmptyCoroutineContext";
-    }
-
-    @Override
-    public final Object fold(Object obj, jv4 jv4Var) {
-        return obj;
+        String str;
+        StringBuilder sb = new StringBuilder("Empty{");
+        if (this.a) {
+            str = "Active";
+        } else {
+            str = "New";
+        }
+        sb.append(str);
+        sb.append('}');
+        return sb.toString();
     }
 }

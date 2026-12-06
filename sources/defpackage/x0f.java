@@ -1,70 +1,34 @@
 package defpackage;
-public abstract class x0f {
-    public static int a(int r7, java.lang.CharSequence r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x0f.a(int, java.lang.CharSequence):int");
+public final class x0f extends ffe {
+    private static final x0f zzb;
+    private int zzd;
+    private int zze;
+    private String zzf = "";
+
+    static {
+        x0f x0fVar = new x0f();
+        zzb = x0fVar;
+        ffe.k(x0f.class, x0fVar);
     }
 
-    public static int b(int i, CharSequence charSequence) {
-        while (i < charSequence.length()) {
-            switch (charSequence.charAt(i)) {
-                case '[':
-                    return -1;
-                case '\\':
-                    int i2 = i + 1;
-                    if (!v3f.a(i2, charSequence)) {
-                        break;
-                    } else {
-                        i = i2;
-                        break;
+    @Override
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
                     }
-                case ']':
-                    return i;
-            }
-            i++;
-        }
-        return charSequence.length();
-    }
-
-    public static int c(int i, CharSequence charSequence) {
-        if (i >= charSequence.length()) {
-            return -1;
-        }
-        char charAt = charSequence.charAt(i);
-        char c = '\"';
-        if (charAt != '\"') {
-            c = '\'';
-            if (charAt != '\'') {
-                if (charAt != '(') {
-                    return -1;
+                    return new hde(zzb);
                 }
-                c = ')';
+                return new x0f();
             }
+            return new xne(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", b4e.h, "zzf"});
         }
-        int d = d(charSequence, i + 1, c);
-        if (d == -1 || d >= charSequence.length() || charSequence.charAt(d) != c) {
-            return -1;
-        }
-        return d + 1;
-    }
-
-    public static int d(CharSequence charSequence, int i, char c) {
-        while (i < charSequence.length()) {
-            char charAt = charSequence.charAt(i);
-            if (charAt == '\\') {
-                int i2 = i + 1;
-                if (v3f.a(i2, charSequence)) {
-                    i = i2;
-                    i++;
-                }
-            }
-            if (charAt == c) {
-                return i;
-            }
-            if (c == ')' && charAt == '(') {
-                return -1;
-            }
-            i++;
-        }
-        return charSequence.length();
+        return (byte) 1;
     }
 }

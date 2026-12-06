@@ -1,85 +1,102 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
 import android.widget.FrameLayout;
-import org.telegram.ui.Wallet.c;
-public final class q6b extends FrameLayout implements nt7 {
-    public final fhc a;
-    public final hvb b;
-    public final int c;
-    public final int d;
-    public final boolean e;
-    public final long f;
-    public final n6b h;
-    public w9c n;
-    public String r;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class q6b extends rz0 implements ut7 {
+    public final long O1;
+    public final gs0 P1;
+    public final FrameLayout Q1;
+    public final xm4 R1;
+    public Runnable S1;
+    public final TLRPC.InputPeer T1;
+    public final boolean U1;
+    public hhc V1;
+    public boolean W1;
 
-    public q6b(Context context, boolean z, long j, int i, int i2, int i3, hvb hvbVar) {
-        super(context);
-        this.d = i;
-        this.e = z;
-        this.c = i2;
-        this.f = j;
-        this.b = hvbVar;
-        this.h = new n6b(i2, i, j, z);
-        fhc fhcVar = new fhc(context, i2, i3, true, new o6b(this, (byte) 0), new eqa(this, (byte) 10), null, hvbVar);
-        this.a = fhcVar;
-        addView(fhcVar, j0f.c(-1.0f, -1));
-        fhcVar.setOnScrollListener(new p6b(this, (byte) 0));
+    public q6b(android.content.Context r17, defpackage.nvb r18, long r19, int r21, java.lang.String r22, java.lang.Runnable r23, long r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q6b.<init>(android.content.Context, nvb, long, int, java.lang.String, java.lang.Runnable, long):void");
+    }
+
+    @Override
+    public final be9 B0(ce9 ce9Var) {
+        hhc hhcVar = new hhc(this.j1, getContext(), this.a, 0, true, new hp8(this, (byte) 28), this.H0);
+        this.V1 = hhcVar;
+        return hhcVar;
+    }
+
+    @Override
+    public final void E() {
+        super.E();
+        yt7.f(this.a).n(this, yt7.y3);
+        yt7.f(this.a).n(this, yt7.B3);
+    }
+
+    @Override
+    public final CharSequence E0() {
+        gs0 gs0Var = this.P1;
+        if (gs0Var == null) {
+            return null;
+        }
+        return ((TextView) gs0Var.b).getText();
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = rt7.C3;
-        fhc fhcVar = this.a;
-        if (i == i3) {
-            fhcVar.g3.O(true);
-            if (fhcVar.canScrollVertically(1)) {
-                for (int i4 = 0; i4 < fhcVar.getChildCount(); i4++) {
-                    if (!(fhcVar.getChildAt(i4) instanceof vn4)) {
-                    }
-                }
-                return;
+        Runnable runnable;
+        if (i == yt7.y3 || i == yt7.B3) {
+            hhc hhcVar = this.V1;
+            if (hhcVar != null) {
+                hhcVar.O(true);
             }
-            this.h.run();
-        } else if (i == rt7.G3) {
-            if (((Long) objArr[0]).longValue() == this.f) {
-                fhcVar.g3.O(true);
+            long j = x4b.v(this.a, false).m().amount;
+            long j2 = this.O1;
+            ((TextView) this.P1.b).setText(fg6.H(',', "StarsNeededTitle", (int) (j2 - j)));
+            nz0 nz0Var = this.k1;
+            if (nz0Var != null) {
+                nz0Var.setTitle(E0());
             }
-        } else if (i == rt7.e4 && this.n != null && !TextUtils.equals(this.r, c.D(this.c).y())) {
-            fhcVar.g3.O(true);
+            if (j >= j2 && (runnable = this.S1) != null) {
+                runnable.run();
+                this.S1 = null;
+                dismiss();
+            }
         }
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        int i = (this.f > 0L ? 1 : (this.f == 0L ? 0 : -1));
-        int i2 = this.c;
-        if (i != 0) {
-            rt7.f(i2).b(this, rt7.G3);
+    public final void dismiss() {
+        super.dismiss();
+        gs0 gs0Var = this.P1;
+        if (gs0Var != null) {
+            ((ow4) gs0Var.c).setPaused(true);
+        }
+    }
+
+    @Override
+    public final void show() {
+        ts1 ts1Var;
+        if (!this.U1) {
+            gu2.u(null, 2131747072, new h41(s21.a(getContext()), this.H0), 2131624224, 36);
+        } else if (x4b.v(this.a, false).m().amount >= this.O1) {
+            Runnable runnable = this.S1;
+            if (runnable != null) {
+                runnable.run();
+                this.S1 = null;
+            }
         } else {
-            rt7.f(i2).b(this, rt7.C3);
-            if (this.e) {
-                rt7.f(i2).b(this, rt7.e4);
+            e Q = LaunchActivity.Q();
+            if (Q instanceof gw1) {
+                gw1 gw1Var = (gw1) Q;
+                if (gw1Var.X7() && (ts1Var = gw1Var.a0) != null) {
+                    ts1Var.V();
+                }
             }
-        }
-        this.a.g3.O(false);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        int i = (this.f > 0L ? 1 : (this.f == 0L ? 0 : -1));
-        int i2 = this.c;
-        if (i != 0) {
-            rt7.f(i2).n(this, rt7.G3);
-            return;
-        }
-        rt7.f(i2).n(this, rt7.C3);
-        if (this.e) {
-            rt7.f(i2).n(this, rt7.e4);
+            super.show();
+            yt7.f(this.a).b(this, yt7.y3);
+            yt7.f(this.a).b(this, yt7.B3);
         }
     }
 }

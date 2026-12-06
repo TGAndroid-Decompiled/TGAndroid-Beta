@@ -1,8 +1,12 @@
 package defpackage;
-public interface sx7 {
-    s5a D();
 
-    long o(bd3 bd3Var);
+import java.nio.ByteBuffer;
+public final class sx7 {
+    public final byte a;
+    public final ByteBuffer b;
 
-    void p0(long j);
+    public sx7(int i, ByteBuffer byteBuffer) {
+        this.a = i;
+        this.b = byteBuffer;
+    }
 }

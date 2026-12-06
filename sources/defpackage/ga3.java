@@ -1,26 +1,21 @@
 package defpackage;
-public final class ga3 extends hnb implements vu4 {
-    public Throwable a;
-    public byte b;
-    public final na3 c;
+public final class ga3 extends cz2 {
+    public Object a;
+    public sa3 b;
+    public qr2 c;
+    public Object d;
+    public final sa3 e;
+    public int f;
 
-    public ga3(na3 na3Var, wy2 wy2Var) {
-        super(1, wy2Var);
-        this.c = na3Var;
+    public ga3(sa3 sa3Var, cz2 cz2Var) {
+        super(cz2Var);
+        this.e = sa3Var;
     }
 
     @Override
-    public final wy2 create(wy2 wy2Var) {
-        return new ga3(this.c, wy2Var);
-    }
-
-    @Override
-    public final Object invoke(Object obj) {
-        return ((ga3) create((wy2) obj)).invokeSuspend(vgc.a);
-    }
-
-    @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ga3.invokeSuspend(java.lang.Object):java.lang.Object");
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.f |= Integer.MIN_VALUE;
+        return this.e.d(null, this);
     }
 }

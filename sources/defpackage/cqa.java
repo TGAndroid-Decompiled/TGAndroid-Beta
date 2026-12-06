@@ -1,203 +1,183 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.graphics.drawable.BitmapDrawable;
-import android.text.TextUtils;
-import android.view.MotionEvent;
+import android.util.SparseArray;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
-public final class cqa extends FrameLayout {
-    public final bf0 a;
-    public final TextView b;
-    public final ie8 c;
-    public final View d;
-    public final di2 e;
-    public final FrameLayout f;
-    public AnimatorSet h;
-    public e97 n;
-    public final gqa r;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class cqa extends xd9 {
+    public final Context r;
+    public final oqa s;
 
-    public cqa(gqa gqaVar, Context context) {
-        super(context);
-        this.r = gqaVar;
-        setWillNotDraw(false);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.f = frameLayout;
-        addView(frameLayout, j0f.c(-1.0f, -1));
-        bf0 bf0Var = new bf0(context);
-        this.a = bf0Var;
-        bf0Var.getImageReceiver().G0 = true;
-        bf0Var.getImageReceiver().H0 = true;
-        frameLayout.addView(bf0Var, j0f.c(-1.0f, -1));
-        ie8 ie8Var = new ie8(context, (byte) 1);
-        ie8Var.b = new RectF();
-        this.c = ie8Var;
-        ie8Var.setWillNotDraw(false);
-        ie8Var.setPadding(pl.M(5.0f), 0, pl.M(5.0f), 0);
-        frameLayout.addView(ie8Var, j0f.d(-2, 17.0f, 83, 4.0f, 0.0f, 0.0f, 4.0f));
-        ImageView imageView = new ImageView(context);
-        imageView.setImageResource(2131232573);
-        ie8Var.addView(imageView, j0f.e(-2, -2, 19));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextColor(-1);
-        textView.setTypeface(pl.o());
-        textView.setTextSize(1, 12.0f);
-        textView.setImportantForAccessibility(2);
-        ie8Var.addView(textView, j0f.d(-2, -2.0f, 19, 13.0f, -0.7f, 0.0f, 0.0f));
-        View view = new View(context);
-        this.d = view;
-        view.setBackgroundDrawable(lvb.L0(false));
-        addView(view, j0f.c(-1.0f, -1));
-        di2 di2Var = new di2(21, null, context);
-        this.e = di2Var;
-        di2Var.setVisibility(4);
-        di2Var.b(-1, lvb.Ci, lvb.k7);
-        di2Var.setDrawUnchecked(false);
-        di2Var.setDrawBackgroundAsArc(1);
-        addView(di2Var, j0f.d(24, 24.0f, 53, 0.0f, 1.0f, 1.0f, 0.0f));
+    public cqa(oqa oqaVar, Context context) {
+        this.s = oqaVar;
+        this.r = context;
     }
 
     @Override
-    public final void clearAnimation() {
-        super.clearAnimation();
-        AnimatorSet animatorSet = this.h;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            this.h = null;
+    public final String F(int i) {
+        return null;
+    }
+
+    @Override
+    public final void G(ce9 ce9Var, float f, int[] iArr) {
+        iArr[0] = 0;
+        iArr[1] = 0;
+    }
+
+    @Override
+    public final int M(int i) {
+        dqa[] dqaVarArr = this.s.w1;
+        int i2 = 1;
+        if ((dqaVarArr[3].c.size() == 0 && !dqaVarArr[3].g) || i >= dqaVarArr[3].c.size()) {
+            return 1;
         }
+        dqa dqaVar = dqaVarArr[3];
+        int size = ((ArrayList) dqaVar.d.get(dqaVar.c.get(i))).size();
+        if (i == 0) {
+            i2 = 0;
+        }
+        return size + i2;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        if (!this.e.a.q) {
-            bf0 bf0Var = this.a;
-            if (bf0Var.getImageReceiver().B() && bf0Var.getImageReceiver().i1 == 1.0f && !PhotoViewer.P0(this.n)) {
+    public final Object O(int i, int i2) {
+        return null;
+    }
+
+    @Override
+    public final int P(int i, int i2) {
+        dqa[] dqaVarArr = this.s.w1;
+        if (dqaVarArr[3].c.size() == 0 && !dqaVarArr[3].g) {
+            return 5;
+        }
+        if (i < dqaVarArr[3].c.size()) {
+            if (i != 0 && i2 == 0) {
+                return 3;
+            }
+            return 4;
+        }
+        return 6;
+    }
+
+    @Override
+    public final int R() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cqa.R():int");
+    }
+
+    @Override
+    public final View T(int i, View view) {
+        oqa oqaVar = this.s;
+        dqa[] dqaVarArr = oqaVar.w1;
+        if (view == null) {
+            view = new w95(28, oqaVar.I1, this.r);
+        }
+        if (i == 0) {
+            view.setAlpha(0.0f);
+            return view;
+        }
+        if (i < dqaVarArr[3].c.size()) {
+            view.setAlpha(1.0f);
+            ((w95) view).setText(fg6.e0(((k97) ((ArrayList) dqaVarArr[3].d.get((String) dqaVarArr[3].c.get(i))).get(0)).k.date, false));
+        }
+        return view;
+    }
+
+    @Override
+    public final boolean V(int i, int i2, ef9 ef9Var) {
+        dqa[] dqaVarArr = this.s.w1;
+        if (dqaVarArr[3].c.size() != 0 || dqaVarArr[3].g) {
+            if (i != 0 && i2 == 0) {
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void W(int i, int i2, ef9 ef9Var) {
+        boolean z;
+        char c;
+        oqa oqaVar = this.s;
+        dqa[] dqaVarArr = oqaVar.w1;
+        int i3 = ef9Var.f;
+        View view = ef9Var.a;
+        if (i3 != 6 && i3 != 5) {
+            ArrayList arrayList = (ArrayList) dqaVarArr[3].d.get((String) dqaVarArr[3].c.get(i));
+            int i4 = ef9Var.f;
+            boolean z2 = false;
+            if (i4 != 3) {
+                if (i4 == 4) {
+                    if (i != 0) {
+                        i2--;
+                    }
+                    if ((view instanceof kma) && i2 >= 0 && i2 < arrayList.size()) {
+                        kma kmaVar = (kma) view;
+                        k97 k97Var = (k97) arrayList.get(i2);
+                        if (i2 == arrayList.size() - 1 && (i != dqaVarArr[3].c.size() - 1 || !dqaVarArr[3].g)) {
+                            z = false;
+                        } else {
+                            z = true;
+                        }
+                        kmaVar.E = z;
+                        kmaVar.e();
+                        kmaVar.c0 = k97Var;
+                        kmaVar.requestLayout();
+                        if (oqaVar.F1) {
+                            SparseArray[] sparseArrayArr = oqaVar.c1;
+                            if (k97.B0(k97Var.k) == oqaVar.m1) {
+                                c = 0;
+                            } else {
+                                c = 1;
+                            }
+                            if (sparseArrayArr[c].indexOfKey(k97Var.f1()) >= 0) {
+                                z2 = true;
+                            }
+                            kmaVar.f(z2, !oqaVar.e1);
+                            return;
+                        }
+                        kmaVar.f(false, !oqaVar.e1);
+                        return;
+                    }
+                    return;
+                }
                 return;
             }
-        }
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.r.n);
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (this.n.E3()) {
-            accessibilityNodeInfo.setText(ag6.M0(2131753947, null));
-        } else if (e97.L4(this.n.k)) {
-            accessibilityNodeInfo.setText(ag6.M0(2131753918, null) + ", " + ag6.z((int) this.n.M0()));
-        } else {
-            accessibilityNodeInfo.setText(ag6.M0(2131753933, null));
-        }
-        if (this.e.a.q) {
-            accessibilityNodeInfo.setCheckable(true);
-            accessibilityNodeInfo.setChecked(true);
+            k97 k97Var2 = (k97) arrayList.get(0);
+            if (view instanceof w95) {
+                ((w95) view).setText(fg6.e0(k97Var2.k.date, false));
+            }
         }
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        this.d.drawableHotspotChanged(motionEvent.getX(), motionEvent.getY());
-        return super.onTouchEvent(motionEvent);
-    }
-
-    public void setMessageObject(e97 e97Var) {
-        int i;
-        int i2;
-        this.n = e97Var;
-        this.a.getImageReceiver().v0(!PhotoViewer.P0(e97Var), false);
-        if (!TextUtils.isEmpty(kh7.s1(this.r.s).E1(e97Var.k.restriction_reason))) {
-            this.c.setVisibility(4);
-            this.a.setImageResource(2131232548);
-            return;
-        }
-        TLRPC.PhotoSize photoSize = null;
-        if (e97.L4(e97Var.k)) {
-            this.c.setVisibility(0);
-            this.b.setText(pl.h0((int) e97Var.M0(), false, false));
-            TLRPC.Document F0 = e97Var.F0();
-            TLRPC.PhotoSize x = ze4.x(F0.thumbs, 50, false, null, false);
-            TLRPC.PhotoSize x2 = ze4.x(F0.thumbs, 320, false, null, false);
-            if (x != x2) {
-                photoSize = x2;
-            }
-            if (x != null) {
-                BitmapDrawable bitmapDrawable = e97Var.I1;
-                bf0 bf0Var = this.a;
-                if (bitmapDrawable != null) {
-                    bf0Var.o(lr5.c(photoSize, F0), "100_100", null, e97Var.I1, e97Var);
-                    return;
+    public final ef9 x(ViewGroup viewGroup, int i) {
+        w95 w95Var;
+        oqa oqaVar = this.s;
+        nvb nvbVar = oqaVar.I1;
+        Context context = this.r;
+        if (i != 3) {
+            if (i != 4) {
+                if (i != 5) {
+                    wn4 wn4Var = new wn4(context, nvbVar);
+                    wn4Var.setIsSingleCell(true);
+                    wn4Var.x = false;
+                    wn4Var.setViewType(5);
+                    w95Var = wn4Var;
                 } else {
-                    bf0Var.l(lr5.c(photoSize, F0), "100_100", lr5.c(x, F0), "b", a.b.getResources().getDrawable(2131232548), null, 0, e97Var);
-                    return;
+                    qi H = oqa.H(3, oqaVar.m1, nvbVar, context);
+                    H.setLayoutParams(new qe9(-1, -1));
+                    return new ef9(H);
                 }
-            }
-            this.a.setImageResource(2131232548);
-            return;
-        }
-        TLRPC.MessageMedia messageMedia = e97Var.k.media;
-        if ((messageMedia instanceof TLRPC.TL_messageMediaPhoto) && messageMedia.photo != null && !e97Var.p0.isEmpty()) {
-            this.c.setVisibility(4);
-            TLRPC.PhotoSize x3 = ze4.x(e97Var.p0, 50, false, null, false);
-            TLRPC.PhotoSize x4 = ze4.x(e97Var.p0, 320, false, x3, false);
-            if (!e97Var.z0 && !os3.q(this.r.s).d(e97Var)) {
-                BitmapDrawable bitmapDrawable2 = e97Var.I1;
-                bf0 bf0Var2 = this.a;
-                if (bitmapDrawable2 != null) {
-                    bf0Var2.l(null, null, null, null, bitmapDrawable2, null, 0, e97Var);
-                    return;
-                } else {
-                    bf0Var2.l(null, null, lr5.f(x3, e97Var.n0), "b", a.b.getResources().getDrawable(2131232548), null, 0, e97Var);
-                    return;
-                }
-            }
-            if (x4 != x3) {
-                photoSize = x3;
-            }
-            BitmapDrawable bitmapDrawable3 = e97Var.I1;
-            bf0 bf0Var3 = this.a;
-            if (bitmapDrawable3 != null) {
-                ImageReceiver imageReceiver = bf0Var3.getImageReceiver();
-                lr5 f = lr5.f(x4, e97Var.n0);
-                long j = 0;
-                BitmapDrawable bitmapDrawable4 = e97Var.I1;
-                if (x4 != null) {
-                    j = x4.size;
-                }
-                if (e97.S5(e97Var.k)) {
-                    i2 = 2;
-                } else {
-                    i2 = 1;
-                }
-                imageReceiver.Z(f, "100_100", null, null, bitmapDrawable4, j, null, e97Var, i2);
-                return;
-            }
-            long j2 = 0;
-            ImageReceiver imageReceiver2 = bf0Var3.getImageReceiver();
-            lr5 f2 = lr5.f(x4, e97Var.n0);
-            lr5 f3 = lr5.f(photoSize, e97Var.n0);
-            if (x4 != null) {
-                j2 = x4.size;
-            }
-            if (e97.S5(e97Var.k)) {
-                i = 2;
             } else {
-                i = 1;
+                kma kmaVar = new kma(0, nvbVar, context);
+                kmaVar.setDelegate(oqaVar.Y1);
+                w95Var = kmaVar;
             }
-            imageReceiver2.Z(f2, "100_100", f3, "b", null, j2, null, e97Var, i);
-            return;
+        } else {
+            w95Var = new w95(28, nvbVar, context);
         }
-        this.c.setVisibility(4);
-        this.a.setImageResource(2131232548);
+        return ez6.h(w95Var, w95Var, -1, -2);
     }
 }

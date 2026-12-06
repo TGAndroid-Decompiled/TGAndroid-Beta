@@ -1,20 +1,28 @@
 package defpackage;
-public final class tpe implements gx7 {
-    public static final tpe a = new Object();
-    public static final ud4 b = new ud4("detectorOptions", a10.n(wub.r(jxd.class, new bwd(1))));
-    public static final ud4 c = new ud4("errorCodes", a10.n(wub.r(jxd.class, new bwd(2))));
-    public static final ud4 d = new ud4("totalInitializationMs", a10.n(wub.r(jxd.class, new bwd(3))));
-    public static final ud4 e = new ud4("loggingInitializationMs", a10.n(wub.r(jxd.class, new bwd(4))));
-    public static final ud4 f = new ud4("otherErrors", a10.n(wub.r(jxd.class, new bwd(5))));
+public enum tpe implements d1f {
+    UNKNOWN_FORMAT(0),
+    CONTACT_INFO(1),
+    EMAIL(2),
+    ISBN(3),
+    PHONE(4),
+    PRODUCT(5),
+    SMS(6),
+    TEXT(7),
+    URL(8),
+    WIFI(9),
+    GEO(10),
+    CALENDAR_EVENT(11),
+    DRIVER_LICENSE(12),
+    BOARDING_PASS(13);
+    
+    public final byte a;
+
+    tpe(int i) {
+        this.a = i;
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        y9f y9fVar = (y9f) obj;
-        hx7 hx7Var = (hx7) obj2;
-        hx7Var.a(b, y9fVar.a);
-        hx7Var.a(c, y9fVar.b);
-        hx7Var.a(d, null);
-        hx7Var.a(e, null);
-        hx7Var.a(f, null);
+    public final String toString() {
+        return "<" + tpe.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

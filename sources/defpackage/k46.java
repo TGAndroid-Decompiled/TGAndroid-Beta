@@ -1,50 +1,93 @@
 package defpackage;
 
 import android.os.Bundle;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.LaunchActivity;
-public final class k46 implements Runnable {
-    public final byte a = 1;
+public final class k46 implements rl3 {
+    public final byte a = 0;
     public final LaunchActivity b;
-    public final byte[] c;
-    public final int d;
-    public final Integer e;
-    public final String f;
-    public final int h;
-    public final long n;
-    public final Object r;
-    public final Object s;
-    public final Object w;
+    public final TLRPC.User c;
+    public final String d;
+    public final int e;
 
-    public k46(LaunchActivity launchActivity, Bundle bundle, byte[] bArr, int i, Integer num, String str, int i2, long j, iu iuVar, e eVar) {
+    public k46(LaunchActivity launchActivity, String str, int i, TLRPC.User user) {
         this.b = launchActivity;
-        this.r = bundle;
-        this.c = bArr;
-        this.d = i;
-        this.e = num;
-        this.f = str;
-        this.h = i2;
-        this.n = j;
-        this.s = iuVar;
-        this.w = eVar;
+        this.d = str;
+        this.e = i;
+        this.c = user;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k46.run():void");
+    public final boolean F() {
+        byte b = this.a;
+        return false;
     }
 
-    public k46(LaunchActivity launchActivity, TLObject tLObject, Integer num, Integer num2, byte[] bArr, long j, Runnable runnable, String str, int i, int i2) {
+    @Override
+    public final boolean s(xl3 xl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, l7c l7cVar) {
+        byte b = this.a;
+        int i3 = this.e;
+        String str = this.d;
+        TLRPC.User user = this.c;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                String str2 = LaunchActivity.C1;
+                long j = ((fk7) arrayList.get(0)).a;
+                TLRPC.TL_inputMediaGame tL_inputMediaGame = new TLRPC.TL_inputMediaGame();
+                TLRPC.TL_inputGameShortName tL_inputGameShortName = new TLRPC.TL_inputGameShortName();
+                tL_inputMediaGame.id = tL_inputGameShortName;
+                tL_inputGameShortName.short_name = str;
+                tL_inputGameShortName.bot_id = qh7.s1(i3).q1(user);
+                vea.B(i3).o0(qh7.s1(i3).j1(j), tL_inputMediaGame, 0L, 0L);
+                Bundle k = gu2.k("scrollToTopOnResume", true);
+                if (ai3.B(j)) {
+                    k.putInt("enc_id", (int) (j & 4294967295L));
+                } else if (ai3.D(j)) {
+                    k.putLong("user_id", j);
+                } else {
+                    k.putLong("chat_id", -j);
+                }
+                if (qh7.s1(i3).C(k, xl3Var, null, null)) {
+                    yt7.f(i3).k(4, new Object[0]);
+                    ((ActionBarLayout) launchActivity.N()).U(new gw1(k), true, false);
+                }
+                return true;
+            default:
+                String str3 = LaunchActivity.C1;
+                long j2 = ((fk7) arrayList.get(0)).a;
+                Bundle k2 = gu2.k("scrollToTopOnResume", true);
+                if (ai3.B(j2)) {
+                    k2.putInt("enc_id", (int) (j2 & 4294967295L));
+                } else if (ai3.D(j2)) {
+                    k2.putLong("user_id", j2);
+                } else {
+                    k2.putLong("chat_id", -j2);
+                }
+                k2.putString("attach_bot", ijc.p(user));
+                if (str != null) {
+                    k2.putString("attach_bot_start_command", str);
+                }
+                if (qh7.s1(i3).C(k2, xl3Var, null, null)) {
+                    yt7.f(i3).k(4, new Object[0]);
+                    ((ActionBarLayout) launchActivity.N()).U(new gw1(k2), true, false);
+                }
+                return true;
+        }
+    }
+
+    @Override
+    public final boolean u(xl3 xl3Var) {
+        byte b = this.a;
+        return false;
+    }
+
+    public k46(LaunchActivity launchActivity, TLRPC.User user, String str, int i) {
         this.b = launchActivity;
-        this.r = tLObject;
-        this.e = num;
-        this.s = num2;
-        this.c = bArr;
-        this.n = j;
-        this.w = runnable;
-        this.f = str;
-        this.d = i;
-        this.h = i2;
+        this.c = user;
+        this.d = str;
+        this.e = i;
     }
 }

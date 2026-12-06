@@ -1,37 +1,41 @@
 package defpackage;
 
-import java.io.FileOutputStream;
-import java.io.OutputStream;
-public final class egc extends OutputStream {
-    public final FileOutputStream a;
+import android.net.Uri;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
+public final class egc extends URLSpan {
+    public final jub a;
+    public boolean b;
 
-    public egc(FileOutputStream fileOutputStream) {
-        this.a = fileOutputStream;
+    public egc(String str, jub jubVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = jubVar;
     }
 
     @Override
-    public final void flush() {
-        this.a.flush();
+    public final void onClick(View view) {
+        if (this.b && (view.getContext() instanceof LaunchActivity)) {
+            ((LaunchActivity) view.getContext()).X0 = true;
+        }
+        q11.r(view.getContext(), Uri.parse(getURL()), true, true);
     }
 
     @Override
-    public final void write(byte[] bArr) {
-        bArr.getClass();
-        this.a.write(bArr);
-    }
-
-    @Override
-    public final void write(int i) {
-        this.a.write(i);
-    }
-
-    @Override
-    public final void write(byte[] bArr, int i, int i2) {
-        bArr.getClass();
-        this.a.write(bArr, i, i2);
-    }
-
-    @Override
-    public final void close() {
+    public final void updateDrawState(TextPaint textPaint) {
+        boolean z;
+        int color = textPaint.getColor();
+        super.updateDrawState(textPaint);
+        jub jubVar = this.a;
+        if (jubVar != null) {
+            jubVar.a(textPaint);
+            if (textPaint.linkColor == color) {
+                z = true;
+            } else {
+                z = false;
+            }
+            textPaint.setUnderlineText(z);
+        }
     }
 }

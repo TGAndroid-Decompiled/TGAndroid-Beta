@@ -1,66 +1,76 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class rr1 extends t92 {
-    public final bw1 B0;
+public final class rr1 extends em0 {
+    public final byte s;
+    public final gw1 w;
 
-    public rr1(bw1 bw1Var, Context context, bw1 bw1Var2, boolean z, hvb hvbVar) {
-        super(context, bw1Var2, z, hvbVar);
-        this.B0 = bw1Var;
+    public rr1(gw1 gw1Var, nvb nvbVar, int i, byte b) {
+        super(i, nvbVar);
+        this.s = b;
+        this.w = gw1Var;
     }
 
     @Override
-    public final boolean a() {
-        boolean z;
-        bw1 bw1Var = this.B0;
-        if (!bw1Var.ob && !bw1Var.isInPreviewMode()) {
-            z = ((e) bw1Var).inBubbleMode;
-            if (!z && bw1Var.k0 != null && !bw1Var.H3) {
-                if (!bw1Var.j8() || bw1Var.x4) {
-                    return true;
+    public final int D0() {
+        switch (this.s) {
+            case 1:
+                return 0;
+            default:
+                return super.D0();
+        }
+    }
+
+    @Override
+    public final int U() {
+        ew1 ew1Var;
+        switch (this.s) {
+            case 0:
+                int U = super.U();
+                if (U != 0 && (ew1Var = this.w.Da) != null && ew1Var.b()) {
+                    return 385875967;
                 }
-                return false;
-            }
-            return false;
+                return U;
+            case 1:
+                return 0;
+            default:
+                return super.U();
         }
-        return false;
     }
 
     @Override
-    public final boolean d() {
-        bw1 bw1Var = this.B0;
-        TLRPC.User user = bw1Var.f;
-        if (user != null && user.linked_community_id != 0) {
-            bw1Var.showDialog(new oq2(bw1Var, bw1Var.f.linked_community_id, null, null));
-            return true;
+    public final int a2() {
+        int i;
+        int i2;
+        byte b = this.s;
+        gw1 gw1Var = this.w;
+        switch (b) {
+            case 0:
+                i = ((e) gw1Var).currentAccount;
+                if (!c2e.d(i, gw1Var.Da)) {
+                    return qo2.o(gw1Var.getThemedColor(svb.Je), 255);
+                }
+                ew1 ew1Var = gw1Var.Da;
+                if (ew1Var != null && !ew1Var.b()) {
+                    a();
+                    return qo2.o(this.d, 216);
+                }
+                a();
+                return this.d;
+            case 1:
+                return gw1Var.x.a2();
+            default:
+                i2 = ((e) gw1Var).currentAccount;
+                if (!c2e.d(i2, gw1Var.Da)) {
+                    return qo2.o(gw1Var.getThemedColor(svb.d6), 255);
+                }
+                ew1 ew1Var2 = gw1Var.Da;
+                if (ew1Var2 != null && !ew1Var2.b()) {
+                    a();
+                    return qo2.o(this.d, 216);
+                }
+                a();
+                return this.d;
         }
-        TLRPC.Chat chat = bw1Var.e;
-        if (chat != null && chat.linked_community_id != 0) {
-            bw1Var.showDialog(new oq2(bw1Var, bw1Var.e.linked_community_id, null, null));
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void f() {
-        String str;
-        bw1 bw1Var = this.B0;
-        if (bw1Var.i8()) {
-            str = "";
-        } else {
-            str = null;
-        }
-        bw1Var.Ba(str);
-    }
-
-    @Override
-    public final boolean o() {
-        if (this.B0.g4 == 3) {
-            return true;
-        }
-        return false;
     }
 }

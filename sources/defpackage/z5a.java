@@ -1,10 +1,20 @@
 package defpackage;
 
+import android.graphics.Paint;
+import android.graphics.RectF;
 import java.util.ArrayList;
 public final class z5a {
-    public static final cq4 d = new cq4(new ct8(new dl1(':', (byte) 0), (byte) 16));
-    public static final cq4 e = new cq4(new ct8(new dl1('*', (byte) 0), (byte) 16));
-    public final ArrayList a = new ArrayList();
-    public byte b = 0;
-    public int c;
+    public final lx9 a;
+    public final ArrayList b = new ArrayList(50);
+    public final ArrayList c = new ArrayList(50);
+    public final Paint d;
+    public RectF e;
+    public long f;
+
+    public z5a(lx9 lx9Var) {
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.a = lx9Var;
+        paint.setStrokeWidth(ul.M(1.33f));
+    }
 }

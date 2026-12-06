@@ -1,73 +1,75 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.widget.FrameLayout;
-public final class vm2 extends FrameLayout {
-    public final uw a;
-    public rm2 b;
-    public fkc c;
-    public float d;
-    public boolean e;
-    public ValueAnimator f;
+import android.text.TextUtils;
+import java.util.ArrayList;
+public final class vm2 {
+    public static ArrayList f;
+    public final String a;
+    public final int b;
+    public final int c;
+    public final int[] d;
+    public final ArrayList e = new ArrayList();
 
-    public vm2(Activity activity, tn4 tn4Var) {
-        super(activity);
-        uw uwVar = new uw(this, activity);
-        this.a = uwVar;
-        uwVar.setAdapter(new tm2(this, activity, tn4Var, (byte) 0));
-        uwVar.setLayoutManager(new g96(0, false));
-        uwVar.setClipToPadding(false);
-        uwVar.setVisibility(8);
-        uwVar.setWillNotDraw(false);
-        uwVar.setOnItemClickListener(new u(this, (byte) 14));
-        addView(uwVar, j0f.c(56.0f, -1));
-    }
-
-    public final void a(boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        if (this.e == z) {
-            return;
-        }
-        this.e = z;
-        float f = 0.0f;
+    public vm2(String str) {
+        str = str == null ? "." : str;
+        this.a = str;
+        String[] split = str.split("/");
+        int length = split.length;
+        this.c = length;
+        this.d = new int[length];
         int i = 0;
-        uw uwVar = this.a;
-        if (z2) {
-            uwVar.setVisibility(0);
-            float f2 = this.d;
-            if (z) {
-                f = 1.0f;
+        for (int i2 = 0; i2 < split.length; i2++) {
+            this.d[i2] = split[i2].length();
+            i = Math.max(i, split[i2].length());
+        }
+        this.b = i;
+        for (int i3 = 0; i3 < split.length; i3++) {
+            for (int i4 = 0; i4 < split[i3].length(); i4++) {
+                this.e.add(new um2(this, i4, i3));
             }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-            this.f = ofFloat;
-            ofFloat.addUpdateListener(new gt1(this, (byte) 16));
-            this.f.addListener(new z7((byte) 21, this, z));
-            this.f.setInterpolator(j63.h);
-            this.f.setDuration(340L);
-            this.f.start();
-            return;
         }
-        if (z) {
-            f = 1.0f;
-        }
-        this.d = f;
-        uwVar.invalidate();
-        if (!z) {
-            i = 8;
-        }
-        uwVar.setVisibility(i);
     }
 
-    public void setOnLayoutClick(fkc fkcVar) {
-        this.c = fkcVar;
+    public static ArrayList a() {
+        if (f == null) {
+            ArrayList arrayList = new ArrayList();
+            f = arrayList;
+            arrayList.add(new vm2("./."));
+            f.add(new vm2(".."));
+            f.add(new vm2("../."));
+            f.add(new vm2("./.."));
+            f.add(new vm2("././."));
+            f.add(new vm2("..."));
+            f.add(new vm2("../.."));
+            f.add(new vm2("./../.."));
+            f.add(new vm2("../../."));
+            f.add(new vm2("../../.."));
+            boolean z = j21.a;
+        }
+        return f;
     }
 
-    public void setSelected(rm2 rm2Var) {
-        this.b = rm2Var;
-        pl.X3(this.a);
+    public static int b() {
+        ArrayList a = a();
+        int size = a.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = a.get(i2);
+            i2++;
+            i = Math.max(i, ((vm2) obj).e.size());
+        }
+        return i;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof vm2) {
+            return TextUtils.equals(this.a, ((vm2) obj).a);
+        }
+        return false;
+    }
+
+    public final String toString() {
+        return this.a;
     }
 }

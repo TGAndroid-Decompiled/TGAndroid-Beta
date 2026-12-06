@@ -1,12 +1,17 @@
 package defpackage;
-public final class dze {
-    public final m9f a;
-    public final sye b;
-    public final vxe c;
+public final class dze implements nx7 {
+    public static final dze a = new Object();
 
-    public dze(c0e c0eVar) {
-        this.a = (m9f) c0eVar.b;
-        this.b = (sye) c0eVar.c;
-        this.c = (vxe) c0eVar.d;
+    static {
+        pvb.y(pvb.p(kvd.class, new ftd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

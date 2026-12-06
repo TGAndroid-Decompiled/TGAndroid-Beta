@@ -1,33 +1,19 @@
 package defpackage;
 public final class p9f {
-    public final nqe a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
+    public static final zi6 k = new zi6("ApplicationAnalyticsSession", null);
+    public static long l = System.currentTimeMillis();
+    public final ujd a;
+    public String b;
+    public String c;
+    public long d = l;
+    public int e = 1;
+    public String f;
+    public int g;
+    public String h;
+    public boolean i;
+    public int j;
 
-    public p9f(nqe nqeVar, String str, Object[] objArr) {
-        this.a = nqeVar;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
-        }
-        int i = charAt & 8191;
-        int i2 = 13;
-        int i3 = 1;
-        while (true) {
-            int i4 = i3 + 1;
-            char charAt2 = str.charAt(i3);
-            if (charAt2 >= 55296) {
-                i |= (charAt2 & 8191) << i2;
-                i2 += 13;
-                i3 = i4;
-            } else {
-                this.d = i | (charAt2 << i2);
-                return;
-            }
-        }
+    public p9f(ujd ujdVar) {
+        this.a = ujdVar;
     }
 }

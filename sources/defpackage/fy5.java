@@ -1,23 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class fy5 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
-    public final ny5 U;
+import android.view.KeyEvent;
+public final class fy5 implements m8 {
+    public final byte a;
+    public final sy5 b;
 
-    public fy5(ny5 ny5Var, Context context, hvb hvbVar, int i) {
-        super(2131232591, i, hvbVar, context);
-        this.U = ny5Var;
+    public fy5(sy5 sy5Var, byte b) {
+        this.a = b;
+        this.b = sy5Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        ny5 ny5Var = this.U;
-        if (this == ny5Var.G && (i3 = ny5Var.o0) > 0) {
-            i2 = View.MeasureSpec.makeMeasureSpec(Math.min(i3, View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2));
+    public final void l(KeyEvent keyEvent) {
+        ly5 ly5Var;
+        ly5 ly5Var2;
+        byte b = this.a;
+        sy5 sy5Var = this.b;
+        switch (b) {
+            case 0:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (ly5Var = sy5Var.m) != null && ly5Var.isShowing()) {
+                    sy5Var.v();
+                    return;
+                }
+                return;
+            default:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (ly5Var2 = sy5Var.m) != null && ly5Var2.isShowing()) {
+                    sy5Var.v();
+                    return;
+                }
+                return;
         }
-        super.onMeasure(i, i2);
     }
 }

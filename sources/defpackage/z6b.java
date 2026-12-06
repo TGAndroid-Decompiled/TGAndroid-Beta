@@ -1,42 +1,85 @@
 package defpackage;
 
 import android.content.Context;
-public final class z6b extends h7b {
-    public final boolean n0;
-    public final int o0;
-    public final k7b p0;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import org.telegram.ui.Wallet.c;
+public final class z6b extends FrameLayout implements ut7 {
+    public final mhc a;
+    public final nvb b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public final long f;
+    public final w6b h;
+    public cac n;
+    public String r;
 
-    public z6b(k7b k7bVar, Context context, hvb hvbVar, boolean z, int i) {
-        super(context, hvbVar);
-        this.p0 = k7bVar;
-        this.n0 = z;
-        this.o0 = i;
+    public z6b(Context context, boolean z, long j, int i, int i2, int i3, nvb nvbVar) {
+        super(context);
+        this.d = i;
+        this.e = z;
+        this.c = i2;
+        this.f = j;
+        this.b = nvbVar;
+        this.h = new w6b(i2, i, j, z);
+        mhc mhcVar = new mhc(context, i2, i3, true, new x6b(this, (byte) 0), new rqa(this, (byte) 10), null, nvbVar);
+        this.a = mhcVar;
+        addView(mhcVar, n0f.c(-1.0f, -1));
+        mhcVar.setOnScrollListener(new y6b(this, (byte) 0));
     }
 
     @Override
-    public final void e(int i) {
-        long j = i;
-        k7b k7bVar = this.p0;
-        k7bVar.D0(j);
-        b61 b61Var = k7bVar.s1;
-        if (b61Var != null) {
-            b61Var.i(t6b.Z0(false, ag6.a0(null, null, 2131744645, ag6.E(j, ',')), k7bVar.I1), true, true);
-        }
-        if (this.n0) {
-            yd6 yd6Var = k7bVar.w1;
-            yd6Var.g = j;
-            k7bVar.x1.set(yd6Var);
-            int i2 = this.o0;
-            f(hk5.b(i2, i, 3), hk5.b(i2, i, 4), true);
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = yt7.C3;
+        mhc mhcVar = this.a;
+        if (i == i3) {
+            mhcVar.h3.O(true);
+            if (mhcVar.canScrollVertically(1)) {
+                for (int i4 = 0; i4 < mhcVar.getChildCount(); i4++) {
+                    if (!(mhcVar.getChildAt(i4) instanceof wn4)) {
+                    }
+                }
+                return;
+            }
+            this.h.run();
+        } else if (i == yt7.G3) {
+            if (((Long) objArr[0]).longValue() == this.f) {
+                mhcVar.h3.O(true);
+            }
+        } else if (i == yt7.e4 && this.n != null && !TextUtils.equals(this.r, c.D(this.c).y())) {
+            mhcVar.h3.O(true);
         }
     }
 
     @Override
-    public final void setValue(int i) {
-        super.setValue(i);
-        if (this.n0) {
-            int i2 = this.o0;
-            f(hk5.b(i2, i, 3), hk5.b(i2, i, 4), true);
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        int i = (this.f > 0L ? 1 : (this.f == 0L ? 0 : -1));
+        int i2 = this.c;
+        if (i != 0) {
+            yt7.f(i2).b(this, yt7.G3);
+        } else {
+            yt7.f(i2).b(this, yt7.C3);
+            if (this.e) {
+                yt7.f(i2).b(this, yt7.e4);
+            }
+        }
+        this.a.h3.O(false);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int i = (this.f > 0L ? 1 : (this.f == 0L ? 0 : -1));
+        int i2 = this.c;
+        if (i != 0) {
+            yt7.f(i2).n(this, yt7.G3);
+            return;
+        }
+        yt7.f(i2).n(this, yt7.C3);
+        if (this.e) {
+            yt7.f(i2).n(this, yt7.e4);
         }
     }
 }

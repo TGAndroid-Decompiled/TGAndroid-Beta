@@ -1,138 +1,118 @@
 package defpackage;
+public class rm0 implements om0 {
+    public final nvb a;
+    public qm0 b;
+    public qm0 c;
+    public qm0 d;
+    public qm0 e;
+    public float f;
+    public float h;
+    public float n;
+    public float r;
 
-import android.graphics.Bitmap;
-import android.graphics.RecordingCanvas;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-import android.os.Build;
-import android.view.View;
-import java.util.ArrayList;
-import javax.microedition.khronos.egl.EGLContext;
-public final class rm0 {
-    public boolean a;
-    public final View b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public final ArrayList e;
-    public final Object f;
-    public EGLContext g;
-    public final Object h;
-    public int i;
-    public oib j;
-    public Object k;
-    public Object l;
-    public wm0 m;
-    public final ej0 n;
-    public Bitmap o;
-    public int p;
-
-    public rm0(View view) {
-        ArrayList arrayList = new ArrayList();
-        this.c = arrayList;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.f = new Object();
-        this.h = new Object();
-        this.n = new ej0(0, new f00(this, (byte) 14));
-        this.p = 0;
-        this.b = view;
-        if (view.isAttachedToWindow()) {
-            arrayList.clear();
-            for (View view2 = view; view2 != null; view2 = (View) view2.getParent()) {
-                arrayList.add(0, view2);
-                if (!(view2.getParent() instanceof View)) {
-                    break;
-                }
-            }
-        }
-        view.addOnAttachStateChangeListener(new fd(this, (byte) 3));
+    public rm0(nvb nvbVar) {
+        this.a = nvbVar;
+        float O = ul.O(1.0f);
+        float O2 = ul.O(0.33333334f);
+        this.n = O;
+        this.r = O2;
+        float O3 = ul.O(1.0f);
+        float O4 = ul.O(0.6666667f);
+        this.f = O3;
+        this.h = O4;
     }
 
-    public final void a(EGLContext eGLContext) {
-        synchronized (this.f) {
-            if (this.g == null) {
-                this.g = eGLContext;
-            }
-        }
+    @Override
+    public int D0() {
+        return a(this.d);
     }
 
-    public final Bitmap b() {
-        Bitmap bitmap;
-        wm0 wm0Var = this.m;
-        if (wm0Var == null) {
-            return this.o;
-        }
-        synchronized (wm0Var.n) {
-            if (!wm0Var.q) {
-                bitmap = null;
-            } else {
-                bitmap = wm0Var.p;
-            }
-        }
-        if (bitmap == null) {
-            return this.o;
-        }
-        return bitmap;
+    @Override
+    public int D1() {
+        return a(this.b);
     }
 
-    public final boolean c() {
-        if (this.l != null) {
-            return true;
-        }
-        return false;
+    @Override
+    public final float E0() {
+        return -1.0f;
     }
 
-    public final void d() {
-        ArrayList arrayList = this.d;
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            ((vm0) obj).b.invalidate();
-        }
-        ArrayList arrayList2 = this.e;
-        int size2 = arrayList2.size();
-        while (i < size2) {
-            Object obj2 = arrayList2.get(i);
-            i++;
-            ((Runnable) obj2).run();
-        }
+    @Override
+    public final float G0() {
+        return -1.0f;
     }
 
-    public final void e() {
-        wm0 wm0Var = this.m;
-        if (wm0Var != null) {
-            synchronized (wm0Var.n) {
-                wm0Var.q = false;
-            }
-        }
+    @Override
+    public int U() {
+        return a(this.c);
     }
 
-    public final void f(Bitmap bitmap, boolean z) {
-        int i = this.p;
-        this.p = i + 1;
-        this.o = this.n.c(bitmap, String.valueOf(i), 0, 0, z);
+    @Override
+    public final float W() {
+        return this.h;
     }
 
-    public final void g(oib oibVar, Object obj) {
-        this.j = oibVar;
-        this.k = obj;
-        this.i = -14737633;
-        if (obj != null && Build.VERSION.SDK_INT >= 31) {
-            RenderNode renderNode = (RenderNode) obj;
-            RenderNode renderNode2 = new RenderNode("blurRenderNode");
-            renderNode2.setRenderEffect(RenderEffect.createBlurEffect(pl.M(35.0f), pl.M(35.0f), Shader.TileMode.CLAMP));
-            renderNode2.setPosition(0, 0, renderNode.getWidth(), renderNode.getHeight());
-            RecordingCanvas beginRecording = renderNode2.beginRecording();
-            beginRecording.drawColor(-14737633);
-            beginRecording.drawRenderNode(renderNode);
-            renderNode2.endRecording();
-            this.l = renderNode2;
-            return;
+    public final int a(qm0 qm0Var) {
+        boolean z = false;
+        if (qm0Var == null) {
+            return 0;
         }
-        this.l = null;
+        nvb nvbVar = this.a;
+        if ((nvbVar instanceof b83) || (nvbVar == null ? svb.I.o() : nvbVar.b())) {
+            z = true;
+        }
+        return qm0Var.l(nvbVar, z);
+    }
+
+    @Override
+    public final float a0() {
+        return 0.0f;
+    }
+
+    @Override
+    public final int a2() {
+        return a(this.e);
+    }
+
+    public final void b(int i, int i2) {
+        this.b = new pm0(i2, i, (byte) 0);
+    }
+
+    public final void c(int i, int i2) {
+        this.d = new pm0(i2, i, (byte) 0);
+    }
+
+    public final void d(int i, int i2) {
+        this.c = new pm0(i2, i, (byte) 0);
+    }
+
+    @Override
+    public float h1() {
+        return this.n;
+    }
+
+    @Override
+    public final float l0() {
+        return this.f;
+    }
+
+    @Override
+    public float q1() {
+        return 0.0f;
+    }
+
+    @Override
+    public int r1() {
+        return 0;
+    }
+
+    @Override
+    public int s0() {
+        return 0;
+    }
+
+    @Override
+    public float u0() {
+        return this.r;
     }
 }

@@ -1,54 +1,38 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-public final class xj1 implements TextWatcher {
-    public final jk1 a;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class xj1 implements Runnable {
+    public final byte a;
+    public final pk1 b;
+    public final l9b c;
+    public final TwoStepVerificationActivity d;
 
-    public xj1(jk1 jk1Var) {
-        this.a = jk1Var;
+    public xj1(pk1 pk1Var, l9b l9bVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = pk1Var;
+        this.c = l9bVar;
+        this.d = twoStepVerificationActivity;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        long parseLong;
-        jk1 jk1Var = this.a;
-        pj1 pj1Var = jk1Var.f1;
-        wt0 wt0Var = jk1Var.O0;
-        if (jk1Var.L0) {
-            return;
+    public final void run() {
+        byte b = this.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        l9b l9bVar = this.c;
+        pk1 pk1Var = this.b;
+        switch (b) {
+            case 0:
+                pk1Var.A0.setLoading(false);
+                l9bVar.presentFragment(twoStepVerificationActivity);
+                return;
+            case 1:
+                pk1Var.G0.setLoading(false);
+                l9bVar.presentFragment(twoStepVerificationActivity);
+                return;
+            default:
+                pk1Var.G0.setLoading(false);
+                l9bVar.presentFragment(twoStepVerificationActivity);
+                return;
         }
-        if (TextUtils.isEmpty(editable)) {
-            parseLong = 0;
-        } else {
-            parseLong = Long.parseLong(editable.toString());
-        }
-        jk1Var.N0 = parseLong;
-        long j = jk1Var.D0.amount;
-        int i = (parseLong > j ? 1 : (parseLong == j ? 0 : -1));
-        boolean z = true;
-        if (i > 0) {
-            jk1Var.N0 = j;
-            jk1Var.L0 = true;
-            wt0Var.setText(Long.toString(j));
-            wt0Var.setSelection(wt0Var.getText().length());
-            jk1Var.L0 = false;
-        }
-        if (jk1Var.N0 != jk1Var.D0.amount) {
-            z = false;
-        }
-        jk1Var.M0 = z;
-        pl.r(pj1Var);
-        pj1Var.run();
-        jk1Var.M0 = false;
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

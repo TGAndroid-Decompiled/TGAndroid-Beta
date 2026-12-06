@@ -1,203 +1,223 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.List;
+import android.media.MediaCodec;
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
+import android.opengl.EGL14;
+import android.opengl.EGLExt;
+import android.opengl.GLES20;
+import android.os.SystemClock;
+import java.io.IOException;
+import java.nio.Buffer;
+import java.nio.ByteBuffer;
+import java.nio.FloatBuffer;
 public abstract class q6f {
-    public static void a(Parcel parcel, int i, Boolean bool) {
-        if (bool == null) {
-            return;
-        }
-        q(parcel, i, 4);
-        parcel.writeInt(bool.booleanValue() ? 1 : 0);
-    }
-
-    public static void b(Parcel parcel, int i, Bundle bundle) {
-        if (bundle == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        parcel.writeBundle(bundle);
-        s(parcel, r);
-    }
-
-    public static void c(Parcel parcel, int i, byte[] bArr) {
-        if (bArr == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        parcel.writeByteArray(bArr);
-        s(parcel, r);
-    }
-
-    public static void d(Parcel parcel, int i, byte[][] bArr) {
-        if (bArr == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        parcel.writeInt(bArr.length);
-        for (byte[] bArr2 : bArr) {
-            parcel.writeByteArray(bArr2);
-        }
-        s(parcel, r);
-    }
-
-    public static void e(Parcel parcel, int i, Float f) {
-        if (f == null) {
-            return;
-        }
-        q(parcel, i, 4);
-        parcel.writeFloat(f.floatValue());
-    }
-
-    public static void f(Parcel parcel, int i, IBinder iBinder) {
-        if (iBinder == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        parcel.writeStrongBinder(iBinder);
-        s(parcel, r);
-    }
-
-    public static void g(Parcel parcel, int i, int[] iArr) {
-        if (iArr == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        parcel.writeIntArray(iArr);
-        s(parcel, r);
-    }
-
-    public static void h(Parcel parcel, int i, List list) {
-        if (list == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        int size = list.size();
-        parcel.writeInt(size);
-        for (int i2 = 0; i2 < size; i2++) {
-            parcel.writeInt(((Integer) list.get(i2)).intValue());
-        }
-        s(parcel, r);
-    }
-
-    public static void i(Parcel parcel, int i, Integer num) {
-        if (num == null) {
-            return;
-        }
-        q(parcel, i, 4);
-        parcel.writeInt(num.intValue());
-    }
-
-    public static void j(Parcel parcel, int i, long[] jArr) {
-        if (jArr == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        parcel.writeLongArray(jArr);
-        s(parcel, r);
-    }
-
-    public static void k(Parcel parcel, int i, Parcelable parcelable, int i2) {
-        if (parcelable == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        parcelable.writeToParcel(parcel, i2);
-        s(parcel, r);
-    }
-
-    public static void l(Parcel parcel, int i, String str) {
-        if (str == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        parcel.writeString(str);
-        s(parcel, r);
-    }
-
-    public static void m(Parcel parcel, int i, String[] strArr) {
-        if (strArr == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        parcel.writeStringArray(strArr);
-        s(parcel, r);
-    }
-
-    public static void n(Parcel parcel, int i, List list) {
-        if (list == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        parcel.writeStringList(list);
-        s(parcel, r);
-    }
-
-    public static void o(Parcel parcel, int i, Parcelable[] parcelableArr, int i2) {
-        if (parcelableArr == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        parcel.writeInt(parcelableArr.length);
-        for (Parcelable parcelable : parcelableArr) {
-            if (parcelable == null) {
-                parcel.writeInt(0);
-            } else {
-                int dataPosition = parcel.dataPosition();
-                parcel.writeInt(1);
-                int dataPosition2 = parcel.dataPosition();
-                parcelable.writeToParcel(parcel, i2);
-                int dataPosition3 = parcel.dataPosition();
-                parcel.setDataPosition(dataPosition);
-                parcel.writeInt(dataPosition3 - dataPosition2);
-                parcel.setDataPosition(dataPosition3);
+    public static int a(MediaExtractor mediaExtractor) {
+        for (int i = 0; i < mediaExtractor.getTrackCount(); i++) {
+            String string = mediaExtractor.getTrackFormat(i).getString("mime");
+            if (string != null && string.startsWith("video/")) {
+                return i;
             }
         }
-        s(parcel, r);
+        return -1;
     }
 
-    public static void p(Parcel parcel, int i, List list) {
-        if (list == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        int size = list.size();
-        parcel.writeInt(size);
-        for (int i2 = 0; i2 < size; i2++) {
-            Parcelable parcelable = (Parcelable) list.get(i2);
-            if (parcelable == null) {
-                parcel.writeInt(0);
+    public static int b(MediaExtractor mediaExtractor, MediaCodec mediaCodec, MediaCodec mediaCodec2, pw9 pw9Var, long j, long j2, qw9 qw9Var) {
+        long j3;
+        boolean z;
+        long j4;
+        long j5;
+        boolean z2;
+        boolean z3;
+        long j6;
+        boolean z4;
+        boolean z5;
+        int i;
+        int dequeueOutputBuffer;
+        boolean z6;
+        int dequeueInputBuffer;
+        int i2;
+        int readSampleData;
+        MediaCodec mediaCodec3 = mediaCodec;
+        MediaCodec.BufferInfo bufferInfo = new MediaCodec.BufferInfo();
+        MediaCodec.BufferInfo bufferInfo2 = new MediaCodec.BufferInfo();
+        int i3 = 0;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z7 = false;
+        int i4 = 0;
+        boolean z8 = false;
+        boolean z9 = false;
+        int i5 = 0;
+        while (!z7) {
+            if (!z8 && (dequeueInputBuffer = mediaCodec3.dequeueInputBuffer(10000L)) >= 0) {
+                long sampleTime = mediaExtractor.getSampleTime();
+                if ((mediaExtractor.getSampleFlags() & 1) != 0) {
+                    i2 = 1;
+                } else {
+                    i2 = i3;
+                }
+                if (sampleTime >= 0 && (sampleTime < j2 || i2 == 0)) {
+                    ByteBuffer inputBuffer = mediaCodec3.getInputBuffer(dequeueInputBuffer);
+                    if (inputBuffer == null) {
+                        readSampleData = -1;
+                    } else {
+                        readSampleData = mediaExtractor.readSampleData(inputBuffer, i3);
+                    }
+                    if (readSampleData < 0) {
+                        j3 = elapsedRealtime;
+                        z = z7;
+                        j5 = 0;
+                        j4 = 10000;
+                        mediaCodec3.queueInputBuffer(dequeueInputBuffer, 0, 0, 0L, 4);
+                        mediaCodec3 = mediaCodec;
+                    } else {
+                        j3 = elapsedRealtime;
+                        z = z7;
+                        j5 = 0;
+                        j4 = 10000;
+                        mediaCodec3 = mediaCodec;
+                        mediaCodec3.queueInputBuffer(dequeueInputBuffer, 0, readSampleData, sampleTime, 0);
+                        mediaExtractor.advance();
+                        z2 = true;
+                    }
+                } else {
+                    j3 = elapsedRealtime;
+                    z = z7;
+                    j5 = 0;
+                    j4 = 10000;
+                    mediaCodec3 = mediaCodec;
+                    mediaCodec3.queueInputBuffer(dequeueInputBuffer, 0, 0, 0L, 4);
+                }
+                z8 = true;
+                z2 = true;
             } else {
-                int dataPosition = parcel.dataPosition();
-                parcel.writeInt(1);
-                int dataPosition2 = parcel.dataPosition();
-                parcelable.writeToParcel(parcel, 0);
-                int dataPosition3 = parcel.dataPosition();
-                parcel.setDataPosition(dataPosition);
-                parcel.writeInt(dataPosition3 - dataPosition2);
-                parcel.setDataPosition(dataPosition3);
+                j3 = elapsedRealtime;
+                z = z7;
+                j4 = 10000;
+                j5 = 0;
+                z2 = false;
             }
+            if (!z9 && (dequeueOutputBuffer = mediaCodec3.dequeueOutputBuffer(bufferInfo, j4)) >= 0) {
+                long j7 = bufferInfo.presentationTimeUs;
+                if (bufferInfo.size > 0 && j7 >= j && j7 < j2) {
+                    z6 = true;
+                } else {
+                    z6 = false;
+                }
+                mediaCodec3.releaseOutputBuffer(dequeueOutputBuffer, z6);
+                if (z6) {
+                    synchronized (pw9Var.b) {
+                        long elapsedRealtime2 = SystemClock.elapsedRealtime() + 2500;
+                        while (!pw9Var.m) {
+                            long elapsedRealtime3 = elapsedRealtime2 - SystemClock.elapsedRealtime();
+                            if (elapsedRealtime3 > j5) {
+                                try {
+                                    pw9Var.b.wait(elapsedRealtime3);
+                                    j5 = 0;
+                                } catch (InterruptedException e) {
+                                    Thread.currentThread().interrupt();
+                                    throw new IOException("Video re-encoding was interrupted", e);
+                                }
+                            } else {
+                                throw new IOException("Decoded frame did not arrive");
+                            }
+                        }
+                        pw9Var.m = false;
+                    }
+                    pw9Var.k.updateTexImage();
+                    pw9Var.k.getTransformMatrix(pw9Var.c);
+                    short s = pw9Var.a;
+                    GLES20.glViewport(0, 0, s, s);
+                    GLES20.glUseProgram(pw9Var.i);
+                    GLES20.glActiveTexture(33984);
+                    GLES20.glBindTexture(36197, pw9Var.j);
+                    int glGetAttribLocation = GLES20.glGetAttribLocation(pw9Var.i, "aPosition");
+                    int glGetAttribLocation2 = GLES20.glGetAttribLocation(pw9Var.i, "aTextureCoord");
+                    FloatBuffer floatBuffer = pw9Var.d;
+                    floatBuffer.position(0);
+                    GLES20.glVertexAttribPointer(glGetAttribLocation, 2, 5126, false, 16, (Buffer) pw9Var.d);
+                    GLES20.glEnableVertexAttribArray(glGetAttribLocation);
+                    floatBuffer.position(2);
+                    GLES20.glVertexAttribPointer(glGetAttribLocation2, 2, 5126, false, 16, (Buffer) pw9Var.d);
+                    GLES20.glEnableVertexAttribArray(glGetAttribLocation2);
+                    z3 = true;
+                    GLES20.glUniformMatrix4fv(GLES20.glGetUniformLocation(pw9Var.i, "uTextureMatrix"), 1, false, pw9Var.c, 0);
+                    GLES20.glDrawArrays(5, 0, 4);
+                    EGLExt.eglPresentationTimeANDROID(pw9Var.f, pw9Var.h, j7 * 1000);
+                    if (!EGL14.eglSwapBuffers(pw9Var.f, pw9Var.h)) {
+                        ka5.o(Integer.toHexString(EGL14.eglGetError()), "eglSwapBuffers failed: 0x");
+                        return 0;
+                    }
+                } else {
+                    z3 = true;
+                }
+                if ((bufferInfo.flags & 4) != 0) {
+                    mediaCodec2.signalEndOfInputStream();
+                    z9 = z3;
+                }
+                z2 = z3;
+            } else {
+                z3 = true;
+            }
+            if (z9) {
+                j6 = 10000;
+            } else {
+                j6 = 0;
+            }
+            int dequeueOutputBuffer2 = mediaCodec2.dequeueOutputBuffer(bufferInfo2, j6);
+            int i6 = i5;
+            z7 = z;
+            while (dequeueOutputBuffer2 != -1) {
+                if (dequeueOutputBuffer2 == -2) {
+                    MediaFormat outputFormat = mediaCodec2.getOutputFormat();
+                    i6 = tu9.f(outputFormat);
+                    qw9Var.q(outputFormat);
+                } else if (dequeueOutputBuffer2 >= 0) {
+                    ByteBuffer outputBuffer = mediaCodec2.getOutputBuffer(dequeueOutputBuffer2);
+                    int i7 = bufferInfo2.flags;
+                    if ((i7 & 2) != 0) {
+                        z4 = z3;
+                    } else {
+                        z4 = false;
+                    }
+                    if (outputBuffer != null && (i = bufferInfo2.size) > 0 && !z4) {
+                        if (i6 > 0 && (i7 & 1) != 0 && i > i6) {
+                            bufferInfo2.offset += i6;
+                            bufferInfo2.size = i - i6;
+                        }
+                        qw9Var.l(outputBuffer, bufferInfo2);
+                        i4++;
+                    }
+                    if ((bufferInfo2.flags & 4) != 0) {
+                        z5 = z3;
+                    } else {
+                        z5 = false;
+                    }
+                    mediaCodec2.releaseOutputBuffer(dequeueOutputBuffer2, false);
+                    z7 = z5;
+                    if (z5) {
+                        break;
+                    }
+                }
+                dequeueOutputBuffer2 = mediaCodec2.dequeueOutputBuffer(bufferInfo2, 0L);
+                z2 = z3;
+            }
+            long elapsedRealtime4 = SystemClock.elapsedRealtime();
+            if (z2) {
+                elapsedRealtime = elapsedRealtime4;
+            } else if (elapsedRealtime4 - j3 <= 5000) {
+                elapsedRealtime = j3;
+            } else {
+                du3.d("Video re-encoding stalled");
+                return 0;
+            }
+            i5 = i6;
+            i3 = 0;
         }
-        s(parcel, r);
+        return i4;
     }
 
-    public static void q(Parcel parcel, int i, int i2) {
-        parcel.writeInt((i2 << 16) | i);
-    }
-
-    public static int r(Parcel parcel, int i) {
-        parcel.writeInt(i | (-65536));
-        parcel.writeInt(0);
-        return parcel.dataPosition();
-    }
-
-    public static void s(Parcel parcel, int i) {
-        int dataPosition = parcel.dataPosition();
-        parcel.setDataPosition(i - 4);
-        parcel.writeInt(dataPosition - i);
-        parcel.setDataPosition(dataPosition);
+    public static void c(java.io.File r3, long r4, long r6, long r8, int r10, int r11, int r12, defpackage.qw9 r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q6f.c(java.io.File, long, long, long, int, int, int, qw9):void");
     }
 }

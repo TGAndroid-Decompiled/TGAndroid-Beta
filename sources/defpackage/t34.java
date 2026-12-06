@@ -1,60 +1,35 @@
 package defpackage;
 
 import android.view.View;
-import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-public interface t34 {
-    boolean A();
+public final class t34 implements View.OnClickListener {
+    public final boolean[] a;
+    public final in6 b;
+    public final h6 c;
 
-    long a();
+    public t34(h6 h6Var, boolean[] zArr, in6 in6Var) {
+        this.c = h6Var;
+        this.a = zArr;
+        this.b = in6Var;
+    }
 
-    boolean b();
-
-    boolean c();
-
-    void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z);
-
-    void e(Object obj, Object obj2);
-
-    int f();
-
-    void g(qdc qdcVar);
-
-    boolean h();
-
-    void i(TLRPC.StickerSetCovered stickerSetCovered);
-
-    void j(int i);
-
-    boolean k();
-
-    boolean l();
-
-    void m(String str);
-
-    void n();
-
-    float o();
-
-    void p();
-
-    void q(TLRPC.StickerSetCovered stickerSetCovered);
-
-    void r(int i);
-
-    void s(ArrayList arrayList);
-
-    void t();
-
-    void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2);
-
-    void v();
-
-    void w(long j, TLRPC.Document document, String str, boolean z);
-
-    void x(View view, TLRPC.Document document, String str, Object obj, a97 a97Var, boolean z, int i);
-
-    void y(long j);
-
-    boolean z();
+    @Override
+    public final void onClick(View view) {
+        w34 w34Var = (w34) this.c.b;
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        wd[] wdVarArr = {new wd(3, null, w34Var.G.getContext())};
+        TLRPC.TL_messages_getEmojiURL tL_messages_getEmojiURL = new TLRPC.TL_messages_getEmojiURL();
+        w44 w44Var = w34Var.G;
+        String str = w34Var.x;
+        if (str == null) {
+            str = w44Var.X0[0];
+        }
+        tL_messages_getEmojiURL.lang_code = str;
+        ul.f3(new wj7(this, wdVarArr, ConnectionsManager.getInstance(w44Var.d1).sendRequest(tL_messages_getEmojiURL, new io0(this, wdVarArr, this.b, (byte) 23)), (byte) 24), 1000L);
+    }
 }

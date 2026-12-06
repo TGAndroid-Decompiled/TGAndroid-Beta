@@ -1,36 +1,51 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class s0a extends t0a {
-    public final TLRPC.Chat b;
+import android.os.Bundle;
+import java.util.Map;
+public final class s0a implements w0a {
+    public final gp a;
+    public boolean b;
+    public Bundle c;
+    public final kob d;
 
-    public s0a(String str, TLRPC.Chat chat) {
-        super(str);
-        this.b = chat;
+    public s0a(gp gpVar, qpc qpcVar) {
+        gpVar.getClass();
+        this.a = gpVar;
+        this.d = new kob(new hg4(qpcVar, (byte) 3));
+    }
+
+    public final void a() {
+        if (!this.b) {
+            Bundle c = this.a.c("androidx.lifecycle.internal.SavedStateHandlesProvider");
+            Bundle bundle = new Bundle();
+            Bundle bundle2 = this.c;
+            if (bundle2 != null) {
+                bundle.putAll(bundle2);
+            }
+            if (c != null) {
+                bundle.putAll(c);
+            }
+            this.c = bundle;
+            this.b = true;
+            t0a t0aVar = (t0a) this.d.getValue();
+        }
     }
 
     @Override
-    public final String a() {
-        return ag6.M0(2131754814, null);
-    }
-
-    @Override
-    public final String b() {
-        return this.b.title;
-    }
-
-    @Override
-    public final void c(e eVar) {
-        eVar.presentFragment(bw1.ga(-this.b.id));
-    }
-
-    @Override
-    public final void d(ImageReceiver imageReceiver) {
-        pc0 pc0Var = new pc0((hvb) null);
-        TLRPC.Chat chat = this.b;
-        pc0Var.p(chat);
-        imageReceiver.U(chat, pc0Var, null);
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        Bundle bundle2 = this.c;
+        if (bundle2 != null) {
+            bundle.putAll(bundle2);
+        }
+        for (Map.Entry entry : ((t0a) this.d.getValue()).b.entrySet()) {
+            String str = (String) entry.getKey();
+            Bundle c = ((q0a) entry.getValue()).e.c();
+            if (!dw5.a(c, Bundle.EMPTY)) {
+                bundle.putBundle(str, c);
+            }
+        }
+        this.b = false;
+        return bundle;
     }
 }

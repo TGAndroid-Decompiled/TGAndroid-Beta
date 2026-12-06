@@ -1,62 +1,181 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.SharedPreferences;
-import android.view.View;
-import android.widget.ImageView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.UndoView;
-public final class wx1 implements View.OnClickListener {
-    public final bw1 a;
-    public final Activity b;
-    public final ChatActivityEnterView c;
+import org.telegram.ui.Components.a;
+public final class wx1 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ChatActivityEnterView b;
 
-    public wx1(ChatActivityEnterView chatActivityEnterView, bw1 bw1Var, Activity activity) {
-        this.c = chatActivityEnterView;
-        this.a = bw1Var;
-        this.b = activity;
+    public wx1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
     }
 
     @Override
-    public final void onClick(View view) {
-        String str;
-        int i;
-        int i2;
-        ChatActivityEnterView chatActivityEnterView = this.c;
-        ImageView imageView = chatActivityEnterView.x2;
-        bw1 bw1Var = this.a;
-        if (bw1Var == null) {
-            return;
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 5:
+                if (animator.equals(chatActivityEnterView.h3)) {
+                    chatActivityEnterView.h3 = null;
+                    return;
+                }
+                return;
+            case 6:
+                if (animator.equals(chatActivityEnterView.g3)) {
+                    chatActivityEnterView.g3 = null;
+                    return;
+                }
+                return;
+            case 7:
+                if (animator.equals(chatActivityEnterView.h3)) {
+                    chatActivityEnterView.h3 = null;
+                    return;
+                }
+                return;
+            case 8:
+                if (animator.equals(chatActivityEnterView.g3)) {
+                    chatActivityEnterView.g3 = null;
+                    return;
+                }
+                return;
+            case 9:
+                if (animator.equals(chatActivityEnterView.h3)) {
+                    chatActivityEnterView.h3 = null;
+                    return;
+                }
+                return;
+            case 10:
+                if (animator.equals(chatActivityEnterView.g3)) {
+                    chatActivityEnterView.g3 = null;
+                    return;
+                }
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
         }
-        chatActivityEnterView.V2 = !chatActivityEnterView.V2;
-        b63 b63Var = chatActivityEnterView.f0;
-        if (b63Var == null) {
-            b63Var = new b63(this.b, 2131231516, lvb.Nl);
-            chatActivityEnterView.f0 = b63Var;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                chatActivityEnterView.W0 = null;
+                e02 e02Var = chatActivityEnterView.O3;
+                if (e02Var != null) {
+                    e02Var.n(0.0f);
+                }
+                chatActivityEnterView.requestLayout();
+                chatActivityEnterView.z4.e();
+                return;
+            case 1:
+                chatActivityEnterView.q4 = null;
+                chatActivityEnterView.V0.setLayerType(0, null);
+                return;
+            case 2:
+                chatActivityEnterView.q4 = null;
+                chatActivityEnterView.V0.setLayerType(0, null);
+                chatActivityEnterView.z4.e();
+                return;
+            case 3:
+                chatActivityEnterView.c0.setVisibility(8);
+                return;
+            case 4:
+                yx1 yx1Var = chatActivityEnterView.f1;
+                if (yx1Var != null) {
+                    yx1Var.setVisibility(8);
+                }
+                chatActivityEnterView.z1();
+                az1 az1Var = chatActivityEnterView.F0;
+                if (az1Var != null) {
+                    az1Var.requestFocus();
+                }
+                chatActivityEnterView.X0();
+                return;
+            case 5:
+                if (animator.equals(chatActivityEnterView.h3)) {
+                    chatActivityEnterView.e2.setVisibility(8);
+                    chatActivityEnterView.h3 = null;
+                    return;
+                }
+                return;
+            case 6:
+                if (animator.equals(chatActivityEnterView.g3)) {
+                    chatActivityEnterView.getSendButtonInternal().setVisibility(8);
+                    chatActivityEnterView.Q0.setVisibility(8);
+                    chatActivityEnterView.a1.setVisibility(8);
+                    cy1 cy1Var = chatActivityEnterView.T0;
+                    if (cy1Var != null) {
+                        cy1Var.setVisibility(8);
+                    }
+                    chatActivityEnterView.g3 = null;
+                    chatActivityEnterView.k3 = (byte) 0;
+                    return;
+                }
+                return;
+            case 7:
+                if (animator.equals(chatActivityEnterView.h3)) {
+                    chatActivityEnterView.h3 = null;
+                    return;
+                }
+                return;
+            case 8:
+                if (animator.equals(chatActivityEnterView.g3)) {
+                    chatActivityEnterView.getSendButtonInternal().setVisibility(8);
+                    chatActivityEnterView.Q0.setVisibility(8);
+                    chatActivityEnterView.setSlowModeButtonVisible(false);
+                    chatActivityEnterView.a1.setVisibility(8);
+                    chatActivityEnterView.T0.setVisibility(0);
+                    chatActivityEnterView.g3 = null;
+                    chatActivityEnterView.k3 = (byte) 0;
+                    return;
+                }
+                return;
+            case 9:
+                if (animator.equals(chatActivityEnterView.h3)) {
+                    chatActivityEnterView.h3 = null;
+                    return;
+                }
+                return;
+            case 10:
+                if (animator.equals(chatActivityEnterView.g3)) {
+                    chatActivityEnterView.setSlowModeButtonVisible(false);
+                    chatActivityEnterView.g3 = null;
+                    chatActivityEnterView.k3 = (byte) 0;
+                    a aVar = chatActivityEnterView.a1;
+                    if (aVar != null) {
+                        aVar.setVisibility(0);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 11:
+                gy1 gy1Var = chatActivityEnterView.c1;
+                if (gy1Var != null) {
+                    gy1Var.setScaleX(1.0f);
+                    gy1Var.setScaleY(1.0f);
+                    return;
+                }
+                return;
+            default:
+                super.onAnimationEnd(animator);
+                gy1 gy1Var2 = chatActivityEnterView.c1;
+                if (gy1Var2 != null) {
+                    gy1Var2.setAlpha(1.0f);
+                }
+                a aVar2 = chatActivityEnterView.a1;
+                if (aVar2 != null) {
+                    aVar2.setAlpha(1.0f);
+                    return;
+                }
+                return;
         }
-        b63Var.a(chatActivityEnterView.V2, true);
-        imageView.setImageDrawable(chatActivityEnterView.f0);
-        SharedPreferences.Editor edit = kh7.s1(chatActivityEnterView.R).Z3.edit();
-        edit.putBoolean("silent_" + chatActivityEnterView.F3, chatActivityEnterView.V2).commit();
-        qv7.n(chatActivityEnterView.R).c0(chatActivityEnterView.F3, bw1Var.c(), true);
-        bw1Var.i6();
-        UndoView undoView = bw1Var.N3;
-        if (undoView != null) {
-            if (!chatActivityEnterView.V2) {
-                i2 = 54;
-            } else {
-                i2 = 55;
-            }
-            undoView.j(i2, 0L, null);
-        }
-        if (chatActivityEnterView.V2) {
-            str = "AccDescrChanSilentOn";
-            i = 2131754902;
-        } else {
-            str = "AccDescrChanSilentOff";
-            i = 2131754903;
-        }
-        imageView.setContentDescription(ag6.M0(i, str));
-        chatActivityEnterView.w2(true);
     }
 }

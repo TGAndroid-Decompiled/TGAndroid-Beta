@@ -1,150 +1,182 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
+import android.graphics.Canvas;
+import android.graphics.Point;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class m82 extends mo8 {
-    public final q30 G;
+public final class m82 extends View {
+    public final byte a;
 
-    public m82(q30 q30Var, Context context, int i, i82 i82Var, hvb hvbVar) {
-        super(context, i, i82Var, hvbVar);
-        this.G = q30Var;
-        ((o82) q30Var.e).L.getChildCount();
+    public m82(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
     @Override
-    public final boolean f() {
-        ue9 U;
-        o82 o82Var = (o82) this.G.e;
-        bwb bwbVar = o82Var.L;
-        View G = bwbVar.G(this);
-        if (G == null) {
-            U = null;
-        } else {
-            U = bwbVar.U(G);
-        }
-        if (U != null) {
-            int b = U.b();
-            int i = o82Var.b0;
-            if (i == o82Var.V && b == (o82Var.F0 + i) - 1) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean g(mo8 mo8Var) {
-        ue9 U;
-        int b;
-        o82 o82Var = (o82) this.G.e;
-        bwb bwbVar = o82Var.L;
-        View G = bwbVar.G(mo8Var);
-        if (G == null) {
-            U = null;
-        } else {
-            U = bwbVar.U(G);
-        }
-        if (U != null && (b = U.b()) != -1) {
-            return o82Var.a0[b - o82Var.F0];
-        }
-        return false;
-    }
-
-    @Override
-    public final void h(pz pzVar, ActionMode actionMode) {
-        o82 o82Var = (o82) this.G.e;
-        if (o82Var.J && pzVar.isFocused() && pzVar.hasSelection()) {
-            Menu menu = actionMode.getMenu();
-            if (menu.findItem(16908321) != null) {
-                bw1.E6(menu, ((bw1) o82Var.d.k1).h, false, true, true, true);
-            }
-        }
-    }
-
-    @Override
-    public final void i(mo8 mo8Var, boolean z) {
-        ue9 U;
-        int b;
-        o82 o82Var = (o82) this.G.e;
-        if (z && o82Var.o0 && !o82Var.n0) {
-            Arrays.fill(o82Var.a0, false);
-            for (int i = o82Var.F0; i < o82Var.F0 + o82Var.b0; i++) {
-                ue9 L = o82Var.L.L(i);
-                if (L != null) {
-                    View view = L.a;
-                    if (view instanceof mo8) {
-                        ((mo8) view).r.a(false, true);
-                    }
+    public final void onDraw(Canvas canvas) {
+        int i = 0;
+        float f = 0.0f;
+        switch (this.a) {
+            case 14:
+                if (!fg6.a0) {
+                    f = ul.M(20.0f);
                 }
-            }
-        }
-        super.i(mo8Var, z);
-        bwb bwbVar = o82Var.L;
-        View G = bwbVar.G(mo8Var);
-        if (G == null) {
-            U = null;
-        } else {
-            U = bwbVar.U(G);
-        }
-        if (U != null && (b = U.b()) != -1) {
-            o82Var.a0[b - o82Var.F0] = z;
-        }
-        o82Var.h0();
-    }
-
-    @Override
-    public final void j(boolean z) {
-        j63 j63Var = o82.E1;
-        ((o82) this.G.e).p0(this, z);
-    }
-
-    @Override
-    public final void k(mo8 mo8Var) {
-        j63 j63Var = o82.E1;
-        ((o82) this.G.e).q0(mo8Var);
-    }
-
-    @Override
-    public final void l(pz pzVar) {
-        ((o82) this.G.e).d.A0(pzVar, true);
-    }
-
-    @Override
-    public final boolean m(ArrayList arrayList) {
-        o82 o82Var = (o82) this.G.e;
-        if (!arrayList.isEmpty()) {
-            o82Var.L.getClass();
-            int S = RecyclerView.S(this) - o82Var.F0;
-            if (S >= 0) {
-                pz pzVar = this.d;
-                pzVar.getText().replace(pzVar.getSelectionStart(), pzVar.getSelectionEnd(), (CharSequence) arrayList.remove(0));
-                int i = S + 1;
-                while (!arrayList.isEmpty() && i < o82Var.V) {
-                    for (int length = o82Var.W.length - 1; length > i; length--) {
-                        CharSequence[] charSequenceArr = o82Var.W;
-                        charSequenceArr[length] = charSequenceArr[length - 1];
-                    }
-                    o82Var.W[i] = (CharSequence) arrayList.remove(0);
-                    o82Var.b0++;
-                    i++;
+                float f2 = f;
+                float measuredHeight = getMeasuredHeight() - 1;
+                int measuredWidth = getMeasuredWidth();
+                if (fg6.a0) {
+                    i = ul.M(20.0f);
                 }
-                o82Var.B0();
-                o82Var.w0 = (o82Var.F0 + i) - 1;
-                o82Var.L.setItemAnimator(o82Var.M);
-                o82Var.K.f();
-                return true;
-            }
+                canvas.drawLine(f2, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, svb.j0);
+                return;
+            case 15:
+                if (!fg6.a0) {
+                    f = ul.M(20.0f);
+                }
+                float f3 = f;
+                float measuredHeight2 = getMeasuredHeight() - 1;
+                int measuredWidth2 = getMeasuredWidth();
+                if (fg6.a0) {
+                    i = ul.M(20.0f);
+                }
+                canvas.drawLine(f3, measuredHeight2, measuredWidth2 - i, getMeasuredHeight() - 1, svb.j0);
+                return;
+            case 16:
+                if (!fg6.a0) {
+                    f = ul.M(20.0f);
+                }
+                float f4 = f;
+                float measuredHeight3 = getMeasuredHeight() - 1;
+                int measuredWidth3 = getMeasuredWidth();
+                if (fg6.a0) {
+                    i = ul.M(20.0f);
+                }
+                canvas.drawLine(f4, measuredHeight3, measuredWidth3 - i, getMeasuredHeight() - 1, svb.j0);
+                return;
+            case 17:
+                if (!fg6.a0) {
+                    f = ul.M(20.0f);
+                }
+                float f5 = f;
+                float measuredHeight4 = getMeasuredHeight() - 1;
+                int measuredWidth4 = getMeasuredWidth();
+                if (fg6.a0) {
+                    i = ul.M(20.0f);
+                }
+                canvas.drawLine(f5, measuredHeight4, measuredWidth4 - i, getMeasuredHeight() - 1, svb.j0);
+                return;
+            case 27:
+                super.onDraw(canvas);
+                canvas.drawLine(0.0f, ul.M(14.0f), 2.0f, getMeasuredHeight() - ul.M(14.0f), svb.j0);
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
         }
-        return false;
     }
 
     @Override
-    public final boolean p() {
-        return ((o82) this.G.e).o0;
+    public final void onMeasure(int i, int i2) {
+        boolean z;
+        float f;
+        float f2 = 8.0f;
+        switch (this.a) {
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(6.0f), 1073741824));
+                return;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (ul.q.y * 0.4f), 1073741824));
+                return;
+            case 3:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(300.0f), 1073741824));
+                return;
+            case 4:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(60.0f), 1073741824));
+                return;
+            case 5:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(52.0f), 1073741824));
+                return;
+            case 6:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(4.0f), 1073741824));
+                return;
+            case 7:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(81.0f), 1073741824));
+                return;
+            case 8:
+                Point point = ul.q;
+                int i3 = point.x;
+                int i4 = point.y;
+                if (i3 < i4) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                float f3 = i4;
+                if (z) {
+                    f = 0.56f;
+                } else {
+                    f = 0.3f;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (f3 * f), 1073741824));
+                return;
+            case 9:
+                if (td5.q5) {
+                    f2 = 0.0f;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(f2), 1073741824));
+                return;
+            case 10:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(5.0f), 1073741824));
+                return;
+            case 11:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(16.0f), 1073741824));
+                return;
+            case 12:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(52.0f), 1073741824));
+                return;
+            case 13:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(8.0f), 1073741824));
+                return;
+            case 14:
+            case 15:
+            case 16:
+            case 17:
+            case 27:
+            default:
+                super.onMeasure(i, i2);
+                return;
+            case 18:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(12.0f), 1073741824));
+                return;
+            case 19:
+                setMeasuredDimension(View.MeasureSpec.getSize(i), ul.M(36.0f));
+                return;
+            case 20:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(68.0f), 1073741824));
+                return;
+            case 21:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(7.33f), 1073741824));
+                return;
+            case 22:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(16.0f), 1073741824));
+                return;
+            case 23:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(52.0f), 1073741824));
+                return;
+            case 24:
+                super.onMeasure(i, i2);
+                setPivotX(getMeasuredWidth() / 2);
+                setPivotY(getMeasuredHeight());
+                return;
+            case 25:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(52.0f), 1073741824));
+                return;
+            case 26:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(32.0f), 1073741824));
+                return;
+            case 28:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(4.0f), 1073741824));
+                return;
+        }
     }
 }

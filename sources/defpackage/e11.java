@@ -1,4 +1,10 @@
 package defpackage;
-public interface e11 {
-    void onRejoinRequested();
+public final class e11 {
+    public final byte[] a;
+    public final int b;
+
+    public e11(int i, byte[] bArr) {
+        this.a = bArr;
+        this.b = i;
+    }
 }

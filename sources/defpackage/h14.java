@@ -1,51 +1,55 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class h14 implements kp5 {
-    public kvb a;
-    public TLRPC.TL_theme b;
-    public TLRPC.TL_chatThemeUniqueGift c;
-    public int d;
-    public int e = -1;
-    public SparseIntArray f;
-    public String g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
+import android.text.InputFilter;
+import android.widget.TextView;
+public final class h14 extends rse {
+    public final g14 a;
 
-    public final long a() {
-        TLRPC.TL_theme tL_theme = this.b;
-        if (tL_theme != null) {
-            return tL_theme.id;
-        }
-        TLRPC.TL_chatThemeUniqueGift tL_chatThemeUniqueGift = this.c;
-        if (tL_chatThemeUniqueGift != null) {
-            return tL_chatThemeUniqueGift.gift.gift_id;
-        }
-        return 0L;
+    public h14(TextView textView) {
+        this.a = new g14(textView);
     }
 
-    public final TLRPC.ThemeSettings b(int i) {
-        ArrayList<TLRPC.ThemeSettings> arrayList;
-        TLRPC.TL_theme tL_theme = this.b;
-        if (tL_theme != null) {
-            arrayList = tL_theme.settings;
+    @Override
+    public final InputFilter[] a(InputFilter[] inputFilterArr) {
+        boolean z;
+        if (pz3.j != null) {
+            z = true;
         } else {
-            TLRPC.TL_chatThemeUniqueGift tL_chatThemeUniqueGift = this.c;
-            if (tL_chatThemeUniqueGift != null) {
-                arrayList = tL_chatThemeUniqueGift.theme_settings;
-            }
-            return null;
+            z = false;
         }
-        if (arrayList != null && i >= 0 && arrayList.size() > i) {
-            return arrayList.get(i);
+        if (!z) {
+            return inputFilterArr;
         }
-        return null;
+        return this.a.a(inputFilterArr);
+    }
+
+    @Override
+    public final void b(boolean z) {
+        boolean z2;
+        if (pz3.j != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (!z2) {
+            return;
+        }
+        this.a.b(z);
+    }
+
+    @Override
+    public final void c(boolean z) {
+        boolean z2;
+        if (pz3.j != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        g14 g14Var = this.a;
+        if (!z2) {
+            g14Var.c = z;
+        } else {
+            g14Var.c(z);
+        }
     }
 }

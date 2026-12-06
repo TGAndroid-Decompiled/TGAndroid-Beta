@@ -1,7 +1,6 @@
 package defpackage;
-public abstract class cl1 extends gl1 {
-    @Override
-    public gl1 c() {
-        return new bl1(this);
-    }
+public final class cl1 {
+    public static final cl1 c = new cl1();
+    public final ct a = new ct();
+    public int b;
 }

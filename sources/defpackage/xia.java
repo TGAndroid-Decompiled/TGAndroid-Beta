@@ -1,80 +1,49 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.text.style.ImageSpan;
-public final class xia extends ImageSpan {
-    public static fac b;
-    public final byte a = 1;
+import android.content.Context;
+import android.widget.LinearLayout;
+import java.util.HashSet;
+public final class xia extends LinearLayout implements kvb {
+    public final nvb a;
+    public final db6 b;
+    public final db6 c;
+    public final g61 d;
+    public final g61 e;
 
-    public xia() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xia.<init>():void");
+    public xia(Context context, nvb nvbVar) {
+        super(context);
+        this.a = nvbVar;
+        setOrientation(1);
+        int i = svb.G6;
+        db6 a = s8f.a(context, 15.0f, i, true, nvbVar);
+        this.b = a;
+        a.setGravity(17);
+        addView(a, n0f.t(-1, -2, 55, 32, 20, 32, 0));
+        db6 a2 = s8f.a(context, 13.0f, i, false, nvbVar);
+        this.c = a2;
+        a2.setGravity(17);
+        addView(a2, n0f.s(-1, -2, 55, 32.0f, 9.33f, 32.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        g61 i2 = pvb.i(24, nvbVar, context, true);
+        this.d = i2;
+        g61 i3 = pvb.i(24, nvbVar, context, true);
+        this.e = i3;
+        linearLayout.addView(i2, n0f.q(0, 42, 1.0f, 112, 0, 0, 12, 0));
+        linearLayout.addView(i3, n0f.q(0, 42, 1.0f, 112, 0, 0, 0, 0));
+        addView(linearLayout, n0f.t(-1, -2, 55, 24, 18, 24, 16));
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        switch (this.a) {
-            case 0:
-                Drawable drawable = getDrawable();
-                canvas.save();
-                Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
-                int i6 = fontMetricsInt.descent;
-                canvas.translate(f, ((i4 + i6) - ((i6 - fontMetricsInt.ascent) / 2)) - ((drawable.getBounds().bottom - drawable.getBounds().top) / 2));
-                if (ag6.a0) {
-                    canvas.scale(-1.0f, 1.0f, drawable.getIntrinsicWidth() / 2, drawable.getIntrinsicHeight() / 2);
-                }
-                drawable.draw(canvas);
-                canvas.restore();
-                return;
-            default:
-                super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-                return;
-        }
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(svb.G6));
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                Rect bounds = getDrawable().getBounds();
-                if (fontMetricsInt != null) {
-                    Paint.FontMetricsInt fontMetricsInt2 = paint.getFontMetricsInt();
-                    int i3 = fontMetricsInt2.descent;
-                    int i4 = fontMetricsInt2.ascent;
-                    int i5 = ((i3 - i4) / 2) + i4;
-                    int i6 = (bounds.bottom - bounds.top) / 2;
-                    int i7 = i5 - i6;
-                    fontMetricsInt.ascent = i7;
-                    fontMetricsInt.top = i7;
-                    int i8 = i5 + i6;
-                    fontMetricsInt.bottom = i8;
-                    fontMetricsInt.descent = i8;
-                }
-                return bounds.right;
-            default:
-                return getDrawable().getBounds().width();
-        }
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 1:
-                float textSize = textPaint.getTextSize() * 0.89f;
-                int i = (int) (0.02f * textSize);
-                getDrawable().setBounds(0, i, (int) textSize, ((int) (textSize * 1.25f)) + i);
-                super.updateDrawState(textPaint);
-                return;
-            default:
-                super.updateDrawState(textPaint);
-                return;
-        }
-    }
-
-    public xia(Drawable drawable) {
-        super(drawable);
+    public final void updateColors() {
+        int i = svb.G6;
+        nvb nvbVar = this.a;
+        this.b.setTextColor(svb.w0(i, nvbVar));
+        this.c.setTextColor(svb.w0(i, nvbVar));
     }
 }

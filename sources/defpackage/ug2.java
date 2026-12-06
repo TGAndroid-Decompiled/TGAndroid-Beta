@@ -1,58 +1,62 @@
 package defpackage;
 
-import android.view.View;
-public final class ug2 implements uj7, nd, id9, jd9 {
-    public final byte a;
-    public final rh2 b;
+import android.os.SystemClock;
+public final class ug2 implements yq6 {
+    public long a;
+    public long b;
+    public boolean c;
+    public Object d;
+    public Object e;
 
-    public ug2(rh2 rh2Var, byte b) {
-        this.a = b;
-        this.b = rh2Var;
+    public final void a(long j) {
+        this.a = j;
+        if (this.c) {
+            ((mob) this.d).getClass();
+            this.b = SystemClock.elapsedRealtime();
+        }
+    }
+
+    public final void b() {
+        if (!this.c) {
+            ((mob) this.d).getClass();
+            this.b = SystemClock.elapsedRealtime();
+            this.c = true;
+        }
     }
 
     @Override
-    public final boolean c(int i, View view) {
-        rh2 rh2Var = this.b;
-        if (rh2Var.getParentActivity() != null) {
-            yd9 adapter = rh2Var.c.getAdapter();
-            nh2 nh2Var = rh2Var.a;
-            if (adapter == nh2Var) {
-                return rh2Var.i0(nh2Var.E(i), false, view);
+    public final void c(im8 im8Var) {
+        if (this.c) {
+            a(k());
+        }
+        this.e = im8Var;
+    }
+
+    @Override
+    public final im8 j() {
+        return (im8) this.e;
+    }
+
+    @Override
+    public final long k() {
+        long j;
+        long j2 = this.a;
+        if (this.c) {
+            ((mob) this.d).getClass();
+            long elapsedRealtime = SystemClock.elapsedRealtime() - this.b;
+            im8 im8Var = (im8) this.e;
+            if (im8Var.a == 1.0f) {
+                j = dkc.T(elapsedRealtime);
+            } else {
+                j = elapsedRealtime * im8Var.c;
             }
+            return j + j2;
         }
+        return j2;
+    }
+
+    @Override
+    public final boolean l() {
         return false;
-    }
-
-    @Override
-    public final boolean e0(View view) {
-        return false;
-    }
-
-    @Override
-    public final void f(float f, float f2, int i, View view) {
-        this.b.s0(i, view);
-    }
-
-    @Override
-    public final void n(qd qdVar, int i) {
-        byte b = this.a;
-        rh2 rh2Var = this.b;
-        switch (b) {
-            case 1:
-                rh2Var.y0();
-                return;
-            default:
-                rh2Var.finishFragment();
-                return;
-        }
-    }
-
-    @Override
-    public final void run(long j) {
-        this.b.t0(j);
-    }
-
-    @Override
-    public final void H(View view, float f, float f2) {
     }
 }

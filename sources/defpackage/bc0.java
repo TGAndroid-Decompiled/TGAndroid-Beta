@@ -1,32 +1,37 @@
 package defpackage;
-public final class bc0 extends d6 {
-    public final byte a;
-    public final mc0 b;
 
-    public bc0(mc0 mc0Var, byte b) {
+import org.telegram.ui.PremiumPreviewFragment;
+public final class bc0 implements Runnable {
+    public final byte a;
+    public final rc0 b;
+
+    public bc0(rc0 rc0Var, byte b) {
         this.a = b;
-        this.b = mc0Var;
+        this.b = rc0Var;
     }
 
     @Override
-    public final void b(int i) {
+    public final void run() {
         byte b = this.a;
-        mc0 mc0Var = this.b;
+        rc0 rc0Var = this.b;
         switch (b) {
             case 0:
-                if (i == -1) {
-                    mc0Var.i0();
+                if (!rc0Var.V) {
+                    if (rc0Var.O > 0.0f) {
+                        if (rc0Var.N != null) {
+                            rc0Var.F = 1.0f;
+                            rc0Var.G = true;
+                        }
+                        ul.v1(rc0Var.fragmentView);
+                        return;
+                    }
+                    rc0Var.l0(!rc0Var.a.w, true, false);
                     return;
                 }
                 return;
             default:
-                if (i == -1) {
-                    mc0Var.i0();
-                }
-                if (i == 1) {
-                    mc0Var.k0();
-                    return;
-                }
+                rc0Var.getClass();
+                rc0Var.presentFragment(new PremiumPreviewFragment(0, "avatar"));
                 return;
         }
     }

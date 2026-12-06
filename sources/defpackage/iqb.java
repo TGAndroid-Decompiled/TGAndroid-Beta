@@ -1,15 +1,36 @@
 package defpackage;
+public class iqb {
+    public int a;
+    public int b;
+    public int c;
 
-import android.graphics.Paint;
-import org.telegram.tgnet.tl.TL_iv;
-public interface iqb {
-    bqb c(TL_iv.pageTableCell pagetablecell, int i);
+    public iqb() {
+        c();
+    }
 
-    Paint getHeaderPaint();
+    public int a(rqb rqbVar, kqb kqbVar, dqb dqbVar, int i, boolean z) {
+        return this.a - dqbVar.a(kqbVar, i);
+    }
 
-    Paint getLinePaint();
+    public void b(int i, int i2) {
+        this.a = Math.max(this.a, i);
+        this.b = Math.max(this.b, i2);
+    }
 
-    Paint getStripPaint();
+    public void c() {
+        this.a = Integer.MIN_VALUE;
+        this.b = Integer.MIN_VALUE;
+        this.c = 2;
+    }
 
-    void j(bqb bqbVar, int i);
+    public int d(boolean z) {
+        if (!z) {
+            int i = this.c;
+            dqb dqbVar = rqb.U;
+            if ((i & 2) != 0) {
+                return 100000;
+            }
+        }
+        return this.a + this.b;
+    }
 }

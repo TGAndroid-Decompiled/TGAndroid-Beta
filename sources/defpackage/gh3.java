@@ -1,34 +1,53 @@
 package defpackage;
 
-import android.view.animation.Interpolator;
-public final class gh3 implements Interpolator {
-    public final byte a;
+import android.content.Context;
+import android.graphics.RectF;
+import android.os.Bundle;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ProfileActivity;
+public final class gh3 extends ucb {
+    public final e27 J;
 
-    public gh3(byte b) {
-        this.a = b;
+    public gh3(Context context, long j, e27 e27Var) {
+        super(context);
+        this.J = e27Var;
+        this.a = new RectF();
+        this.f = 0.0f;
+        zn znVar = new zn(false, true, true);
+        this.r = znVar;
+        zn znVar2 = new zn(false, true, false);
+        this.s = znVar2;
+        znVar.setCallback(this);
+        znVar2.setCallback(this);
+        this.n = Long.valueOf(j);
+        uc0 uc0Var = new uc0((nvb) null);
+        uc0Var.p = 1.5f;
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.h = imageReceiver;
+        imageReceiver.p0(this);
+        if (j == Long.MAX_VALUE) {
+            this.w = fg6.M0(2131752621, null);
+            uc0Var.f(14);
+            imageReceiver.U(null, uc0Var, null);
+            return;
+        }
+        String G = ai3.G(imageReceiver, uc0Var, qh7.s1(uic.t0).b2(j));
+        this.w = G;
+        this.w = yx3.m(G, null, false, null, 0);
     }
 
     @Override
-    public final float getInterpolation(float f) {
-        switch (this.a) {
-            case 0:
-                if (f < 0.33f) {
-                    return (f / 0.33f) * 0.1f;
-                }
-                float f2 = f - 0.33f;
-                if (f2 < 0.33f) {
-                    return io9.x(f2, 0.34f, 0.15f, 0.1f);
-                }
-                return (((f2 - 0.34f) / 0.33f) * 0.05f) - 0.05f;
-            case 1:
-                return f * f * f * f * f;
-            case 2:
-            case 3:
-            default:
-                float f3 = f - 1.0f;
-                return (f3 * f3 * f3 * f3 * f3) + 1.0f;
-            case 4:
-                return (float) Math.pow(f, 2.0d);
+    public final void b() {
+        e27 e27Var = this.J;
+        d81 d81Var = (d81) e27Var.c;
+        d81Var.a0.dismiss();
+        Bundle bundle = new Bundle();
+        long j = ((x71) e27Var.b).a;
+        if (j > 0) {
+            bundle.putLong("user_id", j);
+        } else {
+            bundle.putLong("chat_id", -j);
         }
+        d81Var.presentFragment(new ProfileActivity(bundle, null));
     }
 }

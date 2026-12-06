@@ -1,94 +1,77 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import org.telegram.tgnet.TLRPC;
-public final class m8d implements d9d {
-    public final sy2 a;
-    public final String b;
-    public final z8d c;
-    public final hvb d;
-    public final Paint e = new Paint(1);
-    private final Path f = new Path();
-    public e9d h;
-    public int n;
-    public boolean r;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+public final class m8d {
+    public final ByteBuffer a;
+    public final int b;
+    public final boolean c;
+    public final int d;
+    public final int[] e;
+    public final int[] f;
+    public final String[] g;
 
-    public m8d(sy2 sy2Var, int i, TLRPC.BotInlineResult botInlineResult, hvb hvbVar) {
-        this.a = sy2Var;
-        this.d = hvbVar;
-        String w = t8d.w(i, botInlineResult);
-        this.b = w;
-        this.c = t8d.h(w);
+    public m8d(ByteBuffer byteBuffer, int i, boolean z, int i2, int[] iArr, int[] iArr2) {
+        this.a = byteBuffer;
+        this.b = i;
+        this.c = z;
+        this.d = i2;
+        this.e = iArr;
+        this.f = iArr2;
+        this.g = new String[iArr.length];
     }
 
-    public final void a(Canvas canvas, float f, float f2) {
-        int i;
-        z8d z8dVar = this.c;
-        if (z8dVar != null && (i = this.n) > 0) {
-            int min = Math.min(t8d.c(this.b, z8dVar, i), pl.M(320.0f));
-            float M = pl.M(tla.T0);
-            canvas.save();
-            canvas.translate(f, f2);
-            this.f.rewind();
-            RectF rectF = pl.P;
-            rectF.set(0.0f, 0.0f, this.n, min);
-            this.f.addRoundRect(rectF, M, M, Path.Direction.CW);
-            canvas.clipPath(this.f);
-            Paint paint = this.e;
-            paint.setColor(lvb.v0(lvb.rb, this.d) | (-16777216));
-            canvas.drawRect(rectF, paint);
-            e9d e9dVar = this.h;
-            if (e9dVar != null && e9dVar.c(canvas, this.n)) {
-                this.a.postInvalidateOnAnimation();
-            }
-            canvas.restore();
-        }
+    public static IllegalArgumentException a() {
+        return new IllegalArgumentException("Display list");
     }
 
-    public final void c(int i) {
-        z8d z8dVar = this.c;
-        if (z8dVar != null && i > 0) {
-            this.n = i;
-            z8dVar.m(i);
-            if (!this.r) {
-                this.r = true;
-                z8dVar.k(k9d.a(this.d, true));
-                e9d e9dVar = this.h;
-                if (e9dVar == null) {
-                    e9dVar = new e9d(this, pl.p);
-                    this.h = e9dVar;
+    public static m8d b(byte[] bArr) {
+        boolean z;
+        if (bArr.length >= 24 && (bArr.length & 3) == 0) {
+            ByteBuffer order = ByteBuffer.wrap(bArr).order(ByteOrder.LITTLE_ENDIAN);
+            if (order.getInt(0) == 1279547220 && order.getInt(4) == 1) {
+                int i = order.getInt(8);
+                int i2 = order.getInt(12);
+                long j = order.getInt(16) << 2;
+                if (i >= 0 && i <= 200000 && j >= 20 && 4 + j <= bArr.length) {
+                    int i3 = (int) j;
+                    int i4 = order.getInt(i3);
+                    int i5 = i3 + 4;
+                    if (i4 >= 0 && i4 <= i && i4 <= (bArr.length - i5) / 4) {
+                        int[] iArr = new int[i4];
+                        int i6 = i5;
+                        int[] iArr2 = new int[i4];
+                        for (int i7 = 0; i7 < i4; i7++) {
+                            int i8 = i6 + 4;
+                            if (i8 <= bArr.length) {
+                                int i9 = order.getInt(i6);
+                                if (i9 >= 0 && i9 <= (bArr.length - i6) - 4) {
+                                    iArr[i7] = i8;
+                                    iArr2[i7] = i9;
+                                    i6 += ((i9 + 3) & (-4)) + 4;
+                                } else {
+                                    throw a();
+                                }
+                            } else {
+                                throw a();
+                            }
+                        }
+                        if (i6 <= bArr.length) {
+                            if ((i2 & 1) != 0) {
+                                z = true;
+                            } else {
+                                z = false;
+                            }
+                            return new m8d(order, i, z, i3, iArr, iArr2);
+                        }
+                        throw a();
+                    }
+                    throw a();
                 }
-                e9dVar.b(z8dVar);
-                this.h.q(true);
-                t8d.u(z8dVar);
+                throw a();
             }
+            throw a();
         }
-    }
-
-    @Override
-    public final void h() {
-        this.a.invalidate();
-    }
-
-    @Override
-    public final void k() {
-        sy2 sy2Var = this.a;
-        sy2Var.requestLayout();
-        sy2Var.invalidate();
-    }
-
-    @Override
-    public final void b(boolean z) {
-    }
-
-    @Override
-    public final void d() {
-    }
-
-    @Override
-    public final void setCursor(String str) {
+        throw a();
     }
 }

@@ -1,30 +1,47 @@
 package defpackage;
-
-import java.util.Arrays;
-public final class ngf {
-    public final kgf a;
-    public final Integer b;
-
-    public ngf(dkb dkbVar) {
-        this.a = (kgf) dkbVar.b;
-        this.b = (Integer) dkbVar.c;
+public abstract class ngf {
+    public static void a(int i, int i2) {
+        String a;
+        if (i >= 0 && i < i2) {
+            return;
+        }
+        if (i >= 0) {
+            if (i2 < 0) {
+                eg6.i(to9.k(i2, "negative size: "));
+                return;
+            }
+            a = wgf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+        } else {
+            a = wgf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+        }
+        throw new IndexOutOfBoundsException(a);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public static void b(int i, int i2, int i3) {
+        String c;
+        if (i >= 0 && i2 >= i && i2 <= i3) {
+            return;
         }
-        if (!(obj instanceof ngf)) {
-            return false;
+        if (i >= 0 && i <= i3) {
+            if (i2 >= 0 && i2 <= i3) {
+                c = wgf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+            } else {
+                c = c(i2, i3, "end index");
+            }
+        } else {
+            c = c(i, i3, "start index");
         }
-        ngf ngfVar = (ngf) obj;
-        if (k3f.a(this.a, ngfVar.a) && k3f.a(this.b, ngfVar.b) && k3f.a(null, null) && k3f.a(null, null)) {
-            return true;
-        }
-        return false;
+        throw new IndexOutOfBoundsException(c);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return wgf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return wgf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        eg6.i(to9.k(i2, "negative size: "));
+        return null;
     }
 }

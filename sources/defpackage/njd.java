@@ -1,9 +1,37 @@
 package defpackage;
-public final class njd extends Exception {
-    public final su2 a;
 
-    public njd(su2 su2Var) {
-        n4f.a("ResolvableConnectionException can only be created with a connection result containing a resolution.", su2Var.b());
-        this.a = su2Var;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class njd extends c45 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
+        if (queryLocalInterface instanceof mid) {
+            return (mid) queryLocalInterface;
+        }
+        return new mid(iBinder);
+    }
+
+    @Override
+    public final int i() {
+        return 12600000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

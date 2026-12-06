@@ -1,17 +1,12 @@
 package defpackage;
-public final class g4f implements gx7 {
-    public static final g4f a = new Object();
 
-    static {
-        wub.z(wub.q(fvd.class, new atd(1)));
-    }
+import java.util.List;
+public interface g4f extends List {
+    Object d(int i);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    void e(uve uveVar);
+
+    List zzd();
+
+    g4f zze();
 }

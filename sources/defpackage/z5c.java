@@ -1,33 +1,28 @@
 package defpackage;
+public final class z5c implements Runnable {
+    public final byte a;
+    public final l6c b;
+    public final long c;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class z5c implements RequestDelegate {
-    public final long a;
-    public final int b;
-    public final e6c c;
-
-    public z5c(e6c e6cVar, long j, int i) {
-        this.c = e6cVar;
-        this.a = j;
-        this.b = i;
+    public z5c(l6c l6cVar, long j, byte b) {
+        this.a = b;
+        this.b = l6cVar;
+        this.c = j;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        if (tL_error == null) {
-            TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
-            e6c e6cVar = this.c;
-            kh7 messagesController = e6cVar.getMessagesController();
-            int i = tL_messages_affectedHistory.pts;
-            int i2 = tL_messages_affectedHistory.pts_count;
-            long j = this.a;
-            messagesController.W3(i, i2, j);
-            int i3 = tL_messages_affectedHistory.offset;
-            if (i3 > 0) {
-                e6cVar.c(this.b, i3, j);
-            }
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        l6c l6cVar = this.b;
+        switch (b) {
+            case 0:
+                l6cVar.c.put(j, 0);
+                l6cVar.getNotificationCenter().k(325, Long.valueOf(j), Boolean.FALSE);
+                return;
+            default:
+                l6cVar.n(0, j, false);
+                return;
         }
     }
 }

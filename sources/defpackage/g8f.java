@@ -1,17 +1,17 @@
 package defpackage;
-public final class g8f implements gx7 {
-    public static final g8f a = new Object();
 
-    static {
-        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
+import java.io.Serializable;
+public abstract class g8f {
+    public static dnb a(dnb dnbVar) {
+        if (!(dnbVar instanceof fnb)) {
+            if (dnbVar instanceof enb) {
+                return dnbVar;
+            }
+            if (dnbVar instanceof Serializable) {
+                return new enb(dnbVar);
+            }
+            return new fnb(dnbVar);
         }
-        throw new ClassCastException();
+        return dnbVar;
     }
 }

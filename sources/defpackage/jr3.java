@@ -1,40 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-public final class jr3 extends View {
-    public boolean a;
-    public final Paint b;
-    public final hvb c;
+import android.view.DisplayCutout;
+public final class jr3 {
+    public final DisplayCutout a;
 
-    public jr3(Context context, hvb hvbVar) {
-        super(context);
-        this.b = new Paint();
-        this.c = hvbVar;
-        setPadding(0, pl.M(8.0f), 0, pl.M(8.0f));
+    public jr3(DisplayCutout displayCutout) {
+        this.a = displayCutout;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        boolean z = this.a;
-        hvb hvbVar = this.c;
-        Paint paint = this.b;
-        if (z) {
-            paint.setColor(mo2.f(0.2f, -16777216, lvb.v0(lvb.lh, hvbVar)));
-        } else {
-            paint.setColor(lvb.v0(lvb.d7, hvbVar));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        canvas.drawLine(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getPaddingTop(), paint);
+        if (obj != null && jr3.class == obj.getClass()) {
+            return this.a.equals(((jr3) obj).a);
+        }
+        return false;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), getPaddingBottom() + getPaddingTop() + 1);
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
-    public void setForceDarkTheme(boolean z) {
-        this.a = z;
+    public final String toString() {
+        return "DisplayCutoutCompat{" + this.a + "}";
     }
 }

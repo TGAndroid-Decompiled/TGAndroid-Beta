@@ -1,33 +1,25 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class tj4 extends AnimatorListenerAdapter {
-    public final byte a = 0;
-    public final z42 b;
+import android.content.Context;
+public final class tj4 extends wn4 {
+    public final byte V;
+    public final Object W;
 
-    public tj4(z42 z42Var) {
-        this.b = z42Var;
+    public tj4(byte b, Context context, Object obj) {
+        super(context, null);
+        this.V = b;
+        this.W = obj;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        z42 z42Var = this.b;
+    public final int getColumnsCount() {
+        byte b = this.V;
+        Object obj = this.W;
         switch (b) {
             case 0:
-                ((ek4) z42Var.d).m0.e();
-                return;
+                return ((gk4) obj).s;
             default:
-                vn4 vn4Var = z42Var.b;
-                vn4Var.setAlpha(1.0f);
-                fe9.w0(vn4Var);
-                ((ek4) z42Var.d).b.removeView(vn4Var);
-                return;
+                return ((ek4) obj).d.s;
         }
-    }
-
-    public tj4(z42 z42Var, fe9 fe9Var) {
-        this.b = z42Var;
     }
 }

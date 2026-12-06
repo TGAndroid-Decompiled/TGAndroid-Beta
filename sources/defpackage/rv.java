@@ -1,48 +1,103 @@
 package defpackage;
 
 import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.view.View;
-import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
+import android.widget.ImageView;
+import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_iv;
-public final class rv extends HorizontalScrollView {
-    public final an5 a;
-    public final tv b;
+import org.telegram.ui.o;
+public final class rv extends HorizontalScrollView implements kvb, vw {
+    public final gn5 a;
+    public final FrameLayout b;
+    public final ImageView c;
+    public int d;
 
-    public rv(tv tvVar, Activity activity, an5 an5Var) {
+    public rv(Activity activity, gn5 gn5Var) {
         super(activity);
-        this.b = tvVar;
-        this.a = an5Var;
+        this.a = gn5Var;
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.b = frameLayout;
+        addView(frameLayout, n0f.c(-2.0f, -2));
+        ImageView imageView = new ImageView(activity);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        frameLayout.addView(imageView, n0f.c(-2.0f, -2));
+        updateColors();
     }
 
     @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        tv tvVar;
-        TL_iv.pageBlockPreformatted pageblockpreformatted;
-        super.onScrollChanged(i, i2, i3, i4);
-        an5 an5Var = this.a;
-        if (an5Var.d != null) {
-            an5Var.d = null;
-            an5Var.f = null;
+    public int getBoundLeft() {
+        if (this.d > getMeasuredWidth()) {
+            return 0;
         }
-        tv tvVar2 = this.b;
-        TL_iv.pageBlockPreformatted pageblockpreformatted2 = tvVar2.f;
-        if (pageblockpreformatted2 != null && pageblockpreformatted2.diff && !tvVar2.n) {
-            qx qxVar = tvVar2.b;
-            if (qxVar != null) {
-                qxVar.I = i;
-            }
-            if (tvVar2.getParent() instanceof ViewGroup) {
-                ViewGroup viewGroup = (ViewGroup) tvVar2.getParent();
-                for (int i5 = 0; i5 < viewGroup.getChildCount(); i5++) {
-                    View childAt = viewGroup.getChildAt(i5);
-                    if (childAt != tvVar2 && (childAt instanceof tv) && (pageblockpreformatted = (tvVar = (tv) childAt).f) != null && pageblockpreformatted.diff) {
-                        tvVar.n = true;
-                        tvVar.d.scrollTo(i, 0);
-                        tvVar.n = false;
-                    }
-                }
-            }
+        return (getMeasuredWidth() - this.d) / 2;
+    }
+
+    @Override
+    public int getBoundRight() {
+        if (this.d > getMeasuredWidth()) {
+            return getMeasuredWidth();
         }
+        return (getMeasuredWidth() + this.d) / 2;
+    }
+
+    @Override
+    public int getLastLineBoundRight() {
+        return getBoundRight();
+    }
+
+    public int getMinWidth() {
+        return this.d;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5 = i3 - i;
+        int i6 = this.d;
+        if (i6 > i5) {
+            super.onLayout(z, i, i2, i3, i4);
+            return;
+        }
+        FrameLayout frameLayout = this.b;
+        frameLayout.layout((i5 - i6) / 2, 0, (i5 + i6) / 2, frameLayout.getMeasuredHeight());
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    }
+
+    public void setBlock(TL_iv.pageBlockMath pageblockmath) {
+        c46 a;
+        ImageView imageView = this.c;
+        imageView.setImageBitmap(null);
+        gn5 gn5Var = this.a;
+        gn5Var.getClass();
+        int M = ul.M(18.0f);
+        gn5Var.getClass();
+        imageView.setPadding(M, 0, ul.M(18.0f), 0);
+        imageView.setLayoutParams(new FrameLayout.LayoutParams(0, 0));
+        gn5Var.getClass();
+        this.d = ul.M(36.0f);
+        if (pageblockmath != null && (a = c46.a(pageblockmath.source, ul.M(20.0f), false)) != null) {
+            imageView.setImageBitmap(a.a);
+            int C = er8.C(gn5Var, 36.0f, a.b);
+            this.d = C;
+            imageView.setLayoutParams(new FrameLayout.LayoutParams(C, a.c));
+        }
+    }
+
+    @Override
+    public final void updateColors() {
+        ((o) this.a).getClass();
+        this.c.setColorFilter(new PorterDuffColorFilter(svb.v0(svb.G6), PorterDuff.Mode.SRC_IN));
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

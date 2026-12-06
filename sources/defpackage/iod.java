@@ -1,3 +1,3 @@
 package defpackage;
-public final class iod extends bcd {
+public final class iod extends hcd {
 }

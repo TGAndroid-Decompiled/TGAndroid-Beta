@@ -1,15 +1,20 @@
 package defpackage;
-public abstract class e99 {
-    public static final s3 a;
 
-    static {
-        wa4 wa4Var;
-        Integer num = az5.a;
-        if (num != null && num.intValue() < 34) {
-            wa4Var = new wa4();
-        } else {
-            wa4Var = new Object();
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class e99 extends ImageReceiver {
+    public final g99 K1;
+
+    public e99(g99 g99Var) {
+        super(null);
+        this.K1 = g99Var;
+    }
+
+    @Override
+    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
+        if (drawable != null) {
+            this.K1.c();
         }
-        a = wa4Var;
+        return super.h0(drawable, str, i, z, i2);
     }
 }

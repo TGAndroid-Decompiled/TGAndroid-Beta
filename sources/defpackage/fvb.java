@@ -1,24 +1,82 @@
 package defpackage;
-public enum fvb {
-    DEFAULT(lvb.rg, lvb.sg, lvb.tg, lvb.Gg, lvb.Hg, lvb.Ig),
-    PRIMARY(lvb.ug, lvb.vg, lvb.wg, lvb.Jg, lvb.Kg, lvb.Lg),
-    DANGER(lvb.xg, lvb.yg, lvb.zg, lvb.Mg, lvb.Ng, lvb.Og),
-    SUCCESS(lvb.Ag, lvb.Bg, lvb.Cg, lvb.Pg, lvb.Qg, lvb.Rg),
-    DEFAULT_IN_TEXT(lvb.Dg, lvb.Eg, lvb.Fg, lvb.Sg, lvb.Tg, lvb.Ug);
-    
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
 
-    fvb(int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
+import android.util.SparseIntArray;
+public final class fvb extends j87 {
+    public final byte U;
+    public final Object V;
+
+    public fvb(boolean z, SparseIntArray sparseIntArray, byte b) {
+        super(2, z, false, null);
+        this.U = b;
+        this.V = sparseIntArray;
+    }
+
+    @Override
+    public final int g(int i) {
+        byte b = this.U;
+        Object obj = this.V;
+        switch (b) {
+            case 0:
+                SparseIntArray sparseIntArray = (SparseIntArray) obj;
+                int indexOfKey = sparseIntArray.indexOfKey(i);
+                if (indexOfKey > 0) {
+                    return sparseIntArray.valueAt(indexOfKey);
+                }
+                return svb.fm[i];
+            case 1:
+                return ((SparseIntArray) obj).get(i);
+            default:
+                return super.g(i);
+        }
+    }
+
+    @Override
+    public final int i(int i) {
+        byte b = this.U;
+        Object obj = this.V;
+        switch (b) {
+            case 0:
+                return ((SparseIntArray) obj).get(i);
+            case 1:
+                return ((SparseIntArray) obj).get(i);
+            default:
+                return super.i(i);
+        }
+    }
+
+    @Override
+    public final void o(int i, int i2, int i3) {
+        switch (this.U) {
+            case 2:
+                if (!((jyb) this.V).f2) {
+                    super.o(i, i2, i3);
+                    return;
+                }
+                return;
+            default:
+                super.o(i, i2, i3);
+                return;
+        }
+    }
+
+    @Override
+    public final void p(int i, int i2, int i3, int i4, int i5, int i6, boolean z, boolean z2) {
+        switch (this.U) {
+            case 2:
+                if (!((jyb) this.V).f2) {
+                    super.p(i, i2, i3, i4, i5, i6, z, z2);
+                    return;
+                }
+                return;
+            default:
+                super.p(i, i2, i3, i4, i5, i6, z, z2);
+                return;
+        }
+    }
+
+    public fvb(jyb jybVar, int i, boolean z) {
+        super(i, true, z, null);
+        this.U = (byte) 2;
+        this.V = jybVar;
     }
 }

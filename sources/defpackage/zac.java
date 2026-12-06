@@ -1,10 +1,18 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class zac extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
+public final class zac extends jbc {
+    public final Runnable P1;
+
+    public zac(Activity activity, String str, String str2, CharSequence charSequence, TLRPC.InputPeer inputPeer, int i, boolean z, Runnable runnable) {
+        super(activity, str, str2, charSequence, inputPeer, i, z, null);
+        this.P1 = runnable;
+    }
+
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (pl.q.y * 0.33f), View.MeasureSpec.getSize(i2)), 1073741824));
+    public final void dismiss() {
+        super.dismiss();
+        this.P1.run();
     }
 }

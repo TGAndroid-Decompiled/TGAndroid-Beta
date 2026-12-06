@@ -1,6 +1,12 @@
 package defpackage;
-public interface ul1 {
-    void a(float f, float f2, boolean z);
-
-    void invalidate();
+public final class ul1 {
+    public long[] a;
+    public et4 b;
+    public String c;
+    public String d;
+    public int g;
+    public long e = 0;
+    public long f = Long.MAX_VALUE;
+    public int h = -16777216;
+    public int i = -1;
 }

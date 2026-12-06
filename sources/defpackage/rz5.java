@@ -1,27 +1,24 @@
 package defpackage;
-public final class rz5 extends wb1 {
-    public final a06 r;
 
-    public rz5(wy2 wy2Var, a06 a06Var) {
-        super(1, wy2Var);
-        this.r = a06Var;
-    }
+import java.util.concurrent.CancellationException;
+public interface rz5 extends mz2 {
+    ri2 attachChild(ui2 ui2Var);
 
-    @Override
-    public final Throwable p(a06 a06Var) {
-        Throwable c;
-        Object v = this.r.v();
-        if ((v instanceof tz5) && (c = ((tz5) v).c()) != null) {
-            return c;
-        }
-        if (v instanceof pr2) {
-            return ((pr2) v).a;
-        }
-        return a06Var.getCancellationException();
-    }
+    void cancel(CancellationException cancellationException);
 
-    @Override
-    public final String y() {
-        return "AwaitContinuation";
-    }
+    CancellationException getCancellationException();
+
+    kfa getChildren();
+
+    lr3 invokeOnCompletion(av4 av4Var);
+
+    lr3 invokeOnCompletion(boolean z, boolean z2, av4 av4Var);
+
+    boolean isActive();
+
+    boolean isCancelled();
+
+    Object join(bz2 bz2Var);
+
+    boolean start();
 }

@@ -1,10 +1,9 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.p;
-public final class g98 extends ClickableSpan {
+public final class g98 implements o98 {
     public final p a;
 
     public g98(p pVar) {
@@ -12,14 +11,32 @@ public final class g98 extends ClickableSpan {
     }
 
     @Override
-    public final void onClick(View view) {
-        p pVar = this.a;
-        pVar.presentFragment(new efc(6, pVar.b0));
+    public final void a(TL_account.Password password) {
+        this.a.b0 = password;
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        textPaint.setUnderlineText(false);
+    public final void b() {
+        this.a.g0 = null;
+    }
+
+    @Override
+    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
+        p pVar = this.a;
+        o98 o98Var = pVar.U;
+        if (o98Var != null) {
+            o98Var.c(str, str2, z, tL_inputPaymentCredentialsGooglePay, tL_paymentSavedCredentialsCard);
+        }
+        if (pVar.T0) {
+            pVar.removeSelfFromStack();
+        }
+        if (pVar.U != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
     }
 }

@@ -1,32 +1,33 @@
 package defpackage;
 
+import android.graphics.Canvas;
 import android.view.View;
-public final class yja implements uu3 {
-    public final byte a;
-    public final int[] b;
-    public final nt7 c;
-    public final View d;
+import org.telegram.messenger.Utilities;
+public final class yja {
+    public final gd a;
+    public final long b;
+    public final float c;
+    public final float d;
+    public final float e;
 
-    public yja(nt7 nt7Var, View view, int[] iArr, byte b) {
-        this.a = b;
-        this.c = nt7Var;
-        this.d = view;
-        this.b = iArr;
+    public yja(View view) {
+        gd gdVar = new gd(view, (byte) 6);
+        this.b = System.currentTimeMillis();
+        this.a = gdVar;
+        bcd bcdVar = Utilities.c;
+        this.c = ul.T1(5.0f, 9.0f, Utilities.l(bcdVar.nextFloat()));
+        this.d = ul.T1(2.5f, 5.0f, Utilities.l(bcdVar.nextFloat()));
+        this.e = ul.T1(2.5f, 5.2f, Utilities.l(bcdVar.nextFloat()));
     }
 
-    @Override
-    public final void a(axa axaVar, float f, float f2) {
-        byte b = this.a;
-        int[] iArr = this.b;
-        View view = this.d;
-        nt7 nt7Var = this.c;
-        switch (b) {
-            case 0:
-                ((fla) nt7Var).F0((ila) view, iArr, f / 1000.0f);
-                return;
-            default:
-                ((nka) nt7Var).d.F0(view, iArr, f / 1000.0f);
-                return;
+    public final void a(Canvas canvas, float f) {
+        float currentTimeMillis = ((float) (System.currentTimeMillis() - this.b)) / 1000.0f;
+        canvas.translate(0.0f, 0.0f);
+        canvas.rotate(((float) Math.sin(this.c * currentTimeMillis * 3.141592653589793d)) * 1.0f * f);
+        canvas.translate(((float) Math.cos(this.d * currentTimeMillis * 3.141592653589793d)) * ul.M(0.5f) * f, ((float) Math.sin(currentTimeMillis * this.e * 3.141592653589793d)) * ul.M(0.5f) * f);
+        canvas.translate(-0.0f, -0.0f);
+        if (f > 0.0f) {
+            this.a.run();
         }
     }
 }

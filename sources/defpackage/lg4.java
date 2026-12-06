@@ -1,61 +1,37 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.util.LinkedList;
-public final class lg4 extends z1 {
-    public static final qj4 d;
-    public static final qj4 e;
-    public String a;
-    public long b;
-    public LinkedList c;
+import java.io.File;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class lg4 implements nl2 {
+    public final File a;
+    public final xfa b;
+    public final wv5 c;
+    public final hg4 d;
+    public final AtomicBoolean e;
+    public final qo7 f;
 
-    static {
-        ua4 ua4Var = new ua4(lg4.class, "FileTypeBox.java");
-        d = ua4Var.e(ua4Var.d("getMajorBrand", "com.coremedia.iso.boxes.FileTypeBox", "", "", "java.lang.String"));
-        ua4Var.e(ua4Var.d("setMajorBrand", "com.coremedia.iso.boxes.FileTypeBox", "java.lang.String", "majorBrand", "void"));
-        ua4Var.e(ua4Var.d("setMinorVersion", "com.coremedia.iso.boxes.FileTypeBox", "long", "minorVersion", "void"));
-        e = ua4Var.e(ua4Var.d("getMinorVersion", "com.coremedia.iso.boxes.FileTypeBox", "", "", "long"));
-        ua4Var.e(ua4Var.d("getCompatibleBrands", "com.coremedia.iso.boxes.FileTypeBox", "", "", "java.util.List"));
-        ua4Var.e(ua4Var.d("setCompatibleBrands", "com.coremedia.iso.boxes.FileTypeBox", "java.util.List", "compatibleBrands", "void"));
+    public lg4(File file, xfa xfaVar, wv5 wv5Var, hg4 hg4Var) {
+        xfaVar.getClass();
+        wv5Var.getClass();
+        this.a = file;
+        this.b = xfaVar;
+        this.c = wv5Var;
+        this.d = hg4Var;
+        this.e = new AtomicBoolean(false);
+        this.f = new qo7();
+    }
+
+    public final java.lang.Object a(defpackage.ba3 r8, defpackage.cz2 r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lg4.a(ba3, cz2):java.lang.Object");
+    }
+
+    public final java.lang.Object b(defpackage.ra3 r10, defpackage.cz2 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lg4.b(ra3, cz2):java.lang.Object");
     }
 
     @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        this.a = lye.b(byteBuffer);
-        this.b = lye.g(byteBuffer);
-        int remaining = byteBuffer.remaining() / 4;
-        this.c = new LinkedList();
-        for (int i = 0; i < remaining; i++) {
-            this.c.add(lye.b(byteBuffer));
-        }
-    }
-
-    @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        byteBuffer.put(vx5.d(this.a));
-        byteBuffer.putInt((int) this.b);
-        for (String str : this.c) {
-            byteBuffer.put(vx5.d(str));
-        }
-    }
-
-    @Override
-    public final long getContentSize() {
-        return (this.c.size() << 2) + 8;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("FileTypeBox[majorBrand=");
-        cq1.s(ua4.b(d, this, this));
-        sb.append(this.a);
-        sb.append(";minorVersion=");
-        cq1.s(ua4.b(e, this, this));
-        sb.append(this.b);
-        for (String str : this.c) {
-            sb.append(";compatibleBrand=");
-            sb.append(str);
-        }
-        sb.append("]");
-        return sb.toString();
+    public final void close() {
+        this.e.set(true);
+        this.d.invoke();
     }
 }

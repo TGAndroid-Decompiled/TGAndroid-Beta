@@ -1,32 +1,33 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import android.view.View;
-public final class yq7 extends kj4 {
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        getParent().requestDisallowInterceptTouchEvent(true);
-        return super.onInterceptTouchEvent(motionEvent);
+import org.telegram.tgnet.tl.TL_feed;
+public final class yq7 implements Runnable {
+    public final byte a;
+    public final rr7 b;
+    public final nr7 c;
+
+    public yq7(rr7 rr7Var, nr7 nr7Var, byte b) {
+        this.a = b;
+        this.b = rr7Var;
+        this.c = nr7Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        gj4 gj4Var;
-        int paddingRight = getPaddingRight() + getPaddingLeft() + (pl.M(11.5f) << 1);
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < getTabsCount(); i5++) {
-            if (i5 >= 0 && i5 < getTabsCount()) {
-                gj4Var = (gj4) this.h.get(i5);
-            } else {
-                gj4Var = null;
-            }
-            i4 = io9.v(24.0f, gj4Var.a(false), i4);
+    public final void run() {
+        byte b = this.a;
+        nr7 nr7Var = this.c;
+        rr7 rr7Var = this.b;
+        switch (b) {
+            case 0:
+                rr7Var.r1(nr7Var);
+                return;
+            default:
+                rr7Var.getClass();
+                nr7Var.I = null;
+                TL_feed.TL_feed_readFeed tL_feed_readFeed = new TL_feed.TL_feed_readFeed();
+                tL_feed_readFeed.max_position = nr7Var.H;
+                rr7Var.getConnectionsManager().sendRequest(tL_feed_readFeed, new uq7(rr7Var, (byte) 1));
+                return;
         }
-        if (getTabsCount() > 0) {
-            i3 = Math.round((i4 * 0.25f) / getTabsCount());
-        }
-        setExtraTabWidth(i3);
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((getTabsCount() * i3) + i4 + paddingRight, 1073741824), i2);
     }
 }

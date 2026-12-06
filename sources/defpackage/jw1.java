@@ -1,69 +1,58 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.Bundle;
-import android.view.View;
-import android.view.ViewGroup;
 import android.widget.FrameLayout;
-public abstract class jw1 extends FrameLayout {
-    public final iw1 a;
-    public final zo5 b;
-    public View c;
-    public int d;
-    public boolean e;
+import android.widget.ImageView;
+public final class jw1 extends FrameLayout {
+    public final nvb a;
+    public iw1 b;
+    public g03 c;
+    public boolean d;
 
-    public jw1(Context context, zo5 zo5Var, Bundle bundle) {
+    public jw1(Context context, nvb nvbVar) {
         super(context);
-        this.e = true;
-        this.b = zo5Var;
-        iw1 iw1Var = new iw1(this, bundle);
-        this.a = iw1Var;
-        iw1Var.ob = true;
+        this.a = nvbVar;
     }
 
-    public void a() {
-        int i;
-        iw1 iw1Var = this.a;
-        if (iw1Var.onFragmentCreate()) {
-            this.c = iw1Var.fragmentView;
-            iw1Var.setParentLayout(this.b);
-            View view = this.c;
-            if (view == null) {
-                this.c = iw1Var.createView(getContext());
-            } else {
-                ViewGroup viewGroup = (ViewGroup) view.getParent();
-                if (viewGroup != null) {
-                    iw1Var.onRemoveFromParent();
-                    viewGroup.removeView(this.c);
-                }
-            }
-            wr1 wr1Var = iw1Var.A0;
-            if (wr1Var != null && (i = this.d) != 0) {
-                wr1Var.setPadding(0, i, 0, 0);
-            }
-            iw1Var.Ga();
-            addView(this.c, j0f.c(-1.0f, -1));
-            if (this.e) {
-                iw1Var.onResume();
-            }
+    public final void a(int i, boolean z) {
+        if (this.c == null) {
+            g03 g03Var = new g03(getContext(), this.a);
+            this.c = g03Var;
+            g03Var.setReverse(this.d);
+            addView(this.c, n0f.e(-1, 28, 48));
         }
+        this.c.a.c(i, z);
+    }
+
+    public final void b(boolean z, boolean z2) {
+        super.setEnabled(z);
+        this.b.e(z, z2);
+    }
+
+    public final void c(boolean z, boolean z2) {
+        iw1 iw1Var = this.b;
+        if (iw1Var.d == null) {
+            if (!z) {
+                return;
+            }
+            xj2 xj2Var = new xj2(ul.M(18.0f), ul.M(1.7f), -9079435);
+            iw1Var.e = xj2Var;
+            xj2Var.f = 90.0f;
+            ImageView imageView = new ImageView(iw1Var.getContext());
+            iw1Var.d = imageView;
+            imageView.setBackground(iw1Var.e);
+            iw1Var.d.setVisibility(8);
+            iw1Var.addView(iw1Var.d, n0f.e(46, 46, 17));
+        }
+        in0 in0Var = iw1Var.a;
+        if (!in0Var.f && in0Var.e == 0.0f) {
+            iw1Var.e.c = -1L;
+        }
+        in0Var.a(z, z2);
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-    }
-
-    public void setTopPadding(int i) {
-        this.d = i;
-    }
-
-    public void b(boolean z) {
+    public void setEnabled(boolean z) {
+        b(z, false);
     }
 }

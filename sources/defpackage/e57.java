@@ -1,27 +1,42 @@
 package defpackage;
-public final class e57 implements Runnable {
-    public final byte a;
-    public final n57 b;
 
-    public e57(n57 n57Var, byte b) {
-        this.a = b;
-        this.b = n57Var;
+import org.telegram.tgnet.TLRPC;
+public final class e57 {
+    public byte a = 0;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public String e;
+    public float f;
+    public TLRPC.Photo g;
+    public TLRPC.Document h;
+    public TLRPC.Document i;
+    public int j;
+    public int k;
+    public int l;
+    public int m;
+    public boolean n;
+
+    public final boolean a() {
+        if (this.a == 1) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        n57 n57Var = this.b;
-        switch (b) {
-            case 0:
-                n57Var.e();
-                return;
-            case 1:
-                n57.k(n57Var.q, true, true);
-                return;
-            default:
-                n57Var.e();
-                return;
+    public final boolean b() {
+        if (this.a == 2) {
+            if (!this.b && !this.c && !this.d) {
+                if (this.g != null) {
+                    return true;
+                }
+                return false;
+            } else if (this.h != null) {
+                return true;
+            } else {
+                return false;
+            }
         }
+        return false;
     }
 }

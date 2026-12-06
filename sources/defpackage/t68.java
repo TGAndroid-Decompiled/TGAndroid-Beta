@@ -1,71 +1,85 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-public final class t68 extends AnimatorListenerAdapter {
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class t68 implements TextWatcher {
     public final byte a;
-    public final boolean b;
-    public final k78 c;
+    public final EditTextBoldCursor b;
+    public final String c;
+    public final r78 d;
 
-    public t68(k78 k78Var, boolean z, byte b) {
+    public t68(r78 r78Var, EditTextBoldCursor editTextBoldCursor, String str, byte b) {
         this.a = b;
-        this.c = k78Var;
-        this.b = z;
+        this.d = r78Var;
+        this.b = editTextBoldCursor;
+        this.c = str;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
         byte b = this.a;
-        k78 k78Var = this.c;
+        String str = this.c;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        r78 r78Var = this.d;
         switch (b) {
             case 0:
-                AnimatorSet animatorSet = k78Var.N;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    k78Var.N = null;
+                r78Var.P0(editTextBoldCursor, str, editable, false);
+                return;
+            case 1:
+                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
+                int i = 0;
+                while (true) {
+                    if (i < editable.length()) {
+                        char charAt = editable.charAt(i);
+                        if ((charAt < '0' || charAt > '9') && ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && charAt != ' ' && charAt != '\'' && charAt != ',' && charAt != '.' && charAt != '&' && charAt != '-' && charAt != '/'))) {
+                            z = true;
+                        } else {
+                            i++;
+                        }
+                    } else {
+                        z = false;
+                    }
+                }
+                if (z && !r78Var.v0) {
+                    editTextBoldCursor.setErrorText(fg6.M0(2131747124, null));
                     return;
                 }
+                r78Var.u0[intValue] = z;
+                r78Var.P0(editTextBoldCursor, str, editable, false);
                 return;
             default:
-                AnimatorSet animatorSet2 = k78Var.N;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    k78Var.N = null;
-                    return;
-                }
+                r78Var.P0(editTextBoldCursor, str, editable, false);
                 return;
         }
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         byte b = this.a;
-        boolean z = this.b;
-        k78 k78Var = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = k78Var.N;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    if (!z) {
-                        k78Var.O.setVisibility(4);
-                        return;
-                    } else {
-                        k78Var.M.getContentView().setVisibility(4);
-                        return;
-                    }
-                }
-                return;
-            default:
-                AnimatorSet animatorSet2 = k78Var.N;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    if (!z) {
-                        k78Var.Q.setVisibility(4);
-                        return;
-                    } else {
-                        k78Var.P.setVisibility(4);
-                        return;
-                    }
-                }
-                return;
-        }
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

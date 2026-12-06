@@ -1,112 +1,63 @@
 package defpackage;
+public final class cl7 {
+    public final ml7 a;
+    public final int b;
+    public final int c;
+    public final byte d;
+    public final cl7 e;
+    public final int f;
 
-import java.util.Collection;
-import java.util.Deque;
-import java.util.List;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public final class cl7 implements ExecutorService, AutoCloseable {
-    public static final ThreadLocal b = new ThreadLocal();
-    public final ThreadPoolExecutor a;
-
-    public cl7() {
-        ThreadFactory defaultThreadFactory = Executors.defaultThreadFactory();
-        int availableProcessors = Runtime.getRuntime().availableProcessors();
-        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(availableProcessors, availableProcessors, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new ve3(defaultThreadFactory, (byte) 2));
-        this.a = threadPoolExecutor;
-        threadPoolExecutor.allowCoreThreadTimeOut(true);
-    }
-
-    @Override
-    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
-        return this.a.awaitTermination(j, timeUnit);
-    }
-
-    @Override
-    public final void close() {
-        a3.e(this);
-    }
-
-    @Override
-    public final void execute(Runnable runnable) {
-        Deque deque = (Deque) b.get();
-        if (deque != null && deque.size() <= 1) {
-            deque.add(runnable);
-            if (deque.size() <= 1) {
-                do {
-                    runnable.run();
-                    deque.removeFirst();
-                    runnable = (Runnable) deque.peekFirst();
-                } while (runnable != null);
-                return;
-            }
-            return;
+    public cl7(dl4 dl4Var, ml7 ml7Var, int i, int i2, int i3, cl7 cl7Var, ulc ulcVar) {
+        int i4;
+        int i5;
+        this.a = ml7Var;
+        this.b = i;
+        ml7 ml7Var2 = ml7.BYTE;
+        if (ml7Var != ml7Var2 && cl7Var != null) {
+            i4 = cl7Var.c;
+        } else {
+            i4 = i2;
         }
-        this.a.execute(new gz9(runnable, (byte) 3));
-    }
-
-    @Override
-    public final List invokeAll(Collection collection) {
-        return this.a.invokeAll(collection);
-    }
-
-    @Override
-    public final Object invokeAny(Collection collection) {
-        return this.a.invokeAny(collection);
-    }
-
-    @Override
-    public final boolean isShutdown() {
-        return this.a.isShutdown();
-    }
-
-    @Override
-    public final boolean isTerminated() {
-        return this.a.isTerminated();
-    }
-
-    @Override
-    public final void shutdown() {
-        this.a.shutdown();
-    }
-
-    @Override
-    public final List shutdownNow() {
-        return this.a.shutdownNow();
-    }
-
-    @Override
-    public final Future submit(Runnable runnable) {
-        return this.a.submit(runnable);
-    }
-
-    public final String toString() {
-        return this.a.toString();
-    }
-
-    @Override
-    public final List invokeAll(Collection collection, long j, TimeUnit timeUnit) {
-        return this.a.invokeAll(collection, j, timeUnit);
-    }
-
-    @Override
-    public final Object invokeAny(Collection collection, long j, TimeUnit timeUnit) {
-        return this.a.invokeAny(collection, j, timeUnit);
-    }
-
-    @Override
-    public final Future submit(Runnable runnable, Object obj) {
-        return this.a.submit(runnable, obj);
-    }
-
-    @Override
-    public final Future submit(Callable callable) {
-        return this.a.submit(callable);
+        this.c = i4;
+        this.d = i3;
+        this.e = cl7Var;
+        boolean z = false;
+        if (cl7Var != null) {
+            i5 = cl7Var.f;
+        } else {
+            i5 = 0;
+        }
+        if ((ml7Var == ml7Var2 && cl7Var == null && i4 != 0) || (cl7Var != null && i4 != cl7Var.c)) {
+            z = true;
+        }
+        int i6 = 4;
+        i5 = (cl7Var == null || ml7Var != cl7Var.a || z) ? i5 + ml7Var.a(ulcVar) + 4 : i5;
+        int ordinal = ml7Var.ordinal();
+        if (ordinal != 1) {
+            if (ordinal != 2) {
+                if (ordinal != 4) {
+                    if (ordinal == 6) {
+                        i5 += 13;
+                    }
+                } else {
+                    i5 += ((String) dl4Var.b).substring(i, i3 + i).getBytes(((fv3) dl4Var.c).a[i2].charset()).length << 3;
+                    if (z) {
+                        i5 += 12;
+                    }
+                }
+            } else {
+                i5 += i3 != 1 ? 11 : 6;
+            }
+        } else {
+            if (i3 != 1) {
+                if (i3 == 2) {
+                    i6 = 7;
+                } else {
+                    i6 = 10;
+                }
+            }
+            i5 += i6;
+        }
+        this.f = i5;
     }
 }

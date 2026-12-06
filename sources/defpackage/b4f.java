@@ -1,61 +1,31 @@
 package defpackage;
-public final class b4f extends afe {
-    private static final b4f zzb;
-    private int zzd;
-    private int zze;
-    private boolean zzf;
-    private long zzg;
-    private boolean zzh;
-    private int zzi;
 
-    static {
-        ?? afeVar = new afe();
-        zzb = afeVar;
-        afe.k(b4f.class, afeVar);
-    }
+import j$.util.DesugarCollections;
+import java.util.List;
+public abstract class b4f {
+    public static final l4f a = new Object();
+    public static final z4f b = new Object();
 
-    public static void n(b4f b4fVar, boolean z) {
-        b4fVar.zzd |= 8;
-        b4fVar.zzh = z;
-    }
+    public abstract void a(p0f p0fVar, p0f p0fVar2, long j);
 
-    public static void o(b4f b4fVar, int i) {
-        b4fVar.zzd |= 16;
-        b4fVar.zzi = i;
-    }
-
-    public static void p(b4f b4fVar, long j) {
-        b4fVar.zzd |= 4;
-        b4fVar.zzg = j;
-    }
-
-    public static void q(b4f b4fVar) {
-        b4fVar.zzd |= 2;
-        b4fVar.zzf = true;
-    }
-
-    public static t3f r() {
-        return (t3f) zzb.f();
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new cde(zzb);
+    public void b(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) mdf.l(obj, j);
+        if (list instanceof g4f) {
+            unmodifiableList = ((g4f) list).zze();
+        } else if (!l4f.c.isAssignableFrom(list.getClass())) {
+            if ((list instanceof a9f) && (list instanceof m2f)) {
+                m2f m2fVar = (m2f) list;
+                if (m2fVar.zza()) {
+                    m2fVar.zzb();
+                    return;
                 }
-                return new afe();
+                return;
             }
-            return new rne(zzb, "\u0004\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001င\u0000\u0002ဇ\u0001\u0003ဂ\u0002\u0004ဇ\u0003\u0005င\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
+        } else {
+            return;
         }
-        return (byte) 1;
+        mdf.d(j, obj, unmodifiableList);
     }
 }

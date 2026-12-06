@@ -1,31 +1,44 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.graphics.RectF;
+import java.util.List;
 import org.telegram.tgnet.TLRPC;
-public final class sw8 implements RequestDelegate {
-    public final byte a;
-    public final uw8 b;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class sw8 implements xj7, cw2 {
+    public final ProfileActivity a;
+    public final TLRPC.User b;
 
-    public sw8(uw8 uw8Var, byte b) {
-        this.a = b;
-        this.b = uw8Var;
+    public sw8(ProfileActivity profileActivity, TLRPC.User user) {
+        this.a = profileActivity;
+        this.b = user;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        uw8 uw8Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
-                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
-                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
-                uw8Var.c.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new sw8(uw8Var, (byte) 1));
-                return;
-            default:
-                uw8Var.c.getMessagesController().a3(true);
-                return;
+    public final void a() {
+        RectF rectF = ProfileActivity.s7;
+        this.a.R2(this.b);
+    }
+
+    @Override
+    public final void i(boolean z) {
+        e eVar;
+        RectF rectF = ProfileActivity.s7;
+        ProfileActivity profileActivity = this.a;
+        if (profileActivity.getParentLayout() != null) {
+            List fragmentStack = profileActivity.getParentLayout().getFragmentStack();
+            if (fragmentStack != null && fragmentStack.size() >= 2) {
+                eVar = (e) iq1.o(2, fragmentStack);
+            } else {
+                eVar = null;
+            }
+            if (eVar instanceof gw1) {
+                ((ActionBarLayout) profileActivity.getParentLayout()).a0(fragmentStack.size() - 2);
+            }
         }
+        profileActivity.N1 = true;
+        profileActivity.finishFragment();
+        profileActivity.getNotificationCenter().k(yt7.L2, Long.valueOf(profileActivity.i1), this.b, profileActivity.F2, Boolean.valueOf(z));
     }
 }

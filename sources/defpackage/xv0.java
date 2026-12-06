@@ -1,49 +1,28 @@
 package defpackage;
 
-import android.view.View;
-import android.webkit.WebView;
-public final class xv0 implements View.OnLongClickListener {
-    public final lw0 a;
+import org.telegram.tgnet.TLRPC;
+public final class xv0 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public xv0(lw0 lw0Var) {
-        this.a = lw0Var;
+    public xv0(km1 km1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+        this.a = (byte) 24;
+        this.d = km1Var;
+        this.c = tL_premiumGiftOption;
+        this.b = str;
     }
 
     @Override
-    public final boolean onLongClick(View view) {
-        WebView.HitTestResult hitTestResult = this.a.getHitTestResult();
-        if (hitTestResult.getType() == 7) {
-            final String extra = hitTestResult.getExtra();
-            pl.e3(new Runnable(this) {
-                public final xv0 b;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xv0.run():void");
+    }
 
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void run() {
-                    throw new UnsupportedOperationException("Method not decompiled: defpackage.vv0.run():void");
-                }
-            });
-            return true;
-        } else if (hitTestResult.getType() != 5) {
-            return false;
-        } else {
-            final String extra2 = hitTestResult.getExtra();
-            pl.e3(new Runnable(this) {
-                public final xv0 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void run() {
-                    throw new UnsupportedOperationException("Method not decompiled: defpackage.vv0.run():void");
-                }
-            });
-            return true;
-        }
+    public xv0(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 }

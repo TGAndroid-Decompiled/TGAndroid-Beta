@@ -1,66 +1,73 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-public final class k14 implements Runnable {
+import android.os.SystemClock;
+import android.util.Pair;
+import org.telegram.tgnet.ResultCallback;
+import org.telegram.tgnet.TLRPC;
+public final class k14 implements mkc {
     public final byte a;
-    public final s44 b;
+    public final long b;
+    public final Object c;
 
-    public k14(s44 s44Var, byte b) {
+    public k14(Object obj, long j, byte b) {
         this.a = b;
-        this.b = s44Var;
+        this.c = obj;
+        this.b = j;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
+        long j;
         byte b = this.a;
-        s44 s44Var = this.b;
+        long j2 = this.b;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                s44Var.Y(false);
-                s44Var.C();
+                ResultCallback resultCallback = (ResultCallback) obj2;
+                j3d j3dVar = (j3d) obj;
+                if (resultCallback != null) {
+                    resultCallback.onComplete(new Pair(Long.valueOf(j2), j3dVar));
+                    return;
+                }
                 return;
             case 1:
-                c34 c34Var = s44Var.S;
-                if (c34Var != null) {
-                    c34Var.F(true);
+                jab jabVar = (jab) obj2;
+                TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups = (TLRPC.TL_messages_emojiGroups) obj;
+                if (tL_messages_emojiGroups != null) {
+                    yt7.f(uic.t0).d(new qu6(jabVar, tL_messages_emojiGroups, this.b, (byte) 29));
                     return;
                 }
                 return;
             case 2:
-                t34 t34Var = s44Var.u1;
-                if (t34Var != null) {
-                    t34Var.s(s44Var.S.h);
-                    return;
+                jhb jhbVar = (jhb) obj2;
+                TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) obj;
+                wd wdVar = jhbVar.H;
+                if (wdVar != null) {
+                    wdVar.d(350L);
+                    jhbVar.H = null;
                 }
-                return;
-            case 3:
-                ArrayList<g34> emojipacks = s44Var.getEmojipacks();
-                for (int i = 0; i < emojipacks.size(); i++) {
-                    if (emojipacks.get(i).i) {
-                        SparseIntArray sparseIntArray = s44Var.S.s;
-                        char[] cArr = oz3.a;
-                        int i2 = sparseIntArray.get(i + 8);
-                        s44Var.Q.G0();
-                        s44Var.V(i2);
-                        s44Var.E(i2, pl.M(-9.0f));
-                        s44Var.j(0, null);
+                if (tL_channels_channelParticipants != null && !tL_channels_channelParticipants.participants.isEmpty()) {
+                    TLRPC.TL_chatParticipants tL_chatParticipants = new TLRPC.TL_chatParticipants();
+                    for (int i = 0; i < tL_channels_channelParticipants.participants.size(); i++) {
+                        TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i);
+                        TLRPC.TL_chatParticipant tL_chatParticipant = new TLRPC.TL_chatParticipant();
+                        TLRPC.Peer peer = channelParticipant.peer;
+                        if (peer != null) {
+                            j = ai3.n(peer);
+                            if (j < 0) {
+                            }
+                        } else {
+                            j = channelParticipant.user_id;
+                        }
+                        tL_chatParticipant.user_id = j;
+                        tL_chatParticipants.participants.add(tL_chatParticipant);
                     }
-                }
-                return;
-            case 4:
-                t34 t34Var2 = s44Var.u1;
-                if (t34Var2 != null) {
-                    t34Var2.p();
+                    jhbVar.e(j2, tL_chatParticipants);
                     return;
                 }
                 return;
             default:
-                s44Var.getClass();
-                Bundle bundle = new Bundle();
-                bundle.putLong("user_id", nic.h(s44Var.d1).e());
-                s44Var.Z1.presentFragment(new bw1(bundle));
+                ul.f3(new bnc((svc) obj2, (String) obj, (byte) 22), Math.max(0L, (j2 + 1200) - SystemClock.uptimeMillis()));
                 return;
         }
     }

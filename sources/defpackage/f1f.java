@@ -1,12 +1,30 @@
 package defpackage;
-public final class f1f {
-    public final gse a;
-    public final jte b;
-    public final f0f c;
 
-    public f1f(c0e c0eVar) {
-        this.a = (gse) c0eVar.b;
-        this.b = (jte) c0eVar.c;
-        this.c = (f0f) c0eVar.d;
+import android.os.Build;
+import android.util.Log;
+public abstract class f1f {
+    public static void a(Object obj, String str, String str2) {
+        String c = c(str);
+        if (Log.isLoggable(c, 3)) {
+            Log.d(c, String.format(str2, obj));
+        }
+    }
+
+    public static void b(String str, String str2, Exception exc) {
+        String c = c(str);
+        if (Log.isLoggable(c, 6)) {
+            Log.e(c, str2, exc);
+        }
+    }
+
+    public static String c(String str) {
+        if (Build.VERSION.SDK_INT < 26) {
+            String concat = "TRuntime.".concat(str);
+            if (concat.length() > 23) {
+                return concat.substring(0, 23);
+            }
+            return concat;
+        }
+        return "TRuntime.".concat(str);
     }
 }

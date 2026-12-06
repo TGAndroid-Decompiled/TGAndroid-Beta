@@ -1,17 +1,22 @@
 package defpackage;
-public final class c0f implements gx7 {
-    public static final c0f a = new Object();
 
-    static {
-        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)));
+import android.os.Parcel;
+public abstract class c0f extends gcd implements i5f {
+    public c0f() {
+        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
+    public final boolean e(Parcel parcel, int i) {
+        if (i != 1) {
+            if (i != 2) {
+                return false;
+            }
+            zze();
+            return true;
         }
-        throw new ClassCastException();
+        vtd.b(parcel);
+        t((zie) vtd.a(parcel, zie.CREATOR));
+        return true;
     }
 }

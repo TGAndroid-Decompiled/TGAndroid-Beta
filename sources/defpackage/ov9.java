@@ -1,37 +1,41 @@
 package defpackage;
-public final class ov9 implements Runnable {
-    public final byte a;
-    public final mc9 b;
-    public final Exception c;
 
-    public ov9(mc9 mc9Var, Exception exc, byte b) {
-        this.a = b;
-        this.b = mc9Var;
-        this.c = exc;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.camera.CameraView;
+public final class ov9 implements CameraView.CameraViewDelegate, CameraController.VideoTakeCallback {
+    public final qv9 a;
+
+    public ov9(qv9 qv9Var) {
+        this.a = qv9Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Exception exc = this.c;
-        mc9 mc9Var = this.b;
-        switch (b) {
-            case 0:
-                ((yv9) mc9Var.b).h(exc);
-                return;
-            default:
-                yv9 yv9Var = (yv9) mc9Var.b;
-                yv9Var.m.a("recording segment interrupted in state=".concat(io9.A(yv9Var.b0)), exc);
-                int i = yv9Var.b0;
-                if (i == 3) {
-                    yv9Var.q();
-                    return;
-                } else if (i == 2) {
-                    yv9Var.E = true;
-                    return;
-                } else {
+    public final void onCameraInit() {
+        qv9 qv9Var = this.a;
+        pv9 pv9Var = qv9Var.a;
+        if (qv9Var.c > 0) {
+            return;
+        }
+        CameraController.getInstance().recordVideo(pv9Var.getCameraSessionObject(), qv9Var.b, false, new ov9(qv9Var), new nv9(qv9Var, (byte) 1), pv9Var, true);
+    }
+
+    @Override
+    public final void onFinishVideoRecording(String str, long j) {
+        long currentTimeMillis = System.currentTimeMillis();
+        qv9 qv9Var = this.a;
+        qv9Var.d = currentTimeMillis;
+        ul.r(qv9Var.h);
+        if (!qv9Var.y) {
+            if (j > 1000) {
+                qv9Var.a.destroy(true, null);
+                tp0 tp0Var = qv9Var.n;
+                if (tp0Var != null) {
+                    tp0Var.a(qv9Var.b, str, Long.valueOf(j));
                     return;
                 }
+                return;
+            }
+            qv9Var.a(false);
         }
     }
 }

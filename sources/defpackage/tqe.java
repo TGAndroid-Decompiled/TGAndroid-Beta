@@ -1,28 +1,31 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class tqe extends c4 {
-    public static final Parcelable.Creator<tqe> CREATOR = new obe((byte) 28);
-    public final int a;
-    public final long b;
-    public final ArrayList c;
-
-    public tqe(int i, long j, ArrayList arrayList) {
-        this.a = i;
-        this.b = j;
-        this.c = arrayList;
+public abstract class tqe {
+    public static final Object a(long j, bz2 bz2Var) {
+        if (j > 0) {
+            bc1 bc1Var = new bc1(1, lye.a(bz2Var));
+            bc1Var.s();
+            if (j < Long.MAX_VALUE) {
+                b(bc1Var.e).b(j, bc1Var);
+            }
+            Object q = bc1Var.q();
+            if (q == xz2.a) {
+                return q;
+            }
+        }
+        return chc.a;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        q6f.q(parcel, 3, 8);
-        parcel.writeLong(this.b);
-        q6f.p(parcel, 4, this.c);
-        q6f.s(parcel, r);
+    public static final bg3 b(oz2 oz2Var) {
+        bg3 bg3Var;
+        mz2 mz2Var = oz2Var.get(ll2.b);
+        if (mz2Var instanceof bg3) {
+            bg3Var = (bg3) mz2Var;
+        } else {
+            bg3Var = null;
+        }
+        if (bg3Var == null) {
+            return gd3.a;
+        }
+        return bg3Var;
     }
 }

@@ -1,34 +1,35 @@
 package defpackage;
+public final class jh9 implements Runnable {
+    public final byte a;
+    public final ph9 b;
 
-import android.app.Activity;
-import android.widget.ImageView;
-public final class jh9 extends m31 {
-    public final kh9 c;
-
-    public jh9(Activity activity, String str) {
-        super(activity, null);
-        this.b.setText(str);
-        this.b.setTranslationY(-1.0f);
-        ImageView imageView = this.a;
-        kh9 kh9Var = new kh9();
-        this.c = kh9Var;
-        imageView.setImageDrawable(kh9Var);
+    public jh9(ph9 ph9Var, byte b) {
+        this.a = b;
+        this.b = ph9Var;
     }
 
     @Override
-    public final void onEnterTransitionEnd() {
-        super.onEnterTransitionEnd();
-        kh9 kh9Var = this.c;
-        kh9Var.getClass();
-        kh9Var.g = System.currentTimeMillis();
-        kh9Var.invalidateSelf();
-    }
-
-    @Override
-    public final void onExitTransitionEnd() {
-        super.onExitTransitionEnd();
-        kh9 kh9Var = this.c;
-        kh9Var.g = -1L;
-        kh9Var.invalidateSelf();
+    public final void run() {
+        byte b = this.a;
+        ph9 ph9Var = this.b;
+        switch (b) {
+            case 0:
+                oh9 oh9Var = ph9Var.a;
+                if (oh9Var != null) {
+                    oh9Var.p();
+                    return;
+                }
+                return;
+            case 1:
+                ph9Var.c.a(ph9Var.r);
+                nh9 nh9Var = ph9Var.d;
+                nh9Var.getClass();
+                nh9Var.postRunnable(new mh9(nh9Var, (byte) 1));
+                ph9Var.d = null;
+                return;
+            default:
+                ph9Var.c.q(ph9Var.y);
+                return;
+        }
     }
 }

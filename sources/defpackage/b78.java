@@ -1,25 +1,49 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class b78 extends ClickableSpan {
-    public final k78 a;
-
-    public b78(k78 k78Var) {
-        this.a = k78Var;
+import java.util.Comparator;
+import org.telegram.tgnet.TLRPC;
+public final class b78 implements Comparator {
+    public final int a(TLRPC.SecureValueError secureValueError) {
+        if (secureValueError instanceof TLRPC.TL_secureValueError) {
+            return 0;
+        }
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorFrontSide) {
+            return 1;
+        }
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorReverseSide) {
+            return 2;
+        }
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorSelfie) {
+            return 3;
+        }
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorTranslationFile) {
+            return 4;
+        }
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorTranslationFiles) {
+            return 5;
+        }
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorFile) {
+            return 6;
+        }
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorFiles) {
+            return 7;
+        }
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorData) {
+            return r78.h1(((TLRPC.TL_secureValueErrorData) secureValueError).field);
+        }
+        return 100;
     }
 
     @Override
-    public final void onClick(View view) {
-        k78 k78Var = this.a;
-        l11.u(k78Var.getParentActivity(), k78Var.E.privacy_policy_url);
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        textPaint.setUnderlineText(true);
-        textPaint.setTypeface(pl.o());
+    public final int compare(Object obj, Object obj2) {
+        int a = a((TLRPC.SecureValueError) obj);
+        int a2 = a((TLRPC.SecureValueError) obj2);
+        if (a < a2) {
+            return -1;
+        }
+        if (a > a2) {
+            return 1;
+        }
+        return 0;
     }
 }

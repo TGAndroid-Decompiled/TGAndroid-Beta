@@ -1,27 +1,16 @@
 package defpackage;
-public final class d54 implements rz9 {
+
+import java.util.Map;
+public final class d54 extends zs5 {
+    public static final d54 h = new zs5(ng9.h, 0);
+
     @Override
-    public final int a() {
-        return 0;
+    public final Map a() {
+        return this.e;
     }
 
     @Override
-    public final boolean i() {
-        return true;
-    }
-
-    @Override
-    public final int m(long j) {
-        return 0;
-    }
-
-    @Override
-    public final int p(nm4 nm4Var, rb3 rb3Var, int i) {
-        rb3Var.setFlags(4);
-        return -4;
-    }
-
-    @Override
-    public final void g() {
+    public final ct5 m() {
+        return this.e;
     }
 }

@@ -2,6 +2,7 @@ package defpackage;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
+import android.widget.TextView;
 public final class fb4 extends AnimatorListenerAdapter {
     public final hb4 a;
 
@@ -12,10 +13,20 @@ public final class fb4 extends AnimatorListenerAdapter {
     @Override
     public final void onAnimationEnd(Animator animator) {
         hb4 hb4Var = this.a;
-        if (hb4Var.r) {
-            hb4Var.d.setVisibility(4);
-        } else {
-            hb4Var.e.setVisibility(4);
+        kr8 kr8Var = hb4Var.n;
+        TextView textView = hb4Var.h;
+        u29 u29Var = hb4Var.f;
+        if (hb4Var.x) {
+            u29Var.setVisibility(4);
+            textView.setVisibility(4);
+            kr8Var.setVisibility(0);
+            return;
         }
+        if (hb4Var.w) {
+            u29Var.setVisibility(4);
+        } else {
+            textView.setVisibility(4);
+        }
+        kr8Var.setVisibility(8);
     }
 }

@@ -1,84 +1,176 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-import android.os.RemoteException;
-import java.util.List;
-public final class e41 extends Binder {
-    public final rs5 a;
+import android.content.Context;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class e41 extends ClickableSpan {
+    public final byte a;
+    public final Object b;
 
-    public e41(List list) {
-        this.a = rs5.q(list);
-    }
-
-    public static rs5 a(IBinder iBinder) {
-        int readInt;
-        if (iBinder instanceof e41) {
-            return ((e41) iBinder).a;
-        }
-        os5 p = rs5.p();
-        int i = 0;
-        int i2 = 1;
-        while (i2 != 0) {
-            Parcel obtain = Parcel.obtain();
-            Parcel obtain2 = Parcel.obtain();
-            try {
-                obtain.writeInt(i);
-                try {
-                    iBinder.transact(1, obtain, obtain2, 0);
-                    while (true) {
-                        readInt = obtain2.readInt();
-                        if (readInt == 1) {
-                            Bundle readBundle = obtain2.readBundle();
-                            readBundle.getClass();
-                            p.c(readBundle);
-                            i++;
-                        }
-                    }
-                    obtain2.recycle();
-                    obtain.recycle();
-                    i2 = readInt;
-                } catch (RemoteException e) {
-                    throw new RuntimeException(e);
-                }
-            } catch (Throwable th) {
-                obtain2.recycle();
-                obtain.recycle();
-                throw th;
-            }
-        }
-        return p.f();
+    public e41(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i != 1) {
-            return super.onTransact(i, parcel, parcel2, i2);
-        }
-        int i3 = 0;
-        if (parcel2 == null) {
-            return false;
-        }
-        rs5 rs5Var = this.a;
-        int size = rs5Var.size();
-        int readInt = parcel.readInt();
-        while (true) {
-            if (readInt < size) {
-                if (parcel2.dataSize() < n61.a) {
-                    parcel2.writeInt(1);
-                    parcel2.writeBundle((Bundle) rs5Var.get(readInt));
-                    readInt++;
-                } else {
-                    i3 = 2;
-                    break;
+    public final void onClick(View view) {
+        k97 k97Var;
+        GroupCallMessage groupCallMessage;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((h41) obj).a.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                return;
+            case 1:
+                ag1 ag1Var = (ag1) obj;
+                Context context = ag1Var.getContext();
+                q11.u(context, "https://fragment.com/username/" + ((bg1) ag1Var.N).e.r);
+                return;
+            case 2:
+                ((dh1) obj).finishFragment();
+                return;
+            case 3:
+                ((xv0) obj).run();
+                return;
+            case 4:
+                u52 u52Var = (u52) obj;
+                wyc.O0(u52Var.J, u52Var.c, u52Var.getContext());
+                return;
+            case 5:
+                mc4 mc4Var = (mc4) obj;
+                ic4 ic4Var = mc4Var.P;
+                if (ic4Var != null && (k97Var = mc4Var.Q) != null) {
+                    mr7 mr7Var = (mr7) ic4Var;
+                    if (mr7Var.o3 == 0) {
+                        at7 at7Var = mr7Var.F3.o0;
+                        TLRPC.Message message = k97Var.k;
+                        at7Var.getClass();
+                        String g = at7.g(message);
+                        HashSet hashSet = at7Var.h;
+                        if (!hashSet.remove(g)) {
+                            hashSet.add(g);
+                        }
+                        at7Var.b.a(message);
+                        return;
+                    }
+                    return;
                 }
-            } else {
-                break;
-            }
+                return;
+            case 6:
+                fe5 fe5Var = (fe5) obj;
+                ce5 ce5Var = fe5Var.J;
+                if (ce5Var != null && (groupCallMessage = fe5Var.I) != null) {
+                    ((wb5) ce5Var).a(groupCallMessage);
+                    return;
+                }
+                return;
+            case 7:
+                ((ActionBarLayout) ((LaunchActivity) obj).N()).S(new PremiumPreviewFragment(0, "gift"));
+                return;
+            case 8:
+                z86 z86Var = ((r86) obj).c;
+                go0.y0(z86Var.n1, z86Var.H0, z86Var.R1, null);
+                return;
+            case 9:
+                ((uk6) obj).p(false);
+                return;
+            case 10:
+                return;
+            case 11:
+                ((ajb) obj).S1.T();
+                return;
+            case 12:
+                e2d e2dVar = (e2d) obj;
+                wyc.O0(e2d.e0(e2dVar), e2dVar.getResourceProvider(), e2dVar.getParentActivity());
+                return;
+            default:
+                u2d u2dVar = (u2d) obj;
+                wyc.O0(u2d.d0(u2dVar), u2dVar.getResourceProvider(), u2dVar.getParentActivity());
+                return;
         }
-        parcel2.writeInt(i3);
-        return true;
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                return;
+            case 1:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                return;
+            case 2:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                return;
+            case 3:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                return;
+            case 4:
+                textPaint.setColor(svb.w0(svb.Di, ((u52) obj).c));
+                textPaint.setUnderlineText(false);
+                return;
+            case 5:
+                textPaint.setColor(svb.w0(svb.J6, ((mc4) obj).b));
+                textPaint.setUnderlineText(false);
+                return;
+            case 6:
+                return;
+            case 7:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                return;
+            case 8:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                int i = svb.Xc;
+                z86 z86Var = ((r86) obj).c;
+                int i2 = z86.N2;
+                textPaint.setColor(svb.w0(i, z86Var.H0));
+                return;
+            case 9:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                return;
+            case 10:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                Integer num = ((gs8) obj).l2;
+                if (num != null) {
+                    textPaint.setColor(num.intValue());
+                    return;
+                }
+                return;
+            case 11:
+                textPaint.setUnderlineText(false);
+                return;
+            case 12:
+                textPaint.setColor(((e2d) obj).getThemedColor(svb.Di));
+                textPaint.setUnderlineText(false);
+                return;
+            default:
+                textPaint.setColor(((u2d) obj).getThemedColor(svb.Di));
+                textPaint.setUnderlineText(false);
+                return;
+        }
+    }
+
+    private final void a(View view) {
+    }
+
+    private final void b(TextPaint textPaint) {
     }
 }

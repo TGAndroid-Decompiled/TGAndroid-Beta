@@ -1,19 +1,13 @@
 package defpackage;
-public final class mrd extends ekd {
-    public final transient Object[] e;
+public abstract class mrd {
+    public static final eb4 a;
+    public static final eb4[] b;
 
-    public mrd(Object[] objArr) {
-        super((byte) 1);
-        this.e = objArr;
-    }
-
-    @Override
-    public final java.lang.Object get(java.lang.Object r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mrd.get(java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final int size() {
-        return 1;
+    static {
+        eb4 eb4Var = new eb4("sms_code_autofill", 2L);
+        eb4 eb4Var2 = new eb4("sms_code_browser", 2L);
+        eb4 eb4Var3 = new eb4("sms_retrieve", 1L);
+        a = eb4Var3;
+        b = new eb4[]{eb4Var, eb4Var2, eb4Var3, new eb4("user_consent", 3L)};
     }
 }

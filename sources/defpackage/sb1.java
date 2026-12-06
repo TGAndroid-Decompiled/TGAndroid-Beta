@@ -1,4 +1,10 @@
 package defpackage;
-public interface sb1 extends at7 {
-    void a(Throwable th);
+
+import android.hardware.Camera;
+import org.telegram.messenger.camera.CameraSession;
+public final class sb1 implements Camera.AutoFocusCallback {
+    @Override
+    public final void onAutoFocus(boolean z, Camera camera) {
+        CameraSession.lambda$new$0(z, camera);
+    }
 }

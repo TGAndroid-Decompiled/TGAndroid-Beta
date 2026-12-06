@@ -1,164 +1,108 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
-import android.opengl.Matrix;
-import java.util.ArrayList;
-public final class v0b {
-    public final w0b a;
-    public qza d;
-    public int f;
-    public byte g;
-    public float j;
-    public float k;
-    public final ArrayList b = new ArrayList();
-    public int c = 0;
-    public boolean e = false;
-    public final float[] h = new float[16];
-    public float[] i = new float[16];
-    public boolean l = false;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+public final class v0b extends tqc {
+    public final m2b W;
 
-    public v0b(w0b w0bVar) {
-        this.a = w0bVar;
+    public v0b(m2b m2bVar, Context context) {
+        super(context, null);
+        this.W = m2bVar;
     }
 
-    public final void a(int i) {
-        this.b.add(new u0b(3, 0.0f, 0.0f, i, -1, 0.0f, null, null));
-    }
-
-    public final void b() {
-        qza qzaVar;
-        boolean z = this.e;
-        w0b w0bVar = this.a;
-        if (!z) {
-            int i = this.c;
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                u0b u0bVar = (u0b) arrayList.get(this.c);
-                boolean z2 = true;
-                this.c++;
-                int i2 = u0bVar.a;
-                int i3 = u0bVar.e;
-                float f = u0bVar.b;
-                byte b = u0bVar.d;
-                int F = xq8.F(i2);
-                if (F != 0) {
-                    if (F != 1) {
-                        if (F != 2) {
-                            if (F != 3) {
-                                if (F != 4) {
-                                    if (F == 5) {
-                                        if (f <= 0.0f) {
-                                            z2 = false;
-                                        }
-                                        w0bVar.f = z2;
-                                        b();
-                                        return;
-                                    }
-                                    return;
-                                }
-                                this.l = true;
-                                a1b a1bVar = u0bVar.g;
-                                int i4 = w0b.K;
-                                ValueAnimator valueAnimator = w0bVar.H;
-                                if (valueAnimator != null) {
-                                    valueAnimator.cancel();
-                                    w0bVar.H = null;
-                                }
-                                RectF rectF = new RectF();
-                                rectF.left = a1bVar.getX() - w0bVar.getX();
-                                rectF.top = a1bVar.getY() - w0bVar.getY();
-                                rectF.right = rectF.left + a1bVar.getWidth();
-                                rectF.bottom = rectF.top + a1bVar.getHeight();
-                                pl.D2(a1bVar);
-                                int childCount = w0bVar.getChildCount();
-                                w0bVar.addView(a1bVar, j0f.e(64, 64, 17));
-                                w0bVar.w.add(Integer.valueOf(i3));
-                                w0bVar.x.put(Integer.valueOf(childCount), Integer.valueOf(i3));
-                                w0bVar.y.put(Integer.valueOf(childCount), rectF);
-                                w0bVar.G = childCount;
-                                w0bVar.F = 0.0f;
-                                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                                w0bVar.H = ofFloat;
-                                ofFloat.addUpdateListener(new saa(w0bVar, (byte) 12));
-                                w0bVar.H.addListener(new x49(w0bVar, (byte) 24));
-                                w0bVar.H.setDuration(b << 4);
-                                w0bVar.H.setInterpolator(j63.h);
-                                w0bVar.H.start();
-                                return;
-                            }
-                            System.arraycopy(w0bVar.c, 0, this.h, 0, 16);
-                            float f2 = u0bVar.f;
-                            float[] fArr = new float[16];
-                            Matrix.setIdentityM(fArr, 0);
-                            if (f2 != 0.0f) {
-                                Matrix.rotateM(fArr, 0, -f2, 0.0f, 0.0f, 1.0f);
-                            }
-                            if (i3 != 0) {
-                                if (i3 != 1) {
-                                    if (i3 != 2) {
-                                        if (i3 != 3) {
-                                            if (i3 == 4) {
-                                                Matrix.rotateM(fArr, 0, 180.0f, 0.0f, 1.0f, 0.0f);
-                                            }
-                                        } else {
-                                            Matrix.rotateM(fArr, 0, -90.0f, 1.0f, 0.0f, 0.0f);
-                                        }
-                                    } else {
-                                        Matrix.rotateM(fArr, 0, 90.0f, 1.0f, 0.0f, 0.0f);
-                                    }
-                                } else {
-                                    Matrix.rotateM(fArr, 0, -90.0f, 0.0f, 1.0f, 0.0f);
-                                }
-                            } else {
-                                Matrix.rotateM(fArr, 0, 90.0f, 0.0f, 1.0f, 0.0f);
-                            }
-                            this.i = fArr;
-                            this.g = b;
-                            this.f = b;
-                            this.j = w0bVar.d;
-                            this.k = w0bVar.e;
-                            return;
-                        }
-                        this.f = b;
-                        this.g = b;
-                        return;
-                    }
-                    w0bVar.d = (u0bVar.c * 0.01f) + w0bVar.d;
-                    w0bVar.e = (f * 0.01f) + w0bVar.e;
-                    this.f = 1;
-                    this.g = (byte) 1;
+    @Override
+    public final void F(View view, float f) {
+        View view2;
+        k15 k15Var;
+        k15 k15Var2;
+        x0b x0bVar;
+        x0b x0bVar2;
+        x0b x0bVar3;
+        if (getMeasuredWidth() <= 0) {
+            view.setTranslationX(f);
+            return;
+        }
+        float i = Utilities.i(f / getMeasuredWidth(), 1.0f, -1.0f);
+        m2b m2bVar = this.W;
+        view.setTranslationX(((-i) * 2.0f * m2bVar.s0) + f);
+        float f2 = 0.0f;
+        if (i <= 0.0f) {
+            f2 = view.getMeasuredWidth();
+        }
+        view.setPivotX(f2);
+        view.setCameraDistance(view.getMeasuredHeight() * 3.4f);
+        view.setScaleX(1.0f - Math.abs(0.25f * i));
+        view.setRotationY(i * 10.0f);
+        if (view instanceof FrameLayout) {
+            FrameLayout frameLayout = (FrameLayout) view;
+            if (frameLayout.getChildCount() > 0) {
+                view2 = frameLayout.getChildAt(0);
+                k15Var = m2bVar.T1;
+                if (k15Var != null && view2 == k15Var.P1 && (x0bVar3 = k15Var.V1) != null) {
+                    x0bVar3.invalidate();
+                }
+                if (view2 == m2bVar.P1 && (x0bVar2 = m2bVar.V1) != null) {
+                    x0bVar2.invalidate();
+                }
+                k15Var2 = m2bVar.U1;
+                if (k15Var2 == null && view2 == k15Var2.P1 && (x0bVar = k15Var2.V1) != null) {
+                    x0bVar.invalidate();
                     return;
                 }
-                a69 a69Var = u0bVar.h;
-                if (a69Var != null) {
-                    a69Var.run();
-                }
-                b();
                 return;
             }
         }
-        w0bVar.I = null;
-        if (!this.e && (qzaVar = this.d) != null) {
-            qzaVar.run();
+        view2 = null;
+        k15Var = m2bVar.T1;
+        if (k15Var != null) {
+            x0bVar3.invalidate();
+        }
+        if (view2 == m2bVar.P1) {
+            x0bVar2.invalidate();
+        }
+        k15Var2 = m2bVar.U1;
+        if (k15Var2 == null) {
         }
     }
 
-    public final void c(float f, float f2) {
-        this.b.add(new u0b(2, f, f2, 0, -1, 0.0f, null, null));
-    }
-
-    public final void d(boolean z) {
-        float f;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = -1.0f;
+    @Override
+    public final void G() {
+        super.G();
+        int i = this.b;
+        m2b m2bVar = this.W;
+        boolean z = false;
+        if (i != m2bVar.w1(false)) {
+            if (this.b > m2bVar.w1(false)) {
+                z = true;
+            }
+            ul.e3(new ga8((byte) 16, this, z));
         }
-        this.b.add(new u0b(6, f, 0.0f, 0, -1, 0.0f, null, null));
     }
 
-    public final void e(a1b a1bVar, int i, float f) {
-        this.b.add(new u0b(5, 0.0f, 0.0f, 32, i, f, a1bVar, null));
+    @Override
+    public final boolean c(MotionEvent motionEvent) {
+        o1b o1bVar = this.W.S2;
+        if (o1bVar != null && !o1bVar.c(0)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        m2b m2bVar = this.W;
+        canvas.clipRect(m2bVar.s0, -getHeight(), getWidth() - m2bVar.s0, getHeight() << 1);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final float getAvailableTranslationX() {
+        return Math.max(1, getMeasuredWidth() - (this.W.s0 << 1));
     }
 }

@@ -1,29 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-public final class bqc extends lqc {
-    public final mqc u0;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class bqc extends x1 {
+    public static final Parcelable.Creator<bqc> CREATOR = new w1((byte) 4);
+    public int c;
+    public Parcelable d;
+    public final ClassLoader e;
 
-    public bqc(mqc mqcVar, Context context, boolean z, int i, hvb hvbVar) {
-        super(i, hvbVar, context, z);
-        this.u0 = mqcVar;
+    public bqc(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        classLoader = classLoader == null ? bqc.class.getClassLoader() : classLoader;
+        this.c = parcel.readInt();
+        this.d = parcel.readParcelable(classLoader);
+        this.e = classLoader;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("FragmentPager.SavedState{");
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        sb.append(" position=");
+        return to9.l(sb, this.c, "}");
     }
 
     @Override
-    public final void f(float f, int i, int i2) {
-        int i3;
-        boolean z;
-        super.f(f, i, i2);
-        if (f <= 0.5f) {
-            i3 = i;
-        } else {
-            i3 = i2;
-        }
-        if (i < i2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.u0.y(i3, z);
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeInt(this.c);
+        parcel.writeParcelable(this.d, i);
     }
 }

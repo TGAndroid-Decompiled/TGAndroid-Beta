@@ -1,169 +1,128 @@
 package defpackage;
 
-import j$.util.List;
-import java.util.Collection;
-import java.util.Comparator;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
-public abstract class kcd extends hcd implements List, RandomAccess, j$.util.List {
-    public static final icd n = new icd(lcd.s, 0);
-
-    @Override
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        Object next;
-        Object next2;
-        if (obj != this) {
-            if (obj instanceof List) {
-                List list = (List) obj;
-                int size = size();
-                if (size == list.size()) {
-                    if (list instanceof RandomAccess) {
-                        for (int i = 0; i < size; i++) {
-                            Object obj2 = get(i);
-                            Object obj3 = list.get(i);
-                            if (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) {
-                            }
-                        }
-                        return true;
-                    }
-                    icd listIterator = listIterator(0);
-                    Iterator it = list.iterator();
-                    while (true) {
-                        if (listIterator.hasNext()) {
-                            if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
-                                break;
-                            }
-                        } else if (!it.hasNext()) {
-                            return true;
-                        }
-                    }
+import java.util.concurrent.atomic.AtomicInteger;
+public final class kcd {
+    public static final HashMap o = new HashMap();
+    public final Context a;
+    public final tdd b;
+    public final String c;
+    public boolean g;
+    public final Intent h;
+    public final bed i;
+    public yfa m;
+    public IInterface n;
+    public final ArrayList d = new ArrayList();
+    public final HashSet e = new HashSet();
+    public final Object f = new Object();
+    public final xdd k = new IBinder.DeathRecipient() {
+        @Override
+        public final void binderDied() {
+            kcd kcdVar = kcd.this;
+            int i = 0;
+            kcdVar.b.b("reportBinderDeath", new Object[0]);
+            if (kcdVar.j.get() == null) {
+                kcdVar.b.b("%s : Binder has died.", kcdVar.c);
+                ArrayList arrayList = kcdVar.d;
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((vdd) obj).a(new RemoteException(String.valueOf(kcdVar.c).concat(" : Binder has died.")));
                 }
+                kcdVar.d.clear();
+                synchronized (kcdVar.f) {
+                    kcdVar.e();
+                }
+                return;
             }
-            return false;
+            lec.d();
         }
-        return true;
+    };
+    public final AtomicInteger l = new AtomicInteger(0);
+    public final WeakReference j = new WeakReference(null);
+
+    public kcd(Context context, tdd tddVar, String str, Intent intent, bed bedVar) {
+        this.a = context;
+        this.b = tddVar;
+        this.c = str;
+        this.h = intent;
+        this.i = bedVar;
     }
 
-    @Override
-    public int h(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
-        }
-        return size;
-    }
-
-    @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
+    public static void b(kcd kcdVar, vdd vddVar) {
+        IInterface iInterface = kcdVar.n;
+        tdd tddVar = kcdVar.b;
+        ArrayList arrayList = kcdVar.d;
+        int i = 0;
+        if (iInterface == null && !kcdVar.g) {
+            tddVar.b("Initiate binding to the service.", new Object[0]);
+            arrayList.add(vddVar);
+            yfa yfaVar = new yfa(kcdVar, (byte) 1);
+            kcdVar.m = yfaVar;
+            kcdVar.g = true;
+            if (!kcdVar.a.bindService(kcdVar.h, yfaVar, 1)) {
+                tddVar.b("Failed to bind to the service.", new Object[0]);
+                kcdVar.g = false;
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((vdd) obj).a(new RuntimeException("Failed to bind to the service."));
+                }
+                arrayList.clear();
             }
+        } else if (kcdVar.g) {
+            tddVar.b("Waiting to bind to the service.", new Object[0]);
+            arrayList.add(vddVar);
+        } else {
+            vddVar.run();
         }
-        return -1;
     }
 
-    @Override
-    public final Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
+    public final Handler a() {
+        Handler handler;
+        HashMap hashMap = o;
+        synchronized (hashMap) {
+            if (!hashMap.containsKey(this.c)) {
+                HandlerThread handlerThread = new HandlerThread(this.c, 10);
+                handlerThread.start();
+                hashMap.put(this.c, new Handler(handlerThread.getLooper()));
             }
+            handler = (Handler) hashMap.get(this.c);
         }
-        return -1;
+        return handler;
     }
 
-    @Override
-    public final ListIterator listIterator() {
-        return listIterator(0);
+    public final void c(vdd vddVar, TaskCompletionSource taskCompletionSource) {
+        a().post(new zdd(this, vddVar.c(), taskCompletionSource, vddVar));
     }
 
-    @Override
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void replaceAll(UnaryOperator unaryOperator) {
-        List.CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void sort(Comparator comparator) {
-        List.CC.$default$sort(this, comparator);
-    }
-
-    @Override
-    public kcd subList(int i, int i2) {
-        ybf.b(i, i2, size());
-        int i3 = i2 - i;
-        if (i3 == size()) {
-            return this;
+    public final void d(TaskCompletionSource taskCompletionSource) {
+        synchronized (this.f) {
+            this.e.remove(taskCompletionSource);
         }
-        if (i3 == 0) {
-            return lcd.s;
-        }
-        return new jcd(this, i, i3);
+        a().post(new jcd(this, (byte) 1));
     }
 
-    @Override
-    public final icd listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            if (isEmpty()) {
-                return n;
-            }
-            return new icd(this, i);
+    public final void e() {
+        HashSet hashSet = this.e;
+        Iterator it = hashSet.iterator();
+        while (it.hasNext()) {
+            ((TaskCompletionSource) it.next()).trySetException(new RemoteException(String.valueOf(this.c).concat(" : Binder has died.")));
         }
-        zt3.g(ybf.c(i, size, "index"));
-        return null;
+        hashSet.clear();
     }
 }

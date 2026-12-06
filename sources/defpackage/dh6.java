@@ -1,50 +1,65 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-import org.telegram.ui.ActionBar.e;
-public final class dh6 implements TextureView.SurfaceTextureListener {
-    public final TextureView.SurfaceTextureListener a;
-    public final gh6 b;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class dh6 implements dpa {
+    public final lh6 a;
 
-    public dh6(gh6 gh6Var, TextureView.SurfaceTextureListener surfaceTextureListener) {
-        this.b = gh6Var;
-        this.a = surfaceTextureListener;
+    public dh6(lh6 lh6Var) {
+        this.a = lh6Var;
     }
 
     @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
+    public final void W() {
+        int Y;
+        boolean z;
+        lh6 lh6Var = this.a;
+        eh6 eh6Var = lh6Var.R0;
+        if (eh6Var == null) {
+            Y = 0;
+        } else {
+            Y = eh6Var.Y(8);
+        }
+        lh6Var.S0.setText(fg6.G(Y, "LocationStories", new Object[0]));
+        bh6 bh6Var = lh6Var.Q;
+        if (Y > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (bh6Var.a0 != z) {
+            bh6Var.a0 = z;
+            bh6Var.f();
+            lh6Var.R.A0(0, ul.M(200.0f), null);
         }
     }
 
     @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null && !surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture)) {
-            return false;
-        }
+    public final boolean Y() {
+        return false;
+    }
+
+    @Override
+    public final ce9 d() {
+        return this.a.R;
+    }
+
+    @Override
+    public final TLRPC.Chat f() {
+        return null;
+    }
+
+    @Override
+    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
+        return false;
+    }
+
+    @Override
+    public final boolean v() {
         return true;
     }
 
     @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
-        }
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        n25 n25Var;
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
-        }
-        n25Var = ((e) this.b).glassEngine;
-        n25Var.g();
+    public final void K() {
     }
 }

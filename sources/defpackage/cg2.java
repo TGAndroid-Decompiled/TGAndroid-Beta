@@ -1,72 +1,92 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ViewGroup;
-import java.lang.ref.WeakReference;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import android.text.Editable;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
-public final class cg2 extends sd9 {
-    public final hvb c;
-    public ArrayList d;
-    public WeakReference e;
-    public final int h;
-    public final boolean n;
-    public final long r;
-    public int f = -1;
-    public final HashMap s = new HashMap();
-    public final HashMap w = new HashMap();
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+public final class cg2 implements v22 {
+    public final jg2 a;
 
-    public cg2(int i, long j, hvb hvbVar, int i2) {
-        this.n = i2;
-        this.r = j;
-        this.c = hvbVar;
-        this.h = i;
+    public cg2(jg2 jg2Var) {
+        this.a = jg2Var;
     }
 
     @Override
-    public final boolean D(ue9 ue9Var) {
+    public final void C0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        jg2 jg2Var = this.a;
+        try {
+            HashMap<Object, Object> selectedPhotos = jg2Var.N1.p1.getSelectedPhotos();
+            if (!selectedPhotos.isEmpty()) {
+                ct6 ct6Var = (ct6) selectedPhotos.values().iterator().next();
+                String str = ct6Var.h;
+                if (str == null) {
+                    str = ct6Var.I;
+                }
+                if (str != null) {
+                    File A = df4.A(4);
+                    File file = new File(A, Utilities.b.nextInt() + ".jpg");
+                    Point d1 = ul.d1();
+                    Bitmap H = rr5.H(str, null, (float) d1.x, (float) d1.y, true);
+                    H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
+                    zf2 zf2Var = new zf2(new l4d(file, file, ""), H, false, (byte) 2);
+                    zf2Var.X1 = jg2Var.U1;
+                    zf2Var.H1 = false;
+                    zf2Var.G1 = false;
+                    zf2Var.p1 = 0.2f;
+                    zf2Var.h1(jg2Var.q1.a());
+                    zf2Var.K1 = new bg2(this, (byte) 0);
+                    jg2Var.L0(zf2Var);
+                }
+            }
+        } catch (Throwable th) {
+            if4.g(th, true);
+        }
+    }
+
+    @Override
+    public final boolean I0() {
+        System.currentTimeMillis();
+        return true;
+    }
+
+    @Override
+    public final void h0(Object obj) {
+        zf2 zf2Var = new zf2(obj, null, true, (byte) 3);
+        jg2 jg2Var = this.a;
+        zf2Var.X1 = jg2Var.U1;
+        zf2Var.h1(jg2Var.q1.a());
+        zf2Var.K1 = new bg2(this, (byte) 1);
+        jg2Var.L0(zf2Var);
+    }
+
+    @Override
+    public final void n(p1 p1Var) {
+        p1Var.run();
+    }
+
+    @Override
+    public final boolean x() {
         return false;
     }
 
-    public final void E(int i) {
-        nyb nybVar;
-        int i2 = this.f;
-        if (i2 == i) {
-            return;
-        }
-        if (i2 >= 0) {
-            g(i2);
-            WeakReference weakReference = this.e;
-            if (weakReference == null) {
-                nybVar = null;
-            } else {
-                nybVar = (nyb) weakReference.get();
-            }
-            if (nybVar != null) {
-                nybVar.setSelected(false);
-            }
-        }
-        this.f = i;
-        g(i);
+    @Override
+    public final void Q() {
     }
 
     @Override
-    public final int b() {
-        ArrayList arrayList = this.d;
-        if (arrayList == null) {
-            return 0;
-        }
-        return arrayList.size();
+    public final void e0() {
     }
 
     @Override
-    public final void t(defpackage.ue9 r19, int r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cg2.t(ue9, int):void");
+    public final void y0(TLRPC.User user) {
     }
 
     @Override
-    public final ue9 x(ViewGroup viewGroup, int i) {
-        Context context = viewGroup.getContext();
-        return new ue9(new nyb(this.h, this.n ? 1 : 0, this.c, context));
+    public final void o0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

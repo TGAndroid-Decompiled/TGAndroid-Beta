@@ -1,17 +1,96 @@
 package defpackage;
+
+import android.os.Build;
 public final class tb0 {
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final boolean e;
+    public final int f;
+
+    public tb0(int i, int i2, int i3, long j, long j2, boolean z) {
+        String str = Build.MODEL;
+        String str2 = Build.MANUFACTURER;
+        String str3 = Build.PRODUCT;
+        this.a = i;
+        if (str != null) {
+            this.b = i2;
+            this.c = j;
+            this.d = j2;
+            this.e = z;
+            this.f = i3;
+            if (str2 != null) {
+                if (str3 != null) {
+                    return;
+                }
+                i8d.i("Null modelClass");
+                throw null;
+            }
+            i8d.i("Null manufacturer");
+            throw null;
+        }
+        i8d.i("Null model");
+        throw null;
+    }
+
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        if (obj != this) {
+            if (obj instanceof tb0) {
+                tb0 tb0Var = (tb0) obj;
+                if (this.a == tb0Var.a) {
+                    String str = Build.MODEL;
+                    if (str.equals(str) && this.b == tb0Var.b && this.c == tb0Var.c && this.d == tb0Var.d && this.e == tb0Var.e && this.f == tb0Var.f) {
+                        String str2 = Build.MANUFACTURER;
+                        if (str2.equals(str2)) {
+                            String str3 = Build.PRODUCT;
+                            if (str3.equals(str3)) {
+                                return true;
+                            }
+                            return false;
+                        }
+                        return false;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
         }
-        if (obj != null && tb0.class == obj.getClass()) {
-            tb0 tb0Var = (tb0) obj;
-            return true;
-        }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        return 16337;
+        int i;
+        long j = this.c;
+        long j2 = this.d;
+        int hashCode = (((((((((this.a ^ 1000003) * 1000003) ^ Build.MODEL.hashCode()) * 1000003) ^ this.b) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
+        if (this.e) {
+            i = 1231;
+        } else {
+            i = 1237;
+        }
+        return ((((((hashCode ^ i) * 1000003) ^ this.f) * 1000003) ^ Build.MANUFACTURER.hashCode()) * 1000003) ^ Build.PRODUCT.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("DeviceData{arch=");
+        sb.append(this.a);
+        sb.append(", model=");
+        sb.append(Build.MODEL);
+        sb.append(", availableProcessors=");
+        sb.append(this.b);
+        sb.append(", totalRam=");
+        sb.append(this.c);
+        sb.append(", diskSpace=");
+        sb.append(this.d);
+        sb.append(", isEmulator=");
+        sb.append(this.e);
+        sb.append(", state=");
+        sb.append(this.f);
+        sb.append(", manufacturer=");
+        sb.append(Build.MANUFACTURER);
+        sb.append(", modelClass=");
+        return f10.k(sb, Build.PRODUCT, "}");
     }
 }

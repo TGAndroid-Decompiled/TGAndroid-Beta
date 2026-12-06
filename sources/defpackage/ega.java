@@ -1,6 +1,19 @@
 package defpackage;
-public final class ega {
-    public final n16 serializer() {
-        return dga.a;
+
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class ega implements View.OnLongClickListener {
+    public final TLRPC.TL_authorization a;
+    public final kga b;
+
+    public ega(kga kgaVar, TLRPC.TL_authorization tL_authorization) {
+        this.b = kgaVar;
+        this.a = tL_authorization;
+    }
+
+    @Override
+    public final boolean onLongClick(View view) {
+        this.b.y0(this.a.country);
+        return true;
     }
 }

@@ -1,4 +1,11 @@
 package defpackage;
-public interface wwa {
-    void d(swa swaVar, float f, float f2);
+public final class wwa {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public int h;
 }

@@ -2,47 +2,32 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class waa extends a18 {
-    public final ujb c;
-    public final Context d;
-    public final zaa e;
+public final class waa extends View {
+    public final byte a;
+    public final yaa b;
 
-    public waa(zaa zaaVar, ujb ujbVar, Context context) {
-        this.e = zaaVar;
-        this.c = ujbVar;
-        this.d = context;
+    public waa(yaa yaaVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = yaaVar;
     }
 
     @Override
-    public final void a(vpc vpcVar, Object obj) {
-        vpcVar.removeView((View) obj);
-        this.e.H.remove(obj);
-    }
-
-    @Override
-    public final int b() {
-        return this.e.G.size();
-    }
-
-    @Override
-    public final Object e(vpc vpcVar, int i) {
-        zaa zaaVar = this.e;
-        vaa vaaVar = new vaa(this, this.c, this.d, zaaVar.I, new pw9(this, (byte) 4));
-        vaaVar.setTag(Integer.valueOf(i));
-        vaaVar.setShadowDrawable(zaaVar.s);
-        vaaVar.setPadding(0, pl.M(16.0f), 0, 0);
-        vaaVar.f(zaaVar.E, (yaa) zaaVar.G.get(i));
-        vaaVar.setListBottomPadding(zaaVar.d);
-        vpcVar.addView(vaaVar);
-        zaaVar.H.add(vaaVar);
-        return vaaVar;
-    }
-
-    @Override
-    public final boolean f(View view, Object obj) {
-        if (view == obj) {
-            return true;
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        yaa yaaVar = this.b;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(yaaVar.d.e), 1073741824));
+                return;
+            default:
+                cba cbaVar = yaaVar.d;
+                int i3 = cbaVar.y.J;
+                if (i3 >= cbaVar.r.getPaddingTop() && !cbaVar.S) {
+                    i3 = 0;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3, 1073741824));
+                return;
         }
-        return false;
     }
 }

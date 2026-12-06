@@ -1,21 +1,7 @@
 package defpackage;
 
-import java.io.Serializable;
-public enum fyd {
-    VOID(Void.class, null),
-    INT(Integer.class, 0),
-    LONG(Long.class, 0L),
-    FLOAT(Float.class, Float.valueOf(0.0f)),
-    DOUBLE(Double.class, Double.valueOf(0.0d)),
-    BOOLEAN(Boolean.class, Boolean.FALSE),
-    STRING(String.class, ""),
-    BYTE_STRING(eqd.class, eqd.c),
-    ENUM(Integer.class, null),
-    MESSAGE(Object.class, null);
-    
-    public final Class a;
-
-    fyd(Class cls, Serializable serializable) {
-        this.a = cls;
-    }
+import java.util.Collection;
+import java.util.Set;
+public interface fyd extends Collection {
+    Set zza();
 }

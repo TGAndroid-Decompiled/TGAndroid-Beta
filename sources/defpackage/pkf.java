@@ -1,38 +1,50 @@
 package defpackage;
-public final class pkf extends rrf {
-    private static final pkf zzb;
-    private int zzd;
-    private zrf zze = ntf.d;
-    private boolean zzf;
-    private boolean zzg;
-    private long zzh;
-    private long zzi;
-    private long zzj;
 
-    static {
-        pkf pkfVar = new pkf();
-        zzb = pkfVar;
-        rrf.e(pkf.class, pkfVar);
+import android.os.Parcel;
+public final class pkf extends hcd {
+    public final jp5 Z(px7 px7Var, String str, int i) {
+        Parcel R = R();
+        qtd.b(R, px7Var);
+        R.writeString(str);
+        R.writeInt(i);
+        Parcel P = P(R, 2);
+        jp5 T = px7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 
-    @Override
-    public final Object h(int i, rrf rrfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new qrf(zzb);
-                }
-                return new pkf();
-            }
-            return new otf(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0001\u0000\u0001\u001b\u0002ဇ\u0000\u0003ဇ\u0001\u0004ဂ\u0002\u0005ဂ\u0003\u0006ဂ\u0004", new Object[]{"zzd", "zze", sjf.class, "zzf", "zzg", "zzh", "zzi", "zzj"});
-        }
-        return (byte) 1;
+    public final jp5 a0(px7 px7Var, String str, int i) {
+        Parcel R = R();
+        qtd.b(R, px7Var);
+        R.writeString(str);
+        R.writeInt(i);
+        Parcel P = P(R, 4);
+        jp5 T = px7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
+    }
+
+    public final jp5 b0(px7 px7Var, String str, boolean z, long j) {
+        Parcel R = R();
+        qtd.b(R, px7Var);
+        R.writeString(str);
+        R.writeInt(z ? 1 : 0);
+        R.writeLong(j);
+        Parcel P = P(R, 7);
+        jp5 T = px7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
+    }
+
+    public final jp5 c0(px7 px7Var, String str, int i, px7 px7Var2) {
+        Parcel R = R();
+        qtd.b(R, px7Var);
+        R.writeString(str);
+        R.writeInt(i);
+        qtd.b(R, px7Var2);
+        Parcel P = P(R, 8);
+        jp5 T = px7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 }

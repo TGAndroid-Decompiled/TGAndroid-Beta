@@ -1,13 +1,32 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PointF;
-import java.util.ArrayList;
-public final class a38 extends o87 {
-    public final j38 O0;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+public final class a38 extends s18 {
+    private Path p3;
+    public final oib q3;
 
-    public a38(j38 j38Var, Context context, PointF pointF, ArrayList arrayList, rm0 rm0Var, boolean z, m10 m10Var) {
-        super(context, pointF, arrayList, rm0Var, z, m10Var);
-        this.O0 = j38Var;
+    public a38(oib oibVar, Context context) {
+        super(context);
+        this.q3 = oibVar;
+        this.p3 = new Path();
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        ViewGroup barView;
+        oib oibVar = this.q3;
+        barView = oibVar.getBarView();
+        RectF rectF = ul.P;
+        rectF.set(ul.W1(oibVar.d1, barView.getLeft() - getLeft(), 0), ul.W1(oibVar.d1, barView.getTop() - getTop(), 0), ul.W1(oibVar.d1, barView.getRight() - getLeft(), getWidth()), ul.W1(oibVar.d1, barView.getBottom() - getTop(), getHeight()));
+        this.p3.rewind();
+        this.p3.addRoundRect(rectF, ul.M(32.0f), ul.M(32.0f), Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.p3);
+        super.draw(canvas);
+        canvas.restore();
     }
 }

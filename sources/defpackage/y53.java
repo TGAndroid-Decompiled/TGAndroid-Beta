@@ -1,96 +1,57 @@
 package defpackage;
 
-import android.graphics.Matrix;
-public final class y53 {
-    public float a;
-    public float b;
-    public float f;
-    public float h;
-    public boolean j;
-    public final a63 l;
-    public float c = 0.0f;
-    public float d = 0.0f;
-    public float e = 1.0f;
-    public final float g = 0.0f;
-    public float i = 0.0f;
-    public final Matrix k = new Matrix();
+import android.animation.ValueAnimator;
+public final class y53 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final e63 b;
+    public final float c;
+    public final float[] d;
+    public final float e;
+    public final float f;
 
-    public y53(a63 a63Var, int i, int i2) {
-        this.l = a63Var;
-        this.a = i;
-        this.b = i2;
-    }
-
-    public final float a() {
-        if ((this.h + this.g) % 180.0f != 0.0f) {
-            return this.a;
-        }
-        return this.b;
-    }
-
-    public final float b() {
-        if ((this.h + this.g) % 180.0f != 0.0f) {
-            return this.b;
-        }
-        return this.a;
-    }
-
-    public final boolean c() {
-        if (Math.abs(this.c) <= 1.0E-5f && Math.abs(this.d) <= 1.0E-5f && Math.abs(this.e - this.f) <= 1.0E-5f && Math.abs(this.i) <= 1.0E-5f && Math.abs(this.h) <= 1.0E-5f) {
-            return false;
-        }
-        return true;
-    }
-
-    public final void d(float f) {
-        Matrix matrix = this.k;
-        matrix.reset();
-        this.c = 0.0f;
-        this.d = 0.0f;
-        this.i = 0.0f;
-        this.h = f;
-        h();
-        float f2 = this.f;
+    public y53(e63 e63Var, float f, float[] fArr, float f2, float f3, byte b) {
+        this.a = b;
+        this.b = e63Var;
+        this.c = f;
+        this.d = fArr;
         this.e = f2;
-        matrix.postScale(f2, f2);
+        this.f = f3;
     }
 
-    public final void e(float f) {
-        this.i += f;
-        this.k.postRotate(f, 0.0f, 0.0f);
-    }
-
-    public final void f(float f, float f2, float f3) {
-        this.e *= f;
-        this.k.postScale(f, f, f2, f3);
-    }
-
-    public final void g(float f, float f2) {
-        this.c += f;
-        this.d += f2;
-        this.k.postTranslate(f, f2);
-    }
-
-    public final void h() {
-        float f;
-        float f2;
-        float f3 = this.h;
-        float f4 = this.g;
-        if ((f3 + f4) % 180.0f != 0.0f) {
-            f = this.b;
-        } else {
-            f = this.a;
-        }
-        if ((f3 + f4) % 180.0f != 0.0f) {
-            f2 = this.a;
-        } else {
-            f2 = this.b;
-        }
-        a63 a63Var = this.l;
-        if (a63Var.y) {
-            this.f = a63Var.a.getCropWidth() / f;
-        } else {
-            this.f = Math.max(a63Var.a.getCropWidth() / f, a63Var.a.getCropHeight() / f2);
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.f;
+        float f2 = this.e;
+        float[] fArr = this.d;
+        float f3 = this.c;
+        e63 e63Var = this.b;
+        switch (b) {
+            case 0:
+                float A = xg4.A(f3, 1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
+                float f4 = fArr[0];
+                float f5 = A / f4;
+                fArr[0] = f4 * f5;
+                e63Var.M.f(f5, f2, f);
+                e63Var.r(false);
+                return;
+            default:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float f6 = fArr[1];
+                float f7 = (f3 * floatValue) - f6;
+                fArr[1] = f6 + f7;
+                float f8 = fArr[2];
+                float f9 = (f2 * floatValue) - f8;
+                fArr[2] = f8 + f9;
+                c63 c63Var = e63Var.M;
+                float f10 = fArr[0];
+                c63Var.g(f7 * f10, f9 * f10);
+                float f11 = fArr[0];
+                float f12 = (((f - 1.0f) * floatValue) + 1.0f) / f11;
+                fArr[0] = f11 * f12;
+                e63Var.M.f(f12, 0.0f, 0.0f);
+                e63Var.r(false);
+                return;
         }
     }
 }

@@ -1,205 +1,126 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.HorizontalScrollView;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-public final class cm5 extends HorizontalScrollView {
-    public static final RectF w = new RectF();
-    public final hvb a;
-    public final um b;
-    public final um c;
-    public final LinearLayout d;
-    public final Paint e;
-    public final TextPaint f;
-    public boolean h;
-    public int n;
-    private final Path r;
-    private final Path s;
+import j$.util.Objects;
+import java.io.EOFException;
+import java.util.Arrays;
+public final class cm5 implements p9c {
+    public static final or4 f;
+    public static final or4 g;
+    public final p9c a;
+    public final or4 b;
+    public or4 c;
+    public byte[] d;
+    public int e;
 
-    public cm5(Context context, hvb hvbVar) {
-        super(context);
-        this.e = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.f = textPaint;
-        this.r = new Path();
-        this.s = new Path();
-        this.a = hvbVar;
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.d = linearLayout;
-        linearLayout.setLayerType(0, null);
-        linearLayout.setOrientation(0);
-        addView(linearLayout, j0f.x(-1, -1, 8388611));
-        textPaint.setTextSize(pl.M(13.0f));
-        textPaint.setTypeface(pl.o());
-        um umVar = new um(new Runnable(this) {
-            public final cm5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void run() {
-                byte b = r2;
-                int i = 0;
-                cm5 cm5Var = this.b;
-                switch (b) {
-                    case 0:
-                        cm5Var.invalidate();
-                        LinearLayout linearLayout2 = cm5Var.d;
-                        linearLayout2.invalidate();
-                        while (i < linearLayout2.getChildCount()) {
-                            linearLayout2.getChildAt(i).invalidate();
-                            i++;
-                        }
-                        return;
-                    default:
-                        cm5Var.invalidate();
-                        LinearLayout linearLayout3 = cm5Var.d;
-                        linearLayout3.invalidate();
-                        while (i < linearLayout3.getChildCount()) {
-                            linearLayout3.getChildAt(i).invalidate();
-                            i++;
-                        }
-                        return;
-                }
-            }
-        });
-        this.b = umVar;
-        umVar.g = 180L;
-        um umVar2 = new um(new Runnable(this) {
-            public final cm5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void run() {
-                byte b = r2;
-                int i = 0;
-                cm5 cm5Var = this.b;
-                switch (b) {
-                    case 0:
-                        cm5Var.invalidate();
-                        LinearLayout linearLayout2 = cm5Var.d;
-                        linearLayout2.invalidate();
-                        while (i < linearLayout2.getChildCount()) {
-                            linearLayout2.getChildAt(i).invalidate();
-                            i++;
-                        }
-                        return;
-                    default:
-                        cm5Var.invalidate();
-                        LinearLayout linearLayout3 = cm5Var.d;
-                        linearLayout3.invalidate();
-                        while (i < linearLayout3.getChildCount()) {
-                            linearLayout3.getChildAt(i).invalidate();
-                            i++;
-                        }
-                        return;
-                }
-            }
-        });
-        this.c = umVar2;
-        umVar2.g = 180L;
-        setVerticalScrollBarEnabled(false);
-        setHorizontalScrollBarEnabled(false);
+    static {
+        nr4 nr4Var = new nr4();
+        nr4Var.s = al7.n("application/id3");
+        f = new or4(nr4Var);
+        nr4 nr4Var2 = new nr4();
+        nr4Var2.s = al7.n("application/x-emsg");
+        g = new or4(nr4Var2);
     }
 
-    public final void a(int i, boolean z) {
-        this.n = i;
-        LinearLayout linearLayout = this.d;
-        boolean z2 = !z;
-        this.b.e(z2, linearLayout.getChildAt(i).getLeft());
-        this.c.e(z2, linearLayout.getChildAt(i).getRight());
-    }
-
-    public final void b(ArrayList arrayList, tj7 tj7Var) {
-        LinearLayout linearLayout = this.d;
-        linearLayout.removeAllViews();
-        for (int i = 0; i < arrayList.size(); i++) {
-            CharSequence charSequence = (CharSequence) arrayList.get(i);
-            tb tbVar = new tb(getContext(), (byte) 16);
-            tbVar.setDrawingCacheEnabled(false);
-            tbVar.setOnClickListener(new ie(this, i, tj7Var, (byte) 8));
-            tbVar.setPadding(pl.M(12.0f), pl.M(5.0f), pl.M(12.0f), pl.M(5.0f));
-            LinearLayout.LayoutParams o = j0f.o(-2, -2);
-            if (i < arrayList.size() - 1) {
-                o.rightMargin = pl.M(4.0f);
+    public cm5(p9c p9cVar, int i) {
+        this.a = p9cVar;
+        if (i != 1) {
+            if (i == 3) {
+                this.b = g;
+            } else {
+                eg6.i(to9.k(i, "Unknown metadataType: "));
+                throw null;
             }
-            tbVar.b = new asb(charSequence, this.f);
-            linearLayout.addView(tbVar, o);
+        } else {
+            this.b = f;
         }
+        this.d = new byte[0];
+        this.e = 0;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int v0;
-        int v02;
-        RectF rectF = w;
-        rectF.set(this.b.c(), 0.0f, this.c.c(), getMeasuredHeight());
-        this.r.rewind();
-        Path.Direction direction = Path.Direction.CW;
-        this.r.addRoundRect(rectF, pl.M(13.0f), pl.M(13.0f), direction);
-        this.r.close();
-        this.s.rewind();
-        Path path = this.s;
-        LinearLayout linearLayout = this.d;
-        path.addRect(0.0f, 0.0f, linearLayout.getMeasuredWidth(), getMeasuredHeight(), direction);
-        this.s.addRoundRect(rectF, pl.M(13.0f), pl.M(13.0f), Path.Direction.CCW);
-        this.s.close();
-        boolean z = this.h;
-        hvb hvbVar = this.a;
-        if (z) {
-            v0 = lvb.p1(0.1f, lvb.v0(lvb.Fi, hvbVar));
-        } else {
-            v0 = lvb.v0(lvb.y6, hvbVar) & 520093695;
-        }
-        Paint paint = this.e;
-        paint.setColor(v0);
-        canvas.drawPath(this.r, paint);
-        int v03 = lvb.v0(lvb.y6, hvbVar);
-        TextPaint textPaint = this.f;
-        textPaint.setColor(v03);
-        canvas.save();
-        canvas.clipPath(this.s);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-        if (this.h) {
-            v02 = lvb.v0(lvb.Fi, hvbVar);
-        } else {
-            v02 = lvb.v0(lvb.Y8, hvbVar);
-        }
-        textPaint.setColor(v02);
-        canvas.save();
-        canvas.clipPath(this.r);
-        for (int i = 0; i < linearLayout.getChildCount(); i++) {
-            View childAt = linearLayout.getChildAt(i);
-            if (rectF.right >= childAt.getLeft() && rectF.left <= childAt.getRight()) {
-                canvas.save();
-                canvas.translate(childAt.getLeft(), childAt.getTop());
-                childAt.draw(canvas);
-                canvas.restore();
+    public final void a(long j, int i, int i2, int i3, o9c o9cVar) {
+        this.c.getClass();
+        int i4 = this.e - i3;
+        r48 r48Var = new r48(Arrays.copyOfRange(this.d, i4 - i2, i4));
+        byte[] bArr = this.d;
+        System.arraycopy(bArr, i4, bArr, 0, i3);
+        this.e = i3;
+        String str = this.c.t;
+        or4 or4Var = this.b;
+        String str2 = or4Var.t;
+        String str3 = or4Var.t;
+        if (!Objects.equals(str, str2)) {
+            if ("application/x-emsg".equals(this.c.t)) {
+                k74 c = is.c(r48Var);
+                or4 a = c.a();
+                if (a != null && Objects.equals(str3, a.t)) {
+                    byte[] c2 = c.c();
+                    c2.getClass();
+                    r48Var = new r48(c2);
+                } else {
+                    or4 a2 = c.a();
+                    vnd.f("HlsSampleStreamWrapper", "Ignoring EMSG. Expected it to contain wrapped " + str3 + " but actual wrapped format: " + a2);
+                    return;
+                }
+            } else {
+                vnd.f("HlsSampleStreamWrapper", "Ignoring sample for unsupported format: " + this.c.t);
+                return;
             }
         }
-        canvas.restore();
+        int a3 = r48Var.a();
+        p9c p9cVar = this.a;
+        p9cVar.e(a3, r48Var);
+        p9cVar.a(j, i, a3, 0, o9cVar);
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        a(this.n, false);
+    public final void b(r48 r48Var, int i, int i2) {
+        int i3 = this.e + i;
+        byte[] bArr = this.d;
+        if (bArr.length < i3) {
+            bArr = Arrays.copyOf(bArr, (i3 / 2) + i3);
+            this.d = bArr;
+        }
+        r48Var.k(this.e, i, bArr);
+        this.e += i;
     }
 
-    public void setAccent(boolean z) {
-        this.h = z;
+    @Override
+    public final int c(d93 d93Var, int i, boolean z) {
+        int i2 = this.e + i;
+        byte[] bArr = this.d;
+        if (bArr.length < i2) {
+            bArr = Arrays.copyOf(bArr, (i2 / 2) + i2);
+            this.d = bArr;
+        }
+        int read = d93Var.read(bArr, this.e, i);
+        if (read == -1) {
+            if (z) {
+                return -1;
+            }
+            throw new EOFException();
+        }
+        this.e += read;
+        return read;
+    }
+
+    @Override
+    public final void e(int i, r48 r48Var) {
+        pvb.b(this, r48Var, i);
+    }
+
+    @Override
+    public final int f(d93 d93Var, int i, boolean z) {
+        return c(d93Var, i, z);
+    }
+
+    @Override
+    public final void g(or4 or4Var) {
+        this.c = or4Var;
+        this.a.g(this.b);
+    }
+
+    @Override
+    public final void d(long j) {
     }
 }

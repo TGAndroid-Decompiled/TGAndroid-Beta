@@ -1,35 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-public final class geb extends FrameLayout {
-    public wc8 a;
-    public long b;
-    public ArrayList c;
-    public boolean d;
-    public final kjb e;
+import org.telegram.messenger.support.LongSparseIntArray;
+public final class geb implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public geb(kjb kjbVar, Context context) {
-        super(context);
-        this.e = kjbVar;
-    }
-
-    public final void a(boolean z) {
-        if (this.d != z) {
-            this.d = z;
-            invalidate();
-            this.a.setIsVisible(z);
-            this.e.A();
-        }
+    public geb(adb adbVar, LongSparseIntArray longSparseIntArray) {
+        this.a = (byte) 1;
+        this.b = adbVar;
+        this.c = longSparseIntArray;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (!this.d) {
-            return;
-        }
-        super.dispatchDraw(canvas);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.geb.run():void");
+    }
+
+    public geb(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 }

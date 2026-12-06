@@ -1,46 +1,48 @@
 package defpackage;
-public final class ijd extends qjd {
-    public final transient int r;
-    public final transient int s;
-    public final qjd w;
+public final class ijd implements lkd {
+    public final byte a;
 
-    public ijd(qjd qjdVar, int i, int i2) {
-        super((byte) 2);
-        this.w = qjdVar;
-        this.r = i;
-        this.s = i2;
+    public ijd(int i) {
+        this.a = i;
     }
 
     @Override
-    public final Object get(int i) {
-        rif.a(i, this.s);
-        return this.w.get(i + this.r);
+    public final Class annotationType() {
+        return lkd.class;
     }
 
     @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof lkd) {
+                lkd lkdVar = (lkd) obj;
+                if (this.a == lkdVar.zza() && dkd.a.equals(lkdVar.zzb())) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public final int s() {
-        return this.w.s() + this.r;
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (dkd.a.hashCode() ^ 2041407134);
     }
 
     @Override
-    public final int size() {
-        return this.s;
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + dkd.a + ')';
     }
 
     @Override
-    public final Object[] v() {
-        return this.w.v();
+    public final int zza() {
+        return this.a;
     }
 
     @Override
-    public final qjd subList(int i, int i2) {
-        rif.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final dkd zzb() {
+        return dkd.a;
     }
 }

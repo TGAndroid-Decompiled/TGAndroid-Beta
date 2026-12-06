@@ -1,35 +1,23 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class yw5 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+import androidx.recyclerview.widget.RecyclerView;
+public final class yw5 extends ue9 {
+    public final l96 a;
+    public final lx5 b;
 
-    public yw5(TLRPC.TL_error tL_error, bw1 bw1Var, TLRPC.User user) {
-        this.a = (byte) 4;
-        this.b = tL_error;
-        this.d = bw1Var;
-        this.c = user;
+    public yw5(lx5 lx5Var, l96 l96Var) {
+        this.b = lx5Var;
+        this.a = l96Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yw5.run():void");
-    }
-
-    public yw5(Object obj, Object obj2, Object obj3, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = obj2;
-        this.b = obj3;
-    }
-
-    public yw5(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = obj2;
-        this.c = obj3;
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        lx5 lx5Var = this.b;
+        lx5Var.D0();
+        if (lx5Var.H1 && !lx5Var.G1) {
+            if (lx5Var.I1 - this.a.M0() < 10) {
+                lx5Var.z0();
+            }
+        }
     }
 }

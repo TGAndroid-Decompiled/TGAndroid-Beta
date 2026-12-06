@@ -1,85 +1,32 @@
 package defpackage;
 
-import android.text.Editable;
 import java.util.ArrayList;
-import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-public final class i22 implements qf8 {
-    public boolean a;
-    public final HashMap b;
-    public final ArrayList c;
-    public final w22 d;
+public final class i22 implements f42 {
+    public final b32 a;
 
-    public i22(w22 w22Var, HashMap hashMap, ArrayList arrayList) {
-        this.d = w22Var;
-        this.b = hashMap;
-        this.c = arrayList;
+    public i22(b32 b32Var) {
+        this.a = b32Var;
     }
 
     @Override
-    public final boolean d() {
-        return true;
+    public final void a(ArrayList arrayList, String str, boolean z, int i, long j, boolean z2) {
+        ((gw1) this.a.k1).Bb(arrayList, str, z, i, j, z2);
     }
 
     @Override
-    public final void r(int i, boolean z, boolean z2) {
-        String str;
-        if (!z) {
-            HashMap hashMap = this.b;
-            if (!hashMap.isEmpty() && !this.a) {
-                this.a = true;
-                ArrayList arrayList = new ArrayList();
-                int i2 = 0;
-                while (true) {
-                    ArrayList arrayList2 = this.c;
-                    if (i2 < arrayList2.size()) {
-                        Object obj = hashMap.get(arrayList2.get(i2));
-                        ?? obj2 = new Object();
-                        arrayList.add(obj2);
-                        at6 at6Var = (at6) obj;
-                        String str2 = at6Var.h;
-                        if (str2 != null) {
-                            obj2.c = str2;
-                        } else {
-                            obj2.l = at6Var;
-                        }
-                        obj2.e = at6Var.c;
-                        obj2.k = at6Var.s;
-                        CharSequence charSequence = at6Var.I;
-                        if (charSequence != null) {
-                            str = charSequence.toString();
-                        } else {
-                            str = null;
-                        }
-                        obj2.d = str;
-                        obj2.i = at6Var.n;
-                        obj2.j = at6Var.r;
-                        obj2.h = at6Var.x;
-                        TLRPC.BotInlineResult botInlineResult = at6Var.N;
-                        if (botInlineResult != null && at6Var.H) {
-                            obj2.m = botInlineResult;
-                            obj2.n = at6Var.O;
-                        }
-                        System.currentTimeMillis();
-                        i2++;
-                    } else {
-                        ((bw1) this.d.k1).v6(i, arrayList, z2);
-                        return;
-                    }
-                }
-            }
+    public final void b(TLRPC.TL_userContact_old2 tL_userContact_old2, boolean z, int i, long j) {
+        gw1 gw1Var = (gw1) this.a.k1;
+        if (gw1Var.r5()) {
+            tea g = tea.g(tL_userContact_old2, gw1Var.l6, gw1Var.F5, gw1Var.m4, null, null, z, i, 0);
+            g.K = gw1Var.X6();
+            g.O = 0L;
+            g.L = false;
+            g.Q = j;
+            g.R = gw1Var.j7();
+            g.T = gw1Var.y5;
+            gw1Var.getSendMessagesHelper().q0(g);
+            gw1Var.E4();
         }
-    }
-
-    @Override
-    public final void h() {
-    }
-
-    @Override
-    public final void l(Editable editable) {
-    }
-
-    @Override
-    public final void p() {
     }
 }

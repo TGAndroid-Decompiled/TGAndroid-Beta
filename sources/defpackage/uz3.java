@@ -1,86 +1,61 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class uz3 {
-    public static final ThreadLocal d = new ThreadLocal();
-    public final int a;
-    public final ofa b;
-    public volatile byte c = 0;
+import android.os.Bundle;
+import android.text.Editable;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.view.inputmethod.InputConnectionWrapper;
+import android.widget.EditText;
+public final class uz3 extends InputConnectionWrapper {
+    public final EditText a;
+    public final zj5 b;
 
-    public uz3(ofa ofaVar, int i) {
-        this.b = ofaVar;
-        this.a = i;
-    }
-
-    public final int a(int i) {
-        ok7 b = b();
-        int a = b.a(16);
-        if (a != 0) {
-            ByteBuffer byteBuffer = b.b;
-            int i2 = a + b.a;
-            return byteBuffer.getInt(byteBuffer.getInt(i2) + i2 + 4 + (i << 2));
-        }
-        return 0;
-    }
-
-    public final ok7 b() {
-        ThreadLocal threadLocal = d;
-        ok7 ok7Var = (ok7) threadLocal.get();
-        ok7 ok7Var2 = ok7Var;
-        if (ok7Var == null) {
-            ?? ipbVar = new ipb();
-            threadLocal.set(ipbVar);
-            ok7Var2 = ipbVar;
-        }
-        pk7 pk7Var = (pk7) this.b.a;
-        int a = pk7Var.a(6);
-        if (a != 0) {
-            int i = a + pk7Var.a;
-            int i2 = pk7Var.b.getInt(i) + i + 4 + (this.a << 2);
-            int i3 = pk7Var.b.getInt(i2) + i2;
-            ByteBuffer byteBuffer = pk7Var.b;
-            ok7Var2.b = byteBuffer;
-            if (byteBuffer != null) {
-                ok7Var2.a = i3;
-                int i4 = i3 - byteBuffer.getInt(i3);
-                ok7Var2.c = i4;
-                ok7Var2.d = ok7Var2.b.getShort(i4);
-                return ok7Var2;
-            }
-            ok7Var2.a = 0;
-            ok7Var2.c = 0;
-            ok7Var2.d = 0;
-        }
-        return ok7Var2;
-    }
-
-    public final String toString() {
+    public uz3(EditText editText, InputConnection inputConnection, EditorInfo editorInfo) {
+        super(inputConnection, false);
         int i;
-        int i2;
-        StringBuilder sb = new StringBuilder();
-        sb.append(super.toString());
-        sb.append(", id:");
-        ok7 b = b();
-        int a = b.a(4);
-        if (a != 0) {
-            i = b.b.getInt(a + b.a);
-        } else {
-            i = 0;
+        zj5 zj5Var = new zj5((byte) 19);
+        this.a = editText;
+        this.b = zj5Var;
+        if (pz3.j != null) {
+            pz3 a = pz3.a();
+            if (a.b() != 1 || editorInfo == null) {
+                return;
+            }
+            if (editorInfo.extras == null) {
+                editorInfo.extras = new Bundle();
+            }
+            hk hkVar = a.e;
+            hkVar.getClass();
+            Bundle bundle = editorInfo.extras;
+            vk7 vk7Var = (vk7) ((zfa) hkVar.c).a;
+            int a2 = vk7Var.a(4);
+            if (a2 != 0) {
+                i = vk7Var.b.getInt(a2 + vk7Var.a);
+            } else {
+                i = 0;
+            }
+            bundle.putInt("android.support.text.emoji.emojiCompat_metadataVersion", i);
+            editorInfo.extras.putBoolean("android.support.text.emoji.emojiCompat_replaceAll", false);
         }
-        sb.append(Integer.toHexString(i));
-        sb.append(", codepoints:");
-        ok7 b2 = b();
-        int a2 = b2.a(16);
-        if (a2 != 0) {
-            int i3 = a2 + b2.a;
-            i2 = b2.b.getInt(b2.b.getInt(i3) + i3);
-        } else {
-            i2 = 0;
+    }
+
+    @Override
+    public final boolean deleteSurroundingText(int i, int i2) {
+        Editable editableText = this.a.getEditableText();
+        this.b.getClass();
+        if (!fj2.y(this, editableText, i, i2, false) && !super.deleteSurroundingText(i, i2)) {
+            return false;
         }
-        for (int i4 = 0; i4 < i2; i4++) {
-            sb.append(Integer.toHexString(a(i4)));
-            sb.append(" ");
+        return true;
+    }
+
+    @Override
+    public final boolean deleteSurroundingTextInCodePoints(int i, int i2) {
+        Editable editableText = this.a.getEditableText();
+        this.b.getClass();
+        if (fj2.y(this, editableText, i, i2, true) || super.deleteSurroundingTextInCodePoints(i, i2)) {
+            return true;
         }
-        return sb.toString();
+        return false;
     }
 }

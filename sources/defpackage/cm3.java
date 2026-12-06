@@ -1,581 +1,352 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
+import android.view.TextureView;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.List;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public class cm3 extends sd9 implements ih3 {
-    public boolean E;
-    public boolean F;
-    public final int G;
-    public boolean H;
-    public boolean I;
-    public long J;
-    public boolean K;
-    public nl3 L;
-    public vj3 M;
-    public Drawable P;
-    public final zl3 Q;
-    public boolean R;
-    public final rl3 S;
-    public boolean T;
-    public final TLRPC.RequestPeerType U;
-    public boolean V;
-    public final long W;
-    public boolean a0;
-    public final Context c;
-    public ArrayList d;
-    public boolean e;
-    public int f;
-    public int h;
-    public boolean n;
-    public final int r;
-    public long s;
-    public int w;
-    public final boolean x;
-    public final ArrayList y;
-    public ArrayList N = new ArrayList();
-    public ArrayList O = new ArrayList();
-    public int X = 10;
-    public final LongSparseIntArray Y = new LongSparseIntArray();
-    public final HashMap Z = new HashMap();
-    public int b0 = -1;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class cm3 implements mkc {
+    public final byte a;
+    public final Object b;
 
-    static {
-        boolean z = e21.a;
-    }
-
-    public cm3(rl3 rl3Var, Context context, int i, int i2, boolean z, ArrayList arrayList, int i3, TLRPC.RequestPeerType requestPeerType) {
-        boolean z2;
-        this.c = context;
-        this.S = rl3Var;
-        this.h = i;
-        this.r = i2;
-        this.x = z;
-        if (i2 == 0 && i == 0 && !z) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.E = z2;
-        this.y = arrayList;
-        this.G = i3;
-        this.W = rl3Var.a3;
-        if (i2 == 0) {
-            ?? obj = new Object();
-            obj.a = new HashSet();
-            obj.b = new HashSet();
-            obj.c = new HashSet();
-            obj.d = new ArrayList();
-            obj.e = new sc(obj, (byte) 29);
-            this.Q = obj;
-        }
-        this.U = requestPeerType;
-    }
-
-    public static void E(View view, Drawable drawable) {
-        if (drawable != null) {
-            try {
-                jwb.x(view, drawable, lvb.b7, null, PorterDuff.Mode.MULTIPLY);
-            } catch (Exception e) {
-                ef4.g(e, true);
-                return;
-            }
-        }
-        int i = lvb.a7;
-        cc3 cc3Var = new cc3((byte) 19);
-        cc3 cc3Var2 = new cc3((byte) 20);
-        int P = jwb.P(i, -1, 0, 0.0f, null);
-        cc3Var2.e(P, view);
-        dwb w = jwb.w(101, view);
-        w.c(i, -1, 0, 0.0f, null);
-        w.n = cc3Var;
-        w.o = cc3Var2;
-        w.m = false;
-        w.g = P;
+    public cm3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final boolean D(ue9 ue9Var) {
-        int i = ue9Var.f;
-        if (i != 1 && i != 5 && i != 3 && i != 8 && i != 7 && i != 10 && i != 11 && i != 13 && i != 15 && i != 16 && i != 18 && i != 19 && i != 20) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int F() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cm3.F():int");
-    }
-
-    public final int G(long j) {
-        for (int i = 0; i < this.N.size(); i++) {
-            if (((am3) this.N.get(i)).c != null && ((am3) this.N.get(i)).c.id == j) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    public final int H(int i) {
-        if (this.F) {
-            i--;
-        }
-        if (this.E) {
-            i = zt2.k(2, i, kh7.s1(this.G).s);
-        }
-        if (this.n && this.h == 3) {
-            i--;
-        }
-        int i2 = this.h;
-        if (i2 != 11 && i2 != 13) {
-            if (i2 == 12) {
-                return i - 1;
-            }
-            return i;
-        }
-        return i - 2;
-    }
-
-    public final qg7 I() {
-        int i = this.h;
-        if (i != 7 && i != 8) {
-            return null;
-        }
-        return kh7.s1(this.G).N[this.h - 7];
-    }
-
-    public final Object J(int i) {
-        if (i >= 0 && i < this.N.size()) {
-            am3 am3Var = (am3) this.N.get(i);
-            String str = am3Var.l;
-            TLRPC.TL_contact tL_contact = am3Var.e;
-            if (str != null) {
-                return str;
-            }
-            TLRPC.Chat chat = am3Var.m;
-            if (chat != null) {
-                return chat;
-            }
-            TLRPC.User user = am3Var.n;
-            if (user != null) {
-                return user;
-            }
-            TLRPC.Dialog dialog = am3Var.c;
-            if (dialog != null) {
-                return dialog;
-            }
-            if (tL_contact != null) {
-                return kh7.s1(this.G).X1(Long.valueOf(tL_contact.user_id));
-            }
-            TLRPC.RecentMeUrl recentMeUrl = am3Var.d;
-            if (recentMeUrl != null) {
-                return recentMeUrl;
-            }
-            return null;
-        }
-        return null;
-    }
-
-    public final void N(td9 td9Var, boolean z) {
-        this.K = z;
-        for (int i = 0; i < td9Var.getChildCount(); i++) {
-            if (td9Var.getChildAt(i) instanceof mh3) {
-                ((mh3) td9Var.getChildAt(i)).f = z;
-            }
-        }
-        for (int i2 = 0; i2 < td9Var.getCachedChildCount(); i2++) {
-            if (td9Var.Q(i2) instanceof mh3) {
-                ((mh3) td9Var.Q(i2)).f = z;
-            }
-        }
-        for (int i3 = 0; i3 < td9Var.getHiddenChildCount(); i3++) {
-            if (td9Var.X(i3) instanceof mh3) {
-                ((mh3) td9Var.X(i3)).f = z;
-            }
-        }
-        for (int i4 = 0; i4 < td9Var.getAttachedScrapChildCount(); i4++) {
-            if (td9Var.P(i4) instanceof mh3) {
-                ((mh3) td9Var.P(i4)).f = z;
-            }
-        }
-    }
-
-    public boolean O() {
-        return false;
-    }
-
-    public final void P(boolean z) {
-        int i = this.G;
-        if (this.d != null) {
-            if (!z || SystemClock.elapsedRealtime() - this.J >= 2000) {
-                this.J = SystemClock.elapsedRealtime();
-                try {
-                    int currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
-                    Collections.sort(this.d, new jw2(kh7.s1(i), currentTime, (byte) 1));
-                    if (z) {
-                        f();
-                    }
-                } catch (Exception e) {
-                    ef4.g(e, true);
-                }
-            }
-        }
-    }
-
-    public final void Q() {
+    public final void a(Object obj) {
+        int i;
         boolean z;
-        if (this.r == 0 && this.h == 0 && !this.x && !kh7.s1(this.G).s.isEmpty()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.E = z;
-    }
-
-    public final void R() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cm3.R():void");
-    }
-
-    public final void S(rj3 rj3Var) {
-        if (this.a0) {
-            return;
-        }
-        this.a0 = true;
-        ArrayList arrayList = new ArrayList();
-        this.O = arrayList;
-        arrayList.addAll(this.N);
-        R();
-        ArrayList arrayList2 = new ArrayList(this.N);
-        ArrayList arrayList3 = this.O;
-        this.N = arrayList3;
-        u62 u62Var = new u62(this, arrayList2, (byte) 1);
-        arrayList3.size();
-        ro2 a = j48.a(u62Var, true);
-        this.a0 = false;
-        if (rj3Var != null) {
-            rj3Var.run();
-        }
-        this.N = arrayList2;
-        a.c(this);
-    }
-
-    @Override
-    public final int b() {
-        int size = this.N.size();
-        this.w = size;
-        return size;
-    }
-
-    @Override
-    public final long c(int i) {
-        return ((am3) this.N.get(i)).k;
-    }
-
-    @Override
-    public final int d(int i) {
-        return ((am3) this.N.get(i)).a;
-    }
-
-    @Override
-    public void f() {
-        if (this.a0) {
-            this.N = new ArrayList();
-        }
-        this.a0 = false;
-        R();
-        super.f();
-    }
-
-    @Override
-    public final void k(mh3 mh3Var) {
-        int i = this.G;
-        kh7.s1(i);
-        if (kh7.s1(i).O1().J(mh3Var.getDialogId())) {
-            rl3 rl3Var = this.S;
-            rl3Var.getOrCreateStoryViewer().getClass();
-            rl3Var.getOrCreateStoryViewer().H(rl3Var.getParentActivity(), mh3Var.getDialogId(), udb.a((td9) mh3Var.getParent()));
-        }
-    }
-
-    @Override
-    public final boolean l() {
-        return this.y.isEmpty();
-    }
-
-    @Override
-    public final void r() {
-        boolean z;
-        mdb O1 = kh7.s1(this.G).O1();
-        ArrayList arrayList = O1.h;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        if (O1.D(0, uh3.n(((TL_stories.PeerStories) arrayList.get(0)).peer)) != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        for (int i = 0; i < arrayList.size(); i++) {
-            long n = uh3.n(((TL_stories.PeerStories) arrayList.get(i)).peer);
-            if (!z || O1.D(0, n) != 0) {
-                arrayList2.add(Long.valueOf(n));
-            }
-        }
-        this.S.getOrCreateStoryViewer().K(this.c, null, arrayList2, 0, null, null, new udb(this.L, true), false);
-    }
-
-    @Override
-    public final void t(defpackage.ue9 r29, int r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cm3.t(ue9, int):void");
-    }
-
-    @Override
-    public final void u(mh3 mh3Var) {
-        this.S.c5(mh3Var);
-    }
-
-    @Override
-    public final ue9 x(ViewGroup viewGroup, int i) {
-        hvb hvbVar;
-        View view;
-        ?? vn4Var;
-        int i2;
-        mh3 mh3Var;
-        int i3;
-        int i4 = 7;
-        rl3 rl3Var = this.S;
-        long j = this.W;
-        Context context = this.c;
-        switch (i) {
+        TLRPC.User user;
+        nvb nvbVar;
+        nvb nvbVar2;
+        String str;
+        byte b = this.a;
+        boolean z2 = false;
+        boolean z3 = false;
+        int i2 = 0;
+        boolean z4 = false;
+        Object obj2 = this.b;
+        switch (b) {
             case 0:
-            case 21:
-                int i5 = this.h;
-                if (i5 != 2 && i5 != 15) {
-                    hvbVar = null;
-                    ?? mh3Var2 = new mh3(rl3Var, this.c, false, this.G, null);
-                    if (O()) {
-                        wl3 wl3Var = new wl3(this, (byte) 0);
-                        mh3Var2.K1 = true;
-                        mh3Var2.L1 = wl3Var;
-                    }
-                    mh3Var2.setArchivedPullAnimation(this.M);
-                    mh3Var2.setPreloader(this.Q);
-                    mh3Var2.setDialogCellDelegate(this);
-                    mh3Var2.setIsTransitionSupport(this.T);
-                    if (i == 21) {
-                        mh3Var2.H = new hla(mh3Var2.getContext(), mh3Var2, false, 2131231214, mh3Var2.K4);
-                        mh3Var2.G = true;
-                    }
-                    if (j != 0) {
-                        mh3Var2.P0 = true;
-                    }
-                    view = mh3Var2;
-                } else {
-                    hvbVar = null;
-                    view = new t19(context, null);
-                }
-                mh3Var = view;
-                if (this.h == 15) {
-                    jwb.h(lvb.d6, hvbVar, view);
-                    mh3Var = view;
-                    break;
-                }
-                break;
+                ((im3) obj2).M((TLRPC.User) obj);
+                return;
             case 1:
-            case 13:
-                vn4Var = new vn4(context, null);
-                vn4Var.setIsSingleCell(true);
-                if (i == 13) {
-                    i4 = 18;
-                }
-                vn4Var.setViewType(i4);
-                if (i4 == 18) {
-                    vn4Var.setIgnoreHeightCheck(true);
-                }
-                if (i == 13) {
-                    vn4Var.setItemsCount((int) ((pl.q.y * 0.5f) / pl.M(64.0f)));
-                }
-                mh3Var = vn4Var;
-                break;
+                qh7.s1(((pm3) obj2).Q).H3(null, (TLRPC.User) obj, null, 0, null, false, false);
+                return;
             case 2:
-                ?? pj5Var = new pj5(context);
-                pj5Var.setText(ag6.M0(2131746034, null));
-                TextView textView = new TextView(context);
-                zt2.s(textView, 1, 15.0f);
-                xq8.x(textView, lvb.L6, null, null, 2131746033);
-                int i6 = 3;
-                if (ag6.a0) {
-                    i2 = 3;
-                } else {
-                    i2 = 5;
+                TLRPC.User user2 = (TLRPC.User) obj;
+                j4a j4aVar = (j4a) ((wn3) obj2);
+                el3 el3Var = j4aVar.L0;
+                if (user2 != null) {
+                    xl3 xl3Var = el3Var.M0;
+                    if (xl3Var != null) {
+                        xl3Var.f3();
+                    }
+                    qh7.s1(el3Var.K0).H3(null, user2, null, 0, null, false, false);
+                    j4aVar.Q(user2.id, user2);
+                    return;
                 }
-                textView.setGravity(i2 | 16);
-                if (!ag6.a0) {
-                    i6 = 5;
-                }
-                pj5Var.addView(textView, j0f.d(-1, -1.0f, i6 | 48, 17.0f, 15.0f, 17.0f, 0.0f));
-                textView.setOnClickListener(new kj3(this, (byte) 1));
-                mh3Var = pj5Var;
-                break;
+                return;
             case 3:
-                ViewGroup b6Var = new b6(context, (byte) 11);
-                jwb.h(lvb.a7, null, b6Var);
-                View view2 = new View(context);
-                jwb.Z(view2, context, 2131231235, lvb.b7);
-                b6Var.addView(view2, j0f.c(-1.0f, -1));
-                mh3Var = b6Var;
-                break;
+                ip3 ip3Var = (ip3) obj2;
+                CharSequence charSequence = (CharSequence) obj;
+                if (charSequence != null) {
+                    if (ip3Var.r == 3) {
+                        String charSequence2 = charSequence.toString();
+                        if (!charSequence2.equals(ip3Var.B())) {
+                            if (ip3Var.J == null) {
+                                ip3Var.J = ip3Var.B();
+                            }
+                            ip3Var.G(false);
+                            ip3Var.y(charSequence2);
+                            ip3Var.w.setRevert(true);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                ip3Var.getClass();
+                return;
             case 4:
-                ?? hg0Var = new hg0(context);
-                ImageReceiver imageReceiver = new ImageReceiver(hg0Var);
-                hg0Var.h = imageReceiver;
-                hg0Var.n = new pc0((hvb) null);
-                hg0Var.x = pl.M(40.0f);
-                hg0Var.G = pl.M(10.0f);
-                hg0Var.I = nic.t0;
-                lvb.S(context);
-                imageReceiver.q0(pl.M(26.0f));
-                mh3Var = hg0Var;
-                break;
+                js3 js3Var = (js3) obj2;
+                lmc lmcVar = (lmc) obj;
+                k97 k97Var = js3Var.c;
+                if (k97Var != null) {
+                    k97Var.r0 = lmcVar;
+                    MediaController.z().j0(js3Var.c, false, true, false);
+                    return;
+                }
+                return;
             case 5:
-                mh3Var = new pm3(context);
-                break;
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
+                ((Runnable) obj2).run();
+                return;
             case 6:
-                mh3Var = new kic(context, 8, 0, false);
-                break;
+                dy3 dy3Var = (dy3) obj2;
+                ArrayList arrayList = (ArrayList) obj;
+                if (dy3Var != null) {
+                    dy3Var.run();
+                    return;
+                }
+                return;
             case 7:
-                View pj5Var2 = new pj5(context);
-                mh3Var = pj5Var2;
-                if (!rl3Var.O0) {
-                    pj5Var2.setPadding(0, 0, 0, pl.M(12.0f));
-                    mh3Var = pj5Var2;
-                    break;
+                p54 p54Var = (p54) obj2;
+                int intValue = ((Integer) obj).intValue();
+                if (p54Var.e) {
+                    i = 2;
+                } else if (p54Var.d) {
+                    i = 0;
+                } else {
+                    i = 1;
                 }
-                break;
+                if (intValue != i) {
+                    if (intValue == 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    p54Var.d = z;
+                    if (intValue == 2) {
+                        z2 = true;
+                    }
+                    p54Var.e = z2;
+                    tp0 tp0Var = p54Var.h;
+                    if (tp0Var != null) {
+                        tp0Var.a(Boolean.valueOf(p54Var.c), Boolean.valueOf(p54Var.d), Boolean.valueOf(p54Var.e));
+                    }
+                    if (p54Var.d && p54Var.getParentLayout() != null) {
+                        for (e eVar : p54Var.getParentLayout().getFragmentStack()) {
+                            if (eVar instanceof xl3) {
+                                pk3 pk3Var = ((xl3) eVar).H3;
+                                if (pk3Var.c()) {
+                                    pk3Var.a();
+                                }
+                            }
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
             case 8:
-                View mjaVar = new mja(context, (io9) null);
-                Drawable W0 = lvb.W0(context, 2131231235, lvb.b7);
-                qo2 qo2Var = new qo2(new ColorDrawable(lvb.w0(null, lvb.a7, false)), W0);
-                qo2Var.x = true;
-                mjaVar.setBackgroundDrawable(qo2Var);
-                E(mjaVar, W0);
-                mh3Var = mjaVar;
-                break;
+                Boolean bool = (Boolean) obj;
+                ((pk4) obj2).e.g0(true);
+                return;
             case 9:
-            case 12:
-            default:
-                View dsbVar = new dsb(context);
-                mh3Var = dsbVar;
-                if (this.h == 15) {
-                    jwb.h(lvb.d6, null, dsbVar);
-                    mh3Var = dsbVar;
-                    break;
-                }
-                break;
+                un4 un4Var = (un4) obj2;
+                un4Var.h(-1.0f);
+                ul.f3(new zh4(un4Var, (Runnable) obj, (byte) 7), 80L);
+                return;
             case 10:
-                mh3Var = new bm3(this, context);
-                break;
+                ((hx4) obj2).s.animate().translationY(((-((Integer) obj).intValue()) / 2.0f) + ul.M(80.0f)).setDuration(250L).setInterpolator(jb.w).start();
+                return;
             case 11:
-                View yl3Var = new yl3(this, context);
-                Drawable W02 = lvb.W0(context, 2131231235, lvb.b7);
-                qo2 qo2Var2 = new qo2(new ColorDrawable(lvb.w0(null, lvb.a7, false)), W02);
-                qo2Var2.x = true;
-                yl3Var.setBackgroundDrawable(qo2Var2);
-                E(yl3Var, W02);
-                mh3Var = yl3Var;
-                break;
-            case 14:
-                pj5 pj5Var3 = new pj5(this.c, lvb.f7, 16, 0, false, null);
-                pj5Var3.setHeight(32);
-                pj5Var3.setClickable(false);
-                mh3Var = pj5Var3;
-                break;
-            case 15:
-                ?? linearLayout = new LinearLayout(context);
-                linearLayout.b = new ArrayList();
-                linearLayout.setOrientation(1);
-                jwb.h(lvb.a7, null, linearLayout);
-                mh3Var = linearLayout;
-                break;
-            case 16:
-                mh3Var = new xl3(this, context);
-                break;
-            case 17:
-                mh3Var = new qm3(context);
-                break;
-            case 18:
-                vn4Var = new h82(context, (byte) 7);
-                mh3Var = vn4Var;
-                break;
-            case 19:
-                ViewGroup bm3Var = new bm3(this, context);
-                bm3Var.addView(new ls(this.c, this.G, null, new vl3(this, (byte) 1), null), j0f.d(-1, -1.0f, 17, 0.0f, -40.0f, 0.0f, 0.0f));
-                mh3Var = bm3Var;
-                break;
-            case 20:
-                mh3Var = new q95(context, null);
-                break;
-            case 22:
-                mh3Var = new pj5(context);
-                break;
-            case 23:
-                mh3 mh3Var3 = new mh3(rl3Var, this.c, false, this.G, null);
-                if (j != 0) {
-                    mh3Var3.P0 = true;
-                    mh3Var3.Q0 = true;
+                ((pz4) obj2).F((TLObject) obj);
+                return;
+            case 12:
+                Boolean bool2 = (Boolean) obj;
+                ((v15) obj2).a();
+                return;
+            case 13:
+                ua uaVar = (ua) obj2;
+                if (((String) obj) == null) {
+                    z4 = true;
                 }
-                mh3Var = mh3Var3;
-                break;
+                uaVar.a(Boolean.valueOf(z4));
+                return;
+            case 14:
+                String str2 = (String) obj;
+                h95.m("approve session", str2);
+                ((v85) obj2).a(str2);
+                return;
+            case 15:
+                y95 y95Var = (y95) obj2;
+                y95Var.w = y95Var.d[((Integer) obj).intValue()];
+                y95Var.Z(true);
+                return;
+            case 16:
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) obj;
+                ((id5) obj2).c();
+                return;
+            case 17:
+                Object[] objArr = (Object[]) obj;
+                ((ok5) obj2).c(true);
+                return;
+            case 18:
+                xk5 xk5Var = (xk5) obj2;
+                xk5Var.f = (ArrayList) obj;
+                ya yaVar = xk5Var.a;
+                if (yaVar.H) {
+                    yaVar.h3.O(true);
+                    return;
+                }
+                return;
+            case 19:
+                ku5 ku5Var = (ku5) obj2;
+                zja zjaVar = (zja) obj;
+                ph9 ph9Var = ku5Var.a;
+                if (zjaVar != null) {
+                    float currentWeight = ph9Var.getCurrentWeight();
+                    zjaVar.f = currentWeight;
+                    double d = ku5Var.p;
+                    if (d > 0.0d) {
+                        zjaVar.f = (float) ((d / ku5Var.q) * currentWeight);
+                    }
+                    if (zjaVar.a.n() == 4) {
+                        zjaVar.k *= zjaVar.f;
+                    }
+                }
+                a48 painting = ph9Var.getPainting();
+                if (painting.L == null) {
+                    painting.f.f(new w38(painting, zjaVar, (byte) 1));
+                    return;
+                }
+                return;
+            case 20:
+                Boolean bool3 = (Boolean) obj;
+                String str3 = LaunchActivity.C1;
+                ((i56) obj2).run();
+                return;
+            case 21:
+                ((z86) obj2).k1((HashMap) obj);
+                return;
+            case 22:
+                sa6 sa6Var = (sa6) obj2;
+                Long l = (Long) obj;
+                int i3 = sa6Var.b;
+                sa6Var.c();
+                if (l != null && l.longValue() > 0) {
+                    user = qh7.s1(i3).X1(l);
+                } else {
+                    user = null;
+                }
+                if (user != null && user.bot) {
+                    nr0.a(LaunchActivity.S(), i3, user);
+                    return;
+                } else {
+                    pvb.x(null, 2131747813, sa6.d(), null);
+                    return;
+                }
+            case 23:
+                Boolean bool4 = (Boolean) obj;
+                ((ed6) obj2).d0();
+                return;
+            case 24:
+                rl6 rl6Var = (rl6) obj2;
+                String str4 = (String) obj;
+                if4.b("LoginBilling purchased done " + str4);
+                if ("CANCELLED".equalsIgnoreCase(str4)) {
+                    rl6Var.b.setLoading(false);
+                    return;
+                }
+                return;
+            case 25:
+                hm6 hm6Var = (hm6) obj2;
+                List list = (List) obj;
+                if (hm6Var.o()) {
+                    if (list != null && !list.isEmpty()) {
+                        Context context = hm6Var.getContext();
+                        pi0 a = im4.a(context, (slc) list.get(0));
+                        im6 im6Var = hm6Var.h0;
+                        nvbVar = ((e) im6Var).resourceProvider;
+                        zqb zqbVar = new zqb(context, nvbVar);
+                        if (a.b != null) {
+                            zqbVar.g(fg6.M0(2131750481, null), a.b, null, null);
+                        }
+                        if (a.a >= 0) {
+                            zqbVar.g(fg6.M0(2131750478, null), fg6.a0(null, null, 2131750477, Integer.valueOf(a.a + 1)), null, null);
+                        }
+                        if (a.c != null) {
+                            String M0 = fg6.M0(2131750479, null);
+                            if (a.c.startsWith("+")) {
+                                str = ud8.g().f(a.c);
+                            } else {
+                                str = a.c;
+                            }
+                            zqbVar.g(M0, str, null, null);
+                        }
+                        FrameLayout frameLayout = new FrameLayout(context);
+                        frameLayout.addView(zqbVar, n0f.d(-1, -2.0f, 55, 24.0f, 4.0f, 24.0f, 4.0f));
+                        boolean[] zArr = new boolean[1];
+                        nvbVar2 = ((e) im6Var).resourceProvider;
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, nvbVar2, context);
+                        String M02 = fg6.M0(2131750475, null);
+                        wd wdVar = alertDialog$Builder.a;
+                        wdVar.S = M02;
+                        wdVar.U = fg6.M0(2131750476, null);
+                        alertDialog$Builder.n(frameLayout);
+                        alertDialog$Builder.j(fg6.M0(2131750480, null), new c64(hm6Var, zArr, (byte) 27));
+                        alertDialog$Builder.g(fg6.M0(2131752563, null), null);
+                        wdVar.setOnDismissListener(new rf(hm6Var, wdVar, zArr, (byte) 6));
+                        hm6Var.d0 = wdVar;
+                        wdVar.show();
+                        return;
+                    }
+                    hm6Var.t(false);
+                    return;
+                }
+                return;
+            case 26:
+                h38 h38Var = (h38) obj2;
+                TextureView textureView = (TextureView) obj;
+                h38Var.y0 = textureView;
+                if (textureView != null) {
+                    h38Var.s0.addView(textureView, 0);
+                    return;
+                }
+                return;
+            case 27:
+                ma7 ma7Var = (ma7) obj2;
+                Integer num = (Integer) obj;
+                ArrayList arrayList2 = ma7Var.e.a;
+                r97 r97Var = ma7Var.f;
+                if (((ja7) arrayList2.get(r97Var.getCurrentPosition())).a != num.intValue()) {
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 < arrayList2.size()) {
+                            if (((ja7) arrayList2.get(i4)).a == num.intValue()) {
+                                i2 = i4;
+                            } else {
+                                i4++;
+                            }
+                        }
+                    }
+                    if (r97Var.getCurrentPosition() != i2) {
+                        r97Var.E(i2);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 28:
+                ga7 ga7Var = (ga7) obj2;
+                ga7Var.n.y(ga7Var.f.U((View) obj));
+                return;
+            default:
+                kb7 kb7Var = (kb7) obj2;
+                Integer num2 = (Integer) obj;
+                kb7Var.getClass();
+                if (num2.intValue() - kb7Var.d.d > ul.M(20.0f)) {
+                    z3 = true;
+                }
+                kb7Var.b0 = z3;
+                float f = kb7Var.c0;
+                if (z3) {
+                    f = Math.min(f, (kb7Var.F.getHeight() - num2.intValue()) - kb7Var.d0.getMeasuredHeight());
+                }
+                kb7Var.d0.animate().translationY(f - kb7Var.d0.getTop()).setDuration(250L).setInterpolator(jb.w).start();
+                return;
         }
-        if (i != 5 && i != 19) {
-            i3 = -2;
-        } else {
-            i3 = -1;
-        }
-        mh3Var.setLayoutParams(new ge9(-1, i3));
-        return new ue9(mh3Var);
-    }
-
-    @Override
-    public final void y(ue9 ue9Var) {
-        View view = ue9Var.a;
-        if (view instanceof mh3) {
-            mh3 mh3Var = (mh3) view;
-            mh3Var.a0(this.I, false);
-            mh3Var.d0(this.y.contains(Long.valueOf(mh3Var.getDialogId())), false);
-        }
-    }
-
-    public void K() {
-    }
-
-    public void L() {
-    }
-
-    public void M(TLRPC.User user) {
-    }
-
-    @Override
-    public void o(mh3 mh3Var) {
-    }
-
-    @Override
-    public void v(mh3 mh3Var) {
     }
 }

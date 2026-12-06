@@ -1,87 +1,33 @@
 package defpackage;
-public final class v7f implements u9f {
-    public final nqe a;
-    public final jcf b;
-    public final uxe c;
 
-    public v7f(jcf jcfVar, uxe uxeVar, nqe nqeVar) {
-        this.b = jcfVar;
-        uxeVar.getClass();
-        this.c = uxeVar;
-        this.a = nqeVar;
-    }
-
-    @Override
-    public final boolean a(Object obj) {
-        this.c.getClass();
-        zt2.t(obj);
-        throw null;
-    }
-
-    @Override
-    public final void b(Object obj) {
-        this.b.getClass();
-        ((l0f) obj).zzb.e = false;
-        this.c.getClass();
-        zt2.t(obj);
-        throw null;
-    }
-
-    @Override
-    public final void c(Object obj, hpe hpeVar) {
-        this.c.getClass();
-        zt2.t(obj);
-        throw null;
-    }
-
-    @Override
-    public final void d(Object obj, byte[] bArr, int i, int i2, tnd tndVar) {
-        l0f l0fVar = (l0f) obj;
-        if (l0fVar.zzb == ncf.f) {
-            l0fVar.zzb = ncf.b();
-        }
-        obj.getClass();
-        throw new ClassCastException();
-    }
-
-    @Override
-    public final void e(l0f l0fVar, l0f l0fVar2) {
-        caf.h(this.b, l0fVar, l0fVar2);
-    }
-
-    @Override
-    public final boolean f(l0f l0fVar, l0f l0fVar2) {
-        this.b.getClass();
-        if (!l0fVar.zzb.equals(l0fVar2.zzb)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int g(l0f l0fVar) {
-        this.b.getClass();
-        return l0fVar.zzb.hashCode();
-    }
-
-    @Override
-    public final Object zza() {
-        return ((h0f) ((l0f) this.a).d(5)).e();
-    }
-
-    @Override
-    public final int zzb(Object obj) {
-        this.b.getClass();
-        ncf ncfVar = ((l0f) obj).zzb;
-        int i = ncfVar.d;
-        if (i != -1) {
-            return i;
-        }
-        int i2 = 0;
-        for (int i3 = 0; i3 < ncfVar.a; i3++) {
-            i2 += jwe.i(3, (pve) ncfVar.c[i3]) + jwe.s(2, ncfVar.b[i3] >>> 3) + (jwe.t(8) << 1);
-        }
-        ncfVar.d = i2;
-        return i2;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public abstract class v7f {
+    public static FrameLayout a(Activity activity, nvb nvbVar, int i, int i2, String str, String str2) {
+        FrameLayout frameLayout = new FrameLayout(activity);
+        ImageView imageView = new ImageView(activity);
+        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
+        imageView.setImageResource(i);
+        frameLayout.addView(imageView, n0f.d(24, 24.0f, 51, 0.0f, 8.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(activity);
+        linearLayout.setOrientation(1);
+        TextView textView = new TextView(activity);
+        textView.setTextColor(svb.w0(svb.j5, nvbVar));
+        textView.setTypeface(ul.o());
+        textView.setTextSize(0, ul.M(14.0f));
+        textView.setText(str);
+        linearLayout.addView(textView, n0f.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
+        TextView textView2 = new TextView(activity);
+        textView2.setTextColor(svb.w0(svb.z6, nvbVar));
+        textView2.setTextSize(0, ul.M(14.0f));
+        textView2.setText(str2);
+        linearLayout.addView(textView2, n0f.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
+        frameLayout.addView(linearLayout, n0f.d(-1, -2.0f, 55, 41.0f, 0.0f, 0.0f, 0.0f));
+        return frameLayout;
     }
 }

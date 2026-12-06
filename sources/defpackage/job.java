@@ -1,8 +1,4 @@
 package defpackage;
-
-import android.media.MediaRouter2;
-public abstract class job {
-    public static boolean a(MediaRouter2 mediaRouter2) {
-        return mediaRouter2.showSystemOutputSwitcher();
-    }
+public interface job {
+    Object f();
 }

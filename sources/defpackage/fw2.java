@@ -1,41 +1,59 @@
 package defpackage;
 
-import android.content.Context;
+import android.view.ViewPropertyAnimator;
+import java.util.ArrayList;
 import org.telegram.ui.ContactsActivity;
-public final class fw2 extends kw2 {
-    public final ContactsActivity P;
+public final class fw2 implements Runnable {
+    public final byte a;
+    public final ContactsActivity b;
 
-    public fw2(ContactsActivity contactsActivity, Context context, int i, boolean z, lm6 lm6Var, int i2) {
-        super(context, i, z, lm6Var, i2);
-        this.P = contactsActivity;
+    public fw2(ContactsActivity contactsActivity, byte b) {
+        this.a = b;
+        this.b = contactsActivity;
     }
 
     @Override
-    public final int R() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fw2.R():int");
-    }
-
-    @Override
-    public final void f() {
-        boolean z = false;
-        X(false);
-        ContactsActivity contactsActivity = this.P;
-        td9 td9Var = contactsActivity.d;
-        if (td9Var != null && td9Var.getAdapter() == this) {
-            int b = b();
-            boolean z2 = contactsActivity.G;
-            td9 td9Var2 = contactsActivity.d;
-            if (z2) {
-                if (b != 2) {
-                    z = true;
-                }
-                td9Var2.setFastScrollVisible(z);
+    public final void run() {
+        float f;
+        int i;
+        byte b = this.a;
+        ContactsActivity contactsActivity = this.b;
+        switch (b) {
+            case 0:
+                contactsActivity.f0 = null;
                 return;
-            }
-            if (b != 0) {
-                z = true;
-            }
-            td9Var2.setFastScrollVisible(z);
+            default:
+                xa4 xa4Var = contactsActivity.a;
+                if (contactsActivity.r) {
+                    f = 0.0f;
+                } else {
+                    f = 1.0f;
+                }
+                xa4Var.c(f);
+                kw2 kw2Var = contactsActivity.b;
+                float f2 = xa4Var.f;
+                ArrayList arrayList = kw2Var.O;
+                kw2Var.M = f2;
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    ((f76) arrayList.get(i2)).setLetterProgress(f2);
+                }
+                kw2 kw2Var2 = contactsActivity.b;
+                if (contactsActivity.r) {
+                    i = 1;
+                } else {
+                    i = 2;
+                }
+                kw2Var2.Y(i, false);
+                contactsActivity.d.z0(0);
+                ViewPropertyAnimator withEndAction = contactsActivity.d.animate().alpha(1.0f).setDuration(220L).setInterpolator(n63.h).withEndAction(new fw2(contactsActivity, (byte) 0));
+                contactsActivity.f0 = withEndAction;
+                withEndAction.start();
+                if (contactsActivity.r) {
+                    xa4Var.e = (byte) 80;
+                    xa4Var.a(1.0f);
+                    return;
+                }
+                return;
         }
     }
 }

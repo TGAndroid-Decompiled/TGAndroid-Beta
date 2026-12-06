@@ -1,89 +1,71 @@
 package defpackage;
-
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.WallpapersListActivity;
-public final class pf2 implements View.OnClickListener {
+public final class pf2 implements Runnable {
     public final byte a;
-    public final eg2 b;
+    public final rf2 b;
 
-    public pf2(eg2 eg2Var, byte b) {
+    public pf2(rf2 rf2Var, byte b) {
         this.a = b;
-        this.b = eg2Var;
+        this.b = rf2Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        eg2 eg2Var = this.b;
-        switch (b) {
+    public final void run() {
+        boolean z;
+        int i;
+        byte b;
+        byte b2 = this.a;
+        rf2 rf2Var = this.b;
+        switch (b2) {
             case 0:
-                w22 w22Var = eg2Var.N1;
-                k22 k22Var = w22Var.H1;
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = w22Var.p1;
-                vn vnVar = eg2Var.P1;
-                if (k22Var == chatAttachAlertPhotoLayout) {
-                    vnVar.setText(ag6.M0(2131752095, null));
-                    w22 w22Var2 = eg2Var.N1;
-                    if (w22Var2.x1 == null) {
-                        k22[] k22VarArr = w22Var2.F1;
-                        Context context = w22Var2.getContext();
-                        hvb hvbVar = w22Var2.a;
-                        ?? k22Var2 = new k22(w22Var2, hvbVar, context);
-                        k22Var2.K = pl.M(80.0f);
-                        k22Var2.N = (byte) 3;
-                        su suVar = new su(k22Var2, context, hvbVar, (byte) 7);
-                        k22Var2.J = suVar;
-                        kz0 kz0Var = new kz0(k22Var2, context);
-                        k22Var2.M = kz0Var;
-                        suVar.setAdapter(kz0Var);
-                        suVar.setClipToPadding(false);
-                        suVar.setItemAnimator(null);
-                        suVar.setLayoutAnimation(null);
-                        suVar.setVerticalScrollBarEnabled(false);
-                        jwb.l(suVar, 21, lvb.A5, hvbVar);
-                        k22Var2.addView(suVar, j0f.c(-1.0f, -1));
-                        k22Var2.a(suVar);
-                        suVar.setOnScrollListener(new y(k22Var2, (byte) 18));
-                        yr0 yr0Var = new yr0(k22Var2, k22Var2.K, (byte) 1);
-                        k22Var2.L = yr0Var;
-                        yr0Var.O = new as1(k22Var2, (byte) 1);
-                        suVar.setLayoutManager(yr0Var);
-                        w22Var2.x1 = k22Var2;
-                        k22VarArr[13] = k22Var2;
-                        k22Var2.setDelegate(new tw(w22Var2, (byte) 4));
-                    }
-                    w22Var2.d1(w22Var2.x1);
-                    u32 u32Var = eg2Var.N1.x1;
-                    boolean z = eg2Var.C1;
-                    kz0 kz0Var2 = u32Var.M;
-                    ((ArrayList) kz0Var2.e).clear();
-                    WallpapersListActivity.A0((ArrayList) kz0Var2.e, z);
-                    kz0Var2.f();
-                    return;
-                }
-                vnVar.setText(ag6.M0(2131745209, null));
-                w22 w22Var3 = eg2Var.N1;
-                w22Var3.d1(w22Var3.p1);
-                return;
-            case 1:
-                if (eg2Var.E0()) {
-                    eg2Var.I0(true);
-                    eg2Var.P0(true);
-                    return;
-                }
-                eg2Var.dismiss();
-                return;
-            case 2:
-                if (eg2Var.I1 == null) {
-                    eg2Var.K0(!eg2Var.C1);
-                    return;
-                }
+                rf2Var.c(true);
                 return;
             default:
-                eg2Var.z0(false);
+                rf2Var.e = rf2Var.b();
+                byte b3 = rf2Var.f;
+                byte b4 = rf2Var.h;
+                gw1 gw1Var = rf2Var.a;
+                if (rf2Var.b == null) {
+                    if (gw1Var.getUserConfig().e() == gw1Var.a()) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    if (z) {
+                        i = 3;
+                    } else {
+                        i = 0;
+                    }
+                    ?? ib9Var = new ib9(i, gw1Var.getCurrentAccount(), gw1Var.getResourceProvider(), rf2Var.getContext(), rf2Var.a);
+                    ib9Var.n1 = 1.0f;
+                    ib9Var.setWillNotDraw(false);
+                    rf2Var.b = ib9Var;
+                    int M = ul.M(4.0f);
+                    if (fg6.a0) {
+                        b = 0;
+                    } else {
+                        b = b4;
+                    }
+                    int i2 = M + b;
+                    int M2 = ul.M(4.0f);
+                    int M3 = ul.M(4.0f);
+                    if (!fg6.a0) {
+                        b4 = 0;
+                    }
+                    ib9Var.setPadding(i2, M2, M3 + b4, ul.M(b3));
+                    rf2Var.b.setDelegate(new mhd(rf2Var));
+                    rf2Var.b.setClipChildren(false);
+                    rf2Var.b.setClipToPadding(false);
+                    rf2Var.addView(rf2Var.b, n0f.e(-2, b3 + 70, 5));
+                }
+                rf2Var.c(false);
+                if (rf2Var.b.isEnabled()) {
+                    rf2Var.y = true;
+                    rf2Var.b.m(rf2Var.e, gw1Var.s8, true);
+                    rf2Var.b.p(false);
+                    return;
+                }
+                rf2Var.y = false;
+                rf2Var.b.setTransitionProgress(1.0f);
                 return;
         }
     }

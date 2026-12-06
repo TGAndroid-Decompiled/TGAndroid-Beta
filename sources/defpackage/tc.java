@@ -1,132 +1,68 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-public final class tc extends View implements evb {
-    public final ImageReceiver a;
-    public final String b;
-    public final String c;
-    public final TextPaint d;
-    public StaticLayout e;
-    public float f;
-    public float h;
-    public final TextPaint n;
-    public StaticLayout r;
-    public float s;
-    public float w;
-    public final hvb x;
+import j$.util.Base64;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.tl.TL_aicompose;
+public final class tc {
+    public final int a;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public final ArrayList b = new ArrayList();
+    public int f = -1;
+    public long g = 0;
 
-    public tc(android.content.Context r9, defpackage.ws6 r10, java.lang.String r11, int r12, defpackage.hvb r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tc.<init>(android.content.Context, ws6, java.lang.String, int, hvb):void");
+    public tc(int i) {
+        this.a = i;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float paddingLeft = getPaddingLeft();
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(paddingLeft, (getMeasuredHeight() - pl.M(30.0f)) / 2.0f, pl.M(30.0f), pl.M(30.0f));
-        imageReceiver.h(canvas, null);
-        float M = paddingLeft + pl.M(30.0f) + pl.M(12.0f);
-        if (this.e != null) {
-            canvas.save();
-            canvas.translate(M - this.h, (getMeasuredHeight() - this.e.getHeight()) / 2.0f);
-            this.e.draw(canvas);
-            M = M + this.f + pl.M(6.0f);
-            canvas.restore();
-        }
-        if (this.r != null) {
-            canvas.save();
-            canvas.translate(M - this.w, pl.O(1.6f) + ((getMeasuredHeight() - this.r.getHeight()) / 2.0f));
-            this.r.draw(canvas);
-            canvas.restore();
+    public final void a() {
+        this.g = 0L;
+        if (this.d) {
+            b();
         }
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.I();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.K();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        float f2;
-        float f3;
-        int size = (((View.MeasureSpec.getSize(i) - pl.M(30.0f)) - pl.M(12.0f)) - getPaddingLeft()) - getPaddingRight();
-        StaticLayout staticLayout = this.e;
-        if (staticLayout == null || staticLayout.getWidth() != size) {
-            TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-            String str = this.b;
-            TextPaint textPaint = this.d;
-            CharSequence ellipsize = TextUtils.ellipsize(str, textPaint, size, truncateAt);
-            int max = Math.max(0, size);
-            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-            StaticLayout staticLayout2 = new StaticLayout(ellipsize, textPaint, max, alignment, 1.0f, 0.0f, false);
-            this.e = staticLayout2;
-            int lineCount = staticLayout2.getLineCount();
-            float f4 = 0.0f;
-            if (lineCount > 0) {
-                f = this.e.getLineLeft(0);
-            } else {
-                f = 0.0f;
+    public final void b() {
+        ArrayList arrayList = this.b;
+        boolean z = this.e;
+        int i = this.a;
+        if (!z) {
+            this.e = true;
+            try {
+                String string = qh7.s1(i).a4.getString("ai_styles", null);
+                if (string != null) {
+                    SerializedData serializedData = new SerializedData(Base64.getDecoder().decode(string));
+                    TL_aicompose.Tones TLdeserialize = TL_aicompose.Tones.TLdeserialize(serializedData, serializedData.readInt32(true), true);
+                    if (TLdeserialize instanceof TL_aicompose.TL_tones) {
+                        this.c = ((TL_aicompose.TL_tones) TLdeserialize).hash;
+                        arrayList.clear();
+                        arrayList.addAll(((TL_aicompose.TL_tones) TLdeserialize).tones);
+                    }
+                }
+            } catch (Exception e) {
+                if4.g(e, true);
             }
-            this.h = f;
-            if (this.e.getLineCount() > 0) {
-                f2 = this.e.getLineWidth(0);
-            } else {
-                f2 = 0.0f;
-            }
-            this.f = f2;
-            int M = size - ((int) (f2 + pl.M(8.0f)));
-            TextPaint textPaint2 = this.n;
-            StaticLayout staticLayout3 = new StaticLayout(TextUtils.ellipsize(this.c, textPaint2, M, truncateAt), textPaint2, Math.max(0, M), alignment, 1.0f, 0.0f, false);
-            this.r = staticLayout3;
-            if (staticLayout3.getLineCount() > 0) {
-                f3 = this.r.getLineLeft(0);
-            } else {
-                f3 = 0.0f;
-            }
-            this.w = f3;
-            if (this.r.getLineCount() > 0) {
-                f4 = this.r.getLineWidth(0);
-            }
-            this.s = f4;
         }
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            setMeasuredDimension((int) Math.min(pl.M(12.0f) + pl.M(30.0f) + getPaddingLeft() + this.f + pl.M(8.0f) + this.s + getPaddingRight(), View.MeasureSpec.getSize(i)), pl.M(48.0f));
-        } else if (View.MeasureSpec.getMode(i) == 1073741824) {
-            setMeasuredDimension(View.MeasureSpec.getSize(i), pl.M(48.0f));
+        if (this.f < 0 && System.currentTimeMillis() - this.g >= 1800000) {
+            TL_aicompose.getTones gettones = new TL_aicompose.getTones();
+            gettones.hash = this.c;
+            this.f = ConnectionsManager.getInstance(i).sendRequestTyped(gettones, new sc((byte) 0), new c(this, (byte) 9));
         }
     }
 
-    @Override
-    public final void updateColors() {
-        TextPaint textPaint = this.n;
-        try {
-            int v0 = lvb.v0(lvb.E8, this.x);
-            this.d.setColor(v0);
-            textPaint.setColor(v0);
-            textPaint.setAlpha(102);
-            invalidate();
-        } catch (Exception e) {
-            ef4.g(e, true);
-        }
+    public final void c() {
+        yt7.f(this.a).k(yt7.c4, this);
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void d() {
+        TL_aicompose.TL_tones tL_tones = new TL_aicompose.TL_tones();
+        tL_tones.hash = this.c;
+        tL_tones.tones.addAll(this.b);
+        SerializedData serializedData = new SerializedData(tL_tones.getObjectSize());
+        tL_tones.serializeToStream(serializedData);
+        qh7.s1(this.a).a4.edit().putString("ai_styles", Base64.getEncoder().encodeToString(serializedData.toByteArray())).apply();
     }
 }

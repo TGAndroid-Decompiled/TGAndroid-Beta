@@ -1,10 +1,10 @@
 package defpackage;
-public final class mrb {
-    public final String a;
-    public final mq6 b;
+public abstract class mrb implements Runnable {
+    public long a;
+    public boolean b;
 
-    public mrb(String str, mq6 mq6Var) {
-        this.a = str;
-        this.b = mq6Var;
+    public mrb(long j, boolean z) {
+        this.a = j;
+        this.b = z;
     }
 }

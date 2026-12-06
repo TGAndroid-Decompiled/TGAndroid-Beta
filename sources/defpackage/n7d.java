@@ -1,24 +1,43 @@
 package defpackage;
-public final class n7d extends d6 {
-    public final p7d a;
 
-    public n7d(p7d p7dVar) {
-        this.a = p7dVar;
+import android.content.pm.PackageInfo;
+import android.os.Build;
+import java.lang.reflect.InvocationTargetException;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class n7d extends wo {
+    public final Pattern d;
+
+    public n7d() {
+        super("ALGORITHMIC_DARKENING", "ALGORITHMIC_DARKENING");
+        this.d = Pattern.compile("\\A\\d+");
     }
 
     @Override
-    public final void b(int i) {
-        p7d p7dVar = this.a;
-        e97 e97Var = p7dVar.n;
-        if (i == -1) {
-            p7dVar.finishFragment();
-        } else if (i == 1) {
-            if (e97Var != null) {
-                e97Var.k.with_my_score = false;
-                p7dVar.showDialog(fla.B0(p7dVar.getParentActivity(), e97Var, null, false, p7dVar.h));
+    public final boolean b() {
+        int i;
+        PackageInfo packageInfo;
+        boolean b = super.b();
+        if (b && (i = Build.VERSION.SDK_INT) < 29) {
+            boolean z = m7d.a;
+            if (i >= 26) {
+                packageInfo = yu5.c();
+            } else {
+                try {
+                    packageInfo = m7d.b();
+                } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
+                    packageInfo = null;
+                }
             }
-        } else if (i == 2) {
-            p7d.a0(p7dVar.d, e97Var, p7dVar.getParentActivity(), p7dVar.r, p7dVar.e);
+            if (packageInfo == null) {
+                return false;
+            }
+            Matcher matcher = this.d.matcher(packageInfo.versionName);
+            if (!matcher.find() || Integer.parseInt(packageInfo.versionName.substring(matcher.start(), matcher.end())) < 105) {
+                return false;
+            }
+            return true;
         }
+        return b;
     }
 }

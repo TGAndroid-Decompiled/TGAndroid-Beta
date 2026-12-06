@@ -1,203 +1,85 @@
 package defpackage;
 
 import android.app.Activity;
-import android.content.Context;
-import android.content.DialogInterface;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class qa4 {
-    public static volatile qa4[] g = new qa4[4];
-    public static final Object[] h = new Object[4];
-    public static qd i;
-    public final int a;
-    public final LongSparseArray b = new LongSparseArray();
-    public final LongSparseArray c = new LongSparseArray();
-    public final ArrayList d = new ArrayList();
-    public final zx3 e = new zx3(this, (byte) 14);
-    public boolean f;
+import android.view.ActionMode;
+import android.view.Menu;
+public final class qa4 extends fw3 {
+    public final yl f2;
+    public int g2;
+    public final zn h2;
+    public final int i2;
+    public final nvb j2;
 
-    static {
-        for (int i2 = 0; i2 < 4; i2++) {
-            h[i2] = new Object();
+    public qa4(Activity activity, nvb nvbVar, int i, nvb nvbVar2) {
+        super(activity, nvbVar);
+        this.i2 = i;
+        this.j2 = nvbVar2;
+        this.f2 = new yl(this);
+        zn znVar = new zn(false, true, true);
+        this.h2 = znVar;
+        znVar.n(0.2f, 160L, n63.h);
+        znVar.w(ul.M(15.33f));
+        znVar.setCallback(this);
+        znVar.b = 5;
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        super.dispatchDraw(canvas);
+        if (this.g2 < 0) {
+            i = svb.p7;
+        } else {
+            i = svb.P5;
         }
+        int a = this.f2.a(svb.w0(i, this.j2), false);
+        zn znVar = this.h2;
+        znVar.u(a);
+        znVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+        znVar.draw(canvas);
     }
 
-    public qa4(int i2) {
-        this.a = i2;
+    @Override
+    public final void o(ActionMode actionMode, Menu menu) {
+        if (menu.findItem(2131296493) != null) {
+            return;
+        }
+        menu.removeItem(16908341);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(fg6.M0(2131753657, null));
+        spannableStringBuilder.setSpan(new vfc(ul.o()), 0, spannableStringBuilder.length(), 33);
+        menu.add(2131296498, 2131296493, 6, spannableStringBuilder);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(fg6.M0(2131748834, null));
+        spannableStringBuilder2.setSpan(new vfc(ul.p1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
+        menu.add(2131296498, 2131296499, 7, spannableStringBuilder2);
+        menu.add(2131296498, 2131296500, 8, fg6.M0(2131751702, null));
+        menu.add(2131296498, 2131296505, 9, fg6.M0(2131746012, null));
     }
 
-    public static qa4 b(int i2) {
-        qa4 qa4Var;
-        qa4 qa4Var2 = g[i2];
-        if (qa4Var2 == null) {
-            synchronized (h[i2]) {
-                qa4Var = g[i2];
-                if (qa4Var == null) {
-                    qa4[] qa4VarArr = g;
-                    qa4 qa4Var3 = new qa4(i2);
-                    qa4VarArr[i2] = qa4Var3;
-                    qa4Var = qa4Var3;
-                }
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        String valueOf;
+        super.onTextChanged(charSequence, i, i2, i3);
+        zn znVar = this.h2;
+        if (znVar != null) {
+            this.g2 = this.i2 - charSequence.length();
+            znVar.a();
+            if (this.g2 > 4) {
+                valueOf = "";
+            } else {
+                valueOf = String.valueOf(this.g2);
             }
-            return qa4Var;
+            znVar.t(valueOf, true, true);
         }
-        return qa4Var2;
     }
 
-    public final void a(e97 e97Var, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
-        TLRPC.TL_editFactCheck tL_editFactCheck;
-        if (TextUtils.isEmpty(tL_textWithEntities.text)) {
-            if (z) {
-                return;
-            }
-            TLRPC.TL_deleteFactCheck tL_deleteFactCheck = new TLRPC.TL_deleteFactCheck();
-            tL_deleteFactCheck.peer = kh7.s1(this.a).j1(e97.B0(e97Var.k));
-            tL_deleteFactCheck.msg_id = e97Var.f1();
-            tL_editFactCheck = tL_deleteFactCheck;
-        } else {
-            TLRPC.TL_editFactCheck tL_editFactCheck2 = new TLRPC.TL_editFactCheck();
-            tL_editFactCheck2.peer = kh7.s1(this.a).j1(e97.B0(e97Var.k));
-            tL_editFactCheck2.msg_id = e97Var.f1();
-            tL_editFactCheck2.text = tL_textWithEntities;
-            tL_editFactCheck = tL_editFactCheck2;
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.h2 && !super.verifyDrawable(drawable)) {
+            return false;
         }
-        Context context = LaunchActivity.H1;
-        if (context == null) {
-            context = a.b;
-        }
-        qd qdVar = new qd(3, null, context);
-        qdVar.q(320L);
-        ConnectionsManager.getInstance(this.a).sendRequest(tL_editFactCheck, new tj1(this, tL_textWithEntities, z, qdVar, (byte) 6));
-    }
-
-    public final void c(Activity activity, hvb hvbVar, e97 e97Var) {
-        View view;
-        boolean z;
-        AlertDialog$Builder alertDialog$Builder;
-        boolean z2;
-        TLRPC.TL_textWithEntities tL_textWithEntities;
-        TLRPC.Message message;
-        e Q = LaunchActivity.Q();
-        Activity X = pl.X(activity);
-        if (X != null) {
-            view = X.getCurrentFocus();
-        } else {
-            view = null;
-        }
-        if (Q != null && (Q.getFragmentView() instanceof bua) && ((bua) Q.getFragmentView()).R() > pl.M(20.0f)) {
-            z = true;
-        } else {
-            z = false;
-        }
-        qd[] qdVarArr = new qd[1];
-        if (z) {
-            alertDialog$Builder = new AlertDialog$Builder(0, hvbVar, activity);
-        } else {
-            alertDialog$Builder = new AlertDialog$Builder(0, hvbVar, activity);
-        }
-        AlertDialog$Builder alertDialog$Builder2 = alertDialog$Builder;
-        TextView[] textViewArr = new TextView[1];
-        if (e97Var != null && (message = e97Var.k) != null && message.factcheck != null) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        String M0 = ag6.M0(2131750809, null);
-        qd qdVar = alertDialog$Builder2.a;
-        qdVar.S = M0;
-        int i2 = this.a;
-        int f = kh7.s1(i2).n4.h3.f();
-        final ma4 ma4Var = new ma4(activity, hvbVar, f, hvbVar);
-        ma4Var.s0 = true;
-        boolean z3 = z2;
-        ma4Var.setOnEditorActionListener(new na4(this, ma4Var, f, e97Var, z3, qdVarArr, view));
-        sw6.d0(i2).O(pl.G0(), true);
-        ma4Var.setTextSize(1, 18.0f);
-        jwb.X(ma4Var, lvb.j5, hvbVar);
-        jwb.l(ma4Var, 34, lvb.Oi, hvbVar);
-        ma4Var.setHintText(ag6.M0(2131750806, null));
-        ma4Var.setFocusable(true);
-        ma4Var.setInputType(147457);
-        jwb.F(ma4Var, lvb.k6, lvb.l6, lvb.p7, hvbVar);
-        ma4Var.setImeOptions(6);
-        ma4Var.setBackgroundDrawable(null);
-        ma4Var.setPadding(0, pl.M(6.0f), 0, pl.M(6.0f));
-        TLRPC.TL_factCheck S0 = e97Var.S0();
-        if (S0 != null && (tL_textWithEntities = S0.text) != null) {
-            SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(tL_textWithEntities.text);
-            e97.b(valueOf, S0.text.entities, false, true, false, false, 0);
-            ma4Var.setText(valueOf);
-        }
-        ma4Var.addTextChangedListener(new oa4(f, ma4Var, textViewArr, S0));
-        LinearLayout linearLayout = new LinearLayout(activity);
-        linearLayout.setOrientation(1);
-        linearLayout.addView(ma4Var, j0f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
-        alertDialog$Builder2.b();
-        alertDialog$Builder2.n(linearLayout);
-        qdVar.a = pl.M(292.0f);
-        alertDialog$Builder2.j(ag6.M0(2131751311, null), new vv1(this, ma4Var, f, e97Var, z3));
-        alertDialog$Builder2.g(ag6.M0(2131752562, "Cancel"), new zt3((byte) 20));
-        if (z) {
-            i = qdVar;
-            qdVarArr[0] = qdVar;
-            qdVar.setOnDismissListener(new h51(view, (byte) 1));
-            i.setOnShowListener(new DialogInterface.OnShowListener() {
-                @Override
-                public final void onShow(DialogInterface dialogInterface) {
-                    byte b = r2;
-                    ma4 ma4Var2 = ma4Var;
-                    switch (b) {
-                        case 0:
-                            ma4Var2.requestFocus();
-                            pl.G3(ma4Var2);
-                            return;
-                        default:
-                            ma4Var2.requestFocus();
-                            pl.G3(ma4Var2);
-                            return;
-                    }
-                }
-            });
-            i.q(250L);
-        } else {
-            qdVarArr[0] = qdVar;
-            qdVar.setOnDismissListener(new o1(ma4Var, (byte) 21));
-            qdVarArr[0].setOnShowListener(new DialogInterface.OnShowListener() {
-                @Override
-                public final void onShow(DialogInterface dialogInterface) {
-                    byte b = r2;
-                    ma4 ma4Var2 = ma4Var;
-                    switch (b) {
-                        case 0:
-                            ma4Var2.requestFocus();
-                            pl.G3(ma4Var2);
-                            return;
-                        default:
-                            ma4Var2.requestFocus();
-                            pl.G3(ma4Var2);
-                            return;
-                    }
-                }
-            });
-            qdVarArr[0].show();
-        }
-        qd qdVar2 = qdVarArr[0];
-        qdVar2.k0 = false;
-        View c = qdVar2.c(-1);
-        if (c instanceof TextView) {
-            textViewArr[0] = (TextView) c;
-        }
-        ma4Var.setSelection(ma4Var.getText().length());
+        return true;
     }
 }

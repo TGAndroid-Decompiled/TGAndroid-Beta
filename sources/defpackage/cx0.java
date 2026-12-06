@@ -1,28 +1,37 @@
 package defpackage;
 
-import android.view.View;
-import android.view.WindowInsets;
-import org.telegram.ui.SecretMediaViewer;
-public final class cx0 implements View.OnApplyWindowInsetsListener {
+import org.telegram.tgnet.TLRPC;
+public final class cx0 implements mkc {
     public final byte a;
-    public final Object b;
+    public final ay0 b;
 
-    public cx0(Object obj, byte b) {
+    public cx0(ay0 ay0Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = ay0Var;
     }
 
     @Override
-    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+    public final void a(Object obj) {
         byte b = this.a;
-        Object obj = this.b;
+        ay0 ay0Var = this.b;
         switch (b) {
             case 0:
-                return ((vx0) obj).r(view, windowInsets);
-            case 1:
-                return ((ly0) obj).S(windowInsets);
+                Boolean bool = (Boolean) obj;
+                sx0 sx0Var = ay0Var.E;
+                if (sx0Var != null) {
+                    if (bool.booleanValue()) {
+                        sx0Var.Q = System.currentTimeMillis();
+                        sx0Var.v("main_button_pressed", null);
+                        return;
+                    }
+                    sx0Var.Q = System.currentTimeMillis();
+                    sx0Var.v("secondary_button_pressed", null);
+                    return;
+                }
+                return;
             default:
-                return ((SecretMediaViewer) obj).f(windowInsets);
+                ul.e3(new c40(ay0Var, (TLRPC.UserFull) obj, (byte) 20));
+                return;
         }
     }
 }

@@ -1,23 +1,23 @@
 package defpackage;
 public final class co0 implements Runnable {
     public final byte a;
-    public final ro0 b;
+    public final go0 b;
 
-    public co0(ro0 ro0Var, byte b) {
+    public co0(go0 go0Var, byte b) {
         this.a = b;
-        this.b = ro0Var;
+        this.b = go0Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        ro0 ro0Var = this.b;
+        go0 go0Var = this.b;
         switch (b) {
             case 0:
-                ro0Var.a(null);
+                go0Var.dismiss();
                 return;
             default:
-                pl.e3(new co0(ro0Var, (byte) 0));
+                go0Var.onBackPressed();
                 return;
         }
     }

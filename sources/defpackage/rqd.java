@@ -1,12 +1,7 @@
 package defpackage;
 
-import java.io.Serializable;
-public abstract class rqd implements Serializable {
-    public Object a() {
-        throw new IllegalStateException("Optional.get() cannot be called on an absent value");
-    }
-
-    public boolean b() {
-        return false;
-    }
+import java.util.Collection;
+import java.util.Set;
+public interface rqd extends Collection {
+    Set zza();
 }

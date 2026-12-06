@@ -1,3 +1,3 @@
 package defpackage;
-public interface okc extends p54 {
+public interface okc {
 }

@@ -1,16 +1,17 @@
 package defpackage;
+public final class a6e implements nx7 {
+    public static final a6e a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class a6e implements IInterface {
-    public final IBinder a;
-
-    public a6e(IBinder iBinder) {
-        this.a = iBinder;
+    static {
+        pvb.y(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, new ijd(1)), 2)), 3)));
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

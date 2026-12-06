@@ -1,104 +1,34 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class e0b implements RequestDelegate {
+import org.telegram.tgnet.tl.TL_stars;
+public final class e0b implements Runnable {
     public final byte a;
-    public final d2b b;
+    public final p b;
+    public final c61[] c;
+    public final TL_stars.UniqueStarGiftValueInfo d;
+    public final String e;
 
-    public e0b(d2b d2bVar, byte b) {
+    public e0b(p pVar, c61[] c61VarArr, TL_stars.UniqueStarGiftValueInfo uniqueStarGiftValueInfo, String str, byte b) {
         this.a = b;
-        this.b = d2bVar;
+        this.b = pVar;
+        this.c = c61VarArr;
+        this.d = uniqueStarGiftValueInfo;
+        this.e = str;
     }
 
     @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        final d2b d2bVar = this.b;
+        String str = this.e;
+        TL_stars.UniqueStarGiftValueInfo uniqueStarGiftValueInfo = this.d;
+        c61[] c61VarArr = this.c;
+        p pVar = this.b;
         switch (b) {
             case 0:
-                d2bVar.getClass();
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        TLObject tLObject2 = tLObject;
-                        d2b d2bVar2 = d2bVar;
-                        switch (b2) {
-                            case 0:
-                                pya pyaVar = d2bVar2.o3;
-                                d2bVar2.l3 = false;
-                                if (tLObject2 instanceof TLRPC.PaymentForm) {
-                                    TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
-                                    kh7.s1(d2bVar2.a).k4(paymentForm.users, false);
-                                    d2bVar2.m3 = paymentForm;
-                                    pl.r(pyaVar);
-                                    pl.e3(pyaVar);
-                                    return;
-                                }
-                                u31 Z = d2bVar2.j().Z(tL_error2);
-                                Z.u = true;
-                                Z.j();
-                                return;
-                            default:
-                                d2bVar2.l3 = false;
-                                if (tLObject2 instanceof TLRPC.PaymentForm) {
-                                    TLRPC.PaymentForm paymentForm2 = (TLRPC.PaymentForm) tLObject2;
-                                    kh7.s1(d2bVar2.a).k4(paymentForm2.users, false);
-                                    d2bVar2.m3 = paymentForm2;
-                                    d2bVar2.Z1();
-                                    return;
-                                }
-                                u31 Z2 = d2bVar2.j().Z(tL_error2);
-                                Z2.u = true;
-                                Z2.j();
-                                return;
-                        }
-                    }
-                });
+                pVar.a(c61VarArr[0], fg6.a0(null, null, 2131749343, gj0.h().e(uniqueStarGiftValueInfo.floor_price, uniqueStarGiftValueInfo.currency), str));
                 return;
             default:
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        TLObject tLObject2 = tLObject;
-                        d2b d2bVar2 = d2bVar;
-                        switch (b2) {
-                            case 0:
-                                pya pyaVar = d2bVar2.o3;
-                                d2bVar2.l3 = false;
-                                if (tLObject2 instanceof TLRPC.PaymentForm) {
-                                    TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
-                                    kh7.s1(d2bVar2.a).k4(paymentForm.users, false);
-                                    d2bVar2.m3 = paymentForm;
-                                    pl.r(pyaVar);
-                                    pl.e3(pyaVar);
-                                    return;
-                                }
-                                u31 Z = d2bVar2.j().Z(tL_error2);
-                                Z.u = true;
-                                Z.j();
-                                return;
-                            default:
-                                d2bVar2.l3 = false;
-                                if (tLObject2 instanceof TLRPC.PaymentForm) {
-                                    TLRPC.PaymentForm paymentForm2 = (TLRPC.PaymentForm) tLObject2;
-                                    kh7.s1(d2bVar2.a).k4(paymentForm2.users, false);
-                                    d2bVar2.m3 = paymentForm2;
-                                    d2bVar2.Z1();
-                                    return;
-                                }
-                                u31 Z2 = d2bVar2.j().Z(tL_error2);
-                                Z2.u = true;
-                                Z2.j();
-                                return;
-                        }
-                    }
-                });
+                pVar.a(c61VarArr[0], fg6.a0(null, null, 2131749351, gj0.h().e(uniqueStarGiftValueInfo.average_price, uniqueStarGiftValueInfo.currency), str));
                 return;
         }
     }

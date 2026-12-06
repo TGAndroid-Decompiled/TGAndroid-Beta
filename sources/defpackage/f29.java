@@ -1,44 +1,111 @@
 package defpackage;
-public final class f29 implements Runnable {
-    public final byte a;
-    public final j29 b;
 
-    public f29(j29 j29Var, byte b) {
-        this.a = b;
-        this.b = j29Var;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import java.util.ArrayList;
+public final class f29 extends kqc {
+    public boolean a;
+    public final pna b;
+
+    public f29(pna pnaVar) {
+        this.b = pnaVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        j29 j29Var = this.b;
-        switch (b) {
-            case 0:
-                if (!j29Var.T && !j29Var.S) {
-                    j29Var.a(1.0f);
-                    return;
-                }
-                return;
-            default:
-                if (!j29Var.T && !j29Var.S) {
-                    sl0.d(j29Var.F, j29Var.h);
-                    j29Var.G.d();
-                    czc czcVar = j29Var.r;
-                    f29 f29Var = new f29(j29Var, (byte) 0);
-                    wyc wycVar = czcVar.E;
-                    if (wycVar != null) {
-                        if (wycVar.b != null) {
-                            f29Var.run();
-                            return;
-                        } else {
-                            wycVar.d = f29Var;
-                            return;
-                        }
-                    }
-                    f29Var.run();
-                    return;
-                }
-                return;
+    public final void a(ArrayList arrayList) {
+        pna pnaVar = this.b;
+        sqc sqcVar = pnaVar.b;
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            Integer num = (Integer) obj;
+            int intValue = num.intValue();
+            if (intValue != -1 && intValue != -2 && intValue != 0) {
+                arrayList2.add(num);
+            }
         }
+        int f = f(sqcVar.getCurrentPosition());
+        pnaVar.c.e(arrayList2);
+        if (f >= 0) {
+            int i2 = i(f);
+            sqcVar.f(0.0f, i2, i2);
+        }
+    }
+
+    @Override
+    public final boolean c(int i) {
+        if (i == 0) {
+            return false;
+        }
+        if (this.a && i == e() - 1) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final View d(int i) {
+        if (i == -1) {
+            return null;
+        }
+        return new View(this.b.getContext());
+    }
+
+    @Override
+    public final int e() {
+        return this.b.c.h.size() + 1 + (this.a ? 1 : 0);
+    }
+
+    @Override
+    public final int f(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        if (this.a && i == e() - 1) {
+            return -1;
+        }
+        return ((pdb) this.b.c.h.get(i - 1)).a;
+    }
+
+    @Override
+    public final CharSequence g(int i) {
+        if (i == 0) {
+            return fg6.M0(2131744385, null);
+        }
+        if (this.a && i == e() - 1) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("+ ");
+            spannableStringBuilder.append((CharSequence) fg6.M0(2131744406, null));
+            ro2 ro2Var = new ro2(2131232584, 0);
+            ro2Var.H = 0.8f;
+            spannableStringBuilder.setSpan(ro2Var, 0, 1, 33);
+            return spannableStringBuilder;
+        }
+        return ((pdb) this.b.c.h.get(i - 1)).b;
+    }
+
+    @Override
+    public final int h(int i) {
+        if (this.a && i == e() - 1) {
+            return -1;
+        }
+        return i;
+    }
+
+    public final int i(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        int c = this.b.c.c(i);
+        if (c == -1) {
+            return -1;
+        }
+        return c + 1;
+    }
+
+    @Override
+    public final void b(View view, int i, int i2) {
     }
 }

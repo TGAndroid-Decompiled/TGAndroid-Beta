@@ -1,18 +1,17 @@
 package defpackage;
-
-import android.os.IBinder;
-import android.os.IInterface;
-public final class mpf implements IInterface {
-    public final IBinder a;
-    public final String b;
-
-    public mpf(IBinder iBinder, String str) {
-        this.a = iBinder;
-        this.b = str;
+public final class mpf {
+    public final boolean equals(Object obj) {
+        if (obj == this || (obj instanceof mpf)) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final int hashCode() {
+        return -228219804;
+    }
+
+    public final String toString() {
+        return "MLKitLoggingOptions{libraryName=common, enableFirelog=true, firelogEventType=1}";
     }
 }

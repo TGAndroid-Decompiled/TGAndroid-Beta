@@ -1,111 +1,80 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.os.Build;
-import android.text.TextUtils;
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class d6d extends TLObject {
-    public long a = System.currentTimeMillis();
-    public String b;
-    public String c;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class d6d {
+    public final int a;
+    public boolean b;
+    public boolean c;
     public String d;
-    public int e;
-    public int f;
-    public Bitmap i;
-    public byte[] j;
+    public float e;
+    public boolean f;
+    public boolean g;
+    public TLRPC.WebPage h;
+    public boolean i;
+    public TLRPC.TL_webPage j;
+    public int k;
+    public vn1 l;
+    public final ArrayList m = new ArrayList();
 
-    public static d6d a(lw0 lw0Var) {
-        d6d d6dVar = new d6d();
-        String K0 = pl.K0(lw0Var.getUrl(), true);
-        d6dVar.b = K0;
-        if (TextUtils.isEmpty(K0)) {
-            return null;
-        }
-        if (lw0Var.K) {
-            d6dVar.c = lw0Var.L;
-        }
-        d6dVar.d = lw0Var.r;
-        if (lw0Var.s) {
-            d6dVar.e = lw0Var.x;
-        }
-        if (lw0Var.w) {
-            d6dVar.f = lw0Var.y;
-        }
-        if (lw0Var.N) {
-            d6dVar.i = lw0Var.P;
-        }
-        return d6dVar;
+    public d6d(int i) {
+        this.a = i;
     }
 
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.a = inputSerializedData.readInt64(z);
-        this.b = inputSerializedData.readString(z);
-        this.c = inputSerializedData.readString(z);
-        this.d = inputSerializedData.readString(z);
-        this.e = inputSerializedData.readInt32(z);
-        this.f = inputSerializedData.readInt32(z);
-        if (inputSerializedData.readInt32(z) == 1450380236) {
-            this.i = null;
-            return;
+    public final void a() {
+        vn1 vn1Var;
+        if (!this.c) {
+            this.c = true;
+            if (!this.g) {
+                ConnectionsManager.getInstance(this.a).cancelRequest(this.k, true);
+            }
+            if (!this.i && (vn1Var = this.l) != null) {
+                vn1Var.run();
+            }
         }
-        this.j = inputSerializedData.readByteArray(z);
-        this.i = BitmapFactory.decodeStream(new ByteArrayInputStream(this.j));
     }
 
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        Bitmap.CompressFormat compressFormat;
-        outputSerializedData.writeInt64(this.a);
-        String str = this.b;
-        String str2 = "";
-        if (str == null) {
-            str = "";
+    public final TLRPC.WebPage b() {
+        TLRPC.WebPage webPage;
+        if (!fma.s0 && (webPage = this.h) != null) {
+            return webPage;
         }
-        outputSerializedData.writeString(str);
-        String str3 = this.c;
-        if (str3 == null) {
-            str3 = "";
+        TLRPC.TL_webPage tL_webPage = this.j;
+        if (tL_webPage != null) {
+            return tL_webPage;
         }
-        outputSerializedData.writeString(str3);
-        String str4 = this.d;
-        if (str4 != null) {
-            str2 = str4;
+        return null;
+    }
+
+    public final void c() {
+        ArrayList arrayList = this.m;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
         }
-        outputSerializedData.writeString(str2);
-        outputSerializedData.writeInt32(this.e);
-        outputSerializedData.writeInt32(this.f);
-        if (this.i == null) {
-            outputSerializedData.writeInt32(1450380236);
+    }
+
+    public final void d(qw0 qw0Var) {
+        if (this.c) {
             return;
         }
-        outputSerializedData.writeInt32(953850003);
-        byte[] bArr = this.j;
-        if (bArr != null) {
-            outputSerializedData.writeByteArray(bArr);
-            return;
+        TLRPC.TL_webPage tL_webPage = this.j;
+        if (tL_webPage != null) {
+            f6d.o(tL_webPage);
+            this.j = null;
         }
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        int i = Build.VERSION.SDK_INT;
-        Bitmap bitmap = this.i;
-        if (i >= 30) {
-            compressFormat = Bitmap.CompressFormat.WEBP_LOSSY;
-            bitmap.compress(compressFormat, 80, byteArrayOutputStream);
-        } else {
-            bitmap.compress(Bitmap.CompressFormat.WEBP, 80, byteArrayOutputStream);
+        this.i = false;
+        this.d = qw0Var.getUrl();
+        this.e = qw0Var.getProgress();
+        this.f = qw0Var.b;
+        vn1 vn1Var = this.l;
+        if (vn1Var != null) {
+            vn1Var.run();
         }
-        byte[] byteArray = byteArrayOutputStream.toByteArray();
-        this.j = byteArray;
-        outputSerializedData.writeByteArray(byteArray);
-        try {
-            byteArrayOutputStream.close();
-        } catch (Exception e) {
-            ef4.g(e, true);
-        }
+        this.l = f6d.e(qw0Var, new c6d(this, (byte) 1));
     }
 }

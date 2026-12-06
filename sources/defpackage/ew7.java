@@ -1,63 +1,26 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-public final class ew7 {
-    public final int a;
+import android.widget.ImageView;
+public final class ew7 extends ksb {
+    public ImageView a0;
 
-    public ew7(int i) {
-        this.a = i;
-    }
-
-    public final void a(org.telegram.tgnet.TLRPC.NotificationSound r17, android.content.SharedPreferences.Editor r18, long r19, long r21, int r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ew7.a(org.telegram.tgnet.TLRPC$NotificationSound, android.content.SharedPreferences$Editor, long, long, int):void");
-    }
-
-    public final SharedPreferences b() {
-        return kh7.s1(this.a).Z3;
-    }
-
-    public final int c(int i, long j, long j2, String str) {
-        String p = qv7.p(j, j2, true);
-        SharedPreferences b = b();
-        if (b.contains(str + p)) {
-            return wx6.g(str, p, b(), i);
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int M;
+        super.onLayout(z, i, i2, i3, i4);
+        int i5 = i3 - i;
+        if (fg6.a0) {
+            M = ul.M(17.0f);
+        } else {
+            M = i5 - ul.M(41.0f);
         }
-        return wx6.g(str, qv7.p(j, 0L, true), b(), i);
+        int E = er8.E(24.0f, i4 - i2, 2);
+        this.a0.layout(M, E, ul.M(24.0f) + M, ul.M(24.0f) + E);
     }
 
-    public final long d(long j, long j2) {
-        String p = qv7.p(j, j2, true);
-        SharedPreferences b = b();
-        if (b.contains("sound_document_id_" + p)) {
-            SharedPreferences b2 = b();
-            return b2.getLong("sound_document_id_" + p, 0L);
-        }
-        String p2 = qv7.p(j, 0L, true);
-        SharedPreferences b3 = b();
-        return b3.getLong("sound_document_id_" + p2, 0L);
-    }
-
-    public final boolean e(long j, long j2) {
-        String p = qv7.p(j, j2, false);
-        SharedPreferences b = b();
-        if (b.contains("custom_" + p)) {
-            SharedPreferences b2 = b();
-            return b2.getBoolean("custom_" + p, false);
-        }
-        String p2 = qv7.p(j, 0L, false);
-        SharedPreferences b3 = b();
-        return b3.getBoolean("custom_" + p2, false);
-    }
-
-    public final String f(long j, long j2) {
-        String p = qv7.p(j, j2, false);
-        SharedPreferences b = b();
-        if (b.contains("sound_path_" + p)) {
-            SharedPreferences b2 = b();
-            return b2.getString("sound_path_" + p, null);
-        }
-        String p2 = qv7.p(j, 0L, false);
-        SharedPreferences b3 = b();
-        return b3.getString("sound_path_" + p2, null);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a0.measure(i, i2);
     }
 }

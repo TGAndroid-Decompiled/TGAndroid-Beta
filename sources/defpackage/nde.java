@@ -1,17 +1,28 @@
 package defpackage;
-public final class nde implements gx7 {
-    public static final nde a = new Object();
 
-    static {
-        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)));
+import java.lang.ref.WeakReference;
+public final class nde extends WeakReference {
+    public final int a;
+
+    public nde(Exception exc) {
+        super(exc, null);
+        this.a = System.identityHashCode(exc);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj != null && obj.getClass() == nde.class) {
+            if (this == obj) {
+                return true;
+            }
+            nde ndeVar = (nde) obj;
+            if (this.a == ndeVar.a && get() == ndeVar.get()) {
+                return true;
+            }
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
     }
 }

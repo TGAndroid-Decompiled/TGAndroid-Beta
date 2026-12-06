@@ -1,39 +1,38 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.ConnectionsManager;
 public final class cv2 implements Runnable {
     public final byte a;
-    public final yjc b;
-    public final TLObject c;
-    public final TLRPC.TL_error d;
+    public final boolean b;
+    public final int c;
+    public final int d;
 
-    public cv2(yjc yjcVar, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = yjcVar;
-        this.c = tLObject;
-        this.d = tL_error;
+    public cv2(boolean z, int i, int i2) {
+        this.a = (byte) 1;
+        this.b = z;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
     public final void run() {
-        TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus;
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.d;
-        TLObject tLObject = this.c;
-        yjc yjcVar = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                yjcVar.a(tLObject, tL_error);
+                ConnectionsManager.lambda$onPremiumFloodWait$24(this.c, this.b, this.d);
+                return;
+            case 1:
+                ConnectionsManager.lambda$onPremiumFloodWait$23(this.b, this.c, this.d);
                 return;
             default:
-                if (tLObject instanceof TLRPC.TL_payments_starsRevenueStats) {
-                    tL_starsRevenueStatus = ((TLRPC.TL_payments_starsRevenueStats) tLObject).status;
-                } else {
-                    tL_starsRevenueStatus = null;
-                }
-                yjcVar.a(tL_starsRevenueStatus, tL_error);
+                ConnectionsManager.lambda$onRequestNewServerIpAndPort$17(this.c, this.b, this.d);
                 return;
         }
+    }
+
+    public cv2(int i, boolean z, int i2, byte b) {
+        this.a = b;
+        this.c = i;
+        this.b = z;
+        this.d = i2;
     }
 }

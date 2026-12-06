@@ -1,31 +1,28 @@
 package defpackage;
-public final class n29 implements Runnable {
-    public final byte a;
-    public final t29 b;
 
-    public n29(t29 t29Var, byte b) {
+import android.animation.ValueAnimator;
+public final class n29 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final s29 b;
+
+    public n29(s29 s29Var, byte b) {
         this.a = b;
-        this.b = t29Var;
+        this.b = s29Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        t29 t29Var = this.b;
+        s29 s29Var = this.b;
         switch (b) {
             case 0:
-                t29Var.e0 = true;
-                return;
-            case 1:
-                t29Var.u();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                s29Var.R = floatValue;
+                s29Var.r.setUseGyroscope(floatValue);
                 return;
             default:
-                if (!t29Var.k0) {
-                    fy6 fy6Var = t29Var.J;
-                    fy6Var.getClass();
-                    fy6Var.g(t29Var);
-                    return;
-                }
+                s29Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                s29Var.e();
                 return;
         }
     }

@@ -1,48 +1,23 @@
 package defpackage;
 
-import android.view.View;
-public final class e95 implements View.OnClickListener {
-    public final byte a;
-    public final o95 b;
+import android.util.Base64;
+import org.json.JSONObject;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class e95 {
+    public final String a;
+    public final byte[] b;
+    public final byte[] c;
+    public TL_wallet.walletOwnershipProof d;
 
-    public e95(o95 o95Var, byte b) {
-        this.a = b;
-        this.b = o95Var;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        o95 o95Var = this.b;
-        switch (b) {
-            case 0:
-                if (!o95Var.a() && !o95Var.d) {
-                    o95Var.d = false;
-                    if (!o95Var.f) {
-                        o95Var.f = true;
-                        o95Var.b.c();
-                    }
-                    if (!o95Var.e) {
-                        o95Var.a.dismiss();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (!o95Var.a() && !o95Var.d) {
-                    o95Var.d = false;
-                    if (!o95Var.f) {
-                        o95Var.f = true;
-                        o95Var.b.c();
-                    }
-                    if (!o95Var.e) {
-                        o95Var.a.dismiss();
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public e95(JSONObject jSONObject) {
+        byte[] bArr;
+        this.a = jSONObject.getString("clientId");
+        if (jSONObject.has("challengeAnswer")) {
+            bArr = Base64.decode(jSONObject.getString("challengeAnswer"), 2);
+        } else {
+            bArr = null;
         }
+        this.b = bArr;
+        this.c = jSONObject.has("body") ? Base64.decode(jSONObject.getString("body"), 2) : null;
     }
 }

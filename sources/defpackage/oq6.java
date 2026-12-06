@@ -1,140 +1,194 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.SparseArray;
-import org.telegram.tgnet.TLRPC;
-public final class oq6 extends bqa {
-    public final pq6 z2;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.view.animation.DecelerateInterpolator;
+public final class oq6 extends Drawable {
+    public hn0 A;
+    public j87 B;
+    public LinearGradient C;
+    public Matrix D;
+    public boolean E;
+    public final TextPaint a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public final Paint e;
+    public final RectF f;
+    public PorterDuffColorFilter g;
+    public float h;
+    public final DecelerateInterpolator i;
+    public boolean j;
+    public float k;
+    public int l;
+    public String m;
+    public int n;
+    public float o;
+    public int p;
+    public int q;
+    public float r;
+    public float s;
+    public long t;
+    public boolean u;
+    public float v;
+    public float w;
+    public float x;
+    public float y;
+    public float z;
 
-    public oq6(pq6 pq6Var, Context context, long j, tpa tpaVar, TLRPC.ChatFull chatFull, TLRPC.UserFull userFull, int i, pq6 pq6Var2, nq6 nq6Var, hvb hvbVar, jm0 jm0Var) {
-        super(context, j, tpaVar, 0, null, chatFull, userFull, i, 0, pq6Var2, nq6Var, 0, hvbVar, jm0Var);
-        this.z2 = pq6Var;
+    public oq6() {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new Paint(1);
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        Paint paint3 = new Paint(1);
+        this.e = paint3;
+        this.f = new RectF();
+        this.h = 1.0f;
+        this.i = new DecelerateInterpolator();
+        this.k = 400.0f;
+        this.l = -1;
+        this.o = 1.0f;
+        this.r = 1.0f;
+        paint.setColor(-1);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(ul.M(3.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint3.setColor(-1);
+        textPaint.setTypeface(ul.o());
+        textPaint.setTextSize(ul.M(13.0f));
+        textPaint.setColor(-1);
+        paint2.setColor(-1);
     }
 
-    @Override
-    public final boolean I() {
-        pq6 pq6Var = this.z2;
-        if (!pq6Var.d0() && pq6Var.a != 3) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void N0(SparseArray sparseArray) {
-        boolean z;
-        int size = sparseArray.size();
-        pq6 pq6Var = this.z2;
-        pq6Var.w = sparseArray;
-        b61 b61Var = pq6Var.O;
-        if (b61Var != null) {
-            if (size > 0) {
-                z = true;
+    public final void a(boolean z) {
+        j87 j87Var = this.B;
+        if (j87Var != null && j87Var.l() && !this.E) {
+            Rect bounds = getBounds();
+            j87 j87Var2 = this.B;
+            Shader shader = j87Var2.a;
+            Matrix matrix = j87Var2.k;
+            matrix.reset();
+            this.B.a();
+            if (z) {
+                matrix.postTranslate(-bounds.centerX(), (-this.B.r) + bounds.top);
             } else {
-                z = false;
+                matrix.postTranslate(0.0f, -this.B.r);
             }
-            b61Var.setEnabled(z);
-            pq6Var.O.c(size, true);
-            if (pq6Var.S.getClosestTab() == 8) {
-                pq6Var.O.i(ag6.G(size, "ArchiveStories", new Object[0]), true, true);
-            }
+            shader.setLocalMatrix(matrix);
         }
     }
 
-    @Override
-    public final void V0(boolean z) {
-        pq6 pq6Var = this.z2;
-        pl.A2(pq6Var.getParentActivity(), pq6.a0(pq6Var));
+    public final float b() {
+        if (this.u) {
+            return this.r;
+        }
+        return 1.0f;
+    }
+
+    public final void c(int i) {
+        int i2 = (-16777216) | i;
+        this.b.setColor(i2);
+        this.d.setColor(i2);
+        this.e.setColor(i2);
+        this.a.setColor(i2);
+        this.g = new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY);
+    }
+
+    public final void d(int r8, boolean r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oq6.d(int, boolean):void");
     }
 
     @Override
-    public final void W0() {
-        super.W0();
-        this.z2.f0();
+    public final void draw(android.graphics.Canvas r40) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oq6.draw(android.graphics.Canvas):void");
     }
 
-    @Override
-    public final void X0(float f) {
-        int i;
-        pq6 pq6Var = this.z2;
-        if (pq6Var.a != 1) {
+    public final void e(boolean z, float f) {
+        if (this.w == f) {
             return;
         }
-        if (Math.round(f - 8.0f) > 0) {
-            i = 1;
+        if (!z) {
+            this.x = f;
+            this.y = f;
         } else {
-            i = 0;
-        }
-        sn6 sn6Var = pq6Var.K;
-        if (sn6Var != null && pq6Var.M != i) {
-            pq6Var.M = i;
-            sn6Var.r(pq6Var.L[i], true);
-        }
-        pq6Var.g0(true);
-    }
-
-    @Override
-    public final int getInitialTab() {
-        return this.z2.T;
-    }
-
-    @Override
-    public final String getStoriesHashtag() {
-        return this.z2.h;
-    }
-
-    @Override
-    public final String getStoriesHashtagUsername() {
-        return this.z2.n;
-    }
-
-    @Override
-    public final boolean k0() {
-        pq6 pq6Var = this.z2;
-        if (pq6Var.a == 0 && pq6Var.e == pq6Var.getUserConfig().e() && pq6Var.f == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean l0() {
-        return this.z2.d0();
-    }
-
-    @Override
-    public final boolean n0() {
-        if (this.z2.a == 2) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void p1(boolean z) {
-        if (this.F1 != z) {
-            super.p1(z);
-            pq6 pq6Var = this.z2;
-            if (pq6Var.d0()) {
-                if (z) {
-                    w1(null);
-                }
-                this.R1 = z;
+            float f2 = this.x;
+            if (f2 > f) {
+                this.x = f;
+                f2 = f;
             }
-            dn0 dn0Var = pq6Var.P;
-            if (dn0Var != null) {
-                dn0Var.a(z, true);
-            }
+            this.y = f2;
+        }
+        this.w = f;
+        this.z = 0.0f;
+        invalidateSelf();
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return ul.M(48.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return ul.M(48.0f);
+    }
+
+    @Override
+    public final int getMinimumHeight() {
+        return ul.M(48.0f);
+    }
+
+    @Override
+    public final int getMinimumWidth() {
+        return ul.M(48.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        hn0 hn0Var = this.A;
+        if (hn0Var != null) {
+            hn0Var.a.invalidate();
         }
     }
 
     @Override
-    public final boolean s() {
-        return !this.z2.d0();
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        float M = (i3 - i) / ul.M(48.0f);
+        this.h = M;
+        if (M < 0.7f) {
+            this.b.setStrokeWidth(ul.M(2.0f));
+        }
     }
 
     @Override
-    public final boolean w0() {
-        return this.z2.d0();
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
+        this.d.setColorFilter(colorFilter);
+        this.e.setColorFilter(colorFilter);
+        this.a.setColorFilter(colorFilter);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
     }
 }

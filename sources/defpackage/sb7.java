@@ -1,169 +1,55 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class sb7 implements RequestDelegate {
-    public final byte a;
-    public final kh7 b;
-    public final long c;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class sb7 extends LinearLayout {
+    public static final int d = 0;
+    public final TextView[] a;
+    public final TextView[] b;
+    public final tb7 c;
 
-    public sb7(kh7 kh7Var, long j, byte b) {
-        this.a = b;
-        this.b = kh7Var;
-        this.c = j;
+    public sb7(tb7 tb7Var, Context context) {
+        super(context);
+        float f;
+        this.c = tb7Var;
+        this.a = new TextView[4];
+        this.b = new TextView[4];
+        setOrientation(1);
+        setPadding(ul.M(16.0f), 0, ul.M(16.0f), ul.M(16.0f));
+        for (int i = 0; i < 2; i++) {
+            LinearLayout j = to9.j(context, 0);
+            for (int i2 = 0; i2 < 2; i2++) {
+                LinearLayout j2 = to9.j(context, 1);
+                LinearLayout j3 = to9.j(context, 0);
+                int i3 = (i << 1) + i2;
+                this.a[i3] = new TextView(context);
+                this.b[i3] = new TextView(context);
+                this.a[i3].setTypeface(ul.o());
+                this.a[i3].setTextSize(1, 17.0f);
+                this.b[i3].setTextSize(1, 13.0f);
+                this.b[i3].setGravity(3);
+                j3.addView(this.a[i3]);
+                j2.addView(j3);
+                j2.addView(this.b[i3]);
+                j.addView(j2, n0f.l(1.0f, -1, -2));
+            }
+            if (i == 0) {
+                f = 16.0f;
+            } else {
+                f = 0.0f;
+            }
+            addView(j, n0f.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, f));
+        }
     }
 
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        long j = this.c;
-        kh7 kh7Var = this.b;
-        switch (b) {
-            case 0:
-                if (tLObject instanceof TLRPC.TL_channels_channelParticipants) {
-                    kh7Var.T3(j, (TLRPC.TL_channels_channelParticipants) tLObject);
-                    return;
-                }
-                return;
-            case 1:
-                if (tL_error == null) {
-                    kh7Var.Z3((TLRPC.Updates) tLObject, false);
-                }
-                if (j != 0) {
-                    kh7Var.getMessagesStorage().s1(j);
-                    return;
-                }
-                return;
-            case 2:
-                if (tL_error == null) {
-                    kh7Var.Z3((TLRPC.Updates) tLObject, false);
-                }
-                if (j != 0) {
-                    kh7Var.getMessagesStorage().s1(j);
-                    return;
-                }
-                return;
-            case 3:
-                if (tL_error == null) {
-                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages = (TLRPC.TL_messages_affectedMessages) tLObject;
-                    kh7Var.X3(tL_messages_affectedMessages.pts, -1, tL_messages_affectedMessages.pts_count);
-                }
-                if (j != 0) {
-                    kh7Var.getMessagesStorage().s1(j);
-                    return;
-                }
-                return;
-            case 4:
-                if (j != 0) {
-                    kh7Var.getMessagesStorage().s1(j);
-                    return;
-                }
-                return;
-            case 5:
-                if (tL_error == null) {
-                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages2 = (TLRPC.TL_messages_affectedMessages) tLObject;
-                    kh7Var.X3(tL_messages_affectedMessages2.pts, -1, tL_messages_affectedMessages2.pts_count);
-                }
-                if (j != 0) {
-                    kh7Var.getMessagesStorage().s1(j);
-                    return;
-                }
-                return;
-            case 6:
-                if (tL_error == null) {
-                    pl.e3(new jd7(kh7Var, tLObject, j));
-                    return;
-                }
-                return;
-            case 7:
-                if (j != 0) {
-                    kh7Var.getMessagesStorage().s1(j);
-                    return;
-                } else {
-                    kh7Var.getClass();
-                    return;
-                }
-            case 8:
-                if (j != 0) {
-                    kh7Var.getMessagesStorage().s1(j);
-                    return;
-                } else {
-                    kh7Var.getClass();
-                    return;
-                }
-            case 9:
-                if (j != 0) {
-                    kh7Var.getMessagesStorage().s1(j);
-                    return;
-                }
-                return;
-            case 10:
-                kh7Var.getMessagesStorage().s1(j);
-                return;
-            case 11:
-                if (tL_error == null) {
-                    kh7Var.Z3((TLRPC.Updates) tLObject, false);
-                }
-                if (j != 0) {
-                    kh7Var.getMessagesStorage().s1(j);
-                    return;
-                }
-                return;
-            case 12:
-                if (tLObject != null) {
-                    TLRPC.TL_chatOnlines tL_chatOnlines = (TLRPC.TL_chatOnlines) tLObject;
-                    kh7 kh7Var2 = this.b;
-                    ak7 messagesStorage = kh7Var2.getMessagesStorage();
-                    int i = tL_chatOnlines.onlines;
-                    vq3 vq3Var = messagesStorage.a;
-                    long j2 = this.c;
-                    vq3Var.b(new bi7(messagesStorage, i, j2, (byte) 7));
-                    pl.e3(new ku6(kh7Var2, j2, tL_chatOnlines, (byte) 2));
-                    return;
-                }
-                return;
-            case 13:
-                if (tL_error == null) {
-                    kh7Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
-                    pl.f3(new hc7(kh7Var, j, (byte) 21), 1000L);
-                    return;
-                }
-                return;
-            case 14:
-                if (tL_error == null) {
-                    kh7Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
-                    pl.f3(new hc7(kh7Var, j, (byte) 20), 1000L);
-                    return;
-                }
-                kh7Var.getClass();
-                return;
-            case 15:
-                if (j != 0) {
-                    kh7Var.getMessagesStorage().s1(j);
-                }
-                if (tLObject != null) {
-                    kh7Var.Z3((TLRPC.Updates) tLObject, false);
-                    return;
-                }
-                return;
-            case 16:
-                if (tLObject instanceof TLRPC.TL_boolTrue) {
-                    long j3 = -j;
-                    if (kh7Var.N0(j3) == null) {
-                        kh7Var.e3(0, j3, true);
-                        return;
-                    }
-                    return;
-                } else if (tL_error != null && tL_error.code == 400) {
-                    kh7Var.e3(0, -j, true);
-                    return;
-                } else {
-                    return;
-                }
-            default:
-                pl.e3(new jd7(kh7Var, j, tLObject));
-                return;
+    public final void a() {
+        for (int i = 0; i < 4; i++) {
+            TextView textView = this.a[i];
+            int i2 = svb.G6;
+            tb7 tb7Var = this.c;
+            textView.setTextColor(svb.w0(i2, tb7Var.getResourceProvider()));
+            this.b[i].setTextColor(svb.w0(svb.z6, tb7Var.getResourceProvider()));
         }
     }
 }

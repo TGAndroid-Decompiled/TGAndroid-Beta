@@ -1,29 +1,28 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
+import android.content.Context;
+import android.view.View;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class e72 implements qx4 {
-    public final WeakReference a;
+public final class e72 extends m96 {
+    public final ds0 r;
 
-    public e72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
-        this.a = new WeakReference(chatAttachAlertPhotoLayout);
+    public e72(ds0 ds0Var, Context context) {
+        super(context);
+        this.r = ds0Var;
     }
 
     @Override
-    public final void a(nx4 nx4Var, int[] iArr) {
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.a.get();
-        if (chatAttachAlertPhotoLayout == null) {
-            rx4.a().c(this);
-            return;
-        }
-        boolean z = ChatAttachAlertPhotoLayout.J1;
-        if (chatAttachAlertPhotoLayout.S != null) {
-            if (nx4Var == chatAttachAlertPhotoLayout.i1 && chatAttachAlertPhotoLayout.j1 == null) {
-                return;
-            }
-            chatAttachAlertPhotoLayout.j1 = nx4Var;
-            pl.r(chatAttachAlertPhotoLayout.k1);
-            chatAttachAlertPhotoLayout.g0();
-        }
+    public final int k(int i, View view) {
+        int topScrollOffset;
+        int k = super.k(i, view);
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.r.R;
+        int paddingTop = chatAttachAlertPhotoLayout.Q.getPaddingTop();
+        topScrollOffset = chatAttachAlertPhotoLayout.getTopScrollOffset();
+        return k - (paddingTop - topScrollOffset);
+    }
+
+    @Override
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

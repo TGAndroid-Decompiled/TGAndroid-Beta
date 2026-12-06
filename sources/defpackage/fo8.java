@@ -1,33 +1,46 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-public final class fo8 extends mo8 {
-    public final ho8 G;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public abstract class fo8 extends Drawable {
+    public final kg0 a;
+    public int b;
+    public int c = 255;
 
-    public fo8(ho8 ho8Var, Context context, int i) {
-        super(context, i, null, null);
-        this.G = ho8Var;
+    public fo8(nvb nvbVar) {
+        int w0 = svb.w0(svb.i6, nvbVar);
+        this.b = w0;
+        this.a = svb.Y(w0, 0, 0);
+    }
+
+    public abstract void a(int i);
+
+    @Override
+    public final int getAlpha() {
+        return this.c;
     }
 
     @Override
-    public final void h(pz pzVar, ActionMode actionMode) {
-        if (pzVar.isFocused() && pzVar.hasSelection()) {
-            Menu menu = actionMode.getMenu();
-            if (menu.findItem(16908321) != null) {
-                bw1.E6(menu, this.G.d.f.h, false, true, true, true);
-            }
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.a.setBounds(rect);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        if (this.c != i) {
+            this.c = i;
+            a(i);
         }
     }
 
     @Override
-    public final void j(boolean z) {
-        this.G.d.o0(this, z);
-    }
-
-    @Override
-    public final void k(mo8 mo8Var) {
-        this.G.d.p0(mo8Var);
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

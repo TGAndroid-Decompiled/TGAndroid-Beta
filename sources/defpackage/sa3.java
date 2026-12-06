@@ -1,66 +1,78 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class sa3 implements ed9, nd {
-    public final wa3 a;
+import java.util.List;
+public final class sa3 implements s93 {
+    public final ig4 a;
+    public final n59 b;
+    public final wz2 c;
+    public int f;
+    public iya g;
+    public final zfa i;
+    public final kob j;
+    public final kob k;
+    public final z6d l;
+    public final he9 d = new he9(new ea3(this, null, (byte) 0), (byte) 5);
+    public final qo7 e = new qo7();
+    public final mhd h = new mhd((byte) 29);
 
-    public sa3(wa3 wa3Var) {
-        this.a = wa3Var;
+    public sa3(ig4 ig4Var, List list, n59 n59Var, wz2 wz2Var) {
+        this.a = ig4Var;
+        this.b = n59Var;
+        this.c = wz2Var;
+        ?? obj = new Object();
+        obj.d = this;
+        obj.a = new qo7();
+        obj.b = a7e.a();
+        obj.c = nn2.k(list);
+        this.i = obj;
+        this.j = new kob(new x93(this, (byte) 1));
+        this.k = new kob(new x93(this, (byte) 0));
+        this.l = new z6d(wz2Var, new pa3(this, (byte) 0), new pj1(this, null, (byte) 5));
     }
 
     @Override
-    public final void n(qd qdVar, int i) {
-        int i2;
-        int i3;
-        int i4;
-        wa3 wa3Var = this.a;
-        za3 za3Var = wa3Var.w3;
-        ArrayList arrayList = wa3Var.n3;
-        arrayList.clear();
-        int i5 = 0;
-        while (true) {
-            va3[] va3VarArr = wa3Var.o3;
-            if (i5 >= va3VarArr.length) {
-                i2 = ((e) za3Var).currentAccount;
-                g9b.c(i2).l(0);
-                i3 = ((e) za3Var).currentAccount;
-                g9b.c(i3).l(1);
-                i4 = ((e) za3Var).currentAccount;
-                g9b.c(i4).l(2);
-                wa3Var.f3 = true;
-                wa3Var.I1();
-                wa3Var.J1(true);
-                return;
-            }
-            va3 va3Var = va3VarArr[i5];
-            if (va3Var.c > 0) {
-                arrayList.add(Integer.valueOf(va3Var.d));
-            }
-            i5++;
+    public final Object a(ov4 ov4Var, cz2 cz2Var) {
+        jic jicVar = (jic) cz2Var.getContext().get(ol7.d);
+        if (jicVar != null) {
+            jicVar.a(this);
         }
+        return e3e.c(new jic(jicVar, this), new oj1(this, ov4Var, null, (byte) 1), cz2Var);
+    }
+
+    public final java.lang.Object b(defpackage.cz2 r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sa3.b(cz2):java.lang.Object");
+    }
+
+    public final wv5 c() {
+        return (wv5) this.k.getValue();
+    }
+
+    public final java.lang.Object d(defpackage.z77 r10, defpackage.cz2 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sa3.d(z77, cz2):java.lang.Object");
+    }
+
+    public final java.lang.Object e(defpackage.cz2 r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sa3.e(cz2):java.lang.Object");
+    }
+
+    public final java.lang.Object f(defpackage.cz2 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sa3.f(cz2):java.lang.Object");
+    }
+
+    public final java.lang.Object g(boolean r10, defpackage.bz2 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sa3.g(boolean, bz2):java.lang.Object");
     }
 
     @Override
-    public final int run() {
-        wa3 wa3Var = this.a;
-        ArrayList arrayList = wa3Var.k3;
-        int i = 0;
-        while (true) {
-            if (i < arrayList.size()) {
-                if (((ra3) arrayList.get(i)).a == 5) {
-                    break;
-                }
-                i++;
-            } else {
-                i = -1;
-                break;
-            }
-        }
-        if (i < 0) {
-            return -1;
-        }
-        wa3Var.h3.g1(i, pl.M(60.0f));
-        return i;
+    public final qp4 getData() {
+        return this.d;
+    }
+
+    public final java.lang.Object h(boolean r11, defpackage.cz2 r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sa3.h(boolean, cz2):java.lang.Object");
+    }
+
+    public final java.lang.Object i(java.lang.Object r10, boolean r11, defpackage.cz2 r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sa3.i(java.lang.Object, boolean, cz2):java.lang.Object");
     }
 }

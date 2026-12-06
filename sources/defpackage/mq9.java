@@ -1,42 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_iv;
-public final class mq9 extends qfc {
-    public static final int b = 0;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+public abstract class mq9 {
+    public static final HashMap a = new HashMap();
+    public static final HashMap b = new HashMap();
 
-    static {
-        qfc.h(new qfc());
-    }
-
-    @Override
-    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
-        nq9 nq9Var = (nq9) view;
-        nq9Var.set((TL_iv.RichMessage) rfcVar.H);
-        nq9Var.setTranslationLoading(rfcVar.e);
-    }
-
-    @Override
-    public final boolean c(rfc rfcVar, rfc rfcVar2) {
-        if (rfcVar.d == rfcVar2.d && rfcVar.H == rfcVar2.H && rfcVar.e == rfcVar2.e) {
-            return true;
+    public static synchronized void a(ArrayList arrayList, ArrayList arrayList2) {
+        synchronized (mq9.class) {
+            a.clear();
+            b.clear();
+            int i = 0;
+            if (arrayList != null) {
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList.get(i2);
+                    i2++;
+                    TLRPC.Photo photo = (TLRPC.Photo) obj;
+                    if (photo != null) {
+                        a.put(Long.valueOf(photo.id), photo);
+                    }
+                }
+            }
+            if (arrayList2 != null) {
+                int size2 = arrayList2.size();
+                while (i < size2) {
+                    Object obj2 = arrayList2.get(i);
+                    i++;
+                    TLRPC.Document document = (TLRPC.Document) obj2;
+                    if (document != null) {
+                        b.put(Long.valueOf(document.id), document);
+                    }
+                }
+            }
         }
-        return false;
-    }
-
-    @Override
-    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
-        nq9 nq9Var = new nq9(i, hvbVar, context);
-        nq9Var.setPadding(pl.M(20.0f), 0, pl.M(20.0f), pl.M(16.0f));
-        return nq9Var;
-    }
-
-    @Override
-    public final boolean e(rfc rfcVar, rfc rfcVar2) {
-        if (rfcVar.d == rfcVar2.d) {
-            return true;
-        }
-        return false;
     }
 }

@@ -1,12 +1,12 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public final class iic extends dm {
-    @Override
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(0.0f, pl.M(1.0f));
-        super.draw(canvas);
-        canvas.restore();
+import android.text.SpannableStringBuilder;
+public final class iic extends g61 {
+    public SpannableStringBuilder m0;
+
+    public void setLvlRequiredState(int i) {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) this.m0).append((CharSequence) fg6.G(i, "ReactionLevelRequiredBtn", new Object[0]));
+        g(spannableStringBuilder, true);
     }
 }

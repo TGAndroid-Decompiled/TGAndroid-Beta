@@ -1,15 +1,51 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class yxc {
-    public final TL_stars.TL_starGiftUnique a;
-    public final TL_wallet.nftItem b;
-    public final pyc c;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+public final class yxc extends dq7 {
+    public final ViewGroup S1;
+    public final View[] T1;
+    public final Context U1;
 
-    public yxc(pyc pycVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, TL_wallet.nftItem nftitem) {
-        this.c = pycVar;
-        this.a = tL_starGiftUnique;
-        this.b = nftitem;
+    public yxc(Context context, ViewGroup viewGroup, nvb nvbVar, ViewGroup viewGroup2, View[] viewArr, Context context2) {
+        super(context, viewGroup, nvbVar);
+        this.S1 = viewGroup2;
+        this.T1 = viewArr;
+        this.U1 = context2;
+    }
+
+    @Override
+    public final void J0(float f) {
+        super.J0(f);
+        if (this.S1 instanceof tqc) {
+            this.q0.setBounds(0, (int) f, this.b.getWidth(), this.b.getHeight());
+        }
+    }
+
+    @Override
+    public final boolean P0() {
+        return !(this.S1 instanceof tqc);
+    }
+
+    @Override
+    public final int T0() {
+        return svb.w0(svb.d6, this.H0);
+    }
+
+    @Override
+    public final void show() {
+        super.show();
+        if (this.S1 instanceof tqc) {
+            View[] viewArr = this.T1;
+            if (viewArr[0] == null) {
+                rba rbaVar = new rba(this, this.U1);
+                viewArr[0] = rbaVar;
+                this.b.addView(rbaVar, 0, n0f.e(-1, 50, 80));
+            }
+            this.b.setBackground(null);
+            this.b.setPadding(0, 0, 0, 0);
+            this.j1.setPadding(0, 0, 0, 0);
+        }
     }
 }

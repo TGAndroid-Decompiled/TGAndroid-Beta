@@ -1,51 +1,38 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class nb8 extends AnimatorListenerAdapter {
+import android.view.View;
+public final class nb8 implements View.OnLongClickListener {
     public final byte a;
-    public final wc8 b;
+    public final dd8 b;
 
-    public nb8(wc8 wc8Var, byte b) {
+    public nb8(dd8 dd8Var, byte b) {
         this.a = b;
-        this.b = wc8Var;
+        this.b = dd8Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        rb8 rb8Var;
-        Runnable runnable;
+    public final boolean onLongClick(View view) {
         byte b = this.a;
-        wc8 wc8Var = this.b;
+        boolean z = false;
+        dd8 dd8Var = this.b;
         switch (b) {
             case 0:
-                wc8Var.n3 = 0.0f;
-                wc8Var.l3.setAlpha(1.0f);
-                wc8Var.l3.setVisibility(8);
-                wc8Var.l3.k();
-                return;
+                if (dd8Var.p0(true)) {
+                    return false;
+                }
+                sy5 I = sy5.I(dd8Var.j0.w, dd8Var.b0, view);
+                I.b(2131232124, fg6.M0(2131748554, null), new kb8(dd8Var, (byte) 6), false);
+                if (dd8Var.k3 > 0) {
+                    z = true;
+                }
+                I.l(2131231793, fg6.M0(2131748553, null), new kb8(dd8Var, (byte) 7), z);
+                I.Y(5);
+                I.l0 = true;
+                I.c0();
+                return true;
             default:
-                super.onAnimationEnd(animator);
-                wc8Var.H2.e();
-                wc8Var.B2 = wc8Var.i2;
-                pb8 pb8Var = wc8Var.V1;
-                if (pb8Var != null && (runnable = pb8Var.x) != null) {
-                    runnable.run();
-                    pb8Var.x = null;
-                }
-                if (wc8Var.E1 && !wc8Var.p2) {
-                    ujb ujbVar = ((ljb) wc8Var.K1).d;
-                    if (ujbVar.y) {
-                        ujbVar.y = false;
-                        ujbVar.U();
-                    }
-                }
-                if (!wc8Var.p2 && (rb8Var = wc8Var.X2) != null) {
-                    rb8Var.setVisibility(8);
-                }
-                wc8Var.P2 = true;
-                wc8Var.invalidate();
-                return;
+                dd8Var.l0.j(dd8Var.p0(false));
+                return true;
         }
     }
 }

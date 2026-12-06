@@ -1,43 +1,76 @@
 package defpackage;
 
-import android.app.Application;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.util.Arrays;
-import java.util.List;
-public abstract class o0a {
-    public static final List a = kn2.b(Application.class, f0a.class);
-    public static final List b = kn2.a(f0a.class);
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class o0a {
+    public long a;
+    public boolean b;
+    public int c;
+    public k97 d;
+    public int e;
+    public long f;
+    public long g;
+    public long h;
+    public boolean i;
+    public int j;
+    public int k;
 
-    public static final Constructor a(Class cls, List list) {
-        list.getClass();
-        Constructor<?>[] constructors = cls.getConstructors();
-        constructors.getClass();
-        for (Constructor<?> constructor : constructors) {
-            Class<?>[] parameterTypes = constructor.getParameterTypes();
-            parameterTypes.getClass();
-            List h = ft.h(parameterTypes);
-            if (list.equals(h)) {
-                return constructor;
-            }
-            if (list.size() == h.size() && h.containsAll(list)) {
-                throw new UnsupportedOperationException("Class " + cls.getSimpleName() + " must have parameters in the proper order: " + list);
-            }
-        }
-        return null;
+    public static o0a a(int i, TLRPC.Message message) {
+        ?? obj = new Object();
+        obj.a = k97.R1(uic.h(i).e(), message);
+        obj.b = false;
+        obj.c = message.id;
+        obj.d = new k97(i, message, null, null, null, null, null, false, false, 0L, false, false, true, 0);
+        return obj;
     }
 
-    public static final epc b(Class cls, Constructor constructor, Object... objArr) {
-        try {
-            return (epc) constructor.newInstance(Arrays.copyOf(objArr, objArr.length));
-        } catch (IllegalAccessException e) {
-            zv9.c("Failed to access ", cls, e);
-            return null;
-        } catch (InstantiationException e2) {
-            throw new RuntimeException("A " + cls + " cannot be instantiated.", e2);
-        } catch (InvocationTargetException e3) {
-            ucc.g("An exception happened in constructor of " + cls, e3.getCause());
-            return null;
+    public static o0a b(int i, TLRPC.savedDialog saveddialog, ArrayList arrayList) {
+        TLRPC.Message message;
+        ?? obj = new Object();
+        obj.a = ai3.n(saveddialog.peer);
+        obj.b = saveddialog.pinned;
+        obj.c = saveddialog.top_message;
+        obj.f = saveddialog.unread_count;
+        obj.g = saveddialog.read_inbox_max_id;
+        obj.h = saveddialog.read_outbox_max_id;
+        int i2 = 0;
+        while (true) {
+            if (i2 < arrayList.size()) {
+                message = (TLRPC.Message) arrayList.get(i2);
+                if (obj.c == message.id) {
+                    break;
+                }
+                i2++;
+            } else {
+                message = null;
+                break;
+            }
         }
+        TLRPC.Message message2 = message;
+        if (message2 != null) {
+            obj.d = new k97(i, message2, null, null, null, null, null, false, false, 0L, false, false, true, 0);
+        }
+        return obj;
+    }
+
+    public final int c() {
+        TLRPC.Message message;
+        k97 k97Var = this.d;
+        if (k97Var != null && (message = k97Var.k) != null) {
+            if ((message.flags & 32768) != 0) {
+                return message.edit_date;
+            }
+            return message.date;
+        }
+        return this.j;
+    }
+
+    public final boolean d() {
+        TLRPC.Message message;
+        k97 k97Var = this.d;
+        if (k97Var != null && (message = k97Var.k) != null && (message.action instanceof TLRPC.TL_messageActionHistoryClear)) {
+            return true;
+        }
+        return false;
     }
 }

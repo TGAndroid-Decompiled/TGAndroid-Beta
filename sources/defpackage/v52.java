@@ -1,30 +1,112 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class v52 implements pj {
-    public final byte a;
-    public final c62 b;
-    public final TLRPC.TL_messageMediaVenue c;
+import org.telegram.ui.ActionBar.a;
+public final class v52 {
+    public static final in i = new in("headerAlpha", (byte) 9);
+    public final a a;
+    public final ata b;
+    public final mhd c;
+    public float d;
+    public float e;
+    public boolean f;
+    public boolean g = true;
+    public boolean h = true;
 
-    public v52(c62 c62Var, TLRPC.TL_messageMediaVenue tL_messageMediaVenue, byte b) {
-        this.a = b;
-        this.b = c62Var;
-        this.c = tL_messageMediaVenue;
+    public v52(a aVar, ata ataVar, mhd mhdVar) {
+        this.a = aVar;
+        this.b = ataVar;
+        this.c = mhdVar;
+        a();
     }
 
-    @Override
-    public final void y(int i, int i2, boolean z) {
-        byte b = this.a;
-        c62 c62Var = this.b;
-        switch (b) {
-            case 0:
-                c62Var.F0.b(this.c, c62Var.G0, z, i, 0L);
-                c62Var.d.W(true);
-                return;
-            default:
-                c62Var.F0.b(this.c, c62Var.G0, z, i, 0L);
-                c62Var.d.W(true);
-                return;
+    public final void a() {
+        float f;
+        float f2;
+        int i2;
+        boolean z = this.h;
+        if (!z && this.g) {
+            f = this.d;
+        } else {
+            f = 0.0f;
+        }
+        if (z && this.g) {
+            f2 = Math.max(this.d, this.e);
+        } else {
+            f2 = 0.0f;
+        }
+        a aVar = this.a;
+        aVar.setAlpha(f);
+        int i3 = 4;
+        if (f > 0.0f) {
+            i2 = 0;
+        } else {
+            i2 = 4;
+        }
+        aVar.setVisibility(i2);
+        ata ataVar = this.b;
+        ataVar.setAlpha(f2);
+        if (f2 > 0.0f) {
+            i3 = 0;
+        }
+        ataVar.setVisibility(i3);
+    }
+
+    public final void b(float f) {
+        boolean z;
+        float f2 = this.d;
+        if (f2 != f) {
+            this.d = f;
+            a();
+            b32 b32Var = (b32) this.c.a;
+            float f3 = 0.0f;
+            int i2 = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
+            if (i2 == 0) {
+                p22 p22Var = b32Var.I1;
+                if (p22Var == null) {
+                    p22Var = b32Var.H1;
+                }
+                b32Var.p1(p22Var);
+            }
+            boolean z2 = false;
+            if (f2 < 0.5f) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (f < 0.5f) {
+                z2 = true;
+            }
+            if (z != z2 || i2 == 0) {
+                b32Var.E(true);
+            }
+            k22 k22Var = b32Var.d;
+            v12 v12Var = b32Var.M1;
+            v12 v12Var2 = b32Var.B2;
+            if (k22Var != null) {
+                k22Var.invalidate();
+            }
+            if (v12Var != null && v12Var2 != null) {
+                Object tag = v12Var.getTag();
+                p22 p22Var2 = b32Var.H1;
+                if (tag == null) {
+                    if (p22Var2 == null || p22Var2.X()) {
+                        v12Var2.setAlpha(1.0f - f);
+                        v12Var2.setTranslationY(ul.M(44.0f) * f);
+                    }
+                    v12Var.setTranslationY(ul.M(48.0f) * f);
+                } else if (p22Var2 == null) {
+                    if (i2 == 0) {
+                        f3 = 1.0f;
+                    }
+                    if (v12Var2.getAlpha() != f3) {
+                        v12Var2.setAlpha(f3);
+                    }
+                }
+            }
+            u52 u52Var = b32Var.C1;
+            if (u52Var != null && b32Var.H1 == u52Var) {
+                u52Var.invalidate();
+            }
         }
     }
 }

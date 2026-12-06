@@ -1,33 +1,21 @@
 package defpackage;
+public final class ka3 extends cz2 {
+    public sa3 a;
+    public x7b b;
+    public boolean c;
+    public Object d;
+    public final sa3 e;
+    public int f;
 
-import java.io.File;
-public final class ka3 extends h36 implements vu4 {
-    public final byte b;
-    public final Object c;
-
-    public ka3(Object obj, byte b) {
-        super(1);
-        this.b = b;
-        this.c = obj;
+    public ka3(sa3 sa3Var, bz2 bz2Var) {
+        super(bz2Var);
+        this.e = sa3Var;
     }
 
     @Override
-    public final Object invoke(Object obj) {
-        switch (this.b) {
-            case 0:
-                Throwable th = (Throwable) obj;
-                na3 na3Var = (na3) this.c;
-                if (th != null) {
-                    na3Var.h.J(new yk4(th));
-                }
-                if (na3Var.j.b != tj5.d) {
-                    ((hg4) na3Var.j.getValue()).close();
-                }
-                return vgc.a;
-            default:
-                File file = (File) obj;
-                file.getClass();
-                return new nn7(((uy2) this.c).a, file);
-        }
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.f |= Integer.MIN_VALUE;
+        return this.e.g(false, this);
     }
 }

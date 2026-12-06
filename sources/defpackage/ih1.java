@@ -1,223 +1,98 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class ih1 extends ClickableSpan {
-    public final byte a = 1;
-    public final int b;
-    public final Object c;
-    public final Object d;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_payments;
+public final class ih1 implements mkc {
+    public final byte a;
+    public final Object b;
+    public final Context c;
+    public final int d;
+    public final long e;
+    public final nvb f;
 
-    public ih1(oh1 oh1Var, int i, hu0 hu0Var) {
-        this.d = oh1Var;
-        this.b = i;
-        this.c = hu0Var;
+    public ih1(Object obj, Context context, int i, long j, nvb nvbVar, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = context;
+        this.d = i;
+        this.e = j;
+        this.f = nvbVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        boolean z;
-        boolean z2;
+    public final void a(Object obj) {
         byte b = this.a;
-        Object obj = this.d;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                final hu0 hu0Var = (hu0) this.c;
-                ny5 K = ny5.K((oh1) obj, view);
-                boolean z3 = true;
-                int i = this.b;
-                if (i == 3) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                K.h(new Runnable() {
+                final qy0 qy0Var = (qy0) obj2;
+                final TLRPC.UserFull userFull = (TLRPC.UserFull) obj;
+                final Context context = this.c;
+                final int i = this.d;
+                final long j = this.e;
+                final nvb nvbVar = this.f;
+                ul.e3(new Runnable() {
                     @Override
                     public final void run() {
-                        byte b2 = r2;
-                        hu0 hu0Var2 = hu0Var;
+                        byte b2 = r8;
+                        qy0 qy0Var2 = qy0Var;
+                        TLRPC.UserFull userFull2 = userFull;
                         switch (b2) {
                             case 0:
-                                if (hu0Var2.g != 3) {
-                                    hu0Var2.g = 3;
-                                    hu0Var2.c = 0;
-                                    hu0Var2.d = false;
-                                    hu0Var2.i = false;
-                                    hu0Var2.f = 0L;
-                                    hu0Var2.j = null;
-                                    hu0Var2.h = false;
-                                    hu0Var2.a();
-                                    return;
-                                }
-                                return;
-                            case 1:
-                                if (hu0Var2.g != 2) {
-                                    hu0Var2.g = 2;
-                                    hu0Var2.c = 0;
-                                    hu0Var2.d = false;
-                                    hu0Var2.i = false;
-                                    hu0Var2.f = 0L;
-                                    hu0Var2.j = null;
-                                    hu0Var2.h = false;
-                                    hu0Var2.a();
+                                if (userFull2 != null && userFull2.starref_program != null) {
+                                    qy0Var2.dismiss();
+                                    uh1.J0(context, i, userFull2.starref_program, j, nvbVar, true);
                                     return;
                                 }
                                 return;
                             default:
-                                if (hu0Var2.g != 1) {
-                                    hu0Var2.g = 1;
-                                    hu0Var2.c = 0;
-                                    hu0Var2.d = false;
-                                    hu0Var2.i = false;
-                                    hu0Var2.f = 0L;
-                                    hu0Var2.j = null;
-                                    hu0Var2.h = false;
-                                    hu0Var2.a();
+                                if (userFull2 != null && userFull2.starref_program != null) {
+                                    qy0Var2.dismiss();
+                                    uh1.J0(context, i, userFull2.starref_program, j, nvbVar, true);
                                     return;
                                 }
                                 return;
                         }
                     }
-                }, ag6.M0(2131752445, null), z);
-                if (i == 2) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                K.h(new Runnable() {
+                });
+                return;
+            case 1:
+                final qy0 qy0Var2 = (qy0) obj2;
+                final TLRPC.UserFull userFull2 = (TLRPC.UserFull) obj;
+                final Context context2 = this.c;
+                final int i2 = this.d;
+                final long j2 = this.e;
+                final nvb nvbVar2 = this.f;
+                ul.e3(new Runnable() {
                     @Override
                     public final void run() {
-                        byte b2 = r2;
-                        hu0 hu0Var2 = hu0Var;
+                        byte b2 = r8;
+                        qy0 qy0Var22 = qy0Var2;
+                        TLRPC.UserFull userFull22 = userFull2;
                         switch (b2) {
                             case 0:
-                                if (hu0Var2.g != 3) {
-                                    hu0Var2.g = 3;
-                                    hu0Var2.c = 0;
-                                    hu0Var2.d = false;
-                                    hu0Var2.i = false;
-                                    hu0Var2.f = 0L;
-                                    hu0Var2.j = null;
-                                    hu0Var2.h = false;
-                                    hu0Var2.a();
-                                    return;
-                                }
-                                return;
-                            case 1:
-                                if (hu0Var2.g != 2) {
-                                    hu0Var2.g = 2;
-                                    hu0Var2.c = 0;
-                                    hu0Var2.d = false;
-                                    hu0Var2.i = false;
-                                    hu0Var2.f = 0L;
-                                    hu0Var2.j = null;
-                                    hu0Var2.h = false;
-                                    hu0Var2.a();
+                                if (userFull22 != null && userFull22.starref_program != null) {
+                                    qy0Var22.dismiss();
+                                    uh1.J0(context2, i2, userFull22.starref_program, j2, nvbVar2, true);
                                     return;
                                 }
                                 return;
                             default:
-                                if (hu0Var2.g != 1) {
-                                    hu0Var2.g = 1;
-                                    hu0Var2.c = 0;
-                                    hu0Var2.d = false;
-                                    hu0Var2.i = false;
-                                    hu0Var2.f = 0L;
-                                    hu0Var2.j = null;
-                                    hu0Var2.h = false;
-                                    hu0Var2.a();
+                                if (userFull22 != null && userFull22.starref_program != null) {
+                                    qy0Var22.dismiss();
+                                    uh1.J0(context2, i2, userFull22.starref_program, j2, nvbVar2, true);
                                     return;
                                 }
                                 return;
                         }
                     }
-                }, ag6.M0(2131752443, null), z2);
-                if (i != 1) {
-                    z3 = false;
-                }
-                K.h(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r2;
-                        hu0 hu0Var2 = hu0Var;
-                        switch (b2) {
-                            case 0:
-                                if (hu0Var2.g != 3) {
-                                    hu0Var2.g = 3;
-                                    hu0Var2.c = 0;
-                                    hu0Var2.d = false;
-                                    hu0Var2.i = false;
-                                    hu0Var2.f = 0L;
-                                    hu0Var2.j = null;
-                                    hu0Var2.h = false;
-                                    hu0Var2.a();
-                                    return;
-                                }
-                                return;
-                            case 1:
-                                if (hu0Var2.g != 2) {
-                                    hu0Var2.g = 2;
-                                    hu0Var2.c = 0;
-                                    hu0Var2.d = false;
-                                    hu0Var2.i = false;
-                                    hu0Var2.f = 0L;
-                                    hu0Var2.j = null;
-                                    hu0Var2.h = false;
-                                    hu0Var2.a();
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (hu0Var2.g != 1) {
-                                    hu0Var2.g = 1;
-                                    hu0Var2.c = 0;
-                                    hu0Var2.d = false;
-                                    hu0Var2.i = false;
-                                    hu0Var2.f = 0L;
-                                    hu0Var2.j = null;
-                                    hu0Var2.h = false;
-                                    hu0Var2.a();
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                }, ag6.M0(2131752444, null), z3);
-                K.Y(5);
-                K.t = false;
-                K.s = (short) 0;
-                K.d0(pl.M(24.0f), -pl.M(24.0f));
-                K.c0();
+                });
                 return;
             default:
-                Runnable runnable = (Runnable) obj;
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
+                ((qy0[]) obj2)[0].dismiss();
+                uh1.K0(this.c, this.d, (TL_payments.connectedBotStarRef) obj, this.e, this.f);
                 return;
         }
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 0:
-                textPaint.setUnderlineText(false);
-                textPaint.setColor(textPaint.linkColor);
-                return;
-            default:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                textPaint.setColor(lvb.v0(this.b, (hvb) this.c));
-                return;
-        }
-    }
-
-    public ih1(int i, hvb hvbVar, Runnable runnable) {
-        this.b = i;
-        this.c = hvbVar;
-        this.d = runnable;
     }
 }

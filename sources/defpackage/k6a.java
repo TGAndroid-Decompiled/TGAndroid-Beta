@@ -1,34 +1,57 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
-public final class k6a implements nd, xc9 {
-    public final g8a a;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+import sun.misc.Unsafe;
+public abstract class k6a extends nt2 implements ht7 {
+    public static final AtomicIntegerFieldUpdater e = AtomicIntegerFieldUpdater.newUpdater(k6a.class, "cleanedAndPointers$volatile");
+    public static final long f = wx.a.objectFieldOffset(k6a.class.getDeclaredField("cleanedAndPointers$volatile"));
+    private volatile int cleanedAndPointers$volatile;
+    public final long d;
 
-    public k6a(g8a g8aVar) {
-        this.a = g8aVar;
+    public k6a(long j, k6a k6aVar, int i) {
+        super(k6aVar);
+        this.d = j;
+        this.cleanedAndPointers$volatile = i << 16;
     }
 
     @Override
-    public final void e() {
-        this.a.l();
-    }
-
-    @Override
-    public final void n(qd qdVar, int i) {
-        g8a g8aVar = this.a;
-        int i2 = g8aVar.W;
-        ConnectionsManager.getInstance(i2).sendRequest(new TL_account.clearRecentEmojiStatuses(), null);
-        sw6 d0 = sw6.d0(i2);
-        ArrayList[] arrayListArr = d0.F0;
-        ArrayList arrayList = arrayListArr[0];
-        if (arrayList != null) {
-            arrayList.clear();
+    public final boolean d() {
+        if (wx.a.getIntVolatile(this, f) == g() && c() != null) {
+            return true;
         }
-        d0.E0[0] = 0;
-        d0.getMessagesStorage().a.b(new rt6(d0, (byte) 9));
-        ArrayList arrayList2 = arrayListArr[0];
-        g8aVar.B(false, true, true);
+        return false;
+    }
+
+    public final boolean f() {
+        if (e.addAndGet(this, -65536) == g() && c() != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public abstract int g();
+
+    public abstract void h(int i, oz2 oz2Var);
+
+    public final void i() {
+        if (e.incrementAndGet(this) == g()) {
+            e();
+        }
+    }
+
+    public final boolean j() {
+        while (true) {
+            Unsafe unsafe = wx.a;
+            long j = f;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile == this.g() && this.c() != null) {
+                return false;
+            }
+            k6a k6aVar = this;
+            if (unsafe.compareAndSwapInt(k6aVar, j, intVolatile, intVolatile + 65536)) {
+                return true;
+            }
+            this = k6aVar;
+        }
     }
 }

@@ -1,39 +1,49 @@
 package defpackage;
-public final class lnb {
-    public char a;
-    public String b;
-    public int c;
-    public int d;
 
-    public static void c(char c) {
-        throw new RuntimeException("Unexpected char '" + c + "'.");
-    }
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.view.MenuItem;
+public interface lnb extends MenuItem {
+    lnb a(z67 z67Var);
 
-    public final float a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lnb.a():float");
-    }
+    z67 b();
 
-    public final char b() {
-        int i = this.c;
-        int i2 = this.d;
-        if (i < i2) {
-            i++;
-            this.c = i;
-        }
-        if (i == i2) {
-            return (char) 0;
-        }
-        return this.b.charAt(i);
-    }
+    @Override
+    int getAlphabeticModifiers();
 
-    public final void d() {
-        while (true) {
-            int i = this.c;
-            if (i < this.d && Character.isWhitespace(this.b.charAt(i))) {
-                this.a = b();
-            } else {
-                return;
-            }
-        }
-    }
+    @Override
+    CharSequence getContentDescription();
+
+    @Override
+    ColorStateList getIconTintList();
+
+    @Override
+    PorterDuff.Mode getIconTintMode();
+
+    @Override
+    int getNumericModifiers();
+
+    @Override
+    CharSequence getTooltipText();
+
+    @Override
+    MenuItem setAlphabeticShortcut(char c, int i);
+
+    @Override
+    lnb setContentDescription(CharSequence charSequence);
+
+    @Override
+    MenuItem setIconTintList(ColorStateList colorStateList);
+
+    @Override
+    MenuItem setIconTintMode(PorterDuff.Mode mode);
+
+    @Override
+    MenuItem setNumericShortcut(char c, int i);
+
+    @Override
+    MenuItem setShortcut(char c, char c2, int i, int i2);
+
+    @Override
+    lnb setTooltipText(CharSequence charSequence);
 }

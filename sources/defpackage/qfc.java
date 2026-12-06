@@ -1,57 +1,147 @@
 package defpackage;
 
 import android.content.Context;
-import android.util.LongSparseArray;
-import android.view.View;
-import java.util.HashMap;
-public abstract class qfc {
-    public final int a;
+import android.content.res.Resources;
+import android.graphics.Typeface;
+import android.net.Uri;
+import android.util.Log;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.lang.reflect.Array;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.nio.ByteBuffer;
+import java.nio.MappedByteBuffer;
+import java.nio.channels.FileChannel;
+import java.util.List;
+public final class qfc extends paf {
+    public static final Class a;
+    public static final Constructor b;
+    public static final Method c;
+    public static final Method d;
 
-    public qfc() {
-        int i = rfc.K;
-        rfc.K = i + 1;
-        this.a = i;
-    }
-
-    public static void h(qfc qfcVar) {
-        if (rfc.M == null) {
-            rfc.M = new HashMap();
+    static {
+        Class<?> cls;
+        Method method;
+        Method method2;
+        Constructor<?> constructor = null;
+        try {
+            cls = Class.forName("android.graphics.FontFamily");
+            Constructor<?> constructor2 = cls.getConstructor(null);
+            Class<?> cls2 = Integer.TYPE;
+            method2 = cls.getMethod("addFontWeightStyle", ByteBuffer.class, cls2, List.class, cls2, Boolean.TYPE);
+            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
+            constructor = constructor2;
+        } catch (ClassNotFoundException | NoSuchMethodException e) {
+            Log.e("TypefaceCompatApi24Impl", e.getClass().getName(), e);
+            cls = null;
+            method = null;
+            method2 = null;
         }
-        if (rfc.L == null) {
-            rfc.L = new LongSparseArray();
+        b = constructor;
+        a = cls;
+        c = method2;
+        d = method;
+    }
+
+    public static boolean f(Object obj, ByteBuffer byteBuffer, int i, int i2, boolean z) {
+        try {
+            return ((Boolean) c.invoke(obj, byteBuffer, Integer.valueOf(i), null, Integer.valueOf(i2), Boolean.valueOf(z))).booleanValue();
+        } catch (IllegalAccessException | InvocationTargetException unused) {
+            return false;
         }
-        Class<?> cls = qfcVar.getClass();
-        if (!rfc.M.containsKey(cls)) {
-            rfc.M.put(cls, qfcVar);
-            rfc.L.put(qfcVar.a, qfcVar);
+    }
+
+    public static Typeface g(Object obj) {
+        try {
+            Object newInstance = Array.newInstance(a, 1);
+            Array.set(newInstance, 0, obj);
+            return (Typeface) d.invoke(null, newInstance);
+        } catch (IllegalAccessException | InvocationTargetException unused) {
+            return null;
         }
     }
 
-    public boolean c(rfc rfcVar, rfc rfcVar2) {
-        return rfcVar.J(rfcVar2);
+    @Override
+    public final Typeface a(Context context, gr4 gr4Var, Resources resources, int i) {
+        Object obj;
+        hr4[] hr4VarArr;
+        MappedByteBuffer mappedByteBuffer;
+        try {
+            obj = b.newInstance(null);
+        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
+            obj = null;
+        }
+        if (obj != null) {
+            for (hr4 hr4Var : gr4Var.a) {
+                int i2 = hr4Var.f;
+                File c2 = qaf.c(context);
+                if (c2 != null) {
+                    try {
+                        if (qaf.a(c2, resources, i2)) {
+                            try {
+                                FileInputStream fileInputStream = new FileInputStream(c2);
+                                try {
+                                    FileChannel channel = fileInputStream.getChannel();
+                                    mappedByteBuffer = channel.map(FileChannel.MapMode.READ_ONLY, 0L, channel.size());
+                                    fileInputStream.close();
+                                } finally {
+                                    break;
+                                }
+                            } catch (IOException unused2) {
+                                mappedByteBuffer = null;
+                            }
+                            if (mappedByteBuffer != null && f(obj, mappedByteBuffer, hr4Var.e, hr4Var.b, hr4Var.c)) {
+                            }
+                        }
+                    } finally {
+                        c2.delete();
+                    }
+                }
+                mappedByteBuffer = null;
+                if (mappedByteBuffer != null) {
+                }
+            }
+            return g(obj);
+        }
+        return null;
     }
 
-    public View d(Context context, td9 td9Var, int i, hvb hvbVar) {
-        o5 o5Var = new o5(i, hvbVar, context);
-        o5Var.setLayoutParams(j0f.c(-2.0f, -1));
-        return o5Var;
-    }
-
-    public boolean e(rfc rfcVar, rfc rfcVar2) {
-        return rfcVar.K(rfcVar2);
-    }
-
-    public boolean f() {
-        return !(this instanceof mq9);
-    }
-
-    public boolean g() {
-        return this instanceof e32;
-    }
-
-    public void a(td9 td9Var, View view, rfc rfcVar) {
-    }
-
-    public void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
+    @Override
+    public final Typeface b(Context context, kr4[] kr4VarArr, int i) {
+        Object obj;
+        try {
+            obj = b.newInstance(null);
+        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
+            obj = null;
+        }
+        if (obj != null) {
+            int i2 = 0;
+            kta ktaVar = new kta(0);
+            int length = kr4VarArr.length;
+            while (true) {
+                if (i2 < length) {
+                    kr4 kr4Var = kr4VarArr[i2];
+                    Uri uri = kr4Var.a;
+                    ByteBuffer byteBuffer = (ByteBuffer) ktaVar.get(uri);
+                    if (byteBuffer == null) {
+                        byteBuffer = qaf.d(context, uri);
+                        ktaVar.put(uri, byteBuffer);
+                    }
+                    if (byteBuffer == null || !f(obj, byteBuffer, kr4Var.b, kr4Var.c, kr4Var.d)) {
+                        break;
+                    }
+                    i2++;
+                } else {
+                    Typeface g = g(obj);
+                    if (g != null) {
+                        return Typeface.create(g, i);
+                    }
+                }
+            }
+        }
+        return null;
     }
 }

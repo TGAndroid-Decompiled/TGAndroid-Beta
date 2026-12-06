@@ -1,50 +1,44 @@
 package defpackage;
 
+import android.view.DisplayCutout;
 import android.view.WindowInsets;
-public abstract class sad {
-    public static int a(int i) {
-        int statusBars;
-        int i2 = 0;
-        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
-            if ((i & i3) != 0) {
-                if (i3 != 1) {
-                    if (i3 != 2) {
-                        if (i3 != 4) {
-                            if (i3 != 8) {
-                                if (i3 != 16) {
-                                    if (i3 != 32) {
-                                        if (i3 != 64) {
-                                            if (i3 != 128) {
-                                                if (i3 == 512) {
-                                                    statusBars = WindowInsets.Type.systemOverlays();
-                                                }
-                                            } else {
-                                                statusBars = WindowInsets.Type.displayCutout();
-                                            }
-                                        } else {
-                                            statusBars = WindowInsets.Type.tappableElement();
-                                        }
-                                    } else {
-                                        statusBars = WindowInsets.Type.mandatorySystemGestures();
-                                    }
-                                } else {
-                                    statusBars = WindowInsets.Type.systemGestures();
-                                }
-                            } else {
-                                statusBars = WindowInsets.Type.ime();
-                            }
-                        } else {
-                            statusBars = WindowInsets.Type.captionBar();
-                        }
-                    } else {
-                        statusBars = WindowInsets.Type.navigationBars();
-                    }
-                } else {
-                    statusBars = WindowInsets.Type.statusBars();
-                }
-                i2 |= statusBars;
-            }
+import j$.util.Objects;
+public class sad extends rad {
+    public sad(zad zadVar, WindowInsets windowInsets) {
+        super(zadVar, windowInsets);
+    }
+
+    @Override
+    public zad a() {
+        return zad.h(null, this.c.consumeDisplayCutout());
+    }
+
+    @Override
+    public jr3 e() {
+        DisplayCutout displayCutout = this.c.getDisplayCutout();
+        if (displayCutout == null) {
+            return null;
         }
-        return i2;
+        return new jr3(displayCutout);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof sad)) {
+            return false;
+        }
+        sad sadVar = (sad) obj;
+        if (Objects.equals(this.c, sadVar.c) && Objects.equals(this.g, sadVar.g) && qad.B(this.h, sadVar.h)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public int hashCode() {
+        return this.c.hashCode();
     }
 }

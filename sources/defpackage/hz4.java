@@ -1,27 +1,42 @@
 package defpackage;
-public final class hz4 implements Runnable {
-    public final byte a;
-    public final jz4 b;
 
-    public hz4(jz4 jz4Var, byte b) {
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class hz4 implements fkc {
+    public final byte a;
+    public final mkc b;
+
+    public hz4(mkc mkcVar, byte b) {
         this.a = b;
-        this.b = jz4Var;
+        this.b = mkcVar;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        jz4 jz4Var = this.b;
+        mkc mkcVar = this.b;
         switch (b) {
             case 0:
-                jz4Var.E();
-                return;
+                TL_stars.starGiftUpgradeAttributes stargiftupgradeattributes = (TL_stars.starGiftUpgradeAttributes) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (stargiftupgradeattributes != null) {
+                    mkcVar.a(stargiftupgradeattributes.attributes);
+                    return;
+                } else {
+                    mkcVar.a(null);
+                    return;
+                }
             default:
-                rl3 rl3Var = new rl3(tg4.j(3, "onlySelect", "dialogsType", true));
-                rl3Var.E2 = new y54(jz4Var, "https://t.me/giftcode/" + jz4Var.h, (byte) 4);
-                jz4Var.e.presentFragment(rl3Var);
-                ((kz4) jz4Var).r.dismiss();
-                return;
+                TLRPC.messages_FoundStickerSets messages_foundstickersets = (TLRPC.messages_FoundStickerSets) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                if (messages_foundstickersets instanceof TLRPC.TL_messages_foundStickerSets) {
+                    mkcVar.a(((TLRPC.TL_messages_foundStickerSets) messages_foundstickersets).sets);
+                    return;
+                } else {
+                    mkcVar.a(new ArrayList());
+                    return;
+                }
         }
     }
 }

@@ -1,49 +1,62 @@
 package defpackage;
-public final class k4b implements Runnable {
-    public final byte a;
-    public final m4b b;
 
-    public k4b(m4b m4bVar, byte b) {
-        this.a = b;
-        this.b = m4bVar;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+public final class k4b implements mkc {
+    public final x4b a;
+    public final long b;
+    public final int c;
+    public final boolean[] d;
+    public final fkc e;
+    public final Context f;
+    public final nvb g;
+    public final TLRPC.ChatInvite h;
+    public final String i;
+
+    public k4b(x4b x4bVar, long j, int i, boolean[] zArr, fkc fkcVar, Context context, nvb nvbVar, TLRPC.ChatInvite chatInvite, String str) {
+        this.a = x4bVar;
+        this.b = j;
+        this.c = i;
+        this.d = zArr;
+        this.e = fkcVar;
+        this.f = context;
+        this.g = nvbVar;
+        this.h = chatInvite;
+        this.i = str;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        m4b m4bVar = this.b;
-        switch (b) {
-            case 0:
-                m4bVar.b();
-                return;
-            case 1:
-                m4bVar.a();
-                return;
-            default:
-                u31 u31Var = m4bVar.d;
-                o4b o4bVar = m4bVar.q;
-                k4b k4bVar = m4bVar.p;
-                e97 e97Var = m4bVar.b;
-                if (!m4bVar.l) {
-                    m4bVar.l = true;
-                    e97Var.f((int) m4bVar.k, m4bVar.c(), true);
-                    long j = o4bVar.g;
-                    int i = o4bVar.a;
-                    o4bVar.g = j + m4bVar.k;
-                    rt7.f(i).k(225, new Object[0]);
-                    m4bVar.k = 0L;
-                    rt7.f(i).k(106, Long.valueOf(e97.B0(e97Var.k)), Integer.valueOf(e97Var.f1()), e97Var.k.reactions);
+    public final void a(Object obj) {
+        mkc mkcVar = (mkc) obj;
+        x4b x4bVar = this.a;
+        long j = x4bVar.f.amount;
+        long j2 = this.b;
+        int i = (j > j2 ? 1 : (j == j2 ? 0 : -1));
+        boolean[] zArr = this.d;
+        fkc fkcVar = this.e;
+        TLRPC.ChatInvite chatInvite = this.h;
+        String str = this.i;
+        if (i < 0) {
+            boolean j5 = qh7.s1(this.c).j5();
+            Context context = this.f;
+            nvb nvbVar = this.g;
+            if (!j5) {
+                if (mkcVar != null) {
+                    mkcVar.a(Boolean.FALSE);
                 }
-                if (!m4bVar.m) {
-                    m4bVar.m = true;
-                    m4bVar.f.b = 5000L;
-                    pl.r(k4bVar);
-                    pl.f3(k4bVar, 5000L);
-                    u31Var.k(true);
-                    u31Var.w = k4bVar;
+                if (!zArr[0]) {
+                    fkcVar.a("cancelled", 0L);
+                    zArr[0] = true;
                 }
-                m4bVar.e.b.setText(m4bVar.d());
+                x4b.d0(context, nvbVar);
                 return;
+            }
+            boolean[] zArr2 = {false};
+            q6b q6bVar = new q6b(context, nvbVar, j2, 1, chatInvite.title, new lf7(x4bVar, zArr2, str, chatInvite, zArr, fkcVar, mkcVar, (byte) 18), 0L);
+            q6bVar.setOnDismissListener(new qv0(x4bVar, mkcVar, zArr2, zArr, fkcVar, (byte) 2));
+            q6bVar.show();
+            return;
         }
+        x4bVar.Z(str, chatInvite, new c3b(mkcVar, zArr, fkcVar));
     }
 }

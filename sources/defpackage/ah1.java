@@ -1,158 +1,189 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.LaunchActivity;
-public final class ah1 implements View.OnClickListener {
-    public final byte a = 1;
-    public final b61 b;
-    public final long c;
-    public final TLRPC.User d;
-    public final int e;
-    public final ly0 f;
-    public final boolean h;
-    public final hvb n;
-    public final Object r;
-    public final Object s;
-    public final Object w;
+public final class ah1 extends ie9 {
+    public final Context c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
+    public final dh1 n;
 
-    public ah1(b61 b61Var, crb crbVar, kh7 kh7Var, long j, TLRPC.User user, String[] strArr, int i, ly0 ly0Var, boolean z, hvb hvbVar) {
-        this.b = b61Var;
-        this.r = crbVar;
-        this.s = kh7Var;
-        this.c = j;
-        this.d = user;
-        this.w = strArr;
-        this.e = i;
-        this.f = ly0Var;
-        this.h = z;
-        this.n = hvbVar;
+    public ah1(dh1 dh1Var, Context context) {
+        this.n = dh1Var;
+        this.c = context;
+        C(true);
+    }
+
+    public final void D(boolean z) {
+        this.d = 0;
+        dh1 dh1Var = this.n;
+        ArrayList arrayList = dh1Var.q0;
+        if (!arrayList.isEmpty()) {
+            if (!dh1Var.s0) {
+                int i = this.d;
+                this.d = i + 1;
+                this.e = i;
+            } else {
+                this.e = -1;
+            }
+            int i2 = this.d;
+            this.f = i2;
+            int size = arrayList.size() + i2;
+            this.d = size;
+            this.h = size;
+            return;
+        }
+        this.e = -1;
+        this.f = -1;
+        this.h = -1;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        Object obj = this.w;
-        Object obj2 = this.s;
-        Object obj3 = this.r;
-        switch (b) {
-            case 0:
-                long[] jArr = (long[]) obj3;
-                final TL_payments.starRefProgram starrefprogram = (TL_payments.starRefProgram) obj2;
-                final Context context = (Context) obj;
-                final b61 b61Var = this.b;
-                if (!b61Var.R) {
-                    b61Var.setLoading(true);
-                    final long j = jArr[0];
-                    TL_payments.connectStarRefBot connectstarrefbot = new TL_payments.connectStarRefBot();
-                    final int i = this.e;
-                    connectstarrefbot.bot = kh7.s1(i).o1(starrefprogram.bot_id);
-                    connectstarrefbot.peer = kh7.s1(i).j1(j);
-                    ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
-                    final ly0 ly0Var = this.f;
-                    final long j2 = this.c;
-                    final boolean z = this.h;
-                    final hvb hvbVar = this.n;
-                    final TLRPC.User user = this.d;
-                    connectionsManager.sendRequest(connectstarrefbot, new RequestDelegate() {
-                        @Override
-                        public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                            pl.e3(new fh1(b61.this, tLObject, i, j, ly0Var, starrefprogram, j2, z, context, hvbVar, user, tL_error));
-                        }
-                    });
-                    return;
-                }
-                return;
-            default:
-                crb crbVar = (crb) obj3;
-                mo8 mo8Var = crbVar.h;
-                final kh7 kh7Var = (kh7) obj2;
-                String[] strArr = (String[]) obj;
-                final b61 b61Var2 = this.b;
-                if (!b61Var2.R) {
-                    EditTextBoldCursor textView = mo8Var.getTextView();
-                    if (textView.getText().toString().trim().length() <= 16) {
-                        b61Var2.setLoading(true);
-                        pl.v1(mo8Var);
-                        final TLRPC.TL_messages_editChatParticipantRank tL_messages_editChatParticipantRank = new TLRPC.TL_messages_editChatParticipantRank();
-                        final long j3 = this.c;
-                        tL_messages_editChatParticipantRank.peer = kh7Var.j1(j3);
-                        final TLRPC.User user2 = this.d;
-                        tL_messages_editChatParticipantRank.participant = kh7.n1(user2);
-                        tL_messages_editChatParticipantRank.rank = strArr[0];
-                        ConnectionsManager connectionsManager2 = ConnectionsManager.getInstance(this.e);
-                        qc qcVar = new qc((byte) 0);
-                        final ly0 ly0Var2 = this.f;
-                        final boolean z2 = this.h;
-                        final hvb hvbVar2 = this.n;
-                        connectionsManager2.sendRequestTyped(tL_messages_editChatParticipantRank, qcVar, new yjc() {
-                            @Override
-                            public final void a(Object obj4, Object obj5) {
-                                int i2;
-                                TLRPC.Updates updates = (TLRPC.Updates) obj4;
-                                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj5;
-                                ly0 ly0Var3 = ly0Var2;
-                                if (updates != null) {
-                                    long j4 = user2.id;
-                                    TLRPC.TL_messages_editChatParticipantRank tL_messages_editChatParticipantRank2 = tL_messages_editChatParticipantRank;
-                                    String str = tL_messages_editChatParticipantRank2.rank;
-                                    kh7 kh7Var2 = kh7.this;
-                                    kh7Var2.E5(-j3, j4, str);
-                                    kh7Var2.Z3(updates, false);
-                                    ly0Var3.dismiss();
-                                    e S = LaunchActivity.S();
-                                    if (!TextUtils.isEmpty(tL_messages_editChatParticipantRank2.rank) && S != null) {
-                                        c41 b0 = c41.b0(S);
-                                        if (z2) {
-                                            i2 = 2131743882;
-                                        } else {
-                                            i2 = 2131743881;
-                                        }
-                                        u31 I = b0.I(2131623990, ag6.M0(i2, null), tL_messages_editChatParticipantRank2.rank);
-                                        y21 y21Var = I.e;
-                                        if (y21Var.getLayoutParams() instanceof FrameLayout.LayoutParams) {
-                                            ((FrameLayout.LayoutParams) y21Var.getLayoutParams()).width = -2;
-                                            ((FrameLayout.LayoutParams) y21Var.getLayoutParams()).gravity |= 1;
-                                        }
-                                        I.j();
-                                    }
-                                } else if (tL_error != null) {
-                                    xq8.u(ly0Var3.E, hvbVar2, tL_error, false);
-                                    b61Var2.setLoading(false);
-                                }
-                            }
-                        });
-                        return;
-                    }
-                    float f = -crbVar.E;
-                    crbVar.E = f;
-                    pl.C3(f, textView, null);
-                    wx0.APP_ERROR.a();
-                    return;
-                }
-                return;
+    public final int b() {
+        return this.d;
+    }
+
+    @Override
+    public final long c(int i) {
+        if (i >= this.f && i < this.h) {
+            ArrayList arrayList = this.n.q0;
+            return ((k97) arrayList.get((arrayList.size() - (i - this.f)) - 1)).m1;
+        } else if (i == this.e) {
+            return 2L;
+        } else {
+            return 5L;
         }
     }
 
-    public ah1(b61 b61Var, long[] jArr, int i, TL_payments.starRefProgram starrefprogram, ly0 ly0Var, long j, boolean z, Context context, hvb hvbVar, TLRPC.User user) {
-        this.b = b61Var;
-        this.r = jArr;
-        this.e = i;
-        this.s = starrefprogram;
-        this.f = ly0Var;
-        this.c = j;
-        this.h = z;
-        this.w = context;
-        this.n = hvbVar;
-        this.d = user;
+    @Override
+    public final int d(int i) {
+        if (i >= this.f && i < this.h) {
+            ArrayList arrayList = this.n.q0;
+            return ((k97) arrayList.get((arrayList.size() - (i - this.f)) - 1)).U;
+        }
+        return 4;
+    }
+
+    @Override
+    public final void f() {
+        D(true);
+        try {
+            super.f();
+        } catch (Exception e) {
+            if4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void g(int i) {
+        D(false);
+        try {
+            super.g(i);
+        } catch (Exception e) {
+            if4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void j(int i, int i2) {
+        D(false);
+        try {
+            super.j(i, i2);
+        } catch (Exception e) {
+            if4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void m(int i, int i2) {
+        D(false);
+        try {
+            super.m(i, i2);
+        } catch (Exception e) {
+            if4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void p(int i, int i2) {
+        D(false);
+        try {
+            super.p(i, i2);
+        } catch (Exception e) {
+            if4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void q(int i, int i2) {
+        D(false);
+        try {
+            super.q(i, i2);
+        } catch (Exception e) {
+            if4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void t(defpackage.ef9 r21, int r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ah1.t(ef9, int):void");
+    }
+
+    @Override
+    public final ef9 x(ViewGroup viewGroup, int i) {
+        nvb nvbVar;
+        yd2 yd2Var;
+        int i2;
+        View view;
+        dh1 dh1Var = this.n;
+        ArrayList arrayList = dh1Var.h;
+        Context context = this.c;
+        if (i == 0) {
+            if (arrayList.isEmpty()) {
+                i2 = ((e) dh1Var).currentAccount;
+                view = new qd2(context, i2);
+            } else {
+                arrayList.remove(0);
+                view = (View) arrayList.get(0);
+            }
+            qd2 qd2Var = (qd2) view;
+            qd2Var.setDelegate(new vg1(this));
+            qd2Var.setAllowAssistant(true);
+            yd2Var = view;
+        } else if (i == 1) {
+            km1 km1Var = new km1(context);
+            km1Var.setDelegate(new yg1(this));
+            yd2Var = km1Var;
+        } else if (i == 2) {
+            yd2Var = new wg2(context, null);
+        } else if (i == 10) {
+            nvbVar = ((e) dh1Var).resourceProvider;
+            yd2 yd2Var2 = new yd2(context, nvbVar);
+            yd2Var2.setDelegate(new in6(this));
+            yd2Var = yd2Var2;
+        } else {
+            yd2Var = new vc2(context, null);
+        }
+        return ez6.h(yd2Var, yd2Var, -1, -2);
+    }
+
+    @Override
+    public final void y(ef9 ef9Var) {
+        View view = ef9Var.a;
+        if ((view instanceof qd2) || (view instanceof km1)) {
+            view.getViewTreeObserver().addOnPreDrawListener(new zg1(this, view, ef9Var, (byte) 0));
+        }
+        if (view instanceof qd2) {
+            qd2 qd2Var = (qd2) view;
+            qd2Var.getMessageObject();
+            qd2Var.setBackgroundDrawable(null);
+            qd2Var.k3(true, false);
+            qd2Var.setHighlighted(false);
+        }
     }
 }

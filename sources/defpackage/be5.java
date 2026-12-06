@@ -1,36 +1,100 @@
 package defpackage;
 
-import org.telegram.messenger.voip.GroupCallMessage;
-import org.telegram.messenger.voip.GroupCallMessagesController;
-public final class be5 implements Runnable {
-    public final byte a;
-    public final GroupCallMessagesController b;
-    public final long c;
-    public final GroupCallMessage d;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public abstract class be5 extends FrameLayout implements kvb {
+    public gf0 a;
+    public tta b;
+    public tta c;
+    public ImageView d;
+    public uc0 e;
+    public TLRPC.User f;
+    public Paint h;
+    public int n;
+    public boolean r;
+    public int s;
 
-    public be5(GroupCallMessagesController groupCallMessagesController, long j, GroupCallMessage groupCallMessage, byte b) {
-        this.a = b;
-        this.b = groupCallMessagesController;
-        this.c = j;
-        this.d = groupCallMessage;
+    public final void a(int i, int i2) {
+        this.n = i;
+        ImageView imageView = this.d;
+        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.MULTIPLY));
+        this.c.setTextColor(i2);
+        svb.H1(imageView.getDrawable(), i2 & 620756991, true);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        GroupCallMessage groupCallMessage = this.d;
-        long j = this.c;
-        GroupCallMessagesController groupCallMessagesController = this.b;
-        switch (b) {
-            case 0:
-                GroupCallMessagesController.b(groupCallMessagesController, j, groupCallMessage);
-                return;
-            case 1:
-                GroupCallMessagesController.g(groupCallMessagesController, j, groupCallMessage);
-                return;
-            default:
-                GroupCallMessagesController.f(groupCallMessagesController, j, groupCallMessage);
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        float M;
+        int i;
+        if (this.r) {
+            if (fg6.a0) {
+                M = 0.0f;
+            } else {
+                M = ul.M(68.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (fg6.a0) {
+                i = ul.M(68.0f);
+            } else {
+                i = 0;
+            }
+            canvas2 = canvas;
+            canvas2.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, this.h);
+        } else {
+            canvas2 = canvas;
         }
+        super.dispatchDraw(canvas2);
+    }
+
+    public CharSequence getName() {
+        return this.b.getText();
+    }
+
+    public TLRPC.User getUser() {
+        return this.f;
+    }
+
+    @Override
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(58.0f), 1073741824));
+    }
+
+    public void setDrawDivider(boolean z) {
+        this.r = z;
+        invalidate();
+    }
+
+    @Override
+    public final void updateColors() {
+        int x0;
+        try {
+            this.h.setColor(svb.x0(null, svb.Vg, false));
+            if (this.d != null && this.c != null && (x0 = svb.x0(null, this.n, false)) != this.s) {
+                this.s = x0;
+                a(this.n, x0);
+            }
+            invalidate();
+        } catch (Exception e) {
+            if4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

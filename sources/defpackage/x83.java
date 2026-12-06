@@ -1,37 +1,36 @@
 package defpackage;
+public final class x83 {
+    public final w83 a;
+    public final w83 b;
+    public final double c;
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-public final class x83 extends hnb implements jv4 {
-    public Iterator a;
-    public kqa b;
-    public Object c;
-    public byte d;
-    public Object e;
-    public final List f;
-    public final ArrayList h;
-
-    public x83(List list, ArrayList arrayList, wy2 wy2Var) {
-        super(2, wy2Var);
-        this.f = list;
-        this.h = arrayList;
+    public x83(w83 w83Var, w83 w83Var2, double d) {
+        this.a = w83Var;
+        this.b = w83Var2;
+        this.c = d;
     }
 
-    @Override
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        x83 x83Var = new x83(this.f, this.h, wy2Var);
-        x83Var.e = obj;
-        return x83Var;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof x83) {
+                x83 x83Var = (x83) obj;
+                if (this.a != x83Var.a || this.b != x83Var.b || Double.compare(this.c, x83Var.c) != 0) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        return ((x83) create(obj, (wy2) obj2)).invokeSuspend(vgc.a);
+    public final int hashCode() {
+        int hashCode = this.b.hashCode();
+        long doubleToLongBits = Double.doubleToLongBits(this.c);
+        return ((hashCode + (this.a.hashCode() * 31)) * 31) + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
     }
 
-    @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x83.invokeSuspend(java.lang.Object):java.lang.Object");
+    public final String toString() {
+        return "DataCollectionStatus(performance=" + this.a + ", crashlytics=" + this.b + ", sessionSamplingRate=" + this.c + ')';
     }
 }

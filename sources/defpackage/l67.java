@@ -1,114 +1,52 @@
 package defpackage;
 
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.BaseAdapter;
-import androidx.appcompat.view.menu.ListMenuItemView;
-import java.util.ArrayList;
-public final class l67 extends BaseAdapter {
-    public final o67 a;
-    public int b = -1;
-    public boolean c;
-    public final boolean d;
-    public final LayoutInflater e;
-    public final int f;
+import org.telegram.ui.ActionBar.e;
+public final class l67 {
+    public final e a;
+    public final q67 b;
 
-    public l67(o67 o67Var, LayoutInflater layoutInflater, boolean z, int i) {
-        this.d = z;
-        this.e = layoutInflater;
-        this.a = o67Var;
-        this.f = i;
-        a();
+    public l67(q67 q67Var, e eVar) {
+        this.b = q67Var;
+        this.a = eVar;
     }
 
-    public final void a() {
-        o67 o67Var = this.a;
-        s67 s67Var = o67Var.v;
-        if (s67Var != null) {
-            o67Var.i();
-            ArrayList arrayList = o67Var.j;
-            int size = arrayList.size();
-            for (int i = 0; i < size; i++) {
-                if (((s67) arrayList.get(i)) == s67Var) {
-                    this.b = i;
-                    return;
-                }
+    public final void a(boolean z) {
+        q67 q67Var = this.b;
+        g67 g67Var = q67Var.f;
+        boolean z2 = false;
+        if (q67Var.getNeededLayoutManager() != q67Var.getCurrentLayoutManager() && q67Var.a()) {
+            if (g67Var.N0 > 0) {
+                q67Var.P = true;
+                q67Var.o(false);
+                return;
             }
+            q67Var.b.setLayoutManager(q67Var.getNeededLayoutManager());
         }
-        this.b = -1;
+        if (z && !q67Var.a()) {
+            z = false;
+        }
+        if (!z || g67Var.K() > 0) {
+            z2 = z;
+        }
+        q67Var.o(z2);
     }
 
-    @Override
-    public final s67 getItem(int i) {
-        ArrayList l;
-        boolean z = this.d;
-        o67 o67Var = this.a;
-        if (z) {
-            o67Var.i();
-            l = o67Var.j;
-        } else {
-            l = o67Var.l();
-        }
-        int i2 = this.b;
-        if (i2 >= 0 && i >= i2) {
-            i++;
-        }
-        return (s67) l.get(i);
+    public final void b(boolean z) {
+        this.b.l(z);
     }
 
-    @Override
-    public final int getCount() {
-        ArrayList l;
-        boolean z = this.d;
-        o67 o67Var = this.a;
-        if (z) {
-            o67Var.i();
-            l = o67Var.j;
-        } else {
-            l = o67Var.l();
+    public final void c() {
+        long j;
+        q67 q67Var = this.b;
+        pa6 pa6Var = q67Var.L;
+        if (q67Var.b.getLayoutManager() != q67Var.d && q67Var.K) {
+            ul.r(pa6Var);
+            if (this.a.getFragmentBeginToShow()) {
+                j = 0;
+            } else {
+                j = 100;
+            }
+            ul.f3(pa6Var, j);
         }
-        if (this.b < 0) {
-            return l.size();
-        }
-        return l.size() - 1;
-    }
-
-    @Override
-    public final long getItemId(int i) {
-        return i;
-    }
-
-    @Override
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        int i2;
-        boolean z = false;
-        if (view == null) {
-            view = this.e.inflate(this.f, viewGroup, false);
-        }
-        int i3 = getItem(i).b;
-        int i4 = i - 1;
-        if (i4 >= 0) {
-            i2 = getItem(i4).b;
-        } else {
-            i2 = i3;
-        }
-        ListMenuItemView listMenuItemView = (ListMenuItemView) view;
-        if (this.a.m() && i3 != i2) {
-            z = true;
-        }
-        listMenuItemView.setGroupDividerEnabled(z);
-        k77 k77Var = (k77) view;
-        if (this.c) {
-            listMenuItemView.setForceShowIcon(true);
-        }
-        k77Var.a(getItem(i));
-        return view;
-    }
-
-    @Override
-    public final void notifyDataSetChanged() {
-        a();
-        super.notifyDataSetChanged();
     }
 }

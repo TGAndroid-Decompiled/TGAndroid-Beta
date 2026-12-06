@@ -1,35 +1,37 @@
 package defpackage;
+public final class nq5 extends pn6 {
+    public final byte g;
+    public final String h;
+    public final String i;
 
-import java.util.Arrays;
-public final class nq5 {
-    public static final nq5 b;
-    public final float a;
-
-    static {
-        ?? obj = new Object();
-        obj.a = 0.5f;
-        b = new nq5(obj);
+    public nq5(String str, String str2, byte b) {
+        this.g = b;
+        this.h = str;
+        this.i = str2;
     }
 
-    public nq5(zn4 zn4Var) {
-        this.a = zn4Var.a;
+    @Override
+    public final void a(vyd vydVar) {
+        switch (this.g) {
+            case 0:
+                vydVar.i(this);
+                return;
+            default:
+                vydVar.s(this);
+                return;
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final String f() {
+        byte b = this.g;
+        String str = this.i;
+        String str2 = this.h;
+        switch (b) {
+            case 0:
+                return "destination=" + str2 + ", title=" + str;
+            default:
+                return "destination=" + str2 + ", title=" + str;
         }
-        if (!(obj instanceof nq5)) {
-            return false;
-        }
-        nq5 nq5Var = (nq5) obj;
-        if (nq5.class.equals(nq5.class) && Float.compare(this.a, nq5Var.a) == 0 && k3f.a(null, null)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{nq5.class, Float.valueOf(this.a), null});
     }
 }

@@ -1,25 +1,35 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-public final class j32 implements RequestDelegate {
-    public final byte a;
-    public final int b;
-    public final Object c;
+import android.content.Context;
+import android.view.View;
+public final class j32 extends xfc {
+    static {
+        xfc.h(new xfc());
+    }
 
-    public j32(int i, qq2 qq2Var) {
-        this.a = (byte) 7;
-        this.b = i;
-        this.c = qq2Var;
+    public static yfc i(CharSequence charSequence, String str) {
+        yfc L = yfc.L(j32.class);
+        L.m = str;
+        L.n = charSequence;
+        return L;
     }
 
     @Override
-    public final void run(org.telegram.tgnet.TLObject r12, org.telegram.tgnet.TLRPC.TL_error r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j32.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
+    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
+        k32 k32Var = (k32) view;
+        CharSequence charSequence = yfcVar.m;
+        CharSequence charSequence2 = yfcVar.n;
+        k32Var.b.setText(charSequence);
+        k32Var.c.setText(charSequence2);
     }
 
-    public j32(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    @Override
+    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
+        return new k32(context, nvbVar);
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

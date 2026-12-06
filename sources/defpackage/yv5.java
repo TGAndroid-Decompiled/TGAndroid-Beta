@@ -1,58 +1,33 @@
 package defpackage;
 
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Arrays;
-import java.util.concurrent.atomic.AtomicBoolean;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
 public abstract class yv5 {
-    public static final qc a = new qc((byte) 1);
+    public static final Charset a;
+    public static final byte[] b;
 
-    public static boolean a(Object obj, Object obj2) {
-        if (obj == null) {
-            if (obj2 == null) {
-                return true;
-            }
-            return false;
+    static {
+        Charset.forName("US-ASCII");
+        a = Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        try {
+            new om2(bArr, 0, 0, false).e(0);
+        } catch (kw5 e) {
+            throw new IllegalArgumentException(e);
         }
-        return obj.equals(obj2);
     }
 
-    public static int b(int i, int i2) {
-        if (i < i2) {
-            return -1;
+    public static void a(Object obj, String str) {
+        if (obj != null) {
+            return;
         }
-        if (i == i2) {
-            return 0;
-        }
-        return 1;
+        i8d.i(str);
     }
 
-    public static Task c(Task task, Task task2) {
-        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource(cancellationTokenSource.getToken());
-        bw2 bw2Var = new bw2(taskCompletionSource, new AtomicBoolean(false), cancellationTokenSource, (byte) 1);
-        qc qcVar = a;
-        task.continueWithTask(qcVar, bw2Var);
-        task2.continueWithTask(qcVar, bw2Var);
-        return taskCompletionSource.getTask();
-    }
-
-    public static void d(RuntimeException runtimeException, String str) {
-        StackTraceElement[] stackTrace = runtimeException.getStackTrace();
-        int length = stackTrace.length;
-        int i = -1;
-        for (int i2 = 0; i2 < length; i2++) {
-            if (str.equals(stackTrace[i2].getClassName())) {
-                i = i2;
-            }
-        }
-        runtimeException.setStackTrace((StackTraceElement[]) Arrays.copyOfRange(stackTrace, i + 1, length));
-    }
-
-    public static void e(String str) {
-        RuntimeException runtimeException = new RuntimeException(wx6.o("lateinit property ", str, " has not been initialized"));
-        d(runtimeException, yv5.class.getName());
-        throw runtimeException;
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

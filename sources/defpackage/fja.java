@@ -1,27 +1,10 @@
 package defpackage;
+public interface fja {
+    Object a(bz2 bz2Var);
 
-import android.app.Activity;
-import android.content.Context;
-import org.telegram.messenger.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class fja extends e {
-    @Override
-    public final Context getContext() {
-        return pl.X(LaunchActivity.H1);
-    }
+    Boolean b();
 
-    @Override
-    public final int getCurrentAccount() {
-        return this.currentAccount;
-    }
+    ju3 c();
 
-    @Override
-    public final Activity getParentActivity() {
-        Activity X = pl.X(a.b);
-        if (X == null) {
-            return LaunchActivity.H1;
-        }
-        return X;
-    }
+    Double d();
 }

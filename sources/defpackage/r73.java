@@ -1,24 +1,32 @@
 package defpackage;
-public final class r73 {
-    public final c79 a;
-    public final boolean b;
 
-    public r73(c79 c79Var, boolean z) {
-        this.a = c79Var;
-        this.b = z;
+import android.os.Bundle;
+import android.text.Spanned;
+public abstract class r73 {
+    public static final String a;
+    public static final String b;
+    public static final String c;
+    public static final String d;
+    public static final String e;
+
+    static {
+        String str = dkc.a;
+        a = "0";
+        b = "1";
+        c = "2";
+        d = "3";
+        e = "4";
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof r73) {
-            r73 r73Var = (r73) obj;
-            if (r73Var.a.equals(this.a) && r73Var.b == this.b) {
-                return true;
-            }
+    public static Bundle a(Spanned spanned, Object obj, int i, Bundle bundle) {
+        Bundle bundle2 = new Bundle();
+        bundle2.putInt(a, spanned.getSpanStart(obj));
+        bundle2.putInt(b, spanned.getSpanEnd(obj));
+        bundle2.putInt(c, spanned.getSpanFlags(obj));
+        bundle2.putInt(d, i);
+        if (bundle != null) {
+            bundle2.putBundle(e, bundle);
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Boolean.valueOf(this.b).hashCode();
+        return bundle2;
     }
 }

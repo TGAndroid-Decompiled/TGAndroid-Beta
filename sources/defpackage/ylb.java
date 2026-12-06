@@ -1,41 +1,21 @@
 package defpackage;
 
-import java.util.List;
-public abstract class ylb extends tb3 implements rlb {
-    public rlb a;
-    public long b;
+import android.animation.ValueAnimator;
+import android.text.StaticLayout;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class ylb {
+    public final EditTextBoldCursor a;
+    public StaticLayout b;
+    public StaticLayout c;
+    public StaticLayout d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public float h;
+    public float i;
+    public ValueAnimator j;
 
-    @Override
-    public final void clear() {
-        super.clear();
-        this.a = null;
-    }
-
-    @Override
-    public final int h(long j) {
-        rlb rlbVar = this.a;
-        rlbVar.getClass();
-        return rlbVar.h(j - this.b);
-    }
-
-    @Override
-    public final long k(int i) {
-        rlb rlbVar = this.a;
-        rlbVar.getClass();
-        return rlbVar.k(i) + this.b;
-    }
-
-    @Override
-    public final List p(long j) {
-        rlb rlbVar = this.a;
-        rlbVar.getClass();
-        return rlbVar.p(j - this.b);
-    }
-
-    @Override
-    public final int y() {
-        rlb rlbVar = this.a;
-        rlbVar.getClass();
-        return rlbVar.y();
+    public ylb(EditTextBoldCursor editTextBoldCursor) {
+        this.a = editTextBoldCursor;
     }
 }

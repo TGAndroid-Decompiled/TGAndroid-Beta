@@ -1,10 +1,7 @@
 package defpackage;
-
-import java.util.ArrayList;
-public final class llb {
-    public final ArrayList a;
-
-    public llb(ArrayList arrayList) {
-        this.a = arrayList;
-    }
+public final class llb extends g7f {
+    public static final llb b = new g7f();
+    public static final llb c = new g7f();
+    public static final llb d = new g7f();
+    public static final llb e = new g7f();
 }

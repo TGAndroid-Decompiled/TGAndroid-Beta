@@ -1,15 +1,7 @@
 package defpackage;
-
-import dalvik.system.PathClassLoader;
-public final class o0e extends PathClassLoader {
+public final class o0e extends ll7 implements ulb {
     @Override
-    public final Class loadClass(String str, boolean z) {
-        if (!str.startsWith("java.") && !str.startsWith("android.")) {
-            try {
-                return findClass(str);
-            } catch (ClassNotFoundException unused) {
-            }
-        }
-        return super.loadClass(str, z);
+    public final eb4[] a() {
+        return new eb4[]{m08.c};
     }
 }

@@ -1,3 +1,4 @@
 package defpackage;
-public interface x1f extends i2f {
+public abstract class x1f {
+    public static Boolean a;
 }

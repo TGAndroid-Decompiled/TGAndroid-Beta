@@ -1,6 +1,4 @@
 package defpackage;
-public @interface ild {
-    int zza();
-
-    cld zzb() default cld.a;
+public abstract class ild extends gcd implements jld {
+    public static final int b = 0;
 }

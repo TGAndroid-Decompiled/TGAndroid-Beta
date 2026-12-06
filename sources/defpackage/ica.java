@@ -1,34 +1,36 @@
 package defpackage;
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 public final class ica implements Runnable {
     public final byte a;
-    public final kea b;
-    public final long c;
-    public final ArrayList d;
+    public final vea b;
+    public final TLRPC.Updates c;
+    public final TLRPC.Message d;
+    public final boolean e;
 
-    public ica(kea keaVar, long j, ArrayList arrayList, byte b) {
+    public ica(vea veaVar, TLRPC.Updates updates, TLRPC.Message message, boolean z, byte b) {
         this.a = b;
-        this.b = keaVar;
-        this.c = j;
-        this.d = arrayList;
+        this.b = veaVar;
+        this.c = updates;
+        this.d = message;
+        this.e = z;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        ArrayList arrayList = this.d;
-        long j = this.c;
-        kea keaVar = this.b;
+        boolean z = this.e;
+        TLRPC.Message message = this.d;
+        TLRPC.Updates updates = this.c;
+        vea veaVar = this.b;
         switch (b) {
             case 0:
-                keaVar.getMessagesController().t3(arrayList, j);
-                return;
-            case 1:
-                keaVar.getMessagesController().t3(arrayList, j);
+                veaVar.getMessagesController().Z3(updates, false);
+                ul.e3(new wca(veaVar, message, z, (byte) 1));
                 return;
             default:
-                keaVar.getMessagesController().t3(arrayList, j);
+                veaVar.getMessagesController().Z3(updates, false);
+                ul.e3(new wca(veaVar, message, z, (byte) 0));
                 return;
         }
     }

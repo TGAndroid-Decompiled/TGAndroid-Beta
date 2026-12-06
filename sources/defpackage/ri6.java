@@ -1,19 +1,18 @@
 package defpackage;
+public enum ri6 implements yw7 {
+    LOG_ENVIRONMENT_UNKNOWN(0),
+    LOG_ENVIRONMENT_AUTOPUSH(1),
+    LOG_ENVIRONMENT_STAGING(2),
+    LOG_ENVIRONMENT_PROD(3);
+    
+    public final byte a;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
-public final class ri6 {
-    public static final int c = 0;
-    public final String a;
-    public final List b;
-
-    static {
-        DesugarCollections.unmodifiableList(new ArrayList());
+    ri6(int i) {
+        this.a = i;
     }
 
-    public ri6(String str, List list) {
-        this.a = str;
-        this.b = list;
+    @Override
+    public final int a() {
+        return this.a;
     }
 }

@@ -1,75 +1,30 @@
 package defpackage;
-public abstract class pbd extends ys2 {
-    public final qh0 k;
 
-    public pbd(qh0 qh0Var) {
-        this.k = qh0Var;
+import android.content.Intent;
+import android.os.Binder;
+import android.os.Process;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.firebase.messaging.FirebaseMessagingService;
+public final class pbd extends Binder {
+    public final v35 a;
+
+    public pbd(v35 v35Var) {
+        this.a = v35Var;
     }
 
-    public void A(nzb nzbVar) {
-        n(new om6(nzbVar, (byte) 0));
-    }
-
-    public void B() {
-        y(null, this.k);
-    }
-
-    @Override
-    public boolean a(nx6 nx6Var) {
-        return this.k.a(nx6Var);
-    }
-
-    @Override
-    public nzb h() {
-        return this.k.h();
-    }
-
-    @Override
-    public final nx6 i() {
-        return this.k.i();
-    }
-
-    @Override
-    public boolean j() {
-        return this.k.j();
-    }
-
-    @Override
-    public final void m(hac hacVar) {
-        this.j = wjc.q(null);
-        B();
-    }
-
-    @Override
-    public void t(nx6 nx6Var) {
-        this.k.t(nx6Var);
-    }
-
-    @Override
-    public final d47 u(Integer num, d47 d47Var) {
-        Void r1 = (Void) num;
-        return z(d47Var);
-    }
-
-    @Override
-    public final long v(long j, Integer num) {
-        Void r3 = (Void) num;
-        return j;
-    }
-
-    @Override
-    public final int w(int i, Integer num) {
-        Void r2 = (Void) num;
-        return i;
-    }
-
-    @Override
-    public final void x(Integer num, qh0 qh0Var, nzb nzbVar) {
-        Void r1 = (Void) num;
-        A(nzbVar);
-    }
-
-    public d47 z(d47 d47Var) {
-        return d47Var;
+    public final void a(qbd qbdVar) {
+        if (Binder.getCallingUid() == Process.myUid()) {
+            if (Log.isLoggable("FirebaseMessaging", 3)) {
+                Log.d("FirebaseMessaging", "service received new intent via bind strategy");
+            }
+            Intent intent = qbdVar.a;
+            FirebaseMessagingService firebaseMessagingService = (FirebaseMessagingService) this.a.b;
+            TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+            firebaseMessagingService.a.execute(new ix2(firebaseMessagingService, intent, taskCompletionSource, (byte) 21));
+            taskCompletionSource.getTask().addOnCompleteListener(new sc((byte) 1), new a1c(qbdVar, (byte) 25));
+            return;
+        }
+        throw new SecurityException("Binding only allowed within app");
     }
 }

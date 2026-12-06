@@ -1,50 +1,59 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.RemoteException;
-public final class mj2 {
-    public final f9f a;
+import java.util.Arrays;
+public final class mj2 implements c6a {
+    public final int a;
+    public final int[] b;
+    public final long[] c;
+    public final long[] d;
+    public final long[] e;
+    public final long f;
 
-    public mj2(f9f f9fVar) {
-        n4f.h(f9fVar);
-        this.a = f9fVar;
+    public mj2(int[] iArr, long[] jArr, long[] jArr2, long[] jArr3) {
+        this.b = iArr;
+        this.c = jArr;
+        this.d = jArr2;
+        this.e = jArr3;
+        int length = iArr.length;
+        this.a = length;
+        if (length > 0) {
+            int i = length - 1;
+            this.f = jArr2[i] + jArr3[i];
+            return;
+        }
+        this.f = 0L;
     }
 
-    public final boolean equals(Object obj) {
-        boolean z;
-        if (!(obj instanceof mj2)) {
-            return false;
-        }
-        try {
-            f9f f9fVar = this.a;
-            f9f f9fVar2 = ((mj2) obj).a;
-            mze mzeVar = (mze) f9fVar;
-            Parcel R = mzeVar.R();
-            rtd.c(R, f9fVar2);
-            Parcel Q = mzeVar.Q(R, 17);
-            if (Q.readInt() != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            Q.recycle();
-            return z;
-        } catch (RemoteException e) {
-            b8d.j(e);
-            return false;
-        }
+    @Override
+    public final boolean c() {
+        return true;
     }
 
-    public final int hashCode() {
-        try {
-            mze mzeVar = (mze) this.a;
-            Parcel Q = mzeVar.Q(mzeVar.R(), 18);
-            int readInt = Q.readInt();
-            Q.recycle();
-            return readInt;
-        } catch (RemoteException e) {
-            b8d.j(e);
-            return 0;
+    @Override
+    public final boolean d() {
+        return false;
+    }
+
+    @Override
+    public final b6a f(long j) {
+        long[] jArr = this.e;
+        int f = dkc.f(jArr, j, true);
+        long j2 = jArr[f];
+        long[] jArr2 = this.c;
+        e6a e6aVar = new e6a(j2, jArr2[f]);
+        if (j2 < j && f != this.a - 1) {
+            int i = f + 1;
+            return new b6a(e6aVar, new e6a(jArr[i], jArr2[i]));
         }
+        return new b6a(e6aVar, e6aVar);
+    }
+
+    @Override
+    public final long h() {
+        return this.f;
+    }
+
+    public final String toString() {
+        return "ChunkIndex(length=" + this.a + ", sizes=" + Arrays.toString(this.b) + ", offsets=" + Arrays.toString(this.c) + ", timeUs=" + Arrays.toString(this.e) + ", durationsUs=" + Arrays.toString(this.d) + ")";
     }
 }

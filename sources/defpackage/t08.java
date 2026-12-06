@@ -1,184 +1,229 @@
 package defpackage;
 
-import java.math.BigInteger;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-public abstract class t08 {
-    public static final byte[] c;
-    public static final byte[] a = {48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 38, 13, 9, 44, 58, 35, 45, 46, 36, 47, 43, 37, 42, 61, 94, 0, 32, 0, 0, 0};
-    public static final byte[] b = {59, 60, 62, 64, 91, 92, 93, 95, 96, 126, 33, 13, 9, 44, 58, 10, 45, 46, 36, 47, 34, 124, 42, 40, 41, 63, 123, 125, 39, 0};
-    public static final byte[] d = new byte[128];
-    public static final Charset e = StandardCharsets.ISO_8859_1;
+import android.graphics.Rect;
+import android.view.View;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
+public final class t08 extends vt2 {
+    public final byte d;
 
-    static {
-        byte[] bArr = new byte[128];
-        c = bArr;
-        Arrays.fill(bArr, (byte) -1);
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            byte[] bArr2 = a;
-            if (i2 >= 30) {
+    public t08(l96 l96Var, byte b) {
+        this.d = b;
+        this.a = Integer.MIN_VALUE;
+        this.c = new Rect();
+        this.b = l96Var;
+    }
+
+    @Override
+    public final int a(View view) {
+        int x;
+        int i;
+        switch (this.d) {
+            case 0:
+                x = pe9.x(view);
+                i = ((ViewGroup.MarginLayoutParams) ((qe9) view.getLayoutParams())).rightMargin;
                 break;
-            }
-            byte b2 = bArr2[i2];
-            if (b2 > 0) {
-                c[b2] = (byte) i2;
-            }
-            i2++;
+            default:
+                x = pe9.v(view);
+                i = ((ViewGroup.MarginLayoutParams) ((qe9) view.getLayoutParams())).bottomMargin;
+                break;
         }
-        Arrays.fill(d, (byte) -1);
-        while (true) {
-            byte[] bArr3 = b;
-            if (i < 30) {
-                byte b3 = bArr3[i];
-                if (b3 > 0) {
-                    d[b3] = (byte) i;
-                }
-                i++;
-            } else {
-                return;
-            }
+        return x + i;
+    }
+
+    @Override
+    public final int b(View view) {
+        int measuredWidth;
+        int i;
+        switch (this.d) {
+            case 0:
+                qe9 qe9Var = (qe9) view.getLayoutParams();
+                Rect rect = ((qe9) view.getLayoutParams()).b;
+                measuredWidth = view.getMeasuredWidth() + rect.left + rect.right + ((ViewGroup.MarginLayoutParams) qe9Var).leftMargin;
+                i = ((ViewGroup.MarginLayoutParams) qe9Var).rightMargin;
+                break;
+            default:
+                qe9 qe9Var2 = (qe9) view.getLayoutParams();
+                Rect rect2 = ((qe9) view.getLayoutParams()).b;
+                measuredWidth = view.getMeasuredHeight() + rect2.top + rect2.bottom + ((ViewGroup.MarginLayoutParams) qe9Var2).topMargin;
+                i = ((ViewGroup.MarginLayoutParams) qe9Var2).bottomMargin;
+                break;
+        }
+        return measuredWidth + i;
+    }
+
+    @Override
+    public final int c(View view) {
+        int measuredHeight;
+        int i;
+        switch (this.d) {
+            case 0:
+                qe9 qe9Var = (qe9) view.getLayoutParams();
+                Rect rect = ((qe9) view.getLayoutParams()).b;
+                measuredHeight = view.getMeasuredHeight() + rect.top + rect.bottom + ((ViewGroup.MarginLayoutParams) qe9Var).topMargin;
+                i = ((ViewGroup.MarginLayoutParams) qe9Var).bottomMargin;
+                break;
+            default:
+                qe9 qe9Var2 = (qe9) view.getLayoutParams();
+                Rect rect2 = ((qe9) view.getLayoutParams()).b;
+                measuredHeight = view.getMeasuredWidth() + rect2.left + rect2.right + ((ViewGroup.MarginLayoutParams) qe9Var2).leftMargin;
+                i = ((ViewGroup.MarginLayoutParams) qe9Var2).rightMargin;
+                break;
+        }
+        return measuredHeight + i;
+    }
+
+    @Override
+    public final int d(View view) {
+        int w;
+        int i;
+        switch (this.d) {
+            case 0:
+                w = pe9.w(view);
+                i = ((ViewGroup.MarginLayoutParams) ((qe9) view.getLayoutParams())).leftMargin;
+                break;
+            default:
+                w = pe9.y(view);
+                i = ((ViewGroup.MarginLayoutParams) ((qe9) view.getLayoutParams())).topMargin;
+                break;
+        }
+        return w - i;
+    }
+
+    @Override
+    public final int e() {
+        switch (this.d) {
+            case 0:
+                return ((l96) this.b).m;
+            default:
+                return ((l96) this.b).n;
         }
     }
 
-    public static void a(int i, String str, String str2) {
-        for (int i2 = 0; i2 < str.length(); i2++) {
-            if (str.charAt(i2) > i) {
-                char charAt = str.charAt(i2);
-                char charAt2 = str.charAt(i2);
-                throw new Exception("Non-encodable character detected: " + charAt + " (Unicode: " + ((int) charAt2) + ") at position #" + i2 + " - " + str2);
-            }
+    @Override
+    public final int f() {
+        int i;
+        int D;
+        switch (this.d) {
+            case 0:
+                l96 l96Var = (l96) this.b;
+                i = l96Var.m;
+                D = l96Var.D();
+                break;
+            default:
+                l96 l96Var2 = (l96) this.b;
+                i = l96Var2.n;
+                D = l96Var2.B();
+                break;
+        }
+        return i - D;
+    }
+
+    @Override
+    public final int g() {
+        switch (this.d) {
+            case 0:
+                return ((l96) this.b).D();
+            default:
+                return ((l96) this.b).B();
         }
     }
 
-    public static void b(int i, int i2, StringBuilder sb, byte[] bArr) {
-        if (i == 1 && i2 == 0) {
-            sb.append((char) 913);
-        } else if (i % 6 == 0) {
-            sb.append((char) 924);
-        } else {
-            sb.append((char) 901);
-        }
-        int i3 = 0;
-        if (i >= 6) {
-            char[] cArr = new char[5];
-            int i4 = 0;
-            while (i - i4 >= 6) {
-                long j = 0;
-                for (int i5 = 0; i5 < 6; i5++) {
-                    j = (j << 8) + (bArr[i4 + i5] & 255);
-                }
-                for (int i6 = 0; i6 < 5; i6++) {
-                    cArr[i6] = (char) (j % 900);
-                    j /= 900;
-                }
-                for (int i7 = 4; i7 >= 0; i7--) {
-                    sb.append(cArr[i7]);
-                }
-                i4 += 6;
-            }
-            i3 = i4;
-        }
-        while (i3 < i) {
-            sb.append((char) (bArr[i3] & 255));
-            i3++;
+    @Override
+    public final int h() {
+        switch (this.d) {
+            case 0:
+                return ((l96) this.b).k;
+            default:
+                return ((l96) this.b).l;
         }
     }
 
-    public static void c(int i, int i2, int i3, cv3 cv3Var, StringBuilder sb) {
-        int i4;
-        int min = Math.min(i2 + i, cv3Var.length());
-        int i5 = i;
-        while (true) {
-            if (i5 < min && cv3Var.b(i5)) {
-                f(cv3Var.a(i5), sb);
-                i5++;
-            } else {
-                int i6 = i5;
-                while (i6 < min && !cv3Var.b(i6)) {
-                    i6++;
-                }
-                int i7 = i6 - i5;
-                if (i7 <= 0) {
+    @Override
+    public final int i() {
+        switch (this.d) {
+            case 0:
+                return ((l96) this.b).l;
+            default:
+                return ((l96) this.b).k;
+        }
+    }
+
+    @Override
+    public final int j() {
+        switch (this.d) {
+            case 0:
+                return ((l96) this.b).C();
+            default:
+                return ((l96) this.b).I();
+        }
+    }
+
+    @Override
+    public final int k() {
+        switch (this.d) {
+            case 0:
+                l96 l96Var = (l96) this.b;
+                return (l96Var.m - l96Var.C()) - l96Var.D();
+            default:
+                return ((l96) this.b).J();
+        }
+    }
+
+    @Override
+    public final int l(View view) {
+        switch (this.d) {
+            case 0:
+                Rect rect = (Rect) this.c;
+                ((l96) this.b).K(view, rect);
+                return rect.right;
+            default:
+                Rect rect2 = (Rect) this.c;
+                ((l96) this.b).K(view, rect2);
+                return rect2.bottom;
+        }
+    }
+
+    @Override
+    public final int m(View view) {
+        switch (this.d) {
+            case 0:
+                Rect rect = (Rect) this.c;
+                ((l96) this.b).K(view, rect);
+                return rect.left;
+            default:
+                Rect rect2 = (Rect) this.c;
+                ((l96) this.b).K(view, rect2);
+                return rect2.top;
+        }
+    }
+
+    @Override
+    public final void p(int i) {
+        int i2 = 0;
+        switch (this.d) {
+            case 0:
+                RecyclerView recyclerView = ((l96) this.b).b;
+                if (recyclerView != null) {
+                    int L = recyclerView.e.L();
+                    while (i2 < L) {
+                        recyclerView.e.K(i2).offsetLeftAndRight(i);
+                        i2++;
+                    }
                     return;
                 }
-                byte[] bArr = new byte[i7];
-                for (int i8 = i5; i8 < i6; i8++) {
-                    bArr[i8 - i5] = (byte) (cv3Var.charAt(i8) & 255);
+                return;
+            default:
+                RecyclerView recyclerView2 = ((l96) this.b).b;
+                if (recyclerView2 != null) {
+                    int L2 = recyclerView2.e.L();
+                    while (i2 < L2) {
+                        recyclerView2.e.K(i2).offsetTopAndBottom(i);
+                        i2++;
+                    }
+                    return;
                 }
-                if (i5 == i) {
-                    i4 = i3;
-                } else {
-                    i4 = 1;
-                }
-                b(i7, i4, sb, bArr);
-                i5 = i6;
-            }
+                return;
         }
-    }
-
-    public static void d(cv3 cv3Var, int i, int i2, StringBuilder sb) {
-        StringBuilder sb2 = new StringBuilder((i2 / 3) + 1);
-        BigInteger valueOf = BigInteger.valueOf(900L);
-        BigInteger valueOf2 = BigInteger.valueOf(0L);
-        int i3 = 0;
-        while (i3 < i2) {
-            sb2.setLength(0);
-            int min = Math.min(44, i2 - i3);
-            StringBuilder sb3 = new StringBuilder("1");
-            int i4 = i + i3;
-            sb3.append((Object) cv3Var.subSequence(i4, i4 + min));
-            BigInteger bigInteger = new BigInteger(sb3.toString());
-            do {
-                sb2.append((char) bigInteger.mod(valueOf).intValue());
-                bigInteger = bigInteger.divide(valueOf);
-            } while (!bigInteger.equals(valueOf2));
-            for (int length = sb2.length() - 1; length >= 0; length--) {
-                sb.append(sb2.charAt(length));
-            }
-            i3 += min;
-        }
-    }
-
-    public static int e(int r17, int r18, int r19, defpackage.cv3 r20, java.lang.StringBuilder r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t08.e(int, int, int, cv3, java.lang.StringBuilder):int");
-    }
-
-    public static void f(int i, StringBuilder sb) {
-        if (i >= 0 && i < 900) {
-            sb.append((char) 927);
-            sb.append((char) i);
-        } else if (i < 810900) {
-            sb.append((char) 926);
-            sb.append((char) ((i / 900) - 1));
-            sb.append((char) (i % 900));
-        } else if (i < 811800) {
-            sb.append((char) 925);
-            sb.append((char) (810900 - i));
-        } else {
-            throw new Exception(io9.j(i, "ECI number not in valid range from 0..811799, but was "));
-        }
-    }
-
-    public static boolean g(char c2) {
-        if (c2 != ' ') {
-            if (c2 < 'a' || c2 > 'z') {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    public static boolean h(char c2) {
-        if (c2 != ' ') {
-            if (c2 < 'A' || c2 > 'Z') {
-                return false;
-            }
-            return true;
-        }
-        return true;
     }
 }

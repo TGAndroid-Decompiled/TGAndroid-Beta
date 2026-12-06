@@ -1,37 +1,27 @@
 package defpackage;
 
-import android.net.Uri;
+import android.content.DialogInterface;
 import org.telegram.ui.o;
-public final class cu implements xjc {
-    public final o a;
-    public final String b;
-    public final boolean[] c;
-    public final iu d;
+public final class cu implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final o b;
 
-    public cu(o oVar, String str, boolean[] zArr, iu iuVar) {
-        this.a = oVar;
-        this.b = str;
-        this.c = zArr;
-        this.d = iuVar;
+    public cu(o oVar, byte b) {
+        this.a = b;
+        this.b = oVar;
     }
 
     @Override
-    public final Object run() {
-        String str = this.b;
-        if (!l11.g(Uri.parse(str), false, this.c)) {
-            return Boolean.FALSE;
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        o oVar = this.b;
+        switch (b) {
+            case 0:
+                oVar.l0 = null;
+                return;
+            default:
+                oVar.c.e(true);
+                return;
         }
-        o oVar = this.a;
-        iu iuVar = this.d;
-        if (iuVar != null) {
-            iuVar.c = new lg2(oVar, iuVar, (byte) 25);
-        } else {
-            fx fxVar = oVar.L;
-            if (fxVar != null) {
-                fxVar.a(true);
-            }
-        }
-        l11.t(oVar.M, Uri.parse(str), true, true, false, iuVar, null, true, true, false, false);
-        return Boolean.TRUE;
     }
 }

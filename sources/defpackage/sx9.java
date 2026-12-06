@@ -1,27 +1,26 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-public final class sx9 extends hm0 {
-    public final RectF j0;
+import android.content.DialogInterface;
+public final class sx9 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final hy9 b;
 
-    public sx9(tx9 tx9Var) {
-        super(tx9Var, tx9Var, tx9Var);
-        this.j0 = new RectF();
+    public sx9(hy9 hy9Var, byte b) {
+        this.a = b;
+        this.b = hy9Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        Rect rect = this.S.m;
-        if (!rect.isEmpty() && this.c != 0) {
-            RectF rectF = this.j0;
-            rectF.set(rect);
-            canvas.save();
-            canvas.clipPath(m());
-            y59.c(canvas, rectF, 0.0f, this.c / 255.0f);
-            canvas.restore();
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        hy9 hy9Var = this.b;
+        switch (b) {
+            case 0:
+                hy9Var.K0 = null;
+                return;
+            default:
+                hy9Var.dismiss();
+                return;
         }
     }
 }

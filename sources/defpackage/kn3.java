@@ -1,17 +1,23 @@
 package defpackage;
+public final class kn3 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final Object c;
 
-import android.content.Context;
-public final class kn3 extends mh3 {
-    public final byte b5;
-
-    public kn3(byte b, Context context, boolean z) {
-        super(context, z);
-        this.b5 = b;
+    public kn3(int i, Object obj, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = obj;
     }
 
     @Override
-    public final boolean X() {
-        byte b = this.b5;
-        return false;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kn3.run():void");
+    }
+
+    public kn3(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 }

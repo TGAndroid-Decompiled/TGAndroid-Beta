@@ -1,16 +1,13 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
+import java.io.IOException;
 public abstract class wpe {
-    public static final byte[] a;
-
-    static {
-        Charset.forName("US-ASCII");
-        Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        a = bArr;
-        ByteBuffer.wrap(bArr);
+    public static void a(l93 l93Var) {
+        if (l93Var != null) {
+            try {
+                l93Var.close();
+            } catch (IOException unused) {
+            }
+        }
     }
 }

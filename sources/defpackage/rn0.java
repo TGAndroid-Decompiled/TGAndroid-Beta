@@ -1,26 +1,32 @@
 package defpackage;
 
-import android.view.View;
-public final class rn0 implements nd, ux7, k25 {
-    public final ly0 a;
+import android.text.SpannableStringBuilder;
+public final class rn0 implements Runnable {
+    public final byte a;
+    public final SpannableStringBuilder b;
 
-    public rn0(ly0 ly0Var) {
-        this.a = ly0Var;
+    public rn0(SpannableStringBuilder spannableStringBuilder, byte b) {
+        this.a = b;
+        this.b = spannableStringBuilder;
     }
 
     @Override
-    public final tad A0(View view, tad tadVar) {
-        return this.a.V(tadVar);
-    }
-
-    @Override
-    public final int g() {
-        return lvb.v0(lvb.h5, this.a.H0);
-    }
-
-    @Override
-    public final void n(qd qdVar, int i) {
-        this.a.dismiss();
-        t05.a1(false, null);
+    public final void run() {
+        byte b = this.a;
+        SpannableStringBuilder spannableStringBuilder = this.b;
+        switch (b) {
+            case 0:
+                h41 Y = h41.Y();
+                if (Y != null) {
+                    Y.Q(2131624029, 30, spannableStringBuilder).j();
+                    return;
+                }
+                return;
+            default:
+                z31 I = jz7.h().I(2131623990, fg6.M0(2131749520, null), spannableStringBuilder);
+                I.u = true;
+                I.j();
+                return;
+        }
     }
 }

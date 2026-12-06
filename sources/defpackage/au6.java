@@ -1,74 +1,42 @@
 package defpackage;
 
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.SQLite.SQLiteDatabase;
 import org.telegram.tgnet.TLRPC;
 public final class au6 implements Runnable {
     public final byte a;
-    public final sw6 b;
-    public final String c;
-    public final boolean d;
+    public final yw6 b;
+    public final TLRPC.Document c;
 
-    public au6(sw6 sw6Var, String str, boolean z, byte b) {
+    public au6(yw6 yw6Var, TLRPC.Document document, byte b) {
         this.a = b;
-        this.b = sw6Var;
-        this.c = str;
-        this.d = z;
+        this.b = yw6Var;
+        this.c = document;
     }
 
     @Override
     public final void run() {
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
-        SQLiteCursor queryFinalized;
-        int i = 0;
-        switch (this.a) {
+        byte b = this.a;
+        TLRPC.Document document = this.c;
+        yw6 yw6Var = this.b;
+        switch (b) {
             case 0:
-                this.b.e1(this.c, this.d, false);
-                return;
+                try {
+                    SQLiteDatabase sQLiteDatabase = yw6Var.getMessagesStorage().b;
+                    sQLiteDatabase.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document.id + "' AND type = 2").stepThis().dispose();
+                    return;
+                } catch (Exception e) {
+                    if4.g(e, true);
+                    return;
+                }
             default:
-                sw6 sw6Var = this.b;
-                String str = this.c;
-                SQLiteCursor sQLiteCursor = null;
-                r5 = null;
-                r5 = null;
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = null;
                 try {
-                    queryFinalized = sw6Var.getMessagesStorage().b.queryFinalized("SELECT data, date FROM stickers_dice WHERE emoji = ?", str);
-                } catch (Throwable th) {
-                    th = th;
-                    tL_messages_stickerSet = null;
+                    SQLiteDatabase sQLiteDatabase2 = yw6Var.getMessagesStorage().b;
+                    sQLiteDatabase2.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document.id + "' AND type = 2").stepThis().dispose();
+                    return;
+                } catch (Exception e2) {
+                    if4.g(e2, true);
+                    return;
                 }
-                try {
-                    if (queryFinalized.next()) {
-                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
-                        if (byteBufferValue != null) {
-                            tL_messages_stickerSet2 = TLRPC.messages_StickerSet.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                            byteBufferValue.reuse();
-                        }
-                        i = queryFinalized.intValue(1);
-                    }
-                    queryFinalized.dispose();
-                } catch (Throwable th2) {
-                    th = th2;
-                    tL_messages_stickerSet = tL_messages_stickerSet2;
-                    sQLiteCursor = queryFinalized;
-                    try {
-                        ef4.g(th, true);
-                        if (sQLiteCursor != null) {
-                            sQLiteCursor.dispose();
-                        }
-                        tL_messages_stickerSet2 = tL_messages_stickerSet;
-                        sw6Var.u1(str, this.d, tL_messages_stickerSet2, true, i);
-                        return;
-                    } catch (Throwable th3) {
-                        if (sQLiteCursor != null) {
-                            sQLiteCursor.dispose();
-                        }
-                        throw th3;
-                    }
-                }
-                sw6Var.u1(str, this.d, tL_messages_stickerSet2, true, i);
-                return;
         }
     }
 }

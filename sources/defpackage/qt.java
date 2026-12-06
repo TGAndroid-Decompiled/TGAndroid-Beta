@@ -1,47 +1,98 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
+import android.view.WindowManager;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.a;
 import org.telegram.ui.o;
 public final class qt implements Runnable {
     public final byte a;
-    public final float b;
-    public final nt7 c;
-    public final Object d;
+    public final o b;
 
-    public qt(nt7 nt7Var, Object obj, float f, byte b) {
+    public qt(o oVar, byte b) {
         this.a = b;
-        this.c = nt7Var;
-        this.d = obj;
-        this.b = f;
+        this.b = oVar;
     }
 
     @Override
     public final void run() {
+        float f;
         byte b = this.a;
-        float f = this.b;
-        Object obj = this.d;
-        nt7 nt7Var = this.c;
+        o oVar = this.b;
         switch (b) {
             case 0:
-                o oVar = (o) nt7Var;
-                ny5 ny5Var = (ny5) obj;
-                oVar.i0.N.c(true, 0.0f);
-                ny5Var.p = new vt(oVar, f, (byte) 0);
-                ny5Var.c0();
-                return;
-            default:
-                MediaController mediaController = (MediaController) nt7Var;
-                e97 e97Var = (e97) obj;
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                if (mediaController.j0 != null && mediaController.v0 != null && !mediaController.h0) {
-                    if (mediaController.K(e97Var)) {
-                        mediaController.k0(mediaController.v0, f);
+                float currentProgress = 0.7f - oVar.i0.e0.getCurrentProgress();
+                if (currentProgress > 0.0f) {
+                    if (currentProgress < 0.25f) {
+                        f = 0.01f;
+                    } else {
+                        f = 0.02f;
                     }
-                    mediaController.j0.g0();
+                    b96 b96Var = oVar.i0.e0;
+                    b96Var.a(true, b96Var.getCurrentProgress() + f);
+                    ul.f3(oVar.k0, 100L);
                     return;
                 }
                 return;
+            case 1:
+                ul.e3(new qt(oVar, (byte) 10));
+                return;
+            case 2:
+                oVar.L.a(true);
+                return;
+            case 3:
+                oVar.L.a(true);
+                return;
+            case 4:
+                ul.e3(new qt(oVar, (byte) 10));
+                return;
+            case 5:
+                oVar.a0();
+                return;
+            case 6:
+                a aVar = oVar.h0;
+                if (aVar != null) {
+                    aVar.setLayerType(0, null);
+                    oVar.a0 = (byte) 0;
+                    oVar.K();
+                    return;
+                }
+                return;
+            case 7:
+                oVar.f0();
+                return;
+            case 8:
+                e S = LaunchActivity.S();
+                if (S != 0) {
+                    ?? obj = new Object();
+                    obj.a = true;
+                    S.showAsSheet(new w5d(new nt(oVar, (byte) 3)), obj);
+                    return;
+                }
+                return;
+            case 9:
+                a aVar2 = oVar.h0;
+                if (aVar2 != null && oVar.g0 != null) {
+                    aVar2.setLayerType(0, null);
+                    oVar.a0 = (byte) 0;
+                    ul.v1(oVar.M.getCurrentFocus());
+                    return;
+                }
+                return;
+            case 10:
+                oVar.d0();
+                return;
+            default:
+                try {
+                    if (oVar.g0.getParent() != null) {
+                        ((WindowManager) oVar.M.getSystemService("window")).removeView(oVar.g0);
+                        return;
+                    }
+                    return;
+                } catch (Exception e) {
+                    if4.g(e, true);
+                    return;
+                }
         }
     }
 }

@@ -1,19 +1,36 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class uac extends dbc {
-    public final ho1 P1;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+public final class uac extends ce9 {
+    public final jbc g3;
 
-    public uac(Activity activity, String str, String str2, TLRPC.InputPeer inputPeer, int i, TL_iv.RichMessage richMessage, ho1 ho1Var) {
-        super(activity, str, str2, null, inputPeer, i, false, richMessage);
-        this.P1 = ho1Var;
+    public uac(jbc jbcVar, Context context) {
+        super(context, null);
+        this.g3 = jbcVar;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.P1.run();
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            float y = motionEvent.getY();
+            jbc jbcVar = this.g3;
+            if (y < jbcVar.B0(true) - getTop()) {
+                jbcVar.dismiss();
+                return true;
+            }
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
+        return true;
+    }
+
+    @Override
+    public final void requestChildFocus(View view, View view2) {
     }
 }

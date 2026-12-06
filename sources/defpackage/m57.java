@@ -1,325 +1,158 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.app.Dialog;
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.os.Bundle;
+import android.util.LongSparseArray;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.WindowManager;
-import android.widget.TextView;
-import org.telegram.messenger.Utilities;
+import java.util.ArrayList;
+import java.util.List;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class m57 extends Dialog {
-    public final l57 E;
-    public final n57 F;
-    public final int a;
-    public final int b;
-    public final Drawable c;
-    public final TextView d;
-    public final TextView e;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout f;
-    public final wz8 h;
-    public final j57 n;
-    public TLRPC.TL_chatInviteImporter r;
-    public ValueAnimator s;
-    public bf0 w;
-    public BitmapDrawable x;
-    public float y;
+public final class m57 extends be9 {
+    public final t57 c;
 
-    public m57(n57 n57Var, Activity activity, td9 td9Var, hvb hvbVar, boolean z) {
-        super(activity, 2131755353);
-        int i;
-        this.F = n57Var;
-        Drawable mutate = getContext().getResources().getDrawable(2131232589).mutate();
-        this.c = mutate;
-        TextView textView = new TextView(getContext());
-        this.d = textView;
-        TextView textView2 = new TextView(getContext());
-        this.e = textView2;
-        l57 l57Var = new l57(this, getContext());
-        this.E = l57Var;
-        setCancelable(true);
-        l57Var.setVisibility(4);
-        int i2 = lvb.G8;
-        e eVar = n57Var.g;
-        lvb.v0(i2, eVar.getResourceProvider());
-        jwb.x(l57Var, mutate, i2, eVar.getResourceProvider(), PorterDuff.Mode.MULTIPLY);
-        mutate.setCallback(l57Var);
-        Rect rect = new Rect();
-        mutate.getPadding(rect);
-        this.a = rect.top;
-        this.b = rect.left;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(activity, hvbVar);
-        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        jwb.h(i2, eVar.getResourceProvider(), actionBarPopupWindow$ActionBarPopupWindowLayout);
-        l57Var.addView(actionBarPopupWindow$ActionBarPopupWindowLayout);
-        ?? qc0Var = new qc0(getContext());
-        this.n = qc0Var;
-        wz8 wz8Var = new wz8(activity, eVar.getActionBar(), td9Var, qc0Var);
-        this.h = wz8Var;
-        wz8Var.setCreateThumbFromParent(true);
-        l57Var.addView(wz8Var);
-        qc0Var.setProfileGalleryView(wz8Var);
-        l57Var.addView(qc0Var);
-        textView.setMaxLines(1);
-        jwb.X(textView, lvb.G6, eVar.getResourceProvider());
-        textView.setTextSize(16.0f);
-        textView.setTypeface(pl.o());
-        l57Var.addView(textView);
-        jwb.X(textView2, lvb.y6, eVar.getResourceProvider());
-        textView2.setTextSize(14.0f);
-        l57Var.addView(textView2);
-        b8 b8Var = new b8(0, hvbVar, activity, true, false);
-        int i3 = lvb.E8;
-        int i4 = lvb.F8;
-        b8Var.c(i3, i4);
-        int i5 = lvb.I5;
-        b8Var.h(1.0f, i5);
-        if (z) {
-            i = 2131754371;
+    public m57(t57 t57Var) {
+        this.c = t57Var;
+    }
+
+    @Override
+    public final boolean D(ef9 ef9Var) {
+        if (ef9Var.f == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void E(List list) {
+        t57 t57Var = this.c;
+        ArrayList arrayList = t57Var.c;
+        boolean isEmpty = arrayList.isEmpty();
+        int i = 0;
+        while (i < list.size()) {
+            long j = ((TLRPC.TL_chatInviteImporter) list.get(i)).user_id;
+            int i2 = i + 1;
+            while (true) {
+                if (i2 >= list.size()) {
+                    break;
+                } else if (((TLRPC.TL_chatInviteImporter) list.get(i2)).user_id == j) {
+                    list.remove(i);
+                    i--;
+                    break;
+                } else {
+                    i2++;
+                }
+            }
+            i++;
+        }
+        arrayList.clear();
+        arrayList.addAll(list);
+        if (isEmpty) {
+            p(!t57Var.B ? 1 : 0, arrayList.size());
         } else {
-            i = 2131754366;
-        }
-        b8Var.j(ag6.M0(i, null), 2131232348, null);
-        b8Var.setOnClickListener(new View.OnClickListener(this) {
-            public final m57 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                m57 m57Var = this.b;
-                switch (b) {
-                    case 0:
-                        n57 n57Var2 = m57Var.F;
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter = m57Var.r;
-                        if (tL_chatInviteImporter != null) {
-                            n57Var2.d(tL_chatInviteImporter, true);
-                        }
-                        n57Var2.s.e(false);
-                        n57Var2.r = null;
-                        return;
-                    case 1:
-                        m57Var.d();
-                        return;
-                    default:
-                        n57 n57Var3 = m57Var.F;
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter2 = m57Var.r;
-                        if (tL_chatInviteImporter2 != null) {
-                            n57Var3.d(tL_chatInviteImporter2, false);
-                        }
-                        n57Var3.s.e(false);
-                        n57Var3.r = null;
-                        return;
-                }
-            }
-        });
-        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(b8Var);
-        b8 b8Var2 = new b8(0, hvbVar, activity, false, false);
-        b8Var2.c(i3, i4);
-        b8Var2.h(1.0f, i5);
-        b8Var2.j(ag6.M0(2131745273, null), 2131232263, null);
-        b8Var2.setOnClickListener(new View.OnClickListener(this) {
-            public final m57 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                m57 m57Var = this.b;
-                switch (b) {
-                    case 0:
-                        n57 n57Var2 = m57Var.F;
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter = m57Var.r;
-                        if (tL_chatInviteImporter != null) {
-                            n57Var2.d(tL_chatInviteImporter, true);
-                        }
-                        n57Var2.s.e(false);
-                        n57Var2.r = null;
-                        return;
-                    case 1:
-                        m57Var.d();
-                        return;
-                    default:
-                        n57 n57Var3 = m57Var.F;
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter2 = m57Var.r;
-                        if (tL_chatInviteImporter2 != null) {
-                            n57Var3.d(tL_chatInviteImporter2, false);
-                        }
-                        n57Var3.s.e(false);
-                        n57Var3.r = null;
-                        return;
-                }
-            }
-        });
-        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(b8Var2);
-        b8 b8Var3 = new b8(0, hvbVar, activity, false, true);
-        b8Var3.c(lvb.q7, lvb.p7);
-        b8Var3.h(1.0f, i5);
-        b8Var3.j(ag6.M0(2131751325, null), 2131232336, null);
-        b8Var3.setOnClickListener(new View.OnClickListener(this) {
-            public final m57 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                m57 m57Var = this.b;
-                switch (b) {
-                    case 0:
-                        n57 n57Var2 = m57Var.F;
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter = m57Var.r;
-                        if (tL_chatInviteImporter != null) {
-                            n57Var2.d(tL_chatInviteImporter, true);
-                        }
-                        n57Var2.s.e(false);
-                        n57Var2.r = null;
-                        return;
-                    case 1:
-                        m57Var.d();
-                        return;
-                    default:
-                        n57 n57Var3 = m57Var.F;
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter2 = m57Var.r;
-                        if (tL_chatInviteImporter2 != null) {
-                            n57Var3.d(tL_chatInviteImporter2, false);
-                        }
-                        n57Var3.s.e(false);
-                        n57Var3.r = null;
-                        return;
-                }
-            }
-        });
-        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(b8Var3);
-    }
-
-    public final int c() {
-        int measuredHeight = this.d.getMeasuredHeight() + pl.M(12.0f) + this.h.getMeasuredHeight();
-        TextView textView = this.e;
-        if (textView.getVisibility() != 8) {
-            measuredHeight += textView.getMeasuredHeight() + pl.M(4.0f);
-        }
-        return this.f.getMeasuredHeight() + pl.M(12.0f) + measuredHeight;
-    }
-
-    public final void d() {
-        n57 n57Var = this.F;
-        e eVar = n57Var.g;
-        if (this.r != null) {
-            n57Var.b = true;
-            super.dismiss();
-            eVar.dismissCurrentDialog();
-            Bundle bundle = new Bundle();
-            bundle.putLong("user_id", this.r.user_id);
-            eVar.presentFragment(new bw1(bundle));
+            f();
         }
     }
 
     @Override
-    public final void dismiss() {
-        e(false);
+    public final int b() {
+        t57 t57Var = this.c;
+        int i = 1;
+        return ((t57Var.c.isEmpty() || !t57Var.x) ? 0 : 0) + t57Var.c.size() + (!t57Var.B ? 1 : 0);
     }
 
-    public final void e(boolean z) {
-        ValueAnimator valueAnimator = this.s;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+    @Override
+    public final int d(int i) {
+        t57 t57Var = this.c;
+        if (i == 0 && !t57Var.B) {
+            return 2;
         }
-        int[] iArr = new int[2];
-        this.w.getLocationOnScreen(iArr);
-        float f = 1.0f;
-        wz8 wz8Var = this.h;
-        float width = (this.w.getWidth() * 1.0f) / wz8Var.getMeasuredWidth();
-        float width2 = (this.w.getWidth() / 2.0f) / width;
-        float f2 = 1.0f - width;
-        float left = iArr[0] - (wz8Var.getLeft() + ((int) ((wz8Var.getMeasuredWidth() * f2) / 2.0f)));
-        float top = iArr[1] - (wz8Var.getTop() + ((int) ((c() * f2) / 2.0f)));
-        int i = (-this.f.getTop()) / 2;
-        float f3 = 0.0f;
-        if (!z) {
-            f3 = 1.0f;
-            f = 0.0f;
+        if (i == b() - 1 && !t57Var.c.isEmpty() && t57Var.x) {
+            return 4;
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f3, f);
-        this.s = ofFloat;
-        ofFloat.addUpdateListener(new h57(this, width, left, top, width2, i, (byte) 0));
-        this.s.addListener(new k57(this, z, width, (byte) 0));
-        this.s.setDuration(220L);
-        this.s.setInterpolator(j63.f);
-        this.s.start();
+        return 0;
     }
 
-    public final void f() {
-        int i;
-        BitmapDrawable bitmapDrawable = this.x;
-        if (bitmapDrawable != null) {
-            i = bitmapDrawable.getAlpha();
+    @Override
+    public final void t(ef9 ef9Var, int i) {
+        boolean z;
+        t57 t57Var = this.c;
+        ArrayList arrayList = t57Var.c;
+        int i2 = ef9Var.f;
+        View view = ef9Var.a;
+        if (i2 == 0) {
+            h57 h57Var = (h57) view;
+            int i3 = i - (!t57Var.B ? 1 : 0);
+            LongSparseArray longSparseArray = t57Var.d;
+            TLRPC.TL_chatInviteImporter tL_chatInviteImporter = (TLRPC.TL_chatInviteImporter) arrayList.get(i3);
+            if (i3 == arrayList.size() - 1 && !t57Var.x) {
+                z = false;
+            } else {
+                z = true;
+            }
+            tta ttaVar = h57Var.d;
+            h57Var.e = tL_chatInviteImporter;
+            h57Var.f = z;
+            h57Var.setWillNotDraw(!z);
+            TLRPC.User user = (TLRPC.User) longSparseArray.get(tL_chatInviteImporter.user_id);
+            uc0 uc0Var = h57Var.a;
+            uc0Var.q(user);
+            h57Var.b.g(user, uc0Var);
+            h57Var.c.l(ijc.r(user), false);
+            String s = fg6.s(tL_chatInviteImporter.date, false);
+            if (tL_chatInviteImporter.via_chatlist) {
+                ttaVar.l(fg6.M0(2131748816, null), false);
+                return;
+            }
+            long j = tL_chatInviteImporter.approved_by;
+            if (j == 0) {
+                ttaVar.l(fg6.a0("RequestedToJoinAt", null, 2131745833, s), false);
+                return;
+            }
+            TLRPC.User user2 = (TLRPC.User) longSparseArray.get(j);
+            if (user2 != null) {
+                ttaVar.l(fg6.a0("AddedBy", null, 2131754354, ijc.k(user2, true), s), false);
+            } else {
+                ttaVar.l("", false);
+            }
+        } else if (i2 == 2) {
+            view.requestLayout();
+        }
+    }
+
+    @Override
+    public final ef9 x(ViewGroup viewGroup, int i) {
+        h57 h57Var;
+        t57 t57Var = this.c;
+        boolean z = t57Var.a;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        h57Var = new h57(viewGroup.getContext(), t57Var, z);
+                    } else {
+                        e eVar = t57Var.g;
+                        mn2 mn2Var = new mn2(eVar.getParentActivity(), eVar.getResourceProvider(), (byte) 2);
+                        if (t57Var.B) {
+                            qwb.h(svb.d6, eVar.getResourceProvider(), mn2Var);
+                        }
+                        mn2Var.e(svb.d6, svb.a7, -1);
+                        mn2Var.setViewType(15);
+                        mn2Var.setMemberRequestButton(z);
+                        mn2Var.setIsSingleCell(true);
+                        mn2Var.setItemsCount(1);
+                        mn2Var.setTag(-33024);
+                        h57Var = mn2Var;
+                    }
+                } else {
+                    h57Var = new View(viewGroup.getContext());
+                }
+            } else {
+                m82 m82Var = new m82(viewGroup.getContext(), (byte) 12);
+                m82Var.setTag(-33024);
+                h57Var = m82Var;
+            }
         } else {
-            i = 255;
+            h57Var = new View(viewGroup.getContext());
         }
-        Resources resources = getContext().getResources();
-        l57 l57Var = this.E;
-        int measuredWidth = (int) (l57Var.getMeasuredWidth() / 6.0f);
-        int measuredHeight = (int) (l57Var.getMeasuredHeight() / 6.0f);
-        Bitmap createBitmap = Bitmap.createBitmap(measuredWidth, measuredHeight, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        canvas.scale(0.16666667f, 0.16666667f);
-        canvas.save();
-        e eVar = this.F.g;
-        ((LaunchActivity) eVar.getParentActivity()).N().getView().draw(canvas);
-        canvas.drawColor(mo2.o(-16777216, 76));
-        Dialog visibleDialog = eVar.getVisibleDialog();
-        if (visibleDialog != null) {
-            visibleDialog.getWindow().getDecorView().draw(canvas);
-        }
-        Utilities.stackBlurBitmap(createBitmap, Math.max(7, Math.max(measuredWidth, measuredHeight) / 180));
-        BitmapDrawable bitmapDrawable2 = new BitmapDrawable(resources, createBitmap);
-        this.x = bitmapDrawable2;
-        bitmapDrawable2.setAlpha(i);
-        getWindow().setBackgroundDrawable(this.x);
-    }
-
-    @Override
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        getWindow().setWindowAnimations(2131755178);
-        setContentView(this.E, new ViewGroup.LayoutParams(-1, -1));
-        WindowManager.LayoutParams attributes = getWindow().getAttributes();
-        attributes.width = -1;
-        attributes.height = -1;
-        attributes.dimAmount = 0.0f;
-        attributes.gravity = 51;
-        attributes.flags = (attributes.flags & (-3)) | (-2147417856);
-        if (Build.VERSION.SDK_INT >= 28) {
-            attributes.layoutInDisplayCutoutMode = 1;
-        }
-        getWindow().setAttributes(attributes);
-    }
-
-    @Override
-    public final void show() {
-        super.show();
-        pl.f3(new ka6(this, (byte) 24), 80L);
+        return new ef9(h57Var);
     }
 }

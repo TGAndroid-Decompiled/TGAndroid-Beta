@@ -2,74 +2,54 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Typeface;
-import android.text.TextUtils;
+import android.view.View;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
-public final class t31 extends p21 {
-    public final hd0 a;
-    public final ya6 b;
-    public final ya6 c;
-    public final LinearLayout d;
+public final class t31 extends u21 {
+    public final g99 a;
+    public final ao b;
+    public final ao c;
 
-    public t31(hvb hvbVar, Context context, boolean z) {
-        super(context, hvbVar);
-        a31 a31Var;
-        hd0 hd0Var = new hd0(context, false);
-        this.a = hd0Var;
-        hd0Var.setStyle(11);
-        hd0Var.setAvatarsTextSize(pl.M(18.0f));
-        addView(hd0Var, j0f.i(56.0f, 48.0f, 8388627, 12.0f, 0.0f, 0.0f, 0.0f));
-        if (!z) {
-            a31Var = new a31(context, null, (byte) 1);
-            this.b = a31Var;
-            rt7.i(a31Var);
-            a31Var.setTypeface(Typeface.SANS_SERIF);
-            a31Var.setTextSize(1, 15.0f);
-            a31Var.setEllipsize(TextUtils.TruncateAt.END);
-            a31Var.setPadding(0, pl.M(8.0f), 0, pl.M(8.0f));
-            a31Var.setGravity(ag6.a0 ? 5 : 3);
-            addView(a31Var, j0f.i(-2.0f, -2.0f, 8388627, 70.0f, 0.0f, 12.0f, 0.0f));
-        } else {
-            LinearLayout linearLayout = new LinearLayout(getContext());
-            this.d = linearLayout;
-            linearLayout.setOrientation(1);
-            addView(linearLayout, j0f.i(-1.0f, -2.0f, 8388627, 76.0f, 6.0f, 12.0f, 6.0f));
-            a31 a31Var2 = new a31(context, null, (byte) 2);
-            this.b = a31Var2;
-            rt7.i(a31Var2);
-            Typeface typeface = Typeface.SANS_SERIF;
-            a31Var2.setTypeface(typeface);
-            a31Var2.setTextSize(1, 14.0f);
-            a31Var2.setTypeface(pl.o());
-            TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-            a31Var2.setEllipsize(truncateAt);
-            a31Var2.setMaxLines(1);
-            linearLayout.addView(a31Var2);
-            ya6 ya6Var = new ya6(context, null);
-            this.c = ya6Var;
-            ya6Var.setTypeface(typeface);
-            ya6Var.setTextSize(1, 12.0f);
-            ya6Var.setEllipsize(truncateAt);
-            ya6Var.setSingleLine(false);
-            ya6Var.setMaxLines(3);
-            jwb.G(ya6Var, lvb.xj, hvbVar);
-            linearLayout.addView(ya6Var, j0f.t(-2, -2, 0, 0, 0, 0, 0));
-            a31Var = a31Var2;
-        }
-        jwb.G(a31Var, lvb.xj, hvbVar);
-        setTextColor(getThemedColor(lvb.yj));
-        setBackground(getThemedColor(lvb.wj));
+    public t31(Context context, nvb nvbVar) {
+        super(context, nvbVar);
+        int i = svb.wj;
+        getThemedColor(i);
+        setBackground(getThemedColor(svb.uj));
+        ?? imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView((View) imageView, n0f.h(56.0f, 48.0f, 8388627));
+        getThemedColor(i);
+        getThemedColor(svb.vj);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, n0f.i(-1.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
+        ao aoVar = new ao(context, true, true, true);
+        this.b = aoVar;
+        aoVar.setPadding(ul.M(4.0f), 0, ul.M(4.0f), 0);
+        qwb.U(aoVar, i, nvbVar);
+        aoVar.setTextSize(ul.M(14.0f));
+        aoVar.setTypeface(ul.o());
+        aoVar.setEllipsizeByGradient(true);
+        linearLayout.addView(aoVar, n0f.o(-1, 20));
+        ao aoVar2 = new ao(context, true, true, true);
+        this.c = aoVar2;
+        aoVar2.setPadding(ul.M(4.0f), 0, ul.M(4.0f), 0);
+        qwb.U(aoVar2, i, nvbVar);
+        aoVar2.setTypeface(Typeface.SANS_SERIF);
+        aoVar2.setTextSize(ul.M(13.0f));
+        aoVar2.setEllipsizeByGradient(true);
+        linearLayout.addView(aoVar2, n0f.o(-1, 18));
     }
 
     @Override
     public CharSequence getAccessibilityText() {
-        return this.b.getText();
+        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
     }
 
-    public void setTextColor(int i) {
-        this.b.setTextColor(i);
-        ya6 ya6Var = this.c;
-        if (ya6Var != null) {
-            ya6Var.setTextColor(i);
-        }
+    @Override
+    public final void onShow() {
+        super.onShow();
+        this.a.d();
     }
 }

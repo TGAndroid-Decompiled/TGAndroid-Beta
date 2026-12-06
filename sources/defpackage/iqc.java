@@ -1,14 +1,29 @@
 package defpackage;
 
-import android.text.TextPaint;
-public final class iqc {
-    public int a;
-    public CharSequence b;
-    public int c;
+import android.content.Context;
+public final class iqc extends sqc {
+    public final tqc u0;
 
-    public final int a(TextPaint textPaint) {
-        int ceil = (int) Math.ceil(ok5.h(this.b, textPaint));
-        this.c = ceil;
-        return Math.max(0, ceil);
+    public iqc(tqc tqcVar, Context context, boolean z, int i, nvb nvbVar) {
+        super(i, nvbVar, context, z);
+        this.u0 = tqcVar;
+    }
+
+    @Override
+    public final void f(float f, int i, int i2) {
+        int i3;
+        boolean z;
+        super.f(f, i, i2);
+        if (f <= 0.5f) {
+            i3 = i;
+        } else {
+            i3 = i2;
+        }
+        if (i < i2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.u0.z(i3, z);
     }
 }

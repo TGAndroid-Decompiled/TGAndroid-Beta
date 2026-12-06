@@ -1,64 +1,60 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-public final class gc8 implements Runnable {
-    public final byte a;
-    public final ujb b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+public final class gc8 implements hb9 {
+    public final dd8 a;
 
-    public gc8(ujb ujbVar, byte b) {
-        this.a = b;
-        this.b = ujbVar;
+    public gc8(dd8 dd8Var) {
+        this.a = dd8Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ujb ujbVar = this.b;
-        switch (b) {
-            case 0:
-                ujbVar.U();
-                return;
-            case 1:
-                ujbVar.d0 = true;
-                ujbVar.k(true);
-                return;
-            case 2:
-                if (ujbVar.G != null) {
-                    jjb jjbVar = ujbVar.w;
-                    if (jjbVar != null) {
-                        vm5.c = true;
-                        jjbVar.setLayerType(2, null);
-                    }
-                    ujbVar.G.addListener(new djb(ujbVar, (byte) 0));
-                    ujbVar.G.setDuration(320L);
-                    ujbVar.G.setInterpolator(j63.h);
-                    ujbVar.G.start();
-                    return;
-                }
-                return;
-            case 3:
-                ujbVar.w0 = null;
-                ujbVar.U();
-                return;
-            case 4:
-                ujbVar.P(true);
-                return;
-            case 5:
-                ujbVar.W();
-                rjb rjbVar = ujbVar.t0;
-                ImageReceiver imageReceiver = rjbVar.b;
-                if (imageReceiver != null) {
-                    imageReceiver.v0(false, true);
-                }
-                ImageReceiver imageReceiver2 = rjbVar.c;
-                if (imageReceiver2 != null) {
-                    imageReceiver2.v0(false, true);
-                    return;
-                }
-                return;
-            default:
-                ujbVar.i();
-                return;
+    public final boolean E() {
+        return false;
+    }
+
+    @Override
+    public final void p(View view, wb9 wb9Var, boolean z, boolean z2) {
+        dd8 dd8Var = this.a;
+        if (!z) {
+            dd8Var.X(new hg7(this, view, wb9Var, z, z2));
+        } else {
+            xj.X(dd8Var.c2, dd8Var.b1, 1, new dx1(this, z, wb9Var, view));
         }
+    }
+
+    @Override
+    public final boolean r() {
+        return true;
+    }
+
+    @Override
+    public final boolean s() {
+        return this.a.A0();
+    }
+
+    @Override
+    public final void v(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+        dd8 dd8Var = this.a;
+        Paint paint = dd8Var.N1;
+        wp wpVar = dd8Var.p1;
+        float f4 = -f2;
+        float f5 = -f3;
+        wpVar.j(f4, f5, dd8Var.getMeasuredWidth() + f4, dd8Var.getMeasuredHeight() + f5);
+        if (f > 0.0f) {
+            canvas.drawRoundRect(rectF, f, f, (Paint) wpVar.a);
+            canvas.drawRoundRect(rectF, f, f, paint);
+            return;
+        }
+        canvas.drawRect(rectF, (Paint) wpVar.a);
+        canvas.drawRect(rectF, paint);
+    }
+
+    @Override
+    public final void z() {
+        ((ujb) this.a.q1).b(false);
     }
 }

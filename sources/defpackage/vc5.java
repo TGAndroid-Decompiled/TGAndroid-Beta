@@ -1,83 +1,84 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.content.Context;
 import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.ui.LaunchActivity;
-public final class vc5 extends td9 {
-    public final LongSparseIntArray f3;
-    public final nd5 g3;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class vc5 extends LinearLayout {
+    public final byte a = 1;
+    public final LinearLayout b;
+    public final LinearLayout c;
 
-    public vc5(nd5 nd5Var, LaunchActivity launchActivity) {
-        super(launchActivity, null);
-        this.g3 = nd5Var;
-        this.f3 = new LongSparseIntArray();
+    public vc5(Context context) {
+        super(context);
+        setOrientation(0);
+        setGravity(17);
+        setPadding(ul.M(3.0f), ul.M(3.0f), ul.M(3.0f), ul.M(3.0f));
+        LinearLayout a = a(2131232339, fg6.M0(2131745944, null));
+        this.c = a;
+        addView(a, n0f.o(-2, -1));
+        LinearLayout a2 = a(2131231735, fg6.M0(2131751293, null));
+        this.b = a2;
+        addView(a2, n0f.o(-2, -1));
+    }
+
+    public final LinearLayout a(int i, String str) {
+        Context context = getContext();
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        linearLayout.setGravity(17);
+        linearLayout.setPadding(ul.M(25.0f), ul.M(7.0f), ul.M(25.0f), ul.M(7.0f));
+        linearLayout.addView(xg4.k(context, i), n0f.k(0.0f, 0.0f, 8.0f, 0.0f, 24, 24));
+        TextView textView = new TextView(context);
+        textView.setGravity(16);
+        textView.setText(str);
+        textView.setTextSize(2, 14.0f);
+        textView.setSingleLine(true);
+        textView.setTextColor(-1);
+        linearLayout.addView(textView, n0f.o(-2, -2));
+        b7f.a(linearLayout);
+        return linearLayout;
     }
 
     @Override
-    public final void dispatchDraw(android.graphics.Canvas r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vc5.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.g3.I4) {
-            return false;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        super.onLayout(z, i, i2, i3, i4);
-        dd5 dd5Var = this.g3.M1;
-        HashSet hashSet = dd5Var.I;
-        nd5 nd5Var = dd5Var.L;
-        HashSet hashSet2 = dd5Var.H;
-        if (dd5Var.G == null) {
-            hashSet2.clear();
-            hashSet2.addAll(dd5Var.q);
-            hashSet.clear();
-            hashSet.addAll(dd5Var.p);
-            dd5Var.J = 0.0f;
-            dd5Var.K = Float.MAX_VALUE;
-            if (hashSet2.isEmpty() && hashSet.isEmpty()) {
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        LinearLayout linearLayout = this.c;
+        LinearLayout linearLayout2 = this.b;
+        switch (b) {
+            case 0:
+                linearLayout2.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), Integer.MIN_VALUE), 0);
+                if (linearLayout != null) {
+                    linearLayout.measure(View.MeasureSpec.makeMeasureSpec(linearLayout2.getMeasuredWidth(), 1073741824), 0);
+                    setMeasuredDimension(linearLayout2.getMeasuredWidth(), linearLayout.getMeasuredHeight() + linearLayout2.getMeasuredHeight());
+                    return;
+                }
+                setMeasuredDimension(linearLayout2.getMeasuredWidth(), linearLayout2.getMeasuredHeight());
                 return;
-            }
-            vc5 vc5Var = nd5Var.F1;
-            int childCount = vc5Var.getChildCount();
-            for (int i6 = 0; i6 < childCount; i6++) {
-                View childAt = vc5Var.getChildAt(i6);
-                ue9 H = vc5Var.H(childAt);
-                if (H != null && (i5 = H.f) != 3 && i5 != 4 && i5 != 5 && i5 != 7 && !hashSet2.contains(H)) {
-                    dd5Var.J = Math.max(dd5Var.J, childAt.getY() + childAt.getMeasuredHeight());
-                    dd5Var.K = Math.min(dd5Var.K, Math.max(0.0f, childAt.getY()));
-                }
-            }
-            dd5Var.F = 0.0f;
-            vc5Var.invalidate();
+            default:
+                ViewGroup.LayoutParams layoutParams = linearLayout2.getLayoutParams();
+                ViewGroup.LayoutParams layoutParams2 = linearLayout2.getLayoutParams();
+                int size = View.MeasureSpec.getSize(i);
+                int size2 = View.MeasureSpec.getSize(i2);
+                int paddingRight = getPaddingRight() + getPaddingLeft();
+                int paddingTop = getPaddingTop();
+                int max = Math.max(0, size - paddingRight);
+                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, size2 - (getPaddingBottom() + paddingTop)), 1073741824);
+                int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(max, Integer.MIN_VALUE);
+                linearLayout2.measure(makeMeasureSpec2, makeMeasureSpec);
+                linearLayout.measure(makeMeasureSpec2, makeMeasureSpec);
+                int min = Math.min(Math.max(linearLayout2.getMeasuredWidth(), linearLayout.getMeasuredWidth()), max / 2);
+                layoutParams2.width = min;
+                layoutParams.width = min;
+                super.onMeasure(i, i2);
+                return;
         }
     }
 
-    @Override
-    public final void setVisibility(int i) {
-        boolean z;
-        if (getVisibility() != i) {
-            for (int i2 = 0; i2 < getChildCount(); i2++) {
-                View childAt = getChildAt(i2);
-                if (childAt instanceof ud5) {
-                    ud5 ud5Var = (ud5) childAt;
-                    if (childAt.isAttachedToWindow() && i == 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    this.g3.z0(ud5Var, z);
-                }
-            }
-        }
-        super.setVisibility(i);
+    public vc5(Context context, LinearLayout linearLayout, LinearLayout linearLayout2) {
+        super(context);
+        this.b = linearLayout;
+        this.c = linearLayout2;
     }
 }

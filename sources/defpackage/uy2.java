@@ -1,17 +1,47 @@
 package defpackage;
-public final class uy2 implements rz2 {
-    public final jz2 a;
 
-    public uy2(jz2 jz2Var) {
-        this.a = jz2Var;
-    }
+import java.util.concurrent.CopyOnWriteArraySet;
+public final class uy2 implements uce {
+    public final byte a;
+    public Object b;
+    public volatile Object c;
 
-    @Override
-    public final jz2 c() {
-        return this.a;
+    public uy2() {
+        this.a = (byte) 0;
+        this.b = new CopyOnWriteArraySet();
     }
 
     public final String toString() {
-        return "CoroutineScope(coroutineContext=" + this.a + ')';
+        switch (this.a) {
+            case 2:
+                Object obj = (uce) this.c;
+                if (obj == ll2.f) {
+                    obj = xg4.y("<supplier that returned ", String.valueOf(this.b), ">");
+                }
+                return xg4.y("Suppliers.memoize(", String.valueOf(obj), ")");
+            default:
+                return super.toString();
+        }
+    }
+
+    @Override
+    public final Object zza() {
+        uce uceVar = (uce) this.c;
+        ll2 ll2Var = ll2.f;
+        if (uceVar != ll2Var) {
+            synchronized (this) {
+                if (((uce) this.c) != ll2Var) {
+                    Object zza = ((uce) this.c).zza();
+                    this.b = zza;
+                    this.c = ll2Var;
+                    return zza;
+                }
+            }
+        }
+        return this.b;
+    }
+
+    public uy2(byte b) {
+        this.a = b;
     }
 }

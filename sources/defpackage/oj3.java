@@ -1,79 +1,109 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.graphics.Canvas;
+import android.graphics.PointF;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.e;
-public final class oj3 implements RequestDelegate {
-    public final byte a = 2;
-    public final long b;
-    public final nt7 c;
+public final class oj3 implements hn5 {
+    public final byte a;
+    public final e b;
+    public final FrameLayout c;
     public final Object d;
-    public final Object e;
-    public final TLObject f;
-    public final Object g;
 
-    public oj3(rl3 rl3Var, qd qdVar, TLRPC.User user, TLRPC.Chat chat, long j, TLRPC.TL_messages_checkHistoryImportPeer tL_messages_checkHistoryImportPeer) {
-        this.c = rl3Var;
-        this.d = qdVar;
-        this.e = user;
-        this.f = chat;
-        this.b = j;
-        this.g = tL_messages_checkHistoryImportPeer;
+    public oj3(e eVar, FrameLayout frameLayout, Object obj, byte b) {
+        this.a = b;
+        this.b = eVar;
+        this.c = frameLayout;
+        this.d = obj;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void a(imb imbVar, RectF rectF) {
         byte b = this.a;
-        Object obj = this.g;
-        TLObject tLObject2 = this.f;
-        Object obj2 = this.d;
-        Object obj3 = this.e;
-        nt7 nt7Var = this.c;
+        imbVar.b = true;
+    }
+
+    @Override
+    public final void f(Canvas canvas, RectF rectF) {
+        int i;
+        Canvas canvas2;
+        RectF rectF2;
+        byte b = this.a;
+        Object obj = this.d;
+        FrameLayout frameLayout = this.c;
+        e eVar = this.b;
         switch (b) {
             case 0:
-                pl.e3(new cj3((rl3) nt7Var, (qd) obj2, tLObject, (TLRPC.User) obj3, (TLRPC.Chat) tLObject2, this.b, tL_error, (TLRPC.TL_messages_checkHistoryImportPeer) obj));
-                return;
-            case 1:
-                kh7 kh7Var = (kh7) nt7Var;
-                Runnable runnable = (Runnable) obj2;
-                e eVar = (e) obj3;
-                TLRPC.TL_messages_editChatAdmin tL_messages_editChatAdmin = (TLRPC.TL_messages_editChatAdmin) tLObject2;
-                wg7 wg7Var = (wg7) obj;
-                if (tL_error == null) {
-                    pl.f3(new bf7(kh7Var, this.b, runnable, (byte) 1), 1000L);
-                    return;
+                xl3 xl3Var = (xl3) eVar;
+                ql3 ql3Var = (ql3) frameLayout;
+                PointF pointF = (PointF) obj;
+                el3 el3Var = xl3Var.D0;
+                int i2 = 0;
+                if (el3Var != null) {
+                    i = (int) (el3Var.getAlpha() * 255.0f);
+                } else {
+                    i = 0;
                 }
-                pl.e3(new ed7(kh7Var, tL_error, eVar, tL_messages_editChatAdmin, (byte) 3));
-                if (wg7Var != null) {
-                    pl.e3(new df7(wg7Var, tL_error, (byte) 1));
+                wl3[] wl3VarArr = xl3Var.f0;
+                int length = wl3VarArr.length;
+                while (i2 < length) {
+                    wl3 wl3Var = wl3VarArr[i2];
+                    if (wl3Var != null && wl3Var.getVisibility() == 0 && wl3Var.getAlpha() > 0.0f) {
+                        float s3 = xl3Var.s3();
+                        if (wl3Var.G != null && s3 > 0.0f) {
+                            if (wqc.b(wl3Var.a, ql3Var, pointF)) {
+                                canvas.save();
+                                canvas.clipRect(rectF);
+                                canvas.translate(pointF.x, pointF.y);
+                                wl3Var.a.dispatchDraw(canvas);
+                                canvas.restore();
+                            } else {
+                                return;
+                            }
+                        } else {
+                            tl3 tl3Var = wl3Var.a;
+                            canvas2 = canvas;
+                            rectF2 = rectF;
+                            yl0.b(tl3Var, canvas2, rectF2, tl3Var, ql3Var, 255 - i);
+                            i2++;
+                            canvas = canvas2;
+                            rectF = rectF2;
+                        }
+                    }
+                    canvas2 = canvas;
+                    rectF2 = rectF;
+                    i2++;
+                    canvas = canvas2;
+                    rectF = rectF2;
+                }
+                Canvas canvas3 = canvas;
+                RectF rectF3 = rectF;
+                el3 el3Var2 = xl3Var.D0;
+                if (el3Var2 != null && el3Var2.getVisibility() == 0 && xl3Var.D0.getAlpha() > 0.0f) {
+                    el3 el3Var3 = xl3Var.D0;
+                    yl0.b(el3Var3, canvas3, rectF3, el3Var3, ql3Var, i);
                     return;
                 }
                 return;
             default:
-                d2b d2bVar = (d2b) nt7Var;
-                d2bVar.getClass();
-                pl.e3(new cj3(d2bVar, (k11) obj3, (qd) obj2, tLObject, (TL_stars.TL_starGiftUnique) tLObject2, tL_error, this.b, (CharSequence) obj));
+                l9b l9bVar = (l9b) eVar;
+                yd ydVar = (yd) obj;
+                l8b l8bVar = l9bVar.T;
+                if (l8bVar != null) {
+                    yl0.a(l8bVar, canvas, rectF, l8bVar, frameLayout);
+                }
+                ai1 ai1Var = l9bVar.j0;
+                if (ai1Var != null) {
+                    ce9 ce9Var = ai1Var.G;
+                    yl0.a(ce9Var, canvas, rectF, ce9Var, frameLayout);
+                }
+                pk1 pk1Var = l9bVar.k0;
+                if (pk1Var != null && pk1Var.getParent() == l9bVar.i0 && l9bVar.k0.getVisibility() == 0) {
+                    l9bVar.k0.d(canvas, rectF, ydVar);
+                    return;
+                }
                 return;
         }
-    }
-
-    public oj3(kh7 kh7Var, long j, Runnable runnable, e eVar, TLRPC.TL_messages_editChatAdmin tL_messages_editChatAdmin, wg7 wg7Var) {
-        this.c = kh7Var;
-        this.b = j;
-        this.d = runnable;
-        this.e = eVar;
-        this.f = tL_messages_editChatAdmin;
-        this.g = wg7Var;
-    }
-
-    public oj3(d2b d2bVar, k11 k11Var, qd qdVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, CharSequence charSequence) {
-        this.c = d2bVar;
-        this.e = k11Var;
-        this.d = qdVar;
-        this.f = tL_starGiftUnique;
-        this.b = j;
-        this.g = charSequence;
     }
 }

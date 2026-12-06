@@ -1,44 +1,26 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class o4a extends TLObject {
-    public int a;
-    public TLRPC.TL_decryptedMessageLayer b;
-    public TLRPC.EncryptedFile c;
-    public boolean d;
-    public byte e;
+import androidx.recyclerview.widget.RecyclerView;
+public final class o4a extends ue9 {
+    public final byte a;
+    public final eo0 b;
 
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        inputSerializedData.readInt64(z);
-        this.a = inputSerializedData.readInt32(z);
-        this.b = TLRPC.TL_decryptedMessageLayer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (inputSerializedData.readBool(z)) {
-            this.c = TLRPC.EncryptedFile.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        this.d = inputSerializedData.readBool(z);
+    public o4a(eo0 eo0Var, byte b) {
+        this.a = b;
+        this.b = eo0Var;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(1431655929);
-        outputSerializedData.writeInt64(0L);
-        outputSerializedData.writeInt32(this.a);
-        this.b.serializeToStream(outputSerializedData);
-        if (this.c != null) {
-            z = true;
-        } else {
-            z = false;
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        eo0 eo0Var = this.b;
+        switch (b) {
+            case 0:
+                ((el3) eo0Var.c).T();
+                return;
+            default:
+                ((el3) eo0Var.c).T();
+                return;
         }
-        outputSerializedData.writeBool(z);
-        TLRPC.EncryptedFile encryptedFile = this.c;
-        if (encryptedFile != null) {
-            encryptedFile.serializeToStream(outputSerializedData);
-        }
-        outputSerializedData.writeBool(this.d);
     }
 }

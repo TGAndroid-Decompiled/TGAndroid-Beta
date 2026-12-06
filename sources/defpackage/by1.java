@@ -1,53 +1,62 @@
 package defpackage;
 
 import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.content.SharedPreferences;
+import android.view.View;
+import android.widget.ImageView;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class by1 extends j02 {
-    public final Rect G;
-    public final ChatActivityEnterView H;
+import org.telegram.ui.Components.UndoView;
+public final class by1 implements View.OnClickListener {
+    public final gw1 a;
+    public final Activity b;
+    public final ChatActivityEnterView c;
 
-    public by1(ChatActivityEnterView chatActivityEnterView, Activity activity) {
-        super(activity, 24);
-        this.H = chatActivityEnterView;
-        this.G = new Rect();
+    public by1(ChatActivityEnterView chatActivityEnterView, gw1 gw1Var, Activity activity) {
+        this.c = chatActivityEnterView;
+        this.a = gw1Var;
+        this.b = activity;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Drawable drawable;
-        int i = ChatActivityEnterView.Y7;
-        ChatActivityEnterView chatActivityEnterView = this.H;
-        if (chatActivityEnterView.k0()) {
-            if (chatActivityEnterView.p1 == null) {
-                Drawable mutate = getResources().getDrawable(2131231507).mutate();
-                chatActivityEnterView.p1 = mutate;
-                mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            }
-            int measuredWidth = getMeasuredWidth() / 2;
-            int measuredHeight = getMeasuredHeight() / 2;
-            int M = pl.M(12.0f);
-            chatActivityEnterView.p1.setBounds(measuredWidth - M, measuredHeight - M, measuredWidth + M, measuredHeight + M);
-            chatActivityEnterView.p1.draw(canvas);
-        } else if (chatActivityEnterView.b1) {
-            int measuredWidth2 = getMeasuredWidth();
-            int measuredHeight2 = getMeasuredHeight();
-            Rect rect = this.G;
-            rect.set(0, 0, measuredWidth2, measuredHeight2);
-            rect.inset(pl.M(7.5f), pl.M(7.5f));
-            if (getCurrentState() == h02.b) {
-                drawable = chatActivityEnterView.C4;
-            } else {
-                drawable = chatActivityEnterView.B4;
-            }
-            drawable.setBounds(rect);
-            drawable.draw(canvas);
-        } else {
-            super.draw(canvas);
+    public final void onClick(View view) {
+        String str;
+        int i;
+        int i2;
+        ChatActivityEnterView chatActivityEnterView = this.c;
+        ImageView imageView = chatActivityEnterView.x2;
+        gw1 gw1Var = this.a;
+        if (gw1Var == null) {
+            return;
         }
+        chatActivityEnterView.V2 = !chatActivityEnterView.V2;
+        f63 f63Var = chatActivityEnterView.f0;
+        if (f63Var == null) {
+            f63Var = new f63(this.b, 2131231516, svb.Ll);
+            chatActivityEnterView.f0 = f63Var;
+        }
+        f63Var.a(chatActivityEnterView.V2, true);
+        imageView.setImageDrawable(chatActivityEnterView.f0);
+        SharedPreferences.Editor edit = qh7.s1(chatActivityEnterView.R).Z3.edit();
+        edit.putBoolean("silent_" + chatActivityEnterView.F3, chatActivityEnterView.V2).commit();
+        xv7.n(chatActivityEnterView.R).c0(chatActivityEnterView.F3, gw1Var.c(), true);
+        gw1Var.i6();
+        UndoView undoView = gw1Var.N3;
+        if (undoView != null) {
+            if (!chatActivityEnterView.V2) {
+                i2 = 54;
+            } else {
+                i2 = 55;
+            }
+            undoView.j(i2, 0L, null);
+        }
+        if (chatActivityEnterView.V2) {
+            str = "AccDescrChanSilentOn";
+            i = 2131754902;
+        } else {
+            str = "AccDescrChanSilentOff";
+            i = 2131754903;
+        }
+        imageView.setContentDescription(fg6.M0(i, str));
+        chatActivityEnterView.w2(true);
     }
 }

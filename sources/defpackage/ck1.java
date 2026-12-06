@@ -1,282 +1,136 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.SharedPreferences;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class ck1 extends ke9 {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.ui.p;
+public final class ck1 implements RequestDelegate {
     public final byte a;
-    public final Object b;
+    public final boolean b;
     public final Object c;
+    public final Object d;
 
-    public ck1(Object obj, Object obj2, byte b) {
+    public ck1(Object obj, Object obj2, boolean z, byte b) {
         this.a = b;
         this.c = obj;
-        this.b = obj2;
+        this.d = obj2;
+        this.b = z;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        TLRPC.TL_chatInviteExported tL_chatInviteExported;
         byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 3:
-                zh3 zh3Var = (zh3) obj2;
-                yh3[] yh3VarArr = zh3Var.f;
-                ((ke9) obj).a(recyclerView, i);
-                if (i != 1) {
-                    int i2 = (int) (-zh3.e0(zh3Var).getTranslationY());
-                    int currentActionBarHeight = a.getCurrentActionBarHeight();
-                    if (i2 != 0 && i2 != currentActionBarHeight) {
-                        if (i2 < currentActionBarHeight / 2) {
-                            int i3 = -i2;
-                            yh3VarArr[0].d.A0(0, i3, null);
-                            y2a y2aVar = yh3VarArr[0].e;
-                            if (y2aVar != null) {
-                                y2aVar.A0(0, i3, null);
-                                return;
-                            }
-                            return;
-                        }
-                        int i4 = currentActionBarHeight - i2;
-                        yh3VarArr[0].d.A0(0, i4, null);
-                        y2a y2aVar2 = yh3VarArr[0].e;
-                        if (y2aVar2 != null) {
-                            y2aVar2.A0(0, i4, null);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 5:
-                ((ke9) obj).a(recyclerView, i);
-                ((c57) obj2).D.getClass();
-                return;
-            case 6:
-                ag8 ag8Var = (ag8) obj2;
-                ((ke9) obj).a(recyclerView, i);
-                if (i != 1) {
-                    int i5 = (int) (-ag8.c0(ag8Var).getTranslationY());
-                    int currentActionBarHeight2 = a.getCurrentActionBarHeight();
-                    if (i5 != 0 && i5 != currentActionBarHeight2) {
-                        int i6 = currentActionBarHeight2 / 2;
-                        zf8[] zf8VarArr = ag8Var.n;
-                        if (i5 < i6) {
-                            zf8VarArr[0].d.A0(0, -i5, null);
-                            return;
-                        } else {
-                            zf8VarArr[0].d.A0(0, currentActionBarHeight2 - i5, null);
-                            return;
-                        }
-                    }
-                    return;
-                }
-                return;
-            case 11:
-                if (i == 0) {
-                    ((dp9) obj2).v3.U();
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        int i3;
-        int i4;
-        int i5;
-        ArrayList arrayList;
-        View G;
-        byte b = this.a;
-        float f = 0.0f;
-        int i6 = 0;
-        Object obj = this.b;
+        int i = 0;
+        boolean z = this.b;
+        Object obj = this.d;
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                fhc fhcVar = ((dk1) obj2).a;
-                if (fhcVar.canScrollVertically(1)) {
-                    while (i6 < fhcVar.getChildCount()) {
-                        if (!(fhcVar.getChildAt(i6) instanceof vn4)) {
-                            i6++;
-                        }
-                    }
-                    return;
-                }
-                ((he) obj).run();
+                ul.e3(new pf7((pk1) obj2, tL_error, tLObject, (TwoStepVerificationActivity) obj, this.b, (byte) 6));
                 return;
             case 1:
-                bw1 bw1Var = (bw1) obj2;
-                if (recyclerView.getScrollState() == 1) {
-                    pl.v1(bw1Var.m1);
-                }
-                int M0 = ((g96) obj).M0();
-                if (M0 == -1) {
-                    i3 = 0;
-                } else {
-                    i3 = M0;
-                }
-                if (i3 > 0 && M0 > bw1Var.b4.h - 5) {
-                    if (bw1Var.g4 == 7) {
-                        if (!bw1Var.Y6 && !bw1Var.U6[0]) {
-                            bw1Var.Y6 = true;
-                            bw1Var.z6.add(Integer.valueOf(bw1Var.n6));
-                            i4 = ((e) bw1Var).currentAccount;
-                            gj5 a = gj5.a(i4);
-                            String str = bw1Var.J3;
-                            i5 = ((e) bw1Var).classGuid;
-                            int i7 = bw1Var.d4;
-                            int i8 = bw1Var.n6;
-                            bw1Var.n6 = i8 + 1;
-                            a.e(i5, i7, i8, str);
-                            return;
-                        }
-                        return;
-                    }
-                    bw1Var.getMediaDataController().R0();
-                    return;
-                }
+                ul.e3(new zg((qe2) obj2, this.b, tLObject, (TL_phone.getGroupParticipants) obj, (byte) 12));
                 return;
             case 2:
-                if (((yv2) obj2).X.J1) {
-                    pl.v1((FrameLayout) obj);
-                    return;
-                }
+                ul.e3(new pf7((il3) obj2, tL_error, tLObject, (String) obj, this.b, (byte) 8));
                 return;
             case 3:
-                ((ke9) obj).b(recyclerView, i, i2);
-                zh3 zh3Var = (zh3) obj2;
-                yh3 yh3Var = zh3Var.f[0];
-                if (recyclerView == yh3Var.d || recyclerView == yh3Var.e) {
-                    float translationY = zh3.f0(zh3Var).getTranslationY();
-                    float f2 = translationY - i2;
-                    if (f2 < (-a.getCurrentActionBarHeight())) {
-                        f = -a.getCurrentActionBarHeight();
-                    } else if (f2 <= 0.0f) {
-                        f = f2;
-                    }
-                    if (f != translationY) {
-                        zh3Var.p0(f);
-                        return;
-                    }
-                    return;
-                }
+                ul.e3(new zg((py3) obj2, tLObject, (String) obj, this.b, (byte) 16));
                 return;
             case 4:
-                no6 no6Var = (no6) obj2;
-                if (no6Var.c0 && !no6Var.X) {
-                    if (no6Var.Y - ((ms) obj).M0() < 10) {
-                        no6Var.i0(true);
-                        return;
-                    }
-                    return;
-                }
+                ul.e3(new zg((td5) obj2, tLObject, (TLRPC.ChatFull) obj, this.b, (byte) 20));
                 return;
             case 5:
-                ((ke9) obj).b(recyclerView, i, i2);
-                ((c57) obj2).D.b(recyclerView, i, i2);
+                to6 to6Var = (to6) obj2;
+                TLRPC.TL_chatInviteExported tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) obj;
+                if (tL_error == null) {
+                    TLRPC.TL_messages_exportedChatInvites tL_messages_exportedChatInvites = (TLRPC.TL_messages_exportedChatInvites) tLObject;
+                    if (tL_messages_exportedChatInvites.invites.size() > 0 && tL_chatInviteExported2 != null) {
+                        while (i < tL_messages_exportedChatInvites.invites.size()) {
+                            if (((TLRPC.TL_chatInviteExported) tL_messages_exportedChatInvites.invites.get(i)).link.equals(tL_chatInviteExported2.link)) {
+                                tL_chatInviteExported = (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInvites.invites.remove(i);
+                                ul.e3(new io6(to6Var, tL_chatInviteExported, tL_error, tLObject, this.b, (byte) 0));
+                                return;
+                            }
+                            i++;
+                        }
+                    }
+                }
+                tL_chatInviteExported = null;
+                ul.e3(new io6(to6Var, tL_chatInviteExported, tL_error, tLObject, this.b, (byte) 0));
                 return;
             case 6:
-                ((ke9) obj).b(recyclerView, i, i2);
-                ag8 ag8Var = (ag8) obj2;
-                if (recyclerView == ag8Var.n[0].d) {
-                    float translationY2 = ag8.d0(ag8Var).getTranslationY();
-                    float f3 = translationY2 - i2;
-                    if (f3 < (-a.getCurrentActionBarHeight())) {
-                        f = -a.getCurrentActionBarHeight();
-                    } else if (f3 <= 0.0f) {
-                        f = f3;
-                    }
-                    if (f != translationY2) {
-                        ag8Var.n0(f);
-                        return;
-                    }
-                    return;
-                }
+                ul.e3(new zg((yw6) obj2, tL_error, tLObject, (String) obj, this.b));
                 return;
             case 7:
-                e eVar = (e) obj;
-                bq8 bq8Var = (bq8) obj2;
-                fhc fhcVar2 = bq8Var.c;
-                if (TextUtils.isEmpty(bq8Var.x)) {
-                    arrayList = bq8Var.e;
-                } else {
-                    arrayList = bq8Var.n;
-                }
-                if (!arrayList.isEmpty()) {
-                    if (fhcVar2.canScrollVertically(1)) {
-                        for (int i9 = 0; i9 < fhcVar2.getChildCount(); i9++) {
-                            if (!(fhcVar2.getChildAt(i9) instanceof vn4)) {
-                            }
-                        }
-                    }
-                    bq8Var.a(false);
-                }
-                if (fhcVar2.J1 && !bq8Var.R && eVar.getParentActivity() != null) {
-                    pl.v1(eVar.getParentActivity().getCurrentFocus());
-                    return;
-                }
+                ul.e3(new zg((yw6) obj2, tLObject, (SharedPreferences) obj, this.b, (byte) 27));
                 return;
             case 8:
-                s09 s09Var = (s09) obj2;
-                wa waVar = s09Var.f;
-                if (s09Var.isAttachedToWindow()) {
-                    if (waVar.canScrollVertically(1)) {
-                        while (i6 < waVar.getChildCount()) {
-                            if (!(waVar.getChildAt(i6) instanceof vn4)) {
-                                i6++;
-                            }
-                        }
-                    }
-                    s09Var.e.a();
-                }
-                ((ana) obj).r();
+                qh7 qh7Var = (qh7) obj2;
+                qh7Var.getClass();
+                ul.e3(new zg(qh7Var, tLObject, this.b, (TLRPC.TL_contacts_getBlocked) obj, (byte) 29));
                 return;
             case 9:
-                v59 v59Var = (v59) obj;
-                float translationY3 = v59Var.getTranslationY();
-                float f4 = ((l69) obj2).e0;
-                if (translationY3 != f4) {
-                    v59Var.setTranslationY(f4);
-                    v59Var.invalidate();
-                    return;
-                }
+                ul.e3(new jw6((qh7) obj2, z, (b58) obj, (byte) 2));
                 return;
             case 10:
-                ic9 ic9Var = (ic9) obj2;
-                hc9 hc9Var = (hc9) obj;
-                if (!hc9Var.h && !hc9Var.i) {
-                    if ((ic9Var.c.g3.E.size() - 1) - ic9Var.c.f3.L0() < 5) {
-                        hc9Var.a();
-                        return;
+                ul.e3(new hg7((ug7) obj2, (int[]) obj, tLObject, this.b, (byte) 1));
+                return;
+            case 11:
+                ul.e3(new hg7((yr7) obj2, (String) obj, tLObject, this.b, (byte) 3));
+                return;
+            case 12:
+                hs7 hs7Var = (hs7) obj2;
+                hs7Var.getClass();
+                ul.e3(new hg7(hs7Var, tLObject, (wn1) obj, this.b, (byte) 5));
+                return;
+            case 13:
+                ul.e3(new pf7((p) obj2, tL_error, this.b, tLObject, (String) obj, (byte) 16));
+                return;
+            case 14:
+                u2a u2aVar = (u2a) obj2;
+                String str = (String) obj;
+                qm6 qm6Var = u2aVar.h;
+                ArrayList arrayList = u2aVar.g;
+                int i2 = u2aVar.m;
+                if (tL_error == null) {
+                    TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) tLObject;
+                    u2aVar.n = str.toLowerCase();
+                    qh7.s1(i2).k4(tL_channels_channelParticipants.users, false);
+                    qh7.s1(i2).d4(tL_channels_channelParticipants.chats, false);
+                    arrayList.clear();
+                    qm6Var.b();
+                    arrayList.addAll(tL_channels_channelParticipants.participants);
+                    long e = uic.h(i2).e();
+                    int size = tL_channels_channelParticipants.participants.size();
+                    while (i < size) {
+                        TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i);
+                        long C1 = k97.C1(channelParticipant.peer);
+                        if (!z && C1 == e) {
+                            arrayList.remove(channelParticipant);
+                        } else {
+                            qm6Var.k(C1, channelParticipant);
+                        }
+                        i++;
                     }
                     return;
                 }
                 return;
             default:
-                dp9 dp9Var = (dp9) obj2;
-                ((bp9) obj).t(i2);
-                dp9Var.v3.F();
-                tm9 tm9Var = dp9Var.T3;
-                if (tm9Var != null && (G = dp9Var.G(tm9Var)) != null) {
-                    if (G.getBottom() <= 0 || G.getTop() >= dp9Var.getHeight()) {
-                        dp9Var.T3 = null;
-                        tm9Var.clearFocus();
-                        pl.v1(dp9Var);
-                        return;
-                    }
-                    return;
-                }
+                ul.e3(new hg7((xbb) obj2, tLObject, this.b, (wd) obj, (byte) 17));
                 return;
         }
+    }
+
+    public ck1(Object obj, boolean z, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = z;
+        this.d = obj2;
     }
 }

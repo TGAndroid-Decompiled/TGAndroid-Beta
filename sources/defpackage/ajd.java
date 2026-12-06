@@ -1,79 +1,55 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class ajd extends khc implements ListIterator {
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class ajd extends c4 {
+    public static final Parcelable.Creator<ajd> CREATOR = new yhd((byte) 12);
+    public final int a;
     public final int b;
-    public int c;
-    public final qjd d;
+    public final long c;
+    public final long d;
 
-    public ajd(qjd qjdVar, int i) {
-        super((byte) 6);
-        int size = qjdVar.size();
-        rif.b(i, size);
-        this.b = size;
-        this.c = i;
-        this.d = qjdVar;
+    public ajd(int i, int i2, long j, long j2) {
+        this.a = i;
+        this.b = i2;
+        this.c = j;
+        this.d = j2;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
+    public final boolean equals(Object obj) {
+        if (obj instanceof ajd) {
+            ajd ajdVar = (ajd) obj;
+            if (this.a == ajdVar.a && this.b == ajdVar.b && this.c == ajdVar.c && this.d == ajdVar.d) {
+                return true;
+            }
         }
         return false;
     }
 
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Long.valueOf(this.d), Long.valueOf(this.c)});
+    }
+
+    public final String toString() {
+        StringBuilder o = gu2.o("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
+        o.append(this.d);
+        o.append(" system time ms: ");
+        o.append(this.c);
+        return o.toString();
     }
 
     @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        ea5.o();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        ea5.o();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        u6f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        u6f.q(parcel, 3, 8);
+        parcel.writeLong(this.c);
+        u6f.q(parcel, 4, 8);
+        parcel.writeLong(this.d);
+        u6f.s(parcel, r);
     }
 }

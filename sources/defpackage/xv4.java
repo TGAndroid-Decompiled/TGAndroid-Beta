@@ -1,6 +1,4 @@
 package defpackage;
 public interface xv4 {
-    void j(Throwable th);
-
-    void onSuccess(Object obj);
+    z31 a(h41 h41Var);
 }

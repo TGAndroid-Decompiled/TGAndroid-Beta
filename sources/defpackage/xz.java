@@ -1,29 +1,14 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_stars;
-public final class xz implements Runnable {
-    public final byte a;
-    public final Context b;
-    public final hvb c;
-    public final TL_stars.StarGift d;
+import org.telegram.tgnet.TLRPC;
+public final class xz {
+    public final long a;
+    public final boolean b;
+    public final TLRPC.TL_textWithEntities c;
 
-    public xz(Context context, hvb hvbVar, TL_stars.StarGift starGift, byte b) {
-        this.a = b;
-        this.b = context;
-        this.c = hvbVar;
-        this.d = starGift;
-    }
-
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                e00.W0(this.c, this.b, this.d);
-                return;
-            default:
-                e00.W0(this.c, this.b, this.d);
-                return;
-        }
+    public xz(long j, boolean z, TLRPC.TL_textWithEntities tL_textWithEntities) {
+        this.a = j;
+        this.b = z;
+        this.c = tL_textWithEntities;
     }
 }

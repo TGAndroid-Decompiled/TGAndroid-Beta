@@ -1,42 +1,20 @@
 package defpackage;
-public final class or2 implements wy2 {
-    public static final or2 b = new or2((byte) 0);
-    public static final or2 c = new or2((byte) 1);
-    public final byte a;
 
-    public or2(byte b2) {
-        this.a = b2;
+import android.content.res.Resources;
+import android.content.res.TypedArray;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
+import org.xmlpull.v1.XmlPullParser;
+public abstract class or2 {
+    public static Drawable a(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
+        return Drawable.createFromXmlInner(resources, xmlPullParser, attributeSet, theme);
     }
 
-    @Override
-    public final jz2 getContext() {
-        switch (this.a) {
-            case 0:
-                throw new IllegalStateException("This continuation is already complete");
-            default:
-                return y44.a;
-        }
+    public static int b(TypedArray typedArray) {
+        return typedArray.getChangingConfigurations();
     }
 
-    @Override
-    public final void resumeWith(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new IllegalStateException("This continuation is already complete");
-            default:
-                return;
-        }
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                return "This continuation is already complete";
-            default:
-                return super.toString();
-        }
-    }
-
-    private final void a(Object obj) {
+    public static void c(Drawable drawable, Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
+        drawable.inflate(resources, xmlPullParser, attributeSet, theme);
     }
 }

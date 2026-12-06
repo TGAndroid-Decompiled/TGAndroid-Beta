@@ -1,95 +1,41 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class uj2 implements tpc {
+public final class uj2 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public int b;
-    public final View c;
+    public final Object b;
+    public final Object c;
 
-    public uj2(View view, byte b) {
+    public uj2(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.c = view;
+        this.c = obj;
+        this.b = obj2;
     }
 
     @Override
-    public final void a(int i) {
-        boolean z;
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                oy8 oy8Var = (oy8) this.c;
-                ProfileActivity profileActivity = oy8Var.n;
-                int k = profileActivity.o0.E0.k(i);
-                if (this.b != k) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                oy8Var.a(z);
-                this.b = k;
-                if (profileActivity.r0 != null) {
-                    if (profileActivity.T0.y()) {
-                        pl.f3(new vj8(oy8Var, (byte) 19), 500L);
-                        return;
-                    } else {
-                        oy8Var.c();
-                        return;
-                    }
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void b(float f, int i, int i2) {
-        n25 n25Var;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        View view = this.c;
+        Object obj = this.b;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                if (i == ((wz8) view).getCurrentItem() && f == 0.0f && this.b == 1) {
-                    d();
-                    return;
-                }
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yj2 yj2Var = (yj2) obj2;
+                wj2 wj2Var = (wj2) obj;
+                yj2.b(floatValue, wj2Var);
+                yj2Var.a(floatValue, wj2Var, false);
+                yj2Var.invalidateSelf();
+                return;
+            case 1:
+                lbb lbbVar = (lbb) obj2;
+                lbbVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lbbVar.invalidate();
+                ((z1a) obj).invalidate();
                 return;
             default:
-                n25Var = ((e) ((oy8) view).n).glassEngine;
-                n25Var.g();
+                ((tqc) obj2).F((View) obj, ((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
         }
-    }
-
-    @Override
-    public final void c(int i) {
-        switch (this.a) {
-            case 0:
-                if (i == 0) {
-                    d();
-                }
-                this.b = i;
-                return;
-            default:
-                return;
-        }
-    }
-
-    public final void d() {
-        wz8 wz8Var = (wz8) this.c;
-        if (wz8Var.x0 != null) {
-            int currentItem = wz8Var.getCurrentItem();
-            int k = wz8Var.x0.k(currentItem) + wz8Var.x0.j();
-            if (currentItem != k) {
-                wz8Var.x(k, false);
-            }
-        }
-    }
-
-    private final void e(int i) {
-    }
-
-    private final void f(int i) {
     }
 }

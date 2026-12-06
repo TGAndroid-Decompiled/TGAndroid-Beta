@@ -2,7 +2,7 @@ package defpackage;
 
 import java.util.Calendar;
 import java.util.Locale;
-public final class e implements k36, lw7, nd {
+public final class e implements p36, sw7, td {
     public final byte a;
 
     public e(byte b) {
@@ -10,52 +10,52 @@ public final class e implements k36, lw7, nd {
     }
 
     @Override
-    public final String c(int i) {
+    public final String d(int i) {
         switch (this.a) {
             case 16:
                 return String.valueOf(i);
             case 17:
                 switch (i) {
                     case 0:
-                        return ag6.M0(2131748832, null);
+                        return fg6.M0(2131748833, null);
                     case 1:
-                        return ag6.M0(2131750786, null);
+                        return fg6.M0(2131750787, null);
                     case 2:
-                        return ag6.M0(2131748426, null);
+                        return fg6.M0(2131748427, null);
                     case 3:
-                        return ag6.M0(2131754158, null);
+                        return fg6.M0(2131754158, null);
                     case 4:
-                        return ag6.M0(2131748405, null);
+                        return fg6.M0(2131748406, null);
                     case 5:
-                        return ag6.M0(2131748810, null);
+                        return fg6.M0(2131748811, null);
                     case 6:
-                        return ag6.M0(2131748812, null);
+                        return fg6.M0(2131748813, null);
                     case 7:
-                        return ag6.M0(2131753880, null);
+                        return fg6.M0(2131753880, null);
                     case 8:
-                        return ag6.M0(2131745237, null);
+                        return fg6.M0(2131745238, null);
                     case 9:
-                        return ag6.M0(2131747504, null);
+                        return fg6.M0(2131747505, null);
                     case 10:
-                        return ag6.M0(2131747509, null);
+                        return fg6.M0(2131747510, null);
                     default:
-                        return ag6.M0(2131751562, null);
+                        return fg6.M0(2131751563, null);
                 }
             case 18:
                 if (i == 0) {
-                    return ag6.M0(2131748274, null);
+                    return fg6.M0(2131748275, null);
                 }
                 Calendar calendar = Calendar.getInstance();
                 int i2 = calendar.get(1);
                 calendar.add(6, i);
                 long timeInMillis = calendar.getTimeInMillis();
                 if (calendar.get(1) == i2) {
-                    return ag6.D0().z0().format(timeInMillis) + ", " + ag6.D0().v0().format(timeInMillis);
+                    return fg6.D0().z0().format(timeInMillis) + ", " + fg6.D0().v0().format(timeInMillis);
                 }
-                return ag6.D0().x0().format(timeInMillis);
+                return fg6.D0().x0().format(timeInMillis);
             case 19:
             default:
-                return ag6.G(i + 1, "Minutes", new Object[0]);
+                return fg6.G(i + 1, "Times", new Object[0]);
             case 20:
                 return String.format("%02d", Integer.valueOf(i));
             case 21:
@@ -71,39 +71,37 @@ public final class e implements k36, lw7, nd {
                 return String.format("%02d", Integer.valueOf(i));
             case 25:
                 if (i == 0) {
-                    return ag6.M0(2131748274, null);
+                    return fg6.M0(2131748275, null);
                 }
                 Calendar calendar3 = Calendar.getInstance();
                 int i3 = calendar3.get(1);
                 calendar3.add(6, i);
                 long timeInMillis2 = calendar3.getTimeInMillis();
                 if (calendar3.get(1) == i3) {
-                    return ag6.D0().v0().format(timeInMillis2);
+                    return fg6.D0().v0().format(timeInMillis2);
                 }
-                return ag6.D0().x0().format(timeInMillis2);
+                return fg6.D0().x0().format(timeInMillis2);
             case 26:
                 return String.format("%02d", Integer.valueOf(i));
             case 27:
                 return String.format("%02d", Integer.valueOf(i));
-            case 28:
-                return ag6.G(i + 1, "Times", new Object[0]);
         }
     }
 
     @Override
-    public final void l(Exception exc) {
+    public final void n(Exception exc) {
         switch (this.a) {
             case 0:
-                ef4.g(exc, true);
+                if4.g(exc, true);
                 return;
             default:
-                ef4.g(exc, true);
+                if4.g(exc, true);
                 return;
         }
     }
 
     @Override
-    public final void n(qd qdVar, int i) {
-        qdVar.dismiss();
+    public final void r(wd wdVar, int i) {
+        wdVar.dismiss();
     }
 }

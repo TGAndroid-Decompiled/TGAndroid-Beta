@@ -1,8 +1,15 @@
 package defpackage;
-public final class va3 extends x61 {
-    public int d;
-    public long e;
-    public long f;
-    public int g;
-    public int h;
+
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+public final class va3 extends MetricAffectingSpan {
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.baselineShift += (int) (textPaint.ascent() * 0.1d);
+    }
+
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.baselineShift += (int) (textPaint.ascent() * 0.1d);
+    }
 }

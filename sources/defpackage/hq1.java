@@ -1,63 +1,101 @@
 package defpackage;
 
-import android.view.ViewTreeObserver;
-public final class hq1 implements ViewTreeObserver.OnPreDrawListener {
-    public final byte a = 0;
-    public boolean b;
-    public final Object c;
-    public final Object d;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class hq1 implements Runnable {
+    public final byte a;
+    public final gw1 b;
 
-    public hq1(nd5 nd5Var, me2 me2Var, boolean z) {
-        this.d = nd5Var;
-        this.c = me2Var;
-        this.b = z;
+    public hq1(gw1 gw1Var, byte b) {
+        this.a = b;
+        this.b = gw1Var;
     }
 
     @Override
-    public final boolean onPreDraw() {
+    public final void run() {
+        ts1 ts1Var;
+        qd2 qd2Var;
+        k97 primaryMessageObject;
+        TLRPC.Message message;
         byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.d;
+        gw1 gw1Var = this.b;
         switch (b) {
             case 0:
-                bw1 bw1Var = (bw1) obj2;
-                ViewTreeObserver viewTreeObserver = (ViewTreeObserver) obj;
-                if (viewTreeObserver.isAlive()) {
-                    viewTreeObserver.removeOnPreDrawListener(this);
+                gw1Var.k5();
+                return;
+            case 1:
+                gw1Var.W4();
+                return;
+            case 2:
+                if (!e.hasSheets(gw1Var) && (ts1Var = gw1Var.a0) != null) {
+                    ts1Var.setFieldFocused(true);
+                    gw1Var.a0.n1();
+                    return;
                 }
-                rr1 rr1Var = bw1Var.p1;
-                if (rr1Var != null) {
-                    rr1Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                return;
+            case 3:
+                gw1Var.Fd();
+                gw1Var.N7();
+                ul.e0(gw1Var.A0, new om1(gw1Var, (byte) 5));
+                gw1Var.G5();
+                ks1 ks1Var = gw1Var.m3;
+                if (ks1Var != null) {
+                    ks1Var.setTranslationX(gw1Var.n7() / 2.0f);
                 }
-                if (this.b) {
-                    return true;
+                js1 js1Var = gw1Var.n3;
+                if (js1Var != null) {
+                    js1Var.setTranslationX(gw1Var.n7() / 2.0f);
                 }
-                this.b = true;
-                return bw1Var.O6();
-            default:
-                nd5 nd5Var = (nd5) obj2;
-                vc5 vc5Var = nd5Var.F1;
-                vc5Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                nd5Var.e4 = null;
-                me2 me2Var = (me2) obj;
-                nd5Var.P3.h(me2Var);
-                if (nd5Var.h2) {
-                    nd5Var.h2 = false;
-                    nd5Var.y0(true);
-                    if (this.b && me2Var != null) {
-                        vc5Var.z0(0);
+                FrameLayout frameLayout = gw1Var.f1;
+                if (frameLayout != null) {
+                    frameLayout.setTranslationX(gw1Var.n7() / 2.0f);
+                }
+                gw1Var.e5();
+                gw1Var.F5();
+                return;
+            case 4:
+                r5c f0 = r5c.f0(-gw1Var.l6, 0L);
+                f0.E = gw1Var;
+                gw1Var.presentFragment(f0);
+                return;
+            case 5:
+                FrameLayout.LayoutParams e = n0f.e(-1, -2, 87);
+                e.bottomMargin = gw1Var.a0.getMeasuredHeight();
+                gw1Var.m1.addView(gw1Var.N1, e);
+                gw1Var.N1.setTranslationY(-ul.n);
+                gw1Var.N1.p(0.0f, gw1Var.a0.getEmojiButton().getX() + ul.M(22.0f));
+                gw1Var.N1.w();
+                return;
+            case 6:
+                int i = gw1.Md;
+                gw1Var.l5();
+                return;
+            case 7:
+                int i2 = gw1.Md;
+                if (gw1Var.O1 == null) {
+                    qd2 qd2Var2 = null;
+                    for (int childCount = gw1Var.A0.getChildCount() - 1; childCount >= 0; childCount--) {
+                        View childAt = gw1Var.A0.getChildAt(childCount);
+                        if ((childAt instanceof qd2) && (primaryMessageObject = (qd2Var = (qd2) childAt).getPrimaryMessageObject()) != null && (message = primaryMessageObject.k) != null && message.via_business_bot_id != 0) {
+                            qd2Var2 = qd2Var;
+                        }
                     }
-                    nd5Var.h2 = true;
-                } else {
-                    nd5Var.y0(true);
+                    gw1Var.Wb(qd2Var2);
+                    return;
                 }
-                nd5Var.b.requestLayout();
-                return false;
+                return;
+            case 8:
+                int i3 = gw1.Md;
+                gw1Var.hb();
+                return;
+            default:
+                if (gw1Var.getParentLayout() != null) {
+                    l7c.M0(gw1Var);
+                    return;
+                }
+                return;
         }
-    }
-
-    public hq1(bw1 bw1Var, ViewTreeObserver viewTreeObserver) {
-        this.d = bw1Var;
-        this.c = viewTreeObserver;
     }
 }

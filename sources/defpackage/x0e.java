@@ -1,17 +1,45 @@
 package defpackage;
-public final class x0e implements gx7 {
-    public static final x0e a = new Object();
 
-    static {
-        wub.z(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, new akd(1)), 2)), 3)));
+import android.os.Build;
+public abstract class x0e {
+    public static int a(mk0 mk0Var, lk0 lk0Var) {
+        byte b = mk0Var.d;
+        if (b != 0) {
+            return b;
+        }
+        if (lk0Var != null) {
+            return 15;
+        }
+        return 255;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
+    public static boolean b(int i) {
+        if ((i & 32768) != 0) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    public static boolean c(int i) {
+        if (i != 15 && i != 255) {
+            if (i != 32768) {
+                if (i != 32783) {
+                    if (i != 33023 && i != 0) {
+                        return false;
+                    }
+                    return true;
+                }
+                int i2 = Build.VERSION.SDK_INT;
+                if (i2 >= 28 && i2 <= 29) {
+                    return false;
+                }
+                return true;
+            } else if (Build.VERSION.SDK_INT < 30) {
+                return false;
+            } else {
+                return true;
+            }
+        }
+        return true;
     }
 }

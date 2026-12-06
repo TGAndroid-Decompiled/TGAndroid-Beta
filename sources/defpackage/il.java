@@ -1,29 +1,29 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.view.View;
-public final class il extends ClickableSpan {
-    public final int a;
-    public final Runnable b;
+public final class il extends AnimatorListenerAdapter {
+    public final byte a;
+    public final View b;
 
-    public il(int i, Runnable runnable) {
-        this.a = i;
-        this.b = runnable;
+    public il(View view, byte b) {
+        this.a = b;
+        this.b = view;
     }
 
     @Override
-    public final void onClick(View view) {
-        Runnable runnable = this.b;
-        if (runnable != null) {
-            runnable.run();
+    public final void onAnimationEnd(Animator animator) {
+        switch (this.a) {
+            case 0:
+                this.b.setTranslationX(0.0f);
+                return;
+            case 1:
+                ul.D2(this.b);
+                return;
+            default:
+                ul.D2(this.b);
+                return;
         }
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        textPaint.setUnderlineText(false);
-        textPaint.setColor(this.a);
     }
 }

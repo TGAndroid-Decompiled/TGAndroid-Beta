@@ -1,3 +1,4 @@
 package defpackage;
-public interface un5 {
+public abstract class un5 extends gcd implements vn5 {
+    public static final int b = 0;
 }

@@ -1,151 +1,102 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.view.View;
-public final class bg5 {
-    public float a;
-    public float b;
-    public float c;
-    public boolean e;
-    public final el0 f;
-    public final el0 g;
-    public boolean h;
-    public byte i;
-    public float d = 0.0f;
-    public float j = 0.0f;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class bg5 extends be9 {
+    public qe2 c;
+    public final int d;
+    public ArrayList f;
+    public ob5 h;
+    public final td5 n;
+    public final ArrayList e = new ArrayList();
+    public boolean r = false;
 
-    public bg5(int i, int i2) {
-        el0 el0Var = new el0(6);
-        this.f = el0Var;
-        el0 el0Var2 = new el0(8);
-        this.g = el0Var2;
-        float f = i;
-        el0Var.a = f;
-        float f2 = i2;
-        el0Var.b = f2;
-        el0Var2.a = f;
-        el0Var2.b = f2;
-        el0Var.b();
-        el0Var2.b();
-        int i3 = lvb.hh;
-        el0Var.d.setColor(mo2.o(lvb.w0(null, i3, false), 38));
-        el0Var2.d.setColor(mo2.o(lvb.w0(null, i3, false), 38));
+    public bg5(qe2 qe2Var, int i, td5 td5Var) {
+        this.c = qe2Var;
+        this.d = i;
+        this.n = td5Var;
     }
 
-    public final void a(Canvas canvas, float f, float f2, View view) {
-        int i;
-        el0 el0Var = this.f;
-        Paint paint = el0Var.d;
-        if (rc6.e(512)) {
-            float f3 = (this.a * 0.4f) + 0.8f;
-            if (this.e || this.d != 0.0f) {
-                canvas.save();
-                float interpolation = j63.f.getInterpolation(this.d) * f3;
-                canvas.scale(interpolation, interpolation, f, f2);
-                if (!this.h) {
-                    byte b = this.i;
-                    float f4 = this.j;
-                    if (b != 1) {
-                        if (f4 != 1.0f) {
-                            float f5 = f4 + 0.10666667f;
-                            this.j = f5;
-                            if (f5 > 1.0f) {
-                                this.j = 1.0f;
-                            }
-                        }
-                    } else if (f4 != 0.0f) {
-                        float f6 = f4 - 0.10666667f;
-                        this.j = f6;
-                        if (f6 < 0.0f) {
-                            this.j = 0.0f;
-                        }
-                    }
-                    int w0 = lvb.w0(null, lvb.hh, false);
-                    if (this.i == 2) {
-                        i = lvb.jh;
-                    } else {
-                        i = lvb.gh;
-                    }
-                    paint.setColor(mo2.o(mo2.f(this.j, w0, lvb.w0(null, i, false)), 38));
-                }
-                el0Var.e(this.a, 1.0f);
-                el0Var.a(f, f2, canvas, paint);
-                float f7 = this.a;
-                el0 el0Var2 = this.g;
-                el0Var2.e(f7, 1.0f);
-                el0Var2.a(f, f2, canvas, paint);
-                canvas.restore();
-            }
-            if (this.d != 0.0f) {
-                view.invalidate();
-            }
-        }
+    @Override
+    public final boolean D(ef9 ef9Var) {
+        return false;
     }
 
-    public final float b() {
-        float interpolation = j63.g.getInterpolation(this.d);
-        return tg4.A(1.0f, interpolation, 1.0f, ((this.a * 0.2f) + 0.9f) * interpolation);
-    }
-
-    public final void c(double d) {
-        float f = ((float) d) / 80.0f;
-        float f2 = 0.0f;
-        if (!this.e) {
-            f = 0.0f;
-        }
-        if (f > 1.0f) {
-            f2 = 1.0f;
-        } else if (f >= 0.0f) {
-            f2 = f;
-        }
-        this.b = f2;
-        this.c = (f2 - this.a) / 200.0f;
-    }
-
-    public final void d(int i) {
-        this.h = true;
-        this.f.d.setColor(i);
-    }
-
-    public final void e(View view, boolean z) {
-        if (this.e != z) {
-            view.invalidate();
-        }
-        this.e = z;
-    }
-
-    public final void f() {
-        float f = this.b;
-        float f2 = this.a;
-        if (f != f2) {
-            float f3 = this.c;
-            float f4 = (16.0f * f3) + f2;
-            this.a = f4;
-            if (f3 > 0.0f) {
-                if (f4 > f) {
-                    this.a = f;
-                }
-            } else if (f4 < f) {
-                this.a = f;
-            }
-        }
-        boolean z = this.e;
-        float f5 = this.d;
+    public final void E(ae5 ae5Var, boolean z) {
         if (z) {
-            if (f5 != 1.0f) {
-                float f6 = f5 + 0.045714285f;
-                this.d = f6;
-                if (f6 > 1.0f) {
-                    this.d = 1.0f;
+            if (ae5Var.getRenderer() == null) {
+                ae5Var.setRenderer(te5.c(this.f, this.h, null, null, ae5Var, ae5Var.getParticipant(), this.c, this.n));
+            }
+        } else if (ae5Var.getRenderer() != null) {
+            ae5Var.getRenderer().setTabletGridView(null);
+            ae5Var.setRenderer(null);
+        }
+    }
+
+    public final int F() {
+        ce9 ce9Var = this.n.b4;
+        int size = this.e.size();
+        if (size <= 1) {
+            return ce9Var.getMeasuredHeight();
+        }
+        if (size <= 4) {
+            return ce9Var.getMeasuredHeight() / 2;
+        }
+        return (int) (ce9Var.getMeasuredHeight() / 2.5f);
+    }
+
+    public final void G(ArrayList arrayList, ob5 ob5Var) {
+        this.f = arrayList;
+        this.h = ob5Var;
+    }
+
+    public final void H(ce9 ce9Var, boolean z, boolean z2) {
+        this.r = z;
+        if (z2) {
+            for (int i = 0; i < ce9Var.getChildCount(); i++) {
+                View childAt = ce9Var.getChildAt(i);
+                if (childAt instanceof ae5) {
+                    ae5 ae5Var = (ae5) childAt;
+                    if (ae5Var.getParticipant() != null) {
+                        E(ae5Var, z);
+                    }
                 }
             }
-        } else if (f5 != 0.0f) {
-            float f7 = f5 - 0.045714285f;
-            this.d = f7;
-            if (f7 < 0.0f) {
-                this.d = 0.0f;
-            }
         }
+    }
+
+    public final void I(ce9 ce9Var, boolean z) {
+        if (this.c == null) {
+            return;
+        }
+        ArrayList arrayList = this.e;
+        if (z) {
+            ArrayList arrayList2 = new ArrayList();
+            arrayList2.addAll(arrayList);
+            arrayList.clear();
+            arrayList.addAll(this.c.f);
+            p48.a(new z62(this, arrayList2, (byte) 3), true).c(this);
+            ul.X3(ce9Var);
+            return;
+        }
+        arrayList.clear();
+        arrayList.addAll(this.c.f);
+        f();
+    }
+
+    @Override
+    public final int b() {
+        return this.e.size();
+    }
+
+    @Override
+    public final void t(defpackage.ef9 r6, int r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bg5.t(ef9, int):void");
+    }
+
+    @Override
+    public final ef9 x(ViewGroup viewGroup, int i) {
+        return new ef9(new nd5(this, viewGroup.getContext()));
     }
 }

@@ -1,20 +1,22 @@
 package defpackage;
-
-import android.media.metrics.LogSessionId;
 public final class um8 {
-    public LogSessionId a;
+    public final on4 a;
 
-    public um8() {
-        LogSessionId logSessionId;
-        logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
-        this.a = logSessionId;
+    public um8(on4 on4Var) {
+        this.a = on4Var;
     }
 
-    public final void a(LogSessionId logSessionId) {
-        LogSessionId logSessionId2;
-        LogSessionId logSessionId3 = this.a;
-        logSessionId2 = LogSessionId.LOG_SESSION_ID_NONE;
-        q4f.p(logSessionId3.equals(logSessionId2));
-        this.a = logSessionId;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof um8)) {
+            return false;
+        }
+        return this.a.equals(((um8) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

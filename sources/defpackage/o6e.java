@@ -1,17 +1,16 @@
 package defpackage;
-public final class o6e implements gx7 {
-    public static final o6e a = new Object();
+public final class o6e extends g43 {
+    public final gl7 b;
 
-    static {
-        wub.z(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, new bwd(1)), 2)), 3)));
+    public o6e(gl7 gl7Var) {
+        super((byte) 4);
+        this.b = gl7Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object a(Object obj) {
+        urf b = csf.b();
+        gl7 gl7Var = this.b;
+        return new xze(gl7Var, (vlb) obj, b, new bec(gl7Var.b()));
     }
 }

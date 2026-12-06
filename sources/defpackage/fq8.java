@@ -1,52 +1,24 @@
 package defpackage;
+public final class fq8 implements Runnable {
+    public final byte a;
+    public final iq8 b;
 
-import java.io.Serializable;
-import java.util.List;
-public final class fq8 implements eq8, Serializable {
-    public final List a;
-
-    public fq8(List list) {
-        this.a = list;
+    public fq8(iq8 iq8Var, byte b) {
+        this.a = b;
+        this.b = iq8Var;
     }
 
     @Override
-    public final boolean apply(Object obj) {
-        int i = 0;
-        while (true) {
-            List list = this.a;
-            if (i < list.size()) {
-                if (!((eq8) list.get(i)).apply(obj)) {
-                    return false;
-                }
-                i++;
-            } else {
-                return true;
-            }
+    public final void run() {
+        byte b = this.a;
+        iq8 iq8Var = this.b;
+        switch (b) {
+            case 0:
+                iq8Var.a(true);
+                return;
+            default:
+                iq8Var.d();
+                return;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof fq8) {
-            return this.a.equals(((fq8) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() + 306654252;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Predicates.and(");
-        boolean z = true;
-        for (Object obj : this.a) {
-            if (!z) {
-                sb.append(',');
-            }
-            sb.append(obj);
-            z = false;
-        }
-        sb.append(')');
-        return sb.toString();
     }
 }

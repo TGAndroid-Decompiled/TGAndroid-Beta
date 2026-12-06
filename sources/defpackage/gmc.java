@@ -1,4 +1,4 @@
 package defpackage;
 public interface gmc {
-    void invalidate();
+    void a(zi4 zi4Var);
 }

@@ -1,45 +1,39 @@
 package defpackage;
-public enum u2c extends f4c {
+public enum u2c extends m4c {
     public u2c() {
-        super("AttributeValue_doubleQuoted", 37);
+        super("ScriptDataDoubleEscapedDashDash", 30);
     }
 
     @Override
-    public final void c(p1c p1cVar, jl1 jl1Var) {
-        String g = jl1Var.g(f4c.G0);
-        int length = g.length();
-        k1c k1cVar = p1cVar.i;
-        if (length > 0) {
-            k1cVar.w(g);
-        } else {
-            k1cVar.j = true;
-        }
-        char d = jl1Var.d();
+    public final void c(w1c w1cVar, pl1 pl1Var) {
+        char d = pl1Var.d();
+        r2c r2cVar = m4c.S;
         if (d != 0) {
-            if (d != '\"') {
-                if (d != '&') {
-                    if (d != 65535) {
-                        p1cVar.i.v(d);
+            if (d != '-') {
+                if (d != '<') {
+                    if (d != '>') {
+                        if (d != 65535) {
+                            w1cVar.f(d);
+                            w1cVar.c = r2cVar;
+                            return;
+                        }
+                        w1cVar.l(this);
+                        w1cVar.c = m4c.a;
                         return;
                     }
-                    p1cVar.l(this);
-                    p1cVar.c = f4c.a;
+                    w1cVar.f(d);
+                    w1cVar.c = m4c.f;
                     return;
                 }
-                int[] c = p1cVar.c('\"', true);
-                k1c k1cVar2 = p1cVar.i;
-                if (c != null) {
-                    k1cVar2.x(c);
-                    return;
-                } else {
-                    k1cVar2.v('&');
-                    return;
-                }
+                w1cVar.f(d);
+                w1cVar.c = m4c.V;
+                return;
             }
-            p1cVar.c = f4c.e0;
+            w1cVar.f(d);
             return;
         }
-        p1cVar.m(this);
-        p1cVar.i.v((char) 65533);
+        w1cVar.m(this);
+        w1cVar.f((char) 65533);
+        w1cVar.c = r2cVar;
     }
 }

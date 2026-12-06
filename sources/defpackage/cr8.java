@@ -1,70 +1,100 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class cr8 extends FrameLayout {
-    public final byte a = 1;
-    public final dr8 b;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.Set;
+public final class cr8 extends hy4 {
+    private static final cr8 DEFAULT_INSTANCE;
+    private static volatile t48 PARSER = null;
+    public static final int STRINGS_FIELD_NUMBER = 1;
+    private xv5 strings_ = p39.d;
 
-    public cr8(Context context, hvb hvbVar) {
-        super(context);
-        LinearLayout linearLayout = new LinearLayout(context);
-        addView(linearLayout, j0f.e(-1, -2, 80));
-        linearLayout.setOrientation(1);
-        TextView textView = new TextView(context);
-        jwb.Y(textView, jwb.g(lvb.G6, 100), hvbVar);
-        textView.setTextSize(1, 13.0f);
-        io9.p(textView, 17, null, 2131743452);
-        linearLayout.addView(textView, j0f.t(-1, -2, 0, 16, 17, 17, 16));
-        dr8 dr8Var = new dr8(hvbVar, context, false);
-        this.b = dr8Var;
-        String M0 = ag6.M0(2131743453, null);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) "d ").setSpan(new no2(0, context.getDrawable(2131232317)), 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) M0);
-        dr8Var.f.setText(spannableStringBuilder);
-        linearLayout.addView(dr8Var, j0f.t(-1, 48, 0, 16, 0, 16, 16));
+    static {
+        cr8 cr8Var = new cr8();
+        DEFAULT_INSTANCE = cr8Var;
+        hy4.j(cr8.class, cr8Var);
+    }
+
+    public static cr8 m() {
+        return DEFAULT_INSTANCE;
+    }
+
+    public static br8 o() {
+        return (br8) ((fy4) DEFAULT_INSTANCE.c(5));
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        CharSequence charSequence;
-        br8 br8Var;
-        br8 br8Var2;
-        switch (this.a) {
+    public final Object c(int i) {
+        t48 t48Var;
+        switch (er8.F(i)) {
             case 0:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setClassName("android.widget.Button");
-                dr8 dr8Var = this.b;
-                if (dr8Var.r && (br8Var2 = dr8Var.h) != null) {
-                    charSequence = br8Var2.getText();
-                } else {
-                    charSequence = null;
-                }
-                if (charSequence == null && (br8Var = dr8Var.f) != null) {
-                    charSequence = br8Var.getText();
-                }
-                if (charSequence != null) {
-                    accessibilityNodeInfo.setText(charSequence);
-                    if (getContentDescription() == null) {
-                        accessibilityNodeInfo.setContentDescription(charSequence);
-                        return;
+                return (byte) 1;
+            case 1:
+                return null;
+            case 2:
+                return new x99(DEFAULT_INSTANCE, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001a", new Object[]{"strings_"});
+            case 3:
+                return new cr8();
+            case 4:
+                return new fy4(DEFAULT_INSTANCE);
+            case 5:
+                return DEFAULT_INSTANCE;
+            case 6:
+                t48 t48Var2 = PARSER;
+                if (t48Var2 == null) {
+                    synchronized (cr8.class) {
+                        t48 t48Var3 = PARSER;
+                        t48Var = t48Var3;
+                        if (t48Var3 == null) {
+                            ?? obj = new Object();
+                            PARSER = obj;
+                            t48Var = obj;
+                        }
                     }
-                    return;
+                    return t48Var;
                 }
-                return;
+                return t48Var2;
             default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                return;
+                i8d.b();
+                return null;
         }
     }
 
-    public cr8(dr8 dr8Var, Context context) {
-        super(context);
-        this.b = dr8Var;
+    public final void l(Set set) {
+        int i;
+        xv5 xv5Var = this.strings_;
+        boolean z = ((t3) xv5Var).a;
+        p39 p39Var = xv5Var;
+        if (!z) {
+            int size = xv5Var.size();
+            if (size == 0) {
+                i = 10;
+            } else {
+                i = size << 1;
+            }
+            p39 j = ((p39) xv5Var).j(i);
+            this.strings_ = j;
+            p39Var = j;
+        }
+        Charset charset = yv5.a;
+        if (p39Var instanceof ArrayList) {
+            ((ArrayList) p39Var).ensureCapacity(set.size() + p39Var.size());
+        }
+        int size2 = p39Var.size();
+        for (Object obj : set) {
+            if (obj == null) {
+                String str = "Element at index " + (p39Var.size() - size2) + " is null.";
+                for (int size3 = p39Var.size() - 1; size3 >= size2; size3--) {
+                    p39Var.remove(size3);
+                }
+                i8d.i(str);
+                return;
+            }
+            p39Var.add(obj);
+        }
+    }
+
+    public final xv5 n() {
+        return this.strings_;
     }
 }

@@ -1,59 +1,72 @@
 package defpackage;
 
 import android.content.Context;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class hg2 implements Runnable {
-    public final byte a = 4;
-    public final Object b;
-    public final long c;
-    public final boolean d;
-    public final Object e;
-    public final Object f;
+import android.view.ViewGroup;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class hg2 extends be9 {
+    public final nvb c;
+    public ArrayList d;
+    public WeakReference e;
+    public final int h;
+    public final boolean n;
+    public final long r;
+    public int f = -1;
+    public final HashMap s = new HashMap();
+    public final HashMap w = new HashMap();
 
-    public hg2(g30 g30Var, long j, boolean z, TLRPC.Document document, Runnable runnable) {
-        this.e = g30Var;
-        this.c = j;
-        this.d = z;
-        this.f = document;
-        this.b = runnable;
+    public hg2(int i, long j, nvb nvbVar, int i2) {
+        this.n = i2;
+        this.r = j;
+        this.c = nvbVar;
+        this.h = i;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hg2.run():void");
+    public final boolean D(ef9 ef9Var) {
+        return false;
     }
 
-    public hg2(qg2 qg2Var, TLObject tLObject, long j, boolean z, String str, sc scVar) {
-        this.e = qg2Var;
-        this.f = tLObject;
-        this.c = j;
-        this.d = z;
-        this.b = str;
+    public final void E(int i) {
+        uyb uybVar;
+        int i2 = this.f;
+        if (i2 == i) {
+            return;
+        }
+        if (i2 >= 0) {
+            g(i2);
+            WeakReference weakReference = this.e;
+            if (weakReference == null) {
+                uybVar = null;
+            } else {
+                uybVar = (uyb) weakReference.get();
+            }
+            if (uybVar != null) {
+                uybVar.setSelected(false);
+            }
+        }
+        this.f = i;
+        g(i);
     }
 
-    public hg2(m75 m75Var, long j, String str, boolean z, fkc fkcVar) {
-        this.e = m75Var;
-        this.c = j;
-        this.b = str;
-        this.d = z;
-        this.f = fkcVar;
+    @Override
+    public final int b() {
+        ArrayList arrayList = this.d;
+        if (arrayList == null) {
+            return 0;
+        }
+        return arrayList.size();
     }
 
-    public hg2(ak7 ak7Var, boolean z, long j, Integer[] numArr, CountDownLatch countDownLatch) {
-        this.e = ak7Var;
-        this.d = z;
-        this.c = j;
-        this.f = numArr;
-        this.b = countDownLatch;
+    @Override
+    public final void t(defpackage.ef9 r19, int r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hg2.t(ef9, int):void");
     }
 
-    public hg2(Context context, String str, long j, boolean z, k11 k11Var) {
-        this.e = context;
-        this.b = str;
-        this.c = j;
-        this.d = z;
-        this.f = k11Var;
+    @Override
+    public final ef9 x(ViewGroup viewGroup, int i) {
+        Context context = viewGroup.getContext();
+        return new ef9(new uyb(this.h, this.n ? 1 : 0, this.c, context));
     }
 }

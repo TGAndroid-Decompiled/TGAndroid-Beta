@@ -1,50 +1,108 @@
 package defpackage;
 
-import android.content.Context;
-public final class t32 extends g3d {
-    public final byte x;
-    public final sd9 y;
+import android.graphics.Typeface;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.ViewGroup;
+public final class t32 extends GestureDetector.SimpleOnGestureListener {
+    public final byte a;
+    public final int b;
+    public final ViewGroup c;
 
-    public t32(kz0 kz0Var, Context context) {
-        super(context, 1);
-        this.x = (byte) 0;
-        this.y = kz0Var;
+    public t32(ViewGroup viewGroup, int i, byte b) {
+        this.a = b;
+        this.c = viewGroup;
+        this.b = i;
     }
 
     @Override
-    public final void a(int i, Object obj) {
-        byte b = this.x;
-        sd9 sd9Var = this.y;
+    public final boolean onDown(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 1:
+                n73 n73Var = (n73) this.c;
+                k73 k73Var = n73Var.r;
+                if (n73Var.n) {
+                    n73Var.removeCallbacks(k73Var);
+                }
+                n73Var.n = true;
+                n73Var.postDelayed(k73Var, 200L);
+                n73Var.h.run();
+                return true;
+            case 2:
+                return true;
+            default:
+                return super.onDown(motionEvent);
+        }
+    }
+
+    @Override
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        qw0 qw0Var;
+        byte b = this.a;
+        ViewGroup viewGroup = this.c;
         switch (b) {
             case 0:
-                lv2 lv2Var = ((u32) ((kz0) sd9Var).f).O;
-                if (lv2Var != null) {
-                    lv2Var.accept(obj);
-                    return;
+                v32 v32Var = (v32) viewGroup;
+                if (v32Var.d || !v32Var.N) {
+                    return false;
                 }
-                return;
+                if (v32Var.K && !v32Var.M) {
+                    return false;
+                }
+                if (v32Var.O && !v32Var.b(false)) {
+                    return false;
+                }
+                float x = motionEvent.getX();
+                float y = motionEvent.getY();
+                float x2 = motionEvent2.getX();
+                float y2 = motionEvent2.getY();
+                Typeface typeface = ul.a;
+                float f3 = x2 - x;
+                float f4 = y2 - y;
+                float sqrt = (float) Math.sqrt((f4 * f4) + (f3 * f3));
+                float eventTime = (float) (motionEvent2.getEventTime() - motionEvent.getEventTime());
+                if (f2 >= ul.M(650.0f) && ((sqrt > ul.M(200.0f) || eventTime > 250.0f) && ((qw0Var = v32Var.y) == null || qw0Var.getScrollY() == 0))) {
+                    v32Var.x = true;
+                    float f5 = v32Var.r;
+                    int i = v32Var.I;
+                    if (f5 < i && !v32Var.K) {
+                        v32Var.d(0.0f);
+                    } else if (v32Var.K && v32Var.M && (v32Var.R == (-v32Var.f) + v32Var.e || (f5 <= (-i) && f2 < ul.M(1200.0f)))) {
+                        v32Var.d((-v32Var.f) + v32Var.e);
+                    } else {
+                        u32 u32Var = v32Var.G;
+                        if (u32Var != null) {
+                            u32Var.e(false);
+                        }
+                    }
+                } else if (f2 > -700.0f) {
+                    return false;
+                } else {
+                    float f6 = v32Var.r;
+                    float f7 = (-v32Var.f) + v32Var.e;
+                    if (f6 <= f7) {
+                        return false;
+                    }
+                    v32Var.x = true;
+                    v32Var.d(f7);
+                }
+                return true;
             case 1:
-                ((f4d) sd9Var).d.F0(this, obj, i);
-                return;
             default:
-                ((h4d) sd9Var).F.presentFragment(new cyb(obj, null, true));
-                return;
+                return super.onFling(motionEvent, motionEvent2, f, f2);
+            case 2:
+                cq8 cq8Var = (cq8) viewGroup;
+                if (!cq8Var.f && !cq8Var.h && f >= 600.0f) {
+                    cq8Var.e = false;
+                    cq8Var.h = false;
+                    cq8Var.a(0.0f, f / 6000.0f);
+                }
+                return false;
         }
     }
 
     @Override
-    public final boolean b(Object obj, int i) {
-        switch (this.x) {
-            case 1:
-                return ((f4d) this.y).d.G0(this, obj, i);
-            default:
-                return super.b(obj, i);
-        }
-    }
-
-    public t32(sd9 sd9Var, Context context, byte b) {
-        super(context, 5);
-        this.x = b;
-        this.y = sd9Var;
+    public final boolean onScroll(android.view.MotionEvent r17, android.view.MotionEvent r18, float r19, float r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t32.onScroll(android.view.MotionEvent, android.view.MotionEvent, float, float):boolean");
     }
 }

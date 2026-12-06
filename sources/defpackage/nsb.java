@@ -2,503 +2,317 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
-import android.text.style.ClickableSpan;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
+import android.view.ViewPropertyAnimator;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-public class nsb extends FrameLayout implements evb {
-    public final ywa a;
-    public final msb b;
-    public final msb c;
-    public final ImageView d;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.Switch;
+public final class nsb extends FrameLayout {
+    public int a;
+    public final TextView b;
+    public final TextView c;
+    public final Switch d;
     public boolean e;
-    public boolean f;
-    public final boolean h;
-    public final hvb n;
+    public LinearLayout f;
+    public ao h;
+    public View n;
+    public m82 r;
 
-    public nsb(int i, hvb hvbVar, Context context, boolean z, boolean z2) {
+    public nsb(Context context) {
         super(context);
-        boolean z3;
+        int i;
         int i2;
-        int i3;
         float f;
+        float f2;
+        int i3;
         int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        this.n = hvbVar;
-        if (!z && !z2) {
-            z3 = false;
+        float f3;
+        float f4;
+        TextView textView = new TextView(context);
+        this.b = textView;
+        qwb.X(textView, svb.G6, null);
+        er8.w(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        if (fg6.a0) {
+            i = 5;
         } else {
-            z3 = true;
+            i = 3;
         }
-        this.h = z3;
-        ywa ywaVar = new ywa(hvbVar, context, true);
-        this.a = ywaVar;
-        ywaVar.setOnLinkLongPressListener(new xa6(this) {
-            public final nsb b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void a(ClickableSpan clickableSpan) {
-                byte b = r2;
-                nsb nsbVar = this.b;
-                switch (b) {
-                    case 0:
-                        if (clickableSpan != null) {
-                            try {
-                                nsbVar.performHapticFeedback(0, 1);
-                            } catch (Exception unused) {
-                            }
-                            clickableSpan.onClick(nsbVar.a);
-                            return;
-                        }
-                        return;
-                    case 1:
-                        if (clickableSpan != null) {
-                            try {
-                                nsbVar.performHapticFeedback(0, 1);
-                            } catch (Exception unused2) {
-                            }
-                            clickableSpan.onClick(nsbVar.b);
-                            return;
-                        }
-                        return;
-                    default:
-                        if (clickableSpan != null) {
-                            try {
-                                nsbVar.performHapticFeedback(0, 1);
-                            } catch (Exception unused3) {
-                            }
-                            clickableSpan.onClick(nsbVar.b);
-                            return;
-                        }
-                        return;
-                }
-            }
-        });
-        ywaVar.setTextSize(1, 16.0f);
-        if (ag6.a0) {
+        textView.setGravity(i | 16);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        boolean z = fg6.a0;
+        if (z) {
             i2 = 5;
         } else {
             i2 = 3;
         }
-        ywaVar.setGravity(i2);
+        int i5 = i2 | 48;
         if (z) {
-            setMinimumHeight(pl.M(60.0f));
+            f = 64.0f;
         } else {
-            ywaVar.setLines(1);
-            ywaVar.setMaxLines(1);
-            ywaVar.setSingleLine(true);
+            f = 21.0f;
         }
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        ywaVar.setEllipsize(truncateAt);
-        ywaVar.setImportantForAccessibility(2);
-        ywaVar.setPadding(pl.M(6.0f), pl.M(2.0f), pl.M(6.0f), pl.M(5.0f));
-        if (ag6.a0) {
+        if (z) {
+            f2 = 21.0f;
+        } else {
+            f2 = 64.0f;
+        }
+        addView(textView, n0f.d(-2, -1.0f, i5, f, 0.0f, f2, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        qwb.X(textView2, svb.z6, null);
+        textView2.setTextSize(1, 13.0f);
+        if (fg6.a0) {
             i3 = 5;
         } else {
             i3 = 3;
         }
-        float f2 = i - 6;
-        if (z) {
-            f = 27.0f;
-        } else {
-            f = 0.0f;
-        }
-        addView(ywaVar, j0f.d(-2, -2.0f, i3, f2, 6.0f, f2, f));
-        msb msbVar = new msb(this, context, hvbVar, (byte) 0);
-        this.b = msbVar;
-        msbVar.setOnLinkLongPressListener(new xa6(this) {
-            public final nsb b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void a(ClickableSpan clickableSpan) {
-                byte b = r2;
-                nsb nsbVar = this.b;
-                switch (b) {
-                    case 0:
-                        if (clickableSpan != null) {
-                            try {
-                                nsbVar.performHapticFeedback(0, 1);
-                            } catch (Exception unused) {
-                            }
-                            clickableSpan.onClick(nsbVar.a);
-                            return;
-                        }
-                        return;
-                    case 1:
-                        if (clickableSpan != null) {
-                            try {
-                                nsbVar.performHapticFeedback(0, 1);
-                            } catch (Exception unused2) {
-                            }
-                            clickableSpan.onClick(nsbVar.b);
-                            return;
-                        }
-                        return;
-                    default:
-                        if (clickableSpan != null) {
-                            try {
-                                nsbVar.performHapticFeedback(0, 1);
-                            } catch (Exception unused3) {
-                            }
-                            clickableSpan.onClick(nsbVar.b);
-                            return;
-                        }
-                        return;
-                }
-            }
-        });
+        textView2.setGravity(i3);
+        textView2.setLines(1);
+        textView2.setMaxLines(1);
+        textView2.setSingleLine(true);
+        textView2.setPadding(0, 0, 0, 0);
+        textView2.setEllipsize(truncateAt);
+        boolean z2 = fg6.a0;
         if (z2) {
-            setMinimumHeight(pl.M(60.0f));
-        } else {
-            msbVar.setLines(1);
-            msbVar.setSingleLine(true);
-        }
-        msbVar.setTextSize(1, 13.0f);
-        if (ag6.a0) {
             i4 = 5;
         } else {
             i4 = 3;
         }
-        msbVar.setGravity(i4);
-        msbVar.setImportantForAccessibility(2);
-        msbVar.setEllipsize(truncateAt);
-        msbVar.setPadding(0, pl.M(1.0f), 0, pl.M(6.0f));
-        boolean z4 = ag6.a0;
-        if (z) {
-            if (z4) {
-                i9 = 5;
-            } else {
-                i9 = 3;
-            }
-            int i10 = i9 | 80;
-            float f3 = i;
-            addView(msbVar, j0f.d(-1, -2.0f, i10, f3, 32.0f, f3, 4.0f));
-        } else {
-            if (z4) {
-                i5 = 5;
-            } else {
-                i5 = 3;
-            }
-            float f4 = i;
-            addView(msbVar, j0f.d(-1, -2.0f, i5, f4, 32.0f, f4, 4.0f));
-        }
-        msb msbVar2 = new msb(this, context, hvbVar, (byte) 1);
-        this.c = msbVar2;
-        msbVar2.setOnLinkLongPressListener(new xa6(this) {
-            public final nsb b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void a(ClickableSpan clickableSpan) {
-                byte b = r2;
-                nsb nsbVar = this.b;
-                switch (b) {
-                    case 0:
-                        if (clickableSpan != null) {
-                            try {
-                                nsbVar.performHapticFeedback(0, 1);
-                            } catch (Exception unused) {
-                            }
-                            clickableSpan.onClick(nsbVar.a);
-                            return;
-                        }
-                        return;
-                    case 1:
-                        if (clickableSpan != null) {
-                            try {
-                                nsbVar.performHapticFeedback(0, 1);
-                            } catch (Exception unused2) {
-                            }
-                            clickableSpan.onClick(nsbVar.b);
-                            return;
-                        }
-                        return;
-                    default:
-                        if (clickableSpan != null) {
-                            try {
-                                nsbVar.performHapticFeedback(0, 1);
-                            } catch (Exception unused3) {
-                            }
-                            clickableSpan.onClick(nsbVar.b);
-                            return;
-                        }
-                        return;
-                }
-            }
-        });
-        this.h = z3;
-        if (z3) {
-            setMinimumHeight(pl.M(60.0f));
-        } else {
-            msbVar2.setLines(1);
-            msbVar2.setSingleLine(true);
-        }
-        msbVar2.setTextSize(1, 13.0f);
-        if (ag6.a0) {
-            i6 = 3;
-        } else {
-            i6 = 5;
-        }
-        msbVar2.setGravity(i6);
-        msbVar2.setImportantForAccessibility(2);
-        msbVar2.setEllipsize(truncateAt);
-        msbVar2.setPadding(0, pl.M(1.0f), 0, pl.M(6.0f));
-        boolean z5 = ag6.a0;
-        if (z) {
-            if (z5) {
-                i8 = 5;
-            } else {
-                i8 = 3;
-            }
-            float f5 = i;
-            addView(msbVar2, j0f.d(-1, -2.0f, i8 | 80, f5, 32.0f, f5, 4.0f));
-        } else {
-            if (z5) {
-                i7 = 5;
-            } else {
-                i7 = 3;
-            }
-            float f6 = i;
-            addView(msbVar2, j0f.d(-1, -2.0f, i7, f6, 32.0f, f6, 4.0f));
-        }
-        updateColors();
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setImportantForAccessibility(2);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, j0f.i(48.0f, 48.0f, 8388629, 0.0f, 0.0f, 12.0f, 0.0f));
-    }
-
-    public final void b(Drawable drawable, String str) {
-        int M;
-        boolean z;
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) this.b.getLayoutParams();
-        if (!ag6.a0 && drawable != null) {
-            M = pl.M(58.0f);
-        } else {
-            M = pl.M(23.0f);
-        }
-        marginLayoutParams.rightMargin = M;
-        ImageView imageView = this.d;
-        imageView.setImageDrawable(drawable);
-        int i = 0;
-        if (drawable != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        imageView.setFocusable(z);
-        imageView.setContentDescription(str);
-        if (drawable == null) {
-            imageView.setBackground(null);
-            imageView.setImportantForAccessibility(2);
-        } else {
-            int M2 = pl.M(48.0f);
-            int i2 = lvb.i6;
-            hvb hvbVar = this.n;
-            fg0 h0 = lvb.h0(M2, 0, lvb.v0(i2, hvbVar));
-            fwb M3 = jwb.M(i2);
-            imageView.setBackground(h0);
-            jwb.j(imageView, h0, null, M3, hvbVar);
-            imageView.setImportantForAccessibility(1);
-        }
-        int M4 = pl.M(23.0f);
-        if (drawable != null) {
-            i = pl.M(48.0f);
-        }
-        int i3 = M4 + i;
-        boolean z2 = ag6.a0;
-        ywa ywaVar = this.a;
+        int i6 = i4 | 48;
         if (z2) {
-            ((ViewGroup.MarginLayoutParams) ywaVar.getLayoutParams()).leftMargin = i3;
+            f3 = 64.0f;
         } else {
-            ((ViewGroup.MarginLayoutParams) ywaVar.getLayoutParams()).rightMargin = i3;
+            f3 = 21.0f;
         }
-        ywaVar.requestLayout();
+        if (z2) {
+            f4 = 21.0f;
+        } else {
+            f4 = 64.0f;
+        }
+        addView(textView2, n0f.d(-2, -2.0f, i6, f3, 35.0f, f4, 0.0f));
+        Switch r2 = new Switch(context, null);
+        this.d = r2;
+        r2.setDrawIconType(1);
+        addView(r2, n0f.d(37, 40.0f, (fg6.a0 ? 3 : 5) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
     }
 
-    public final void c(CharSequence charSequence, CharSequence charSequence2, boolean z) {
-        this.a.setText(charSequence);
-        this.b.setText(charSequence2);
+    public final void a(Runnable runnable, String str, boolean z) {
+        float f;
+        int i;
+        if (this.f == null) {
+            LinearLayout linearLayout = new LinearLayout(getContext());
+            this.f = linearLayout;
+            linearLayout.setOrientation(0);
+            ao aoVar = new ao(getContext(), false, true, true);
+            this.h = aoVar;
+            aoVar.setTextSize(ul.M(14.0f));
+            this.h.getDrawable().K = true;
+            ao aoVar2 = this.h;
+            int i2 = svb.G6;
+            qwb.U(aoVar2, i2, null);
+            this.h.setTypeface(ul.o());
+            this.h.b(0.4f, 320L, n63.h);
+            this.f.addView(this.h, n0f.c(20.0f, -2));
+            this.n = new View(getContext());
+            Drawable mutate = getContext().getResources().getDrawable(2131230874).mutate();
+            qwb.x(this, mutate, i2, null, PorterDuff.Mode.MULTIPLY);
+            this.n.setBackground(mutate);
+            this.f.addView(this.n, n0f.r(16, 16, 16));
+            this.f.setClipChildren(false);
+            setClipChildren(false);
+            addView(this.f, n0f.e(-2, -2, 16));
+            m82 m82Var = new m82(getContext(), (byte) 27);
+            this.r = m82Var;
+            m82Var.setBackground(svb.f0(svb.x0(null, svb.i6, false), 2, -1));
+            m82 m82Var2 = this.r;
+            if (fg6.a0) {
+                i = 3;
+            } else {
+                i = 5;
+            }
+            addView(m82Var2, n0f.e(76, -1, i));
+        }
+        this.h.setText(str);
+        this.n.animate().cancel();
+        ViewPropertyAnimator animate = this.n.animate();
+        if (z) {
+            f = 0.0f;
+        } else {
+            f = 180.0f;
+        }
+        animate.rotation(f).setDuration(340L).setInterpolator(n63.h).start();
+        this.r.setOnClickListener(new hn3(runnable, (byte) 9));
+    }
+
+    public final void b(boolean z, boolean z2) {
+        float f;
+        float f2;
+        super.setEnabled(z);
+        Switch r0 = this.d;
+        TextView textView = this.c;
+        TextView textView2 = this.b;
+        float f3 = 0.5f;
+        if (z2) {
+            textView2.clearAnimation();
+            textView.clearAnimation();
+            r0.clearAnimation();
+            ViewPropertyAnimator animate = textView2.animate();
+            if (z) {
+                f = 1.0f;
+            } else {
+                f = 0.5f;
+            }
+            animate.alpha(f).start();
+            ViewPropertyAnimator animate2 = textView.animate();
+            if (z) {
+                f2 = 1.0f;
+            } else {
+                f2 = 0.5f;
+            }
+            animate2.alpha(f2).start();
+            ViewPropertyAnimator animate3 = r0.animate();
+            if (z) {
+                f3 = 1.0f;
+            }
+            animate3.alpha(f3).start();
+        } else if (z) {
+            textView2.setAlpha(1.0f);
+            textView.setAlpha(1.0f);
+            r0.setAlpha(1.0f);
+        } else {
+            r0.setAlpha(0.5f);
+            textView2.setAlpha(0.5f);
+            textView.setAlpha(0.5f);
+        }
+    }
+
+    public final void c(String str, boolean z, boolean z2) {
+        d(str, z, z2, false);
+    }
+
+    public final void d(String str, boolean z, boolean z2, boolean z3) {
+        TextView textView = this.b;
+        textView.setText(str);
+        this.d.c(z, z3);
+        this.e = z2;
         this.c.setVisibility(8);
-        this.e = z;
-        setWillNotDraw(!z);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
+        layoutParams.height = -1;
+        layoutParams.topMargin = 0;
+        textView.setLayoutParams(layoutParams);
+        setWillNotDraw(!z2);
     }
 
-    public final void d(CharSequence charSequence, String str, String str2) {
-        this.a.setText(charSequence);
-        this.b.setText(str);
-        msb msbVar = this.c;
-        msbVar.setVisibility(0);
-        msbVar.setText(str2);
-        this.e = false;
-        setWillNotDraw(true);
-    }
-
-    public ImageView getImageView() {
+    public Switch getCheckBox() {
         return this.d;
     }
 
     @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
-    }
-
-    @Override
     public final void onDraw(Canvas canvas) {
-        Paint paint;
         float M;
         int i;
         if (this.e) {
-            hvb hvbVar = this.n;
-            if (hvbVar != null) {
-                paint = hvbVar.e("paintDivider");
-            } else {
-                paint = lvb.j0;
-            }
-            if (paint == null) {
-                paint = lvb.j0;
-            }
-            Paint paint2 = paint;
-            if (ag6.a0) {
+            if (fg6.a0) {
                 M = 0.0f;
             } else {
-                M = pl.M(20.0f);
+                M = ul.M(20.0f);
             }
             float f = M;
             float measuredHeight = getMeasuredHeight() - 1;
             int measuredWidth = getMeasuredWidth();
-            if (ag6.a0) {
-                i = pl.M(20.0f);
+            if (fg6.a0) {
+                i = ul.M(20.0f);
             } else {
                 i = 0;
             }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, paint2);
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, svb.j0);
         }
     }
 
     @Override
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        CharSequence charSequence;
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        CharSequence text = this.a.getText();
-        CharSequence text2 = this.b.getText();
-        if (!TextUtils.isEmpty(text) && !TextUtils.isEmpty(text2)) {
-            StringBuilder sb = new StringBuilder();
-            if (this.f) {
-                charSequence = text2;
-            } else {
-                charSequence = text;
+        accessibilityNodeInfo.setClassName("android.widget.Switch");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.d.h);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        LinearLayout linearLayout = this.f;
+        if (linearLayout != null) {
+            boolean z2 = fg6.a0;
+            TextView textView = this.b;
+            if (z2) {
+                linearLayout.setTranslationX((textView.getLeft() - this.f.getMeasuredWidth()) - ul.M(8.0f));
+                return;
             }
-            sb.append((Object) charSequence);
-            sb.append(": ");
-            if (!this.f) {
-                text = text2;
-            }
-            sb.append((Object) text);
-            accessibilityNodeInfo.setText(sb.toString());
+            linearLayout.setTranslationX(ul.M(8.0f) + textView.getRight());
         }
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
+        float f;
         int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        if (!this.h) {
-            i2 = View.MeasureSpec.makeMeasureSpec(pl.M(60.0f) + (this.e ? 1 : 0), 1073741824);
-        }
-        super.onMeasure(makeMeasureSpec, i2);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        msb msbVar = this.b;
-        ClickableSpan b = msbVar.b(((int) motionEvent.getX()) - msbVar.getLeft(), ((int) motionEvent.getY()) - msbVar.getTop());
-        boolean z2 = false;
-        if (b != null) {
-            z = true;
+        if (this.c.getVisibility() == 0) {
+            f = 64.0f;
         } else {
-            z = false;
+            f = 50.0f;
         }
-        if (!z) {
-            ywa ywaVar = this.a;
-            if (ywaVar.a(((int) motionEvent.getX()) - ywaVar.getLeft(), ((int) motionEvent.getY()) - ywaVar.getTop()) != null) {
-                z2 = true;
-            }
-            z = z2;
-        }
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(ul.M(f) + (this.e ? 1 : 0), 1073741824));
+    }
+
+    public void setChecked(boolean z) {
+        this.d.c(z, true);
+    }
+
+    @Override
+    public void setEnabled(boolean z) {
+        super.setEnabled(z);
+        TextView textView = this.b;
+        textView.clearAnimation();
+        TextView textView2 = this.c;
+        textView2.clearAnimation();
+        Switch r2 = this.d;
+        r2.clearAnimation();
         if (z) {
-            return true;
+            textView.setAlpha(1.0f);
+            textView2.setAlpha(1.0f);
+            r2.setAlpha(1.0f);
+            ao aoVar = this.h;
+            if (aoVar != null) {
+                aoVar.setAlpha(1.0f);
+            }
+            View view = this.n;
+            if (view != null) {
+                view.setAlpha(1.0f);
+                return;
+            }
+            return;
         }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    public void setContentDescriptionValueFirst(boolean z) {
-        this.f = z;
-    }
-
-    public void setImage(Drawable drawable) {
-        b(drawable, null);
-    }
-
-    public void setImageClickListener(View.OnClickListener onClickListener) {
-        ImageView imageView = this.d;
-        imageView.setOnClickListener(onClickListener);
-        if (onClickListener == null) {
-            imageView.setClickable(false);
+        r2.setAlpha(0.5f);
+        textView.setAlpha(0.5f);
+        textView2.setAlpha(0.5f);
+        ao aoVar2 = this.h;
+        if (aoVar2 != null) {
+            aoVar2.setAlpha(0.6f);
+        }
+        View view2 = this.n;
+        if (view2 != null) {
+            view2.setAlpha(0.6f);
         }
     }
 
-    @Override
-    public final void updateColors() {
-        int i = lvb.Xc;
-        hvb hvbVar = this.n;
-        int a = a(lvb.v0(i, hvbVar));
-        ywa ywaVar = this.a;
-        ywaVar.setLinkTextColor(a);
-        ywaVar.setTextColor(lvb.v0(lvb.G6, hvbVar));
-        ywaVar.invalidate();
-        int a2 = a(lvb.v0(i, hvbVar));
-        msb msbVar = this.b;
-        msbVar.setLinkTextColor(a2);
-        int i2 = lvb.z6;
-        msbVar.setTextColor(lvb.v0(i2, hvbVar));
-        this.c.setTextColor(lvb.v0(i2, hvbVar));
-        msbVar.invalidate();
-    }
-
-    public int a(int i) {
-        return i;
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    public nsb(hvb hvbVar, Context context, boolean z) {
-        this(23, hvbVar, context, z, false);
+    public void setIcon(int i) {
+        this.d.setIcon(i);
     }
 }

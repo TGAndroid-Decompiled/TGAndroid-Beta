@@ -1,36 +1,24 @@
 package defpackage;
-public final class ljf extends rrf {
-    private static final ljf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private zrf zzh = ntf.d;
 
-    static {
-        ljf ljfVar = new ljf();
-        zzb = ljfVar;
-        rrf.e(ljf.class, ljfVar);
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ljf extends c4 {
+    public static final Parcelable.Creator<ljf> CREATOR = new fdf((byte) 11);
+    public final float a;
+    public final int b;
+
+    public ljf(float f, int i) {
+        this.a = f;
+        this.b = i;
     }
 
     @Override
-    public final Object h(int i, rrf rrfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new qrf(zzb);
-                }
-                return new ljf();
-            }
-            return new otf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0001\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002\u0004\u001b", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", jjf.class});
-        }
-        return (byte) 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 1, 4);
+        parcel.writeFloat(this.a);
+        u6f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        u6f.s(parcel, r);
     }
 }

@@ -1,102 +1,121 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.ViewConfiguration;
-import android.view.ViewGroup;
-public abstract class hg0 extends ViewGroup implements yta {
-    public boolean a;
-    public eg0 b;
-    public int c;
-    public p1 d;
-    public Runnable e;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+public abstract class hg0 implements s30 {
+    public o30 b;
+    public o30 c;
+    public o30 d;
+    public o30 e;
+    public ByteBuffer f;
+    public ByteBuffer g;
+    public boolean h;
 
-    public hg0(Context context) {
-        super(context);
-        this.a = false;
-        this.b = null;
-        this.c = 0;
-        this.d = null;
-        setWillNotDraw(false);
-        setFocusable(true);
-        setHapticFeedbackEnabled(true);
-    }
-
-    public static float r(Drawable drawable, float f, float f2, float f3) {
-        float intrinsicWidth = (drawable.getIntrinsicWidth() * f3) / drawable.getIntrinsicHeight();
-        int i = (int) f;
-        int i2 = (int) f2;
-        drawable.setBounds(i, i2, ((int) intrinsicWidth) + i, ((int) f3) + i2);
-        return intrinsicWidth;
-    }
-
-    public static void s(int i, int i2, Drawable drawable) {
-        drawable.setBounds(i, i2, drawable.getIntrinsicWidth() + i, drawable.getIntrinsicHeight() + i2);
-    }
-
-    public static void t(Drawable drawable, float f, float f2) {
-        int i = (int) f;
-        int i2 = (int) f2;
-        drawable.setBounds(i, i2, drawable.getIntrinsicWidth() + i, drawable.getIntrinsicHeight() + i2);
+    public hg0() {
+        ByteBuffer byteBuffer = s30.a;
+        this.f = byteBuffer;
+        this.g = byteBuffer;
+        o30 o30Var = o30.e;
+        this.d = o30Var;
+        this.e = o30Var;
+        this.b = o30Var;
+        this.c = o30Var;
     }
 
     @Override
-    public final void d(Runnable runnable) {
-        this.e = runnable;
-    }
-
-    public int getBoundsLeft() {
-        return 0;
-    }
-
-    public int getBoundsRight() {
-        return getWidth();
-    }
-
-    @Override
-    public final boolean hasOverlappingRendering() {
+    public boolean a() {
+        if (this.h && this.g == s30.a) {
+            return true;
+        }
         return false;
     }
 
     @Override
-    public void invalidate() {
-        Runnable runnable = this.e;
-        if (runnable != null) {
-            runnable.run();
-        }
-        super.invalidate();
+    public ByteBuffer b() {
+        ByteBuffer byteBuffer = this.g;
+        this.g = s30.a;
+        return byteBuffer;
     }
 
-    public final void o() {
-        this.a = false;
-        eg0 eg0Var = this.b;
-        if (eg0Var != null) {
-            removeCallbacks(eg0Var);
-        }
-        p1 p1Var = this.d;
-        if (p1Var != null) {
-            removeCallbacks(p1Var);
-        }
+    @Override
+    public final void c(q30 q30Var) {
+        this.g = s30.a;
+        this.h = false;
+        this.b = this.d;
+        this.c = this.e;
+        i();
     }
 
-    public void p() {
-        super.invalidate();
+    @Override
+    public final o30 e(o30 o30Var) {
+        this.d = o30Var;
+        this.e = h(o30Var);
+        if (isActive()) {
+            return this.e;
+        }
+        return o30.e;
     }
 
-    public boolean q() {
-        return true;
+    @Override
+    public final void f() {
+        this.h = true;
+        j();
     }
 
-    public final void u() {
-        if (this.a) {
-            return;
+    public o30 h(o30 o30Var) {
+        if (o30Var.c == 2) {
+            if (o30Var.a == -1) {
+                return o30.e;
+            }
+            return o30Var;
         }
-        this.a = true;
-        p1 p1Var = this.d;
-        if (p1Var == null) {
-            p1Var = new p1(this, (byte) 8);
-            this.d = p1Var;
+        throw new r30(o30Var);
+    }
+
+    @Override
+    public boolean isActive() {
+        if (this.e != o30.e) {
+            return true;
         }
-        postDelayed(p1Var, ViewConfiguration.getTapTimeout());
+        return false;
+    }
+
+    public final ByteBuffer l(int i) {
+        if (this.f.capacity() < i) {
+            this.f = ByteBuffer.allocateDirect(i).order(ByteOrder.nativeOrder());
+        } else {
+            this.f.clear();
+        }
+        ByteBuffer byteBuffer = this.f;
+        this.g = byteBuffer;
+        return byteBuffer;
+    }
+
+    @Override
+    public final void reset() {
+        ByteBuffer byteBuffer = s30.a;
+        this.g = byteBuffer;
+        this.h = false;
+        this.f = byteBuffer;
+        o30 o30Var = o30.e;
+        this.d = o30Var;
+        this.e = o30Var;
+        this.b = o30Var;
+        this.c = o30Var;
+        k();
+    }
+
+    public void i() {
+    }
+
+    public void j() {
+    }
+
+    public void k() {
+    }
+
+    @Override
+    public long g(long j) {
+        return j;
     }
 }

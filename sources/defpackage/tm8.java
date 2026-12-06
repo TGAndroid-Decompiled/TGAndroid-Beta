@@ -1,44 +1,52 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Message;
-import java.util.TreeMap;
-public final class tm8 implements Handler.Callback {
-    public final z17 a;
-    public final ghd b;
-    public y73 f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public final TreeMap e = new TreeMap();
-    public final Handler d = wjc.q(this);
-    public final ds c = new ds((byte) 1);
+import android.os.Bundle;
+import java.util.ArrayList;
+public final class tm8 {
+    public static final tm8 b = new sm8().b();
+    public static final String c;
+    public final on4 a;
 
-    public tm8(y73 y73Var, ghd ghdVar, z17 z17Var) {
-        this.f = y73Var;
-        this.b = ghdVar;
-        this.a = z17Var;
+    static {
+        String str = dkc.a;
+        c = "0";
     }
 
-    @Override
-    public final boolean handleMessage(Message message) {
-        if (!this.r) {
-            if (message.what != 1) {
-                return false;
-            }
-            rm8 rm8Var = (rm8) message.obj;
-            long j = rm8Var.a;
-            long j2 = rm8Var.b;
-            Long valueOf = Long.valueOf(j2);
-            TreeMap treeMap = this.e;
-            Long l = (Long) treeMap.get(valueOf);
-            if (l == null) {
-                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
-                return true;
-            } else if (l.longValue() > j) {
-                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
+    public tm8(on4 on4Var) {
+        this.a = on4Var;
+    }
+
+    public final boolean a(int i) {
+        return this.a.a.get(i);
+    }
+
+    public final Bundle b() {
+        Bundle bundle = new Bundle();
+        ArrayList<Integer> arrayList = new ArrayList<>();
+        int i = 0;
+        while (true) {
+            on4 on4Var = this.a;
+            if (i < on4Var.a.size()) {
+                arrayList.add(Integer.valueOf(on4Var.a(i)));
+                i++;
+            } else {
+                bundle.putIntegerArrayList(c, arrayList);
+                return bundle;
             }
         }
-        return true;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof tm8)) {
+            return false;
+        }
+        return this.a.equals(((tm8) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

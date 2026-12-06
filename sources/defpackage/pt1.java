@@ -1,52 +1,37 @@
 package defpackage;
+public final class pt1 implements Runnable {
+    public final byte a;
+    public final qt1 b;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class pt1 extends bf0 {
-    public final swa H;
-    private Path I;
-    public final float[] J;
-
-    public pt1(Activity activity) {
-        super(activity);
-        this.H = new swa();
-        this.I = new Path();
-        this.J = new float[8];
+    public pt1(qt1 qt1Var, byte b) {
+        this.a = b;
+        this.b = qt1Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.r) {
-            canvas.save();
-            RectF rectF = pl.P;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            int[] iArr = this.a.X0;
-            float f = iArr[0];
-            float[] fArr = this.J;
-            fArr[1] = f;
-            fArr[0] = f;
-            float f2 = iArr[1];
-            fArr[3] = f2;
-            fArr[2] = f2;
-            float f3 = iArr[2];
-            fArr[5] = f3;
-            fArr[4] = f3;
-            float f4 = iArr[3];
-            fArr[7] = f4;
-            fArr[6] = f4;
-            this.I.rewind();
-            this.I.addRoundRect(rectF, fArr, Path.Direction.CW);
-            canvas.clipPath(this.I);
-            int o = mo2.o(-1, 82);
-            swa swaVar = this.H;
-            swaVar.i(o);
-            swaVar.setBounds(0, 0, getWidth(), getHeight());
-            swaVar.draw(canvas);
-            canvas.restore();
-            invalidate();
+    public final void run() {
+        byte b = this.a;
+        qt1 qt1Var = this.b;
+        switch (b) {
+            case 0:
+                ts1 ts1Var = qt1Var.I.a0;
+                if (ts1Var != null) {
+                    ts1Var.n1();
+                    return;
+                }
+                return;
+            default:
+                ts1 ts1Var2 = qt1Var.I.a0;
+                if (ts1Var2 != null) {
+                    ts1Var2.U0 = false;
+                    tz1 tz1Var = ts1Var2.V0;
+                    if (tz1Var != null) {
+                        tz1Var.t(false);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
     }
 }

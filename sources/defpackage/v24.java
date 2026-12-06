@@ -1,22 +1,12 @@
 package defpackage;
-public final class v24 extends u5f {
-    public final s44 a;
-
-    public v24(s44 s44Var) {
-        this.a = s44Var;
-    }
-
+public final class v24 extends gw1 {
     @Override
-    public final void a() {
-        s44 s44Var = this.a;
-        s44Var.g0 = false;
-        s44Var.Q.H1();
-    }
-
-    @Override
-    public final void b() {
-        s44 s44Var = this.a;
-        s44Var.Q.H1();
-        s44Var.g0 = true;
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        ts1 ts1Var;
+        super.onTransitionAnimationEnd(z, z2);
+        if (z && (ts1Var = this.a0) != null) {
+            ts1Var.g2();
+            this.a0.postDelayed(new dy3(this, (byte) 6), 100L);
+        }
     }
 }

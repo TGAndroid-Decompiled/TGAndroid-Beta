@@ -1,37 +1,38 @@
 package defpackage;
-public final class tz9 {
-    public final long a;
-    public final long b;
-    public final long c;
 
-    public tz9(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-    }
+import java.io.Serializable;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+public final class tz9 implements t66, Serializable {
+    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(tz9.class, Object.class, "b");
+    public volatile yu4 a;
+    public volatile Object b;
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final Object getValue() {
+        Object obj = this.b;
+        zj5 zj5Var = zj5.d;
+        if (obj != zj5Var) {
+            return obj;
         }
-        if (obj == null || tz9.class != obj.getClass()) {
-            return false;
+        yu4 yu4Var = this.a;
+        if (yu4Var != null) {
+            Object invoke = yu4Var.invoke();
+            AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = c;
+            while (!atomicReferenceFieldUpdater.compareAndSet(this, zj5Var, invoke)) {
+                if (atomicReferenceFieldUpdater.get(this) != zj5Var) {
+                    return this.b;
+                }
+            }
+            this.a = null;
+            return invoke;
         }
-        tz9 tz9Var = (tz9) obj;
-        if (this.a == tz9Var.a && this.c == tz9Var.c && this.b == tz9Var.b) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        long j3 = this.c;
-        return (((((int) (j ^ (j >>> 32))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31) + ((int) (j3 ^ (j3 >>> 32)));
+        return this.b;
     }
 
     public final String toString() {
-        return "Entry{firstChunk=" + this.a + ", samplesPerChunk=" + this.b + ", sampleDescriptionIndex=" + this.c + '}';
+        if (this.b != zj5.d) {
+            return String.valueOf(getValue());
+        }
+        return "Lazy value not initialized yet.";
     }
 }

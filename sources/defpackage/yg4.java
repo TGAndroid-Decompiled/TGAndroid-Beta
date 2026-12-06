@@ -1,67 +1,65 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class yg4 implements RequestDelegate {
-    public final byte a;
-    public final nh4 b;
+import android.os.Environment;
+import android.text.TextUtils;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.FilesMigrationService;
+import org.telegram.messenger.a;
+public final class yg4 extends Thread {
+    public final byte a = 1;
+    public final Object b;
 
-    public yg4(nh4 nh4Var, byte b) {
-        this.a = b;
-        this.b = nh4Var;
+    public yg4(nta ntaVar) {
+        super("ExoPlayer:SimpleDecoder");
+        this.b = ntaVar;
     }
 
     @Override
-    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final nh4 nh4Var = this.b;
-        switch (b) {
+    public final void run() {
+        switch (this.a) {
             case 0:
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        nh4 nh4Var2 = nh4Var;
-                        switch (b2) {
-                            case 0:
-                                nh4Var2.F = 0;
-                                if (tL_error2 == null) {
-                                    zt2.u(null, 2131750699, c41.b0(nh4Var2), 2131623990, 36);
-                                    return;
-                                }
-                                return;
-                            default:
-                                nh4Var2.g0(tL_error2);
-                                return;
+                FilesMigrationService filesMigrationService = (FilesMigrationService) this.b;
+                File externalStorageDirectory = Environment.getExternalStorageDirectory();
+                if (!TextUtils.isEmpty(fma.d0)) {
+                    ArrayList e1 = ul.e1();
+                    int size = e1.size();
+                    int i = 0;
+                    while (true) {
+                        if (i < size) {
+                            File file = (File) e1.get(i);
+                            if (file.getAbsolutePath().startsWith(fma.d0)) {
+                                externalStorageDirectory = file;
+                            } else {
+                                i++;
+                            }
                         }
                     }
-                });
+                }
+                File file2 = new File(a.b.getExternalFilesDir(null), "Telegram");
+                File file3 = new File(externalStorageDirectory, "Telegram");
+                filesMigrationService.a = FilesMigrationService.b(file3);
+                long currentTimeMillis = System.currentTimeMillis();
+                if (file3.canRead() && file3.canWrite()) {
+                    filesMigrationService.c(file3, file2);
+                }
+                if4.b("move time = " + (System.currentTimeMillis() - currentTimeMillis));
+                a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("migration_to_scoped_storage_finished", true).apply();
+                ul.e3(new dy3(this, (byte) 22));
                 return;
             default:
-                nh4Var.getClass();
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        nh4 nh4Var2 = nh4Var;
-                        switch (b2) {
-                            case 0:
-                                nh4Var2.F = 0;
-                                if (tL_error2 == null) {
-                                    zt2.u(null, 2131750699, c41.b0(nh4Var2), 2131623990, 36);
-                                    return;
-                                }
-                                return;
-                            default:
-                                nh4Var2.g0(tL_error2);
-                                return;
-                        }
+                do {
+                    try {
+                    } catch (InterruptedException e) {
+                        dma.k(e);
+                        return;
                     }
-                });
+                } while (((nta) this.b).j());
                 return;
         }
+    }
+
+    public yg4(FilesMigrationService filesMigrationService) {
+        this.b = filesMigrationService;
     }
 }

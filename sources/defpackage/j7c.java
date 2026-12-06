@@ -1,119 +1,282 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class j7c extends la {
-    public final l7c d;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public abstract class j7c extends vm0 {
+    public static final int p3 = 0;
+    public boolean l3;
+    public boolean m3;
+    public float n3;
+    public final l7c o3;
 
-    public j7c(l7c l7cVar) {
-        this.d = l7cVar;
+    public j7c(l7c l7cVar, Context context) {
+        super(context, null);
+        this.o3 = l7cVar;
+        this.l3 = true;
+        this.g1 = true;
+        this.j3 = ul.M(200.0f);
+    }
+
+    public final void I1(boolean z, sh3 sh3Var) {
+        l7c l7cVar = this.o3;
+        l7cVar.F = z;
+        byte b = 2;
+        boolean z2 = true;
+        if (!z) {
+            if (sh3Var != null) {
+                l7cVar.G.g1(1, 0);
+                if (l7cVar.F) {
+                    b = 0;
+                }
+                l7cVar.E = b;
+                bk3 bk3Var = l7cVar.x;
+                if (bk3Var != null) {
+                    if (b == 0) {
+                        z2 = false;
+                    }
+                    bk3Var.X = z2;
+                }
+            }
+        } else {
+            l7cVar.G.g1(0, 0);
+            if (l7cVar.F) {
+                b = 0;
+            }
+            l7cVar.E = b;
+            bk3 bk3Var2 = l7cVar.x;
+            if (bk3Var2 != null) {
+                if (b == 0) {
+                    z2 = false;
+                }
+                bk3Var2.X = z2;
+            }
+            if (sh3Var != null) {
+                sh3Var.c0();
+                sh3Var.invalidate();
+            }
+        }
+        c7c c7cVar = l7cVar.F0;
+        if (c7cVar != null) {
+            c7cVar.forceLayout();
+        }
     }
 
     @Override
-    public final boolean D(ue9 ue9Var) {
-        int i = ue9Var.f;
-        if (i == 1 || i == 2 || i == 4) {
+    public final boolean K0(View view) {
+        if ((view instanceof vj5) && !view.isClickable()) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
+        super.addView(view, i, layoutParams);
+        view.setTranslationY(this.n3);
+        view.setTranslationX(0.0f);
+        view.setAlpha(1.0f);
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        l7c l7cVar = this.o3;
+        if (l7cVar.d1 != null) {
+            canvas.save();
+            canvas.translate(l7cVar.d1.getLeft(), l7cVar.d1.getY());
+            l7cVar.d1.draw(canvas);
+            canvas.restore();
+        }
+        super.dispatchDraw(canvas);
+        if (getItemAnimator() != null) {
+            getItemAnimator().k();
+        }
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (getItemAnimator() != null) {
+            getItemAnimator().k();
+        }
+        if (this.o3.d1 == view) {
             return true;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        l7c l7cVar = this.o3;
+        if (l7cVar.x != null && this.n3 != 0.0f) {
+            int paddingTop = getPaddingTop();
+            if (paddingTop != 0) {
+                canvas.save();
+                canvas.translate(0.0f, paddingTop);
+            }
+            l7cVar.x.c(canvas, true);
+            if (paddingTop != 0) {
+                canvas.restore();
+            }
+        }
+        super.onDraw(canvas);
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        if (!this.W1) {
+            HashSet hashSet = l7c.s1;
+            l7c l7cVar = this.o3;
+            if (l7cVar.getParentLayout() == null || !((ActionBarLayout) l7cVar.getParentLayout()).w()) {
+                if (motionEvent.getAction() == 0) {
+                    aVar = ((e) l7cVar).actionBar;
+                    aVar.getClass();
+                    ie9 adapter = getAdapter();
+                    if (l7cVar.c != adapter.b()) {
+                        this.m3 = true;
+                        adapter.f();
+                        this.m3 = false;
+                    }
+                }
+                return super.onInterceptTouchEvent(motionEvent);
+            }
         }
         return false;
     }
 
     @Override
-    public final int b() {
-        return this.d.d.size();
-    }
-
-    @Override
-    public final int d(int i) {
-        return ((k7c) this.d.d.get(i)).a;
-    }
-
-    @Override
-    public final void t(ue9 ue9Var, int i) {
-        long j;
-        String M0;
-        l7c l7cVar = this.d;
-        ArrayList arrayList = l7cVar.d;
-        if (((k7c) arrayList.get(i)).a == 2) {
-            l5c l5cVar = (l5c) ue9Var.a;
-            long j2 = l7cVar.c;
-            TLRPC.TL_forumTopic tL_forumTopic = ((k7c) arrayList.get(i)).c;
-            bf0 bf0Var = l5cVar.b;
-            boolean z = false;
-            tr4.q(bf0Var, tL_forumTopic, false, false, null);
-            if (bf0Var != null && bf0Var.getImageReceiver() != null && (bf0Var.getImageReceiver().t() instanceof sr4)) {
-                ((sr4) bf0Var.getImageReceiver().t()).a(lvb.w0(null, lvb.c9, false));
-            }
-            l5cVar.c.setText(tL_forumTopic.title);
-            TextView textView = l5cVar.d;
-            kh7 s1 = kh7.s1(nic.t0);
-            if (s1.getMessagesController().p2(j2, tL_forumTopic.id, null)) {
-                int i2 = s1.Z3.getInt("notifyuntil_" + qv7.p(j2, j, false), 0);
-                if (i2 >= s1.getConnectionsManager().getCurrentTime()) {
-                    M0 = ag6.a0("NotificationsMutedForHint", null, 2131747574, ag6.c0(i2));
-                } else {
-                    M0 = ag6.M0(2131747575, null);
+    public final void onMeasure(int i, int i2) {
+        a aVar;
+        if (this.l3) {
+            l7c l7cVar = this.o3;
+            if (l7cVar.getMessagesController().T1) {
+                if (l7cVar.y > 0) {
+                    this.m3 = true;
+                    aVar = ((e) l7cVar).actionBar;
+                    ((l96) getLayoutManager()).g1(1, (int) aVar.getTranslationY());
+                    this.m3 = false;
                 }
-            } else {
-                M0 = ag6.M0(2131747530, null);
+                this.l3 = false;
             }
-            textView.setText(M0);
-            if (i == arrayList.size() - 1 || ((k7c) arrayList.get(i + 1)).a == 2) {
-                z = true;
-            }
-            l5cVar.a = z;
         }
+        super.onMeasure(i, i2);
     }
 
     @Override
-    public final ue9 x(ViewGroup viewGroup, int i) {
-        dsb dsbVar;
-        View view = null;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i == 4) {
-                        dsb dsbVar2 = new dsb(viewGroup.getContext());
-                        dsbVar2.k(ag6.M0(2131747589, null), false);
-                        dsbVar2.g(-1, lvb.p7);
-                        jwb.h(lvb.d6, null, dsbVar2);
-                        dsbVar = dsbVar2;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        l96 l96Var;
+        int K0;
+        float f;
+        if (!this.W1) {
+            HashSet hashSet = l7c.s1;
+            l7c l7cVar = this.o3;
+            if (l7cVar.getParentLayout() == null || !((ActionBarLayout) l7cVar.getParentLayout()).w()) {
+                int action = motionEvent.getAction();
+                if (action == 0) {
+                    setOverScrollMode(0);
+                }
+                if (action == 1 || action == 3) {
+                    r6c r6cVar = l7cVar.P;
+                    if (r6cVar.E != 0 && l7cVar.Q.e && r6cVar.i(null, 4) != 0) {
+                        l7cVar.Q.getClass();
                     }
-                    return wx6.h(view, view, -1, -2);
                 }
-                dsbVar = new mja(viewGroup.getContext(), (io9) null);
-            } else {
-                Context context = viewGroup.getContext();
-                ?? frameLayout = new FrameLayout(context);
-                bf0 bf0Var = new bf0(context);
-                frameLayout.b = bf0Var;
-                frameLayout.addView(bf0Var, j0f.d(30, 30.0f, 16, 20.0f, 0.0f, 0.0f, 0.0f));
-                TextView textView = new TextView(context);
-                frameLayout.c = textView;
-                tg4.x(textView, lvb.G6, null, 1, 16.0f);
-                textView.setMaxLines(1);
-                frameLayout.addView(textView, j0f.d(-1, -2.0f, 0, 72.0f, 8.0f, 12.0f, 0.0f));
-                TextView textView2 = new TextView(context);
-                frameLayout.d = textView2;
-                jwb.X(textView2, lvb.y6, null);
-                textView2.setTextSize(1, 14.0f);
-                frameLayout.addView(textView2, j0f.d(-1, -2.0f, 0, 72.0f, 32.0f, 12.0f, 0.0f));
-                jwb.h(lvb.d6, null, frameLayout);
-                dsbVar = frameLayout;
+                boolean onTouchEvent = super.onTouchEvent(motionEvent);
+                if ((action == 1 || action == 3) && l7cVar.E == 2 && l7cVar.y > 0 && (K0 = (l96Var = (l96) getLayoutManager()).K0()) == 0) {
+                    int paddingTop = getPaddingTop();
+                    View m = l96Var.m(K0);
+                    if (fma.k1) {
+                        f = 78.0f;
+                    } else {
+                        f = 72.0f;
+                    }
+                    int M = (int) (ul.M(f) * 0.85f);
+                    int measuredHeight = m.getMeasuredHeight() + (m.getTop() - paddingTop);
+                    long currentTimeMillis = System.currentTimeMillis() - l7cVar.Z;
+                    if (measuredHeight >= M && currentTimeMillis >= 200) {
+                        if (l7cVar.E != 1) {
+                            if (this.n3 == 0.0f) {
+                                A0(0, m.getTop() - paddingTop, n63.h);
+                            }
+                            if (!l7cVar.a0) {
+                                l7cVar.a0 = true;
+                                try {
+                                    performHapticFeedback(3, 2);
+                                } catch (Exception unused) {
+                                }
+                                bk3 bk3Var = l7cVar.x;
+                                if (bk3Var != null) {
+                                    bk3Var.a(true);
+                                }
+                            }
+                            ((sh3) m).i0();
+                            l7cVar.E = (byte) 1;
+                        }
+                    } else {
+                        A0(0, measuredHeight, n63.h);
+                        l7cVar.E = (byte) 2;
+                    }
+                    float f2 = this.n3;
+                    if (f2 != 0.0f) {
+                        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, 0.0f);
+                        ofFloat.addUpdateListener(new dxb(this, (byte) 8));
+                        ofFloat.setDuration(Math.max(100L, to9.x(this.n3, ul.M(72.0f), 120.0f, 350.0f)));
+                        ofFloat.setInterpolator(n63.h);
+                        setScrollEnabled(false);
+                        ofFloat.addListener(new tcb(this, (byte) 11));
+                        ofFloat.start();
+                    }
+                }
+                return onTouchEvent;
             }
-        } else {
-            dsb dsbVar3 = new dsb(viewGroup.getContext());
-            dsbVar3.o(2131232107, ag6.M0(2131747597, null), true);
-            dsbVar3.g(lvb.v6, lvb.u6);
-            jwb.h(lvb.d6, null, dsbVar3);
-            dsbVar = dsbVar3;
         }
-        view = dsbVar;
-        return wx6.h(view, view, -1, -2);
+        return false;
+    }
+
+    @Override
+    public final void removeView(View view) {
+        super.removeView(view);
+        view.setTranslationY(0.0f);
+        view.setTranslationX(0.0f);
+        view.setAlpha(1.0f);
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.m3) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    @Override
+    public final void setAdapter(ie9 ie9Var) {
+        super.setAdapter(ie9Var);
+        this.l3 = true;
+    }
+
+    public final void setViewsOffset(float f) {
+        View m;
+        this.n3 = f;
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            getChildAt(i).setTranslationY(f);
+        }
+        if (this.D1 != -1 && (m = getLayoutManager().m(this.D1)) != null) {
+            int right = m.getRight();
+            int bottom = (int) (m.getBottom() + f);
+            Rect rect = this.F1;
+            rect.set(m.getLeft(), (int) (m.getTop() + f), right, bottom);
+            this.C1.setBounds(rect);
+        }
+        invalidate();
     }
 }

@@ -1,38 +1,32 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class y05 implements fkc {
-    public final byte a;
-    public final e b;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class y05 extends xfc {
+    public static final int b = 0;
 
-    public y05(e eVar, byte b) {
-        this.a = b;
-        this.b = eVar;
+    static {
+        xfc.h(new xfc());
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                ?? obj2 = new Object();
-                obj2.a = true;
-                eVar.showAsSheet((e) obj, obj2);
-                return;
-            default:
-                Long l = (Long) obj;
-                if (!eVar.isFinished) {
-                    if (l != null && l.longValue() != Long.MAX_VALUE) {
-                        eVar.presentFragment(ProfileActivity.Q2(l.longValue()), true);
-                        return;
-                    } else {
-                        pl.e3(new cl6((byte) 17));
-                        return;
-                    }
-                }
-                return;
+    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
+        haa haaVar = (haa) view;
+        haaVar.setUser((TLRPC.User) yfcVar.H);
+        CharSequence charSequence = yfcVar.n;
+        if (charSequence != null) {
+            haaVar.setSubtitle(charSequence);
+            haaVar.setSubtitleColorKey(svb.r5);
         }
+        haaVar.setOptions(yfcVar.E);
+        haaVar.setDivider(z);
+    }
+
+    @Override
+    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
+        haa haaVar = new haa(context, false, false, nvbVar, false);
+        haaVar.setCellBackgroundVisible(false);
+        return haaVar;
     }
 }

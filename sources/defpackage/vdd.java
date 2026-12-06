@@ -1,6 +1,36 @@
 package defpackage;
 
-import android.os.IBinder;
-public interface vdd {
-    Object a(IBinder iBinder);
+import com.google.android.gms.tasks.TaskCompletionSource;
+public abstract class vdd implements Runnable {
+    private final TaskCompletionSource a;
+
+    public vdd() {
+        this.a = null;
+    }
+
+    public void a(Exception exc) {
+        TaskCompletionSource taskCompletionSource = this.a;
+        if (taskCompletionSource != null) {
+            taskCompletionSource.trySetException(exc);
+        }
+    }
+
+    public abstract void b();
+
+    public final TaskCompletionSource c() {
+        return this.a;
+    }
+
+    @Override
+    public final void run() {
+        try {
+            b();
+        } catch (Exception e) {
+            a(e);
+        }
+    }
+
+    public vdd(TaskCompletionSource taskCompletionSource) {
+        this.a = taskCompletionSource;
+    }
 }

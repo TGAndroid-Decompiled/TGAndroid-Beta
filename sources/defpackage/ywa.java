@@ -1,437 +1,321 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.Region;
-import android.text.Layout;
-import android.text.SpannableString;
-import android.text.Spanned;
-import android.text.style.CharacterStyle;
-import android.text.style.ClickableSpan;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.ViewConfiguration;
-import android.widget.TextView;
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.Stack;
-public class ywa extends TextView implements utb {
-    public static Field S;
-    public static Class T;
-    public static Method U;
-    public final hvb E;
-    public CharacterStyle F;
-    public xa6 G;
-    public xa6 H;
-    public za6 I;
-    public PorterDuffColorFilter J;
-    public final boolean K;
-    public boolean L;
-    public boolean M;
-    public boolean N;
-    public Layout O;
-    public int P;
-    public boolean Q;
-    public Object R;
-    public final ll0 a;
-    public final ArrayList b;
-    public final Stack c;
-    public boolean d;
-    public boolean e;
+import android.graphics.SurfaceTexture;
+import android.opengl.GLES20;
+import android.opengl.GLES30;
+import javax.microedition.khronos.egl.EGL10;
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.egl.EGLContext;
+import javax.microedition.khronos.egl.EGLDisplay;
+import javax.microedition.khronos.egl.EGLSurface;
+import org.telegram.messenger.Utilities;
+public final class ywa extends Thread {
+    public EGLSurface E;
+    public EGLContext F;
+    public int G;
+    public int H;
+    public int I;
+    public int J;
+    public int K;
+    public int L;
+    public int M;
+    public int[] P;
+    public float Q;
+    public final zwa R;
+    public final xwa c;
+    public final SurfaceTexture d;
     public boolean f;
     public int h;
-    private Path n;
-    public boolean r;
-    public byte s;
-    public lm w;
-    public boolean x;
-    public final va6 y;
+    public int n;
+    public int r;
+    public EGL10 w;
+    public EGLDisplay x;
+    public EGLConfig y;
+    public volatile boolean a = true;
+    public volatile boolean b = false;
+    public final Object e = new Object();
+    public final float s = ul.O(1.2f);
+    public boolean N = true;
+    public int O = 0;
 
-    public ywa(hvb hvbVar, Context context, boolean z) {
-        super(context);
-        ArrayList arrayList = new ArrayList();
-        this.b = arrayList;
-        this.c = new Stack();
-        this.n = new Path();
-        this.r = true;
-        this.s = (byte) 0;
-        this.x = true;
-        this.K = true;
-        this.O = null;
-        this.y = new va6(this);
-        this.E = hvbVar;
-        this.a = new ll0(this, arrayList, new s51((byte) 14, this, z));
+    public ywa(zwa zwaVar, SurfaceTexture surfaceTexture, int i, int i2, xwa xwaVar) {
+        this.R = zwaVar;
+        this.c = xwaVar;
+        this.d = surfaceTexture;
+        this.h = i;
+        this.n = i2;
+        this.r = (int) Utilities.i(((i * i2) / 250000.0f) * 1000.0f, 10000.0f, 500.0f);
     }
 
-    public ClickableSpan a(int i, int i2) {
-        Layout layout = getLayout();
-        if (layout == null) {
-            return null;
-        }
-        int paddingTop = i2 - getPaddingTop();
-        int lineForVertical = layout.getLineForVertical(paddingTop);
-        float paddingLeft = i - getPaddingLeft();
-        int offsetForHorizontal = layout.getOffsetForHorizontal(lineForVertical, paddingLeft);
-        float lineLeft = layout.getLineLeft(lineForVertical);
-        if (lineLeft <= paddingLeft && layout.getLineWidth(lineForVertical) + lineLeft >= paddingLeft && paddingTop >= 0 && paddingTop <= layout.getHeight()) {
-            ClickableSpan[] clickableSpanArr = (ClickableSpan[]) new SpannableString(layout.getText()).getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
-            if (clickableSpanArr.length != 0 && !pl.C1()) {
-                return clickableSpanArr[0];
+    public static void a() {
+        while (true) {
+            int glGetError = GLES20.glGetError();
+            if (glGetError != 0) {
+                if4.d("spoiler gles error " + glGetError);
+            } else {
+                return;
             }
         }
-        return null;
     }
 
     public final void b() {
-        ywa ywaVar;
-        ArrayList arrayList = this.b;
-        if (arrayList == null) {
-            return;
+        int[] iArr = this.P;
+        if (iArr != null) {
+            GLES20.glDeleteBuffers(2, iArr, 0);
         }
-        Stack stack = this.c;
-        stack.addAll(arrayList);
-        arrayList.clear();
-        if (this.d) {
-            invalidate();
-            return;
+        int[] iArr2 = new int[2];
+        this.P = iArr2;
+        GLES20.glGenBuffers(2, iArr2, 0);
+        for (int i = 0; i < 2; i++) {
+            GLES20.glBindBuffer(34962, this.P[i]);
+            GLES20.glBufferData(34962, this.r * 24, null, 35048);
         }
-        if (getLayout() != null && (getText() instanceof Spanned)) {
-            short s = swa.A;
-            int measuredWidth = getMeasuredWidth();
-            Layout layout = getLayout();
-            if (measuredWidth <= 0) {
-                measuredWidth = -2;
-            }
-            int i = measuredWidth;
-            ywaVar = this;
-            swa.a(ywaVar, layout, 0, i, (Spanned) getText(), stack, arrayList, null);
-        } else {
-            ywaVar = this;
-        }
-        ywaVar.invalidate();
-    }
-
-    public final void c(float f, float f2) {
-        this.e = false;
-        ArrayList arrayList = this.b;
-        if (arrayList.isEmpty()) {
-            this.d = true;
-            b();
-            return;
-        }
-        this.f = true;
-        int i = this.h + 1;
-        this.h = i;
-        ((swa) arrayList.get(0)).q = new xwa(this, i, (byte) 0);
-        float hypot = (float) Math.hypot(getWidth(), getHeight());
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            ((swa) obj).k(f, f2, hypot, false);
-        }
-    }
-
-    public final void d(boolean z) {
-        int i;
-        if (getLayout() != null && getLayout().getText() != null) {
-            i = getLayout().getText().length();
-        } else {
-            i = 0;
-        }
-        if (!z && this.O == getLayout() && this.P == i) {
-            return;
-        }
-        this.w = pm.update(this.s, this, this.w, getLayout());
-        this.O = getLayout();
-        this.P = i;
+        a();
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        CharacterStyle characterStyle;
-        float paddingTop;
-        va6 va6Var = this.y;
-        if (va6Var != null) {
-            Layout layout = getLayout();
-            ClickableSpan a = a((int) motionEvent.getX(), (int) motionEvent.getY());
-            if (a != null && motionEvent.getAction() == 0) {
-                za6 za6Var = new za6(a, this.E, motionEvent.getX(), motionEvent.getY(), 0);
-                za6Var.d(lvb.v0(lvb.Ce, this.E));
-                this.I = za6Var;
-                va6Var.a(za6Var, null);
-                SpannableString spannableString = new SpannableString(layout.getText());
-                int spanStart = spannableString.getSpanStart(this.I.i);
-                int spanEnd = spannableString.getSpanEnd(this.I.i);
-                oa6 b = this.I.b();
-                if (this.K) {
-                    paddingTop = 0.0f;
-                } else {
-                    paddingTop = getPaddingTop();
-                }
-                b.d(layout, spanStart, paddingTop);
-                layout.getSelectionPath(spanStart, spanEnd, b);
-                pl.f3(new ts9(this, za6Var, a, (byte) 27), ViewConfiguration.getLongPressTimeout());
-                return true;
-            }
-            if (motionEvent.getAction() == 1) {
-                va6Var.e(true);
-                za6 za6Var2 = this.I;
-                if (za6Var2 != null && (characterStyle = za6Var2.i) == a) {
-                    xa6 xa6Var = this.G;
-                    if (xa6Var != null) {
-                        xa6Var.a((ClickableSpan) characterStyle);
-                    } else if (characterStyle != null) {
-                        ((ClickableSpan) characterStyle).onClick(this);
-                    }
-                    this.I = null;
-                    return true;
-                }
-                this.I = null;
-            }
-            if (motionEvent.getAction() == 3) {
-                va6Var.e(true);
-                this.I = null;
-            }
-        }
-        if (this.I != null || (this.r && ((GestureDetector) ((or3) this.a.d).a).onTouchEvent(motionEvent))) {
-            return true;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public Layout getStaticTextLayout() {
-        return getLayout();
-    }
-
-    @Override
-    public final void invalidate() {
-        if (!this.Q) {
-            this.Q = true;
-            try {
-                if (T == null) {
-                    Field declaredField = TextView.class.getDeclaredField("mEditor");
-                    S = declaredField;
-                    declaredField.setAccessible(true);
-                    Class<?> cls = Class.forName("android.widget.Editor");
-                    T = cls;
-                    try {
-                        Method declaredMethod = cls.getDeclaredMethod("invalidateTextDisplayList", null);
-                        U = declaredMethod;
-                        declaredMethod.setAccessible(true);
-                    } catch (Exception unused) {
-                    }
-                }
-            } catch (Throwable th) {
-                ef4.g(th, true);
-            }
-        }
-        super.invalidate();
-        if (isHardwareAccelerated()) {
-            try {
-                if (U != null) {
-                    Object obj = this.R;
-                    if (obj == null) {
-                        obj = S.get(this);
-                        this.R = obj;
-                    }
-                    if (obj != null) {
-                        U.invoke(obj, null);
-                    }
-                }
-            } catch (Exception unused2) {
-            }
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        d(true);
-    }
-
-    @Override
-    public void onDraw(Canvas canvas) {
-        ArrayList arrayList;
-        Canvas canvas2;
+    public final void run() {
         float f;
-        int paddingLeft = getPaddingLeft();
-        int paddingTop = getPaddingTop();
-        canvas.save();
-        if (!this.L) {
-            float f2 = 0.0f;
-            if (this.M) {
-                f = 0.0f;
-            } else {
-                f = paddingLeft;
-            }
-            if (!this.N) {
-                f2 = paddingTop;
-            }
-            canvas.translate(f, f2);
-        }
-        va6 va6Var = this.y;
-        if (va6Var != null && va6Var.g(canvas)) {
-            invalidate();
-        }
-        canvas.restore();
-        ArrayList arrayList2 = this.b;
-        boolean z = true;
-        if (arrayList2.isEmpty()) {
-            super.onDraw(canvas);
+        int i;
+        int i2;
+        EGL10 egl10 = (EGL10) EGLContext.getEGL();
+        this.w = egl10;
+        EGLDisplay eglGetDisplay = egl10.eglGetDisplay(0);
+        this.x = eglGetDisplay;
+        int i3 = 3;
+        int i4 = 2;
+        if (eglGetDisplay == EGL10.EGL_NO_DISPLAY) {
+            this.a = false;
         } else {
-            canvas.save();
-            this.n.rewind();
-            int size = arrayList2.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList2.get(i);
-                i++;
-                Rect bounds = ((swa) obj).getBounds();
-                this.n.addRect(bounds.left + paddingLeft, bounds.top + paddingTop, bounds.right + paddingLeft, bounds.bottom + paddingTop, Path.Direction.CW);
-            }
-            canvas.clipPath(this.n, Region.Op.DIFFERENCE);
-            ux3.n = this.x;
-            super.onDraw(canvas);
-            ux3.n = true;
-            canvas.restore();
-            if (((swa) arrayList2.get(0)).f()) {
-                canvas.save();
-                canvas.clipPath(this.n);
-                this.n.rewind();
-                ((swa) arrayList2.get(0)).e(this.n);
-                canvas.clipPath(this.n);
-                super.onDraw(canvas);
-                canvas.restore();
-            }
-        }
-        d(false);
-        if (this.w != null) {
-            canvas.save();
-            canvas.translate(paddingLeft, paddingTop);
-            pm.drawAnimatedEmojis(canvas, getLayout(), this.w, 0.0f, arrayList2, 0.0f, getHeight(), 0.0f, 1.0f, this.J);
-            arrayList = arrayList2;
-            canvas.restore();
-        } else {
-            arrayList = arrayList2;
-        }
-        if (!arrayList.isEmpty()) {
-            if (((swa) arrayList.get(0)).n == -1.0f) {
-                z = false;
-            }
-            if (z) {
-                canvas2 = canvas;
-                canvas2.saveLayer(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), null, 31);
+            if (!this.w.eglInitialize(eglGetDisplay, new int[2])) {
+                this.a = false;
             } else {
-                canvas2 = canvas;
-                canvas2.save();
+                EGLConfig[] eGLConfigArr = new EGLConfig[1];
+                if (!this.w.eglChooseConfig(this.x, new int[]{12324, 8, 12323, 8, 12322, 8, 12321, 8, 12352, 64, 12344}, eGLConfigArr, 1, new int[1])) {
+                    this.a = false;
+                } else {
+                    EGLConfig eGLConfig = eGLConfigArr[0];
+                    this.y = eGLConfig;
+                    EGLContext eglCreateContext = this.w.eglCreateContext(this.x, eGLConfig, EGL10.EGL_NO_CONTEXT, new int[]{12440, 3, 12344});
+                    this.F = eglCreateContext;
+                    if (eglCreateContext == null) {
+                        this.a = false;
+                    } else {
+                        EGLSurface eglCreateWindowSurface = this.w.eglCreateWindowSurface(this.x, this.y, this.d, null);
+                        this.E = eglCreateWindowSurface;
+                        if (eglCreateWindowSurface == null) {
+                            this.a = false;
+                        } else if (!this.w.eglMakeCurrent(this.x, eglCreateWindowSurface, eglCreateWindowSurface, this.F)) {
+                            this.a = false;
+                        } else {
+                            b();
+                            int glCreateShader = GLES20.glCreateShader(35633);
+                            int glCreateShader2 = GLES20.glCreateShader(35632);
+                            if (glCreateShader != 0 && glCreateShader2 != 0) {
+                                GLES20.glShaderSource(glCreateShader, ul.x2(null, 2131624211));
+                                GLES20.glCompileShader(glCreateShader);
+                                int[] iArr = new int[1];
+                                GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+                                if (iArr[0] == 0) {
+                                    if4.d("SpoilerEffect2, compile vertex shader error: " + GLES20.glGetShaderInfoLog(glCreateShader));
+                                    GLES20.glDeleteShader(glCreateShader);
+                                    this.a = false;
+                                } else {
+                                    GLES20.glShaderSource(glCreateShader2, ul.x2(null, 2131624210));
+                                    GLES20.glCompileShader(glCreateShader2);
+                                    GLES20.glGetShaderiv(glCreateShader2, 35713, iArr, 0);
+                                    if (iArr[0] == 0) {
+                                        if4.d("SpoilerEffect2, compile fragment shader error: " + GLES20.glGetShaderInfoLog(glCreateShader2));
+                                        GLES20.glDeleteShader(glCreateShader2);
+                                        this.a = false;
+                                    } else {
+                                        int glCreateProgram = GLES20.glCreateProgram();
+                                        this.G = glCreateProgram;
+                                        if (glCreateProgram == 0) {
+                                            this.a = false;
+                                        } else {
+                                            GLES20.glAttachShader(glCreateProgram, glCreateShader);
+                                            GLES20.glAttachShader(this.G, glCreateShader2);
+                                            GLES30.glTransformFeedbackVaryings(this.G, new String[]{"outPosition", "outVelocity", "outTime", "outDuration"}, 35980);
+                                            GLES20.glLinkProgram(this.G);
+                                            GLES20.glGetProgramiv(this.G, 35714, iArr, 0);
+                                            int i5 = iArr[0];
+                                            int i6 = this.G;
+                                            if (i5 == 0) {
+                                                if4.d("SpoilerEffect2, link draw program error: " + GLES20.glGetProgramInfoLog(i6));
+                                                this.a = false;
+                                            } else {
+                                                this.H = GLES20.glGetUniformLocation(i6, "reset");
+                                                this.I = GLES20.glGetUniformLocation(this.G, "time");
+                                                this.J = GLES20.glGetUniformLocation(this.G, "deltaTime");
+                                                this.K = GLES20.glGetUniformLocation(this.G, "size");
+                                                this.L = GLES20.glGetUniformLocation(this.G, "r");
+                                                this.M = GLES20.glGetUniformLocation(this.G, "seed");
+                                                GLES20.glViewport(0, 0, this.h, this.n);
+                                                GLES20.glEnable(3042);
+                                                GLES20.glBlendFunc(770, 771);
+                                                GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+                                                GLES20.glUseProgram(this.G);
+                                                GLES20.glUniform2f(this.K, this.h, this.n);
+                                                int i7 = this.H;
+                                                if (this.N) {
+                                                    f = 1.0f;
+                                                } else {
+                                                    f = 0.0f;
+                                                }
+                                                GLES20.glUniform1f(i7, f);
+                                                GLES20.glUniform1f(this.L, this.s);
+                                                GLES20.glUniform1f(this.M, Utilities.c.nextInt(256) / 256.0f);
+                                            }
+                                        }
+                                    }
+                                }
+                            } else {
+                                this.a = false;
+                            }
+                        }
+                    }
+                }
             }
-            canvas2.translate(paddingLeft, pl.M(2.0f) + paddingTop);
-            int size2 = arrayList.size();
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj2 = arrayList.get(i2);
-                i2++;
-                swa swaVar = (swa) obj2;
-                swaVar.i(getPaint().getColor());
-                swaVar.draw(canvas2);
-            }
-            if (z) {
-                this.n.rewind();
-                ((swa) arrayList.get(0)).e(this.n);
-                canvas2.drawPath(this.n, lvb.Gm);
-            }
-            canvas2.restore();
         }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        b();
-        if (this.e) {
-            c((getWidth() / 2.0f) - getPaddingLeft(), ((getHeight() / 2.0f) - getPaddingTop()) + getScrollY());
+        long nanoTime = System.nanoTime();
+        while (this.a) {
+            long nanoTime2 = System.nanoTime();
+            double d = (nanoTime2 - nanoTime) / 1.0E9d;
+            zwa zwaVar = this.R;
+            double d2 = zwaVar.a;
+            if (d < d2) {
+                double d3 = d2 - d;
+                long j = (long) (d3 * 1000.0d);
+                i = i3;
+                i2 = i4;
+                try {
+                    Thread.sleep(j, (int) ((d3 - (j / 1000.0d)) * 1.0E9d));
+                } catch (Exception unused) {
+                }
+                d = this.R.a;
+            } else {
+                i = i3;
+                i2 = i4;
+                double d4 = zwaVar.b;
+                if (d > d4) {
+                    d = d4;
+                }
+            }
+            while (this.b) {
+                try {
+                    Thread.sleep(1000L);
+                } catch (Exception unused2) {
+                }
+            }
+            synchronized (this.e) {
+                if (this.f) {
+                    GLES20.glUniform2f(this.K, this.h, this.n);
+                    GLES20.glViewport(0, 0, this.h, this.n);
+                    int i8 = (int) Utilities.i(((this.h * this.n) / 250000.0f) * 1000.0f, 10000.0f, 500.0f);
+                    if (i8 > this.r) {
+                        this.N = true;
+                        b();
+                    }
+                    this.r = i8;
+                    this.f = false;
+                }
+            }
+            float f2 = (float) d;
+            EGL10 egl102 = this.w;
+            EGLDisplay eGLDisplay = this.x;
+            EGLSurface eGLSurface = this.E;
+            if (!egl102.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.F)) {
+                this.a = false;
+            } else {
+                float f3 = f2 * 0.65f;
+                float f4 = this.Q + f3;
+                this.Q = f4;
+                if (f4 > 1000.0f) {
+                    this.Q = 0.0f;
+                }
+                GLES20.glClear(16384);
+                GLES20.glBindBuffer(34962, this.P[this.O]);
+                GLES20.glVertexAttribPointer(0, 2, 5126, false, 24, 0);
+                GLES20.glEnableVertexAttribArray(0);
+                GLES20.glVertexAttribPointer(1, 2, 5126, false, 24, 8);
+                GLES20.glEnableVertexAttribArray(1);
+                GLES20.glVertexAttribPointer(2, 1, 5126, false, 24, 16);
+                GLES20.glEnableVertexAttribArray(i2);
+                GLES20.glVertexAttribPointer(3, 1, 5126, false, 24, 20);
+                GLES20.glEnableVertexAttribArray(i);
+                GLES30.glBindBufferBase(35982, 0, this.P[1 - this.O]);
+                GLES20.glVertexAttribPointer(0, 2, 5126, false, 24, 0);
+                GLES20.glEnableVertexAttribArray(0);
+                GLES20.glVertexAttribPointer(1, 2, 5126, false, 24, 8);
+                GLES20.glEnableVertexAttribArray(1);
+                GLES20.glVertexAttribPointer(2, 1, 5126, false, 24, 16);
+                GLES20.glEnableVertexAttribArray(i2);
+                GLES20.glVertexAttribPointer(3, 1, 5126, false, 24, 20);
+                GLES20.glEnableVertexAttribArray(i);
+                GLES20.glUniform1f(this.I, this.Q);
+                GLES20.glUniform1f(this.J, f3);
+                GLES30.glBeginTransformFeedback(0);
+                GLES20.glDrawArrays(0, 0, this.r);
+                GLES30.glEndTransformFeedback();
+                if (this.N) {
+                    this.N = false;
+                    GLES20.glUniform1f(this.H, 0.0f);
+                }
+                this.O = 1 - this.O;
+                this.w.eglSwapBuffers(this.x, this.E);
+                a();
+            }
+            ul.r(this.c);
+            ul.e3(this.c);
+            i3 = i;
+            nanoTime = nanoTime2;
+            i4 = i2;
         }
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        b();
-    }
-
-    @Override
-    public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        b();
-        d(true);
-    }
-
-    public void setDisablePaddingsOffset(boolean z) {
-        this.L = z;
-    }
-
-    public void setDisablePaddingsOffsetX(boolean z) {
-        this.M = z;
-    }
-
-    public void setDisablePaddingsOffsetY(boolean z) {
-        this.N = z;
-    }
-
-    public void setLoading(CharacterStyle characterStyle) {
-        if (this.F != characterStyle) {
-            va6 va6Var = this.y;
-            va6Var.f();
-            this.F = characterStyle;
-            gf6 j = va6.j(getLayout(), characterStyle, getPaddingTop());
-            if (j != null) {
-                int v0 = lvb.v0(lvb.Ce, this.E);
-                j.g(lvb.p1(0.8f, v0), lvb.p1(1.3f, v0), lvb.p1(1.0f, v0), lvb.p1(4.0f, v0));
-                j.x.setStrokeWidth(pl.O(1.25f));
-                va6Var.b(j, null);
+        int i9 = i4;
+        int[] iArr2 = this.P;
+        if (iArr2 != null) {
+            try {
+                GLES20.glDeleteBuffers(i9, iArr2, 0);
+            } catch (Exception e) {
+                if4.g(e, true);
+            }
+            this.P = null;
+        }
+        int i10 = this.G;
+        if (i10 != 0) {
+            try {
+                GLES20.glDeleteProgram(i10);
+            } catch (Exception e2) {
+                if4.g(e2, true);
+            }
+            this.G = 0;
+        }
+        EGL10 egl103 = this.w;
+        if (egl103 != null) {
+            try {
+                EGLDisplay eGLDisplay2 = this.x;
+                EGLSurface eGLSurface2 = EGL10.EGL_NO_SURFACE;
+                egl103.eglMakeCurrent(eGLDisplay2, eGLSurface2, eGLSurface2, EGL10.EGL_NO_CONTEXT);
+            } catch (Exception e3) {
+                if4.g(e3, true);
+            }
+            try {
+                this.w.eglDestroySurface(this.x, this.E);
+            } catch (Exception e4) {
+                if4.g(e4, true);
+            }
+            try {
+                this.w.eglDestroyContext(this.x, this.F);
+            } catch (Exception e5) {
+                if4.g(e5, true);
             }
         }
-    }
-
-    public void setOnLinkLongPressListener(xa6 xa6Var) {
-        this.H = xa6Var;
-    }
-
-    public void setOnLinkPressListener(xa6 xa6Var) {
-        this.G = xa6Var;
-    }
-
-    @Override
-    public void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        this.h++;
-        this.e = false;
-        this.f = false;
-        this.d = false;
-        super.setText(charSequence, bufferType);
-    }
-
-    @Override
-    public void setTextColor(int i) {
-        super.setTextColor(i);
-        this.J = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
-    }
-
-    public void setUseAlphaForEmoji(boolean z) {
-        this.x = z;
-    }
-
-    public void setClearLinkOnLongPress(boolean z) {
-    }
-
-    public ywa(Context context) {
-        this(null, context, true);
+        try {
+            this.d.release();
+        } catch (Exception e6) {
+            if4.g(e6, true);
+        }
+        a();
     }
 }

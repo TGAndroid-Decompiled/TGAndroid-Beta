@@ -1,37 +1,23 @@
 package defpackage;
-public abstract class c4e {
-    public static y11 a(int i, w11 w11Var, int i2) {
-        int i3 = i2 & 2;
-        w11 w11Var2 = w11.a;
-        if (i3 != 0) {
-            w11Var = w11Var2;
-        }
-        if (i != -2) {
-            if (i != -1) {
-                if (i != 0) {
-                    if (i != Integer.MAX_VALUE) {
-                        if (w11Var == w11Var2) {
-                            return new y11(i);
-                        }
-                        return new lu2(i, w11Var);
-                    }
-                    return new y11(Integer.MAX_VALUE);
-                } else if (w11Var == w11Var2) {
-                    return new y11(0);
-                } else {
-                    return new lu2(1, w11Var);
-                }
-            } else if (w11Var == w11Var2) {
-                return new lu2(1, w11.b);
-            } else {
-                zf6.i("CONFLATED capacity cannot be used with non-default onBufferOverflow");
-                return null;
-            }
-        } else if (w11Var == w11Var2) {
-            yf1.p.getClass();
-            return new y11(xf1.b);
-        } else {
-            return new lu2(1, w11Var);
-        }
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class c4e extends c4 {
+    public static final Parcelable.Creator<c4e> CREATOR = new u2e((byte) 3);
+    public final int a;
+    public final uld b;
+
+    public c4e(int i, uld uldVar) {
+        this.a = i;
+        this.b = uldVar;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        u6f.k(parcel, 3, this.b, i);
+        u6f.s(parcel, r);
     }
 }

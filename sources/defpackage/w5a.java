@@ -1,22 +1,10 @@
 package defpackage;
-public final class w5a extends od0 implements x5a {
-    @Override
-    public final long a() {
-        return -1L;
-    }
+public interface w5a {
+    CharSequence getContentDescription();
 
-    @Override
-    public final long b() {
-        return 0L;
-    }
+    int h0();
 
-    @Override
-    public final long f(long j) {
-        return 0L;
-    }
+    void n(boolean z, float f);
 
-    @Override
-    public final int g() {
-        return -2147483647;
-    }
+    void x();
 }

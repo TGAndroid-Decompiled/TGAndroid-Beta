@@ -1,73 +1,75 @@
 package defpackage;
+public abstract class vbd extends ct2 {
+    public final uh0 k;
 
-import java.util.Random;
-public final class vbd extends Random {
-    public long a;
-    public long b;
+    public vbd(uh0 uh0Var) {
+        this.k = uh0Var;
+    }
 
-    @Override
-    public final int next(int i) {
-        return ((int) nextLong()) >>> (32 - i);
+    public void A(uzb uzbVar) {
+        n(new tm6(uzbVar, (byte) 0));
+    }
+
+    public void B() {
+        y(null, this.k);
     }
 
     @Override
-    public final boolean nextBoolean() {
-        if (nextLong() >= 0) {
-            return true;
-        }
-        return false;
+    public boolean a(tx6 tx6Var) {
+        return this.k.a(tx6Var);
     }
 
     @Override
-    public final void nextBytes(byte[] bArr) {
-        int length = bArr.length;
-        int i = 0;
-        while (i < length) {
-            long nextLong = (int) nextLong();
-            int min = Math.min(length - i, 8);
-            while (true) {
-                int i2 = min - 1;
-                if (min > 0) {
-                    bArr[i] = (byte) nextLong;
-                    nextLong >>>= 8;
-                    i++;
-                    min = i2;
-                }
-            }
-        }
+    public uzb h() {
+        return this.k.h();
     }
 
     @Override
-    public final double nextDouble() {
-        return (nextLong() >>> 11) * 1.1102230246251565E-16d;
+    public final tx6 i() {
+        return this.k.i();
     }
 
     @Override
-    public final float nextFloat() {
-        return (((int) nextLong()) >>> 8) * 5.9604645E-8f;
+    public boolean j() {
+        return this.k.j();
     }
 
     @Override
-    public final int nextInt() {
-        return (int) nextLong();
+    public final void m(nac nacVar) {
+        this.j = dkc.q(null);
+        B();
     }
 
     @Override
-    public final long nextLong() {
-        long j = this.a;
-        long j2 = this.b;
-        long j3 = j + j2;
-        long j4 = j2 ^ j;
-        this.a = (Long.rotateLeft(j, 55) ^ j4) ^ (j4 << 14);
-        this.b = Long.rotateLeft(j4, 36);
-        return j3;
+    public void t(tx6 tx6Var) {
+        this.k.t(tx6Var);
     }
 
     @Override
-    public final void setSeed(long j) {
-        if (this.a == 0 && this.b == 0) {
-            return;
-        }
-        ol4.i("No seed set");
+    public final j47 u(Integer num, j47 j47Var) {
+        Void r1 = (Void) num;
+        return z(j47Var);
+    }
+
+    @Override
+    public final long v(long j, Integer num) {
+        Void r3 = (Void) num;
+        return j;
+    }
+
+    @Override
+    public final int w(int i, Integer num) {
+        Void r2 = (Void) num;
+        return i;
+    }
+
+    @Override
+    public final void x(Integer num, uh0 uh0Var, uzb uzbVar) {
+        Void r1 = (Void) num;
+        A(uzbVar);
+    }
+
+    public j47 z(j47 j47Var) {
+        return j47Var;
     }
 }

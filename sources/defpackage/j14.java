@@ -1,37 +1,75 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.text.method.TransformationMethod;
-import android.view.View;
-public final class j14 implements TransformationMethod {
-    public final TransformationMethod a;
+import android.text.Editable;
+import android.text.Selection;
+import android.text.Spannable;
+import android.text.TextWatcher;
+import android.widget.EditText;
+public final class j14 implements TextWatcher {
+    public final EditText a;
+    public i14 b;
+    public boolean c = true;
 
-    public j14(TransformationMethod transformationMethod) {
-        this.a = transformationMethod;
+    public j14(EditText editText) {
+        this.a = editText;
+    }
+
+    public static void a(EditText editText, int i) {
+        int length;
+        if (i == 1 && editText != null && editText.isAttachedToWindow()) {
+            Editable editableText = editText.getEditableText();
+            int selectionStart = Selection.getSelectionStart(editableText);
+            int selectionEnd = Selection.getSelectionEnd(editableText);
+            pz3 a = pz3.a();
+            if (editableText == null) {
+                length = 0;
+            } else {
+                a.getClass();
+                length = editableText.length();
+            }
+            a.e(0, length, editableText);
+            if (selectionStart >= 0) {
+                if (selectionEnd >= 0) {
+                    Selection.setSelection(editableText, selectionStart, selectionEnd);
+                } else {
+                    Selection.setSelection(editableText, selectionStart);
+                }
+            } else if (selectionEnd >= 0) {
+                Selection.setSelection(editableText, selectionEnd);
+            }
+        }
     }
 
     @Override
-    public final CharSequence getTransformation(CharSequence charSequence, View view) {
-        if (view.isInEditMode()) {
-            return charSequence;
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        EditText editText = this.a;
+        if (!editText.isInEditMode() && this.c && pz3.j != null && i2 <= i3 && (charSequence instanceof Spannable)) {
+            int b = pz3.a().b();
+            if (b != 0) {
+                if (b != 1) {
+                    if (b != 3) {
+                        return;
+                    }
+                } else {
+                    pz3.a().e(i, i3 + i, (Spannable) charSequence);
+                    return;
+                }
+            }
+            pz3 a = pz3.a();
+            i14 i14Var = this.b;
+            if (i14Var == null) {
+                i14Var = new i14(editText);
+                this.b = i14Var;
+            }
+            a.f(i14Var);
         }
-        TransformationMethod transformationMethod = this.a;
-        if (transformationMethod != null) {
-            charSequence = transformationMethod.getTransformation(charSequence, view);
-        }
-        if (charSequence != null && lz3.a().b() == 1) {
-            lz3 a = lz3.a();
-            a.getClass();
-            return a.e(0, charSequence.length(), charSequence);
-        }
-        return charSequence;
     }
 
     @Override
-    public final void onFocusChanged(View view, CharSequence charSequence, boolean z, int i, Rect rect) {
-        TransformationMethod transformationMethod = this.a;
-        if (transformationMethod != null) {
-            transformationMethod.onFocusChanged(view, charSequence, z, i, rect);
-        }
+    public final void afterTextChanged(Editable editable) {
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

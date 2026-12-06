@@ -1,46 +1,50 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class s7c extends Drawable {
-    public final Paint a = new Paint(1);
-    public final RectF b = new RectF();
-    public final int c;
-    public final z7c d;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class s7c implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final f8c b;
 
-    public s7c(z7c z7cVar, int i) {
-        this.d = z7cVar;
-        this.c = i;
+    public s7c(f8c f8cVar, byte b) {
+        this.a = b;
+        this.b = f8cVar;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.b;
-        rectF.set(bounds);
-        float f = this.c;
-        rectF.inset(f, f);
-        float height = rectF.height() / 2.0f;
-        int v0 = lvb.v0(lvb.O5, this.d.e);
-        Paint paint = this.a;
-        paint.setColor(v0);
-        canvas.drawRoundRect(rectF, height, height, paint);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        int i;
+        byte b = this.a;
+        f8c f8cVar = this.b;
+        switch (b) {
+            case 0:
+                f8cVar.b(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                f8cVar.a0 = floatValue;
+                iwb iwbVar = f8cVar.S;
+                if (floatValue > 0.0f) {
+                    i = 0;
+                } else {
+                    i = 8;
+                }
+                iwbVar.setVisibility(i);
+                iwbVar.setAlpha(floatValue);
+                iwbVar.setTranslationY((1.0f - floatValue) * (-ul.M(8.0f)));
+                f8cVar.b(floatValue);
+                int M = ul.M(100.0f) + ul.m + ((int) (ul.M(36.0f) * floatValue));
+                ((FrameLayout.LayoutParams) f8cVar.r.getLayoutParams()).topMargin = M;
+                View view = f8cVar.F;
+                if (view != null) {
+                    ((FrameLayout.LayoutParams) view.getLayoutParams()).topMargin = M;
+                }
+                f8cVar.h.requestLayout();
+                return;
+            default:
+                f8cVar.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+        }
     }
 }

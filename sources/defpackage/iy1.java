@@ -1,22 +1,82 @@
 package defpackage;
 
-import android.view.View;
+import android.app.Activity;
+import android.content.Context;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class iy1 implements jd9 {
-    public final ChatActivityEnterView a;
+public final class iy1 extends h02 {
+    public final ChatActivityEnterView A0;
+    public final byte z0 = 0;
 
-    public iy1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    public iy1(ChatActivityEnterView chatActivityEnterView, Context context, nvb nvbVar) {
+        super(2131231508, nvbVar, context, true);
+        this.A0 = chatActivityEnterView;
     }
 
     @Override
-    public final boolean c(int i, View view) {
-        if (view instanceof aq0) {
-            ChatActivityEnterView chatActivityEnterView = this.a;
-            chatActivityEnterView.setFieldText(((aq0) view).getCommand() + " ");
-            chatActivityEnterView.n0.c();
-            return true;
+    public final boolean b() {
+        switch (this.z0) {
+            case 0:
+                return this.A0.c();
+            default:
+                return super.b();
         }
-        return false;
+    }
+
+    @Override
+    public final boolean c() {
+        byte b = this.z0;
+        ChatActivityEnterView chatActivityEnterView = this.A0;
+        switch (b) {
+            case 0:
+                if (!chatActivityEnterView.c() && chatActivityEnterView.H0 == Integer.MAX_VALUE) {
+                    return true;
+                }
+                return false;
+            default:
+                return !chatActivityEnterView.f4;
+        }
+    }
+
+    @Override
+    public final boolean f() {
+        switch (this.z0) {
+            case 0:
+                kb7 kb7Var = this.A0.M0;
+                if ((kb7Var != null && !kb7Var.u0) || this.w > 0) {
+                    return true;
+                }
+                return false;
+            default:
+                return true;
+        }
+    }
+
+    @Override
+    public final boolean j() {
+        switch (this.z0) {
+            case 0:
+                return this.A0.i6;
+            default:
+                return super.j();
+        }
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        switch (this.z0) {
+            case 0:
+                super.setAlpha(f);
+                int i = ChatActivityEnterView.W7;
+                this.A0.p2();
+                return;
+            default:
+                super.setAlpha(f);
+                return;
+        }
+    }
+
+    public iy1(ChatActivityEnterView chatActivityEnterView, Activity activity, int i, nvb nvbVar) {
+        super(i, nvbVar, activity, true);
+        this.A0 = chatActivityEnterView;
     }
 }

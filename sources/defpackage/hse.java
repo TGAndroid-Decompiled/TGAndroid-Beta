@@ -1,20 +1,17 @@
 package defpackage;
+public final class hse implements nx7 {
+    public static final hse a = new Object();
 
-import android.os.Build;
-import android.widget.EdgeEffect;
-public abstract class hse {
-    public static float a(EdgeEffect edgeEffect) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return jv3.b(edgeEffect);
-        }
-        return 0.0f;
+    static {
+        pvb.y(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, new gwd(1)), 2)), 3)));
     }
 
-    public static float b(EdgeEffect edgeEffect, float f, float f2) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return jv3.c(edgeEffect, f, f2);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
         }
-        iv3.a(edgeEffect, f, f2);
-        return f;
+        throw new ClassCastException();
     }
 }

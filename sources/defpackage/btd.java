@@ -1,20 +1,58 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class btd extends c4 {
-    public static final Parcelable.Creator<btd> CREATOR = new htd((byte) 0);
-    public final int a;
+import java.util.Set;
+public abstract class btd extends srd implements Set, j$.util.Set {
+    public transient jsd b;
 
-    public btd(int i) {
-        this.a = i;
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        q6f.s(parcel, r);
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        for (Object obj : this) {
+            if (obj != null) {
+                i = obj.hashCode();
+            } else {
+                i = 0;
+            }
+            i2 += i;
+        }
+        return i2;
+    }
+
+    @Override
+    public jsd k() {
+        jsd jsdVar = this.b;
+        if (jsdVar == null) {
+            jsd n = n();
+            this.b = n;
+            return n;
+        }
+        return jsdVar;
+    }
+
+    public jsd n() {
+        Object[] array = toArray(srd.a);
+        xrd xrdVar = jsd.b;
+        return jsd.o(array.length, array);
     }
 }

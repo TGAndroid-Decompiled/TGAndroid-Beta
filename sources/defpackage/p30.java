@@ -1,154 +1,93 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.DialogInterface;
-import android.content.Intent;
-import android.net.Uri;
-import android.os.Build;
-import androidx.core.content.FileProvider;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import android.util.Log;
 import java.io.File;
-import org.telegram.messenger.a;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.ProfileActivity;
-public final class p30 implements DialogInterface.OnClickListener {
-    public final byte a;
-    public final Object b;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class p30 implements srf {
+    public long a;
+    public Object b;
+    public Object c;
 
-    public p30(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public p30(File file, long j, byte[] bArr) {
+        byte[] bArr2;
+        this.b = file;
+        this.a = j;
+        if (bArr == null) {
+            bArr2 = null;
+        } else {
+            bArr2 = (byte[]) bArr.clone();
+        }
+        this.c = bArr2;
+    }
+
+    public static String b(long j, String str, String str2) {
+        try {
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("token", str);
+            jSONObject.put("appVersion", str2);
+            jSONObject.put("timestamp", j);
+            return jSONObject.toString();
+        } catch (JSONException e) {
+            Log.w("FirebaseMessaging", "Failed to encode token: " + e);
+            return null;
+        }
+    }
+
+    public static p30 c(String str) {
+        if (TextUtils.isEmpty(str)) {
+            return null;
+        }
+        if (str.startsWith("{")) {
+            try {
+                JSONObject jSONObject = new JSONObject(str);
+                return new p30(jSONObject.getLong("timestamp"), jSONObject.getString("token"), jSONObject.getString("appVersion"));
+            } catch (JSONException e) {
+                Log.w("FirebaseMessaging", "Failed to parse token: " + e);
+                return null;
+            }
+        }
+        return new p30(0L, str, (Object) null);
+    }
+
+    public final q30 a() {
+        Object obj;
+        boolean z;
+        if (!((uzb) this.b).p() && (obj = this.c) != null) {
+            if (((uzb) this.b).b(obj) != -1) {
+                z = true;
+            } else {
+                z = false;
+            }
+            u4f.f(z);
+        }
+        return new q30(this);
     }
 
     @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        c40 c40Var;
-        String str;
-        byte b = this.a;
-        int i2 = 0;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                bw9 bw9Var = (bw9) obj;
-                bw9Var.getClass();
-                m64 m64Var = aqd.c;
-                if (i == 0) {
-                    c40Var = c40.a;
-                } else {
-                    c40Var = c40.b;
-                }
-                m64Var.b(c40Var);
-                ((q30) bw9Var.c).g(2);
-                return;
-            case 1:
-                rl3 rl3Var = (rl3) obj;
-                if (i == 0) {
-                    ak7 messagesStorage = rl3Var.getMessagesStorage();
-                    messagesStorage.a.b(new ph7(messagesStorage, 1, (byte) 3));
-                    return;
-                } else if (i != 1 || rl3Var.f0 == null) {
-                    return;
-                } else {
-                    while (true) {
-                        ql3[] ql3VarArr = rl3Var.f0;
-                        if (i2 < ql3VarArr.length) {
-                            ql3 ql3Var = ql3VarArr[i2];
-                            if (ql3Var.s == 0 && ql3Var.getVisibility() == 0) {
-                                mh3 n3 = rl3.n3(rl3Var.f0[i2]);
-                                nl3 nl3Var = rl3Var.f0[i2].a;
-                                int i3 = nl3.C3;
-                                nl3Var.I1(true, n3);
-                            }
-                            i2++;
-                        } else {
-                            return;
-                        }
-                    }
-                }
-                break;
-            case 2:
-                cm6 cm6Var = (cm6) obj;
-                if (i == 0) {
-                    e21.a = !e21.a;
-                    a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("logsEnabled", e21.a).commit();
-                    c41 b0 = c41.b0(cm6Var.h0);
-                    if (e21.a) {
-                        str = "Logs enabled.";
-                    } else {
-                        str = "Logs disabled.";
-                    }
-                    b0.Q(2131623982, 36, str).j();
-                    if (e21.a) {
-                        xq8.q(a.s, new StringBuilder("app start time = "));
-                        try {
-                            ef4.b("buildVersion = " + a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode);
-                            return;
-                        } catch (Exception e) {
-                            ef4.g(e, true);
-                            return;
-                        }
-                    }
-                    return;
-                }
-                ProfileActivity.m3(cm6Var.h0.getParentActivity(), false);
-                return;
-            case 3:
-                k78 k78Var = (k78) obj;
-                if (i == 0) {
-                    k78Var.x = "male";
-                    k78Var.Z[4].setText(ag6.M0(2131747182, null));
-                    return;
-                } else if (i == 1) {
-                    k78Var.x = "female";
-                    k78Var.Z[4].setText(ag6.M0(2131747243, null));
-                    return;
-                } else {
-                    return;
-                }
-            case 4:
-                ((VoIPService) obj).lambda$toggleSpeakerphoneOrShowRouteSheet$90(dialogInterface, i);
-                return;
-            default:
-                rn2 rn2Var = (rn2) obj;
-                w3d w3dVar = (w3d) rn2Var.e;
-                Activity activity = (Activity) rn2Var.c;
-                try {
-                    if (i == 0) {
-                        try {
-                            Intent intent = new Intent("android.media.action.IMAGE_CAPTURE");
-                            File r0 = pl.r0(null, false);
-                            if (r0 != null) {
-                                if (Build.VERSION.SDK_INT >= 24) {
-                                    a.d();
-                                    intent.putExtra("output", FileProvider.c(activity, "org.telegram.messenger.beta.provider", r0));
-                                    intent.addFlags(2);
-                                    intent.addFlags(1);
-                                } else {
-                                    intent.putExtra("output", Uri.fromFile(r0));
-                                }
-                                rn2Var.b = r0.getAbsolutePath();
-                            }
-                            activity.startActivityForResult(intent, 10);
-                            return;
-                        } catch (Exception e2) {
-                            ef4.g(e2, true);
-                            return;
-                        }
-                    } else if (i == 1) {
-                        rn2Var.C();
-                        return;
-                    } else if (i == 2) {
-                        w3dVar.a();
-                        return;
-                    } else if (i == 3) {
-                        w3dVar.b(null, null, false);
-                        return;
-                    } else {
-                        return;
-                    }
-                } catch (Exception e3) {
-                    ef4.g(e3, true);
-                    return;
-                }
-        }
+    public final jy zza() {
+        long j = this.a;
+        ?? obj = new Object();
+        obj.c = yhf.TYPE_THIN;
+        g0e g0eVar = new g0e((byte) 11);
+        g0eVar.d = ((xze) this.b).e.a();
+        g0eVar.b = (pif) this.c;
+        g0eVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
+        obj.e = new oof(g0eVar);
+        return new jy((ng4) obj, 0);
+    }
+
+    public p30() {
+        this.a = 0L;
+        this.b = uzb.a;
+        this.c = null;
+    }
+
+    public p30(long j, Object obj, Object obj2) {
+        this.b = obj;
+        this.c = obj2;
+        this.a = j;
     }
 }

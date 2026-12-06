@@ -1,36 +1,38 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class ig7 extends a81 {
-    public final kh7 e;
+import org.telegram.tgnet.tl.TL_account;
+public final class ig7 implements mkc {
+    public final byte a;
+    public final qh7 b;
 
-    public ig7(kh7 kh7Var) {
-        this.e = kh7Var;
+    public ig7(qh7 qh7Var, byte b) {
+        this.a = b;
+        this.b = qh7Var;
     }
 
     @Override
-    public final void e(int i, Object obj, yjc yjcVar) {
-        Integer num = (Integer) obj;
-        this.e.getMessagesStorage().a.b(new gg7(i, (f) yjcVar, (byte) 0));
-    }
-
-    @Override
-    public final void f(int i, Object obj, long j, z71 z71Var) {
-        Integer num = (Integer) obj;
-        TLRPC.TL_help_getAppConfig tL_help_getAppConfig = new TLRPC.TL_help_getAppConfig();
-        tL_help_getAppConfig.hash = (int) j;
-        this.e.getConnectionsManager().sendRequest(tL_help_getAppConfig, new hg7(z71Var, (byte) 0));
-    }
-
-    @Override
-    public final void g(int i, Object obj, Object obj2) {
-        Integer num = (Integer) obj;
-        ak7.a0(i).a.b(new en3(i, (TLRPC.TL_help_appConfig) obj2, (byte) 26));
-    }
-
-    @Override
-    public final boolean j(Object obj) {
-        Integer num = (Integer) obj;
-        return false;
+    public final void a(Object obj) {
+        byte b = this.a;
+        qh7 qh7Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.messages_AvailableEffects messages_availableeffects = (TLRPC.messages_AvailableEffects) obj;
+                if (qh7Var.b5 != messages_availableeffects) {
+                    qh7Var.b5 = messages_availableeffects;
+                    if (messages_availableeffects != null) {
+                        jm.g(qh7Var.currentAccount).f(qh7Var.b5.documents);
+                    }
+                    qh7Var.getNotificationCenter().k(221, new Object[0]);
+                }
+                qh7Var.a5 = false;
+                return;
+            case 1:
+                ul.e3(new od7(qh7Var, (TLRPC.TL_help_appConfig) obj, (byte) 2));
+                return;
+            default:
+                ul.e3(new id7(qh7Var, (TL_account.TL_webBrowserSettings) obj, (byte) 0));
+                return;
+        }
     }
 }

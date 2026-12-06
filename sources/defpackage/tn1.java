@@ -1,55 +1,44 @@
 package defpackage;
-public final class tn1 implements lv2 {
+public final class tn1 implements Runnable {
     public final byte a;
-    public final bw1 b;
+    public final gw1 b;
+    public final o1a c;
+    public final String d;
 
-    public tn1(bw1 bw1Var, byte b) {
+    public tn1(gw1 gw1Var, o1a o1aVar, String str, byte b) {
         this.a = b;
-        this.b = bw1Var;
+        this.b = gw1Var;
+        this.c = o1aVar;
+        this.d = str;
     }
 
     @Override
-    public final void accept(Object obj) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        o1a o1aVar = this.c;
+        gw1 gw1Var = this.b;
+        switch (b) {
             case 0:
-                Integer num = (Integer) obj;
-                int intValue = num.intValue();
-                bw1 bw1Var = this.b;
-                if (intValue == 0) {
-                    bw1Var.A1 = 0;
-                    bw1Var.kd(true);
-                    bw1Var.getMessagesController().B3(bw1Var.l6, bw1Var.c());
-                    return;
-                }
-                bw1Var.kd(true);
-                bw1Var.k(num.intValue(), 0, false, 0, true, 0);
+                o1aVar.dismiss();
+                ul.g(str);
+                h41.b0(gw1Var).i(fg6.M0(2131746010, null)).j();
                 return;
             case 1:
-                Integer num2 = (Integer) obj;
-                int intValue2 = num2.intValue();
-                bw1 bw1Var2 = this.b;
-                if (intValue2 == 0) {
-                    bw1Var2.B1 = 0;
-                    bw1Var2.jd(true);
-                    bw1Var2.getMessagesController().A3(bw1Var2.l6, bw1Var2.c());
-                    return;
-                }
-                int i = bw1Var2.B1 - 1;
-                bw1Var2.B1 = i;
-                if (i <= 0) {
-                    bw1Var2.getMessagesController().A3(bw1Var2.l6, bw1Var2.c());
-                }
-                bw1Var2.jd(true);
-                bw1Var2.k(num2.intValue(), 0, false, 0, true, 0);
+                gw1Var.getClass();
+                o1aVar.dismiss();
+                ul.g(str);
+                h41.b0(gw1Var).i(fg6.M0(2131742794, null)).j();
+                return;
+            case 2:
+                o1aVar.dismiss();
+                ul.g("@".concat(str));
+                h41.b0(gw1Var).i(fg6.M0(2131743262, null)).j();
                 return;
             default:
-                boolean booleanValue = ((Boolean) obj).booleanValue();
-                bw1 bw1Var3 = this.b;
-                bw1Var3.x7 = booleanValue;
-                if (!booleanValue) {
-                    bw1Var3.N6();
-                    return;
-                }
+                o1aVar.dismiss();
+                ul.g(str);
+                h41.b0(gw1Var).i(fg6.M0(2131752527, null)).j();
                 return;
         }
     }

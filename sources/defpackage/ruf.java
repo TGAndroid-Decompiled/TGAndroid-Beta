@@ -1,56 +1,48 @@
 package defpackage;
 
-import java.util.HashSet;
-import java.util.Iterator;
-public final class ruf {
-    public final ne1 a;
+import java.util.Map;
+import java.util.Set;
+public abstract class ruf implements lqd {
+    public transient adf a;
+    public transient e3 b;
 
-    public ruf(ne1 ne1Var) {
-        this.a = ne1Var;
+    public final Map a() {
+        e3 e3Var = this.b;
+        if (e3Var == null) {
+            yuf yufVar = (yuf) this;
+            e3 e3Var2 = new e3(yufVar, yufVar.c, (byte) 1);
+            this.b = e3Var2;
+            return e3Var2;
+        }
+        return e3Var;
     }
 
-    public final void a() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((ruf) it.next()).a();
+    public final Set b() {
+        adf adfVar = this.a;
+        if (adfVar == null) {
+            yuf yufVar = (yuf) this;
+            adf adfVar2 = new adf(yufVar, yufVar.c);
+            this.a = adfVar2;
+            return adfVar2;
         }
+        return adfVar;
     }
 
-    public final void b(int i) {
-        ne1 ne1Var = this.a;
-        ne1.g(ne1Var, i);
-        ne1Var.d(i);
-        Iterator it = new HashSet(ne1Var.d).iterator();
-        while (it.hasNext()) {
-            ((ruf) it.next()).b(i);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (!(obj instanceof lqd)) {
+            return false;
+        }
+        return a().equals(((ruf) ((lqd) obj)).a());
     }
 
-    public final void c() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((ruf) it.next()).c();
-        }
+    public final int hashCode() {
+        return ((gr2) ((e3) a()).d).hashCode();
     }
 
-    public final void d() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((ruf) it.next()).d();
-        }
-    }
-
-    public final void e() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((ruf) it.next()).e();
-        }
-    }
-
-    public final void f() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((ruf) it.next()).f();
-        }
+    public final String toString() {
+        return ((gr2) ((e3) a()).d).toString();
     }
 }

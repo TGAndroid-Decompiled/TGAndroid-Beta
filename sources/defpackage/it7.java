@@ -1,29 +1,17 @@
 package defpackage;
-public final class it7 implements Runnable {
-    public final byte a;
-    public final rt7 b;
+public final class it7 extends bc9 {
+    public static final it7 c;
 
-    public it7(rt7 rt7Var, byte b) {
-        this.a = b;
-        this.b = rt7Var;
+    static {
+        ?? exc = new Exception();
+        c = exc;
+        exc.setStackTrace(bc9.b);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        rt7 rt7Var = this.b;
-        switch (b) {
-            case 0:
-            case 2:
-                rt7Var.c();
-                return;
-            case 1:
-                rt7Var.getClass();
-                rt7Var.i = new it7(rt7Var, (byte) 2);
-                return;
-            default:
-                rt7Var.o();
-                return;
+    public static it7 a() {
+        if (bc9.a) {
+            return new Exception();
         }
+        return c;
     }
 }

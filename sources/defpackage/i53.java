@@ -1,142 +1,41 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-import org.telegram.ui.PhotoViewer;
-public final class i53 implements r53 {
-    public final byte a;
-    public final FrameLayout b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class i53 extends c4 {
+    public static final Parcelable.Creator<i53> CREATOR = new pmd((byte) 0);
+    public final String a;
+    public final String b;
 
-    public i53(FrameLayout frameLayout, byte b) {
-        this.a = b;
-        this.b = frameLayout;
+    public i53(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof i53)) {
+            return false;
+        }
+        i53 i53Var = (i53) obj;
+        if (o3f.a(this.a, i53Var.a) && o3f.a(this.b, i53Var.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
     @Override
-    public final boolean a() {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                k53 k53Var = (k53) frameLayout;
-                k53Var.d.invalidate();
-                return k53Var.f.j();
-            case 1:
-                p53 p53Var = (p53) frameLayout;
-                p53Var.e.invalidate();
-                return p53Var.h.j();
-            default:
-                re8 re8Var = ((se8) frameLayout).a;
-                if (re8Var != null) {
-                    PhotoViewer photoViewer = ((dh8) re8Var).a;
-                    Drawable[] drawableArr = PhotoViewer.e9;
-                    return photoViewer.K();
-                }
-                return false;
-        }
-    }
-
-    @Override
-    public final void b() {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                ((k53) frameLayout).f.o();
-                return;
-            case 1:
-                ((p53) frameLayout).h.o();
-                return;
-            default:
-                ((se8) frameLayout).b.o();
-                return;
-        }
-    }
-
-    @Override
-    public final void c() {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                ((k53) frameLayout).f.a.g(1, true);
-                return;
-            case 1:
-                ((p53) frameLayout).h.a.g(1, true);
-                return;
-            default:
-                ((se8) frameLayout).b.a.g(1, true);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean d() {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                k53 k53Var = (k53) frameLayout;
-                h53 h53Var = k53Var.f;
-                boolean m = h53Var.m(-90.0f);
-                h53Var.i();
-                k53Var.d.invalidate();
-                return m;
-            case 1:
-                p53 p53Var = (p53) frameLayout;
-                h53 h53Var2 = p53Var.h;
-                boolean m2 = h53Var2.m(-90.0f);
-                h53Var2.i();
-                p53Var.e.invalidate();
-                return m2;
-            default:
-                re8 re8Var = ((se8) frameLayout).a;
-                if (re8Var == null) {
-                    return false;
-                }
-                PhotoViewer photoViewer = ((dh8) re8Var).a;
-                Drawable[] drawableArr = PhotoViewer.e9;
-                return photoViewer.L(-90.0f, false, null);
-        }
-    }
-
-    @Override
-    public final void e() {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                ((k53) frameLayout).f.k();
-                return;
-            case 1:
-                ((p53) frameLayout).h.k();
-                return;
-            default:
-                ((se8) frameLayout).b.k();
-                return;
-        }
-    }
-
-    @Override
-    public final void f(float f) {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                ((k53) frameLayout).f.setRotation(f);
-                return;
-            case 1:
-                ((p53) frameLayout).h.setRotation(f);
-                return;
-            default:
-                se8 se8Var = (se8) frameLayout;
-                se8Var.b.setRotation(f);
-                re8 re8Var = se8Var.a;
-                if (re8Var != null) {
-                    ((dh8) re8Var).b(false);
-                    return;
-                }
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.l(parcel, 1, this.a);
+        u6f.l(parcel, 2, this.b);
+        u6f.s(parcel, r);
     }
 }

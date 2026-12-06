@@ -1,38 +1,28 @@
 package defpackage;
 public abstract class l1f {
-    public static int a(rk0 rk0Var, boolean z) {
-        byte b;
-        int i = rk0Var.b;
-        int i2 = rk0Var.c;
-        if (!z) {
-            i2 = i;
-            i = i2;
+    public static long[] a(long[]... jArr) {
+        boolean z;
+        long j = 0;
+        for (long[] jArr2 : jArr) {
+            j += jArr2.length;
         }
-        byte[][] bArr = (byte[][]) rk0Var.d;
-        int i3 = 0;
-        for (int i4 = 0; i4 < i2; i4++) {
-            byte b2 = -1;
-            int i5 = 0;
-            for (int i6 = 0; i6 < i; i6++) {
-                if (z) {
-                    b = bArr[i4][i6];
-                } else {
-                    b = bArr[i6][i4];
-                }
-                if (b == b2) {
-                    i5++;
-                } else {
-                    if (i5 >= 5) {
-                        i3 += i5 - 2;
-                    }
-                    i5 = 1;
-                    b2 = b;
-                }
-            }
-            if (i5 >= 5) {
-                i3 = (i5 - 2) + i3;
-            }
+        int i = (int) j;
+        if (j == i) {
+            z = true;
+        } else {
+            z = false;
         }
-        return i3;
+        u4f.d(j, "the total number of elements (%s) in the arrays must fit in an int", z);
+        long[] jArr3 = new long[i];
+        int i2 = 0;
+        for (long[] jArr4 : jArr) {
+            System.arraycopy(jArr4, 0, jArr3, i2, jArr4.length);
+            i2 += jArr4.length;
+        }
+        return jArr3;
+    }
+
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

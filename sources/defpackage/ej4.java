@@ -1,36 +1,27 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class ej4 extends AnimatorListenerAdapter {
+import android.animation.ValueAnimator;
+public final class ej4 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final kj4 b;
+    public final lj4 b;
 
-    public ej4(kj4 kj4Var, byte b) {
+    public ej4(lj4 lj4Var, byte b) {
         this.a = b;
-        this.b = kj4Var;
+        this.b = lj4Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        kj4 kj4Var = this.b;
+        lj4 lj4Var = this.b;
         switch (b) {
             case 0:
-                if (kj4Var.D0 == animator) {
-                    kj4Var.D0 = null;
-                    return;
-                }
+                lj4Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lj4Var.invalidate();
                 return;
             default:
-                kj4Var.W = kj4Var.e0;
-                kj4Var.d0 = kj4Var.h0;
-                kj4Var.a0 = kj4Var.f0;
-                kj4Var.b0 = kj4Var.g0;
-                kj4Var.e0 = -1;
-                kj4Var.f0 = -1;
-                kj4Var.g0 = -1;
-                kj4Var.h0 = -1;
+                lj4Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lj4Var.invalidate();
                 return;
         }
     }

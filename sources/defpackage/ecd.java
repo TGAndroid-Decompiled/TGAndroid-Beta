@@ -1,128 +1,215 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Handler;
-import android.os.HandlerThread;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class ecd {
-    public static final HashMap o = new HashMap();
-    public final Context a;
-    public final ndd b;
-    public final String c;
-    public boolean g;
-    public final Intent h;
-    public final vdd i;
-    public nfa m;
-    public IInterface n;
-    public final ArrayList d = new ArrayList();
-    public final HashSet e = new HashSet();
-    public final Object f = new Object();
-    public final rdd k = new IBinder.DeathRecipient() {
-        @Override
-        public final void binderDied() {
-            ecd ecdVar = ecd.this;
-            int i = 0;
-            ecdVar.b.b("reportBinderDeath", new Object[0]);
-            if (ecdVar.j.get() == null) {
-                ecdVar.b.b("%s : Binder has died.", ecdVar.c);
-                ArrayList arrayList = ecdVar.d;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((pdd) obj).a(new RemoteException(String.valueOf(ecdVar.c).concat(" : Binder has died.")));
-                }
-                ecdVar.d.clear();
-                synchronized (ecdVar.f) {
-                    ecdVar.e();
-                }
-                return;
-            }
-            ucc.d();
-        }
-    };
-    public final AtomicInteger l = new AtomicInteger(0);
-    public final WeakReference j = new WeakReference(null);
+import j$.util.Objects;
+import java.util.Arrays;
+public abstract class ecd {
+    public static final int[] a = {1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, 6, 6, 7, 8, 8};
+    public static final int[] b = {-1, 8000, 16000, 32000, -1, -1, 11025, 22050, 44100, -1, -1, 12000, 24000, 48000, -1, -1};
+    public static final int[] c = {64, 112, 128, 192, 224, 256, 384, 448, 512, 640, 768, 896, 1024, 1152, 1280, 1536, 1920, 2048, 2304, 2560, 2688, 2816, 2823, 2944, 3072, 3840, 4096, 6144, 7680};
+    public static final int[] d = {8000, 16000, 32000, 64000, 128000, 22050, 44100, 88200, 176400, 352800, 12000, 24000, 48000, 96000, 192000, 384000};
+    public static final int[] e = {5, 8, 10, 12};
+    public static final int[] f = {6, 9, 12, 15};
+    public static final int[] g = {2, 4, 6, 8};
+    public static final int[] h = {9, 11, 13, 16};
+    public static final int[] i = {5, 8, 10, 12};
 
-    public ecd(Context context, ndd nddVar, String str, Intent intent, vdd vddVar) {
-        this.a = context;
-        this.b = nddVar;
-        this.c = str;
-        this.h = intent;
-        this.i = vddVar;
+    public static int a(byte[] r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ecd.a(byte[]):int");
     }
 
-    public static void b(ecd ecdVar, pdd pddVar) {
-        IInterface iInterface = ecdVar.n;
-        ndd nddVar = ecdVar.b;
-        ArrayList arrayList = ecdVar.d;
-        int i = 0;
-        if (iInterface == null && !ecdVar.g) {
-            nddVar.b("Initiate binding to the service.", new Object[0]);
-            arrayList.add(pddVar);
-            nfa nfaVar = new nfa(ecdVar, (byte) 1);
-            ecdVar.m = nfaVar;
-            ecdVar.g = true;
-            if (!ecdVar.a.bindService(ecdVar.h, nfaVar, 1)) {
-                nddVar.b("Failed to bind to the service.", new Object[0]);
-                ecdVar.g = false;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((pdd) obj).a(new RuntimeException("Failed to bind to the service."));
+    public static int b(int i2) {
+        if (i2 != 2147385345 && i2 != -25230976 && i2 != 536864768 && i2 != -14745368) {
+            if (i2 != 1683496997 && i2 != 622876772) {
+                if (i2 != 1078008818 && i2 != -233094848) {
+                    if (i2 != 1908687592 && i2 != -398277519) {
+                        return 0;
+                    }
+                    return 4;
                 }
-                arrayList.clear();
+                return 3;
             }
-        } else if (ecdVar.g) {
-            nddVar.b("Waiting to bind to the service.", new Object[0]);
-            arrayList.add(pddVar);
+            return 2;
+        }
+        return 1;
+    }
+
+    public static ef1 c(byte[] bArr) {
+        byte[] bArr2;
+        byte b2 = bArr[0];
+        if (b2 != Byte.MAX_VALUE && b2 != 100 && b2 != 64 && b2 != 113) {
+            byte[] copyOf = Arrays.copyOf(bArr, bArr.length);
+            byte b3 = copyOf[0];
+            if (b3 == -2 || b3 == -1 || b3 == 37 || b3 == -14 || b3 == -24) {
+                for (int i2 = 0; i2 < copyOf.length - 1; i2 += 2) {
+                    byte b4 = copyOf[i2];
+                    int i3 = i2 + 1;
+                    copyOf[i2] = copyOf[i3];
+                    copyOf[i3] = b4;
+                }
+            }
+            ef1 ef1Var = new ef1(copyOf.length, copyOf);
+            if (copyOf[0] == 31) {
+                ef1 ef1Var2 = new ef1(copyOf.length, copyOf);
+                while (ef1Var2.b() >= 16) {
+                    ef1Var2.n(2);
+                    int f2 = ef1Var2.f(14) & 16383;
+                    int min = Math.min(8 - ef1Var.d, 14);
+                    int i4 = ef1Var.d;
+                    int i5 = (8 - i4) - min;
+                    int i6 = (65280 >> i4) | ((1 << i5) - 1);
+                    byte[] bArr3 = ef1Var.b;
+                    int i7 = ef1Var.c;
+                    byte b5 = (byte) (bArr3[i7] & i6);
+                    bArr3[i7] = b5;
+                    int i8 = 14 - min;
+                    bArr3[i7] = (byte) (b5 | ((f2 >>> i8) << i5));
+                    int i9 = i7 + 1;
+                    while (true) {
+                        bArr2 = ef1Var.b;
+                        if (i8 > 8) {
+                            bArr2[i9] = (byte) (f2 >>> (i8 - 8));
+                            i8 -= 8;
+                            i9++;
+                        }
+                    }
+                    int i10 = 8 - i8;
+                    byte b6 = (byte) (bArr2[i9] & ((1 << i10) - 1));
+                    bArr2[i9] = b6;
+                    bArr2[i9] = (byte) (b6 | ((f2 & ((1 << i8) - 1)) << i10));
+                    ef1Var.n(14);
+                    ef1Var.a();
+                }
+            }
+            ef1Var.j(copyOf.length, copyOf);
+            return ef1Var;
+        }
+        return new ef1(bArr.length, bArr);
+    }
+
+    public static int d(int i2) {
+        int i3;
+        if ((i2 & 1) != 0) {
+            i3 = 1;
         } else {
-            pddVar.run();
+            i3 = 0;
         }
+        if ((i2 & 2) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 4) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 8) != 0) {
+            i3++;
+        }
+        if ((i2 & 16) != 0) {
+            i3++;
+        }
+        if ((i2 & 32) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 64) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 128) != 0) {
+            i3++;
+        }
+        if ((i2 & 256) != 0) {
+            i3++;
+        }
+        if ((i2 & 512) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 1024) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 2048) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 4096) != 0) {
+            i3++;
+        }
+        if ((i2 & 8192) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 16384) != 0) {
+            i3++;
+        }
+        if ((i2 & 32768) != 0) {
+            return i3 + 2;
+        }
+        return i3;
     }
 
-    public final Handler a() {
-        Handler handler;
-        HashMap hashMap = o;
-        synchronized (hashMap) {
-            if (!hashMap.containsKey(this.c)) {
-                HandlerThread handlerThread = new HandlerThread(this.c, 10);
-                handlerThread.start();
-                hashMap.put(this.c, new Handler(handlerThread.getLooper()));
+    public static boolean e(String str) {
+        if (!Objects.equals(str, "audio/vnd.dts") && !Objects.equals(str, "audio/vnd.dts.hd")) {
+            return false;
+        }
+        return true;
+    }
+
+    public static defpackage.gu3 f(byte[] r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ecd.f(byte[]):gu3");
+    }
+
+    public static int g(ef1 ef1Var, int[] iArr) {
+        int i2 = 0;
+        for (int i3 = 0; i3 < 3 && ef1Var.e(); i3++) {
+            i2++;
+        }
+        int i4 = 0;
+        for (int i5 = 0; i5 < i2; i5++) {
+            i4 += 1 << iArr[i5];
+        }
+        return ef1Var.f(iArr[i2]) + i4;
+    }
+
+    public static or4 h(ja4 ja4Var, int i2, or4 or4Var) {
+        int i3;
+        r48 r48Var = new r48(i2);
+        if (ja4Var.d(r48Var.a, 0, i2, true)) {
+            ja4Var.j();
+            int i4 = r48Var.i();
+            if (b(i4) == 1) {
+                if (r48Var.a() >= 10) {
+                    byte[] bArr = new byte[10];
+                    r48Var.k(0, 10, bArr);
+                    int a2 = a(bArr);
+                    if (a2 > 0 && r48Var.c >= a2 + 4) {
+                        r48Var.N(a2);
+                        i4 = r48Var.i();
+                    }
+                }
             }
-            handler = (Handler) hashMap.get(this.c);
+            if (b(i4) == 2 && r48Var.a() >= 7) {
+                int i5 = r48Var.b;
+                byte[] bArr2 = new byte[7];
+                r48Var.k(0, 7, bArr2);
+                r48Var.N(i5);
+                ef1 c2 = c(bArr2);
+                c2.n(42);
+                if (c2.e()) {
+                    i3 = 12;
+                } else {
+                    i3 = 8;
+                }
+                int f2 = c2.f(i3) + 1;
+                if (f2 > 0 && r48Var.a() >= f2) {
+                    byte[] bArr3 = new byte[f2];
+                    r48Var.k(0, f2, bArr3);
+                    String str = f(bArr3).a;
+                    if (str == null) {
+                        str = "audio/vnd.dts.hd";
+                    }
+                    if (Objects.equals(or4Var.t, str)) {
+                        return or4Var;
+                    }
+                    nr4 a3 = or4Var.a();
+                    a3.s = al7.n(str);
+                    return new or4(a3);
+                }
+            }
         }
-        return handler;
-    }
-
-    public final void c(pdd pddVar, TaskCompletionSource taskCompletionSource) {
-        a().post(new tdd(this, pddVar.c(), taskCompletionSource, pddVar));
-    }
-
-    public final void d(TaskCompletionSource taskCompletionSource) {
-        synchronized (this.f) {
-            this.e.remove(taskCompletionSource);
-        }
-        a().post(new dcd(this, (byte) 1));
-    }
-
-    public final void e() {
-        HashSet hashSet = this.e;
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            ((TaskCompletionSource) it.next()).trySetException(new RemoteException(String.valueOf(this.c).concat(" : Binder has died.")));
-        }
-        hashSet.clear();
+        return or4Var;
     }
 }

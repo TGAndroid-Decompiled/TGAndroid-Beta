@@ -1,45 +1,36 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class rg5 extends gab {
-    public final byte L;
+public final class rg5 extends au4 {
+    public final ah5 r;
 
-    public rg5(Context context, View view, int i, hvb hvbVar, byte b) {
-        super(context, view, i, hvbVar);
-        this.L = b;
+    public rg5(ah5 ah5Var, Context context, int i) {
+        super(context, i);
+        this.r = ah5Var;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        switch (this.L) {
-            case 0:
-                super.onAttachedToWindow();
-                this.b.getImageReceiver().w0(false);
-                return;
-            case 1:
-                super.onAttachedToWindow();
-                this.b.getImageReceiver().w0(false);
-                return;
-            default:
-                super.onAttachedToWindow();
-                return;
-        }
+    public final void a(ih5 ih5Var) {
+        super.a(ih5Var);
+        this.r.v0();
     }
 
     @Override
-    public final void setVisibility(int i) {
-        switch (this.L) {
-            case 2:
-                super.setVisibility(i);
-                if (i != 0) {
-                    e(false, false);
-                    return;
-                }
-                return;
-            default:
-                super.setVisibility(i);
-                return;
+    public final void b() {
+        super.b();
+        this.r.v0();
+    }
+
+    @Override
+    public final void c(ih5 ih5Var) {
+        ah5 ah5Var = this.r;
+        if (ih5Var == ah5Var.Y) {
+            ah5Var.Y = null;
         }
+        if (ih5Var == ah5Var.Z) {
+            ah5Var.Z = null;
+        }
+        super.c(ih5Var);
+        ah5Var.v0();
     }
 }

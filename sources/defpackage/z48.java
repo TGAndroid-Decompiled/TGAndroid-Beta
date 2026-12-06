@@ -1,22 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class z48 extends FrameLayout {
-    public final x89 a;
+import org.telegram.ui.PasscodeActivity;
+public final class z48 implements Runnable {
+    public final byte a;
+    public final PasscodeActivity b;
+    public final boolean c;
 
-    public z48(Context context) {
-        super(context);
-        ?? imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setOnClickListener(new is7(this, (byte) 6));
-        int M = pl.M(120.0f);
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(M, M);
-        layoutParams.gravity = 1;
-        addView((View) imageView, layoutParams);
-        setPadding(0, pl.M(32.0f), 0, 0);
-        setLayoutParams(new ge9(-1, -2));
+    public z48(PasscodeActivity passcodeActivity, boolean z, byte b) {
+        this.a = b;
+        this.b = passcodeActivity;
+        this.c = z;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        PasscodeActivity passcodeActivity = this.b;
+        switch (b) {
+            case 0:
+                passcodeActivity.getMediaDataController().o();
+                if (z) {
+                    passcodeActivity.presentFragment(new PasscodeActivity(0), true);
+                    ka6 ka6Var = passcodeActivity.V;
+                    if (ka6Var != null) {
+                        ul.e3(ka6Var);
+                        passcodeActivity.V = null;
+                    }
+                } else {
+                    passcodeActivity.finishFragment();
+                }
+                yt7.e().k(53, new Object[0]);
+                return;
+            default:
+                passcodeActivity.x.e(true, z);
+                ul.r(passcodeActivity.U);
+                return;
+        }
     }
 }

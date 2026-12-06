@@ -1,28 +1,59 @@
 package defpackage;
 
-import android.app.Activity;
-import java.util.ArrayList;
-public final class u3a extends jm3 {
-    public final yk3 l0;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+public final class u3a implements TextWatcher {
+    public final u20 a;
+    public final n7 b;
+    public String c;
+    public boolean d;
+    public boolean e;
 
-    public u3a(yk3 yk3Var, td9 td9Var, Activity activity, int i, int i2) {
-        super(td9Var, activity, i, i2, false, null);
-        this.l0 = yk3Var;
+    public u3a(n7 n7Var, u20 u20Var) {
+        this.a = u20Var;
+        this.b = n7Var;
+    }
+
+    public final void a() {
+        this.e = true;
     }
 
     @Override
-    public final void O(boolean z) {
-        boolean z2;
-        ArrayList arrayList;
-        super.O(z);
-        t3a t3aVar = this.l0.o0;
-        if (!this.c0 && !this.d0 && (arrayList = this.W) != null && arrayList.isEmpty()) {
-            z2 = false;
-        } else {
-            z2 = true;
+    public final void afterTextChanged(Editable editable) {
+        String obj = editable.toString();
+        boolean isEmpty = TextUtils.isEmpty(this.c);
+        boolean isEmpty2 = TextUtils.isEmpty(obj);
+        if (isEmpty && !isEmpty2) {
+            b(true);
         }
-        t3aVar.e(z2, z);
-        t3aVar.d.setText(ag6.M0(2131747845, null));
-        t3aVar.e.setVisibility(8);
+        this.c = obj;
+        this.a.l(this.b);
+        if (!isEmpty && isEmpty2 && !this.e) {
+            b(false);
+        }
+    }
+
+    public final void b(boolean z) {
+        if (this.d != z) {
+            u20 u20Var = this.a;
+            if (!u20Var.c()) {
+                return;
+            }
+            if (z) {
+                u20Var.i();
+            } else {
+                u20Var.h();
+            }
+            this.d = z;
+        }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

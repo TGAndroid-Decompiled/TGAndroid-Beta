@@ -1,37 +1,24 @@
 package defpackage;
-
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stars;
-public final class zz implements View.OnClickListener {
+public final class zz implements Runnable {
     public final byte a;
-    public final long b;
-    public final Context c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+    public final j00 b;
 
-    public zz(Context context, hvb hvbVar, long j, TL_stars.StarGift starGift, ArrayList arrayList) {
-        this.a = (byte) 2;
-        this.c = context;
-        this.d = hvbVar;
-        this.b = j;
-        this.f = starGift;
-        this.e = arrayList;
+    public zz(j00 j00Var, byte b) {
+        this.a = b;
+        this.b = j00Var;
     }
 
     @Override
-    public final void onClick(android.view.View r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zz.onClick(android.view.View):void");
-    }
-
-    public zz(mz0 mz0Var, long j, Context context, Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.f = mz0Var;
-        this.b = j;
-        this.c = context;
-        this.d = obj;
-        this.e = obj2;
+    public final void run() {
+        byte b = this.a;
+        j00 j00Var = this.b;
+        switch (b) {
+            case 0:
+                j00Var.onBackPressed();
+                return;
+            default:
+                j00Var.V0();
+                return;
+        }
     }
 }

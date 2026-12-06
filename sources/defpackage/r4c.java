@@ -1,24 +1,31 @@
 package defpackage;
 
-import android.view.View;
-import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
-import j$.util.Objects;
-public abstract class r4c {
-    public static OnBackInvokedDispatcher a(View view) {
-        return view.findOnBackInvokedDispatcher();
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class r4c extends AnimatorListenerAdapter {
+    public final byte a;
+    public final v4c b;
+
+    public r4c(v4c v4cVar, byte b) {
+        this.a = b;
+        this.b = v4cVar;
     }
 
-    public static OnBackInvokedCallback b(Runnable runnable) {
-        Objects.requireNonNull(runnable);
-        return new hp(runnable, (byte) 5);
-    }
-
-    public static void c(Object obj, Object obj2) {
-        ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(1000000, (OnBackInvokedCallback) obj2);
-    }
-
-    public static void d(Object obj, Object obj2) {
-        ((OnBackInvokedDispatcher) obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        v4c v4cVar = this.b;
+        switch (b) {
+            case 0:
+                v4cVar.w = 0;
+                v4cVar.n.setVisibility(8);
+                return;
+            case 1:
+                v4cVar.w = 0;
+                return;
+            default:
+                v4cVar.G.setVisibility(8);
+                return;
+        }
     }
 }

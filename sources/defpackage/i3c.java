@@ -1,42 +1,22 @@
 package defpackage;
-public enum i3c extends f4c {
+public enum i3c extends m4c {
     public i3c() {
-        super("CommentEndBang", 49);
+        super("MarkupDeclarationOpen", 43);
     }
 
     @Override
-    public final void c(p1c p1cVar, jl1 jl1Var) {
-        f1c f1cVar = p1cVar.n;
-        char d = jl1Var.d();
-        e3c e3cVar = f4c.k0;
-        if (d != 0) {
-            if (d != '-') {
-                a2c a2cVar = f4c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        StringBuilder sb = f1cVar.e;
-                        sb.append("--!");
-                        sb.append(d);
-                        p1cVar.c = e3cVar;
-                        return;
-                    }
-                    p1cVar.l(this);
-                    p1cVar.i();
-                    p1cVar.c = a2cVar;
-                    return;
-                }
-                p1cVar.i();
-                p1cVar.c = a2cVar;
-                return;
-            }
-            f1cVar.e.append("--!");
-            p1cVar.c = f4c.l0;
-            return;
+    public final void c(w1c w1cVar, pl1 pl1Var) {
+        if (pl1Var.k("--")) {
+            w1cVar.n.s();
+            w1cVar.c = m4c.i0;
+        } else if (pl1Var.l("DOCTYPE")) {
+            w1cVar.c = m4c.o0;
+        } else if (pl1Var.k("[CDATA[")) {
+            w1cVar.e();
+            w1cVar.c = m4c.E0;
+        } else {
+            w1cVar.m(this);
+            w1cVar.a(m4c.g0);
         }
-        p1cVar.m(this);
-        StringBuilder sb2 = f1cVar.e;
-        sb2.append("--!");
-        sb2.append((char) 65533);
-        p1cVar.c = e3cVar;
     }
 }

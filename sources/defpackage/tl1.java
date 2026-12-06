@@ -1,26 +1,14 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
 public final class tl1 {
-    public final byte a;
-    public int b;
-    public float c;
-    public float d;
-    public ValueAnimator e;
-    public float f = 0.0f;
-    public final vl1 g;
+    public final int a;
+    public final int b;
+    public final int c;
+    public int d;
+    public int e = 255;
 
-    public tl1(vl1 vl1Var, int i) {
-        this.g = vl1Var;
+    public tl1(int i, int i2, int i3) {
         this.a = i;
-    }
-
-    public final void a() {
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.e = ofFloat;
-        ofFloat.setDuration(600L);
-        this.e.setInterpolator(ng0.D1);
-        this.e.addUpdateListener(new g0(this, (byte) 28));
-        this.e.start();
+        this.b = i2;
+        this.c = i3;
     }
 }

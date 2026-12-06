@@ -1,16 +1,12 @@
 package defpackage;
+public final class mq5 {
+    public static final vq8 c = new vq8("|S||P|");
+    public static final vq8 d = new vq8("|S|id");
+    public static final String[] e = {"*", "FCM", "GCM", ""};
+    public final nz5 a;
+    public final String b;
 
-import java.util.concurrent.Executor;
-public final class mq5 extends fl7 implements lq5 {
-    public final ab4 f;
-
-    public mq5(cn6 cn6Var, Executor executor, ab4 ab4Var) {
-        super(cn6Var, executor);
-        this.f = ab4Var;
-    }
-
-    @Override
-    public final ab4[] a() {
-        return new ab4[]{this.f};
+    public mq5(defpackage.ol4 r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mq5.<init>(ol4):void");
     }
 }

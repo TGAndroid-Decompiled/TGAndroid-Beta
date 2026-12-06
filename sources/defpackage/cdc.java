@@ -1,96 +1,115 @@
 package defpackage;
 
-import android.content.Context;
+import android.app.Activity;
+import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
 import android.view.View;
-import android.widget.ImageView;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.ui.ActionBar.e;
-public class cdc extends ly0 {
-    public final int h1;
-    public final GradientDrawable i1;
-    public final qdc j1;
-    public int k1;
+public final class cdc extends View {
+    public final d99 a;
+    public final zn b;
+    public final Paint c;
+    public final Paint d;
+    public final z51 e;
+    public boolean f;
+    public final zm h;
 
-    public cdc(Context context, e eVar, qdc qdcVar, hvb hvbVar) {
-        super(1, hvbVar, context, true);
-        this.h1 = pl.M(12.0f);
-        this.i1 = new GradientDrawable();
-        bdc bdcVar = new bdc(this, context);
-        bdcVar.addView(qdcVar, j0f.c(-1.0f, -1));
-        this.b = bdcVar;
-        this.j1 = qdcVar;
-        qdcVar.setParentFragment(eVar);
-        qdcVar.setOnScrollListener(new zcc(this));
+    public cdc(Activity activity) {
+        super(activity);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.e = new z51(this);
+        n63 n63Var = n63.h;
+        this.h = new zm(this, 0L, 240L, n63Var);
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(ul.O(2.66f));
+        paint.setShadowLayer(ul.O(3.0f), 0.0f, ul.M(1.66f), 805306368);
+        paint2.setColor(855638016);
+        d99 d99Var = new d99(2131624044, ul.M(48.0f), ul.M(48.0f), true, null);
+        this.a = d99Var;
+        d99Var.N(this);
+        d99Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
+        d99Var.h = true;
+        d99Var.L(0);
+        d99Var.F(true);
+        d99Var.start();
+        zn znVar = new zn(true, true, false);
+        this.b = znVar;
+        znVar.n(0.3f, 250L, n63Var);
+        znVar.N = ul.q.x;
+        znVar.w(ul.M(14.0f));
+        znVar.u(-1);
+        znVar.s(ul.O(1.33f), ul.M(1.0f), 1073741824);
+        znVar.t(fg6.M0(2131743542, null), true, true);
+        znVar.b = 17;
+    }
+
+    public final void a(boolean z, boolean z2) {
+        int i;
+        this.e.c(z);
+        if (!z && !z2) {
+            i = 2131743542;
+        } else {
+            i = 2131743541;
+        }
+        boolean z3 = true;
+        this.b.t(fg6.M0(i, null), true, true);
+        int i2 = 0;
+        if (!z || z2) {
+            z3 = false;
+        }
+        this.f = z3;
+        d99 d99Var = this.a;
+        if (z3) {
+            if (d99Var.b0 > 34) {
+                d99Var.J(0, false, false);
+            }
+            d99Var.L(33);
+            d99Var.start();
+        } else {
+            if (z2) {
+                i2 = 66;
+            }
+            d99Var.L(i2);
+            d99Var.start();
+        }
+        invalidate();
     }
 
     @Override
-    public final ArrayList P() {
-        ArrayList arrayList = new ArrayList();
-        qdc qdcVar = this.j1;
-        Objects.requireNonNull(qdcVar);
-        s10 s10Var = new s10(qdcVar, (byte) 24);
-        fdc fdcVar = qdcVar.h;
-        arrayList.add(new lwb(fdcVar.a, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (kwb) null, lvb.O5));
-        arrayList.add(new lwb(fdcVar.b, 8, (Class[]) null, (Paint) null, (Drawable[]) null, (kwb) null, lvb.Q5));
-        pdc pdcVar = qdcVar.s;
-        gdc gdcVar = qdcVar.n;
-        pdcVar.getClass();
-        hb4.a(arrayList, s10Var);
-        arrayList.add(new lwb(gdcVar, 4, new Class[]{eb4.class}, new String[]{"delButton"}, (Drawable[]) null, (kwb) null, lvb.Ii));
-        arrayList.add(new lwb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, s10Var, lvb.Ei));
-        arrayList.add(new lwb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, s10Var, lvb.Hi));
-        gcb gcbVar = qdcVar.w;
-        gcbVar.getClass();
-        hb4.a(arrayList, s10Var);
-        int i = lvb.Lf;
-        arrayList.add(new lwb(gdcVar, 4, new Class[]{bbb.class}, new String[]{"textView"}, (Drawable[]) null, (kwb) null, i));
-        arrayList.add(new lwb(gdcVar, 4, new Class[]{bbb.class}, new String[]{"urlTextView"}, (Drawable[]) null, (kwb) null, i));
-        arrayList.add(new lwb(gdcVar, 8, new Class[]{bbb.class}, new String[]{"buttonView"}, (Drawable[]) null, (kwb) null, lvb.Nf));
-        arrayList.add(new lwb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, s10Var, lvb.Mf));
-        arrayList.add(new lwb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, s10Var, i));
-        ImageView imageView = gcbVar.M;
-        int i2 = lvb.Df;
-        arrayList.add(new lwb(imageView, 8, (Class[]) null, (Paint) null, (Drawable[]) null, (kwb) null, i2));
-        arrayList.add(new lwb(gcbVar.N, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (kwb) null, i2));
-        arrayList.add(new lwb(qdcVar.f, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (kwb) null, lvb.V5));
-        arrayList.add(new lwb(qdcVar.x, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (kwb) null, lvb.h5));
-        return arrayList;
+    public final void dispatchDraw(Canvas canvas) {
+        float M = ul.M(30.0f);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float d = (this.h.d(this.f) * ul.M(3.0f)) + M;
+        canvas.drawCircle(width, height, d, this.d);
+        canvas.drawCircle(width, height, d, this.c);
+        float M2 = ul.M(48.0f) / 2.0f;
+        d99 d99Var = this.a;
+        d99Var.setBounds((int) (width - M2), (int) (height - M2), (int) (width + M2), (int) (M2 + height));
+        d99Var.draw(canvas);
+        int width2 = getWidth();
+        int height2 = getHeight();
+        zn znVar = this.b;
+        znVar.setBounds(0, (int) (height + M + ul.M(7.0f)), width2, height2);
+        znVar.draw(canvas);
     }
 
     @Override
-    public void dismiss() {
-        super.dismiss();
-        qdc qdcVar = this.j1;
-        rt7 f = rt7.f(qdcVar.a);
-        f.n(qdcVar, rt7.z0);
-        f.n(qdcVar, rt7.B0);
-        rt7.e().k(rt7.m1, 2);
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(i, ul.M(120.0f));
     }
 
     @Override
-    public final void n0(boolean z) {
-        this.p0 = true;
-    }
-
-    @Override
-    public final void show() {
-        super.show();
-        rt7.e().k(rt7.l1, 2);
-    }
-
-    @Override
-    public final void x(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(lvb.zj));
-        hashSet.add(Integer.valueOf(lvb.h5));
-    }
-
-    @Override
-    public final boolean z() {
-        return false;
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.b && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

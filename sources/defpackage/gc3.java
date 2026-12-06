@@ -1,8 +1,23 @@
 package defpackage;
-public final class gc3 {
-    public final ic3 a;
+public final class gc3 implements pc6 {
+    public final byte a = 1;
+    public final foc b;
 
-    public gc3(ic3 ic3Var, q10 q10Var) {
-        this.a = ic3Var;
+    @Override
+    public final void invoke(Object obj) {
+        switch (this.a) {
+            case 0:
+                foc focVar = this.b;
+                ((jk) obj).s(focVar);
+                int i = focVar.a;
+                return;
+            default:
+                ((vm8) obj).b(this.b);
+                return;
+        }
+    }
+
+    public gc3(foc focVar) {
+        this.b = focVar;
     }
 }

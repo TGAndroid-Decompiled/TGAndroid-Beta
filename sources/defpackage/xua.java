@@ -1,57 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.View;
-public class xua extends h96 {
-    public final j63 r;
-    public int s;
-    public float t;
+import org.telegram.tgnet.TLRPC;
+public final class xua implements Runnable {
+    public final byte a;
+    public final TLRPC.Document b;
+    public final int c;
+    public final k97 d;
+    public final qd2 e;
+    public final TLRPC.TL_messages_stickerSet f;
 
-    public xua(Context context) {
-        super(context);
-        this.r = j63.f;
-        this.t = 1.0f;
+    public xua(TLRPC.Document document, int i, k97 k97Var, qd2 qd2Var, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, byte b) {
+        this.a = b;
+        this.b = document;
+        this.c = i;
+        this.d = k97Var;
+        this.e = qd2Var;
+        this.f = tL_messages_stickerSet;
     }
 
     @Override
-    public final void g(View view, pe9 pe9Var) {
-        int j = j(o(), view);
-        int k = k(p(), view);
-        int m = m((int) Math.sqrt((k * k) + (j * j)));
-        if (m > 0) {
-            pe9Var.b(-j, -k, m, this.r);
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.f;
+        qd2 qd2Var = this.e;
+        k97 k97Var = this.d;
+        int i = this.c;
+        TLRPC.Document document = this.b;
+        switch (b) {
+            case 0:
+                ss3.q(i).a(df4.s(null, document), k97Var, qd2Var);
+                df4.H(i).Z(document, tL_messages_stickerSet, 1, 1);
+                return;
+            default:
+                ss3.q(i).a(df4.s(null, document), k97Var, qd2Var);
+                df4.H(i).Z(document, tL_messages_stickerSet, 1, 1);
+                return;
         }
-        pl.f3(new wua(this, (byte) 0), Math.max(0, m));
-    }
-
-    @Override
-    public final int k(int i, View view) {
-        return super.k(i, view) - this.s;
-    }
-
-    @Override
-    public final int m(int i) {
-        return Math.round(Math.min(super.m(i), 500) * this.t);
-    }
-
-    @Override
-    public final int n(int i) {
-        return Math.round(Math.min(super.n(i), 150) * this.t);
-    }
-
-    @Override
-    public final void q(pe9 pe9Var) {
-        PointF a = a(this.a);
-        if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
-            qe9.b(a);
-            this.k = a;
-            this.o = (int) (a.x * 10000.0f);
-            this.p = (int) (a.y * 10000.0f);
-            pe9Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.r);
-            return;
-        }
-        pe9Var.d = this.a;
-        h();
     }
 }

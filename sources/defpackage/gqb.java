@@ -1,48 +1,25 @@
 package defpackage;
-public final class gqb {
-    public static final gqb e = new gqb(false, new dqb(Integer.MIN_VALUE, -2147483647), jqb.U, 0.0f);
-    public final boolean a;
-    public final dqb b;
-    public final vpb c;
-    public final float d;
 
-    public gqb(boolean z, dqb dqbVar, vpb vpbVar, float f) {
-        this.a = z;
-        this.b = dqbVar;
-        this.c = vpbVar;
-        this.d = f;
+import android.util.Pair;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+public final class gqb extends ArrayList {
+    public final Class a;
+    public final Class b;
+
+    public gqb(Class cls, Class cls2) {
+        this.a = cls;
+        this.b = cls2;
     }
 
-    public final vpb a(boolean z) {
-        vpb vpbVar = jqb.U;
-        vpb vpbVar2 = this.c;
-        if (vpbVar2 != vpbVar) {
-            return vpbVar2;
+    public final ou9 h() {
+        int size = size();
+        Object[] objArr = (Object[]) Array.newInstance(this.a, size);
+        Object[] objArr2 = (Object[]) Array.newInstance(this.b, size);
+        for (int i = 0; i < size; i++) {
+            objArr[i] = ((Pair) get(i)).first;
+            objArr2[i] = ((Pair) get(i)).second;
         }
-        if (this.d == 0.0f) {
-            if (z) {
-                return jqb.V;
-            }
-            return jqb.W;
-        }
-        return jqb.a0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && gqb.class == obj.getClass()) {
-                gqb gqbVar = (gqb) obj;
-                if (this.c.equals(gqbVar.c) && this.b.equals(gqbVar.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.c.hashCode() + (this.b.hashCode() * 31);
+        return new ou9(objArr, objArr2);
     }
 }

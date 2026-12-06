@@ -1,4 +1,10 @@
 package defpackage;
-public interface ym8 {
-    void d(int i, Object obj);
+public final class ym8 {
+    public final long a;
+    public final long b;
+
+    public ym8(long j, long j2) {
+        this.a = j;
+        this.b = j2;
+    }
 }

@@ -1,123 +1,114 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class kb8 extends ae6 {
-    public final ujb i0;
-    public final wc8 j0;
+import android.app.Activity;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class kb8 implements Runnable {
+    public final byte a;
+    public final dd8 b;
 
-    public kb8(wc8 wc8Var, Context context, ujb ujbVar, jjb jjbVar, View view, FrameLayout frameLayout, ujb ujbVar2) {
-        super(context, ujbVar, jjbVar, view, frameLayout);
-        this.j0 = wc8Var;
-        this.i0 = ujbVar2;
+    public kb8(dd8 dd8Var, byte b) {
+        this.a = b;
+        this.b = dd8Var;
     }
 
     @Override
-    public final void g(long j) {
-        g18 g18Var = this.j0.S1;
-        if (g18Var != null) {
-            ArrayList arrayList = g18Var.h;
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (((f18) arrayList.get(i)).a == j) {
-                    ((f18) arrayList.get(i)).h = true;
-                }
-            }
-        }
-    }
-
-    @Override
-    public final TLRPC.Peer getDefaultSendAs() {
-        ie6 ie6Var = this.i0.B0;
-        if (ie6Var != null) {
-            return ie6Var.l();
-        }
-        return null;
-    }
-
-    @Override
-    public final void h(int i, int i2, long j) {
-        boolean z;
-        g18 g18Var = this.j0.S1;
-        if (g18Var == null) {
-            return;
-        }
-        int i3 = g18Var.a;
-        ArrayList arrayList = g18Var.h;
-        if (arrayList.size() < 5) {
-            z = true;
-        } else {
-            z = false;
-        }
-        arrayList.add(new f18(g18Var, g18Var, i3, j, i2, z));
-        g18Var.invalidate();
-    }
-
-    @Override
-    public final void i() {
-        boolean z;
-        wc8 wc8Var = this.j0;
-        wc8Var.T1.setCount((int) getStarsCount());
-        h18 h18Var = wc8Var.T1;
-        if (this.a0 != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        h18Var.setFilled(z);
-    }
-
-    @Override
-    public final void p(boolean z, boolean z2) {
+    public final void run() {
         float f;
-        if (!z2 || this.g0 != z) {
-            this.g0 = z;
-            ValueAnimator valueAnimator = this.f0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.f0 = null;
-            }
-            su suVar = this.c;
-            suVar.invalidate();
-            float f2 = 1.0f;
-            if (z2) {
-                float alpha = suVar.getAlpha();
-                if (z) {
-                    f2 = 0.0f;
+        byte b = this.a;
+        boolean z = false;
+        dd8 dd8Var = this.b;
+        switch (b) {
+            case 0:
+                dd8Var.b0(true);
+                return;
+            case 1:
+                dd8Var.R0(false);
+                qh7.e1().edit().putInt("taptostorysoundhint", qh7.e1().getInt("taptostorysoundhint", 0) + 1).apply();
+                return;
+            case 2:
+                dd8Var.J1.setVisibility(8);
+                return;
+            case 3:
+                if (!dd8Var.j0.H0) {
+                    dd8Var.Z2 = null;
+                    if (dd8Var.h0 == null) {
+                        uk5 uk5Var = new uk5(dd8Var.getContext(), 3);
+                        uk5Var.o(1.0f, -22.0f);
+                        dd8Var.h0 = uk5Var;
+                        uk5Var.i(qo2.o(qo2.f(0.13f, -16777216, -1), 240));
+                        uk5 uk5Var2 = dd8Var.h0;
+                        uk5Var2.V = false;
+                        uk5Var2.u(fg6.M0(2131746074, null));
+                        dd8Var.h0.setPadding(ul.M(8.0f), 0, ul.M(8.0f), ul.M(1.0f));
+                        kc8 kc8Var = dd8Var.C0;
+                        uk5 uk5Var3 = dd8Var.h0;
+                        if (dd8Var.X1) {
+                            f = 0.0f;
+                        } else {
+                            f = 56.0f;
+                        }
+                        kc8Var.addView(uk5Var3, n0f.d(-1, -2.0f, 85, 0.0f, 0.0f, 0.0f, f));
+                    }
+                    dd8Var.h0.w();
+                    fma.G(true);
+                    return;
                 }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(alpha, f2);
-                this.f0 = ofFloat;
-                ofFloat.addUpdateListener(new zb4(this, (byte) 27));
-                this.f0.addListener(new ki4((byte) 11, this, z));
-                this.f0.setDuration(420L);
-                this.f0.setInterpolator(j63.h);
-                this.f0.start();
-            } else {
-                if (z) {
-                    f = 0.0f;
-                } else {
-                    f = 0.5f;
+                return;
+            case 4:
+                dd8Var.E0();
+                return;
+            case 5:
+                ((ujb) dd8Var.q1).b(true);
+                return;
+            case 6:
+                dd8Var.B0();
+                return;
+            case 7:
+                dd8Var.k3 = 0L;
+                wb8 wb8Var = dd8Var.B1;
+                if (wb8Var != null) {
+                    wb8Var.Q(true);
+                    dd8Var.B1.H2();
+                    dd8Var.b0(true);
+                    return;
                 }
-                this.a.setAlpha(f);
-                if (z) {
-                    f2 = 0.0f;
+                return;
+            case 8:
+                Activity X = ul.X(dd8Var.getContext());
+                if (X != null) {
+                    b58 b58Var = new b58(dd8Var, X, (byte) 15);
+                    dkb dkbVar = ((ujb) dd8Var.q1).d;
+                    ckb ckbVar = dkbVar.A0;
+                    if (ckbVar != null) {
+                        z = ckbVar.release(b58Var);
+                        dkbVar.A0 = null;
+                    }
+                    if (!z) {
+                        ul.f3(b58Var, 80L);
+                        return;
+                    }
+                    return;
                 }
-                suVar.setAlpha(f2);
-            }
-            invalidate();
+                return;
+            case 9:
+                dkb dkbVar2 = ((ujb) dd8Var.q1).d;
+                dkbVar2.i1 = false;
+                dkbVar2.U();
+                return;
+            case 10:
+                dd8Var.y0(null);
+                return;
+            case 11:
+                dkb dkbVar3 = dd8Var.j0;
+                if (dkbVar3 != null) {
+                    dkbVar3.L(new PremiumPreviewFragment(0, "noncontacts"));
+                    return;
+                }
+                return;
+            default:
+                dd8Var.t3 = true;
+                dd8Var.setActive(false);
+                return;
         }
-        to2 to2Var = this.j0.R1;
-        if (to2Var != null) {
-            to2Var.a(z, z2);
-        }
-    }
-
-    @Override
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        this.j0.G0.setVisibility(i);
     }
 }

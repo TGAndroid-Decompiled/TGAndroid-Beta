@@ -1,40 +1,43 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class hh4 implements TextView.OnEditorActionListener {
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+import android.widget.FrameLayout;
+import android.widget.PopupWindow;
+public final class hh4 implements PopupWindow.OnDismissListener {
     public final byte a;
-    public final AlertDialog$Builder b;
+    public final FrameLayout b;
+    public final View c;
+    public final ViewTreeObserver.OnPreDrawListener d;
+    public final ViewGroup e;
 
-    public hh4(AlertDialog$Builder alertDialog$Builder, byte b) {
+    public hh4(ViewGroup viewGroup, View view, FrameLayout frameLayout, ViewTreeObserver.OnPreDrawListener onPreDrawListener, byte b) {
         this.a = b;
-        this.b = alertDialog$Builder;
+        this.e = viewGroup;
+        this.c = view;
+        this.b = frameLayout;
+        this.d = onPreDrawListener;
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+    public final void onDismiss() {
         byte b = this.a;
-        AlertDialog$Builder alertDialog$Builder = this.b;
+        View view = this.c;
+        ViewGroup viewGroup = this.e;
         switch (b) {
             case 0:
-                pl.v1(textView);
-                alertDialog$Builder.a.c(-1).callOnClick();
-                return false;
-            case 1:
-                pl.v1(textView);
-                alertDialog$Builder.a.c(-1).callOnClick();
-                return false;
-            case 2:
-                pl.v1(textView);
-                alertDialog$Builder.a.c(-1).callOnClick();
-                return false;
+                ((ph4) viewGroup).y = null;
+                e91 e91Var = (e91) view;
+                e91Var.animate().cancel();
+                e91Var.animate().alpha(0.0f).setDuration(150L).setListener(new ji2(this, (byte) 26));
+                return;
             default:
-                if (i != 5) {
-                    return false;
-                }
-                alertDialog$Builder.a.c(-1).callOnClick();
-                return true;
+                ((w96) viewGroup).s = null;
+                e91 e91Var2 = (e91) view;
+                e91Var2.animate().cancel();
+                e91Var2.animate().alpha(0.0f).setDuration(150L).setListener(new xw4(this, (byte) 16));
+                return;
         }
     }
 }

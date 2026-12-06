@@ -10,10 +10,10 @@ public abstract class cxe {
         return null;
     }
 
-    public static void b(Parcel parcel, Parcelable parcelable) {
+    public static void b(Parcel parcel, Parcelable parcelable, int i) {
         if (parcelable != null) {
             parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
+            parcelable.writeToParcel(parcel, i);
             return;
         }
         parcel.writeInt(0);

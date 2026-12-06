@@ -1,10 +1,17 @@
 package defpackage;
-public final class rb9 extends o7b {
-    public final Throwable b;
 
-    public rb9(int i, Throwable th) {
-        super(i);
-        th.getClass();
-        this.b = th;
-    }
+import org.telegram.messenger.ImageReceiver;
+public final class rb9 {
+    public ImageReceiver a;
+    public int b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public boolean k;
+    public float l;
 }

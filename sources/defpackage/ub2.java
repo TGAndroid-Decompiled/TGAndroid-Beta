@@ -1,52 +1,32 @@
 package defpackage;
+public final class ub2 implements Runnable {
+    public final byte a;
+    public final hc2 b;
 
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLRPC;
-public final class ub2 extends LinearLayout implements nt7 {
-    public bf0 a;
-    public kf6 b;
-    public int c;
-
-    public final void a() {
-        boolean z;
-        bf0 bf0Var = this.a;
-        int i = this.c;
-        TLRPC.TL_messages_stickerSet q0 = sw6.d0(i).q0("tg_placeholders_android");
-        if (q0 == null) {
-            q0 = sw6.d0(i).o0("tg_placeholders_android");
-        }
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = q0;
-        if (tL_messages_stickerSet != null && tL_messages_stickerSet.documents.size() >= 3) {
-            bf0Var.o(lr5.b(tL_messages_stickerSet.documents.get(2)), "104_104", "tgs", this.b, tL_messages_stickerSet);
-            return;
-        }
-        sw6 d0 = sw6.d0(i);
-        if (tL_messages_stickerSet == null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        d0.e1("tg_placeholders_android", false, z);
-        bf0Var.setImageDrawable(this.b);
+    public ub2(hc2 hc2Var, byte b) {
+        this.a = b;
+        this.b = hc2Var;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == rt7.A0 && "tg_placeholders_android".equals((String) objArr[0])) {
-            a();
+    public final void run() {
+        byte b = this.a;
+        hc2 hc2Var = this.b;
+        switch (b) {
+            case 0:
+                wd wdVar = hc2Var.r;
+                if (wdVar != null) {
+                    wdVar.setOnCancelListener(new gt0(hc2Var, (byte) 7));
+                    hc2Var.showDialog(hc2Var.r);
+                    return;
+                }
+                return;
+            case 1:
+                hc2Var.getMessagesController().e3(0, hc2Var.F, true);
+                return;
+            default:
+                hc2Var.getMessagesController().e3(0, hc2Var.F, true);
+                return;
         }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-        rt7.f(this.c).b(this, rt7.A0);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        rt7.f(this.c).n(this, rt7.A0);
     }
 }

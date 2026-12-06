@@ -1,15 +1,23 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.graphics.Bitmap;
+import android.graphics.Rect;
 public final class t59 {
-    public final byte a;
-    public final String b;
-    public final ArrayList c;
+    public Bitmap a;
+    public int b;
+    public final Rect c = new Rect();
     public int d;
-
-    public t59(int i, String str, ArrayList arrayList) {
-        this.a = i;
-        this.b = str;
-        this.c = arrayList;
-    }
+    public int e;
+    public float f;
+    public boolean[] g;
+    public float[] h;
+    public int i;
+    public int j;
+    public int k;
+    public int l;
+    public float[] m;
+    public float[] n;
+    public float[] o;
+    public boolean[] p;
+    public int[] q;
 }

@@ -1,89 +1,137 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import java.util.regex.Pattern;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class aa extends c4 {
-    public static final Parcelable.Creator<aa> CREATOR = new kmd((byte) 19);
-    public final long a;
-    public final String b;
-    public final long c;
-    public final boolean d;
-    public final String[] e;
-    public final boolean f;
-    public final boolean h;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+public final class aa extends Drawable {
+    public final byte a;
+    public int b;
+    public Object c;
 
-    public aa(long j, String str, long j2, boolean z, String[] strArr, boolean z2, boolean z3) {
-        this.a = j;
-        this.b = str;
-        this.c = j2;
-        this.d = z;
-        this.e = strArr;
-        this.f = z2;
-        this.h = z3;
-    }
-
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            jSONObject.put("id", this.b);
-            long j = this.a;
-            Pattern pattern = re1.a;
-            jSONObject.put("position", j / 1000.0d);
-            jSONObject.put("isWatched", this.d);
-            jSONObject.put("isEmbedded", this.f);
-            jSONObject.put("duration", this.c / 1000.0d);
-            jSONObject.put("expanded", this.h);
-            String[] strArr = this.e;
-            if (strArr != null) {
-                JSONArray jSONArray = new JSONArray();
-                for (String str : strArr) {
-                    jSONArray.put(str);
-                }
-                jSONObject.put("breakClipIds", jSONArray);
-            }
-        } catch (JSONException unused) {
+    public aa(byte b) {
+        this.a = b;
+        switch (b) {
+            case 2:
+                return;
+            default:
+                this.b = 255;
+                return;
         }
-        return jSONObject;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof aa)) {
-            return false;
-        }
-        aa aaVar = (aa) obj;
-        if (re1.d(this.b, aaVar.b) && this.a == aaVar.a && this.c == aaVar.c && this.d == aaVar.d && Arrays.equals(this.e, aaVar.e) && this.f == aaVar.f && this.h == aaVar.h) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode();
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.q(parcel, 2, 8);
-        parcel.writeLong(this.a);
-        q6f.l(parcel, 3, this.b);
-        q6f.q(parcel, 4, 8);
-        parcel.writeLong(this.c);
-        q6f.q(parcel, 5, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        q6f.m(parcel, 6, this.e);
-        q6f.q(parcel, 7, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        q6f.q(parcel, 8, 4);
-        parcel.writeInt(this.h ? 1 : 0);
-        q6f.s(parcel, r);
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return;
+            default:
+                canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), Math.min(getBounds().width(), getBounds().height()) / 2.0f, (Paint) this.c);
+                return;
+        }
+    }
+
+    @Override
+    public final int getAlpha() {
+        switch (this.a) {
+            case 0:
+                return this.b;
+            case 1:
+                return this.b;
+            default:
+                return super.getAlpha();
+        }
+    }
+
+    @Override
+    public final ColorFilter getColorFilter() {
+        switch (this.a) {
+            case 0:
+                return (ColorFilter) this.c;
+            default:
+                return super.getColorFilter();
+        }
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 2:
+                return this.b;
+            default:
+                return super.getIntrinsicHeight();
+        }
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 2:
+                return this.b;
+            default:
+                return super.getIntrinsicWidth();
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return -1;
+            case 1:
+                return -3;
+            default:
+                return -2;
+        }
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                this.b = i;
+                return;
+            case 1:
+                if (this.b != i) {
+                    this.b = i;
+                    ((ty) this.c).run();
+                    return;
+                }
+                return;
+            default:
+                ((Paint) this.c).setAlpha(i);
+                return;
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        switch (this.a) {
+            case 0:
+                this.c = colorFilter;
+                return;
+            case 1:
+            default:
+                return;
+        }
+    }
+
+    public aa(ty tyVar) {
+        this.a = (byte) 1;
+        this.b = 255;
+        this.c = tyVar;
+    }
+
+    private final void a(Canvas canvas) {
+    }
+
+    private final void b(Canvas canvas) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
+    }
+
+    private final void d(ColorFilter colorFilter) {
     }
 }

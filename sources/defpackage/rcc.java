@@ -1,3 +1,3 @@
 package defpackage;
-public interface rcc {
+public final class rcc {
 }

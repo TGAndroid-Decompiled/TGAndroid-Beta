@@ -1,10 +1,6 @@
 package defpackage;
-public final class q77 {
-    public final d47 a;
-    public final gy6 b;
+public interface q77 {
+    void a(y67 y67Var);
 
-    public q77(d47 d47Var, gy6 gy6Var) {
-        this.a = d47Var;
-        this.b = gy6Var;
-    }
+    y67 getItemData();
 }

@@ -1,60 +1,16 @@
 package defpackage;
-public final class v80 {
-    public final int a;
-    public final long b;
+public final class v80 implements nx7 {
+    public static final v80 a = new Object();
+    public static final yd4 b = yd4.c("performance");
+    public static final yd4 c = yd4.c("crashlytics");
+    public static final yd4 d = yd4.c("sessionSamplingRate");
 
-    public v80(int i, long j) {
-        if (i != 0) {
-            this.a = i;
-            this.b = j;
-            return;
-        }
-        b8d.i("Null status");
-        throw null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof v80) {
-                v80 v80Var = (v80) obj;
-                if (xq8.c(this.a, v80Var.a) && this.b == v80Var.b) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        long j = this.b;
-        return ((xq8.F(this.a) ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("BackendResponse{status=");
-        int i = this.a;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        str = "null";
-                    } else {
-                        str = "INVALID_PAYLOAD";
-                    }
-                } else {
-                    str = "FATAL_ERROR";
-                }
-            } else {
-                str = "TRANSIENT_ERROR";
-            }
-        } else {
-            str = "OK";
-        }
-        sb.append(str);
-        sb.append(", nextRequestWaitMillis=");
-        return wx6.q(sb, this.b, "}");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        x83 x83Var = (x83) obj;
+        ox7 ox7Var = (ox7) obj2;
+        ox7Var.a(b, x83Var.a);
+        ox7Var.a(c, x83Var.b);
+        ox7Var.f(d, x83Var.c);
     }
 }

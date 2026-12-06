@@ -1,26 +1,23 @@
 package defpackage;
-public final class oj {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
 
-    public oj(defpackage.hvb r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oj.<init>(hvb):void");
+import android.content.Context;
+import android.os.Vibrator;
+import android.text.Spanned;
+public final class oj extends tm2 {
+    public final Context b;
+
+    public oj(Context context) {
+        super(255);
+        this.b = context;
     }
 
-    public oj(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
-        this.g = i7;
-        this.h = i8;
+    @Override
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        Vibrator vibrator;
+        CharSequence filter = super.filter(charSequence, i, i2, spanned, i3, i4);
+        if (filter != null && charSequence != null && filter.length() != charSequence.length() && (vibrator = (Vibrator) this.b.getSystemService("vibrator")) != null) {
+            vibrator.vibrate(200L);
+        }
+        return filter;
     }
 }

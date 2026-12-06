@@ -1,53 +1,36 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class wi5 extends AnimatorListenerAdapter {
+import android.os.Looper;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
+public final class wi5 implements Executor {
     public final byte a;
-    public final boolean b;
-    public final xi5 c;
+    public final Object b;
 
-    public wi5(xi5 xi5Var, boolean z, byte b) {
-        this.a = b;
-        this.c = xi5Var;
-        this.b = z;
+    public wi5(Looper looper) {
+        this.a = (byte) 0;
+        this.b = new ag9(looper, (byte) 4);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        iw1 iw1Var;
-        su suVar;
+    public final void execute(Runnable runnable) {
         byte b = this.a;
-        float f = 0.0f;
-        boolean z = this.b;
-        xi5 xi5Var = this.c;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                if (z) {
-                    f = 1.0f;
-                }
-                xi5Var.x = f;
-                xi5Var.e.setTranslationY(f * pl.M(48.0f));
-                xi5Var.e.setPadding(0, 0, 0, (int) (xi5Var.x * pl.M(48.0f)));
+                ((ag9) obj).post(runnable);
+                return;
+            case 1:
+                ((ExecutorService) obj).execute(new rz9(runnable, (byte) 0));
                 return;
             default:
-                if (z) {
-                    f = 1.0f;
-                }
-                xi5Var.F = f;
-                xi5Var.n.setScaleX(pl.T1(0.95f, 1.0f, f));
-                xi5Var.n.setScaleY(pl.T1(0.95f, 1.0f, xi5Var.F));
-                js1 js1Var = xi5Var.f;
-                if (js1Var != null && (iw1Var = js1Var.a) != null && (suVar = iw1Var.a4) != null) {
-                    suVar.setScaleX(pl.T1(1.0f, 0.95f, xi5Var.F));
-                    xi5Var.f.a.a4.setScaleY(pl.T1(1.0f, 0.95f, xi5Var.F));
-                }
-                xi5Var.h.setAlpha(xi5Var.F);
-                if (!z) {
-                    xi5Var.h.setVisibility(8);
-                    return;
-                }
+                ((ag9) obj).post(runnable);
                 return;
         }
+    }
+
+    public wi5(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

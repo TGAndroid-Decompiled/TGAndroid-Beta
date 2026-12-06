@@ -1,72 +1,107 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.HashMap;
-import java.util.List;
-public final class ae3 implements m76 {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+public final class ae3 extends AnimatorListenerAdapter {
     public final byte a;
-    public final Object b;
-    public final Object c;
+    public final ef9 b;
+    public final int c;
+    public final View d;
+    public final int e;
+    public final ViewPropertyAnimator f;
+    public final rta h;
 
-    public ae3(Object obj) {
-        this.a = (byte) 2;
-        this.b = obj;
-        ck2 ck2Var = ck2.c;
-        Class<?> cls = obj.getClass();
-        ak2 ak2Var = (ak2) ck2Var.a.get(cls);
-        this.c = ak2Var == null ? ck2Var.a(cls, null) : ak2Var;
+    public ae3(rta rtaVar, ef9 ef9Var, int i, View view, int i2, ViewPropertyAnimator viewPropertyAnimator, byte b) {
+        this.a = b;
+        this.h = rtaVar;
+        this.b = ef9Var;
+        this.c = i;
+        this.d = view;
+        this.e = i2;
+        this.f = viewPropertyAnimator;
     }
 
     @Override
-    public final void b(p76 p76Var, f76 f76Var) {
-        Handler handler;
+    public final void onAnimationCancel(Animator animator) {
         byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
+        int i = this.e;
+        int i2 = this.c;
+        View view = this.d;
         switch (b) {
             case 0:
-                mz3 mz3Var = (mz3) obj;
-                int i = zd3.a[f76Var.ordinal()];
-                if (i != 3) {
-                    if (i == 7) {
-                        zf6.i("ON_ANY must not been send by anybody");
-                        return;
-                    }
-                } else {
-                    if (Build.VERSION.SDK_INT >= 28) {
-                        handler = it2.a(Looper.getMainLooper());
-                    } else {
-                        handler = new Handler(Looper.getMainLooper());
-                    }
-                    handler.postDelayed(new fw((byte) 7), 500L);
-                    mz3Var.a.b(mz3Var);
+                if (i2 != 0) {
+                    view.setTranslationX(0.0f);
                 }
-                m76 m76Var = (m76) obj2;
-                if (m76Var != null) {
-                    m76Var.b(p76Var, f76Var);
-                    return;
-                }
-                return;
-            case 1:
-                if (f76Var == f76.ON_START) {
-                    ((h76) obj).b(this);
-                    ((bp) obj2).g();
+                if (i != 0) {
+                    view.setTranslationY(0.0f);
                     return;
                 }
                 return;
             default:
-                HashMap hashMap = ((ak2) obj2).a;
-                ak2.a((List) hashMap.get(f76Var), p76Var, f76Var, obj);
-                ak2.a((List) hashMap.get(f76.ON_ANY), p76Var, f76Var, obj);
+                if (i2 != 0) {
+                    view.setTranslationX(0.0f);
+                }
+                if (i != 0) {
+                    view.setTranslationY(0.0f);
+                }
+                View view2 = this.b.a;
+                if (view2 instanceof sh3) {
+                    ((sh3) view2).setMoving(false);
+                    return;
+                } else if (view2 instanceof hm3) {
+                    ((hm3) view2).a = false;
+                    return;
+                } else {
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ef9 ef9Var = this.b;
+        rta rtaVar = this.h;
+        ViewPropertyAnimator viewPropertyAnimator = this.f;
+        switch (b) {
+            case 0:
+                viewPropertyAnimator.setListener(null);
+                ee3 ee3Var = (ee3) rtaVar;
+                ee3Var.P(ef9Var);
+                ee3Var.v(ef9Var);
+                ee3Var.z.remove(ef9Var);
+                ee3Var.G();
+                ee3Var.z(ef9Var);
+                return;
+            default:
+                viewPropertyAnimator.setListener(null);
+                wj3 wj3Var = (wj3) rtaVar;
+                wj3Var.v(ef9Var);
+                wj3Var.w.remove(ef9Var);
+                wj3Var.A();
+                View view = ef9Var.a;
+                if (view instanceof sh3) {
+                    ((sh3) view).setMoving(false);
+                } else if (view instanceof hm3) {
+                    ((hm3) view).a = false;
+                }
+                View view2 = this.d;
+                view2.setTranslationX(0.0f);
+                view2.setTranslationY(0.0f);
                 return;
         }
     }
 
-    public ae3(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        byte b = this.a;
+    }
+
+    private final void a(Animator animator) {
+    }
+
+    private final void b(Animator animator) {
     }
 }

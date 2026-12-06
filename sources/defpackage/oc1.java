@@ -1,25 +1,64 @@
 package defpackage;
-public final class oc1 extends un {
-    public final byte e0;
-    public final pc1 f0;
+public final class oc1 extends em0 {
+    public final byte s;
 
-    public oc1(pc1 pc1Var, byte b) {
-        super(true, false, false);
-        this.e0 = b;
-        this.f0 = pc1Var;
+    public oc1(int i, nvb nvbVar) {
+        super(i, nvbVar);
+        this.s = (byte) 2;
     }
 
     @Override
-    public final void invalidateSelf() {
-        byte b = this.e0;
-        pc1 pc1Var = this.f0;
-        switch (b) {
-            case 0:
-                pc1Var.invalidateSelf();
-                return;
+    public final int D0() {
+        switch (this.s) {
+            case 2:
+                if (c()) {
+                    return 301989887;
+                }
+                return 536870912;
             default:
-                pc1Var.invalidateSelf();
-                return;
+                return super.D0();
         }
+    }
+
+    @Override
+    public final int D1() {
+        switch (this.s) {
+            case 2:
+                if (c()) {
+                    return 83886079;
+                }
+                return 536870912;
+            default:
+                return super.D1();
+        }
+    }
+
+    @Override
+    public final int U() {
+        switch (this.s) {
+            case 2:
+                if (c()) {
+                    return 117440511;
+                }
+                return 285212672;
+            default:
+                return super.U();
+        }
+    }
+
+    @Override
+    public final boolean c() {
+        switch (this.s) {
+            case 0:
+            case 1:
+                return true;
+            default:
+                return super.c();
+        }
+    }
+
+    public oc1(nvb nvbVar, int i, float f, byte b) {
+        super(nvbVar, i, f);
+        this.s = b;
     }
 }

@@ -1,92 +1,85 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class uy5 extends khc {
-    public int b;
-    public Object c;
-    public final byte d;
-    public final Iterator e;
-    public final Object f;
+import android.animation.Animator;
+import android.animation.ValueAnimator;
+import android.view.View;
+public final class uy5 implements Animator.AnimatorListener {
+    public final int E;
+    public final ef9 F;
+    public final yy5 G;
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final ef9 e;
+    public final byte f;
+    public final ValueAnimator h;
+    public boolean n;
+    public float r;
+    public float s;
+    public boolean w = false;
+    public boolean x = false;
+    public float y;
 
-    public uy5(wha whaVar) {
-        this();
-        this.d = (byte) 1;
-        this.f = whaVar;
-        this.e = whaVar.a.iterator();
+    public uy5(yy5 yy5Var, ef9 ef9Var, int i, float f, float f2, float f3, float f4, int i2, ef9 ef9Var2) {
+        this.G = yy5Var;
+        this.E = i2;
+        this.F = ef9Var2;
+        this.f = i;
+        this.e = ef9Var;
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+        this.d = f4;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.h = ofFloat;
+        ofFloat.addUpdateListener(new ff0(this, (byte) 7));
+        ofFloat.setTarget(ef9Var.a);
+        ofFloat.addListener(this);
+        this.y = 0.0f;
+    }
+
+    public final void a(Animator animator) {
+        if (!this.x) {
+            this.e.q(true);
+        }
+        this.x = true;
     }
 
     @Override
-    public final boolean hasNext() {
-        boolean z;
-        Object next;
-        if (this.b != 4) {
-            z = true;
-        } else {
-            z = false;
-        }
-        q4f.p(z);
-        int F = xq8.F(this.b);
-        if (F == 0) {
-            return true;
-        }
-        if (F != 2) {
-            this.b = 4;
-            byte b = this.d;
-            Object obj = null;
-            Object obj2 = this.f;
-            Iterator it = this.e;
-            switch (b) {
-                case 0:
-                    while (it.hasNext()) {
-                        next = it.next();
-                        if (((eq8) obj2).apply(next)) {
-                            obj = next;
-                            break;
-                        }
-                    }
-                    this.b = 3;
-                    break;
-                default:
-                    while (it.hasNext()) {
-                        next = it.next();
-                        if (((wha) obj2).b.contains(next)) {
-                            obj = next;
-                            break;
-                        }
-                    }
-                    this.b = 3;
-                    break;
-            }
-            this.c = obj;
-            if (this.b != 3) {
-                this.b = 1;
-                return true;
-            }
-        }
-        return false;
+    public final void onAnimationCancel(Animator animator) {
+        this.y = 1.0f;
     }
 
     @Override
-    public final Object next() {
-        if (hasNext()) {
-            this.b = 2;
-            Object obj = this.c;
-            this.c = null;
-            return obj;
+    public final void onAnimationEnd(Animator animator) {
+        a(animator);
+        if (!this.w) {
+            int i = this.E;
+            ef9 ef9Var = this.F;
+            yy5 yy5Var = this.G;
+            if (i <= 0) {
+                yy5Var.y.a(yy5Var.I, ef9Var);
+            } else {
+                yy5Var.a.add(ef9Var.a);
+                this.n = true;
+                if (i > 0) {
+                    yy5Var.I.post(new dw4(yy5Var, this, i));
+                }
+            }
+            View view = yy5Var.N;
+            View view2 = ef9Var.a;
+            if (view == view2 && view2 == view) {
+                yy5Var.N = null;
+            }
         }
-        ea5.o();
-        return null;
     }
 
-    public uy5(Iterator it, eq8 eq8Var) {
-        this();
-        this.d = (byte) 0;
-        this.e = it;
-        this.f = eq8Var;
+    @Override
+    public final void onAnimationRepeat(Animator animator) {
     }
 
-    public uy5() {
-        super((byte) 0);
-        this.b = 2;
+    @Override
+    public final void onAnimationStart(Animator animator) {
     }
 }

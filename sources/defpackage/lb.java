@@ -1,120 +1,205 @@
 package defpackage;
 
-import java.util.List;
-public final class lb implements ea4 {
-    public final int a;
-    public final l48 d;
-    public final af1 e;
-    public ga4 f;
-    public long g;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public final mb b = new mb(0, null, "audio/mp4a-latm", true);
-    public final l48 c = new l48(2048);
-    public int i = -1;
-    public long h = -1;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class lb extends rz0 {
+    public hhc O1;
+    public TLRPC.TL_channelAdminLogEventsFilter P1;
+    public ArrayList Q1;
+    public qm6 R1;
+    public final boolean S1;
+    public final gs0 T1;
+    public boolean U1;
+    public boolean V1;
+    public boolean W1;
+    public ig1 X1;
+    public int Y1;
 
-    public lb(int i) {
-        this.a = i;
-        l48 l48Var = new l48(10);
-        this.d = l48Var;
-        byte[] bArr = l48Var.a;
-        this.e = new af1(bArr.length, bArr);
+    public lb(e eVar, TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter, qm6 qm6Var, boolean z) {
+        super(eVar.getContext(), eVar, false, true, 2, eVar.getResourceProvider());
+        this.P1 = new TLRPC.TL_channelAdminLogEventsFilter();
+        this.U1 = false;
+        this.V1 = false;
+        this.W1 = false;
+        this.q1 = 0.35f;
+        F();
+        int i = svb.i5;
+        int w0 = svb.w0(i, this.H0);
+        this.Y1 = w0;
+        o0(w0);
+        O0();
+        this.t1 = true;
+        TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter2 = this.P1;
+        if (tL_channelAdminLogEventsFilter != null) {
+            tL_channelAdminLogEventsFilter2.join = tL_channelAdminLogEventsFilter.join;
+            tL_channelAdminLogEventsFilter2.leave = tL_channelAdminLogEventsFilter.leave;
+            tL_channelAdminLogEventsFilter2.edit_rank = tL_channelAdminLogEventsFilter.edit_rank;
+            tL_channelAdminLogEventsFilter2.invite = tL_channelAdminLogEventsFilter.invite;
+            tL_channelAdminLogEventsFilter2.ban = tL_channelAdminLogEventsFilter.ban;
+            tL_channelAdminLogEventsFilter2.unban = tL_channelAdminLogEventsFilter.unban;
+            tL_channelAdminLogEventsFilter2.kick = tL_channelAdminLogEventsFilter.kick;
+            tL_channelAdminLogEventsFilter2.unkick = tL_channelAdminLogEventsFilter.unkick;
+            tL_channelAdminLogEventsFilter2.promote = tL_channelAdminLogEventsFilter.promote;
+            tL_channelAdminLogEventsFilter2.demote = tL_channelAdminLogEventsFilter.demote;
+            tL_channelAdminLogEventsFilter2.info = tL_channelAdminLogEventsFilter.info;
+            tL_channelAdminLogEventsFilter2.settings = tL_channelAdminLogEventsFilter.settings;
+            tL_channelAdminLogEventsFilter2.pinned = tL_channelAdminLogEventsFilter.pinned;
+            tL_channelAdminLogEventsFilter2.edit = tL_channelAdminLogEventsFilter.edit;
+            tL_channelAdminLogEventsFilter2.delete = tL_channelAdminLogEventsFilter.delete;
+            tL_channelAdminLogEventsFilter2.group_call = tL_channelAdminLogEventsFilter.group_call;
+            tL_channelAdminLogEventsFilter2.invites = tL_channelAdminLogEventsFilter.invites;
+        } else {
+            tL_channelAdminLogEventsFilter2.join = true;
+            tL_channelAdminLogEventsFilter2.leave = true;
+            tL_channelAdminLogEventsFilter2.edit_rank = true;
+            tL_channelAdminLogEventsFilter2.invite = true;
+            tL_channelAdminLogEventsFilter2.ban = true;
+            tL_channelAdminLogEventsFilter2.unban = true;
+            tL_channelAdminLogEventsFilter2.kick = true;
+            tL_channelAdminLogEventsFilter2.unkick = true;
+            tL_channelAdminLogEventsFilter2.promote = true;
+            tL_channelAdminLogEventsFilter2.demote = true;
+            tL_channelAdminLogEventsFilter2.info = true;
+            tL_channelAdminLogEventsFilter2.settings = true;
+            tL_channelAdminLogEventsFilter2.pinned = true;
+            tL_channelAdminLogEventsFilter2.edit = true;
+            tL_channelAdminLogEventsFilter2.delete = true;
+            tL_channelAdminLogEventsFilter2.group_call = true;
+            tL_channelAdminLogEventsFilter2.invites = true;
+        }
+        if (qm6Var != null) {
+            this.R1 = qm6Var.clone();
+        }
+        this.S1 = z;
+        this.O1.O(false);
+        ee3 ee3Var = new ee3();
+        ee3Var.m = false;
+        ee3Var.C = false;
+        ee3Var.o(n63.h);
+        ee3Var.n(350L);
+        this.j1.setItemAnimator(ee3Var);
+        this.j1.setOnItemClickListener(new m0(this, (byte) 5));
+        gs0 gs0Var = new gs0(getContext(), this.H0, (ce9) null);
+        this.T1 = gs0Var;
+        gs0Var.setClickable(true);
+        gs0Var.setOrientation(1);
+        gs0Var.setPadding(ul.M(10.0f), ul.M(10.0f), ul.M(10.0f), ul.M(10.0f));
+        qwb.h(i, this.H0, gs0Var);
+        g61 g61Var = new g61(this.H0, getContext(), true);
+        g61Var.f();
+        g61Var.i(fg6.M0(2131750961, null), false, true);
+        g61Var.setOnClickListener(new k1(this, (byte) 6));
+        gs0Var.addView(g61Var, n0f.r(-1, 48, 87));
+        ViewGroup viewGroup = this.b;
+        int i2 = this.s0;
+        viewGroup.addView(gs0Var, n0f.f(-2.0f, -1, 87, i2, 0, i2, 0));
+        ce9 ce9Var = this.j1;
+        int i3 = this.s0;
+        ce9Var.setPadding(i3, 0, i3, ul.M(68.0f));
+        this.j1.y1();
     }
 
     @Override
-    public final int b(defpackage.fa4 r20, defpackage.u21 r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lb.b(fa4, u21):int");
+    public final boolean A() {
+        return !this.j1.canScrollVertically(-1);
     }
 
     @Override
-    public final boolean c(fa4 fa4Var) {
-        bd3 bd3Var = (bd3) fa4Var;
-        int g = g(bd3Var);
-        int i = g;
-        int i2 = 0;
-        int i3 = 0;
-        do {
-            l48 l48Var = this.d;
-            bd3Var.d(l48Var.a, 0, 2, false);
-            l48Var.N(0);
-            if ((l48Var.H() & 65526) == 65520) {
-                i2++;
-                if (i2 >= 4 && i3 > 188) {
-                    return true;
-                }
-                bd3Var.d(l48Var.a, 0, 4, false);
-                af1 af1Var = this.e;
-                af1Var.l(14);
-                int f = af1Var.f(13);
-                if (f <= 6) {
-                    i++;
-                    bd3Var.f = 0;
-                    bd3Var.a(i, false);
-                } else {
-                    bd3Var.a(f - 6, false);
-                    i3 += f;
-                }
-            } else {
-                i++;
-                bd3Var.f = 0;
-                bd3Var.a(i, false);
+    public final be9 B0(ce9 ce9Var) {
+        hhc hhcVar = new hhc(ce9Var, getContext(), this.a, 0, true, new c(this, (byte) 6), this.H0);
+        this.O1 = hhcVar;
+        return hhcVar;
+    }
+
+    @Override
+    public final CharSequence E0() {
+        return fg6.M0(2131751037, null);
+    }
+
+    public final String T0(int i) {
+        int i2;
+        int i3;
+        int i4;
+        TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter = this.P1;
+        int i5 = 0;
+        if (i != 0) {
+            if (i != 1) {
+                return ((tL_channelAdminLogEventsFilter.delete ? 1 : 0) + (tL_channelAdminLogEventsFilter.edit ? 1 : 0) + (tL_channelAdminLogEventsFilter.pinned ? 1 : 0)) + "/3";
             }
+            StringBuilder sb = new StringBuilder();
+            if (tL_channelAdminLogEventsFilter.info || tL_channelAdminLogEventsFilter.settings) {
+                i5 = 1;
+            }
+            sb.append(i5 + (tL_channelAdminLogEventsFilter.invites ? 1 : 0) + (tL_channelAdminLogEventsFilter.group_call ? 1 : 0));
+            sb.append("/3");
+            return sb.toString();
+        }
+        StringBuilder sb2 = new StringBuilder();
+        if (!tL_channelAdminLogEventsFilter.promote && !tL_channelAdminLogEventsFilter.demote) {
             i2 = 0;
+        } else {
+            i2 = 1;
+        }
+        boolean z = this.S1;
+        if (z && (tL_channelAdminLogEventsFilter.kick || tL_channelAdminLogEventsFilter.ban || tL_channelAdminLogEventsFilter.unkick || tL_channelAdminLogEventsFilter.unban)) {
+            i3 = 1;
+        } else {
             i3 = 0;
-        } while (i - g < 8192);
-        return false;
+        }
+        int i6 = i2 + i3;
+        if (tL_channelAdminLogEventsFilter.invite || tL_channelAdminLogEventsFilter.join) {
+            i5 = 1;
+        }
+        sb2.append(i6 + i5 + (tL_channelAdminLogEventsFilter.leave ? 1 : 0) + (tL_channelAdminLogEventsFilter.edit_rank ? 1 : 0));
+        sb2.append("/");
+        if (z) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        sb2.append(i4);
+        return sb2.toString();
     }
 
-    @Override
-    public final void d(long j, long j2) {
-        this.k = false;
-        this.b.d();
-        this.g = j2;
-    }
-
-    @Override
-    public final List e() {
-        ps5 ps5Var = rs5.b;
-        return yf9.e;
-    }
-
-    @Override
-    public final void f(ga4 ga4Var) {
-        this.f = ga4Var;
-        this.b.h(ga4Var, new ydc(0, 1));
-        ga4Var.B();
-    }
-
-    public final int g(bd3 bd3Var) {
-        int i = 0;
-        while (true) {
-            l48 l48Var = this.d;
-            bd3Var.d(l48Var.a, 0, 10, false);
-            l48Var.N(0);
-            if (l48Var.D() != 4801587) {
-                break;
+    public final void U0(ArrayList arrayList) {
+        this.Q1 = arrayList;
+        if (arrayList != null && this.R1 == null) {
+            this.R1 = new qm6();
+            ArrayList arrayList2 = this.Q1;
+            int size = arrayList2.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList2.get(i);
+                i++;
+                long n = ai3.n(((TLRPC.ChannelParticipant) obj).peer);
+                this.R1.k(n, qh7.s1(this.a).X1(Long.valueOf(n)));
             }
-            l48Var.O(3);
-            int z = l48Var.z();
-            i += z + 10;
-            bd3Var.a(z, false);
         }
-        bd3Var.f = 0;
-        bd3Var.a(i, false);
-        if (this.h == -1) {
-            this.h = i;
+        hhc hhcVar = this.O1;
+        if (hhcVar != null) {
+            hhcVar.O(true);
         }
-        return i;
     }
 
     @Override
-    public final ea4 a() {
-        return this;
+    public final void j0(float f) {
+        super.j0(f);
+        this.T1.setTranslationY(-f);
     }
 
     @Override
-    public final void release() {
+    public final void l0() {
+        try {
+            super.l0();
+            int w0 = svb.w0(svb.i5, this.H0);
+            if (w0 != this.Y1) {
+                this.Y1 = w0;
+                o0(w0);
+            }
+        } catch (Exception e) {
+            if4.g(e, true);
+        }
     }
 }

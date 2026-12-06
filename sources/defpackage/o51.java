@@ -1,106 +1,71 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class o51 implements RequestDelegate {
-    public final byte a;
-    public final q51 b;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class o51 extends EditTextBoldCursor {
+    public final yl N1;
+    public int O1;
+    public final zn P1;
+    public final nvb Q1;
 
-    public o51(q51 q51Var, byte b) {
-        this.a = b;
-        this.b = q51Var;
+    public o51(Activity activity, nvb nvbVar) {
+        super(activity);
+        this.Q1 = nvbVar;
+        this.N1 = new yl(this);
+        zn znVar = new zn(false, true, true);
+        this.P1 = znVar;
+        znVar.n(0.2f, 160L, n63.h);
+        znVar.w(ul.M(15.33f));
+        znVar.setCallback(this);
+        znVar.b = 5;
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final q51 q51Var = this.b;
-        switch (b) {
-            case 0:
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        q51 q51Var2 = q51Var;
-                        switch (b2) {
-                            case 0:
-                                int i = q51Var2.a;
-                                if (tLObject2 instanceof TL_account.TL_businessChatLink) {
-                                    TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) tLObject2;
-                                    q51Var2.b.add(tL_businessChatLink);
-                                    rt7.f(i).k(128, new Object[0]);
-                                    rt7.f(i).k(129, tL_businessChatLink);
-                                    q51Var2.f();
-                                    return;
-                                }
-                                return;
-                            default:
-                                ArrayList arrayList = q51Var2.b;
-                                int i2 = q51Var2.a;
-                                if (tLObject2 instanceof TL_account.businessChatLinks) {
-                                    TL_account.businessChatLinks businesschatlinks = (TL_account.businessChatLinks) tLObject2;
-                                    arrayList.clear();
-                                    arrayList.addAll(businesschatlinks.links);
-                                    kh7.s1(i2).k4(businesschatlinks.users, false);
-                                    kh7.s1(i2).d4(businesschatlinks.chats, false);
-                                    ak7.a0(i2).o1(businesschatlinks.users, businesschatlinks.chats, true, true);
-                                    rt7.f(i2).k(128, new Object[0]);
-                                    q51Var2.f();
-                                } else {
-                                    ef4.g(new RuntimeException("Unexpected response from server!"), true);
-                                }
-                                q51Var2.c = false;
-                                q51Var2.d = true;
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        q51 q51Var2 = q51Var;
-                        switch (b2) {
-                            case 0:
-                                int i = q51Var2.a;
-                                if (tLObject2 instanceof TL_account.TL_businessChatLink) {
-                                    TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) tLObject2;
-                                    q51Var2.b.add(tL_businessChatLink);
-                                    rt7.f(i).k(128, new Object[0]);
-                                    rt7.f(i).k(129, tL_businessChatLink);
-                                    q51Var2.f();
-                                    return;
-                                }
-                                return;
-                            default:
-                                ArrayList arrayList = q51Var2.b;
-                                int i2 = q51Var2.a;
-                                if (tLObject2 instanceof TL_account.businessChatLinks) {
-                                    TL_account.businessChatLinks businesschatlinks = (TL_account.businessChatLinks) tLObject2;
-                                    arrayList.clear();
-                                    arrayList.addAll(businesschatlinks.links);
-                                    kh7.s1(i2).k4(businesschatlinks.users, false);
-                                    kh7.s1(i2).d4(businesschatlinks.chats, false);
-                                    ak7.a0(i2).o1(businesschatlinks.users, businesschatlinks.chats, true, true);
-                                    rt7.f(i2).k(128, new Object[0]);
-                                    q51Var2.f();
-                                } else {
-                                    ef4.g(new RuntimeException("Unexpected response from server!"), true);
-                                }
-                                q51Var2.c = false;
-                                q51Var2.d = true;
-                                return;
-                        }
-                    }
-                });
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        super.dispatchDraw(canvas);
+        if (this.O1 < 0) {
+            i = svb.p7;
+        } else {
+            i = svb.P5;
         }
+        int a = this.N1.a(svb.w0(i, this.Q1), false);
+        zn znVar = this.P1;
+        znVar.u(a);
+        znVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+        znVar.draw(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(36.0f), 1073741824));
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        String valueOf;
+        super.onTextChanged(charSequence, i, i2, i3);
+        zn znVar = this.P1;
+        if (znVar != null) {
+            this.O1 = 32 - charSequence.length();
+            znVar.a();
+            if (this.O1 > 4) {
+                valueOf = "";
+            } else {
+                valueOf = String.valueOf(this.O1);
+            }
+            znVar.t(valueOf, true, true);
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.P1 && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

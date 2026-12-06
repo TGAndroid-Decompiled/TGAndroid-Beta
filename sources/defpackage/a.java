@@ -16,29 +16,29 @@ public final class a implements Runnable {
             case 0:
                 a1 a1Var = b1Var.q2;
                 if (a1Var == null || a1Var.getSelectedTone() == null) {
-                    ok5 ok5Var = b1Var.u2;
-                    if (ok5Var != null) {
-                        ok5Var.f(true);
+                    uk5 uk5Var = b1Var.u2;
+                    if (uk5Var != null) {
+                        uk5Var.f(true);
                         b1Var.u2 = null;
                     }
-                    ok5 ok5Var2 = new ok5(b1Var.getContext(), 1);
-                    b1Var.u2 = ok5Var2;
-                    ok5Var2.s();
-                    b1Var.u2.setPadding(pl.M(8.0f), 0, pl.M(8.0f), 0);
+                    uk5 uk5Var2 = new uk5(b1Var.getContext(), 1);
+                    b1Var.u2 = uk5Var2;
+                    uk5Var2.s();
+                    b1Var.u2.setPadding(ul.M(8.0f), 0, ul.M(8.0f), 0);
                     b1Var.u2.r(20.0f);
-                    b1Var.u2.t(pl.M(12.0f), pl.M(4.0f), lvb.p1(0.25f, -16777216));
-                    b1Var.u2.u(ag6.M0(2131754997, null));
-                    if (mo2.h(lvb.v0(lvb.d6, b1Var.H0)) < 0.5d) {
+                    b1Var.u2.t(ul.M(12.0f), ul.M(4.0f), svb.r1(0.25f, -16777216));
+                    b1Var.u2.u(fg6.M0(2131754997, null));
+                    if (qo2.h(svb.w0(svb.d6, b1Var.H0)) < 0.5d) {
                         b1Var.u2.i(956301311);
-                        ok5 ok5Var3 = b1Var.u2;
-                        ok5Var3.I.u(-1);
-                        ok5Var3.K.setColor(-1);
-                        b1Var.u2.t(pl.M(12.0f), pl.M(4.0f), lvb.p1(0.12f, -16777216));
+                        uk5 uk5Var3 = b1Var.u2;
+                        uk5Var3.I.u(-1);
+                        uk5Var3.K.setColor(-1);
+                        b1Var.u2.t(ul.M(12.0f), ul.M(4.0f), svb.r1(0.12f, -16777216));
                     }
                     b1Var.u2.o(0.5f, 0.0f);
-                    ok5 ok5Var4 = b1Var.u2;
-                    ok5Var4.d = 8000L;
-                    b1Var.b.addView(ok5Var4, j0f.d(-1, 200.0f, 55, 0.0f, 0.0f, 0.0f, 0.0f));
+                    uk5 uk5Var4 = b1Var.u2;
+                    uk5Var4.d = 8000L;
+                    b1Var.b.addView(uk5Var4, n0f.d(-1, 200.0f, 55, 0.0f, 0.0f, 0.0f, 0.0f));
                     b1Var.u2.w();
                     b1Var.e1(true);
                     b1Var.j1.getViewTreeObserver().addOnPreDrawListener(new z(b1Var, b1Var.u2, (byte) 0));
@@ -58,7 +58,7 @@ public final class a implements Runnable {
                 }
                 return;
             case 3:
-                pl.G3(b1Var.t2.d);
+                ul.G3(b1Var.t2.d);
                 return;
             default:
                 b1Var.h1(0, 0, false);

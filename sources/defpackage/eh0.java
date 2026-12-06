@@ -1,4 +1,8 @@
 package defpackage;
-public interface eh0 {
-    void a(su2 su2Var);
+public final class eh0 {
+    public boolean a;
+    public Runnable b;
+    public Runnable c;
+    public Runnable d;
+    public boolean e;
 }

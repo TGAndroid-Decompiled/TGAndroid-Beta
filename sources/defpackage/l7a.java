@@ -1,85 +1,71 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.TextUtils;
-import android.view.View;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 public final class l7a extends FrameLayout {
-    public final TextView a;
-    public final x89 b;
-    public final ImageView c;
-    public float d;
-    public ValueAnimator e;
-    public final g8a f;
+    private final Path a;
+    public final Paint b;
+    public final boolean c;
+    public final boolean d;
+    public final nvb e;
+    public final Integer f;
+    public final r8a h;
 
-    public l7a(g8a g8aVar, Context context, boolean z) {
+    public l7a(r8a r8aVar, Context context, boolean z, boolean z2, nvb nvbVar, Integer num) {
         super(context);
-        int i;
-        this.f = g8aVar;
-        LinearLayout i2 = io9.i(context, 0);
-        if (z) {
-            i = 3;
-        } else {
-            i = 17;
-        }
-        addView(i2, j0f.e(-2, -2, i));
-        ?? imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.f(2131624312, 20, 20, null);
-        int i3 = lvb.Lf;
-        hvb hvbVar = g8aVar.a1;
-        jwb.s(imageView, i3, hvbVar, PorterDuff.Mode.SRC_ATOP);
-        i2.addView((View) imageView, j0f.o(20, 20));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        jwb.X(textView, i3, hvbVar);
-        textView.setTypeface(pl.o());
-        textView.setTextSize(1, 14.0f);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setLines(1);
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        i2.addView(textView, j0f.r(-2, -2, 17));
-        ImageView imageView2 = new ImageView(context);
-        this.c = imageView2;
-        imageView2.setImageResource(2131232104);
-        imageView2.setScaleType(ImageView.ScaleType.CENTER);
-        jwb.s(imageView2, lvb.Nf, hvbVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView2, j0f.e(24, 24, 21));
-    }
-
-    public final void a(String str, boolean z) {
-        this.a.setText(str);
-        b(z);
-    }
-
-    public final void b(boolean z) {
-        float f;
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.e = null;
-        }
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        this.d = f;
-        float M = (1.0f - this.d) * pl.M(-8.0f);
-        x89 x89Var = this.b;
-        x89Var.setTranslationX(M);
-        this.a.setTranslationX((1.0f - this.d) * pl.M(-8.0f));
-        x89Var.setAlpha(this.d);
+        this.h = r8aVar;
+        this.c = z;
+        this.d = z2;
+        this.e = nvbVar;
+        this.f = num;
+        this.a = new Path();
+        this.b = new Paint(1);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(30.0f), 1073741824));
+    public final void dispatchDraw(Canvas canvas) {
+        float intValue;
+        RectF rectF;
+        r8a r8aVar = this.h;
+        if (!r8aVar.R0) {
+            super.dispatchDraw(canvas);
+        } else if (this.c) {
+            canvas.save();
+            boolean z = this.d;
+            Paint paint = this.b;
+            if (z) {
+                svb.m(paint);
+            }
+            paint.setColor(svb.w0(svb.G8, this.e));
+            paint.setAlpha((int) (getAlpha() * 255.0f));
+            Integer num = this.f;
+            if (num == null) {
+                intValue = getWidth() / 2.0f;
+            } else {
+                intValue = num.intValue();
+            }
+            float M = intValue + ul.M(20.0f);
+            float width = (getWidth() - getPaddingLeft()) - getPaddingRight();
+            float height = (getHeight() - getPaddingBottom()) - getPaddingTop();
+            if (r8aVar.m()) {
+                rectF = ul.P;
+                rectF.set((M - (r8aVar.b1 * M)) + getPaddingLeft(), xg4.A(1.0f, r8aVar.c1, height, getPaddingTop()), ((width - M) * r8aVar.b1) + getPaddingLeft() + M, getPaddingTop() + height);
+            } else {
+                rectF = ul.P;
+                rectF.set((M - (r8aVar.b1 * M)) + getPaddingLeft(), getPaddingTop(), ((width - M) * r8aVar.b1) + getPaddingLeft() + M, (height * r8aVar.c1) + getPaddingTop());
+            }
+            this.a.rewind();
+            this.a.addRoundRect(rectF, ul.M(12.0f), ul.M(12.0f), Path.Direction.CW);
+            canvas.drawPath(this.a, paint);
+            canvas.clipPath(this.a);
+            super.dispatchDraw(canvas);
+            canvas.restore();
+        } else {
+            super.dispatchDraw(canvas);
+        }
     }
 }

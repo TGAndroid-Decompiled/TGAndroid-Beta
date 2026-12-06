@@ -1,26 +1,36 @@
 package defpackage;
-public final class qje extends sge {
-    public final transient Object[] r;
-    public final transient boolean s;
-    public final transient int w;
 
-    public qje(int i, int i2, Object[] objArr) {
+import java.util.Iterator;
+public final class qje extends the {
+    public final transient cke s;
+    public final transient wje w;
+
+    public qje(cke ckeVar, wje wjeVar) {
         super((byte) 5);
-        this.r = objArr;
-        this.s = i;
-        this.w = i2;
+        this.s = ckeVar;
+        this.w = wjeVar;
     }
 
     @Override
-    public final Object get(int i) {
-        tef.a(i, this.w);
-        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
-        obj.getClass();
-        return obj;
+    public final boolean contains(Object obj) {
+        if (this.s.get(obj) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.w.listIterator(0);
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        return this.w.p(objArr);
     }
 
     @Override
     public final int size() {
-        return this.w;
+        return this.s.h;
     }
 }

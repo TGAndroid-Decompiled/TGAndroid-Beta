@@ -2,69 +2,37 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.widget.TextView;
-public final class r18 extends TextView {
-    public boolean a;
-    public Drawable b;
+import android.graphics.Paint;
+import android.view.View;
+public final class r18 extends View {
+    public int a;
+    public float b;
+    public final s18 c;
 
-    public r18(Context context) {
+    public r18(s18 s18Var, Context context) {
         super(context);
-        setTextColor(-1);
-        setTextSize(1, 14.0f);
-        setCurrent(false);
-        setEllipsize(TextUtils.TruncateAt.END);
-        setSingleLine();
+        this.c = s18Var;
+        setPadding(ul.M(4.0f), ul.M(4.0f), ul.M(4.0f), ul.M(4.0f));
+        setLayoutParams(new qe9(-2, 0));
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(0.0f, pl.M(-1.0f));
         super.onDraw(canvas);
-        canvas.restore();
-        if (this.a) {
-            int D = xq8.D(16.0f, getHeight(), 2);
-            boolean z = ag6.a0;
-            Drawable drawable = this.b;
-            if (z) {
-                drawable.setBounds(pl.M(7.0f), D, pl.M(23.0f), pl.M(16.0f) + D);
-            } else {
-                drawable.setBounds(getWidth() - pl.M(23.0f), D, getWidth() - pl.M(7.0f), pl.M(16.0f) + D);
-            }
-            this.b.draw(canvas);
+        s18 s18Var = this.c;
+        Paint paint = s18Var.h3;
+        s18Var.g3.setColor(this.a);
+        float min = Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f;
+        if (this.b != 0.0f) {
+            min -= (paint.getStrokeWidth() + ul.M(3.0f)) * this.b;
         }
-    }
-
-    public void setCurrent(boolean z) {
-        float f;
-        this.a = z;
-        if (z) {
-            float f2 = 12.0f;
-            if (ag6.a0) {
-                f = 27.0f;
-            } else {
-                f = 12.0f;
-            }
-            int M = pl.M(f);
-            int M2 = pl.M(6.0f);
-            if (!ag6.a0) {
-                f2 = 27.0f;
-            }
-            setPadding(M, M2, pl.M(f2), pl.M(6.0f));
-            setBackground(dvb.d(0, dvb.b(1090519039), pl.M(32.0f)));
-        } else {
-            setPadding(pl.M(24.0f), pl.M(14.0f), pl.M(24.0f), pl.M(14.0f));
-            setBackground(dvb.d(0, dvb.b(-14145495), 0.0f));
+        float width = ((getWidth() / 2.0f) + getPaddingLeft()) - getPaddingRight();
+        float height = ((getHeight() / 2.0f) + getPaddingTop()) - getPaddingBottom();
+        s18.H1(width, height, min, this.a, canvas);
+        if (this.b != 0.0f) {
+            paint.setColor(this.a);
+            paint.setAlpha(255);
+            canvas.drawCircle(width, height, (Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f) - ul.M(2.0f), paint);
         }
-        if (this.a && this.b == null) {
-            Drawable drawable = getContext().getDrawable(2131232546);
-            this.b = drawable;
-            drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        }
-        invalidate();
     }
 }

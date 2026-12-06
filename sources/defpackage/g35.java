@@ -1,87 +1,53 @@
 package defpackage;
+public final class g35 {
+    public final float a;
+    public final int b;
+    public final float c;
+    public final int d;
+    public final float e;
+    public final int f;
+    public final float g;
+    public final float h;
+    public final float i;
+    public final float j;
+    public final float k;
+    public final int l;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Shader;
-public final class g35 implements f35 {
-    public final Paint a;
-    public final Matrix b;
-    public BitmapShader c;
-    public Bitmap d;
-    public final Matrix e;
-    public Bitmap f;
-    public int h;
-    public int n;
-
-    public g35() {
-        Paint paint = new Paint(3);
-        this.a = paint;
-        this.b = new Matrix();
-        this.e = new Matrix();
-        paint.setFilterBitmap(true);
+    public g35(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7, float f8, int i4) {
+        this.a = f;
+        this.b = i;
+        this.c = f2;
+        this.d = i2;
+        this.e = f3;
+        this.f = i3;
+        this.g = f4;
+        this.h = f5;
+        this.i = f6;
+        this.j = f7;
+        this.k = f8;
+        this.l = i4;
     }
 
-    public final void a(Bitmap bitmap) {
-        if (this.d != bitmap) {
-            this.d = bitmap;
-            Paint paint = this.a;
-            paint.setShader(null);
-            this.c = null;
-            if (bitmap != null) {
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
-                this.c = bitmapShader;
-                paint.setShader(bitmapShader);
-                c();
+    public final boolean a() {
+        if (this.e > 0.05f && (this.f >>> 24) != 0) {
+            if (this.g > 0.0f || this.h > 0.0f || this.i > 0.0f) {
+                return true;
             }
+            return false;
         }
+        return false;
     }
 
-    public final void b(int i, int i2) {
-        if (this.h == i && this.n == i2) {
-            return;
+    public final boolean b() {
+        float f = this.g;
+        float f2 = this.i;
+        if (f == f2 && this.h == f2) {
+            return true;
         }
-        this.h = i;
-        this.n = i2;
-        c();
+        return false;
     }
 
-    public final void c() {
-        Bitmap bitmap = this.d;
-        Matrix matrix = this.b;
-        if (bitmap == null) {
-            matrix.reset();
-            return;
-        }
-        int width = bitmap.getWidth();
-        int height = this.d.getHeight();
-        int i = this.h;
-        int i2 = this.n;
-        matrix.reset();
-        if (width > 0 && height > 0 && i > 0 && i2 > 0) {
-            float f = i;
-            float f2 = width;
-            float f3 = i2;
-            float f4 = height;
-            float max = Math.max(f / f2, f3 / f4);
-            matrix.setScale(max, max);
-            matrix.postTranslate((f - (f2 * max)) * 0.5f, ((f3 - (f4 * max)) * 0.5f) + 0.0f);
-        }
-    }
-
-    @Override
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        Bitmap bitmap = this.d;
-        if (bitmap != null && !bitmap.isRecycled() && this.c != null) {
-            Matrix matrix = this.e;
-            Matrix matrix2 = this.b;
-            matrix.set(matrix2);
-            matrix.postTranslate(f, f2);
-            this.c.setLocalMatrix(matrix2);
-            canvas.drawRect(f, f2, f3, f4, this.a);
-        }
+    public g35(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7) {
+        this(f, i, f2, i2, f3, i3, f4, f5, f6, f7, 0.0f, 0);
     }
 }

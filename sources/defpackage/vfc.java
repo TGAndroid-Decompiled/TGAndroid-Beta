@@ -1,56 +1,53 @@
 package defpackage;
 
-import android.net.Uri;
+import android.graphics.Typeface;
 import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-public class vfc extends URLSpan {
-    public final boolean a;
-    public final cub b;
-    public TLObject c;
-    public String d;
+import android.text.style.MetricAffectingSpan;
+public final class vfc extends MetricAffectingSpan {
+    public Typeface a;
+    public int b;
+    public int c;
 
-    public vfc(String str, cub cubVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = false;
-        this.b = cubVar;
+    public vfc() {
+        Typeface typeface = Typeface.DEFAULT;
+        this.c = -1;
+        this.a = typeface;
     }
 
     @Override
-    public void onClick(View view) {
-        String url = getURL();
-        if (url.startsWith("@")) {
-            l11.r(view.getContext(), Uri.parse("https://t.me/".concat(url.substring(1))), true, true);
-            return;
+    public final void updateDrawState(TextPaint textPaint) {
+        int i = this.c;
+        if (i >= 0) {
+            this.b = svb.x0(null, i, false);
         }
-        l11.u(view.getContext(), url);
+        Typeface typeface = this.a;
+        if (typeface != null) {
+            textPaint.setTypeface(typeface);
+        }
+        int i2 = this.b;
+        if (i2 != 0) {
+            textPaint.setColor(i2);
+        }
+        textPaint.setFlags(textPaint.getFlags() | 128);
     }
 
     @Override
-    public void updateDrawState(TextPaint textPaint) {
-        boolean z;
-        int i = textPaint.linkColor;
-        int color = textPaint.getColor();
-        super.updateDrawState(textPaint);
-        cub cubVar = this.b;
-        if (cubVar != null) {
-            cubVar.a(textPaint);
+    public final void updateMeasureState(TextPaint textPaint) {
+        Typeface typeface = this.a;
+        if (typeface != null) {
+            textPaint.setTypeface(typeface);
         }
-        if (i == color && !this.a) {
-            z = true;
-        } else {
-            z = false;
-        }
-        textPaint.setUnderlineText(z);
+        textPaint.setFlags(textPaint.getFlags() | 128);
     }
 
-    public vfc(String str, int i) {
-        this(str, (cub) null);
-        this.a = true;
+    public vfc(Typeface typeface) {
+        this.c = -1;
+        this.a = typeface;
     }
 
-    public vfc(String str) {
-        this(str, (cub) null);
+    public vfc(Typeface typeface, int i) {
+        this.c = -1;
+        this.a = typeface;
+        this.b = i;
     }
 }

@@ -1,17 +1,15 @@
 package defpackage;
-public final class lqe implements gx7 {
-    public static final lqe a = new Object();
 
-    static {
-        wub.z(wub.r(jxd.class, new bwd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
+import java.util.Calendar;
+import java.util.Locale;
+public abstract class lqe {
+    public static int a(int i) {
+        if (i < 100 && i >= 0) {
+            if (lcf.G == null) {
+                lcf.G = new lcf((byte) 15);
+            }
+            return Integer.parseInt(String.format(Locale.US, "%s%02d", gu2.m(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
         }
-        throw new ClassCastException();
+        return i;
     }
 }

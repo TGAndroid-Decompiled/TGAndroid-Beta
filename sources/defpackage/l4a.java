@@ -1,57 +1,40 @@
 package defpackage;
 
 import android.app.Activity;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class l4a implements Runnable {
-    public final byte a;
-    public final p4a b;
-    public final Activity c;
-    public final qd d;
+import android.text.TextUtils;
+import java.util.ArrayList;
+public final class l4a extends rm3 {
+    public final xl3 g0;
+    public final el3 h0;
 
-    public l4a(p4a p4aVar, Activity activity, qd qdVar, byte b) {
-        this.a = b;
-        this.b = p4aVar;
-        this.c = activity;
-        this.d = qdVar;
+    public l4a(el3 el3Var, ce9 ce9Var, Activity activity, int i, int i2, xl3 xl3Var) {
+        super(ce9Var, activity, i, i2);
+        this.h0 = el3Var;
+        this.g0 = xl3Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        qd qdVar = this.d;
-        Activity activity = this.c;
-        p4a p4aVar = this.b;
-        switch (b) {
-            case 0:
-                p4aVar.n = false;
-                if (!activity.isFinishing()) {
-                    try {
-                        qdVar.dismiss();
-                        return;
-                    } catch (Exception e) {
-                        ef4.g(e, true);
-                        return;
-                    }
-                }
-                return;
-            default:
-                if (!activity.isFinishing()) {
-                    p4aVar.n = false;
-                    try {
-                        qdVar.dismiss();
-                    } catch (Exception e2) {
-                        ef4.g(e2, true);
-                    }
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-                    String M0 = ag6.M0(2131689472, null);
-                    qd qdVar2 = alertDialog$Builder.a;
-                    qdVar2.S = M0;
-                    qdVar2.U = ag6.M0(2131751707, null);
-                    alertDialog$Builder.j(ag6.M0(2131747505, null), null);
-                    alertDialog$Builder.o().setCanceledOnTouchOutside(true);
-                    return;
-                }
-                return;
+    public final void O(boolean z) {
+        boolean z2;
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        ArrayList arrayList3;
+        ArrayList arrayList4;
+        super.O(z);
+        d4a d4aVar = this.h0.j0;
+        if (!this.Z && !this.a0 && (arrayList = this.S) != null && arrayList.isEmpty() && (arrayList2 = this.T) != null && arrayList2.isEmpty() && (arrayList3 = this.V) != null && arrayList3.isEmpty() && (arrayList4 = this.U) != null && arrayList4.isEmpty()) {
+            z2 = false;
+        } else {
+            z2 = true;
         }
+        d4aVar.e(z2, z);
+        if (TextUtils.isEmpty(this.e0)) {
+            d4aVar.d.setText(fg6.M0(2131747910, null));
+            d4aVar.e.setVisibility(0);
+            d4aVar.e.setText(fg6.M0(2131747911, null));
+            return;
+        }
+        d4aVar.d.setText(fg6.M0(2131747846, null));
+        d4aVar.e.setVisibility(8);
     }
 }

@@ -1,15 +1,12 @@
 package defpackage;
-public final class zq3 implements Runnable {
+public final class zq3 {
     public final boolean a;
-    public final zq5 b;
+    public final Runnable b;
+    public final long c;
 
-    public zq3(int i, zq5 zq5Var) {
+    public zq3(int i, long j, Runnable runnable) {
         this.a = i;
-        this.b = zq5Var;
-    }
-
-    @Override
-    public final void run() {
-        this.b.run();
+        this.b = runnable;
+        this.c = j;
     }
 }

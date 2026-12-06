@@ -1,26 +1,35 @@
 package defpackage;
-public enum e4c extends f4c {
+public enum e4c extends m4c {
     public e4c() {
-        super("EndTagOpen", 8);
+        super("DoctypeSystemIdentifier_singleQuoted", 63);
     }
 
     @Override
-    public final void c(p1c p1cVar, jl1 jl1Var) {
-        boolean j = jl1Var.j();
-        a2c a2cVar = f4c.a;
-        if (j) {
-            p1cVar.l(this);
-            p1cVar.h("</");
-            p1cVar.c = a2cVar;
-        } else if (jl1Var.o()) {
-            p1cVar.d(false);
-            p1cVar.c = f4c.r;
-        } else if (jl1Var.m('>')) {
-            p1cVar.m(this);
-            p1cVar.a(a2cVar);
-        } else {
-            p1cVar.m(this);
-            p1cVar.a(f4c.g0);
+    public final void c(w1c w1cVar, pl1 pl1Var) {
+        n1c n1cVar = w1cVar.m;
+        char d = pl1Var.d();
+        if (d != 0) {
+            if (d != '\'') {
+                h2c h2cVar = m4c.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        n1cVar.g.append(d);
+                        return;
+                    }
+                    w1cVar.l(this);
+                    w1cVar.j();
+                    w1cVar.c = h2cVar;
+                    return;
+                }
+                w1cVar.m(this);
+                w1cVar.j();
+                w1cVar.c = h2cVar;
+                return;
+            }
+            w1cVar.c = m4c.C0;
+            return;
         }
+        w1cVar.m(this);
+        n1cVar.g.append((char) 65533);
     }
 }

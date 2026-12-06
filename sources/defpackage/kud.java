@@ -1,17 +1,10 @@
 package defpackage;
-public final class kud implements gx7 {
-    public static final kud a = new Object();
+public final class kud {
+    public final o6e a;
+    public final v74 b;
 
-    static {
-        wub.z(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, new akd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public kud(o6e o6eVar, v74 v74Var) {
+        this.a = o6eVar;
+        this.b = v74Var;
     }
 }

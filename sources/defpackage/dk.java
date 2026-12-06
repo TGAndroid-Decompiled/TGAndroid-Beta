@@ -1,22 +1,22 @@
 package defpackage;
-public interface dk {
-    void a(rx6 rx6Var);
+public final class dk {
+    public static final dk a;
+    public static final dk b;
+    public static final dk[] c;
 
-    void j(ob3 ob3Var);
+    static {
+        ?? r0 = new Enum("STARS", 0);
+        a = r0;
+        ?? r1 = new Enum("TON", 1);
+        b = r1;
+        c = new dk[]{r0, r1};
+    }
 
-    void k(t84 t84Var, y17 y17Var);
+    public static dk valueOf(String str) {
+        return (dk) Enum.valueOf(dk.class, str);
+    }
 
-    void n(ck ckVar, int i, long j);
-
-    void onRenderedFirstFrame(ck ckVar);
-
-    void onSeekStarted(ck ckVar);
-
-    void s(ync yncVar);
-
-    void u(f84 f84Var);
-
-    void w(ck ckVar, rx6 rx6Var);
-
-    void y(ck ckVar, int i);
+    public static dk[] values() {
+        return (dk[]) c.clone();
+    }
 }

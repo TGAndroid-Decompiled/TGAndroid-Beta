@@ -1,22 +1,16 @@
 package defpackage;
-public final class ora {
-    public static final ora a;
-    public static final ora b;
-    public static final ora[] c;
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        ?? r1 = new Enum("RECORDING", 1);
-        b = r1;
-        c = new ora[]{r0, r1};
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class ora extends c4 {
+    public static final Parcelable.Creator<ora> CREATOR = new yhd((byte) 22);
+    public ArrayList a;
 
-    public static ora valueOf(String str) {
-        return (ora) Enum.valueOf(ora.class, str);
-    }
-
-    public static ora[] values() {
-        return (ora[]) c.clone();
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.n(parcel, 1, this.a);
+        u6f.s(parcel, r);
     }
 }

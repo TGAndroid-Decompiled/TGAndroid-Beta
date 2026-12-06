@@ -1,189 +1,49 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import android.util.LongSparseArray;
+import android.os.Process;
 import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import java.nio.ByteOrder;
+import java.util.Date;
+import java.util.Locale;
+import java.util.UUID;
+import java.util.concurrent.atomic.AtomicLong;
 public final class v61 {
-    public final int a;
-    public boolean b = false;
-    public final int[] c = {-1, -1, -1, -1};
+    public static final String b = dp2.k(UUID.randomUUID().toString() + System.currentTimeMillis());
+    public static final AtomicLong c = new AtomicLong(0);
+    public final String a;
 
-    public v61(int i) {
-        this.a = i;
+    public v61() {
+        long time = new Date().getTime();
+        ByteBuffer allocate = ByteBuffer.allocate(4);
+        allocate.putInt((int) (time / 1000));
+        allocate.order(ByteOrder.BIG_ENDIAN);
+        allocate.position(0);
+        byte[] array = allocate.array();
+        byte b2 = array[0];
+        byte b3 = array[1];
+        byte b4 = array[2];
+        byte b5 = array[3];
+        byte[] a = a(time % 1000);
+        byte b6 = a[0];
+        byte b7 = a[1];
+        byte[] a2 = a(c.incrementAndGet());
+        byte b8 = a2[0];
+        byte b9 = a2[1];
+        byte[] a3 = a(Integer.valueOf(Process.myPid()).shortValue());
+        String g = dp2.g(new byte[]{b2, b3, b4, b5, b6, b7, b8, b9, a3[0], a3[1]});
+        Locale locale = Locale.US;
+        this.a = String.format(locale, "%s%s%s%s", g.substring(0, 12), g.substring(12, 16), g.subSequence(16, 20), b.substring(0, 12)).toUpperCase(locale);
     }
 
-    public static long a(int i) {
-        if (i == 0) {
-            return 604800L;
-        }
-        if (i == 1) {
-            return 2592000L;
-        }
-        if (i == 3) {
-            return 86400L;
-        }
-        if (i == 6) {
-            return 172800L;
-        }
-        if (i == 5) {
-            boolean z = e21.a;
-            return Long.MAX_VALUE;
-        }
-        return Long.MAX_VALUE;
+    public static byte[] a(long j) {
+        ByteBuffer allocate = ByteBuffer.allocate(2);
+        allocate.putShort((short) j);
+        allocate.order(ByteOrder.BIG_ENDIAN);
+        allocate.position(0);
+        return allocate.array();
     }
 
-    public static int b(int i) {
-        if (i == 0) {
-            return 2;
-        }
-        if (i == 1) {
-            return 1;
-        }
-        if (i == 2) {
-            return 0;
-        }
-        if (i == 3) {
-            return 6;
-        }
-        return tla.E;
-    }
-
-    public static String f(int i) {
-        if (i == 5) {
-            return ag6.G(1, "Minutes", new Object[0]);
-        }
-        if (i == 3) {
-            return ag6.G(1, "Days", new Object[0]);
-        }
-        if (i == 6) {
-            return ag6.G(2, "Days", new Object[0]);
-        }
-        if (i == 0) {
-            return ag6.G(1, "Weeks", new Object[0]);
-        }
-        if (i == 1) {
-            return ag6.G(1, "Months", new Object[0]);
-        }
-        return ag6.M0(2131753836, null);
-    }
-
-    public final int c(int i) {
-        boolean z = this.b;
-        int[] iArr = this.c;
-        if (!z) {
-            this.b = true;
-            for (int i2 = 0; i2 < 4; i2++) {
-                iArr[i2] = tla.q().getInt(io9.j(i2, "keep_media_type_"), b(i2));
-            }
-        }
-        int i3 = iArr[i];
-        if (i3 == -1) {
-            return tla.E;
-        }
-        return i3;
-    }
-
-    public final ArrayList d(int i) {
-        ArrayList arrayList = new ArrayList();
-        HashSet hashSet = new HashSet();
-        SharedPreferences j = nic.h(this.a).j();
-        String string = j.getString("keep_media_exceptions_" + i, "");
-        if (TextUtils.isEmpty(string)) {
-            return arrayList;
-        }
-        ByteBuffer wrap = ByteBuffer.wrap(Utilities.v(string));
-        int i2 = wrap.getInt();
-        for (int i3 = 0; i3 < i2; i3++) {
-            long j2 = wrap.getLong();
-            t61 t61Var = new t61(j2, wrap.getInt());
-            if (!hashSet.contains(Long.valueOf(j2))) {
-                hashSet.add(Long.valueOf(j2));
-                arrayList.add(t61Var);
-            }
-        }
-        wrap.clear();
-        return arrayList;
-    }
-
-    public final LongSparseArray e() {
-        LongSparseArray longSparseArray = new LongSparseArray();
-        for (int i = 0; i < 3; i++) {
-            ArrayList d = d(i);
-            for (int i2 = 0; i2 < d.size(); i2++) {
-                longSparseArray.put(((t61) d.get(i2)).a, (t61) d.get(i2));
-            }
-        }
-        return longSparseArray;
-    }
-
-    public final void g(ArrayList arrayList) {
-        int i;
-        int i2 = this.a;
-        lf4 lf4Var = ze4.H(i2).d;
-        lf4Var.getClass();
-        CountDownLatch countDownLatch = new CountDownLatch(1);
-        LongSparseArray longSparseArray = new LongSparseArray();
-        lf4Var.i(new dp1(lf4Var, arrayList, longSparseArray, countDownLatch, (byte) 18));
-        try {
-            countDownLatch.await();
-        } catch (InterruptedException e) {
-            ef4.g(e, true);
-        }
-        LongSparseArray e2 = e();
-        for (int i3 = 0; i3 < longSparseArray.size(); i3++) {
-            long keyAt = longSparseArray.keyAt(i3);
-            ArrayList arrayList2 = (ArrayList) longSparseArray.valueAt(i3);
-            if (keyAt >= 0) {
-                i = 0;
-            } else {
-                long j = -keyAt;
-                TLRPC.Chat M0 = kh7.s1(i2).M0(Long.valueOf(j));
-                if (M0 == null) {
-                    M0 = ak7.a0(i2).Q(j);
-                }
-                if (M0 == null) {
-                    i = -1;
-                } else if (ne2.T(M0)) {
-                    i = 2;
-                } else {
-                    i = 1;
-                }
-            }
-            t61 t61Var = (t61) e2.get(keyAt);
-            for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-                u61 u61Var = (u61) arrayList2.get(i4);
-                if (i >= 0) {
-                    u61Var.c = i;
-                }
-                if (t61Var != null) {
-                    u61Var.b = t61Var.b;
-                }
-            }
-        }
-    }
-
-    public final void h(int i, ArrayList arrayList) {
-        String j = io9.j(i, "keep_media_exceptions_");
-        boolean isEmpty = arrayList.isEmpty();
-        int i2 = this.a;
-        if (isEmpty) {
-            nic.h(i2).j().edit().remove(j).apply();
-            return;
-        }
-        int size = arrayList.size();
-        ByteBuffer allocate = ByteBuffer.allocate((size * 12) + 4);
-        allocate.putInt(size);
-        for (int i3 = 0; i3 < size; i3++) {
-            allocate.putLong(((t61) arrayList.get(i3)).a);
-            allocate.putInt(((t61) arrayList.get(i3)).b);
-        }
-        nic.h(i2).j().edit().putString(j, Utilities.f(allocate.array())).apply();
-        allocate.clear();
+    public final String toString() {
+        return this.a;
     }
 }

@@ -1,10 +1,17 @@
 package defpackage;
-
-import java.util.HashSet;
 public final class m7b {
-    public static final HashSet a = new HashSet();
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public long f;
+    public long g;
+    public float h;
+    public float i;
+    public final n7b j;
 
-    public m7b() {
-        a.add(this);
+    public m7b(n7b n7bVar) {
+        this.j = n7bVar;
     }
 }

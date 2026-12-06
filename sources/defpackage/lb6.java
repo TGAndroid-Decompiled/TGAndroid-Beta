@@ -1,7 +1,14 @@
 package defpackage;
-public abstract class lb6 extends fl0 {
-    @Override
-    public void a(qyd qydVar) {
-        qydVar.k(this);
-    }
+public interface lb6 {
+    void a();
+
+    void q0();
+
+    void s(boolean z);
+
+    boolean u();
+
+    boolean v(float f);
+
+    void z();
 }

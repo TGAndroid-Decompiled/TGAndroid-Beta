@@ -1,41 +1,33 @@
 package defpackage;
-public final class ekf {
-    public Object a;
-    public erf b;
-    public btf c;
-    public boolean d;
+public final class ekf extends xrf {
+    private static final ekf zzb;
+    private int zzd;
+    private int zze;
 
-    public final void a(Object obj) {
-        this.d = true;
-        erf erfVar = this.b;
-        if (erfVar != null) {
-            qpf qpfVar = erfVar.b;
-            qpfVar.getClass();
-            if (obj == null) {
-                obj = vhf.h;
-            }
-            if (vhf.f.d(qpfVar, null, obj)) {
-                vhf.d(qpfVar);
-                this.a = null;
-                this.b = null;
-                this.c = null;
-            }
-        }
+    static {
+        ?? xrfVar = new xrf();
+        zzb = xrfVar;
+        xrf.e(ekf.class, xrfVar);
     }
 
-    public final void finalize() {
-        btf btfVar;
-        erf erfVar = this.b;
-        if (erfVar != null) {
-            qpf qpfVar = erfVar.b;
-            if (!qpfVar.isDone()) {
-                if (vhf.f.d(qpfVar, null, new xie(new j2("The completer object was garbage collected - this future would otherwise never complete. The tag was: ".concat(String.valueOf(this.a)), (byte) 4)))) {
-                    vhf.d(qpfVar);
+    @Override
+    public final Object h(int i, xrf xrfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new wrf(zzb);
                 }
+                return new xrf();
             }
+            return new utf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", lff.s});
         }
-        if (!this.d && (btfVar = this.c) != null) {
-            btfVar.i(null);
-        }
+        return (byte) 1;
     }
 }

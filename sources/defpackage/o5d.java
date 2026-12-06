@@ -1,82 +1,116 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.ShapeDrawable;
+import android.text.Editable;
 import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.text.TextWatcher;
+import android.view.ViewGroup;
 import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class o5d extends FrameLayout implements evb {
-    public final ImageView a;
-    public final TextView b;
-    public final dy0 c;
-    public em d;
-    public String e;
-    public boolean f;
-    public ShapeDrawable h;
+import org.telegram.ui.m;
+import org.telegram.ui.o;
+public final class o5d implements TextWatcher {
+    public final byte a;
+    public final ViewGroup b;
 
-    public o5d(Context context) {
-        super(context);
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        addView(imageView, j0f.d(32, 32.0f, 19, 16.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        jwb.X(textView, lvb.G6, null);
-        textView.setTextSize(1, 16.0f);
-        textView.setMaxLines(1);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        addView(textView, j0f.d(-1, -2.0f, 55, 68.0f, 7.0f, 54.0f, 0.0f));
-        dy0 dy0Var = new dy0((byte) 12, context, this);
-        this.c = dy0Var;
-        jwb.X(dy0Var, lvb.y6, null);
-        dy0Var.setTextSize(1, 13.0f);
-        dy0Var.setMaxLines(1);
-        dy0Var.setEllipsize(truncateAt);
-        dy0Var.setPivotX(0.0f);
-        addView(dy0Var, j0f.d(-1, -2.0f, 55, 68.0f, 30.0f, 54.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        imageView2.setScaleType(ImageView.ScaleType.CENTER);
-        imageView2.setImageResource(2131231250);
-        jwb.s(imageView2, lvb.A6, null, PorterDuff.Mode.SRC_IN);
-        addView(imageView2, j0f.d(32, 32.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
+    public o5d(ViewGroup viewGroup, byte b) {
+        this.a = b;
+        this.b = viewGroup;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.f) {
-            canvas.drawRect(pl.M(64.0f), getHeight() - 1, getWidth(), getHeight(), lvb.j0);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(56.0f), 1073741824));
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            ShapeDrawable shapeDrawable = this.h;
-            if (shapeDrawable != null) {
-                lvb.A1(lvb.p1(0.1f, lvb.w0(null, lvb.G6, false)), shapeDrawable);
-                ImageView imageView = this.a;
-                if (imageView != null) {
-                    imageView.invalidate();
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        switch (this.a) {
+            case 0:
+                ou ouVar = (ou) this.b;
+                ImageView imageView = ouVar.K;
+                if (editable.length() > 0 && ouVar.U) {
+                    z = true;
+                } else {
+                    z = false;
                 }
-            }
-        } catch (Exception e) {
-            ef4.g(e, true);
+                ul.R3(imageView, z, true);
+                String obj = editable.toString();
+                o oVar = ouVar.C0;
+                String lowerCase = obj.toLowerCase();
+                wj7 wj7Var = oVar.X0;
+                if (wj7Var != null) {
+                    ul.r(wj7Var);
+                    oVar.X0 = null;
+                }
+                if (TextUtils.isEmpty(lowerCase)) {
+                    oVar.F.clear();
+                    oVar.G = lowerCase;
+                    oVar.v0[0].c.E.clear();
+                    oVar.b0(false);
+                    boolean e = oVar.v0[0].e();
+                    m[] mVarArr = oVar.v0;
+                    if (e) {
+                        if (mVarArr[0].getWebView() != null) {
+                            qw0 webView = oVar.v0[0].getWebView();
+                            webView.J = new qt(oVar, (byte) 7);
+                            webView.findAllAsync("");
+                            oVar.f0();
+                        }
+                    } else {
+                        mVarArr[0].b.m1();
+                        oVar.U(0);
+                    }
+                    oVar.Y0 = -1;
+                    return;
+                }
+                int i = oVar.Y0 + 1;
+                oVar.Y0 = i;
+                if (oVar.v0[0].e()) {
+                    oVar.b0(true);
+                    if (oVar.v0[0].getWebView() != null) {
+                        qw0 webView2 = oVar.v0[0].getWebView();
+                        webView2.J = new qt(oVar, (byte) 7);
+                        webView2.findAllAsync(lowerCase);
+                        oVar.f0();
+                        return;
+                    }
+                    return;
+                }
+                wj7 wj7Var2 = new wj7(oVar, lowerCase, i, (byte) 3);
+                oVar.X0 = wj7Var2;
+                ul.f3(wj7Var2, 400L);
+                return;
+            default:
+                return;
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                ll6 ll6Var = (ll6) this.b;
+                yk6 yk6Var = ll6Var.u0;
+                if (ll6Var.t0) {
+                    ll6Var.removeCallbacks(yk6Var);
+                    yk6Var.run();
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(Editable editable) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

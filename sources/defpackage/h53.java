@@ -1,38 +1,22 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-public final class h53 extends a63 {
-    public final byte Q;
-    public final FrameLayout R;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class h53 extends c4 {
+    public static final Parcelable.Creator<h53> CREATOR = new k41((byte) 14);
+    public final Bundle a;
 
-    public h53(FrameLayout frameLayout, Context context, byte b) {
-        super(context);
-        this.Q = b;
-        this.R = frameLayout;
+    public h53(Bundle bundle) {
+        bundle.getClass();
+        this.a = bundle;
     }
 
     @Override
-    public final int getCurrentHeight() {
-        byte b = this.Q;
-        FrameLayout frameLayout = this.R;
-        switch (b) {
-            case 0:
-                return k53.a((k53) frameLayout);
-            default:
-                return p53.a((p53) frameLayout);
-        }
-    }
-
-    @Override
-    public final int getCurrentWidth() {
-        byte b = this.Q;
-        FrameLayout frameLayout = this.R;
-        switch (b) {
-            case 0:
-                return k53.b((k53) frameLayout);
-            default:
-                return p53.b((p53) frameLayout);
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = u6f.r(parcel, 20293);
+        u6f.b(parcel, 1, this.a);
+        u6f.s(parcel, r);
     }
 }

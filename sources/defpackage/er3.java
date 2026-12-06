@@ -1,28 +1,15 @@
 package defpackage;
+public final class er3 implements Runnable {
+    public final boolean a;
+    public final gr5 b;
 
-import android.view.DisplayCutout;
-public final class er3 {
-    public final DisplayCutout a;
-
-    public er3(DisplayCutout displayCutout) {
-        this.a = displayCutout;
+    public er3(int i, gr5 gr5Var) {
+        this.a = i;
+        this.b = gr5Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && er3.class == obj.getClass()) {
-            return this.a.equals(((er3) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "DisplayCutoutCompat{" + this.a + "}";
+    @Override
+    public final void run() {
+        this.b.run();
     }
 }

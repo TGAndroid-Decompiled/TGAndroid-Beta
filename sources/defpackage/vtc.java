@@ -1,26 +1,27 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class vtc extends AnimatorListenerAdapter {
+import org.telegram.messenger.voip.VoIPService;
+public final class vtc implements fkc {
     public final byte a;
-    public final wtc b;
+    public final VoIPService b;
 
-    public vtc(wtc wtcVar, byte b) {
+    public vtc(VoIPService voIPService, byte b) {
         this.a = b;
-        this.b = wtcVar;
+        this.b = voIPService;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        wtc wtcVar = this.b;
+        VoIPService voIPService = this.b;
+        Boolean bool = (Boolean) obj;
+        Boolean bool2 = (Boolean) obj2;
         switch (b) {
             case 0:
-                wtcVar.b.setVisibility(8);
+                voIPService.lambda$switchToSpeaker$88(bool, bool2);
                 return;
             default:
-                wtcVar.c.setVisibility(8);
+                voIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$92(bool, bool2);
                 return;
         }
     }

@@ -1,77 +1,65 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class epd implements Iterator {
-    public final byte a;
-    public Iterator b;
+import android.os.Parcel;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class epd implements rg9 {
+    public final byte a = 1;
+    public final fsd b;
+    public final String c;
+    public final vg9 d;
 
-    public epd(Iterator it, byte b) {
-        this.a = b;
+    public epd(fsd fsdVar, vg9 vg9Var, String str) {
+        this.b = fsdVar;
+        this.d = vg9Var;
+        this.c = str;
+    }
+
+    @Override
+    public final void accept(Object obj, Object obj2) {
+        byte b = this.a;
+        boolean z = false;
+        vg9 vg9Var = this.d;
+        String str = this.c;
+        fsd fsdVar = this.b;
+        ouf oufVar = (ouf) obj;
+        TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
         switch (b) {
-            case 1:
-                it.getClass();
-                this.b = it;
-                return;
-            default:
-                it.getClass();
-                this.b = it;
-                return;
-        }
-    }
-
-    @Override
-    public final boolean hasNext() {
-        switch (this.a) {
             case 0:
-                return this.b.hasNext();
-            case 1:
-                return this.b.hasNext();
-            case 2:
-                return this.b.hasNext();
-            case 3:
-                return this.b.hasNext();
-            default:
-                return this.b.hasNext();
-        }
-    }
-
-    @Override
-    public final Object next() {
-        switch (this.a) {
-            case 0:
-                return ((Map.Entry) this.b.next()).getValue();
-            case 1:
-                return ((Map.Entry) this.b.next()).getValue();
-            case 2:
-                return (String) this.b.next();
-            case 3:
-                return (String) this.b.next();
-            default:
-                return (String) this.b.next();
-        }
-    }
-
-    @Override
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                this.b.remove();
+                if (fsdVar.G != 1) {
+                    z = true;
+                }
+                r4f.j("Not active connection", z);
+                if (vg9Var != null) {
+                    ckd ckdVar = (ckd) oufVar.k();
+                    Parcel R = ckdVar.R();
+                    R.writeString(str);
+                    ckdVar.W(R, 12);
+                }
+                taskCompletionSource.setResult(null);
                 return;
-            case 1:
-                this.b.remove();
-                return;
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
             default:
-                throw new UnsupportedOperationException();
+                if (fsdVar.G != 1) {
+                    z = true;
+                }
+                r4f.j("Not active connection", z);
+                ckd ckdVar2 = (ckd) oufVar.k();
+                Parcel R2 = ckdVar2.R();
+                R2.writeString(str);
+                ckdVar2.W(R2, 12);
+                if (vg9Var != null) {
+                    ckd ckdVar3 = (ckd) oufVar.k();
+                    Parcel R3 = ckdVar3.R();
+                    R3.writeString(str);
+                    ckdVar3.W(R3, 11);
+                }
+                taskCompletionSource.setResult(null);
+                return;
         }
     }
 
-    public epd(auf aufVar) {
-        this.a = (byte) 4;
-        this.b = aufVar.a.iterator();
+    public epd(fsd fsdVar, String str, vg9 vg9Var) {
+        this.b = fsdVar;
+        this.c = str;
+        this.d = vg9Var;
     }
 }

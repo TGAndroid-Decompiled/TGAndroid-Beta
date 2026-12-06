@@ -1,22 +1,36 @@
 package defpackage;
-public final class xz5 extends vv4 implements lv4 {
-    public static final xz5 a = new vv4(3, a06.class, "onAwaitInternalRegFunc", "onAwaitInternalRegFunc(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
+public final class xz5 extends vz5 {
+    public final f06 e;
+    public final yz5 f;
+    public final si2 h;
+    public final Object n;
+
+    public xz5(f06 f06Var, yz5 yz5Var, si2 si2Var, Object obj) {
+        this.e = f06Var;
+        this.f = yz5Var;
+        this.h = si2Var;
+        this.n = obj;
+    }
 
     @Override
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        Object v;
-        a06 a06Var = (a06) obj;
-        if (obj2 == null) {
-            int i = a06.c;
-            do {
-                v = a06Var.v();
-                if (!(v instanceof jt5)) {
-                    throw null;
-                }
-            } while (a06Var.K(v) < 0);
-            tye.c(a06Var, true, new uz5(a06Var));
-            throw null;
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final void l(Throwable th) {
+        si2 si2Var = this.h;
+        si2 E = f06.E(si2Var);
+        f06 f06Var = this.e;
+        yz5 yz5Var = this.f;
+        Object obj = this.n;
+        if (E == null || !f06Var.O(yz5Var, E, obj)) {
+            yz5Var.a.c(new ub6(2), 2);
+            si2 E2 = f06.E(si2Var);
+            if (E2 != null && f06Var.O(yz5Var, E2, obj)) {
+                return;
+            }
+            f06Var.f(f06Var.p(yz5Var, obj));
         }
-        throw new ClassCastException();
     }
 }

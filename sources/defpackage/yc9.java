@@ -1,87 +1,108 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import androidx.recyclerview.widget.RecyclerView;
+import android.os.Bundle;
+import java.lang.reflect.Constructor;
 import java.util.ArrayList;
 import java.util.HashSet;
-public final class yc9 {
-    public final td9 a;
-    public boolean d;
-    public final boolean e;
-    public final SparseArray b = new SparseArray();
-    public final HashSet c = new HashSet();
-    public final boolean f = true;
-    public final ArrayList g = new ArrayList();
-    public final ArrayList h = new ArrayList();
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+public final class yc9 implements r76 {
+    public final byte a;
+    public final Object b;
 
-    public yc9(td9 td9Var, boolean z) {
-        this.a = td9Var;
-        this.e = z;
-        td9Var.setItemsEnterAnimator(this);
+    public yc9(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a() {
-        ArrayList arrayList = this.g;
-        int i = 0;
-        if (!arrayList.isEmpty()) {
-            ArrayList arrayList2 = new ArrayList(arrayList);
-            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                ((AnimatorSet) arrayList2.get(i2)).end();
-                ((AnimatorSet) arrayList2.get(i2)).cancel();
-            }
-        }
-        arrayList.clear();
-        while (true) {
-            ArrayList arrayList3 = this.h;
-            int size = arrayList3.size();
-            td9 td9Var = this.a;
-            if (i < size) {
-                td9Var.getViewTreeObserver().removeOnPreDrawListener((ViewTreeObserver.OnPreDrawListener) arrayList3.get(i));
-                i++;
-            } else {
-                arrayList3.clear();
-                this.b.clear();
-                td9Var.invalidate();
-                this.d = true;
+    @Override
+    public final void b(u76 u76Var, k76 k76Var) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                x0a x0aVar = (x0a) obj;
+                if (k76Var == k76.ON_CREATE) {
+                    u76Var.m().b(this);
+                    Bundle c = x0aVar.g().c("androidx.savedstate.Restarter");
+                    if (c != null) {
+                        ArrayList<String> stringArrayList = c.getStringArrayList("classes_to_restore");
+                        if (stringArrayList != null) {
+                            int size = stringArrayList.size();
+                            int i = 0;
+                            while (i < size) {
+                                String str = stringArrayList.get(i);
+                                i++;
+                                String str2 = str;
+                                try {
+                                    Class<? extends U> asSubclass = Class.forName(str2, false, yc9.class.getClassLoader()).asSubclass(v0a.class);
+                                    asSubclass.getClass();
+                                    try {
+                                        Constructor declaredConstructor = asSubclass.getDeclaredConstructor(null);
+                                        declaredConstructor.setAccessible(true);
+                                        try {
+                                            Object newInstance = declaredConstructor.newInstance(null);
+                                            newInstance.getClass();
+                                            v0a v0aVar = (v0a) newInstance;
+                                            if (x0aVar instanceof qpc) {
+                                                ppc f = ((qpc) x0aVar).f();
+                                                gp g = x0aVar.g();
+                                                f.getClass();
+                                                LinkedHashMap linkedHashMap = f.a;
+                                                Iterator it = new HashSet(linkedHashMap.keySet()).iterator();
+                                                while (it.hasNext()) {
+                                                    String str3 = (String) it.next();
+                                                    str3.getClass();
+                                                    lpc lpcVar = (lpc) linkedHashMap.get(str3);
+                                                    lpcVar.getClass();
+                                                    u0f.a(lpcVar, g, x0aVar.m());
+                                                }
+                                                if (!new HashSet(linkedHashMap.keySet()).isEmpty()) {
+                                                    g.g();
+                                                }
+                                            } else {
+                                                fpb.c("Internal error: OnRecreation should be registered only on components that implement ViewModelStoreOwner");
+                                                return;
+                                            }
+                                        } catch (Exception e) {
+                                            lec.g(f10.i("Failed to instantiate ", str2), e);
+                                            return;
+                                        }
+                                    } catch (NoSuchMethodException e2) {
+                                        throw new IllegalStateException("Class " + asSubclass.getSimpleName() + " must have default constructor in order to be automatically recreated", e2);
+                                    }
+                                } catch (ClassNotFoundException e3) {
+                                    lec.g(xg4.y("Class ", str2, " wasn't found"), e3);
+                                    return;
+                                }
+                            }
+                            return;
+                        }
+                        fpb.c("Bundle with restored state for the component \"androidx.savedstate.Restarter\" must contain list of strings by the key \"classes_to_restore\"");
+                        return;
+                    }
+                    return;
+                }
+                s37.b("Next event must be ON_CREATE");
                 return;
-            }
+            case 1:
+                dy4[] dy4VarArr = (dy4[]) obj;
+                if (dy4VarArr.length <= 0) {
+                    if (dy4VarArr.length <= 0) {
+                        return;
+                    }
+                    dy4 dy4Var = dy4VarArr[0];
+                    throw null;
+                }
+                dy4 dy4Var2 = dy4VarArr[0];
+                throw null;
+            default:
+                if (k76Var == k76.ON_CREATE) {
+                    u76Var.m().b(this);
+                    ((s0a) obj).a();
+                    return;
+                }
+                throw new IllegalStateException(("Next event must be ON_CREATE, it was " + k76Var).toString());
         }
-    }
-
-    public final void b(int i) {
-        Animator ofFloat;
-        td9 td9Var = this.a;
-        int childCount = td9Var.getChildCount();
-        vn4 vn4Var = null;
-        for (int i2 = 0; i2 < childCount; i2++) {
-            View childAt = td9Var.getChildAt(i2);
-            if (RecyclerView.S(childAt) >= 0 && (childAt instanceof vn4)) {
-                vn4Var = childAt;
-            }
-        }
-        fe9 layoutManager = td9Var.getLayoutManager();
-        if (vn4Var != null && layoutManager != null) {
-            td9Var.removeView(vn4Var);
-            this.c.add(vn4Var);
-            td9Var.addView(vn4Var);
-            layoutManager.L(vn4Var);
-            if (this.f) {
-                ofFloat = ObjectAnimator.ofFloat(vn4Var, View.ALPHA, vn4Var.getAlpha(), 0.0f);
-            } else {
-                ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            }
-            ofFloat.addListener(new ik8(this, vn4Var, layoutManager));
-            ofFloat.start();
-            i--;
-        }
-        z42 z42Var = new z42(this, vn4Var, i, (byte) 3);
-        this.h.add(z42Var);
-        td9Var.getViewTreeObserver().addOnPreDrawListener(z42Var);
     }
 }

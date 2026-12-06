@@ -1,277 +1,193 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.SurfaceTexture;
-import android.os.Bundle;
-import android.text.TextUtils;
+import android.graphics.Typeface;
+import android.text.TextPaint;
 import android.view.View;
-import android.widget.ScrollView;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.PushListenerController;
-import org.telegram.messenger.voip.VoIPGroupNotification;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.webrtc.SurfaceTextureHelper;
-import org.webrtc.SurfaceViewRenderer;
-public final class ot implements Runnable {
+import android.widget.Toast;
+import org.telegram.messenger.a;
+import org.telegram.ui.Components.RadioButton;
+import org.telegram.ui.m;
+import org.telegram.ui.o;
+public final class ot implements View.OnClickListener {
     public final byte a;
-    public final int b;
-    public final int c;
-    public final Object d;
+    public final o b;
 
-    public ot(o84 o84Var, SurfaceTexture surfaceTexture, int i, int i2) {
-        this.a = (byte) 8;
-        this.d = o84Var;
-        this.b = i;
-        this.c = i2;
+    public ot(o oVar, byte b) {
+        this.a = b;
+        this.b = oVar;
     }
 
     @Override
-    public final void run() {
-        int i;
-        bnc bncVar;
+    public final void onClick(View view) {
+        Typeface typeface;
+        Typeface create;
+        Typeface typeface2;
+        Typeface typeface3;
+        boolean z;
         byte b = this.a;
-        int i2 = 2;
-        int i3 = 0;
-        int i4 = this.c;
-        int i5 = this.b;
-        Object obj = this.d;
+        int i = 0;
+        o oVar = this.b;
         switch (b) {
             case 0:
-                lw0 lw0Var = (lw0) obj;
-                while (i3 < i5 - i4) {
-                    lw0Var.goBack();
-                    i3++;
+                if (oVar.v0[0].e()) {
+                    if (oVar.v0[0].getWebView() != null) {
+                        oVar.v0[0].getWebView().findNext(false);
+                        return;
+                    }
+                    return;
                 }
+                oVar.U(oVar.H - 1);
                 return;
             case 1:
-                Bundle bundle = new Bundle();
-                bundle.putLong("user_id", nic.h(i5).e());
-                bundle.putInt("message_id", i4);
-                ((e) obj).presentFragment(new bw1(bundle));
+                if (oVar.v0[0].e()) {
+                    if (oVar.v0[0].getWebView() != null) {
+                        oVar.v0[0].getWebView().findNext(true);
+                        return;
+                    }
+                    return;
+                }
+                oVar.U(oVar.H + 1);
                 return;
             case 2:
-                ((ScrollView) obj).scrollTo(0, Math.max(0, (pl.M(44.0f) * i5) - (i4 / 2)));
-                return;
-            case 3:
-                de2 de2Var = (de2) obj;
-                if (i5 != 0) {
-                    SharedPreferences sharedPreferences = kh7.s1(i4).Z3;
-                    sharedPreferences.edit().putInt("last_selected_mute_until_time", i5).putInt("last_selected_mute_until_time2", sharedPreferences.getInt("last_selected_mute_until_time", 0)).apply();
+                ou ouVar = oVar.i0;
+                if (ouVar.U) {
+                    ouVar.h(false);
+                    return;
+                } else if (ouVar.a0) {
+                    ouVar.k(false);
+                    return;
+                } else {
+                    if (oVar.G()) {
+                        m mVar = oVar.v0[0];
+                        if (mVar.s) {
+                            if (mVar.e() && mVar.getWebView() != null) {
+                                mVar.getWebView().goBack();
+                                return;
+                            }
+                            return;
+                        }
+                    }
+                    if (oVar.e0.size() > 1) {
+                        oVar.D();
+                        return;
+                    }
+                    kx kxVar = oVar.L;
+                    if (kxVar != null) {
+                        kxVar.a(false);
+                        return;
+                    } else {
+                        oVar.l(true, true);
+                        return;
+                    }
                 }
-                de2Var.r(i5);
+            case 3:
+                kx kxVar2 = oVar.L;
+                if (kxVar2 != null) {
+                    kxVar2.a(true);
+                    return;
+                }
                 return;
             case 4:
-                wd2 wd2Var = (wd2) obj;
-                if (i5 != 0) {
-                    SharedPreferences sharedPreferences2 = kh7.s1(i4).Z3;
-                    sharedPreferences2.edit().putInt("last_selected_mute_until_time", i5).putInt("last_selected_mute_until_time2", sharedPreferences2.getInt("last_selected_mute_until_time", 0)).apply();
+                int intValue = ((Integer) view.getTag()).intValue();
+                oVar.a = intValue;
+                for (int i2 = 0; i2 < 2; i2++) {
+                    ld ldVar = oVar.U0[i2];
+                    if (i2 == intValue) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    ((RadioButton) ldVar.b).a(z, true);
                 }
-                wd2Var.a(Integer.valueOf(i5));
-                return;
-            case 5:
-                ((ConnectionsManager) obj).lambda$discardConnection$0(i5, i4);
-                return;
-            case 6:
-                on3 on3Var = (on3) obj;
-                try {
-                    SQLiteCursor queryFinalized = ak7.a0(i5).b.queryFinalized("SELECT did, date FROM search_recent WHERE 1", new Object[0]);
-                    ArrayList arrayList = new ArrayList();
-                    ArrayList arrayList2 = new ArrayList();
-                    ArrayList arrayList3 = new ArrayList();
-                    ArrayList arrayList4 = new ArrayList();
-                    lm6 lm6Var = new lm6();
-                    while (queryFinalized.next()) {
-                        long longValue = queryFinalized.longValue(0);
-                        if (uh3.B(longValue)) {
-                            if (i4 == 0 || i4 == 3) {
-                                int i6 = (int) (4294967295L & longValue);
-                                if (!arrayList3.contains(Integer.valueOf(i6))) {
-                                    arrayList3.add(Integer.valueOf(i6));
-                                    i = i2;
-                                    ?? obj2 = new Object();
-                                    obj2.c = longValue;
-                                    obj2.b = queryFinalized.intValue(1);
-                                    arrayList4.add(obj2);
-                                    lm6Var.k(obj2.c, obj2);
-                                }
-                            }
-                            i = i2;
-                        } else if (uh3.D(longValue)) {
-                            if (i4 != i2 && !arrayList.contains(Long.valueOf(longValue))) {
-                                arrayList.add(Long.valueOf(longValue));
-                                i = i2;
-                                ?? obj22 = new Object();
-                                obj22.c = longValue;
-                                obj22.b = queryFinalized.intValue(1);
-                                arrayList4.add(obj22);
-                                lm6Var.k(obj22.c, obj22);
-                            }
-                            i = i2;
-                        } else {
-                            long j = -longValue;
-                            i = i2;
-                            if (!arrayList2.contains(Long.valueOf(j))) {
-                                arrayList2.add(Long.valueOf(j));
-                                ?? obj222 = new Object();
-                                obj222.c = longValue;
-                                obj222.b = queryFinalized.intValue(1);
-                                arrayList4.add(obj222);
-                                lm6Var.k(obj222.c, obj222);
-                            }
-                        }
-                        i2 = i;
-                    }
-                    queryFinalized.dispose();
-                    ArrayList arrayList5 = new ArrayList();
-                    if (!arrayList3.isEmpty()) {
-                        ArrayList arrayList6 = new ArrayList();
-                        ak7.a0(i5).V(TextUtils.join(",", arrayList3), arrayList6, arrayList);
-                        for (int i7 = 0; i7 < arrayList6.size(); i7++) {
-                            pn3 pn3Var = (pn3) lm6Var.f(uh3.E(((TLRPC.EncryptedChat) arrayList6.get(i7)).id));
-                            if (pn3Var != null) {
-                                pn3Var.a = (TLObject) arrayList6.get(i7);
-                            }
-                        }
-                    }
-                    if (!arrayList2.isEmpty()) {
-                        ArrayList arrayList7 = new ArrayList();
-                        ak7.a0(i5).R(TextUtils.join(",", arrayList2), arrayList7);
-                        for (int i8 = 0; i8 < arrayList7.size(); i8++) {
-                            TLRPC.Chat chat = (TLRPC.Chat) arrayList7.get(i8);
-                            long j2 = -chat.id;
-                            if (chat.migrated_to != null) {
-                                pn3 pn3Var2 = (pn3) lm6Var.f(j2);
-                                lm6Var.l(j2);
-                                if (pn3Var2 != null) {
-                                    arrayList4.remove(pn3Var2);
-                                }
-                            } else {
-                                pn3 pn3Var3 = (pn3) lm6Var.f(j2);
-                                if (pn3Var3 != null) {
-                                    pn3Var3.a = chat;
-                                }
-                            }
-                        }
-                    }
-                    if (!arrayList.isEmpty()) {
-                        ak7.a0(i5).m0(arrayList, arrayList5, false);
-                        while (i3 < arrayList5.size()) {
-                            TLRPC.User user = (TLRPC.User) arrayList5.get(i3);
-                            pn3 pn3Var4 = (pn3) lm6Var.f(user.id);
-                            if (pn3Var4 != null) {
-                                pn3Var4.a = user;
-                            }
-                            i3++;
-                        }
-                    }
-                    Collections.sort(arrayList4, new b23((byte) 13));
-                    pl.e3(new dx2(on3Var, arrayList4, lm6Var, (byte) 8));
-                    return;
-                } catch (Exception e) {
-                    ef4.g(e, true);
-                    return;
+                fx fxVar = o.h1;
+                int i3 = oVar.a;
+                fxVar.getClass();
+                a.b.getSharedPreferences("articles", 0).edit().putInt("font_type", i3).commit();
+                if (i3 == 0) {
+                    typeface = Typeface.DEFAULT;
+                    Typeface p1 = ul.p1("fonts/ritalic.ttf");
+                    Typeface o = ul.o();
+                    create = ul.p1("fonts/rmediumitalic.ttf");
+                    typeface3 = p1;
+                    typeface2 = o;
+                } else {
+                    typeface = Typeface.SERIF;
+                    Typeface create2 = Typeface.create("serif", 2);
+                    Typeface create3 = Typeface.create("serif", 1);
+                    create = Typeface.create("serif", 3);
+                    typeface2 = create3;
+                    typeface3 = create2;
                 }
-            case 7:
-                t84 t84Var = (t84) obj;
-                t84Var.m.e(24, new km0(i5, i4, (byte) 2));
-                t84Var.m1(2, 14, new tta(i5, i4));
-                return;
-            case 8:
-                ((o84) obj).a.f1(i5, i4);
-                return;
-            case 9:
-                pe6 pe6Var = (pe6) obj;
-                if (pe6Var.d != i5 || pe6Var.e != i4) {
-                    pe6Var.d = i5;
-                    pe6Var.e = i4;
-                    pe6Var.requestLayout();
-                    ((je6) pe6Var.a.b).n = 0L;
-                    return;
+                Typeface typeface4 = typeface;
+                Typeface typeface5 = create;
+                for (int i4 = 0; i4 < fxVar.t.size(); i4++) {
+                    fx.b(fxVar.t.keyAt(i4), (TextPaint) fxVar.t.valueAt(i4), typeface4, typeface5, typeface2, typeface3);
                 }
-                return;
-            case 10:
-                MediaController mediaController = (MediaController) ((md) obj).c;
-                if (i5 == mediaController.l0 && i4 == 4 && (bncVar = mediaController.k0) != null) {
-                    try {
-                        bncVar.l0();
-                        mediaController.k0 = null;
-                        return;
-                    } catch (Exception e2) {
-                        ef4.g(e2, true);
+                for (int i5 = 0; i5 < fxVar.s.size(); i5++) {
+                    fx.b(fxVar.s.keyAt(i5), (TextPaint) fxVar.s.valueAt(i5), typeface4, typeface5, typeface2, typeface3);
+                }
+                for (int i6 = 0; i6 < fxVar.q.size(); i6++) {
+                    fx.b(fxVar.q.keyAt(i6), (TextPaint) fxVar.q.valueAt(i6), typeface4, typeface5, typeface2, typeface3);
+                }
+                for (int i7 = 0; i7 < fxVar.r.size(); i7++) {
+                    fx.b(fxVar.r.keyAt(i7), (TextPaint) fxVar.r.valueAt(i7), typeface4, typeface5, typeface2, typeface3);
+                }
+                for (int i8 = 0; i8 < fxVar.u.size(); i8++) {
+                    fx.b(fxVar.u.keyAt(i8), (TextPaint) fxVar.u.valueAt(i8), typeface4, typeface5, typeface2, typeface3);
+                }
+                for (int i9 = 0; i9 < fxVar.w.size(); i9++) {
+                    fx.b(fxVar.w.keyAt(i9), (TextPaint) fxVar.w.valueAt(i9), typeface4, typeface5, typeface2, typeface3);
+                }
+                for (int i10 = 0; i10 < fxVar.x.size(); i10++) {
+                    fx.b(fxVar.x.keyAt(i10), (TextPaint) fxVar.x.valueAt(i10), typeface4, typeface5, typeface2, typeface3);
+                }
+                for (int i11 = 0; i11 < fxVar.b.size(); i11++) {
+                    fx.b(fxVar.b.keyAt(i11), (TextPaint) fxVar.b.valueAt(i11), typeface4, typeface5, typeface2, typeface3);
+                }
+                for (int i12 = 0; i12 < fxVar.c.size(); i12++) {
+                    fx.b(fxVar.c.keyAt(i12), (TextPaint) fxVar.c.valueAt(i12), typeface4, typeface5, typeface2, typeface3);
+                }
+                for (int i13 = 0; i13 < fxVar.o.size(); i13++) {
+                    fx.b(fxVar.o.keyAt(i13), (TextPaint) fxVar.o.valueAt(i13), typeface4, typeface5, typeface2, typeface3);
+                }
+                for (int i14 = 0; i14 < fxVar.p.size(); i14++) {
+                    fx.b(fxVar.p.keyAt(i14), (TextPaint) fxVar.p.valueAt(i14), typeface4, typeface5, typeface2, typeface3);
+                }
+                for (int i15 = 0; i15 < fxVar.v.size(); i15++) {
+                    fx.b(fxVar.v.keyAt(i15), (TextPaint) fxVar.v.valueAt(i15), typeface4, typeface5, typeface2, typeface3);
+                }
+                for (int i16 = 0; i16 < fxVar.y.size(); i16++) {
+                    fx.b(fxVar.y.keyAt(i16), (TextPaint) fxVar.y.valueAt(i16), typeface4, typeface5, typeface2, typeface3);
+                }
+                for (int i17 = 0; i17 < fxVar.z.size(); i17++) {
+                    fx.b(fxVar.z.keyAt(i17), (TextPaint) fxVar.z.valueAt(i17), typeface4, typeface5, typeface2, typeface3);
+                }
+                for (int i18 = 0; i18 < fxVar.A.size(); i18++) {
+                    fx.b(fxVar.A.keyAt(i18), (TextPaint) fxVar.A.valueAt(i18), typeface4, typeface5, typeface2, typeface3);
+                }
+                while (true) {
+                    m[] mVarArr = oVar.v0;
+                    if (i < mVarArr.length) {
+                        mVarArr[i].c.f();
+                        i++;
+                    } else {
                         return;
                     }
                 }
-                return;
-            case 11:
-                ((sw6) obj).Z[i5] = i4;
-                return;
-            case 12:
-                aa7 aa7Var = (aa7) ((su) obj).g3;
-                View b2 = aa7Var.b();
-                su suVar = aa7Var.f;
-                if (b2 != null) {
-                    int top = b2.getTop() + i5;
-                    int top2 = b2.getTop() + i4;
-                    int i9 = top2 - top;
-                    int paddingTop = suVar.getPaddingTop();
-                    int height = suVar.getHeight() - suVar.getPaddingBottom();
-                    if (i9 <= height - paddingTop) {
-                        top = (top + top2) / 2;
-                        paddingTop = (paddingTop + height) / 2;
-                    }
-                    int i10 = top - paddingTop;
-                    if (i10 < 0) {
-                        suVar.scrollBy(0, i10);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 13:
-                PushListenerController.lambda$sendRegistrationToServer$0(i5, i4, (String) obj);
-                return;
-            case 14:
-                ((SurfaceTextureHelper) obj).lambda$setTextureSize$2(i5, i4);
-                return;
-            case 15:
-                SurfaceViewRenderer.a((SurfaceViewRenderer) obj, i5, i4);
-                return;
-            case 16:
-                mub mubVar = (mub) obj;
-                mubVar.J = null;
-                mubVar.e = i5;
-                mubVar.f = i4;
-                mubVar.g();
-                mubVar.requestLayout();
-                return;
-            case 17:
-                VoIPGroupNotification.d((Context) obj, i5, i4);
-                return;
             default:
-                ((VoIPService) obj).lambda$initiateActualEncryptedCall$83(i5, i4);
+                tw twVar = oVar.d;
+                if (twVar != null) {
+                    ul.g(twVar.d.getText());
+                    if (ul.E3()) {
+                        Toast.makeText(oVar.M, fg6.M0(2131743789, null), 0).show();
+                    }
+                }
+                o8 o8Var = oVar.I;
+                if (o8Var != null && o8Var.isShowing()) {
+                    oVar.I.d(true);
+                    return;
+                }
                 return;
         }
-    }
-
-    public ot(int i, int i2, Object obj, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
-        this.d = obj;
-    }
-
-    public ot(Object obj, int i, int i2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = i2;
     }
 }

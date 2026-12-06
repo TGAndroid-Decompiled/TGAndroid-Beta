@@ -1,64 +1,59 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class sgb implements fkc {
-    public final byte a;
-    public final ahb b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+public final class sgb extends FrameLayout {
+    public final Paint a;
+    public final zm b;
+    public final nvb c;
+    public final vgb d;
 
-    public sgb(ahb ahbVar, byte b) {
-        this.a = b;
-        this.b = ahbVar;
+    public sgb(vgb vgbVar, Context context, nvb nvbVar) {
+        super(context);
+        this.d = vgbVar;
+        this.c = nvbVar;
+        this.a = new Paint(1);
+        this.b = new zm(this, 0L, 350L, n63.h);
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        ahb ahbVar = this.b;
-        switch (b) {
-            case 0:
-                fhb fhbVar = ahbVar.a0;
-                fhbVar.i1 = (TLRPC.InputPeer) obj;
-                HashSet hashSet = fhbVar.q1;
-                hashSet.clear();
-                if (fhbVar.A1 && fhbVar.w1) {
-                    fhbVar.w1 = false;
-                }
-                fkc fkcVar = fhbVar.M1;
-                if (fkcVar != null) {
-                    fkcVar.a(fhbVar.i1);
-                }
-                lhb lhbVar = fhbVar.N1;
-                if (lhbVar != null) {
-                    lhbVar.a(new HashSet(hashSet));
-                }
-                ahbVar.h(true);
-                return;
-            case 1:
-                fhb fhbVar2 = ahbVar.a0;
-                int i = fhb.T1;
-                fhbVar2.B0(new dhb(5, fhbVar2.a, (ArrayList) obj), new kc8(fhbVar2, (byte) 1), false);
-                return;
-            case 2:
-                fhb fhbVar3 = ahbVar.a0;
-                HashSet hashSet2 = fhbVar3.q1;
-                hashSet2.add(Integer.valueOf(((gdb) obj).a));
-                ahbVar.h(true);
-                lhb lhbVar2 = fhbVar3.N1;
-                if (lhbVar2 != null) {
-                    lhbVar2.a(new HashSet(hashSet2));
-                    return;
-                }
-                return;
-            default:
-                String str = (String) obj;
-                if (str != null && str.isEmpty()) {
-                    str = null;
-                }
-                ahbVar.J = str;
-                ahbVar.h(false);
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z;
+        int w0 = svb.w0(svb.h5, this.c);
+        Paint paint = this.a;
+        paint.setColor(w0);
+        vgb vgbVar = this.d;
+        float max = Math.max(0.0f, vgbVar.y0());
+        if (max < ul.m) {
+            z = true;
+        } else {
+            z = false;
         }
+        zm zmVar = this.b;
+        float T1 = ul.T1(max, 0.0f, zmVar.d(z));
+        RectF rectF = ul.P;
+        rectF.set(vgbVar.s0, T1, getWidth() - vgbVar.s0, ul.M(14.0f) + getHeight());
+        float M = (1.0f - zmVar.c) * ul.M(14.0f);
+        canvas.drawRoundRect(rectF, M, M, paint);
+        vgbVar.m1.setTranslationY(Math.max(ul.M(8.0f) + ul.m, ul.M(14.0f) + T1));
+        canvas.save();
+        canvas.clipRect(vgbVar.s0, ul.M(14.0f) + ul.m, getWidth() - vgbVar.s0, getHeight());
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        float y = motionEvent.getY();
+        vgb vgbVar = this.d;
+        if (y < vgbVar.y0()) {
+            vgbVar.dismiss();
+            return true;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

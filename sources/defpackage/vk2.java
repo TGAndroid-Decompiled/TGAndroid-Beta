@@ -1,21 +1,41 @@
 package defpackage;
+
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.util.Log;
 public final class vk2 {
-    public static final vk2 a;
-    public static final vk2[] b;
-    vk2 EF0;
+    public static final so j = new so("ClearcutLogger.API", new aw5((byte) 10), new Object());
+    public final Context a;
+    public final String b;
+    public final int c;
+    public final String d;
+    public final int e;
+    public final jke f;
+    public final wd4 g;
+    public final fje h;
+    public final rkf i;
 
-    static {
-        Enum r0 = new Enum("UNKNOWN", 0);
-        ?? r1 = new Enum("ANDROID_FIREBASE", 1);
-        a = r1;
-        b = new vk2[]{r0, r1};
-    }
-
-    public static vk2 valueOf(String str) {
-        return (vk2) Enum.valueOf(vk2.class, str);
-    }
-
-    public static vk2[] values() {
-        return (vk2[]) b.clone();
+    public vk2(Context context) {
+        ?? g45Var = new g45(context, j, (po) null, new grf((byte) 13));
+        fje fjeVar = fje.a;
+        rkf rkfVar = new rkf(context);
+        this.e = -1;
+        jke jkeVar = jke.DEFAULT;
+        this.f = jkeVar;
+        this.a = context;
+        this.b = context.getPackageName();
+        int i = 0;
+        try {
+            i = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.wtf("ClearcutLogger", "This can't happen.", e);
+        }
+        this.c = i;
+        this.e = -1;
+        this.d = "VISION";
+        this.g = g45Var;
+        this.h = fjeVar;
+        this.f = jkeVar;
+        this.i = rkfVar;
     }
 }

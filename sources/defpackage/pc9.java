@@ -1,19 +1,19 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
-public final class pc9 implements l0a {
-    public final LinkedHashSet a = new LinkedHashSet();
+import android.content.Context;
+import android.view.View;
+public final class pc9 extends xfc {
+    public static final int b = 0;
 
-    public pc9(bp bpVar) {
-        bpVar.f("androidx.savedstate.Restarter", this);
+    static {
+        xfc.h(new xfc());
     }
 
     @Override
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putStringArrayList("classes_to_restore", new ArrayList<>(this.a));
-        return bundle;
+    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
+        wn4 wn4Var = new wn4(context, null);
+        wn4Var.setViewType(16);
+        wn4Var.setMinimumHeight(ul.M(48.0f));
+        return wn4Var;
     }
 }

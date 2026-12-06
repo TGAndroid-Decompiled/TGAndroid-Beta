@@ -1,139 +1,45 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class cdf extends rhc {
-    public final byte b;
-
-    public cdf(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class cdf extends c45 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        iBinder.getClass();
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService");
+        if (queryLocalInterface instanceof sbe) {
+            return (sbe) queryLocalInterface;
+        }
+        return new sbe(iBinder);
     }
 
     @Override
-    public final byte j(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (gdf.g) {
-                    return gdf.n(j, obj);
-                }
-                return gdf.o(j, obj);
-            default:
-                if (gdf.g) {
-                    return gdf.n(j, obj);
-                }
-                return gdf.o(j, obj);
-        }
+    public final eb4[] f() {
+        return bsd.c;
     }
 
     @Override
-    public final void l(long j, Object obj, byte b) {
-        switch (this.b) {
-            case 0:
-                if (gdf.g) {
-                    gdf.h(j, obj, b);
-                    return;
-                } else {
-                    gdf.j(obj, j, b);
-                    return;
-                }
-            default:
-                if (gdf.g) {
-                    gdf.h(j, obj, b);
-                    return;
-                } else {
-                    gdf.j(obj, j, b);
-                    return;
-                }
-        }
+    public final int i() {
+        return 17895000;
     }
 
     @Override
-    public final void m(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-        }
+    public final String l() {
+        return "com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService";
     }
 
     @Override
-    public final void n(Object obj, long j, float f) {
-        switch (this.b) {
-            case 0:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-        }
+    public final String n() {
+        return "com.google.android.gms.recaptchabase.service.START";
     }
 
     @Override
-    public final void o(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (gdf.g) {
-                    gdf.h(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    gdf.j(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (gdf.g) {
-                    gdf.h(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    gdf.j(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-        }
+    public final boolean p() {
+        return true;
     }
 
     @Override
-    public final boolean q(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (gdf.g) {
-                    if (gdf.n(j, obj) == 0) {
-                        return false;
-                    }
-                } else if (gdf.o(j, obj) == 0) {
-                    return false;
-                }
-                return true;
-            default:
-                if (gdf.g) {
-                    if (gdf.n(j, obj) == 0) {
-                        return false;
-                    }
-                } else if (gdf.o(j, obj) == 0) {
-                    return false;
-                }
-                return true;
-        }
-    }
-
-    @Override
-    public final float r(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-        }
-    }
-
-    @Override
-    public final double t(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-        }
+    public final boolean x() {
+        return false;
     }
 }

@@ -1,91 +1,34 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
-public interface my2 {
-    boolean A();
+import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class my2 extends o8 {
+    public final py2 p;
 
-    boolean B(TLRPC.Document document);
+    public my2(py2 py2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = py2Var;
+    }
 
-    void D(TLRPC.Document document);
-
-    String E(boolean z);
-
-    void F(CharSequence charSequence, String str, ty1 ty1Var);
-
-    void H(TLRPC.Document document);
-
-    boolean I();
-
-    ny5 J(ViewGroup viewGroup);
-
-    void K(dea deaVar);
-
-    void L(Object obj, Object obj2);
-
-    boolean M();
-
-    void N();
-
-    void P();
-
-    void Q(TLRPC.InputStickerSet inputStickerSet, boolean z);
-
-    boolean R(TLRPC.Document document);
-
-    void S(String str);
-
-    Boolean T(TLRPC.Document document);
-
-    boolean U();
-
-    long a();
-
-    boolean b();
-
-    boolean c();
-
-    TLRPC.TL_messageMediaPoll d();
-
-    boolean e(TLRPC.Document document);
-
-    boolean f();
-
-    TLRPC.PollAnswer g();
-
-    boolean h();
-
-    boolean i();
-
-    boolean j(int i);
-
-    void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2);
-
-    void l(String str);
-
-    void m(TLRPC.Document document);
-
-    boolean n();
-
-    void o(TLRPC.Document document);
-
-    void p();
-
-    void q();
-
-    void r(TLRPC.Document document);
-
-    void s(TLRPC.StickerSet stickerSet, String str);
-
-    boolean t();
-
-    void u(Object obj, Object obj2, boolean z, int i, int i2);
-
-    void w(String str);
-
-    e97 x();
-
-    boolean y();
-
-    void z(TLRPC.Document document);
+    @Override
+    public final void dismiss() {
+        d(true);
+        ty2 ty2Var = this.p.a;
+        ty2Var.k = null;
+        ty2Var.K = false;
+        if (ty2Var.R) {
+            ty2Var.b();
+        }
+        View view = ty2Var.h;
+        if (view != null) {
+            if (view instanceof nab) {
+                ((nab) view).setScaled(false);
+            } else if (view instanceof kab) {
+                ((kab) view).setScaled(false);
+            } else if (view instanceof xy2) {
+                ((xy2) view).setScaled(false);
+            }
+            ty2Var.h = null;
+        }
+    }
 }

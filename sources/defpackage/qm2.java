@@ -1,20 +1,73 @@
 package defpackage;
-public final class qm2 {
-    public final rm2 a;
-    public final int b;
-    public final int c;
 
-    public qm2(rm2 rm2Var, int i, int i2) {
-        this.a = rm2Var;
-        this.b = i;
-        this.c = i2;
-    }
+import java.io.IOException;
+public abstract class qm2 {
+    public int a;
+    public fg0 b;
 
-    public final float a(float f) {
-        return (f / this.a.d[this.c]) * this.b;
-    }
+    public abstract void a(int i);
 
-    public final float b(float f) {
-        return (f / this.a.d[this.c]) * (this.b + 1);
+    public abstract int b();
+
+    public abstract boolean c();
+
+    public abstract void d(int i);
+
+    public abstract int e(int i);
+
+    public abstract boolean f();
+
+    public abstract r61 g();
+
+    public abstract double h();
+
+    public abstract int i();
+
+    public abstract int j();
+
+    public abstract long k();
+
+    public abstract float l();
+
+    public abstract int m();
+
+    public abstract long n();
+
+    public abstract int o();
+
+    public abstract long p();
+
+    public abstract int q();
+
+    public abstract long r();
+
+    public abstract String s();
+
+    public abstract String t();
+
+    public abstract int u();
+
+    public abstract int v();
+
+    public abstract long w();
+
+    public abstract boolean x(int i);
+
+    public final void y() {
+        int u;
+        do {
+            u = u();
+            if (u != 0) {
+                int i = this.a;
+                if (i < 100) {
+                    this.a = i + 1;
+                    this.a--;
+                } else {
+                    throw new IOException("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
+                }
+            } else {
+                return;
+            }
+        } while (x(u));
     }
 }

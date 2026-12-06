@@ -1,45 +1,54 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-public final class jb7 extends t92 {
-    public final nb7 B0;
+public final class jb7 extends qd2 {
+    public int Nd;
+    public int Od;
+    public int Pd;
+    public final kb7 Qd;
 
-    public jb7(nb7 nb7Var, Context context) {
-        super(context, null, false, null);
-        this.B0 = nb7Var;
+    public jb7(kb7 kb7Var, Context context, int i, nvb nvbVar) {
+        super(context, i, true, null, nvbVar);
+        this.Qd = kb7Var;
+        this.Nd = Integer.MAX_VALUE;
+        this.Od = Integer.MAX_VALUE;
+        this.Pd = -1;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        nb7 nb7Var = this.B0;
-        nb7Var.X.i0(nb7Var.c0.getAvatarImageView().getX(), nb7Var.c0.getAvatarImageView().getY(), nb7Var.c0.getAvatarImageView().getWidth(), nb7Var.c0.getAvatarImageView().getHeight());
-        if (nb7Var.Z) {
-            canvas.save();
-            canvas.scale(0.9f, 0.9f, nb7Var.X.r(), nb7Var.X.s());
-            nb7Var.X.h(canvas, null);
-            canvas.restore();
+    public final zwa W2() {
+        return zwa.d(1, this, this.Qd.F);
+    }
+
+    @Override
+    public final boolean isPressed() {
+        return false;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int f1;
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.xb.x0 && i2 != 0 && this.Nd != Integer.MAX_VALUE && i4 != 0 && this.Od != Integer.MAX_VALUE) {
+            int i5 = this.Pd;
+            int i6 = 0;
+            if (getMessageObject() == null) {
+                f1 = 0;
+            } else {
+                f1 = getMessageObject().f1();
+            }
+            if (i5 == f1) {
+                if (!this.Qd.A0) {
+                    setTranslationY(-(i2 - this.Nd));
+                    animate().translationY(0.0f).setDuration(320L).setInterpolator(n63.h).start();
+                }
+                this.Nd = getTop();
+                this.Od = getBottom();
+                if (getMessageObject() != null) {
+                    i6 = getMessageObject().f1();
+                }
+                this.Pd = i6;
+            }
         }
-        if (nb7Var.Y) {
-            int r = (int) (nb7Var.X.r() - (lvb.T0.getIntrinsicWidth() / 2));
-            int s = (int) (nb7Var.X.s() - (lvb.T0.getIntrinsicHeight() / 2));
-            Drawable drawable = lvb.T0;
-            drawable.setBounds(r, s, drawable.getIntrinsicWidth() + r, lvb.T0.getIntrinsicHeight() + s);
-            lvb.T0.draw(canvas);
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.B0.X.I();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.B0.X.K();
     }
 }

@@ -1,25 +1,19 @@
 package defpackage;
-public final class klf extends rrf {
+public final class klf extends xrf {
     private static final klf zzb;
     private int zzd;
-    private long zze;
-    private xrf zzf;
-    private xrf zzg;
+    private int zze;
+    private long zzf;
+    private int zzg;
 
     static {
-        klf klfVar = new klf();
-        zzb = klfVar;
-        rrf.e(klf.class, klfVar);
-    }
-
-    public klf() {
-        vsf vsfVar = vsf.d;
-        this.zzf = vsfVar;
-        this.zzg = vsfVar;
+        ?? xrfVar = new xrf();
+        zzb = xrfVar;
+        xrf.e(klf.class, xrfVar);
     }
 
     @Override
-    public final Object h(int i, rrf rrfVar) {
+    public final Object h(int i, xrf xrfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -30,11 +24,11 @@ public final class klf extends rrf {
                         }
                         return zzb;
                     }
-                    return new qrf(zzb);
+                    return new wrf(zzb);
                 }
-                return new klf();
+                return new xrf();
             }
-            return new otf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0002\u0000\u0001စ\u0000\u0002\u0017\u0003\u0017", new Object[]{"zzd", "zze", "zzf", "zzg"});
+            return new utf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဂ\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", ol7.s, "zzf", "zzg", grf.h});
         }
         return (byte) 1;
     }

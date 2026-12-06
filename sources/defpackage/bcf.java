@@ -1,36 +1,24 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.ArrayList;
+import android.app.AppOpsManager;
+import android.os.Process;
+import android.text.TextUtils;
+import org.telegram.messenger.a;
 public abstract class bcf {
-    public static ubf a;
-
-    public static final ArrayList a(ArrayList arrayList) {
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            wcd wcdVar = (wcd) obj;
-            Bundle bundle = new Bundle();
-            bundle.putInt("event_type", wcdVar.a);
-            bundle.putLong("event_timestamp", wcdVar.b);
-            arrayList2.add(bundle);
+    public static boolean a() {
+        try {
+            Class cls = Integer.TYPE;
+            if (((Integer) AppOpsManager.class.getMethod("checkOpNoThrow", cls, cls, String.class).invoke((AppOpsManager) a.b.getSystemService("appops"), 10020, Integer.valueOf(Process.myUid()), a.b.getPackageName())).intValue() == 0) {
+                return true;
+            }
+            return false;
+        } catch (Exception e) {
+            if4.g(e, true);
+            return true;
         }
-        return arrayList2;
     }
 
-    public static synchronized qaf b(e9f e9fVar) {
-        qaf qafVar;
-        synchronized (bcf.class) {
-            ubf ubfVar = a;
-            if (ubfVar == null) {
-                ubfVar = new ubf((byte) 0);
-                a = ubfVar;
-            }
-            qafVar = (qaf) ubfVar.c(e9fVar);
-        }
-        return qafVar;
+    public static boolean b() {
+        return !TextUtils.isEmpty(ul.l1("ro.miui.ui.version.name"));
     }
 }

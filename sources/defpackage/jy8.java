@@ -1,61 +1,40 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ProfileActivity;
-public final class jy8 extends View {
-    public int a;
-    public int b;
-    public final my8 c;
+public final class jy8 implements View.OnClickListener {
+    public final byte a;
+    public final vy8 b;
 
-    public jy8(my8 my8Var, Context context) {
-        super(context);
-        this.c = my8Var;
-        this.a = 0;
-        this.b = 0;
+    public jy8(vy8 vy8Var, byte b) {
+        this.a = b;
+        this.b = vy8Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int measuredHeight;
-        int i3 = this.b;
-        ProfileActivity profileActivity = this.c.e;
-        int i4 = 0;
-        if (i3 != profileActivity.a.getMeasuredHeight()) {
-            this.a = 0;
-        }
-        this.b = profileActivity.a.getMeasuredHeight();
-        int childCount = profileActivity.a.getChildCount();
-        if (childCount == profileActivity.d.e.O2) {
-            int i5 = 0;
-            for (int i6 = 0; i6 < childCount; i6++) {
-                View childAt = profileActivity.a.getChildAt(i6);
-                profileActivity.a.getClass();
-                int S = RecyclerView.S(childAt);
-                if (S >= 0 && S != profileActivity.D3) {
-                    i5 += profileActivity.a.getChildAt(i6).getMeasuredHeight();
+    public final void onClick(View view) {
+        byte b = this.a;
+        vy8 vy8Var = this.b;
+        switch (b) {
+            case 0:
+                ProfileActivity profileActivity = vy8Var.f;
+                profileActivity.getMessagesController().H3(profileActivity, profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1)), null, profileActivity.getClassGuid(), null, false, false);
+                return;
+            default:
+                ProfileActivity profileActivity2 = vy8Var.f;
+                profileActivity2.S4 = !profileActivity2.S4;
+                if (!profileActivity2.R4) {
+                    profileActivity2.R4 = true;
                 }
-            }
-            View view = profileActivity.fragmentView;
-            if (view == null) {
-                measuredHeight = 0;
-            } else {
-                measuredHeight = view.getMeasuredHeight();
-            }
-            int currentActionBarHeight = ((measuredHeight - a.getCurrentActionBarHeight()) - pl.m) - i5;
-            if (currentActionBarHeight > profileActivity.d2()) {
-                currentActionBarHeight = 0;
-            }
-            if (currentActionBarHeight > 0) {
-                i4 = currentActionBarHeight;
-            }
-            int measuredWidth = profileActivity.a.getMeasuredWidth();
-            this.a = i4;
-            setMeasuredDimension(measuredWidth, i4);
-            return;
+                profileActivity2.t3();
+                view.requestLayout();
+                profileActivity2.d.g(profileActivity2.P3);
+                int i = profileActivity2.J6;
+                if (i >= 0) {
+                    profileActivity2.c.g1(i, profileActivity2.K6 - profileActivity2.a.getPaddingTop());
+                    return;
+                }
+                return;
         }
-        setMeasuredDimension(profileActivity.a.getMeasuredWidth(), this.a);
     }
 }

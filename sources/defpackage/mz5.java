@@ -1,24 +1,35 @@
 package defpackage;
+public final class mz5 extends pnb implements ov4 {
+    public Object a;
+    public final vq8 b;
+    public final Long c;
 
-import java.util.concurrent.CancellationException;
-public interface mz5 extends hz2 {
-    mi2 attachChild(pi2 pi2Var);
+    public mz5(vq8 vq8Var, Long l, bz2 bz2Var) {
+        super(2, bz2Var);
+        this.b = vq8Var;
+        this.c = l;
+    }
 
-    void cancel(CancellationException cancellationException);
+    @Override
+    public final bz2 create(Object obj, bz2 bz2Var) {
+        mz5 mz5Var = new mz5(this.b, this.c, bz2Var);
+        mz5Var.a = obj;
+        return mz5Var;
+    }
 
-    CancellationException getCancellationException();
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        chc chcVar = chc.a;
+        ((mz5) create((ko7) obj, (bz2) obj2)).invokeSuspend(chcVar);
+        return chcVar;
+    }
 
-    zea getChildren();
-
-    gr3 invokeOnCompletion(vu4 vu4Var);
-
-    gr3 invokeOnCompletion(boolean z, boolean z2, vu4 vu4Var);
-
-    boolean isActive();
-
-    boolean isCancelled();
-
-    Object join(wy2 wy2Var);
-
-    boolean start();
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        i6f.b(obj);
+        ko7 ko7Var = (ko7) this.a;
+        ko7Var.getClass();
+        ko7Var.d(this.b, this.c);
+        return chc.a;
+    }
 }

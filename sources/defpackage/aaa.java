@@ -2,25 +2,40 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class aaa extends td9 implements sdb {
-    public final raa f3;
-    public final raa g3;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class aaa extends FrameLayout {
+    public final nvb a;
+    public final TextView b;
 
-    public aaa(raa raaVar, Context context, w73 w73Var) {
-        super(context, w73Var);
-        this.g3 = raaVar;
-        this.f3 = raaVar;
-    }
-
-    @Override
-    public final void b(int[] iArr) {
-        iArr[0] = pl.M(this.f3.e);
-        iArr[1] = getMeasuredHeight();
+    public aaa(Context context, nvb nvbVar) {
+        super(context);
+        int i;
+        this.a = nvbVar;
+        qwb.h(svb.e7, nvbVar, this);
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        gu2.s(textView, 1, 14.0f);
+        qwb.X(textView, svb.f7, nvbVar);
+        if (fg6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        textView.setGravity(i | 16);
+        addView(textView, n0f.d(-1, -1.0f, (fg6.a0 ? 5 : 3) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        this.g3.n = View.MeasureSpec.getSize(i2);
-        super.onMeasure(i, i2);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(32.0f), 1073741824));
+    }
+
+    public void setLetter(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        qwb.X(this.b, i, this.a);
     }
 }

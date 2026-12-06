@@ -1,33 +1,31 @@
 package defpackage;
-public final class wc1 implements fkc {
-    public final byte a;
-    public final rib b;
 
-    public wc1(rib ribVar, byte b) {
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
+public final class wc1 implements Runnable {
+    public final byte a;
+    public final zc1 b;
+
+    public wc1(zc1 zc1Var, byte b) {
         this.a = b;
-        this.b = ribVar;
+        this.b = zc1Var;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        rib ribVar = this.b;
-        Integer num = (Integer) obj;
+        zc1 zc1Var = this.b;
         switch (b) {
             case 0:
-                ribVar.setPeriod(num.intValue());
-                fkc fkcVar = ribVar.B1;
-                if (fkcVar != null) {
-                    fkcVar.a(num);
+                if (zc1Var.o1) {
+                    zc1Var.o1 = false;
+                    zc1Var.invalidate();
                     return;
                 }
                 return;
             default:
-                fkc fkcVar2 = ribVar.C1;
-                if (fkcVar2 != null) {
-                    fkcVar2.a(num);
-                    return;
-                }
+                Drawable[] drawableArr = PhotoViewer.e9;
+                zc1Var.setVisibility(8);
                 return;
         }
     }

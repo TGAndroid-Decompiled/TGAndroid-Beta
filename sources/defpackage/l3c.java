@@ -1,42 +1,29 @@
 package defpackage;
-public enum l3c extends f4c {
+public enum l3c extends m4c {
     public l3c() {
-        super("DoctypeName", 52);
+        super("Comment", 46);
     }
 
     @Override
-    public final void c(p1c p1cVar, jl1 jl1Var) {
-        g1c g1cVar = p1cVar.m;
-        if (jl1Var.o()) {
-            g1cVar.e.append(jl1Var.e());
-            return;
-        }
-        char d = jl1Var.d();
-        if (d != 0) {
-            if (d != ' ') {
-                a2c a2cVar = f4c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                            g1cVar.e.append(d);
-                            return;
-                        }
-                    } else {
-                        p1cVar.l(this);
-                        p1cVar.j();
-                        p1cVar.c = a2cVar;
-                        return;
-                    }
-                } else {
-                    p1cVar.j();
-                    p1cVar.c = a2cVar;
+    public final void c(w1c w1cVar, pl1 pl1Var) {
+        m1c m1cVar = w1cVar.n;
+        char i = pl1Var.i();
+        if (i != 0) {
+            if (i != '-') {
+                if (i != 65535) {
+                    m1cVar.e.append(pl1Var.g('-', 0));
                     return;
                 }
+                w1cVar.l(this);
+                w1cVar.i();
+                w1cVar.c = m4c.a;
+                return;
             }
-            p1cVar.c = f4c.r0;
+            w1cVar.a(m4c.l0);
             return;
         }
-        p1cVar.m(this);
-        g1cVar.e.append((char) 65533);
+        w1cVar.m(this);
+        pl1Var.a();
+        m1cVar.e.append((char) 65533);
     }
 }

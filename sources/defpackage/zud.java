@@ -1,15 +1,10 @@
 package defpackage;
-public final class zud {
-    public static final zud a;
-    public static final zud[] b;
+public final class zud extends gcd {
+    public final kkf b;
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new zud[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
-    }
-
-    public static zud[] values() {
-        return (zud[]) b.clone();
+    public zud(kkf kkfVar) {
+        super((byte) 3, false);
+        attachInterface(this, "com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideServiceCallback");
+        this.b = kkfVar;
     }
 }

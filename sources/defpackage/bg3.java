@@ -1,6 +1,6 @@
 package defpackage;
-
-import java.util.concurrent.ScheduledFuture;
 public interface bg3 {
-    ScheduledFuture a(p35 p35Var);
+    lr3 a(long j, h0c h0cVar, oz2 oz2Var);
+
+    void b(long j, bc1 bc1Var);
 }

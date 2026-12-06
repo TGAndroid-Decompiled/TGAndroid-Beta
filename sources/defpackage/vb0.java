@@ -1,152 +1,90 @@
 package defpackage;
+public final class vb0 {
+    public final String a;
+    public final long b;
+    public final int c;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.Switch;
-public final class vb0 extends FrameLayout {
-    public final gta a;
-    public final bf0 b;
-    public final Switch c;
-    public final di2 d;
-    public final View e;
-    public TLRPC.TL_availableReaction f;
-    public final boolean h;
-    public boolean n;
-
-    public vb0(Context context, boolean z, boolean z2) {
-        super(context);
-        this.h = z2;
-        gta gtaVar = new gta(context);
-        this.a = gtaVar;
-        rt7.i(gtaVar);
-        jwb.W(gtaVar, lvb.G6, null);
-        gtaVar.setTextSize(16);
-        gtaVar.setTypeface(pl.o());
-        gtaVar.setMaxLines(1);
-        gtaVar.setMaxLines(1);
-        gtaVar.setGravity(j0f.y() | 16);
-        addView(gtaVar, j0f.i(-2.0f, -2.0f, 8388627, 81.0f, 0.0f, 61.0f, 0.0f));
-        bf0 bf0Var = new bf0(context);
-        this.b = bf0Var;
-        bf0Var.setAspectFit(true);
-        bf0Var.setLayerNum(1);
-        addView(bf0Var, j0f.i(32.0f, 32.0f, 8388627, 23.0f, 0.0f, 0.0f, 0.0f));
-        if (z) {
-            di2 di2Var = new di2(26, null, context);
-            this.d = di2Var;
-            di2Var.setDrawUnchecked(false);
-            di2Var.b(-1, -1, lvb.h7);
-            di2Var.setDrawBackgroundAsArc(-1);
-            addView(di2Var, j0f.i(26.0f, 26.0f, 8388629, 0.0f, 0.0f, 22.0f, 0.0f));
-        } else {
-            Switch r14 = new Switch(context, null);
-            this.c = r14;
-            r14.d(lvb.M6, lvb.N6, lvb.Q6, lvb.R6);
-            addView(r14, j0f.i(37.0f, 20.0f, 8388629, 0.0f, 0.0f, 22.0f, 0.0f));
-        }
-        View view = new View(context);
-        this.e = view;
-        view.setBackground(lvb.L0(false));
-        addView(view, j0f.c(-1.0f, -1));
-        setWillNotDraw(false);
+    public vb0(String str, long j, int i) {
+        this.a = str;
+        this.b = j;
+        this.c = i;
     }
 
-    public final void a(TLRPC.TL_availableReaction tL_availableReaction, boolean z, int i) {
-        boolean z2;
-        TLRPC.TL_availableReaction tL_availableReaction2 = this.f;
-        boolean z3 = true;
-        if (tL_availableReaction2 != null && tL_availableReaction.reaction.equals(tL_availableReaction2.reaction)) {
-            z2 = true;
-        } else {
-            z2 = false;
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof vb0) {
+                vb0 vb0Var = (vb0) obj;
+                String str = vb0Var.a;
+                String str2 = this.a;
+                if (str2 == null) {
+                    if (str != null) {
+                        return false;
+                    }
+                } else if (!str2.equals(str)) {
+                    return false;
+                }
+                if (this.b == vb0Var.b) {
+                    int i = vb0Var.c;
+                    int i2 = this.c;
+                    if (i2 == 0) {
+                        if (i == 0) {
+                            return true;
+                        }
+                        return false;
+                    } else if (er8.c(i2, i)) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                }
+                return false;
+            }
+            return false;
         }
-        this.f = tL_availableReaction;
-        String str = tL_availableReaction.title;
-        gta gtaVar = this.a;
-        gtaVar.l(a10.f(gtaVar, str, false, null, 0), false);
-        this.b.o(lr5.b(tL_availableReaction.activate_animation), "30_30_pcache", "tgs", nr3.f(tL_availableReaction.static_icon, lvb.a7, 1.0f, null), tL_availableReaction);
-        if (!this.h || !tL_availableReaction.premium || nic.h(i).p()) {
-            z3 = false;
-        }
-        this.n = z3;
-        if (z3) {
-            Drawable drawable = getContext().getDrawable(2131232498);
-            jwb.x(this, drawable, lvb.Li, null, PorterDuff.Mode.MULTIPLY);
-            gtaVar.i(drawable);
-        } else {
-            gtaVar.i(null);
-        }
-        Switch r1 = this.c;
-        if (r1 != null) {
-            r1.c(z, z2);
-        }
-        di2 di2Var = this.d;
-        if (di2Var != null) {
-            di2Var.a(z, z2);
-        }
+        return true;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float strokeWidth = lvb.j0.getStrokeWidth();
-        int M = pl.M(81.0f);
+    public final int hashCode() {
+        int hashCode;
         int i = 0;
-        if (ag6.a0) {
-            i = M;
-            M = 0;
-        }
-        canvas.drawLine(getPaddingLeft() + M, getHeight() - strokeWidth, (getWidth() - getPaddingRight()) - i, getHeight() - strokeWidth, lvb.j0);
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setEnabled(true);
-        accessibilityNodeInfo.setClickable(true);
-        boolean z = false;
-        di2 di2Var = this.d;
-        Switch r3 = this.c;
-        if (r3 != null) {
-            accessibilityNodeInfo.setCheckable(true);
-            if (r3 != null) {
-                z = r3.h;
-            } else if (di2Var != null) {
-                z = di2Var.a.q;
-            }
-            accessibilityNodeInfo.setChecked(z);
-            accessibilityNodeInfo.setClassName("android.widget.Switch");
+        String str = this.a;
+        if (str == null) {
+            hashCode = 0;
         } else {
-            if (r3 != null) {
-                z = r3.h;
-            } else if (di2Var != null) {
-                z = di2Var.a.q;
-            }
-            if (z) {
-                accessibilityNodeInfo.setSelected(true);
-            }
+            hashCode = str.hashCode();
         }
-        accessibilityNodeInfo.setContentDescription(this.a.getText());
+        long j = this.b;
+        int i2 = (((hashCode ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003;
+        int i3 = this.c;
+        if (i3 != 0) {
+            i = er8.F(i3);
+        }
+        return i2 ^ i;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (lvb.j0.getStrokeWidth() + pl.M(58.0f)), 1073741824));
-    }
-
-    public void setChecked(boolean z) {
-        Switch r1 = this.c;
-        if (r1 != null) {
-            r1.c(z, false);
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("TokenResult{token=");
+        sb.append(this.a);
+        sb.append(", tokenExpirationTimestamp=");
+        sb.append(this.b);
+        sb.append(", responseCode=");
+        int i = this.c;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    str = "null";
+                } else {
+                    str = "AUTH_ERROR";
+                }
+            } else {
+                str = "BAD_CONFIG";
+            }
+        } else {
+            str = "OK";
         }
-        di2 di2Var = this.d;
-        if (di2Var != null) {
-            di2Var.a(z, false);
-        }
+        sb.append(str);
+        sb.append("}");
+        return sb.toString();
     }
 }

@@ -2,58 +2,77 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.os.SystemClock;
-public final class dp8 extends td9 {
-    public final g55 f3;
-    public long g3;
-    public final jp8 h3;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class dp8 extends qd2 {
+    private final Path Nd;
+    public final Paint Od;
+    public final byte[] Pd;
+    public final int Qd;
+    public final int Rd;
+    public final fp8 Sd;
 
-    public dp8(jp8 jp8Var, Context context) {
-        super(context, null);
-        this.h3 = jp8Var;
-        this.f3 = new g55(8);
+    public dp8(fp8 fp8Var, Context context, int i, nvb nvbVar, byte[] bArr, int i2, int i3) {
+        super(context, i, false, null, nvbVar);
+        this.Sd = fp8Var;
+        this.Pd = bArr;
+        this.Qd = i2;
+        this.Rd = i3;
+        this.Nd = new Path();
+        this.Od = new Paint(1);
     }
 
     @Override
-    public final boolean I0(float f) {
-        if (f >= this.h3.u1 + pl.m) {
-            return true;
-        }
-        return false;
+    public final void i1(Canvas canvas) {
+        this.U4 = 0;
+        this.V4 = this.S4.size() - 1;
+        this.W4 = (-ul.M(7.0f)) * this.Sd.E;
+        super.i1(canvas);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
+    public final void onDraw(Canvas canvas) {
         float f;
-        jp8 jp8Var = this.h3;
-        if (jp8Var.B1) {
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long abs = Math.abs(this.g3 - elapsedRealtime);
-            if (abs > 17) {
-                abs = 16;
-            }
-            this.g3 = elapsedRealtime;
-            jp8Var.z1 = wx6.d((float) abs, jp8Var.A1, 1800.0f, jp8Var.z1);
-            while (true) {
-                f = jp8Var.z1;
-                float f2 = jp8Var.A1 * 2.0f;
-                if (f < f2) {
-                    break;
-                }
-                jp8Var.z1 = f - f2;
-            }
-            jp8Var.y1.setTranslate(f, 0.0f);
-            jp8Var.x1.setLocalMatrix(jp8Var.y1);
-            l1();
-            invalidate();
+        canvas.save();
+        int X1 = X1(this.Pd);
+        float W1 = W1(X1);
+        float V1 = V1(X1);
+        RectF rectF = ul.P;
+        rectF.set(getPollButtonsLeft(), W1, getPollButtonsRight(), V1);
+        float f2 = rectF.top;
+        float M = ul.M(3.0f);
+        fp8 fp8Var = this.Sd;
+        if (fp8Var.W) {
+            f = -ul.M(3.0f);
+        } else {
+            f = 0.0f;
         }
-        super.dispatchDraw(canvas);
-        int measuredHeight = getMeasuredHeight() - pl.n;
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight2 = getMeasuredHeight();
-        g55 g55Var = this.f3;
-        g55Var.setBounds(0, measuredHeight, measuredWidth, measuredHeight2);
-        g55Var.b(lvb.v0(lvb.i5, this.o2));
-        g55Var.draw(canvas);
+        rectF.top = ul.T1(M, f, fp8Var.E) + f2;
+        float f3 = rectF.bottom;
+        boolean z = fp8Var.W;
+        float M2 = ul.M(3.0f);
+        if (!z) {
+            M2 = ul.T1(M2, 0.0f, fp8Var.E);
+        }
+        rectF.bottom = f3 + M2;
+        this.Nd.rewind();
+        this.Nd.addRoundRect(rectF, ul.M(8.0f), ul.M(8.0f), Path.Direction.CW);
+        Paint paint = this.Od;
+        paint.setColor(0);
+        paint.setShadowLayer(ul.M(2.0f), 0.0f, ul.M(0.66f), svb.r1(fp8Var.E * 0.2f, -16777216));
+        canvas.drawRoundRect(rectF, ul.M(8.0f), ul.M(8.0f), paint);
+        canvas.clipPath(this.Nd);
+        c1(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(this.Qd, this.Rd);
+    }
+
+    @Override
+    public final void setPressed(boolean z) {
     }
 }

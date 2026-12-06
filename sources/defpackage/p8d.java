@@ -1,24 +1,58 @@
 package defpackage;
-public final class p8d implements n95 {
-    public final q8d a;
-    public final z8d b;
-    public final long c;
-    public final byte[] d;
 
-    public p8d(q8d q8dVar, z8d z8dVar, long j, byte[] bArr) {
-        this.a = q8dVar;
-        this.b = z8dVar;
-        this.c = j;
-        this.d = bArr;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RenderNode;
+public final class p8d extends r8d {
+    public final RenderNode e;
+    public Bitmap f;
+    public Paint g;
+    public Rect h;
+
+    public p8d(int i, int i2, int i3, int i4, String str) {
+        super(i, i2, i3, i4);
+        RenderNode renderNode = new RenderNode(str);
+        this.e = renderNode;
+        renderNode.setPosition(i, i2, i3, i4);
     }
 
     @Override
-    public final void a() {
-        this.b.b(5, null, this.c);
+    public final Canvas a() {
+        return this.e.beginRecording(this.c - this.a, this.d - this.b);
     }
 
     @Override
     public final void b() {
-        this.b.b(3, null, this.c);
+        this.e.discardDisplayList();
+    }
+
+    @Override
+    public final void c(android.graphics.Canvas r28, float r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p8d.c(android.graphics.Canvas, float):void");
+    }
+
+    @Override
+    public final void d() {
+        this.e.endRecording();
+    }
+
+    @Override
+    public final boolean e() {
+        return this.e.hasDisplayList();
+    }
+
+    @Override
+    public final void f() {
+        boolean z;
+        long j = this.c - this.a;
+        long j2 = this.d - this.b;
+        if (j > 0 && j2 > 0 && j <= 4096 && j2 <= 4096 && j * j2 <= 8388608) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.e.setUseCompositingLayer(z, null);
     }
 }

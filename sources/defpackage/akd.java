@@ -1,48 +1,17 @@
 package defpackage;
-public final class akd implements ild {
-    public final byte a;
+public final class akd {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    public akd(int i) {
-        this.a = i;
+    public akd(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
-    @Override
-    public final Class annotationType() {
-        return ild.class;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof ild) {
-                ild ildVar = (ild) obj;
-                if (this.a == ildVar.zza() && cld.a.equals(ildVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (cld.a.hashCode() ^ 2041407134);
-    }
-
-    @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + cld.a + ')';
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override
-    public final cld zzb() {
-        return cld.a;
+    public final IllegalArgumentException a() {
+        Object obj = this.a;
+        return new IllegalArgumentException(ez6.o(String.valueOf(obj), "=", String.valueOf(this.c), pvb.l("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
     }
 }

@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class fve {
-    public static final java.io.Serializable a(defpackage.op4 r4, defpackage.pp4 r5, defpackage.wy2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fve.a(op4, pp4, wy2):java.io.Serializable");
+public final class fve implements nx7 {
+    public static final fve a = new Object();
+
+    static {
+        pvb.y(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, new gwd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

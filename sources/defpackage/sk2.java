@@ -1,114 +1,47 @@
 package defpackage;
 
-import android.view.MotionEvent;
+import android.app.Activity;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewConfiguration;
-public final class sk2 {
-    public int a;
-    public float b;
-    public float c;
-    public Object d;
-    public Object e;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class sk2 extends FrameLayout {
+    public final View a;
+    public final TextView b;
 
-    public sk2(rk2 rk2Var) {
-        this.d = rk2Var;
+    public sk2(Activity activity) {
+        super(activity);
+        View view = new View(activity);
+        this.a = view;
+        int M = ul.M(4.0f);
+        int i = svb.Di;
+        int x0 = svb.x0(null, i, false);
+        int i2 = svb.Fi;
+        int x02 = svb.x0(null, i2, false);
+        Drawable i0 = svb.i0(M, M, M, M, x0, x02, x02);
+        mwb M2 = qwb.M(i);
+        mwb M3 = qwb.M(i2);
+        view.setBackground(i0);
+        qwb.j(view, i0, M2, M3, null);
+        addView(view, n0f.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+        TextView textView = new TextView(activity);
+        this.b = textView;
+        textView.setLines(1);
+        textView.setSingleLine(true);
+        textView.setGravity(1);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity(17);
+        xg4.w(textView, svb.Hi, null, 1, 14.0f);
+        addView(textView, n0f.e(-2, -2, 17));
     }
 
-    public final boolean a(View view, MotionEvent motionEvent) {
-        rk2 rk2Var = (rk2) this.d;
-        float x = motionEvent.getX();
-        float y = motionEvent.getY();
-        int action = motionEvent.getAction();
-        if (action != 0) {
-            if (action != 1) {
-                if (action != 2) {
-                    if (action == 3 && (this.a & 1) != 0) {
-                        b(view, x, y);
-                        return true;
-                    }
-                } else if ((this.a & 1) != 0) {
-                    rk2Var.m(x, y);
-                    if ((this.a & 4) != 0) {
-                        rk2Var.E1(view, x, y);
-                        return true;
-                    }
-                    if (rk2Var.e0() && Math.max(Math.abs(this.b - x), Math.abs(this.c - y)) > ViewConfiguration.get(view.getContext()).getScaledTouchSlop() * 1.89f) {
-                        b(view, x, y);
-                        return true;
-                    }
-                    return true;
-                }
-            } else {
-                int i = this.a;
-                if ((i & 1) != 0) {
-                    if ((i & 4) != 0) {
-                        rk2Var.j(view, x, y);
-                        this.a &= -5;
-                    } else {
-                        rk2Var.I(x, y);
-                        if ((this.a & 256) == 0 && view != null) {
-                            view.playSoundEffect(0);
-                        }
-                    }
-                    b(view, x, y);
-                    return true;
-                }
-            }
-            if ((this.a & 1) == 0) {
-                return false;
-            }
-            return true;
-        }
-        b(view, x, y);
-        if (rk2Var.W0(x, y)) {
-            this.a |= 1;
-            this.b = x;
-            this.c = y;
-            rk2Var.p0();
-            if (rk2Var.Z1() && view != null) {
-                if (((xb2) this.e) == null) {
-                    this.a |= 2;
-                    xb2 xb2Var = new xb2(this, view, (byte) 18);
-                    this.e = xb2Var;
-                    view.postDelayed(xb2Var, rk2Var.getLongPressDuration());
-                    return true;
-                }
-                ea5.h();
-                return false;
-            }
-            return true;
-        }
-        return false;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(80.0f), 1073741824));
     }
 
-    public final void b(View view, float f, float f2) {
-        rk2 rk2Var = (rk2) this.d;
-        int i = this.a;
-        if ((i & 2) != 0) {
-            this.a = i & (-3);
-            xb2 xb2Var = (xb2) this.e;
-            if (xb2Var != null) {
-                view.removeCallbacks(xb2Var);
-                this.e = null;
-            } else {
-                ea5.h();
-                return;
-            }
-        }
-        int i2 = this.a;
-        if ((i2 & 8) != 0) {
-            this.a = i2 & (-9);
-            rk2Var.s(view, f, f2);
-        }
-        int i3 = this.a;
-        if ((i3 & 4) != 0) {
-            rk2Var.j(view, f, f2);
-            i3 = this.a & (-5);
-            this.a = i3;
-        }
-        if ((i3 & 1) != 0) {
-            rk2Var.w0();
-            this.a &= -2;
-        }
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

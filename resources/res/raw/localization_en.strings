@@ -1033,7 +1033,6 @@ Do you want to discard this topic?";
 "BotEmojiStatusPermissionDecline" = "Decline";
 "UserRestrictionsInviteUsers" = "Add Users";
 "PrivacyBirthdayInfo3" = "You can add users or entire groups as exception that will override the settings above.";
-"BlurInChat" = "Blur in chat";
 "DeleteReactionOptionsTitle_other" = "Delete %d Reactions?";
 "SuggestPhotoAlertMessage" = "Do you want to suggest **%s** to set this photo for their account?";
 "NotificationPinnedPaidMedia_other" = "%2$s pinned a paid post for %1$d stars";

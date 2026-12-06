@@ -1,184 +1,221 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.AndroidRuntimeException;
+import android.app.Application;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.os.Build;
+import android.os.Trace;
 import android.util.Log;
-import android.view.WindowManager;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.installations.FirebaseInstallationsRegistrar;
-import com.google.firebase.pnv.internal.FirebasePhoneNumberVerificationRegistrar;
-import com.google.firebase.sessions.FirebaseSessionsRegistrar;
-import java.io.IOException;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class ol4 implements OnFailureListener, ks2, bta, cta, fx4, px4, fy4, Continuation, g75, e75, f75 {
-    public final byte a;
+import com.google.firebase.FirebaseCommonRegistrar;
+import com.google.firebase.components.ComponentDiscoveryService;
+import com.google.firebase.concurrent.ExecutorsRegistrar;
+import com.google.firebase.provider.FirebaseInitProvider;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
+public final class ol4 {
+    public static final Object k = new Object();
+    public static final ht l = new kta(0);
+    public final Context a;
+    public final String b;
+    public final dm4 c;
+    public final ss2 d;
+    public final AtomicBoolean e;
+    public final AtomicBoolean f;
+    public final u66 g;
+    public final v39 h;
+    public final CopyOnWriteArrayList i;
+    public final CopyOnWriteArrayList j;
 
-    public ol4(rp rpVar) {
-        this.a = (byte) 23;
-    }
-
-    public static void e(int i, String str) {
-        throw new IllegalArgumentException(str + i);
-    }
-
-    public static void f(Object obj, Object obj2) {
-        throw new AndroidRuntimeException("Fragment " + obj + obj2);
-    }
-
-    public static void g(Object obj, Object obj2, String str) {
-        throw new IllegalStateException(str + obj + obj2);
-    }
-
-    public static void h(Object obj, String str) {
-        throw new IllegalStateException(str + obj);
-    }
-
-    public static void i(String str) {
-        throw new RuntimeException(str);
-    }
-
-    public static void j(String str, Object obj, Object obj2, Object obj3, Object obj4) {
-        throw new IllegalStateException(str + obj + obj2 + obj3 + obj4);
-    }
-
-    @Override
-    public final Object X(rn2 rn2Var) {
-        vl4 lambda$getComponents$0;
-        cm4 components$lambda$0;
-        jm4 components$lambda$02;
-        mm4 components$lambda$1;
-        switch (this.a) {
-            case 1:
-                lambda$getComponents$0 = FirebaseInstallationsRegistrar.lambda$getComponents$0(rn2Var);
-                return lambda$getComponents$0;
-            case 2:
-            case 4:
-            default:
-                components$lambda$1 = FirebaseSessionsRegistrar.getComponents$lambda$1(rn2Var);
-                return components$lambda$1;
-            case 3:
-                components$lambda$0 = FirebasePhoneNumberVerificationRegistrar.getComponents$lambda$0(rn2Var);
-                return components$lambda$0;
-            case 5:
-                components$lambda$02 = FirebaseSessionsRegistrar.getComponents$lambda$0(rn2Var);
-                return components$lambda$02;
+    public ol4(Context context, String str, dm4 dm4Var) {
+        AtomicBoolean atomicBoolean = new AtomicBoolean(false);
+        this.e = atomicBoolean;
+        this.f = new AtomicBoolean();
+        CopyOnWriteArrayList copyOnWriteArrayList = new CopyOnWriteArrayList();
+        this.i = copyOnWriteArrayList;
+        this.j = new CopyOnWriteArrayList();
+        this.a = context;
+        r4f.f(str);
+        this.b = str;
+        this.c = dm4Var;
+        qb0 qb0Var = FirebaseInitProvider.a;
+        Trace.beginSection("Firebase");
+        Trace.beginSection("ComponentDiscovery");
+        ArrayList z = new e27(context, new mhd(ComponentDiscoveryService.class), false, (byte) 15).z();
+        Trace.endSection();
+        Trace.beginSection("Runtime");
+        igc igcVar = igc.a;
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        arrayList.addAll(z);
+        arrayList.add(new ns2(new FirebaseCommonRegistrar(), (byte) 1));
+        arrayList.add(new ns2(new ExecutorsRegistrar(), (byte) 1));
+        arrayList2.add(as2.c(context, Context.class, new Class[0]));
+        arrayList2.add(as2.c(this, ol4.class, new Class[0]));
+        arrayList2.add(as2.c(dm4Var, dm4.class, new Class[0]));
+        rif rifVar = new rif((byte) 15);
+        if ((Build.VERSION.SDK_INT >= 24 ? oi0.k(context) : true) && FirebaseInitProvider.b.get()) {
+            arrayList2.add(as2.c(qb0Var, qb0.class, new Class[0]));
         }
-    }
-
-    @Override
-    public final long a(TL_wallet.walletStakingPrepared walletstakingprepared) {
-        switch (this.a) {
-            case 27:
-                return 0L;
-            default:
-                return -(walletstakingprepared.value - 1000000000);
+        ss2 ss2Var = new ss2(igcVar, arrayList, arrayList2, rifVar);
+        this.d = ss2Var;
+        Trace.endSection();
+        this.g = new u66(new rs2(this, context, (byte) 2));
+        this.h = ss2Var.e(md3.class);
+        ll4 ll4Var = new ll4(this);
+        a();
+        if (atomicBoolean.get()) {
+            te0.e.a.get();
         }
+        copyOnWriteArrayList.add(ll4Var);
+        Trace.endSection();
     }
 
-    @Override
-    public final void b(Object obj, nx4 nx4Var, int[] iArr) {
-        cx4.d((cx4) obj, nx4Var);
-    }
-
-    @Override
-    public final boolean c(ws6 ws6Var) {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override
-    public final void d(Object obj, float f) {
-        zo4 zo4Var = (zo4) obj;
-        switch (this.a) {
-            case 9:
-                WindowManager.LayoutParams layoutParams = zo4Var.f;
-                zo4Var.E = f;
-                layoutParams.x = (int) f;
-                zo4Var.v();
-                return;
-            default:
-                WindowManager.LayoutParams layoutParams2 = zo4Var.f;
-                zo4Var.F = f;
-                layoutParams2.y = (int) f;
-                zo4Var.v();
-                return;
-        }
-    }
-
-    @Override
-    public final float get(Object obj) {
-        zo4 zo4Var = (zo4) obj;
-        switch (this.a) {
-            case 8:
-                return zo4Var.E;
-            default:
-                return zo4Var.F;
-        }
-    }
-
-    @Override
-    public final Object m(Object obj) {
-        Integer num = (Integer) obj;
-        ms6 ms6Var = cx4.m0;
-        return 0;
-    }
-
-    @Override
-    public final void onFailure(Exception exc) {
-        Log.e("FirebaseCrashlytics", "Error fetching settings.", exc);
-    }
-
-    @Override
-    public final TL_wallet.WalletStakingAction run() {
-        switch (this.a) {
-            case 26:
-                return new TL_wallet.walletStakingActionWithdrawPending();
-            default:
-                return new TL_wallet.walletStakingActionDeposit();
-        }
-    }
-
-    @Override
-    public final Object then(Task task) {
-        Bundle bundle = (Bundle) task.getResult(IOException.class);
-        if (bundle != null) {
-            String string = bundle.getString("registration_id");
-            if (string != null) {
-                return string;
+    public static ol4 c() {
+        ol4 ol4Var;
+        synchronized (k) {
+            ol4Var = (ol4) l.get("[DEFAULT]");
+            if (ol4Var != null) {
+                ((md3) ol4Var.h.get()).c();
+            } else {
+                throw new IllegalStateException("Default FirebaseApp is not initialized in this process " + yo.j() + ". Make sure to call FirebaseApp.initializeApp(Context) first.");
             }
-            String string2 = bundle.getString("unregistered");
-            if (string2 != null) {
-                return string2;
+        }
+        return ol4Var;
+    }
+
+    public static ol4 f(Context context) {
+        synchronized (k) {
+            if (l.containsKey("[DEFAULT]")) {
+                return c();
             }
-            String string3 = bundle.getString("error");
-            if (!"RST".equals(string3)) {
-                if (string3 != null) {
-                    zt3.d(string3);
-                    return null;
-                }
-                Log.w("FirebaseMessaging", "Unexpected response: " + bundle, new Throwable());
-                zt3.d("SERVICE_NOT_AVAILABLE");
+            dm4 a = dm4.a(context);
+            if (a == null) {
+                Log.w("FirebaseApp", "Default FirebaseApp failed to initialize because no default options were found. This usually means that com.google.gms:google-services was not applied to your gradle project.");
                 return null;
             }
-            zt3.d("INSTANCE_ID_RESET");
-            return null;
+            return g(context, a);
         }
-        zt3.d("SERVICE_NOT_AVAILABLE");
-        return null;
     }
 
-    public ol4(byte b) {
-        this.a = b;
+    public static ol4 g(Context context, dm4 dm4Var) {
+        ol4 ol4Var;
+        AtomicReference atomicReference = ml4.a;
+        if (context.getApplicationContext() instanceof Application) {
+            Application application = (Application) context.getApplicationContext();
+            AtomicReference atomicReference2 = ml4.a;
+            if (atomicReference2.get() == null) {
+                ?? obj = new Object();
+                while (true) {
+                    if (atomicReference2.compareAndSet(null, obj)) {
+                        te0.b(application);
+                        te0.e.a(obj);
+                        break;
+                    } else if (atomicReference2.get() != null) {
+                        break;
+                    }
+                }
+            }
+        }
+        if (context.getApplicationContext() != null) {
+            context = context.getApplicationContext();
+        }
+        synchronized (k) {
+            ht htVar = l;
+            r4f.j("FirebaseApp name [DEFAULT] already exists!", !htVar.containsKey("[DEFAULT]"));
+            r4f.i(context, "Application context cannot be null.");
+            ol4Var = new ol4(context, "[DEFAULT]", dm4Var);
+            htVar.put("[DEFAULT]", ol4Var);
+        }
+        ol4Var.e();
+        return ol4Var;
     }
 
-    @Override
-    public final String mo17a(TL_wallet.walletStakingPrepared walletstakingprepared) {
-        long j = walletstakingprepared.value;
-        if (j <= 0 || j > 1500000000) {
-            return "WALLET_STAKING_PREPARED_MISMATCH";
+    public final void a() {
+        r4f.j("FirebaseApp was deleted", !this.f.get());
+    }
+
+    public final Object b(Class cls) {
+        a();
+        return this.d.b(cls);
+    }
+
+    public final String d() {
+        StringBuilder sb = new StringBuilder();
+        a();
+        sb.append(e1e.b(this.b.getBytes(Charset.defaultCharset())));
+        sb.append("+");
+        a();
+        sb.append(e1e.b(this.c.b.getBytes(Charset.defaultCharset())));
+        return sb.toString();
+    }
+
+    public final void e() {
+        boolean z;
+        int i = Build.VERSION.SDK_INT;
+        Context context = this.a;
+        if (i >= 24) {
+            z = oi0.k(context);
+        } else {
+            z = true;
         }
-        return null;
+        String str = this.b;
+        if (!z) {
+            StringBuilder sb = new StringBuilder("Device in Direct Boot Mode: postponing initialization of Firebase APIs for app ");
+            a();
+            sb.append(str);
+            Log.i("FirebaseApp", sb.toString());
+            AtomicReference atomicReference = nl4.b;
+            if (atomicReference.get() == null) {
+                nl4 nl4Var = new nl4(context);
+                while (!atomicReference.compareAndSet(null, nl4Var)) {
+                    if (atomicReference.get() != null) {
+                        return;
+                    }
+                }
+                context.registerReceiver(nl4Var, new IntentFilter("android.intent.action.USER_UNLOCKED"));
+                return;
+            }
+            return;
+        }
+        StringBuilder sb2 = new StringBuilder("Device unlocked: initializing all Firebase APIs for app ");
+        a();
+        sb2.append(str);
+        Log.i("FirebaseApp", sb2.toString());
+        a();
+        this.d.l("[DEFAULT]".equals(str));
+        ((md3) this.h.get()).c();
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ol4)) {
+            return false;
+        }
+        ol4 ol4Var = (ol4) obj;
+        ol4Var.a();
+        return this.b.equals(ol4Var.b);
+    }
+
+    public final boolean h() {
+        boolean z;
+        a();
+        u83 u83Var = (u83) this.g.get();
+        synchronized (u83Var) {
+            z = u83Var.a;
+        }
+        return z;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode();
+    }
+
+    public final String toString() {
+        et4 et4Var = new et4(this);
+        et4Var.d(this.b, "name");
+        et4Var.d(this.c, "options");
+        return et4Var.toString();
     }
 }

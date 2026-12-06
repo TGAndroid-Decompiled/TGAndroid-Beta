@@ -1,14 +1,11 @@
 package defpackage;
-public final class p10 {
-    public int a;
-    public int b;
-    public int c;
-    public boolean d;
-    public boolean e;
-    public int f;
-    public o00 g;
-    public int h;
-    public int i;
-    public boolean j;
-    public boolean k;
+public final class p10 extends Exception {
+    public final int a;
+    public final boolean b;
+
+    public p10(int i, boolean z) {
+        super(to9.k(i, "AudioOutput write failed: "));
+        this.b = z;
+        this.a = i;
+    }
 }

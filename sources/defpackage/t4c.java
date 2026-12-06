@@ -1,18 +1,19 @@
 package defpackage;
+public final class t4c implements Runnable {
+    public final byte a;
+    public final u4c b;
+    public final String c;
+    public final int d;
 
-import android.view.ViewGroup;
-public final class t4c extends ViewGroup.MarginLayoutParams {
-    public int a;
-    public byte b;
-
-    public t4c(t4c t4cVar) {
-        super((ViewGroup.MarginLayoutParams) t4cVar);
-        this.a = 0;
-        this.a = t4cVar.a;
+    public t4c(u4c u4cVar, String str, int i, byte b) {
+        this.a = b;
+        this.b = u4cVar;
+        this.c = str;
+        this.d = i;
     }
 
-    public t4c(ViewGroup.LayoutParams layoutParams) {
-        super(layoutParams);
-        this.a = 0;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t4c.run():void");
     }
 }

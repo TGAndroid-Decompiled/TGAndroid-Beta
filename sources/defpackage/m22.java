@@ -1,58 +1,55 @@
 package defpackage;
+public final class m22 extends d6 {
+    public final byte a;
+    public final b32 b;
 
-import android.content.Context;
-import android.widget.TextView;
-public final class m22 extends n22 {
-    public byte b;
-    public final w22 c;
-
-    public m22(w22 w22Var, Context context) {
-        super(context);
-        this.c = w22Var;
-        setWillNotDraw(false);
-        setFocusable(true);
-        hvb hvbVar = w22Var.a;
-        n35 n35Var = new n35(context);
-        n35Var.d = hvbVar;
-        n35Var.R = true;
-        n35Var.U = true;
-        TextView textView = n35Var.a;
-        textView.setTextSize(1, 11.0f);
-        textView.setPadding(pl.M(8.0f), 0, pl.M(8.0f), 0);
-        n35Var.b(false);
-        n35Var.b.setLayoutParams(j0f.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
-        n35Var.x = lvb.v0(lvb.Tl, hvbVar);
-        n35Var.s = lvb.v0(lvb.Rl, hvbVar);
-        n35Var.w = lvb.v0(lvb.Sl, hvbVar);
-        n35Var.a();
-        this.a = n35Var;
-        addView(n35Var, j0f.c(-1.0f, -1));
+    public m22(b32 b32Var, byte b) {
+        this.a = b;
+        this.b = b32Var;
     }
 
-    public final void a(int i, String str, m35 m35Var) {
-        this.a.setText(str);
-        this.a.setTabAnimation(m35Var);
-        this.b = i;
-    }
-
-    public final void b(boolean z) {
-        boolean z2;
-        if (this.b == this.c.f2) {
-            z2 = true;
-        } else {
-            z2 = false;
+    @Override
+    public final void b(int i) {
+        p22 p22Var;
+        byte b = this.a;
+        b32 b32Var = this.b;
+        switch (b) {
+            case 0:
+                p22 p22Var2 = b32Var.H1;
+                if (i == -1) {
+                    if (!p22Var2.s()) {
+                        b32Var.dismiss();
+                        return;
+                    }
+                    return;
+                }
+                p22Var2.I(i);
+                return;
+            default:
+                ata ataVar = b32Var.h2;
+                if (i == -100) {
+                    ataVar.T(b32Var.l2, b32Var.q2);
+                    return;
+                } else if (i == -101) {
+                    b32Var.s2.callOnClick();
+                    return;
+                } else if (i == -102) {
+                    t7 t7Var = b32Var.u2;
+                    if (t7Var != null) {
+                        t7Var.callOnClick();
+                        return;
+                    }
+                    return;
+                } else if (i == -103) {
+                    ataVar.T(b32Var.o2, b32Var.w2);
+                    return;
+                } else if (i != -1 && (p22Var = b32Var.j4) != null) {
+                    p22Var.I(i);
+                    return;
+                } else {
+                    b32Var.g2.getActionBarMenuOnItemClick().b(i);
+                    return;
+                }
         }
-        this.a.f(z2, z);
-    }
-
-    @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        b(false);
     }
 }

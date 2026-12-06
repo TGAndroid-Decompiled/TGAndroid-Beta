@@ -1,29 +1,10 @@
 package defpackage;
-public final class y41 implements Runnable {
-    public final byte a;
-    public final f51 b;
-
-    public y41(f51 f51Var, byte b) {
-        this.a = b;
-        this.b = f51Var;
+public class y41 extends Exception {
+    public y41(java.lang.String r2, defpackage.x41 r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y41.<init>(java.lang.String, x41):void");
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        f51 f51Var = this.b;
-        switch (b) {
-            case 0:
-                f51Var.j0();
-                return;
-            case 1:
-                f51Var.n0();
-                return;
-            default:
-                y41 y41Var = f51Var.e;
-                pl.r(y41Var);
-                pl.f3(y41Var, 5000L);
-                return;
-        }
+    public y41(java.lang.String r2, defpackage.x41 r3, java.lang.Exception r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y41.<init>(java.lang.String, x41, java.lang.Exception):void");
     }
 }

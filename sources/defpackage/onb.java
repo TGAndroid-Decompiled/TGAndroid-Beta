@@ -1,15 +1,32 @@
 package defpackage;
 
-import java.util.HashMap;
-public final class onb {
-    public final HashMap a = new HashMap();
+import org.webrtc.SurfaceTextureHelper;
+public final class onb implements Runnable {
+    public final byte a;
+    public final SurfaceTextureHelper b;
 
-    public onb(String str) {
-        for (String str2 : str.split(";")) {
-            String[] split = str2.split(":");
-            if (split.length == 2) {
-                this.a.put(split[0].trim(), split[1].trim());
-            }
+    public onb(SurfaceTextureHelper surfaceTextureHelper, byte b) {
+        this.a = b;
+        this.b = surfaceTextureHelper;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        SurfaceTextureHelper surfaceTextureHelper = this.b;
+        switch (b) {
+            case 0:
+                SurfaceTextureHelper.c(surfaceTextureHelper);
+                return;
+            case 1:
+                SurfaceTextureHelper.b(surfaceTextureHelper);
+                return;
+            case 2:
+                SurfaceTextureHelper.a(surfaceTextureHelper);
+                return;
+            default:
+                SurfaceTextureHelper.g(surfaceTextureHelper);
+                return;
         }
     }
 }

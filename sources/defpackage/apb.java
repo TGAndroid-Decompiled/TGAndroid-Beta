@@ -1,59 +1,80 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-public final class apb extends k2b {
-    public Paint[] r;
-    public final byte s;
-    public final boolean w;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_iv;
+public final class apb implements Vector.TLDeserializer {
+    public final byte a;
 
-    public apb(Context context, int i, int i2) {
-        super(context);
-        this.s = i;
-        this.w = i2;
-        c();
+    public apb(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void a() {
-        j2b j2bVar = new j2b(this.s);
-        this.a = j2bVar;
-        j2bVar.N = 106;
-        int i = 0;
-        j2bVar.L = false;
-        j2bVar.G = false;
-        j2bVar.J = true;
-        j2bVar.H = true;
-        j2bVar.I = false;
-        j2bVar.m = true;
-        j2bVar.h = true;
-        if (this.w) {
-            j2bVar.k = pl.M(24.0f);
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 0:
+                return TLRPC.EmojiGroup.TLdeserialize(inputSerializedData, i, z);
+            case 1:
+                return TLRPC.ExportedChatInvite.TLdeserialize(inputSerializedData, i, z);
+            case 2:
+                return TLRPC.TL_stickerPack.TLdeserialize(inputSerializedData, i, z);
+            case 3:
+                return TLRPC.DialogPeer.TLdeserialize(inputSerializedData, i, z);
+            case 4:
+                return TLRPC.TL_emojiLanguage.TLdeserialize(inputSerializedData, i, z);
+            case 5:
+                return TLRPC.TL_readParticipantDate.TLdeserialize(inputSerializedData, i, z);
+            case 6:
+                return TLRPC.TL_messages_searchCounter.TLdeserialize(inputSerializedData, i, z);
+            case 7:
+                return TLRPC.TL_dialogFilterSuggested.TLdeserialize(inputSerializedData, i, z);
+            case 8:
+                return TLRPC.TL_transcriptionModel.TLdeserialize(inputSerializedData, i, z);
+            case 9:
+                return TLRPC.TL_voipModel.TLdeserialize(inputSerializedData, i, z);
+            case 10:
+                return TLRPC.TL_highScore.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return TLRPC.TL_missingInvitee.TLdeserialize(inputSerializedData, i, z);
+            case 12:
+                return TLRPC.TL_messageViews.TLdeserialize(inputSerializedData, i, z);
+            case 13:
+                return TLRPC.InlineQueryPeerType.TLdeserialize(inputSerializedData, i, z);
+            case 14:
+                return TLRPC.TL_quickReply.TLdeserialize(inputSerializedData, i, z);
+            case 15:
+                return TLRPC.savedDialog.TLdeserialize(inputSerializedData, i, z);
+            case 16:
+                return TLRPC.TL_savedReactionTag.TLdeserialize(inputSerializedData, i, z);
+            case 17:
+                return TLRPC.TL_searchResultsCalendarPeriod.TLdeserialize(inputSerializedData, i, z);
+            case 18:
+                return TLRPC.TL_searchResultPosition.TLdeserialize(inputSerializedData, i, z);
+            case 19:
+                return TLRPC.TL_sponsoredMessage.TLdeserialize(inputSerializedData, i, z);
+            case 20:
+                return TLRPC.TL_stickerKeyword.TLdeserialize(inputSerializedData, i, z);
+            case 21:
+                return TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return TL_iv.RichMessage.TLdeserialize(inputSerializedData, i, z);
+            case 23:
+                return TLRPC.MessagePeerVote.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return TLRPC.TL_bankCardOpenUrl.TLdeserialize(inputSerializedData, i, z);
+            case 25:
+                return TLRPC.TL_premiumGiftCodeOption.TLdeserialize(inputSerializedData, i, z);
+            case 26:
+                return TLRPC.TL_paymentFormMethod.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TLRPC.TL_paymentSavedCredentialsCard.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                return TLRPC.TL_shippingOption.TLdeserialize(inputSerializedData, i, z);
+            default:
+                return TLRPC.Photo.TLdeserialize(inputSerializedData, i, z);
         }
-        this.r = new Paint[20];
-        while (true) {
-            Paint[] paintArr = this.r;
-            if (i < paintArr.length) {
-                paintArr[i] = new Paint(1);
-                this.r[i].setColorFilter(new PorterDuffColorFilter(mo2.f(i / (this.r.length - 1), -13729319, -14238726), PorterDuff.Mode.SRC_IN));
-                i++;
-            } else {
-                j2b j2bVar2 = this.a;
-                j2bVar2.l = new y22(this, (byte) 10);
-                j2bVar2.r = (byte) 17;
-                j2bVar2.s = (byte) 18;
-                j2bVar2.t = (byte) 19;
-                j2bVar2.P = lvb.G6;
-                j2bVar2.c();
-                return;
-            }
-        }
-    }
-
-    @Override
-    public final int getStarsRectWidth() {
-        return getMeasuredWidth();
     }
 }

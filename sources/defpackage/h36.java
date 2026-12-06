@@ -1,20 +1,14 @@
 package defpackage;
 
-import java.io.Serializable;
-public abstract class h36 implements tv4, Serializable {
-    public final byte a;
+import android.graphics.PointF;
+public final class h36 {
+    public final PointF a;
+    public final float b;
+    public final float c;
 
-    public h36(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final int getArity() {
-        return this.a;
-    }
-
-    public final String toString() {
-        hf9.a.getClass();
-        return if9.a(this);
+    public h36(PointF pointF, float f, float f2) {
+        this.a = pointF;
+        this.b = f;
+        this.c = f2;
     }
 }

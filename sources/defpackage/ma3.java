@@ -1,35 +1,53 @@
 package defpackage;
-public final class ma3 extends hnb implements jv4 {
-    public cf9 a;
+public final class ma3 extends pnb implements ov4 {
+    public final byte a;
     public byte b;
-    public Object c;
-    public final cf9 d;
-    public final na3 e;
-    public final Object f;
-    public final boolean h;
+    public boolean c;
+    public final sa3 d;
+    public final int e;
+    public Object f;
 
-    public ma3(cf9 cf9Var, na3 na3Var, Object obj, boolean z, wy2 wy2Var) {
-        super(2, wy2Var);
-        this.d = cf9Var;
-        this.e = na3Var;
-        this.f = obj;
-        this.h = z;
+    public ma3(sa3 sa3Var, int i, bz2 bz2Var, byte b) {
+        super(2, bz2Var);
+        this.a = b;
+        this.d = sa3Var;
+        this.e = i;
     }
 
     @Override
-    public final wy2 create(Object obj, wy2 wy2Var) {
-        ma3 ma3Var = new ma3(this.d, this.e, this.f, this.h, wy2Var);
-        ma3Var.c = obj;
-        return ma3Var;
+    public final bz2 create(Object obj, bz2 bz2Var) {
+        byte b = this.a;
+        int i = this.e;
+        sa3 sa3Var = this.d;
+        switch (b) {
+            case 0:
+                ma3 ma3Var = new ma3(sa3Var, i, bz2Var, (byte) 0);
+                ma3Var.c = ((Boolean) obj).booleanValue();
+                return ma3Var;
+            default:
+                ma3 ma3Var2 = new ma3(sa3Var, i, bz2Var, (byte) 1);
+                ma3Var2.c = ((Boolean) obj).booleanValue();
+                return ma3Var2;
+        }
     }
 
     @Override
     public final Object invoke(Object obj, Object obj2) {
-        return ((ma3) create((sg4) obj, (wy2) obj2)).invokeSuspend(vgc.a);
+        byte b = this.a;
+        chc chcVar = chc.a;
+        Boolean bool = (Boolean) obj;
+        bool.booleanValue();
+        bz2 bz2Var = (bz2) obj2;
+        switch (b) {
+            case 0:
+                return ((ma3) create(bool, bz2Var)).invokeSuspend(chcVar);
+            default:
+                return ((ma3) create(bool, bz2Var)).invokeSuspend(chcVar);
+        }
     }
 
     @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r9) {
+    public final java.lang.Object invokeSuspend(java.lang.Object r10) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.ma3.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

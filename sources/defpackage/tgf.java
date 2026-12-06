@@ -1,37 +1,30 @@
 package defpackage;
-public final class tgf extends rrf {
-    private static final tgf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private boolean zzh;
-    private int zzi;
 
-    static {
-        ?? rrfVar = new rrf();
-        zzb = rrfVar;
-        rrf.e(tgf.class, rrfVar);
+import java.util.Arrays;
+public final class tgf {
+    public final qgf a;
+    public final Integer b;
+
+    public tgf(bec becVar) {
+        this.a = (qgf) becVar.b;
+        this.b = (Integer) becVar.c;
     }
 
-    @Override
-    public final Object h(int i, rrf rrfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new qrf(zzb);
-                }
-                return new rrf();
-            }
-            return new otf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0005င\u0004", new Object[]{"zzd", "zze", tj5.w, "zzf", yrf.x, "zzg", gl2.w, "zzh", "zzi"});
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return (byte) 1;
+        if (!(obj instanceof tgf)) {
+            return false;
+        }
+        tgf tgfVar = (tgf) obj;
+        if (o3f.a(this.a, tgfVar.a) && o3f.a(this.b, tgfVar.b) && o3f.a(null, null) && o3f.a(null, null)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

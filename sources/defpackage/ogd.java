@@ -1,48 +1,80 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-public final class ogd extends a45 {
-    public static final no m = new no("Auth.Api.Identity.SignIn.API", new vv5((byte) 8), new Object());
-    public final String l;
+public final class ogd extends c4 {
+    public static final Parcelable.Creator<ogd> CREATOR = new eed((byte) 15);
+    public final int a;
+    public final IBinder b;
+    public final wu2 c;
+    public final boolean d;
+    public final boolean e;
 
-    public ogd(Context context, ihd ihdVar) {
-        super(context, m, ihdVar, z35.c);
-        this.l = qgd.a();
+    public ogd(int i, IBinder iBinder, wu2 wu2Var, boolean z, boolean z2) {
+        this.a = i;
+        this.b = iBinder;
+        this.c = wu2Var;
+        this.d = z;
+        this.e = z2;
     }
 
-    public static vra f(Intent intent) {
-        hz9 a;
-        Status status = Status.h;
-        if (intent != null) {
-            Parcelable.Creator<Status> creator = Status.CREATOR;
-            byte[] byteArrayExtra = intent.getByteArrayExtra("status");
-            hz9 hz9Var = null;
-            if (byteArrayExtra == null) {
-                a = null;
-            } else {
-                a = t6f.a(byteArrayExtra, creator);
-            }
-            Status status2 = (Status) a;
-            if (status2 != null) {
-                if (status2.b()) {
-                    Parcelable.Creator<vra> creator2 = vra.CREATOR;
-                    byte[] byteArrayExtra2 = intent.getByteArrayExtra("sign_in_credential");
-                    if (byteArrayExtra2 != null) {
-                        hz9Var = t6f.a(byteArrayExtra2, creator2);
+    public final boolean equals(Object obj) {
+        Object hcdVar;
+        if (obj != null) {
+            if (this != obj) {
+                if (obj instanceof ogd) {
+                    ogd ogdVar = (ogd) obj;
+                    if (this.c.equals(ogdVar.c)) {
+                        Object obj2 = null;
+                        IBinder iBinder = this.b;
+                        if (iBinder == null) {
+                            hcdVar = null;
+                        } else {
+                            int i = f5.b;
+                            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
+                            if (queryLocalInterface instanceof fn5) {
+                                hcdVar = (fn5) queryLocalInterface;
+                            } else {
+                                hcdVar = new hcd(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
+                            }
+                        }
+                        IBinder iBinder2 = ogdVar.b;
+                        if (iBinder2 != null) {
+                            int i2 = f5.b;
+                            IInterface queryLocalInterface2 = iBinder2.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
+                            if (queryLocalInterface2 instanceof fn5) {
+                                obj2 = (fn5) queryLocalInterface2;
+                            } else {
+                                obj2 = new hcd(iBinder2, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
+                            }
+                        }
+                        if (o3f.a(hcdVar, obj2)) {
+                            return true;
+                        }
+                        return false;
                     }
-                    vra vraVar = (vra) hz9Var;
-                    if (vraVar != null) {
-                        return vraVar;
-                    }
-                    throw new oo(status);
+                    return false;
                 }
-                throw new oo(status2);
+                return false;
             }
-            throw new oo(Status.r);
+            return true;
         }
-        throw new oo(status);
+        return false;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        u6f.f(parcel, 2, this.b);
+        u6f.k(parcel, 3, this.c, i);
+        u6f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        u6f.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        u6f.s(parcel, r);
     }
 }

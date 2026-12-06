@@ -1,31 +1,35 @@
 package defpackage;
-public final class pha implements Runnable {
-    public final byte a;
-    public final qha b;
 
-    public pha(qha qhaVar, byte b) {
-        this.a = b;
-        this.b = qhaVar;
+import android.media.session.MediaSession;
+import android.os.Bundle;
+public final class pha {
+    public static final String b;
+    public static final String c;
+    public final qha a;
+
+    static {
+        ux6.a("media3.session");
+        String str = dkc.a;
+        b = "0";
+        c = "1";
     }
 
-    @Override
-    public final void run() {
-        String str;
-        byte b = this.a;
-        qha qhaVar = this.b;
-        switch (b) {
-            case 0:
-                String str2 = qhaVar.b.text;
-                if (str2 != null && str2.equals("AUTH_TOKEN_EXCEPTION")) {
-                    str = ag6.M0(2131754704, null);
-                } else {
-                    str = ag6.M0(2131751062, null) + "\n" + qhaVar.b.text;
-                }
-                rj.r0(qhaVar.c, ag6.M0(2131753879, null), str, null);
-                return;
-            default:
-                rj.r0(qhaVar.c, ag6.M0(2131753879, null), ag6.M0(2131751062, null), null);
-                return;
+    public pha(int i, String str, g47 g47Var, Bundle bundle, MediaSession.Token token) {
+        this.a = new qha(i, str, g47Var, bundle, token);
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof pha)) {
+            return false;
         }
+        return this.a.equals(((pha) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

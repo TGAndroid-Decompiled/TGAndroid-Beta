@@ -1,50 +1,50 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
-public final class q92 implements x70 {
-    public final n8[] a;
-    public final t92 b;
+import java.util.concurrent.atomic.AtomicReference;
+public final class q92 implements Runnable {
+    public final byte a;
+    public final y92 b;
 
-    public q92(t92 t92Var, n8[] n8VarArr) {
-        this.b = t92Var;
-        this.a = n8VarArr;
+    public q92(y92 y92Var, byte b) {
+        this.a = b;
+        this.b = y92Var;
     }
 
     @Override
-    public final void dismiss() {
-        n8 n8Var = this.a[0];
-        if (n8Var != null) {
-            n8Var.dismiss();
-        }
-    }
-
-    @Override
-    public final void x(int i, int i2) {
-        int i3;
-        bw1 bw1Var = this.b.H;
-        if (bw1Var != null) {
-            bw1Var.getMessagesController().W4(i, bw1Var.a());
-            TLRPC.ChatFull chatFull = bw1Var.s8;
-            TLRPC.UserFull userFull = bw1Var.t8;
-            if (userFull != null || chatFull != null) {
-                bw1Var.i6();
-                UndoView undoView = bw1Var.N3;
-                if (undoView != null) {
-                    long a = bw1Var.a();
-                    TLRPC.User h = bw1Var.h();
-                    if (userFull != null) {
-                        i3 = userFull.ttl_period;
-                    } else {
-                        i3 = chatFull.ttl_period;
-                    }
-                    undoView.k(a, i2, h, Integer.valueOf(i3), null, null);
+    public final void run() {
+        byte b = this.a;
+        y92 y92Var = this.b;
+        switch (b) {
+            case 0:
+                AtomicReference atomicReference = y92Var.n;
+                tta ttaVar = (tta) atomicReference.get();
+                if (ttaVar != null) {
+                    y92Var.removeView(ttaVar);
+                    atomicReference.set(null);
+                    return;
                 }
-            }
+                return;
+            case 1:
+                AtomicReference atomicReference2 = y92Var.w;
+                tta ttaVar2 = (tta) atomicReference2.get();
+                if (ttaVar2 != null) {
+                    y92Var.removeView(ttaVar2);
+                    atomicReference2.set(null);
+                    if (!y92Var.b) {
+                        y92Var.setClipChildren(true);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                y92Var.k0 = false;
+                y92Var.i0.c(false);
+                if (y92Var.a()) {
+                    y92Var.f();
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final void L() {
     }
 }

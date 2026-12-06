@@ -1,21 +1,36 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
-public final class j7a extends FrameLayout {
-    public FrameLayout a;
-    public aj b;
-    public dr8 c;
-    public String d;
-    public ValueAnimator e;
-    public float f;
-    public Boolean h;
-    public ValueAnimator n;
+public final class j7a extends View {
+    public final byte a;
+    public final Integer b;
+
+    public j7a(Context context, Integer num, byte b) {
+        super(context);
+        this.a = b;
+        this.b = num;
+    }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        setPadding(pl.M(5.0f), pl.M(8.0f), pl.M(5.0f), pl.M(8.0f));
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + pl.M(44.0f), 1073741824));
+        byte b = this.a;
+        Integer num = this.b;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, i2);
+                if (num != null) {
+                    setPivotX(num.intValue());
+                    return;
+                }
+                return;
+            default:
+                super.onMeasure(i, i2);
+                if (num != null) {
+                    setPivotX(num.intValue());
+                    return;
+                }
+                return;
+        }
     }
 }

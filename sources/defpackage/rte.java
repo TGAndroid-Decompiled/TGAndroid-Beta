@@ -1,373 +1,266 @@
 package defpackage;
+public final class rte implements nx7 {
+    public static final rte a = new Object();
+    public static final yd4 b = new yd4("systemInfo", f10.n(pvb.p(kvd.class, new ftd(1))));
+    public static final yd4 c = new yd4("eventName", f10.n(pvb.p(kvd.class, new ftd(2))));
+    public static final yd4 d = new yd4("isThickClient", f10.n(pvb.p(kvd.class, new ftd(37))));
+    public static final yd4 e = new yd4("clientType", f10.n(pvb.p(kvd.class, new ftd(61))));
+    public static final yd4 f = new yd4("modelDownloadLogEvent", f10.n(pvb.p(kvd.class, new ftd(3))));
+    public static final yd4 g = new yd4("customModelLoadLogEvent", f10.n(pvb.p(kvd.class, new ftd(20))));
+    public static final yd4 h = new yd4("customModelInferenceLogEvent", f10.n(pvb.p(kvd.class, new ftd(4))));
+    public static final yd4 i = new yd4("customModelCreateLogEvent", f10.n(pvb.p(kvd.class, new ftd(29))));
+    public static final yd4 j = new yd4("onDeviceFaceDetectionLogEvent", f10.n(pvb.p(kvd.class, new ftd(5))));
+    public static final yd4 k = new yd4("onDeviceFaceLoadLogEvent", f10.n(pvb.p(kvd.class, new ftd(59))));
+    public static final yd4 l = new yd4("onDeviceTextDetectionLogEvent", f10.n(pvb.p(kvd.class, new ftd(6))));
+    public static final yd4 m = new yd4("onDeviceTextDetectionLoadLogEvent", f10.n(pvb.p(kvd.class, new ftd(79))));
+    public static final yd4 n = new yd4("onDeviceBarcodeDetectionLogEvent", f10.n(pvb.p(kvd.class, new ftd(7))));
+    public static final yd4 o = new yd4("onDeviceBarcodeLoadLogEvent", f10.n(pvb.p(kvd.class, new ftd(58))));
+    public static final yd4 p = new yd4("onDeviceImageLabelCreateLogEvent", f10.n(pvb.p(kvd.class, new ftd(48))));
+    public static final yd4 q = new yd4("onDeviceImageLabelLoadLogEvent", f10.n(pvb.p(kvd.class, new ftd(49))));
+    public static final yd4 r = new yd4("onDeviceImageLabelDetectionLogEvent", f10.n(pvb.p(kvd.class, new ftd(18))));
+    public static final yd4 s = new yd4("onDeviceObjectCreateLogEvent", f10.n(pvb.p(kvd.class, new ftd(26))));
+    public static final yd4 t = new yd4("onDeviceObjectLoadLogEvent", f10.n(pvb.p(kvd.class, new ftd(27))));
+    public static final yd4 u = new yd4("onDeviceObjectInferenceLogEvent", f10.n(pvb.p(kvd.class, new ftd(28))));
+    public static final yd4 v = new yd4("onDevicePoseDetectionLogEvent", f10.n(pvb.p(kvd.class, new ftd(44))));
+    public static final yd4 w = new yd4("onDeviceSegmentationLogEvent", f10.n(pvb.p(kvd.class, new ftd(45))));
+    public static final yd4 x = new yd4("onDeviceSmartReplyLogEvent", f10.n(pvb.p(kvd.class, new ftd(19))));
+    public static final yd4 y = new yd4("onDeviceLanguageIdentificationLogEvent", f10.n(pvb.p(kvd.class, new ftd(21))));
+    public static final yd4 z = new yd4("onDeviceTranslationLogEvent", f10.n(pvb.p(kvd.class, new ftd(22))));
+    public static final yd4 A = new yd4("cloudFaceDetectionLogEvent", f10.n(pvb.p(kvd.class, new ftd(8))));
+    public static final yd4 B = new yd4("cloudCropHintDetectionLogEvent", f10.n(pvb.p(kvd.class, new ftd(9))));
+    public static final yd4 C = new yd4("cloudDocumentTextDetectionLogEvent", f10.n(pvb.p(kvd.class, new ftd(10))));
+    public static final yd4 D = new yd4("cloudImagePropertiesDetectionLogEvent", f10.n(pvb.p(kvd.class, new ftd(11))));
+    public static final yd4 E = new yd4("cloudImageLabelDetectionLogEvent", f10.n(pvb.p(kvd.class, new ftd(12))));
+    public static final yd4 F = new yd4("cloudLandmarkDetectionLogEvent", f10.n(pvb.p(kvd.class, new ftd(13))));
+    public static final yd4 G = new yd4("cloudLogoDetectionLogEvent", f10.n(pvb.p(kvd.class, new ftd(14))));
+    public static final yd4 H = new yd4("cloudSafeSearchDetectionLogEvent", f10.n(pvb.p(kvd.class, new ftd(15))));
+    public static final yd4 I = new yd4("cloudTextDetectionLogEvent", f10.n(pvb.p(kvd.class, new ftd(16))));
+    public static final yd4 J = new yd4("cloudWebSearchDetectionLogEvent", f10.n(pvb.p(kvd.class, new ftd(17))));
+    public static final yd4 K = new yd4("automlImageLabelingCreateLogEvent", f10.n(pvb.p(kvd.class, new ftd(23))));
+    public static final yd4 L = new yd4("automlImageLabelingLoadLogEvent", f10.n(pvb.p(kvd.class, new ftd(24))));
+    public static final yd4 M = new yd4("automlImageLabelingInferenceLogEvent", f10.n(pvb.p(kvd.class, new ftd(25))));
+    public static final yd4 N = new yd4("isModelDownloadedLogEvent", f10.n(pvb.p(kvd.class, new ftd(39))));
+    public static final yd4 O = new yd4("deleteModelLogEvent", f10.n(pvb.p(kvd.class, new ftd(40))));
+    public static final yd4 P = new yd4("aggregatedAutomlImageLabelingInferenceLogEvent", f10.n(pvb.p(kvd.class, new ftd(30))));
+    public static final yd4 Q = new yd4("aggregatedCustomModelInferenceLogEvent", f10.n(pvb.p(kvd.class, new ftd(31))));
+    public static final yd4 R = new yd4("aggregatedOnDeviceFaceDetectionLogEvent", f10.n(pvb.p(kvd.class, new ftd(32))));
+    public static final yd4 S = new yd4("aggregatedOnDeviceBarcodeDetectionLogEvent", f10.n(pvb.p(kvd.class, new ftd(33))));
+    public static final yd4 T = new yd4("aggregatedOnDeviceImageLabelDetectionLogEvent", f10.n(pvb.p(kvd.class, new ftd(34))));
+    public static final yd4 U = new yd4("aggregatedOnDeviceObjectInferenceLogEvent", f10.n(pvb.p(kvd.class, new ftd(35))));
+    public static final yd4 V = new yd4("aggregatedOnDeviceTextDetectionLogEvent", f10.n(pvb.p(kvd.class, new ftd(36))));
+    public static final yd4 W = new yd4("aggregatedOnDevicePoseDetectionLogEvent", f10.n(pvb.p(kvd.class, new ftd(46))));
+    public static final yd4 X = new yd4("aggregatedOnDeviceSegmentationLogEvent", f10.n(pvb.p(kvd.class, new ftd(47))));
+    public static final yd4 Y = new yd4("pipelineAccelerationInferenceEvents", f10.n(pvb.p(kvd.class, new ftd(69))));
+    public static final yd4 Z = new yd4("remoteConfigLogEvent", f10.n(pvb.p(kvd.class, new ftd(42))));
+    public static final yd4 a0 = new yd4("inputImageConstructionLogEvent", f10.n(pvb.p(kvd.class, new ftd(50))));
+    public static final yd4 b0 = new yd4("leakedHandleEvent", f10.n(pvb.p(kvd.class, new ftd(51))));
+    public static final yd4 c0 = new yd4("cameraSourceLogEvent", f10.n(pvb.p(kvd.class, new ftd(52))));
+    public static final yd4 d0 = new yd4("imageLabelOptionalModuleLogEvent", f10.n(pvb.p(kvd.class, new ftd(53))));
+    public static final yd4 e0 = new yd4("languageIdentificationOptionalModuleLogEvent", f10.n(pvb.p(kvd.class, new ftd(54))));
+    public static final yd4 f0 = new yd4("faceDetectionOptionalModuleLogEvent", f10.n(pvb.p(kvd.class, new ftd(60))));
+    public static final yd4 g0 = new yd4("documentDetectionOptionalModuleLogEvent", f10.n(pvb.p(kvd.class, new ftd(85))));
+    public static final yd4 h0 = new yd4("documentCroppingOptionalModuleLogEvent", f10.n(pvb.p(kvd.class, new ftd(86))));
+    public static final yd4 i0 = new yd4("documentEnhancementOptionalModuleLogEvent", f10.n(pvb.p(kvd.class, new ftd(87))));
+    public static final yd4 j0 = new yd4("nlClassifierOptionalModuleLogEvent", f10.n(pvb.p(kvd.class, new ftd(55))));
+    public static final yd4 k0 = new yd4("nlClassifierClientLibraryLogEvent", f10.n(pvb.p(kvd.class, new ftd(56))));
+    public static final yd4 l0 = new yd4("accelerationAllowlistLogEvent", f10.n(pvb.p(kvd.class, new ftd(57))));
+    public static final yd4 m0 = new yd4("toxicityDetectionCreateEvent", f10.n(pvb.p(kvd.class, new ftd(62))));
+    public static final yd4 n0 = new yd4("toxicityDetectionLoadEvent", f10.n(pvb.p(kvd.class, new ftd(63))));
+    public static final yd4 o0 = new yd4("toxicityDetectionInferenceEvent", f10.n(pvb.p(kvd.class, new ftd(64))));
+    public static final yd4 p0 = new yd4("barcodeDetectionOptionalModuleLogEvent", f10.n(pvb.p(kvd.class, new ftd(65))));
+    public static final yd4 q0 = new yd4("customImageLabelOptionalModuleLogEvent", f10.n(pvb.p(kvd.class, new ftd(66))));
+    public static final yd4 r0 = new yd4("codeScannerScanApiEvent", f10.n(pvb.p(kvd.class, new ftd(67))));
+    public static final yd4 s0 = new yd4("codeScannerOptionalModuleEvent", f10.n(pvb.p(kvd.class, new ftd(68))));
+    public static final yd4 t0 = new yd4("onDeviceExplicitContentCreateLogEvent", f10.n(pvb.p(kvd.class, new ftd(70))));
+    public static final yd4 u0 = new yd4("onDeviceExplicitContentLoadLogEvent", f10.n(pvb.p(kvd.class, new ftd(71))));
+    public static final yd4 v0 = new yd4("onDeviceExplicitContentInferenceLogEvent", f10.n(pvb.p(kvd.class, new ftd(72))));
+    public static final yd4 w0 = new yd4("aggregatedOnDeviceExplicitContentLogEvent", f10.n(pvb.p(kvd.class, new ftd(73))));
+    public static final yd4 x0 = new yd4("onDeviceFaceMeshCreateLogEvent", f10.n(pvb.p(kvd.class, new ftd(74))));
+    public static final yd4 y0 = new yd4("onDeviceFaceMeshLoadLogEvent", f10.n(pvb.p(kvd.class, new ftd(75))));
+    public static final yd4 z0 = new yd4("onDeviceFaceMeshLogEvent", f10.n(pvb.p(kvd.class, new ftd(76))));
+    public static final yd4 A0 = new yd4("aggregatedOnDeviceFaceMeshLogEvent", f10.n(pvb.p(kvd.class, new ftd(77))));
+    public static final yd4 B0 = new yd4("smartReplyOptionalModuleLogEvent", f10.n(pvb.p(kvd.class, new ftd(78))));
+    public static final yd4 C0 = new yd4("textDetectionOptionalModuleLogEvent", f10.n(pvb.p(kvd.class, new ftd(80))));
+    public static final yd4 D0 = new yd4("onDeviceImageQualityAnalysisCreateLogEvent", f10.n(pvb.p(kvd.class, new ftd(81))));
+    public static final yd4 E0 = new yd4("onDeviceImageQualityAnalysisLoadLogEvent", f10.n(pvb.p(kvd.class, new ftd(82))));
+    public static final yd4 F0 = new yd4("onDeviceImageQualityAnalysisLogEvent", f10.n(pvb.p(kvd.class, new ftd(83))));
+    public static final yd4 G0 = new yd4("aggregatedOnDeviceImageQualityAnalysisLogEvent", f10.n(pvb.p(kvd.class, new ftd(84))));
+    public static final yd4 H0 = new yd4("imageQualityAnalysisOptionalModuleLogEvent", f10.n(pvb.p(kvd.class, new ftd(88))));
+    public static final yd4 I0 = new yd4("imageCaptioningOptionalModuleLogEvent", f10.n(pvb.p(kvd.class, new ftd(89))));
+    public static final yd4 J0 = new yd4("onDeviceImageCaptioningCreateLogEvent", f10.n(pvb.p(kvd.class, new ftd(90))));
+    public static final yd4 K0 = new yd4("onDeviceImageCaptioningLoadLogEvent", f10.n(pvb.p(kvd.class, new ftd(91))));
+    public static final yd4 L0 = new yd4("onDeviceImageCaptioningInferenceLogEvent", f10.n(pvb.p(kvd.class, new ftd(92))));
+    public static final yd4 M0 = new yd4("aggregatedOnDeviceImageCaptioningInferenceLogEvent", f10.n(pvb.p(kvd.class, new ftd(93))));
+    public static final yd4 N0 = new yd4("onDeviceDocumentDetectionCreateLogEvent", f10.n(pvb.p(kvd.class, new ftd(94))));
+    public static final yd4 O0 = new yd4("onDeviceDocumentDetectionLoadLogEvent", f10.n(pvb.p(kvd.class, new ftd(95))));
+    public static final yd4 P0 = new yd4("onDeviceDocumentDetectionLogEvent", f10.n(pvb.p(kvd.class, new ftd(96))));
+    public static final yd4 Q0 = new yd4("aggregatedOnDeviceDocumentDetectionLogEvent", f10.n(pvb.p(kvd.class, new ftd(97))));
+    public static final yd4 R0 = new yd4("onDeviceDocumentCroppingCreateLogEvent", f10.n(pvb.p(kvd.class, new ftd(98))));
+    public static final yd4 S0 = new yd4("onDeviceDocumentCroppingLoadLogEvent", f10.n(pvb.p(kvd.class, new ftd(99))));
+    public static final yd4 T0 = new yd4("onDeviceDocumentCroppingLogEvent", f10.n(pvb.p(kvd.class, new ftd(100))));
+    public static final yd4 U0 = new yd4("aggregatedOnDeviceDocumentCroppingLogEvent", f10.n(pvb.p(kvd.class, new ftd(101))));
+    public static final yd4 V0 = new yd4("onDeviceDocumentEnhancementCreateLogEvent", f10.n(pvb.p(kvd.class, new ftd(102))));
+    public static final yd4 W0 = new yd4("onDeviceDocumentEnhancementLoadLogEvent", f10.n(pvb.p(kvd.class, new ftd(103))));
+    public static final yd4 X0 = new yd4("onDeviceDocumentEnhancementLogEvent", f10.n(pvb.p(kvd.class, new ftd(104))));
+    public static final yd4 Y0 = new yd4("aggregatedOnDeviceDocumentEnhancementLogEvent", f10.n(pvb.p(kvd.class, new ftd(105))));
+    public static final yd4 Z0 = new yd4("scannerAutoZoomEvent", f10.n(pvb.p(kvd.class, new ftd(106))));
+    public static final yd4 a1 = new yd4("lowLightAutoExposureComputationEvent", f10.n(pvb.p(kvd.class, new ftd(107))));
+    public static final yd4 b1 = new yd4("lowLightFrameProcessEvent", f10.n(pvb.p(kvd.class, new ftd(108))));
+    public static final yd4 c1 = new yd4("lowLightSceneDetectionEvent", f10.n(pvb.p(kvd.class, new ftd(109))));
+    public static final yd4 d1 = new yd4("onDeviceStainRemovalLogEvent", f10.n(pvb.p(kvd.class, new ftd(110))));
+    public static final yd4 e1 = new yd4("aggregatedOnDeviceStainRemovalLogEvent", f10.n(pvb.p(kvd.class, new ftd(111))));
+    public static final yd4 f1 = pvb.j(112, yd4.a("stainRemovalOptionalModuleLogEvent"));
+    public static final yd4 g1 = pvb.j(113, yd4.a("onDeviceShadowRemovalLogEvent"));
+    public static final yd4 h1 = pvb.j(114, yd4.a("aggregatedOnDeviceShadowRemovalLogEvent"));
+    public static final yd4 i1 = pvb.j(115, yd4.a("shadowRemovalOptionalModuleLogEvent"));
+    public static final yd4 j1 = pvb.j(116, yd4.a("onDeviceDigitalInkSegmentationLogEvent"));
+    public static final yd4 k1 = pvb.j(117, yd4.a("onDeviceDocumentScannerStartLogEvent"));
+    public static final yd4 l1 = pvb.j(118, yd4.a("onDeviceDocumentScannerFinishLogEvent"));
+    public static final yd4 m1 = pvb.j(119, yd4.a("onDeviceDocumentScannerUiStartLogEvent"));
+    public static final yd4 n1 = pvb.j(120, yd4.a("onDeviceDocumentScannerUiFinishLogEvent"));
+    public static final yd4 o1 = pvb.j(121, yd4.a("documentScannerUiOptionalModuleSessionStartLogEvent"));
+    public static final yd4 p1 = pvb.j(122, yd4.a("documentScannerUiOptionalModuleSessionFinishLogEvent"));
+    public static final yd4 q1 = pvb.j(123, yd4.a("onDeviceDocumentScannerUiCreateLogEvent"));
+    public static final yd4 r1 = pvb.j(124, yd4.a("onDeviceSubjectSegmentationCreateLogEvent"));
+    public static final yd4 s1 = pvb.j(125, yd4.a("onDeviceSubjectSegmentationLoadLogEvent"));
+    public static final yd4 t1 = pvb.j(126, yd4.a("onDeviceSubjectSegmentationInferenceLogEvent"));
+    public static final yd4 u1 = pvb.j(127, yd4.a("aggregatedOnDeviceSubjectSegmentationLogEvent"));
+    public static final yd4 v1 = pvb.j(128, yd4.a("subjectSegmentationOptionalModuleLogEvent"));
+    public static final yd4 w1 = pvb.j(129, yd4.a("documentScannerUiModuleScreenViewEvent"));
+    public static final yd4 x1 = pvb.j(130, yd4.a("documentScannerUiModuleScreenClickEvent"));
+    public static final yd4 y1 = pvb.j(131, yd4.a("documentScannerUiModuleScreenErrorEvent"));
 
-import android.net.Uri;
-public abstract class rte {
-    public static int a(String str) {
-        char c;
-        if (str == null) {
-            return -1;
-        }
-        String n = uk7.n(str);
-        n.getClass();
-        switch (n.hashCode()) {
-            case -2123537834:
-                if (n.equals("audio/eac3-joc")) {
-                    c = 0;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1662384011:
-                if (n.equals("video/mp2p")) {
-                    c = 1;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1662384007:
-                if (n.equals("video/mp2t")) {
-                    c = 2;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1662095187:
-                if (n.equals("video/webm")) {
-                    c = 3;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1606874997:
-                if (n.equals("audio/amr-wb")) {
-                    c = 4;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1487656890:
-                if (n.equals("image/avif")) {
-                    c = 5;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1487464693:
-                if (n.equals("image/heic")) {
-                    c = 6;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1487464690:
-                if (n.equals("image/heif")) {
-                    c = 7;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1487394660:
-                if (n.equals("image/jpeg")) {
-                    c = '\b';
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1487018032:
-                if (n.equals("image/webp")) {
-                    c = '\t';
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1248337486:
-                if (n.equals("application/mp4")) {
-                    c = '\n';
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1079884372:
-                if (n.equals("video/x-msvideo")) {
-                    c = 11;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1004728940:
-                if (n.equals("text/vtt")) {
-                    c = '\f';
-                    break;
-                }
-                c = 65535;
-                break;
-            case -879272239:
-                if (n.equals("image/bmp")) {
-                    c = '\r';
-                    break;
-                }
-                c = 65535;
-                break;
-            case -879258763:
-                if (n.equals("image/png")) {
-                    c = 14;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -387023398:
-                if (n.equals("audio/x-matroska")) {
-                    c = 15;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -43467528:
-                if (n.equals("application/webm")) {
-                    c = 16;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 13915911:
-                if (n.equals("video/x-flv")) {
-                    c = 17;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 187078296:
-                if (n.equals("audio/ac3")) {
-                    c = 18;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 187078297:
-                if (n.equals("audio/ac4")) {
-                    c = 19;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 187078669:
-                if (n.equals("audio/amr")) {
-                    c = 20;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 187090232:
-                if (n.equals("audio/mp4")) {
-                    c = 21;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 187091926:
-                if (n.equals("audio/ogg")) {
-                    c = 22;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 187099443:
-                if (n.equals("audio/wav")) {
-                    c = 23;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1331848029:
-                if (n.equals("video/mp4")) {
-                    c = 24;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1503095341:
-                if (n.equals("audio/3gpp")) {
-                    c = 25;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1504578661:
-                if (n.equals("audio/eac3")) {
-                    c = 26;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1504619009:
-                if (n.equals("audio/flac")) {
-                    c = 27;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1504824762:
-                if (n.equals("audio/midi")) {
-                    c = 28;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1504831518:
-                if (n.equals("audio/mpeg")) {
-                    c = 29;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1505118770:
-                if (n.equals("audio/webm")) {
-                    c = 30;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2039520277:
-                if (n.equals("video/x-matroska")) {
-                    c = 31;
-                    break;
-                }
-                c = 65535;
-                break;
-            default:
-                c = 65535;
-                break;
-        }
-        switch (c) {
-            case 0:
-            case 18:
-            case 26:
-                return 0;
-            case 1:
-                return 10;
-            case 2:
-                return 11;
-            case 3:
-            case 15:
-            case 16:
-            case 30:
-            case 31:
-                return 6;
-            case 4:
-            case 20:
-            case 25:
-                return 3;
-            case 5:
-                return 21;
-            case 6:
-            case 7:
-                return 20;
-            case '\b':
-                return 14;
-            case '\t':
-                return 18;
-            case '\n':
-            case 21:
-            case 24:
-                return 8;
-            case 11:
-                return 16;
-            case '\f':
-                return 13;
-            case '\r':
-                return 19;
-            case 14:
-                return 17;
-            case 17:
-                return 5;
-            case 19:
-                return 1;
-            case 22:
-                return 9;
-            case 23:
-                return 12;
-            case 27:
-                return 4;
-            case 28:
-                return 15;
-            case 29:
-                return 7;
-            default:
-                return -1;
-        }
-    }
-
-    public static int b(Uri uri) {
-        String lastPathSegment = uri.getLastPathSegment();
-        if (lastPathSegment == null) {
-            return -1;
-        }
-        if (!lastPathSegment.endsWith(".ac3") && !lastPathSegment.endsWith(".ec3")) {
-            if (lastPathSegment.endsWith(".ac4")) {
-                return 1;
-            }
-            if (!lastPathSegment.endsWith(".adts") && !lastPathSegment.endsWith(".aac")) {
-                if (lastPathSegment.endsWith(".amr")) {
-                    return 3;
-                }
-                if (lastPathSegment.endsWith(".flac")) {
-                    return 4;
-                }
-                if (lastPathSegment.endsWith(".flv")) {
-                    return 5;
-                }
-                if (!lastPathSegment.endsWith(".mid") && !lastPathSegment.endsWith(".midi") && !lastPathSegment.endsWith(".smf")) {
-                    if (!lastPathSegment.startsWith(".mk", lastPathSegment.length() - 4) && !lastPathSegment.endsWith(".webm")) {
-                        if (lastPathSegment.endsWith(".mp3")) {
-                            return 7;
-                        }
-                        if (!lastPathSegment.endsWith(".mp4") && !lastPathSegment.startsWith(".m4", lastPathSegment.length() - 4) && !lastPathSegment.startsWith(".mp4", lastPathSegment.length() - 5) && !lastPathSegment.startsWith(".cmf", lastPathSegment.length() - 5)) {
-                            if (!lastPathSegment.startsWith(".og", lastPathSegment.length() - 4) && !lastPathSegment.endsWith(".opus")) {
-                                if (!lastPathSegment.endsWith(".ps") && !lastPathSegment.endsWith(".mpeg") && !lastPathSegment.endsWith(".mpg") && !lastPathSegment.endsWith(".m2p")) {
-                                    if (!lastPathSegment.endsWith(".ts") && !lastPathSegment.startsWith(".ts", lastPathSegment.length() - 4)) {
-                                        if (!lastPathSegment.endsWith(".wav") && !lastPathSegment.endsWith(".wave")) {
-                                            if (!lastPathSegment.endsWith(".vtt") && !lastPathSegment.endsWith(".webvtt")) {
-                                                if (!lastPathSegment.endsWith(".jpg") && !lastPathSegment.endsWith(".jpeg")) {
-                                                    if (lastPathSegment.endsWith(".avi")) {
-                                                        return 16;
-                                                    }
-                                                    if (lastPathSegment.endsWith(".png")) {
-                                                        return 17;
-                                                    }
-                                                    if (lastPathSegment.endsWith(".webp")) {
-                                                        return 18;
-                                                    }
-                                                    if (!lastPathSegment.endsWith(".bmp") && !lastPathSegment.endsWith(".dib")) {
-                                                        if (!lastPathSegment.endsWith(".heic") && !lastPathSegment.endsWith(".heif")) {
-                                                            if (!lastPathSegment.endsWith(".avif")) {
-                                                                return -1;
-                                                            }
-                                                            return 21;
-                                                        }
-                                                        return 20;
-                                                    }
-                                                    return 19;
-                                                }
-                                                return 14;
-                                            }
-                                            return 13;
-                                        }
-                                        return 12;
-                                    }
-                                    return 11;
-                                }
-                                return 10;
-                            }
-                            return 9;
-                        }
-                        return 8;
-                    }
-                    return 6;
-                }
-                return 15;
-            }
-            return 2;
-        }
-        return 0;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        uif uifVar = (uif) obj;
+        ox7 ox7Var = (ox7) obj2;
+        ox7Var.a(b, uifVar.a);
+        ox7Var.a(c, uifVar.b);
+        ox7Var.a(d, null);
+        ox7Var.a(e, uifVar.c);
+        ox7Var.a(f, null);
+        ox7Var.a(g, null);
+        ox7Var.a(h, null);
+        ox7Var.a(i, null);
+        ox7Var.a(j, null);
+        ox7Var.a(k, null);
+        ox7Var.a(l, null);
+        ox7Var.a(m, null);
+        ox7Var.a(n, null);
+        ox7Var.a(o, null);
+        ox7Var.a(p, null);
+        ox7Var.a(q, null);
+        ox7Var.a(r, null);
+        ox7Var.a(s, null);
+        ox7Var.a(t, null);
+        ox7Var.a(u, null);
+        ox7Var.a(v, null);
+        ox7Var.a(w, null);
+        ox7Var.a(x, null);
+        ox7Var.a(y, null);
+        ox7Var.a(z, null);
+        ox7Var.a(A, null);
+        ox7Var.a(B, null);
+        ox7Var.a(C, null);
+        ox7Var.a(D, null);
+        ox7Var.a(E, null);
+        ox7Var.a(F, null);
+        ox7Var.a(G, null);
+        ox7Var.a(H, null);
+        ox7Var.a(I, null);
+        ox7Var.a(J, null);
+        ox7Var.a(K, null);
+        ox7Var.a(L, null);
+        ox7Var.a(M, null);
+        ox7Var.a(N, null);
+        ox7Var.a(O, null);
+        ox7Var.a(P, null);
+        ox7Var.a(Q, null);
+        ox7Var.a(R, null);
+        ox7Var.a(S, null);
+        ox7Var.a(T, null);
+        ox7Var.a(U, null);
+        ox7Var.a(V, null);
+        ox7Var.a(W, null);
+        ox7Var.a(X, null);
+        ox7Var.a(Y, null);
+        ox7Var.a(Z, null);
+        ox7Var.a(a0, null);
+        ox7Var.a(b0, null);
+        ox7Var.a(c0, null);
+        ox7Var.a(d0, null);
+        ox7Var.a(e0, null);
+        ox7Var.a(f0, null);
+        ox7Var.a(g0, null);
+        ox7Var.a(h0, null);
+        ox7Var.a(i0, null);
+        ox7Var.a(j0, null);
+        ox7Var.a(k0, null);
+        ox7Var.a(l0, null);
+        ox7Var.a(m0, null);
+        ox7Var.a(n0, null);
+        ox7Var.a(o0, null);
+        ox7Var.a(p0, null);
+        ox7Var.a(q0, null);
+        ox7Var.a(r0, null);
+        ox7Var.a(s0, null);
+        ox7Var.a(t0, null);
+        ox7Var.a(u0, null);
+        ox7Var.a(v0, null);
+        ox7Var.a(w0, null);
+        ox7Var.a(x0, null);
+        ox7Var.a(y0, null);
+        ox7Var.a(z0, null);
+        ox7Var.a(A0, null);
+        ox7Var.a(B0, null);
+        ox7Var.a(C0, null);
+        ox7Var.a(D0, null);
+        ox7Var.a(E0, null);
+        ox7Var.a(F0, null);
+        ox7Var.a(G0, null);
+        ox7Var.a(H0, null);
+        ox7Var.a(I0, null);
+        ox7Var.a(J0, null);
+        ox7Var.a(K0, null);
+        ox7Var.a(L0, null);
+        ox7Var.a(M0, null);
+        ox7Var.a(N0, null);
+        ox7Var.a(O0, null);
+        ox7Var.a(P0, null);
+        ox7Var.a(Q0, null);
+        ox7Var.a(R0, null);
+        ox7Var.a(S0, null);
+        ox7Var.a(T0, null);
+        ox7Var.a(U0, null);
+        ox7Var.a(V0, null);
+        ox7Var.a(W0, null);
+        ox7Var.a(X0, null);
+        ox7Var.a(Y0, null);
+        ox7Var.a(Z0, null);
+        ox7Var.a(a1, null);
+        ox7Var.a(b1, null);
+        ox7Var.a(c1, null);
+        ox7Var.a(d1, null);
+        ox7Var.a(e1, null);
+        ox7Var.a(f1, null);
+        ox7Var.a(g1, null);
+        ox7Var.a(h1, null);
+        ox7Var.a(i1, null);
+        ox7Var.a(j1, null);
+        ox7Var.a(k1, null);
+        ox7Var.a(l1, null);
+        ox7Var.a(m1, null);
+        ox7Var.a(n1, null);
+        ox7Var.a(o1, null);
+        ox7Var.a(p1, null);
+        ox7Var.a(q1, null);
+        ox7Var.a(r1, uifVar.d);
+        ox7Var.a(s1, uifVar.e);
+        ox7Var.a(t1, uifVar.f);
+        ox7Var.a(u1, uifVar.g);
+        ox7Var.a(v1, null);
+        ox7Var.a(w1, null);
+        ox7Var.a(x1, null);
+        ox7Var.a(y1, null);
     }
 }

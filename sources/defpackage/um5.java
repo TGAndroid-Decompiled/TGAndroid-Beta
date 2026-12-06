@@ -1,70 +1,45 @@
 package defpackage;
 
-import android.view.View;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.CountDownLatch;
-public abstract class um5 {
-    public static Runnable c;
-    public static Boolean h;
-    public static final HashSet a = new HashSet();
-    public static volatile boolean b = false;
-    public static boolean d = true;
-    public static boolean e = false;
-    public static boolean f = false;
-    public static boolean g = false;
+import java.io.IOException;
+import java.io.InterruptedIOException;
+import java.net.SocketTimeoutException;
+public class um5 extends o93 {
+    public final byte b;
 
-    public static void a() {
-        py2 py2Var = kr5.z().p;
-        CountDownLatch countDownLatch = (CountDownLatch) py2Var.c;
-        if (countDownLatch != null) {
-            countDownLatch.countDown();
-            py2Var.c = null;
-        }
-        b = false;
-        e = false;
-        g = false;
-        c = null;
-        Iterator it = a.iterator();
-        while (it.hasNext()) {
-            ((View) it.next()).invalidate();
-        }
-        a.clear();
+    public um5(java.io.IOException r2, int r3, int r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.um5.<init>(java.io.IOException, int, int):void");
     }
 
-    public static boolean b(View view) {
-        if (b) {
-            a.add(view);
+    public static um5 a(IOException iOException, int i) {
+        int i2;
+        String message = iOException.getMessage();
+        if (iOException instanceof SocketTimeoutException) {
+            i2 = 2002;
+        } else if (iOException instanceof InterruptedIOException) {
+            i2 = 1004;
+        } else if (message != null && a0e.c(message).matches("cleartext.*not permitted.*")) {
+            i2 = 2007;
+        } else {
+            i2 = 2001;
         }
-        return b;
+        if (i2 == 2007) {
+            return new um5("Cleartext HTTP traffic not permitted. See https://developer.android.com/guide/topics/media/issues/cleartext-not-permitted", iOException, 2007);
+        }
+        return new um5(iOException, i2, i);
     }
 
-    public static boolean c(View... viewArr) {
-        boolean z;
-        Boolean bool = h;
-        if (bool == null) {
-            if (tla.o() != 2) {
-                z = true;
-            } else {
-                z = false;
-            }
-            bool = Boolean.valueOf(z);
-            h = bool;
-        }
-        if (!bool.booleanValue()) {
-            return false;
-        }
-        if (b) {
-            a.addAll(Arrays.asList(viewArr));
-        }
-        return b;
+    public um5(String str, int i) {
+        super(str, i == 2000 ? 2001 : i);
+        this.b = (byte) 1;
     }
 
-    public static boolean d() {
-        if (!b && !e && !g) {
-            return false;
-        }
-        return true;
+    public um5() {
+        super(2008);
+        this.b = (byte) 1;
+    }
+
+    public um5(String str, IOException iOException, int i) {
+        super(str, iOException, i == 2000 ? 2001 : i);
+        this.b = (byte) 1;
     }
 }

@@ -1,189 +1,111 @@
 package defpackage;
 
-import java.lang.reflect.Array;
-public final class ym5 extends z17 {
-    public qk0 F;
+import android.graphics.Point;
+import j$.util.concurrent.ConcurrentHashMap;
+public final class ym5 {
+    public final byte a;
+    public int b;
+    public String c;
 
-    @Override
-    public final qk0 J() {
-        int min;
-        int min2;
-        byte[] bArr;
-        qk0 qk0Var = this.F;
-        if (qk0Var != null) {
-            return qk0Var;
+    public ym5(String str, byte b) {
+        this.a = b;
+        switch (b) {
+            case 4:
+                this.c = str;
+                this.b = 0;
+                return;
+            default:
+                String[] split = str.split(" +", 3);
+                if (split.length >= 2) {
+                    String str2 = split[0];
+                    this.b = Integer.parseInt(split[1]);
+                    if (split.length == 3) {
+                        String str3 = split[2];
+                    }
+                    this.c = str;
+                    return;
+                }
+                hb8.i();
+                throw null;
         }
-        wm6 wm6Var = (wm6) this.b;
-        int i = wm6Var.a;
-        int i2 = wm6Var.b;
-        if (i >= 40 && i2 >= 40) {
-            byte[] a = wm6Var.a();
-            int i3 = i >> 3;
-            if ((i & 7) != 0) {
-                i3++;
-            }
-            int i4 = i2 >> 3;
-            if ((i2 & 7) != 0) {
-                i4++;
-            }
-            int i5 = i2 - 8;
-            int i6 = i - 8;
-            boolean z = true;
-            int i7 = 0;
-            int[][] iArr = (int[][]) Array.newInstance(Integer.TYPE, i4, i3);
-            int i8 = 0;
-            while (true) {
-                int i9 = 8;
-                if (i8 >= i4) {
-                    break;
-                }
-                int i10 = i8 << 3;
-                if (i10 > i5) {
-                    i10 = i5;
-                }
-                boolean z2 = z;
-                int i11 = i7;
-                while (i11 < i3) {
-                    int i12 = i11 << 3;
-                    if (i12 > i6) {
-                        i12 = i6;
-                    }
-                    int i13 = (i10 * i) + i12;
-                    int i14 = 255;
-                    int i15 = 0;
-                    int i16 = 0;
-                    int i17 = 0;
-                    while (true) {
-                        bArr = a;
-                        if (i15 >= i9) {
-                            break;
-                        }
-                        int i18 = i17;
-                        int i19 = 0;
-                        while (i19 < i9) {
-                            int i20 = i19;
-                            int i21 = bArr[i13 + i19] & 255;
-                            i16 += i21;
-                            if (i21 < i14) {
-                                i14 = i21;
-                            }
-                            if (i21 > i18) {
-                                i18 = i21;
-                            }
-                            i19 = i20 + 1;
-                            i9 = 8;
-                        }
-                        if (i18 - i14 <= 24) {
-                            i15++;
-                            i13 += i;
-                            i14 = i14;
-                            a = bArr;
-                            i9 = 8;
-                            i17 = i18;
-                        }
-                        while (true) {
-                            i15++;
-                            i13 += i;
-                            if (i15 < 8) {
-                                int i22 = 0;
-                                for (int i23 = 8; i22 < i23; i23 = 8) {
-                                    i16 += bArr[i13 + i22] & 255;
-                                    i22++;
-                                    i14 = i14;
-                                }
-                            }
-                        }
-                        i15++;
-                        i13 += i;
-                        i14 = i14;
-                        a = bArr;
-                        i9 = 8;
-                        i17 = i18;
-                    }
-                    int i24 = i16 >> 6;
-                    if (i17 - i14 <= 24) {
-                        i24 = i14 / 2;
-                        if (i8 > 0 && i11 > 0) {
-                            int[] iArr2 = iArr[i8 - 1];
-                            int i25 = i11 - 1;
-                            int i26 = ((iArr2[i11] + (iArr[i8][i25] << 1)) + iArr2[i25]) / 4;
-                            if (i14 < i26) {
-                                i24 = i26;
-                            }
-                        }
-                    }
-                    iArr[i8][i11] = i24;
-                    i11++;
-                    a = bArr;
-                    i9 = 8;
-                }
-                i8++;
-                z = z2;
-                i7 = 0;
-            }
-            byte[] bArr2 = a;
-            qk0 qk0Var2 = new qk0(i, i2);
-            int i27 = 0;
-            while (i27 < i4) {
-                int i28 = i27 << 3;
-                if (i28 > i5) {
-                    i28 = i5;
-                }
-                int i29 = i4 - 3;
-                if (i27 < 2) {
-                    min = 2;
-                } else {
-                    min = Math.min(i27, i29);
-                }
-                int i30 = 0;
-                while (i30 < i3) {
-                    int i31 = i30 << 3;
-                    if (i31 > i6) {
-                        i31 = i6;
-                    }
-                    int i32 = i3 - 3;
-                    if (i30 < 2) {
-                        min2 = 2;
-                    } else {
-                        min2 = Math.min(i30, i32);
-                    }
-                    int i33 = -2;
-                    int i34 = 0;
-                    for (int i35 = 2; i33 <= i35; i35 = 2) {
-                        int[] iArr3 = iArr[min + i33];
-                        i34 = iArr3[min2 - 2] + iArr3[min2 - 1] + iArr3[min2] + iArr3[min2 + 1] + iArr3[min2 + 2] + i34;
-                        i33++;
-                    }
-                    int i36 = i34 / 25;
-                    int i37 = (i28 * i) + i31;
-                    int i38 = i;
-                    int i39 = 0;
-                    while (true) {
-                        if (i39 < 8) {
-                            int i40 = i27;
-                            int i41 = 0;
-                            for (int i42 = 8; i41 < i42; i42 = 8) {
-                                int i43 = i41;
-                                if ((bArr2[i37 + i41] & 255) <= i36) {
-                                    qk0Var2.c(i31 + i43, i28 + i39);
-                                }
-                                i41 = i43 + 1;
-                            }
-                            i39++;
-                            i37 += i38;
-                            i27 = i40;
-                        }
-                    }
-                    i30++;
-                    i = i38;
-                }
-                i27++;
-            }
-            this.F = qk0Var2;
-            return qk0Var2;
+    }
+
+    public static ym5 c(String str) {
+        ConcurrentHashMap concurrentHashMap = x3d.a;
+        Point point = ul.q;
+        int min = Math.min(1440, Math.min(point.x, point.y));
+        if ("fqv01SQemVIBAAAApND8LDRUhRU".equals(str)) {
+            return new ym5("r-default_pattern", min);
         }
-        qk0 J = super.J();
-        this.F = J;
-        return J;
+        StringBuilder sb = new StringBuilder("s-");
+        StringBuilder sb2 = new StringBuilder(str.length());
+        int length = str.length();
+        for (int i = 0; i < length; i++) {
+            char charAt = str.charAt(i);
+            if ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && ((charAt < '0' || charAt > '9') && charAt != '-' && charAt != '_'))) {
+                charAt = '.';
+            }
+            sb2.append(charAt);
+        }
+        sb.append(sb2.toString());
+        return new ym5(sb.toString(), min);
+    }
+
+    public final String a() {
+        StringBuilder sb = new StringBuilder(this.c);
+        sb.append("_w");
+        return to9.l(sb, this.b, "_v1.pgm.gz");
+    }
+
+    public final int b() {
+        String str = this.c;
+        int i = this.b;
+        this.b = i + 1;
+        char charAt = str.charAt(i);
+        if (charAt < 55296) {
+            return charAt;
+        }
+        int i2 = charAt & 8191;
+        int i3 = 13;
+        while (true) {
+            int i4 = this.b;
+            this.b = i4 + 1;
+            char charAt2 = str.charAt(i4);
+            if (charAt2 >= 55296) {
+                i2 |= (charAt2 & 8191) << i3;
+                i3 += 13;
+            } else {
+                return i2 | (charAt2 << i3);
+            }
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return this.b + ": " + this.c;
+            case 2:
+                return this.c;
+            default:
+                return super.toString();
+        }
+    }
+
+    public ym5(int i, String str, Object[] objArr) {
+        this.a = (byte) 1;
+        this.c = String.format(str, objArr);
+        this.b = i;
+    }
+
+    public ym5(int i, String str) {
+        this.a = (byte) 0;
+        this.b = i;
+        this.c = str;
+    }
+
+    public ym5(String str, int i) {
+        this.a = (byte) 3;
+        this.c = str;
+        this.b = i;
     }
 }

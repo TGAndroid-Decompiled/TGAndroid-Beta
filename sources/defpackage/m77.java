@@ -1,188 +1,44 @@
 package defpackage;
 
-import android.content.ComponentName;
 import android.content.Context;
-import android.content.Intent;
-import android.view.KeyEvent;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.SubMenu;
-public final class m77 extends lp implements Menu {
-    public final o67 c;
+import android.os.Build;
+import android.util.Log;
+import android.widget.PopupWindow;
+import java.lang.reflect.Method;
+public final class m77 extends gc6 implements x67 {
+    public static final Method U;
+    public mhd T;
 
-    public m77(Context context, o67 o67Var) {
-        super(context);
-        if (o67Var != null) {
-            this.c = o67Var;
-        } else {
-            zf6.i("Wrapped Object can not be null.");
-            throw null;
-        }
-    }
-
-    @Override
-    public final MenuItem add(CharSequence charSequence) {
-        return f(this.c.a(0, 0, 0, charSequence));
-    }
-
-    @Override
-    public final int addIntentOptions(int i, int i2, int i3, ComponentName componentName, Intent[] intentArr, Intent intent, int i4, MenuItem[] menuItemArr) {
-        MenuItem[] menuItemArr2;
-        if (menuItemArr != null) {
-            menuItemArr2 = new MenuItem[menuItemArr.length];
-        } else {
-            menuItemArr2 = null;
-        }
-        MenuItem[] menuItemArr3 = menuItemArr2;
-        int addIntentOptions = this.c.addIntentOptions(i, i2, i3, componentName, intentArr, intent, i4, menuItemArr3);
-        if (menuItemArr3 != null) {
-            int length = menuItemArr3.length;
-            for (int i5 = 0; i5 < length; i5++) {
-                menuItemArr[i5] = f(menuItemArr3[i5]);
+    static {
+        try {
+            if (Build.VERSION.SDK_INT <= 28) {
+                U = PopupWindow.class.getDeclaredMethod("setTouchModal", Boolean.TYPE);
             }
+        } catch (NoSuchMethodException unused) {
+            Log.i("MenuPopupWindow", "Could not find method setTouchModal() on PopupWindow. Oh well.");
         }
-        return addIntentOptions;
     }
 
     @Override
-    public final SubMenu addSubMenu(CharSequence charSequence) {
-        return this.c.addSubMenu(0, 0, 0, charSequence);
-    }
-
-    @Override
-    public final void clear() {
-        xsa xsaVar = (xsa) this.b;
-        if (xsaVar != null) {
-            xsaVar.clear();
+    public final void e(u67 u67Var, y67 y67Var) {
+        mhd mhdVar = this.T;
+        if (mhdVar != null) {
+            mhdVar.e(u67Var, y67Var);
         }
-        this.c.clear();
     }
 
     @Override
-    public final void close() {
-        this.c.close();
-    }
-
-    @Override
-    public final MenuItem findItem(int i) {
-        return f(this.c.findItem(i));
-    }
-
-    @Override
-    public final MenuItem getItem(int i) {
-        return f(this.c.getItem(i));
-    }
-
-    @Override
-    public final boolean hasVisibleItems() {
-        return this.c.hasVisibleItems();
-    }
-
-    @Override
-    public final boolean isShortcutKey(int i, KeyEvent keyEvent) {
-        return this.c.isShortcutKey(i, keyEvent);
-    }
-
-    @Override
-    public final boolean performIdentifierAction(int i, int i2) {
-        return this.c.performIdentifierAction(i, i2);
-    }
-
-    @Override
-    public final boolean performShortcut(int i, KeyEvent keyEvent, int i2) {
-        return this.c.performShortcut(i, keyEvent, i2);
-    }
-
-    @Override
-    public final void removeGroup(int i) {
-        if (((xsa) this.b) != null) {
-            int i2 = 0;
-            while (true) {
-                xsa xsaVar = (xsa) this.b;
-                if (i2 >= xsaVar.c) {
-                    break;
-                }
-                if (((dnb) xsaVar.f(i2)).getGroupId() == i) {
-                    ((xsa) this.b).g(i2);
-                    i2--;
-                }
-                i2++;
-            }
+    public final void n(u67 u67Var, y67 y67Var) {
+        mhd mhdVar = this.T;
+        if (mhdVar != null) {
+            mhdVar.n(u67Var, y67Var);
         }
-        this.c.removeGroup(i);
     }
 
     @Override
-    public final void removeItem(int i) {
-        if (((xsa) this.b) != null) {
-            int i2 = 0;
-            while (true) {
-                xsa xsaVar = (xsa) this.b;
-                if (i2 >= xsaVar.c) {
-                    break;
-                } else if (((dnb) xsaVar.f(i2)).getItemId() == i) {
-                    ((xsa) this.b).g(i2);
-                    break;
-                } else {
-                    i2++;
-                }
-            }
-        }
-        this.c.removeItem(i);
-    }
-
-    @Override
-    public final void setGroupCheckable(int i, boolean z, boolean z2) {
-        this.c.setGroupCheckable(i, z, z2);
-    }
-
-    @Override
-    public final void setGroupEnabled(int i, boolean z) {
-        this.c.setGroupEnabled(i, z);
-    }
-
-    @Override
-    public final void setGroupVisible(int i, boolean z) {
-        this.c.setGroupVisible(i, z);
-    }
-
-    @Override
-    public final void setQwertyMode(boolean z) {
-        this.c.setQwertyMode(z);
-    }
-
-    @Override
-    public final int size() {
-        return this.c.f.size();
-    }
-
-    @Override
-    public final SubMenu addSubMenu(int i) {
-        return this.c.addSubMenu(i);
-    }
-
-    @Override
-    public final SubMenu addSubMenu(int i, int i2, int i3, CharSequence charSequence) {
-        return this.c.addSubMenu(i, i2, i3, charSequence);
-    }
-
-    @Override
-    public final SubMenu addSubMenu(int i, int i2, int i3, int i4) {
-        return this.c.addSubMenu(i, i2, i3, i4);
-    }
-
-    @Override
-    public final MenuItem add(int i) {
-        return f(this.c.add(i));
-    }
-
-    @Override
-    public final MenuItem add(int i, int i2, int i3, CharSequence charSequence) {
-        return f(this.c.a(i, i2, i3, charSequence));
-    }
-
-    @Override
-    public final MenuItem add(int i, int i2, int i3, int i4) {
-        return f(this.c.add(i, i2, i3, i4));
+    public final cu3 q(Context context, boolean z) {
+        l77 l77Var = new l77(context, z);
+        l77Var.setHoverListener(this);
+        return l77Var;
     }
 }

@@ -1,38 +1,56 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class wfd extends wdd {
-    public final byte c;
-    public final TaskCompletionSource d;
+import android.content.ActivityNotFoundException;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.os.Build;
+import android.util.Log;
+import com.google.android.gms.common.api.GoogleApiActivity;
+public final class wfd implements DialogInterface.OnClickListener {
+    public final byte a;
+    public final Intent b;
+    public final Object c;
 
-    public wfd(sd4 sd4Var, TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 0);
-        this.c = b;
-        this.d = taskCompletionSource;
+    public wfd(Intent intent, Object obj, byte b) {
+        this.a = b;
+        this.b = intent;
+        this.c = obj;
     }
 
-    @Override
-    public final void T(Status status, ll7 ll7Var) {
-        switch (this.c) {
+    public final void a() {
+        byte b = this.a;
+        Object obj = this.c;
+        Intent intent = this.b;
+        switch (b) {
             case 0:
-                i8f.b(status, ll7Var, this.d);
+                if (intent != null) {
+                    ((GoogleApiActivity) obj).startActivityForResult(intent, 2);
+                    return;
+                }
                 return;
             default:
-                super.T(status, ll7Var);
+                if (intent != null) {
+                    ((s76) obj).startActivityForResult(intent, 2);
+                    return;
+                }
                 return;
         }
     }
 
     @Override
-    public final void V(Status status, nl7 nl7Var) {
-        switch (this.c) {
-            case 1:
-                i8f.b(status, nl7Var, this.d);
-                return;
-            default:
-                super.V(status, nl7Var);
-                return;
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        try {
+            try {
+                a();
+            } catch (ActivityNotFoundException e) {
+                String str = "Failed to start resolution intent.";
+                if (true == Build.FINGERPRINT.contains("generic")) {
+                    str = "Failed to start resolution intent. This may occur when resolving Google Play services connection issues on emulators with Google APIs but not Google Play Store.";
+                }
+                Log.e("DialogRedirect", str, e);
+            }
+        } finally {
+            dialogInterface.dismiss();
         }
     }
 }

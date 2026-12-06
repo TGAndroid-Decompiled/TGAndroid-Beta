@@ -1,12 +1,12 @@
 package defpackage;
-public final class s7d {
-    public final l63 a;
-    public final long b;
-    public final long c;
 
-    public s7d(l63 l63Var, long j, long j2) {
-        this.a = l63Var;
-        this.b = j;
-        this.c = j2;
-    }
+import android.webkit.WebView;
+import org.chromium.support_lib_boundary.StaticsBoundaryInterface;
+import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
+public interface s7d {
+    String[] P0();
+
+    WebViewProviderBoundaryInterface createWebView(WebView webView);
+
+    StaticsBoundaryInterface getStatics();
 }

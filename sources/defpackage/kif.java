@@ -1,34 +1,90 @@
 package defpackage;
-public final class kif extends rrf {
-    private static final kif zzb;
-    private int zzd;
-    private String zze = "";
-    private long zzf;
 
-    static {
-        kif kifVar = new kif();
-        zzb = kifVar;
-        rrf.e(kif.class, kifVar);
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.Build;
+import android.os.IBinder;
+import android.os.StrictMode;
+import java.util.HashMap;
+public final class kif implements ServiceConnection {
+    public final HashMap a = new HashMap();
+    public byte b = 2;
+    public boolean c;
+    public IBinder d;
+    public final agf e;
+    public ComponentName f;
+    public final mmf h;
+
+    public kif(mmf mmfVar, agf agfVar) {
+        this.h = mmfVar;
+        this.e = agfVar;
+    }
+
+    public final wu2 a(String str) {
+        try {
+            Intent a = ekd.a(this.h.b, this.e);
+            this.b = (byte) 3;
+            StrictMode.VmPolicy vmPolicy = StrictMode.getVmPolicy();
+            if (Build.VERSION.SDK_INT >= 31) {
+                StrictMode.setVmPolicy(lud.a(new StrictMode.VmPolicy.Builder(vmPolicy)).build());
+            }
+            try {
+                mmf mmfVar = this.h;
+                zu2 zu2Var = mmfVar.d;
+                Context context = mmfVar.b;
+                agf agfVar = this.e;
+                boolean c = zu2Var.c(context, str, a, this, 4225);
+                this.c = c;
+                if (c) {
+                    mmfVar.c.sendMessageDelayed(mmfVar.c.obtainMessage(1, agfVar), mmfVar.f);
+                    return wu2.f;
+                }
+                this.b = (byte) 2;
+                try {
+                    mmfVar.d.b(mmfVar.b, this);
+                } catch (IllegalArgumentException unused) {
+                }
+                return new wu2(16, null, null);
+            } finally {
+                StrictMode.setVmPolicy(vmPolicy);
+            }
+        } catch (tjd e) {
+            return e.a;
+        }
     }
 
     @Override
-    public final Object h(int i, rrf rrfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new qrf(zzb);
-                }
-                return new kif();
+    public final void onBindingDied(ComponentName componentName) {
+        onServiceDisconnected(componentName);
+    }
+
+    @Override
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        mmf mmfVar = this.h;
+        synchronized (mmfVar.a) {
+            mmfVar.c.removeMessages(1, this.e);
+            this.d = iBinder;
+            this.f = componentName;
+            for (ServiceConnection serviceConnection : this.a.values()) {
+                serviceConnection.onServiceConnected(componentName, iBinder);
             }
-            return new otf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
+            this.b = (byte) 1;
         }
-        return (byte) 1;
+    }
+
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
+        mmf mmfVar = this.h;
+        synchronized (mmfVar.a) {
+            mmfVar.c.removeMessages(1, this.e);
+            this.d = null;
+            this.f = componentName;
+            for (ServiceConnection serviceConnection : this.a.values()) {
+                serviceConnection.onServiceDisconnected(componentName);
+            }
+            this.b = (byte) 2;
+        }
     }
 }

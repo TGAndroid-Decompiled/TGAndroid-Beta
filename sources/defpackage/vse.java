@@ -1,30 +1,63 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.Log;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.util.zip.Deflater;
+import java.util.zip.DeflaterOutputStream;
 public abstract class vse {
-    public static String a(Context context, int i) {
-        if (context == null) {
-            return "";
+    public static byte[] a(byte[] bArr) {
+        Deflater deflater = new Deflater(1);
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        try {
+            DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
+            deflaterOutputStream.write(bArr);
+            deflaterOutputStream.close();
+            deflater.end();
+            return byteArrayOutputStream.toByteArray();
+        } catch (Throwable th) {
+            deflater.end();
+            throw th;
         }
-        if (i != 1) {
-            if (i != 7) {
-                switch (i) {
-                    case 9:
-                        break;
-                    case 10:
-                        return context.getString(2131689613);
-                    case 11:
-                        return context.getString(2131689612);
-                    case 12:
-                        return context.getString(2131689610);
-                    default:
-                        Log.e("BiometricUtils", "Unknown error code: " + i);
-                        return context.getString(2131689578);
-                }
+    }
+
+    public static byte[] b(int i, InputStream inputStream) {
+        byte[] bArr = new byte[i];
+        int i2 = 0;
+        while (i2 < i) {
+            int read = inputStream.read(bArr, i2, i - i2);
+            if (read >= 0) {
+                i2 += read;
+            } else {
+                fpb.c(to9.k(i, "Not enough bytes to read: "));
+                return null;
             }
-            return context.getString(2131689611);
         }
-        return context.getString(2131689609);
+        return bArr;
+    }
+
+    public static byte[] c(java.io.FileInputStream r8, int r9, int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vse.c(java.io.FileInputStream, int, int):byte[]");
+    }
+
+    public static long d(int i, InputStream inputStream) {
+        byte[] b = b(i, inputStream);
+        long j = 0;
+        for (int i2 = 0; i2 < i; i2++) {
+            j += (b[i2] & 255) << (i2 << 3);
+        }
+        return j;
+    }
+
+    public static void e(OutputStream outputStream, long j, int i) {
+        byte[] bArr = new byte[i];
+        for (int i2 = 0; i2 < i; i2++) {
+            bArr[i2] = (byte) ((j >> (i2 << 3)) & 255);
+        }
+        outputStream.write(bArr);
+    }
+
+    public static void f(ByteArrayOutputStream byteArrayOutputStream, int i) {
+        e(byteArrayOutputStream, i, 2);
     }
 }

@@ -1,62 +1,58 @@
 package defpackage;
-public final class uib extends wib {
-    public final byte g;
-    public final Object h;
 
-    public uib(Object obj, byte b) {
-        this.g = b;
-        this.h = obj;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+public final class uib extends View {
+    public final boolean a;
+    public final Canvas b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final Paint f;
+    public final Bitmap h;
+    public final Paint n;
+    public final float r;
+    public final float s;
+    public final kjb w;
+
+    public uib(kjb kjbVar, Context context, boolean z, Canvas canvas, float f, float f2, float f3, Paint paint, Bitmap bitmap, Paint paint2, float f4, float f5) {
+        super(context);
+        this.w = kjbVar;
+        this.a = z;
+        this.b = canvas;
+        this.c = f;
+        this.d = f2;
+        this.e = f3;
+        this.f = paint;
+        this.h = bitmap;
+        this.n = paint2;
+        this.r = f4;
+        this.s = f5;
     }
 
     @Override
-    public final void e() {
-        byte b = this.g;
-        Object obj = this.h;
-        switch (b) {
-            case 0:
-                yw8 yw8Var = (yw8) obj;
-                yw8Var.R = false;
-                yw8Var.invalidate();
-                return;
-            case 1:
-                wc8 x = ((ujb) obj).x();
-                if (x != null) {
-                    x.e0(true);
-                    return;
-                }
-                return;
-            default:
-                bf0 bf0Var = (bf0) obj;
-                bf0Var.post(new icb(bf0Var, (byte) 16));
-                return;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        kjb kjbVar = this.w;
+        float f = kjbVar.F2;
+        Paint paint = this.n;
+        float f2 = this.e;
+        float f3 = this.d;
+        float f4 = this.c;
+        if (this.a) {
+            if (f > 0.0f) {
+                this.b.drawCircle(f4, f3, f2 * f, this.f);
+            }
+            canvas.drawBitmap(this.h, 0.0f, 0.0f, paint);
+        } else {
+            canvas.drawCircle(f4, f3, (1.0f - f) * f2, paint);
         }
-    }
-
-    @Override
-    public final void f(boolean z) {
-        byte b = this.g;
-        Object obj = this.h;
-        switch (b) {
-            case 0:
-                yw8 yw8Var = (yw8) obj;
-                yw8Var.R = true;
-                yw8Var.invalidate();
-                return;
-            case 1:
-                wc8 x = ((ujb) obj).x();
-                if (x != null) {
-                    x.e0(false);
-                }
-                dc8 dc8Var = this.f;
-                if (dc8Var != null) {
-                    dc8Var.setTranslationX(0.0f);
-                    this.f.setTranslationY(0.0f);
-                    return;
-                }
-                return;
-            default:
-                ((bf0) obj).setVisibility(0);
-                return;
-        }
+        canvas.save();
+        canvas.translate(this.r, this.s);
+        kjbVar.j1.draw(canvas);
+        canvas.restore();
     }
 }

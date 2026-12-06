@@ -1,44 +1,58 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.style.LeadingMarginSpan;
-public final class g21 implements LeadingMarginSpan {
-    public final int a;
-    public final int b;
+import android.os.Build;
+import java.util.Locale;
+public abstract class g21 {
+    public static final int a = 0;
 
-    public g21(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
-
-    @Override
-    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
-        int i8;
-        if (((Spanned) charSequence).getSpanStart(this) == i6) {
-            Paint.Style style = paint.getStyle();
-            int color = paint.getColor();
-            paint.setColor(-11491093);
-            paint.setStyle(Paint.Style.FILL);
-            if (layout != null) {
-                if (layout.getLineForOffset(i6) != layout.getLineCount() - 1) {
-                    i8 = (int) layout.getSpacingAdd();
-                } else {
-                    i8 = 0;
-                }
-                i5 -= i8;
-            }
-            int i9 = this.b;
-            canvas.drawCircle((i2 * i9) + i, (i3 + i5) / 2.0f, i9, paint);
-            paint.setColor(color);
-            paint.setStyle(style);
+    static {
+        if (Build.VERSION.SDK_INT >= 30) {
+            wra.f(30);
+            wra.f(31);
+            wra.f(33);
+            wra.f(1000000);
         }
     }
 
-    @Override
-    public final int getLeadingMargin(boolean z) {
-        return (this.b << 1) + this.a;
+    public static final boolean a() {
+        Integer num;
+        Integer num2 = 0;
+        int i = Build.VERSION.SDK_INT;
+        if (i < 33) {
+            if (i >= 32) {
+                String str = Build.VERSION.CODENAME;
+                str.getClass();
+                if (!"REL".equals(str)) {
+                    Locale locale = Locale.ROOT;
+                    String upperCase = str.toUpperCase(locale);
+                    upperCase.getClass();
+                    if (upperCase.equals("BAKLAVA")) {
+                        num = num2;
+                    } else {
+                        num = null;
+                    }
+                    String upperCase2 = "Tiramisu".toUpperCase(locale);
+                    upperCase2.getClass();
+                    if (!upperCase2.equals("BAKLAVA")) {
+                        num2 = null;
+                    }
+                    if (num != null) {
+                        if (num2 == null || num.intValue() >= num2.intValue()) {
+                            return true;
+                        }
+                    } else if (num2 == null) {
+                        String upperCase3 = str.toUpperCase(locale);
+                        upperCase3.getClass();
+                        String upperCase4 = "Tiramisu".toUpperCase(locale);
+                        upperCase4.getClass();
+                        if (upperCase3.compareTo(upperCase4) >= 0) {
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
     }
 }

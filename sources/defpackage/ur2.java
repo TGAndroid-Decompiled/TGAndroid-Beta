@@ -1,16 +1,10 @@
 package defpackage;
-public final class ur2 implements ks2 {
-    public final byte a;
-    public final Object b;
-
-    public ur2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+public class ur2 extends RuntimeException {
+    public ur2(java.lang.String r5, android.os.Parcel r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ur2.<init>(java.lang.String, android.os.Parcel):void");
     }
 
-    @Override
-    public final Object X(rn2 rn2Var) {
-        byte b = this.a;
-        return this.b;
+    public ur2() {
+        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 }

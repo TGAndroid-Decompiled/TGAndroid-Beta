@@ -1,32 +1,63 @@
 package defpackage;
-public final class c7e extends x7e {
-    public final int d;
 
-    public c7e(int i, byte[] bArr) {
-        super(bArr);
-        x7e.k(0, i, bArr.length);
-        this.d = i;
+import java.util.AbstractList;
+import java.util.ArrayList;
+public final class c7e extends jnd {
+    public static final c7e c;
+    public final ArrayList b;
+
+    static {
+        c7e c7eVar = new c7e(new ArrayList(10));
+        c = c7eVar;
+        c7eVar.a = false;
+    }
+
+    public c7e(ArrayList arrayList) {
+        this.b = arrayList;
     }
 
     @Override
-    public final byte h(int i) {
-        int i2 = this.d;
-        if (((i2 - (i + 1)) | i) < 0) {
-            if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(io9.j(i, "Index < 0: "));
-            }
-            throw new ArrayIndexOutOfBoundsException(a10.h(i, i2, "Index > length: ", ", "));
+    public final void add(int i, Object obj) {
+        h();
+        this.b.add(i, obj);
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override
+    public final qxd f(int i) {
+        ArrayList arrayList = this.b;
+        if (i >= arrayList.size()) {
+            ArrayList arrayList2 = new ArrayList(i);
+            arrayList2.addAll(arrayList);
+            return new c7e(arrayList2);
         }
-        return this.b[i];
+        hb8.i();
+        return null;
     }
 
     @Override
-    public final byte i(int i) {
-        return this.b[i];
+    public final Object get(int i) {
+        return this.b.get(i);
     }
 
     @Override
-    public final int j() {
-        return this.d;
+    public final Object remove(int i) {
+        h();
+        Object remove = this.b.remove(i);
+        ((AbstractList) this).modCount++;
+        return remove;
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        h();
+        Object obj2 = this.b.set(i, obj);
+        ((AbstractList) this).modCount++;
+        return obj2;
+    }
+
+    @Override
+    public final int size() {
+        return this.b.size();
     }
 }

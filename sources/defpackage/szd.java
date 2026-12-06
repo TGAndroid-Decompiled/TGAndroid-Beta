@@ -1,23 +1,17 @@
 package defpackage;
+public final class szd implements nx7 {
+    public static final szd a = new Object();
 
-import j$.util.DesugarCollections;
-import java.util.List;
-public abstract class szd {
-    public static final v0e a = new Object();
-    public static final w0e b = new Object();
-
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) sce.l(j, obj);
-        if (list instanceof nzd) {
-            unmodifiableList = ((nzd) list).g();
-        } else if (v0e.c.isAssignableFrom(list.getClass())) {
-            return;
-        } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        }
-        sce.d(j, obj, unmodifiableList);
+    static {
+        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)));
     }
 
-    public abstract void b(uvd uvdVar, uvd uvdVar2, long j);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

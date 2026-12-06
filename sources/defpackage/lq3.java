@@ -1,12 +1,32 @@
 package defpackage;
-public final class lq3 {
-    public final int a;
-    public int b;
-    public final boolean c;
 
-    public lq3(int i, int i2, boolean z) {
-        this.a = i;
-        this.b = i2;
-        this.c = z;
+import android.graphics.Color;
+import android.os.SystemClock;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public final class lq3 extends CharacterStyle implements UpdateAppearance {
+    public final long a;
+    public long b;
+    public final int c;
+    public final int d;
+    public boolean e;
+
+    public lq3(long j, int i, int i2) {
+        this.a = j;
+        this.c = i;
+        this.d = i2;
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        long uptimeMillis = SystemClock.uptimeMillis();
+        int f = qo2.f(oq3.b(Math.max(0.0f, Math.min(1.0f, ((float) (uptimeMillis - this.a)) / 750.0f))), this.c, this.d);
+        textPaint.setColor(f);
+        long j = this.b;
+        if (j > 0) {
+            float max = 1.0f - Math.max(0.0f, Math.min(1.0f, ((float) (uptimeMillis - j)) / 220.0f));
+            textPaint.setAlpha((int) (Color.alpha(f) * iq1.h(max, max, max, 1.0f)));
+        }
     }
 }

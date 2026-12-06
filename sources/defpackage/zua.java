@@ -1,34 +1,49 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.DisplayMetrics;
-import android.view.View;
-public final class zua extends h96 {
-    public final lyc r;
+import j$.util.Objects;
+import java.util.Locale;
+public final class zua {
+    public final long a;
+    public final long b;
+    public final int c;
 
-    public zua(lyc lycVar, Context context) {
-        super(context);
-        this.r = lycVar;
+    public zua(long j, int i, long j2) {
+        boolean z;
+        if (j < j2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        u4f.f(z);
+        this.a = j;
+        this.b = j2;
+        this.c = i;
     }
 
-    @Override
-    public final void g(View view, pe9 pe9Var) {
-        wa waVar = this.r.a;
-        if (waVar != null) {
-            fe9 layoutManager = waVar.getLayoutManager();
-            layoutManager.getClass();
-            int[] iArr = {0, fe9.y(view) - layoutManager.E()};
-            int i = iArr[0];
-            int i2 = iArr[1];
-            int m = m(Math.max(Math.abs(i), Math.abs(i2)));
-            if (m > 0) {
-                pe9Var.b(i, i2, m, this.j);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && zua.class == obj.getClass()) {
+            zua zuaVar = (zua) obj;
+            if (this.a == zuaVar.a && this.b == zuaVar.b && this.c == zuaVar.c) {
+                return true;
             }
         }
+        return false;
     }
 
-    @Override
-    public final float l(DisplayMetrics displayMetrics) {
-        return 100.0f / displayMetrics.densityDpi;
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Integer.valueOf(this.c));
+    }
+
+    public final String toString() {
+        String str = dkc.a;
+        Locale locale = Locale.US;
+        StringBuilder o = er8.o(this.a, "Segment: startTimeMs=", ", endTimeMs=");
+        o.append(this.b);
+        o.append(", speedDivisor=");
+        o.append(this.c);
+        return o.toString();
     }
 }

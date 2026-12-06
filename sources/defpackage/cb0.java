@@ -1,54 +1,40 @@
 package defpackage;
-
-import android.util.JsonReader;
-import android.util.JsonToken;
-import java.io.BufferedReader;
-import java.io.IOException;
 public final class cb0 {
-    public final long a;
+    public final String a;
+    public final long b;
+    public final long c;
 
-    public cb0(long j) {
-        this.a = j;
-    }
-
-    public static cb0 a(BufferedReader bufferedReader) {
-        cb0 cb0Var;
-        JsonReader jsonReader = new JsonReader(bufferedReader);
-        try {
-            jsonReader.beginObject();
-            while (jsonReader.hasNext()) {
-                if (jsonReader.nextName().equals("nextRequestWaitMillis")) {
-                    if (jsonReader.peek() == JsonToken.STRING) {
-                        cb0Var = new cb0(Long.parseLong(jsonReader.nextString()));
-                    } else {
-                        cb0Var = new cb0(jsonReader.nextLong());
-                    }
-                    return cb0Var;
-                }
-                jsonReader.skipValue();
-            }
-            throw new IOException("Response is missing nextRequestWaitMillis field.");
-        } finally {
-            jsonReader.close();
-        }
+    public cb0(long j, long j2, String str) {
+        this.a = str;
+        this.b = j;
+        this.c = j2;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if ((obj instanceof cb0) && this.a == ((cb0) obj).a) {
-            return true;
+        if (obj instanceof cb0) {
+            cb0 cb0Var = (cb0) obj;
+            if (this.a.equals(cb0Var.a) && this.b == cb0Var.b && this.c == cb0Var.c) {
+                return true;
+            }
         }
         return false;
     }
 
     public final int hashCode() {
-        long j = this.a;
-        return 1000003 ^ ((int) ((j >>> 32) ^ j));
+        long j = this.b;
+        long j2 = this.c;
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2));
     }
 
     public final String toString() {
-        return wx6.q(new StringBuilder("LogResponse{nextRequestWaitMillis="), this.a, "}");
+        StringBuilder sb = new StringBuilder("InstallationTokenResult{token=");
+        sb.append(this.a);
+        sb.append(", tokenExpirationTimestamp=");
+        sb.append(this.b);
+        sb.append(", tokenCreationTimestamp=");
+        return ez6.p(sb, this.c, "}");
     }
 }

@@ -1,46 +1,37 @@
 package defpackage;
-public final class bhd extends chd {
-    public final transient int r;
-    public final transient int s;
-    public final chd w;
 
-    public bhd(chd chdVar, int i, int i2) {
-        super((byte) 1);
-        this.w = chdVar;
-        this.r = i;
-        this.s = i2;
+import java.util.Arrays;
+public final class bhd implements po {
+    public static final bhd c;
+    public final boolean a;
+    public final String b;
+
+    static {
+        bec becVar = new bec((byte) 10, false);
+        becVar.b = Boolean.FALSE;
+        c = new bhd(becVar);
     }
 
-    @Override
-    public final Object get(int i) {
-        dcf.a(i, this.s);
-        return this.w.get(i + this.r);
+    public bhd(bec becVar) {
+        this.a = ((Boolean) becVar.b).booleanValue();
+        this.b = (String) becVar.c;
     }
 
-    @Override
-    public final int m() {
-        return this.w.n() + this.r + this.s;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof bhd)) {
+            return false;
+        }
+        bhd bhdVar = (bhd) obj;
+        if (o3f.a(null, null) && this.a == bhdVar.a && o3f.a(this.b, bhdVar.b)) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final int n() {
-        return this.w.n() + this.r;
-    }
-
-    @Override
-    public final Object[] o() {
-        return this.w.o();
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final chd subList(int i, int i2) {
-        dcf.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, Boolean.valueOf(this.a), this.b});
     }
 }

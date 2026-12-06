@@ -1,44 +1,26 @@
 package defpackage;
-public final class r0d {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
 
-    public r0d(float f, float f2, float f3) {
-        this.b = f;
-        this.a = f;
-        this.d = f2;
-        this.e = f3;
+import android.view.animation.OvershootInterpolator;
+public final class r0d implements Runnable {
+    public final byte a;
+    public final o0d b;
+
+    public r0d(o0d o0dVar, byte b) {
+        this.a = b;
+        this.b = o0dVar;
     }
 
-    public final void a(float f) {
-        this.b = f;
-        this.a = f;
-        this.c = 0.0f;
-    }
-
-    public final boolean b(float f) {
-        boolean z;
-        float sqrt = this.e * 2.0f * ((float) Math.sqrt(this.d));
-        while (f > 0.0f) {
-            float min = Math.min(f, 0.0020833334f);
-            float f2 = this.c;
-            float f3 = this.a;
-            float f4 = ((((f3 - this.b) * (-this.d)) - (sqrt * f2)) * min) + f2;
-            this.c = f4;
-            this.a = (f4 * min) + f3;
-            f -= min;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        o0d o0dVar = this.b;
+        switch (b) {
+            case 0:
+                o0dVar.animate().rotation(0.0f).setDuration(120L).start();
+                return;
+            default:
+                o0dVar.animate().scaleX(1.0f).scaleY(1.0f).setDuration(260L).setInterpolator(new OvershootInterpolator(2.0f)).start();
+                return;
         }
-        if (Math.abs(this.a - this.b) <= 0.002f && Math.abs(this.c) <= 0.02f) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (!z) {
-            a(this.b);
-        }
-        return z;
     }
 }

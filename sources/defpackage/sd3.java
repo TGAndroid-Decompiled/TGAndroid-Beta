@@ -1,55 +1,28 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import java.util.ArrayList;
-public final class sd3 implements Runnable {
+import java.util.Map;
+public final class sd3 implements lq8 {
     public final byte a;
-    public final ArrayList b;
-    public final yd3 c;
-
-    public sd3(yd3 yd3Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.c = yd3Var;
-        this.b = arrayList;
-    }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.b;
-        yd3 yd3Var = this.c;
-        switch (b) {
+    public final boolean apply(Object obj) {
+        switch (this.a) {
             case 0:
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    xd3 xd3Var = (xd3) obj;
-                    yd3Var.C(xd3Var.a, xd3Var);
-                    yd3Var.w.add(xd3Var);
+                if (((Map.Entry) obj).getKey() == null) {
+                    return false;
                 }
-                arrayList.clear();
-                yd3Var.u.remove(arrayList);
-                return;
+                return true;
+            case 1:
+                if (((String) obj) == null) {
+                    return false;
+                }
+                return true;
             default:
-                int i2 = Integer.MAX_VALUE;
-                for (int size2 = arrayList.size() - 1; size2 >= 0; size2--) {
-                    i2 = Math.min(i2, ((ue9) arrayList.get(size2)).b());
+                zv5 zv5Var = (zv5) obj;
+                if (!zv5Var.b.equals("com.apple.iTunes") || !zv5Var.c.equals("iTunSMPB")) {
+                    return false;
                 }
-                for (int size3 = arrayList.size() - 1; size3 >= 0; size3--) {
-                    ue9 ue9Var = (ue9) arrayList.get(size3);
-                    View view = ue9Var.a;
-                    ViewPropertyAnimator animate = view.animate();
-                    yd3Var.y.add(ue9Var);
-                    animate.alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(yd3Var.h()).setStartDelay((ue9Var.b() - i2) * yd3Var.D).setInterpolator(yd3Var.h);
-                    animate.setUpdateListener(new qd3(yd3Var, ue9Var, (byte) 1));
-                    animate.setListener(new td3(yd3Var, ue9Var, view, animate)).start();
-                }
-                arrayList.clear();
-                yd3Var.t.remove(arrayList);
-                return;
+                return true;
         }
     }
 }

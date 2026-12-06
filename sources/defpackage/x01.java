@@ -1,23 +1,19 @@
 package defpackage;
 
-import j$.util.function.BiFunction$CC;
-import java.util.function.BiFunction;
-import java.util.function.Function;
-public final class x01 implements BiFunction {
-    public final byte a;
+import java.util.ArrayList;
+public final class x01 {
+    public final long a;
+    public final int b;
+    public final byte[] c;
+    public final int d;
+    public final int e;
+    public final ArrayList f = new ArrayList();
 
-    public final BiFunction andThen(Function function) {
-        byte b = this.a;
-        return BiFunction$CC.$default$andThen(this, function);
-    }
-
-    @Override
-    public final Object apply(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                return Long.valueOf(Math.max(((Long) obj).longValue(), ((Long) obj2).longValue()));
-            default:
-                return Integer.valueOf(((Integer) obj2).intValue() + ((Integer) obj).intValue());
-        }
+    public x01(long j, int i, byte[] bArr, int i2, int i3) {
+        this.a = j;
+        this.b = i;
+        this.c = bArr;
+        this.d = i2;
+        this.e = i3;
     }
 }

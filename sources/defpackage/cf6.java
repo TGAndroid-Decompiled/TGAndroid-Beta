@@ -1,4 +1,18 @@
 package defpackage;
-public interface cf6 {
-    void g();
+public final class cf6 {
+    public final byte a;
+    public final long b;
+
+    public cf6(int i, long j) {
+        this.a = i;
+        this.b = j;
+    }
+
+    public final boolean a() {
+        byte b = this.a;
+        if (b == 0 || b == 1) {
+            return true;
+        }
+        return false;
+    }
 }

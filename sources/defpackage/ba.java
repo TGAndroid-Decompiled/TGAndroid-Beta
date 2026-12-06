@@ -2,22 +2,108 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
+import android.text.TextUtils;
+import android.util.Log;
 import java.util.Arrays;
+import java.util.Locale;
+import java.util.regex.Pattern;
+import org.json.JSONException;
+import org.json.JSONObject;
 public final class ba extends c4 {
-    public final long a;
-    public final long b;
-    public final String c;
+    public static final Parcelable.Creator<ba> CREATOR = new eed((byte) 27);
+    public final String a;
+    public final String b;
+    public final long c;
     public final String d;
-    public final long e;
-    public static final ui6 f = new ui6("AdBreakStatus", null);
-    public static final Parcelable.Creator<ba> CREATOR = new htd((byte) 8);
+    public final String e;
+    public final String f;
+    public final String h;
+    public final String n;
+    public final String r;
+    public final long s;
+    public final String w;
+    public final alc x;
+    public final JSONObject y;
 
-    public ba(long j, long j2, String str, String str2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = str;
-        this.d = str2;
-        this.e = j3;
+    public ba(String str, String str2, long j, String str3, String str4, String str5, String str6, String str7, String str8, long j2, String str9, alc alcVar) {
+        this.a = str;
+        this.b = str2;
+        this.c = j;
+        this.d = str3;
+        this.e = str4;
+        this.f = str5;
+        this.h = str6;
+        this.n = str7;
+        this.r = str8;
+        this.s = j2;
+        this.w = str9;
+        this.x = alcVar;
+        if (!TextUtils.isEmpty(str6)) {
+            try {
+                this.y = new JSONObject(str6);
+                return;
+            } catch (JSONException e) {
+                Locale locale = Locale.ROOT;
+                String message = e.getMessage();
+                Log.w("AdBreakClipInfo", "Error creating AdBreakClipInfo: " + message);
+                this.h = null;
+                this.y = new JSONObject();
+                return;
+            }
+        }
+        this.y = new JSONObject();
+    }
+
+    public final JSONObject b() {
+        JSONObject jSONObject = new JSONObject();
+        try {
+            jSONObject.put("id", this.a);
+            long j = this.c;
+            Pattern pattern = we1.a;
+            jSONObject.put("duration", j / 1000.0d);
+            long j2 = this.s;
+            if (j2 != -1) {
+                jSONObject.put("whenSkippable", j2 / 1000.0d);
+            }
+            String str = this.n;
+            if (str != null) {
+                jSONObject.put("contentId", str);
+            }
+            String str2 = this.e;
+            if (str2 != null) {
+                jSONObject.put("contentType", str2);
+            }
+            String str3 = this.b;
+            if (str3 != null) {
+                jSONObject.put("title", str3);
+            }
+            String str4 = this.d;
+            if (str4 != null) {
+                jSONObject.put("contentUrl", str4);
+            }
+            String str5 = this.f;
+            if (str5 != null) {
+                jSONObject.put("clickThroughUrl", str5);
+            }
+            JSONObject jSONObject2 = this.y;
+            if (jSONObject2 != null) {
+                jSONObject.put("customData", jSONObject2);
+            }
+            String str6 = this.r;
+            if (str6 != null) {
+                jSONObject.put("posterUrl", str6);
+            }
+            String str7 = this.w;
+            if (str7 != null) {
+                jSONObject.put("hlsSegmentFormat", str7);
+            }
+            alc alcVar = this.x;
+            if (alcVar != null) {
+                jSONObject.put("vastAdsRequest", alcVar.b());
+            }
+        } catch (JSONException unused) {
+        }
+        return jSONObject;
     }
 
     public final boolean equals(Object obj) {
@@ -28,27 +114,33 @@ public final class ba extends c4 {
             return false;
         }
         ba baVar = (ba) obj;
-        if (this.a == baVar.a && this.b == baVar.b && re1.d(this.c, baVar.c) && re1.d(this.d, baVar.d) && this.e == baVar.e) {
+        if (we1.d(this.a, baVar.a) && we1.d(this.b, baVar.b) && this.c == baVar.c && we1.d(this.d, baVar.d) && we1.d(this.e, baVar.e) && we1.d(this.f, baVar.f) && we1.d(this.h, baVar.h) && we1.d(this.n, baVar.n) && we1.d(this.r, baVar.r) && this.s == baVar.s && we1.d(this.w, baVar.w) && we1.d(this.x, baVar.x)) {
             return true;
         }
         return false;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), Long.valueOf(this.b), this.c, this.d, Long.valueOf(this.e)});
+        return Arrays.hashCode(new Object[]{this.a, this.b, Long.valueOf(this.c), this.d, this.e, this.f, this.h, this.n, this.r, Long.valueOf(this.s), this.w, this.x});
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.q(parcel, 2, 8);
-        parcel.writeLong(this.a);
-        q6f.q(parcel, 3, 8);
-        parcel.writeLong(this.b);
-        q6f.l(parcel, 4, this.c);
-        q6f.l(parcel, 5, this.d);
-        q6f.q(parcel, 6, 8);
-        parcel.writeLong(this.e);
-        q6f.s(parcel, r);
+        int r = u6f.r(parcel, 20293);
+        u6f.l(parcel, 2, this.a);
+        u6f.l(parcel, 3, this.b);
+        u6f.q(parcel, 4, 8);
+        parcel.writeLong(this.c);
+        u6f.l(parcel, 5, this.d);
+        u6f.l(parcel, 6, this.e);
+        u6f.l(parcel, 7, this.f);
+        u6f.l(parcel, 8, this.h);
+        u6f.l(parcel, 9, this.n);
+        u6f.l(parcel, 10, this.r);
+        u6f.q(parcel, 11, 8);
+        parcel.writeLong(this.s);
+        u6f.l(parcel, 12, this.w);
+        u6f.k(parcel, 13, this.x, i);
+        u6f.s(parcel, r);
     }
 }

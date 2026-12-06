@@ -1,150 +1,34 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Locale;
+import android.app.Activity;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class js8 {
-    public final TLRPC.TL_premiumSubscriptionOption a;
-    public int b;
-    public long c;
-    public long d;
-    public long e;
-    public nv8 f;
-    public mv8 g;
-    public int h;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class js8 extends r8a {
+    public final ff7 f2;
+    public final h8a[] g2;
+    public final PremiumPreviewFragment h2;
 
-    public js8(TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption) {
-        this.a = tL_premiumSubscriptionOption;
+    public js8(PremiumPreviewFragment premiumPreviewFragment, PremiumPreviewFragment premiumPreviewFragment2, Activity activity, Integer num, int i, nvb nvbVar, int i2, ff7 ff7Var, h8a[] h8aVarArr) {
+        super(premiumPreviewFragment2, activity, true, num, i, true, nvbVar, i2);
+        this.h2 = premiumPreviewFragment;
+        this.f2 = ff7Var;
+        this.g2 = h8aVarArr;
     }
 
-    public final void a() {
-        nv8 nv8Var = this.f;
-        if (nv8Var != null && this.g == null) {
-            ArrayList arrayList = nv8Var.h;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                mv8 mv8Var = (mv8) obj;
-                String str = ((lv8) mv8Var.b.a.get(0)).d;
-                int i2 = this.a.months;
-                if (i2 == 12) {
-                    if (str.equals("P1Y")) {
-                        this.g = mv8Var;
-                        return;
-                    }
-                } else {
-                    Locale locale = Locale.ROOT;
-                    if (str.equals("P" + i2 + "M")) {
-                        this.g = mv8Var;
-                        return;
-                    }
-                }
-            }
-        }
+    @Override
+    public final float getScrimDrawableTranslationY() {
+        return 0.0f;
     }
 
-    public final String b() {
-        boolean b = e21.b();
-        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
-        if (!b && tL_premiumSubscriptionOption.store_product != null) {
-            if (this.f != null) {
-                a();
-                mv8 mv8Var = this.g;
-                if (mv8Var == null) {
-                    return "";
-                }
-                return ((lv8) mv8Var.b.a.get(0)).c;
-            }
-            return "";
+    @Override
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        this.f2.a(l, num);
+        h8a h8aVar = this.g2[0];
+        if (h8aVar != null) {
+            this.h2.v0 = null;
+            h8aVar.dismiss();
         }
-        return tL_premiumSubscriptionOption.currency;
-    }
-
-    public final int c() {
-        if (this.b == 0) {
-            if (h() == 0) {
-                return 0;
-            }
-            if (this.e != 0) {
-                int i = (int) ((1.0d - (i() / this.e)) * 100.0d);
-                this.b = i;
-                if (i == 0) {
-                    this.b = -1;
-                }
-            }
-        }
-        return this.b;
-    }
-
-    public final String d() {
-        if (!e21.b() && this.a.store_product != null) {
-            if (this.f == null) {
-                return "";
-            }
-            bj0.h();
-            return bj0.f(b(), 6, g(), false);
-        }
-        return bj0.h().e(g(), b());
-    }
-
-    public final String e() {
-        if (!e21.b() && this.a.store_product != null) {
-            if (this.f == null) {
-                return "";
-            }
-            bj0.h();
-            return bj0.f(b(), 6, h(), false);
-        }
-        return bj0.h().e(h(), b());
-    }
-
-    public final String f() {
-        if (!e21.b() && this.a.store_product != null) {
-            if (this.f == null) {
-                return "";
-            }
-            bj0.h();
-            return bj0.f(b(), 6, i(), false);
-        }
-        return bj0.h().e(i(), b());
-    }
-
-    public final long g() {
-        boolean b = e21.b();
-        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
-        if (!b && tL_premiumSubscriptionOption.store_product != null) {
-            if (this.f != null) {
-                a();
-                mv8 mv8Var = this.g;
-                if (mv8Var == null) {
-                    return 0L;
-                }
-                return ((lv8) mv8Var.b.a.get(0)).b;
-            }
-            return 0L;
-        }
-        return tL_premiumSubscriptionOption.amount;
-    }
-
-    public final long h() {
-        if (this.c == 0) {
-            long g = g();
-            if (g != 0) {
-                this.c = g / this.a.months;
-            }
-        }
-        return this.c;
-    }
-
-    public final long i() {
-        if (this.d == 0) {
-            long g = g();
-            if (g != 0) {
-                this.d = (long) ((g / this.a.months) * 12.0d);
-            }
-        }
-        return this.d;
     }
 }

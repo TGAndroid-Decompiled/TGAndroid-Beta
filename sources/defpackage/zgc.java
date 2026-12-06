@@ -1,23 +1,38 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.drawable.ColorDrawable;
-public final class zgc extends ColorDrawable {
-    public final int a;
-    public final hvb b;
+import android.text.Selection;
+import android.text.Spannable;
+import android.text.method.LinkMovementMethod;
+import android.text.style.CharacterStyle;
+import android.view.MotionEvent;
+import android.widget.TextView;
+import org.telegram.ui.Components.UndoView;
+public final class zgc extends LinkMovementMethod {
+    public final UndoView a;
 
-    public zgc(int i, hvb hvbVar) {
-        super(lvb.v0(i, hvbVar));
-        this.a = i;
-        this.b = hvbVar;
+    public zgc(UndoView undoView) {
+        this.a = undoView;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        int v0 = lvb.v0(this.a, this.b);
-        if (getColor() != v0) {
-            setColor(v0);
+    public final boolean onTouchEvent(TextView textView, Spannable spannable, MotionEvent motionEvent) {
+        CharacterStyle[] characterStyleArr;
+        try {
+            if (motionEvent.getAction() == 0 && ((characterStyleArr = (CharacterStyle[]) spannable.getSpans(textView.getSelectionStart(), textView.getSelectionEnd(), CharacterStyle.class)) == null || characterStyleArr.length == 0)) {
+                return false;
+            }
+            if (motionEvent.getAction() == 1) {
+                CharacterStyle[] characterStyleArr2 = (CharacterStyle[]) spannable.getSpans(textView.getSelectionStart(), textView.getSelectionEnd(), CharacterStyle.class);
+                if (characterStyleArr2 != null && characterStyleArr2.length > 0) {
+                    this.a.b(characterStyleArr2[0]);
+                }
+                Selection.removeSelection(spannable);
+                return true;
+            }
+            return super.onTouchEvent(textView, spannable, motionEvent);
+        } catch (Exception e) {
+            if4.g(e, true);
+            return false;
         }
-        super.draw(canvas);
     }
 }

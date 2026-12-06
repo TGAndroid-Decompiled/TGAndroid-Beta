@@ -1,44 +1,29 @@
 package defpackage;
-public final class iv9 implements Runnable {
-    public final byte a;
-    public final yv9 b;
-    public final uv9 c;
 
-    public iv9(yv9 yv9Var, uv9 uv9Var, Exception exc) {
-        this.a = (byte) 2;
-        this.b = yv9Var;
-        this.c = uv9Var;
+import java.nio.ByteBuffer;
+public final class iv9 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final Object f;
+
+    public iv9(int i, int i2, int i3, int i4, int i5, int i6, byte[] bArr) {
+        this.a = i2;
+        this.b = i3;
+        this.c = i4;
+        this.d = i5;
+        this.f = bArr;
+        this.e = i6;
     }
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                yv9 yv9Var = this.b;
-                uv9 uv9Var = this.c;
-                ((srb) yv9Var.e).c(uv9Var.a);
-                return;
-            case 1:
-                yv9 yv9Var2 = this.b;
-                uv9 uv9Var2 = this.c;
-                ((srb) yv9Var2.e).c(uv9Var2.a);
-                return;
-            default:
-                yv9 yv9Var3 = this.b;
-                uv9 uv9Var3 = this.c;
-                vv9 vv9Var = yv9Var3.e;
-                long j = uv9Var3.a;
-                srb srbVar = (srb) vv9Var;
-                synchronized (srbVar) {
-                    srbVar.c(j);
-                }
-                return;
-        }
-    }
-
-    public iv9(yv9 yv9Var, uv9 uv9Var, int i, byte b) {
-        this.a = b;
-        this.b = yv9Var;
-        this.c = uv9Var;
+    public iv9(int i, int i2, int i3, int i4, int i5, ByteBuffer byteBuffer) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = byteBuffer;
     }
 }

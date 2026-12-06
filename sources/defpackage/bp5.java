@@ -1,6 +1,19 @@
 package defpackage;
 
-import android.os.Binder;
-public abstract class bp5 extends Binder implements cp5 {
-    public static final int a = 0;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+public interface bp5 {
+    void a(float f);
+
+    void b(ActionBarLayout actionBarLayout, boolean z);
+
+    void e(int[] iArr);
+
+    boolean h(e eVar, ActionBarLayout actionBarLayout);
+
+    boolean j();
+
+    boolean k(ActionBarLayout actionBarLayout);
+
+    boolean l(ActionBarLayout actionBarLayout, cp5 cp5Var);
 }

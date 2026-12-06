@@ -1,39 +1,42 @@
 package defpackage;
+public final class bb2 implements Runnable {
+    public final byte a;
+    public final ob2 b;
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-public final class bb2 extends g5a {
-    public final jb2 O;
-
-    public bb2(jb2 jb2Var, Context context, u1 u1Var, hvb hvbVar) {
-        super(context, u1Var, hvbVar, false);
-        this.O = jb2Var;
+    public bb2(ob2 ob2Var, byte b) {
+        this.a = b;
+        this.b = ob2Var;
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (!this.O.M && super.onInterceptTouchEvent(motionEvent)) {
-            return true;
+    public final void run() {
+        byte b = this.a;
+        ob2 ob2Var = this.b;
+        switch (b) {
+            case 0:
+                ob2Var.d0 = true;
+                ob2Var.h0();
+                return;
+            case 1:
+                ob2Var.Y = ob2Var.getMessagesController().M0(Long.valueOf(ob2Var.a0));
+                ob2Var.e0();
+                return;
+            case 2:
+                ob2Var.g0(false);
+                return;
+            case 3:
+                ob2Var.d0 = true;
+                if (ob2Var.b.length() > 0) {
+                    ob2Var.c0(ob2Var.b.getText().toString());
+                }
+                ob2Var.h0();
+                return;
+            case 4:
+                ob2Var.e0();
+                return;
+            default:
+                ob2Var.g0(true);
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0) {
-            return super.onTouchEvent(motionEvent);
-        }
-        if (!this.O.M && super.onTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        rect.bottom = pl.M(60.0f) + rect.bottom;
-        return super.requestChildRectangleOnScreen(view, rect, z);
     }
 }

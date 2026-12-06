@@ -1,11 +1,15 @@
 package defpackage;
+public final class sna extends qp {
+    public final qna c;
+    public final oqa d;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class sna extends ViewOutlineProvider {
+    public sna(oqa oqaVar, qna qnaVar) {
+        this.d = oqaVar;
+        this.c = qnaVar;
+    }
+
     @Override
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), pl.M(16.0f));
+    public final int i(int r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sna.i(int):int");
     }
 }

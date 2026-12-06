@@ -1,54 +1,30 @@
 package defpackage;
 
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.SortedSet;
-public final class yha extends xha implements SortedSet {
-    @Override
-    public final Comparator comparator() {
-        return ((SortedSet) this.a).comparator();
+import android.content.Context;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.SessionsActivity;
+public final class yha extends UndoView {
+    public final SessionsActivity k0;
+
+    public yha(SessionsActivity sessionsActivity, Context context) {
+        super(context);
+        this.k0 = sessionsActivity;
     }
 
     @Override
-    public final Object first() {
-        Iterator it = this.a.iterator();
-        it.getClass();
-        eq8 eq8Var = this.b;
-        eq8Var.getClass();
-        while (it.hasNext()) {
-            Object next = it.next();
-            if (eq8Var.apply(next)) {
-                return next;
-            }
+    public final void d(int i, boolean z) {
+        int i2;
+        if (!z && getCurrentInfoObject() != null) {
+            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) getCurrentInfoObject();
+            TL_account.resetAuthorization resetauthorization = new TL_account.resetAuthorization();
+            resetauthorization.hash = tL_authorization.hash;
+            i2 = ((e) this.k0).currentAccount;
+            ConnectionsManager.getInstance(i2).sendRequest(resetauthorization, new iq7(this, tL_authorization, (byte) 22));
         }
-        ea5.o();
-        return null;
-    }
-
-    @Override
-    public final SortedSet headSet(Object obj) {
-        return new xha(((SortedSet) this.a).headSet(obj), this.b);
-    }
-
-    @Override
-    public final Object last() {
-        SortedSet sortedSet = (SortedSet) this.a;
-        while (true) {
-            Object last = sortedSet.last();
-            if (this.b.apply(last)) {
-                return last;
-            }
-            sortedSet = sortedSet.headSet(last);
-        }
-    }
-
-    @Override
-    public final SortedSet subSet(Object obj, Object obj2) {
-        return new xha(((SortedSet) this.a).subSet(obj, obj2), this.b);
-    }
-
-    @Override
-    public final SortedSet tailSet(Object obj) {
-        return new xha(((SortedSet) this.a).tailSet(obj), this.b);
+        super.d(i, z);
     }
 }

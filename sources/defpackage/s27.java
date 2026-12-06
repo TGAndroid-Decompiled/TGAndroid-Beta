@@ -1,34 +1,57 @@
 package defpackage;
-public final class s27 implements Runnable {
+public final class s27 implements d37 {
     public final byte a;
-    public final y27 b;
-    public final bn8 c;
+    public final e37 b;
+    public final int c;
 
-    public s27(y27 y27Var, bn8 bn8Var, byte b) {
+    public s27(e37 e37Var, int i, byte b) {
         this.a = b;
-        this.b = y27Var;
-        this.c = bn8Var;
+        this.b = e37Var;
+        this.c = i;
     }
 
     @Override
-    public final void run() {
-        nzb nzbVar;
+    public final void a(l17 l17Var) {
         byte b = this.a;
-        bn8 bn8Var = this.c;
-        y27 y27Var = this.b;
+        int i = 0;
+        r0 = false;
+        boolean z = false;
+        i = 0;
+        i = 0;
+        int i2 = this.c;
+        e37 e37Var = this.b;
         switch (b) {
             case 0:
-                y27Var.p.U(y27Var.f0(bn8Var));
-                y70 y70Var = y27Var.l;
-                if (bn8Var.q().a(17)) {
-                    nzbVar = bn8Var.y0();
-                } else {
-                    nzbVar = nzb.a;
+                m27 m27Var = e37Var.j;
+                m27Var.t();
+                in8 in8Var = m27Var.t;
+                int i3 = z66.a;
+                if (i2 != -1 && i2 != 0) {
+                    if (i2 != 1) {
+                        if (i2 != 2 && i2 != 3) {
+                            vnd.f("LegacyConversions", "Unrecognized PlaybackStateCompat.RepeatMode: " + i2 + " was converted to `Player.REPEAT_MODE_OFF`");
+                        } else {
+                            i = 2;
+                        }
+                    } else {
+                        i = 1;
+                    }
                 }
-                y70Var.w(nzbVar);
+                in8Var.n0(i);
                 return;
             default:
-                y27Var.p.U(y27Var.f0(bn8Var));
+                m27 m27Var2 = e37Var.j;
+                m27Var2.t();
+                in8 in8Var2 = m27Var2.t;
+                int i4 = z66.a;
+                if (i2 != -1 && i2 != 0) {
+                    if (i2 != 1 && i2 != 2) {
+                        eg6.i(to9.k(i2, "Unrecognized ShuffleMode: "));
+                        return;
+                    }
+                    z = true;
+                }
+                in8Var2.v(z);
                 return;
         }
     }

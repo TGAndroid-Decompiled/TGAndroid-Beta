@@ -1,52 +1,100 @@
 package defpackage;
 
+import android.media.session.PlaybackState;
 import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
 import java.util.ArrayList;
-public final class mm8 {
-    public static final mm8 b = new lm8().b();
-    public static final String c;
-    public final nn4 a;
+import java.util.List;
+public final class mm8 implements Parcelable {
+    public static final Parcelable.Creator<mm8> CREATOR = new a27((byte) 9);
+    public final int a;
+    public final long b;
+    public final long c;
+    public final float d;
+    public final long e;
+    public final int f;
+    public final CharSequence h;
+    public final long n;
+    public final List r;
+    public final long s;
+    public final Bundle w;
+    public PlaybackState x;
 
-    static {
-        String str = wjc.a;
-        c = "0";
-    }
-
-    public mm8(nn4 nn4Var) {
-        this.a = nn4Var;
-    }
-
-    public final boolean a(int i) {
-        return this.a.a.get(i);
-    }
-
-    public final Bundle b() {
-        Bundle bundle = new Bundle();
-        ArrayList<Integer> arrayList = new ArrayList<>();
-        int i = 0;
-        while (true) {
-            nn4 nn4Var = this.a;
-            if (i < nn4Var.a.size()) {
-                arrayList.add(Integer.valueOf(nn4Var.a(i)));
-                i++;
-            } else {
-                bundle.putIntegerArrayList(c, arrayList);
-                return bundle;
-            }
+    public mm8(Parcel parcel) {
+        this.a = parcel.readInt();
+        this.b = parcel.readLong();
+        this.d = parcel.readFloat();
+        this.n = parcel.readLong();
+        this.c = parcel.readLong();
+        this.e = parcel.readLong();
+        this.h = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
+        List createTypedArrayList = parcel.createTypedArrayList(lm8.CREATOR);
+        if (createTypedArrayList == null) {
+            ws5 ws5Var = ys5.b;
+            createTypedArrayList = ig9.e;
         }
+        this.r = createTypedArrayList;
+        this.s = parcel.readLong();
+        this.w = parcel.readBundle(e27.class.getClassLoader());
+        this.f = parcel.readInt();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof mm8)) {
-            return false;
-        }
-        return this.a.equals(((mm8) obj).a);
+    @Override
+    public final int describeContents() {
+        return 0;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("PlaybackState {state=");
+        sb.append(this.a);
+        sb.append(", position=");
+        sb.append(this.b);
+        sb.append(", buffered position=");
+        sb.append(this.c);
+        sb.append(", speed=");
+        sb.append(this.d);
+        sb.append(", updated=");
+        sb.append(this.n);
+        sb.append(", actions=");
+        sb.append(this.e);
+        sb.append(", error code=");
+        sb.append(this.f);
+        sb.append(", error message=");
+        sb.append(this.h);
+        sb.append(", custom actions=");
+        sb.append(this.r);
+        sb.append(", active item id=");
+        return ez6.p(sb, this.s, "}");
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
+        parcel.writeLong(this.b);
+        parcel.writeFloat(this.d);
+        parcel.writeLong(this.n);
+        parcel.writeLong(this.c);
+        parcel.writeLong(this.e);
+        TextUtils.writeToParcel(this.h, parcel, i);
+        parcel.writeTypedList(this.r);
+        parcel.writeLong(this.s);
+        parcel.writeBundle(this.w);
+        parcel.writeInt(this.f);
+    }
+
+    public mm8(int i, long j, long j2, float f, long j3, int i2, CharSequence charSequence, long j4, ArrayList arrayList, long j5, Bundle bundle) {
+        this.a = i;
+        this.b = j;
+        this.c = j2;
+        this.d = f;
+        this.e = j3;
+        this.f = i2;
+        this.h = charSequence;
+        this.n = j4;
+        this.r = new ArrayList(arrayList);
+        this.s = j5;
+        this.w = bundle;
     }
 }

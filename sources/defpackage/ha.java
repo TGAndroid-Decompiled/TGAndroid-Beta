@@ -1,76 +1,22 @@
 package defpackage;
+
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
 public final class ha {
-    public byte a;
-    public int b;
-    public Object c;
-    public int d;
+    public final long a;
+    public final int b;
+    public final List c;
+    public final List d;
+    public final List e;
+    public final List f;
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && ha.class == obj.getClass()) {
-                ha haVar = (ha) obj;
-                byte b = this.a;
-                if (b == haVar.a) {
-                    if (b != 8 || Math.abs(this.d - this.b) != 1 || this.d != haVar.b || this.b != haVar.d) {
-                        if (this.d == haVar.d && this.b == haVar.b) {
-                            Object obj2 = this.c;
-                            Object obj3 = haVar.c;
-                            if (obj2 != null) {
-                                if (!obj2.equals(obj3)) {
-                                    return false;
-                                }
-                            } else if (obj3 != null) {
-                                return false;
-                            }
-                        } else {
-                            return false;
-                        }
-                    }
-                } else {
-                    return false;
-                }
-            } else {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return (((this.a * 31) + this.b) * 31) + this.d;
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder();
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append("[");
-        byte b = this.a;
-        if (b != 1) {
-            if (b != 2) {
-                if (b != 4) {
-                    if (b != 8) {
-                        str = "??";
-                    } else {
-                        str = "mv";
-                    }
-                } else {
-                    str = "up";
-                }
-            } else {
-                str = "rm";
-            }
-        } else {
-            str = "add";
-        }
-        sb.append(str);
-        sb.append(",s:");
-        sb.append(this.b);
-        sb.append("c:");
-        sb.append(this.d);
-        sb.append(",p:");
-        sb.append(this.c);
-        sb.append("]");
-        return sb.toString();
+    public ha(long j, int i, ArrayList arrayList, List list, List list2, List list3) {
+        this.a = j;
+        this.b = i;
+        this.c = DesugarCollections.unmodifiableList(arrayList);
+        this.d = DesugarCollections.unmodifiableList(list);
+        this.e = DesugarCollections.unmodifiableList(list2);
+        this.f = DesugarCollections.unmodifiableList(list3);
     }
 }

@@ -1,60 +1,76 @@
 package defpackage;
 
 import android.app.Activity;
-import android.graphics.Matrix;
-import android.view.View;
-public final class qib extends dt8 {
-    public final bjb D0;
+import android.app.Dialog;
+import org.telegram.ui.ActionBar.e;
+public final class qib extends e {
+    public final byte a;
+    public final kjb b;
 
-    public qib(bjb bjbVar, Activity activity, rm0 rm0Var, m10 m10Var) {
-        super(activity, rm0Var, m10Var);
-        this.D0 = bjbVar;
-    }
-
-    @Override
-    public final void a() {
-        lfb lfbVar = this.d;
-        if (lfbVar != null && !lfbVar.u) {
-            if (this.n != null) {
-                Matrix matrix = lfbVar.n0;
-                Matrix matrix2 = this.a0;
-                matrix2.set(matrix);
-                float width = 1.0f / getWidth();
-                int i = this.d.k0;
-                if (i < 0) {
-                    i = this.f;
-                }
-                float f = width * i;
-                float height = 1.0f / getHeight();
-                int i2 = this.d.l0;
-                if (i2 < 0) {
-                    i2 = this.h;
-                }
-                matrix2.preScale(f, height * i2);
-                matrix2.postScale(getWidth() / this.d.i0, getHeight() / this.d.j0);
-                Matrix matrix3 = this.k0;
-                matrix3.reset();
-                this.j0.invert(matrix3);
-                this.n.setTransform(matrix2);
-                this.n.invalidate();
-            }
-            invalidate();
+    public qib(kjb kjbVar, byte b) {
+        super(null);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = kjbVar;
+                super(null);
+                this.currentAccount = kjbVar.c;
+                return;
+            default:
+                this.b = kjbVar;
+                return;
         }
-        this.D0.h();
     }
 
     @Override
-    public final void h() {
-        fib fibVar;
-        bjb bjbVar = this.D0;
-        lfb lfbVar = bjbVar.L1;
-        if (lfbVar != null && lfbVar.u && lfbVar.K && (fibVar = bjbVar.w1) != null && fibVar.L0 != null) {
-            for (int i = 0; i < bjbVar.w1.L0.getChildCount(); i++) {
-                View childAt = bjbVar.w1.L0.getChildAt(i);
-                if (childAt instanceof o87) {
-                    ((o87) childAt).s();
-                }
-            }
+    public final Activity getParentActivity() {
+        byte b = this.a;
+        kjb kjbVar = this.b;
+        switch (b) {
+            case 0:
+                return kjbVar.b;
+            default:
+                return kjbVar.b;
+        }
+    }
+
+    @Override
+    public final nvb getResourceProvider() {
+        byte b = this.a;
+        kjb kjbVar = this.b;
+        switch (b) {
+            case 0:
+                return new tv0(kjbVar.a, (byte) 8);
+            default:
+                return new tv0(kjbVar.a, (byte) 9);
+        }
+    }
+
+    @Override
+    public final boolean isLightStatusBar() {
+        byte b = this.a;
+        return false;
+    }
+
+    @Override
+    public final boolean presentFragment(e eVar) {
+        switch (this.a) {
+            case 0:
+                this.b.T();
+                return false;
+            default:
+                return super.presentFragment(eVar);
+        }
+    }
+
+    @Override
+    public final Dialog showDialog(Dialog dialog) {
+        switch (this.a) {
+            case 1:
+                dialog.show();
+                return dialog;
+            default:
+                return super.showDialog(dialog);
         }
     }
 }

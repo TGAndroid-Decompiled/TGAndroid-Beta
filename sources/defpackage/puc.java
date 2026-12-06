@@ -1,113 +1,163 @@
 package defpackage;
 
 import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-public final class puc extends ok5 {
-    public final byte l1 = 1;
-    public final Object m1;
-    public final Object n1;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.WindowInsets;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import org.telegram.messenger.voip.OrientationHelper;
+import org.telegram.messenger.voip.VoIPService;
+public abstract class puc extends FrameLayout {
+    public Activity a;
+    public boolean b;
+    public io c;
+    public VelocityTracker d;
+    public boolean e;
+    public boolean f;
+    public float h;
+    public float n;
+    public boolean r;
 
-    public puc(Activity activity) {
-        super(activity, 3);
-        int i;
-        int i2;
-        this.m1 = new u89[2];
-        this.n1 = new int[2];
-        q(true);
-        this.L = Layout.Alignment.ALIGN_NORMAL;
-        this.d = 3200L;
-        this.U = true;
-        this.e = true;
-        n(8.0f, 6.0f, 10.0f, 6.0f);
-        this.v0 = 0.0f;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        for (int i3 = 0; i3 < 2; i3++) {
-            u89[] u89VarArr = (u89[]) this.m1;
-            if (i3 == 0) {
-                i = 2131624288;
-            } else {
-                i = 2131624287;
-            }
-            u89VarArr[i3] = new u89(i, pl.M(24.0f), pl.M(24.0f));
-            ((u89[]) this.m1)[i3].setCallback(this);
-            if (i3 > 0) {
-                spannableStringBuilder.append((CharSequence) "\n");
-            }
-            int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) "x");
-            spannableStringBuilder.setSpan(new ji2(((u89[]) this.m1)[i3]), length, spannableStringBuilder.length(), 33);
-            if (i3 == 0) {
-                i2 = 2131749044;
-            } else {
-                i2 = 2131749045;
-            }
-            spannableStringBuilder.append((CharSequence) ag6.M0(i2, null));
-        }
-        u(spannableStringBuilder);
+    public static WindowManager.LayoutParams a() {
+        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
+        layoutParams.height = -1;
+        layoutParams.format = -2;
+        layoutParams.width = -1;
+        layoutParams.gravity = 51;
+        layoutParams.type = 99;
+        layoutParams.screenOrientation = 1;
+        ul.m(layoutParams);
+        layoutParams.flags = -2144665216;
+        return layoutParams;
     }
 
-    @Override
-    public final void c(Canvas canvas, float f) {
-        switch (this.l1) {
-            case 0:
-                Paint paint = (Paint) this.m1;
-                brc brcVar = (brc) this.n1;
-                paint.setShader(brcVar.b().getShader());
-                canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), (int) (Math.min(this.G.getAlpha(), brcVar.b().getAlpha()) * f), 31);
-                canvas.drawPath(this.F0, paint);
-                if (brcVar.e) {
-                    paint.setShader(((Paint) brcVar.d.a).getShader());
-                    canvas.drawPath(this.F0, paint);
+    public final void b() {
+        c(330L);
+    }
+
+    public final void c(long j) {
+        if (!this.f) {
+            this.f = true;
+            if (msc.m1 != null) {
+                if (VoIPService.getSharedInstance() != null) {
+                    int measuredHeight = msc.m1.u0.getMeasuredHeight();
+                    if (msc.m1.D0 && !VoIPService.getSharedInstance().isConverting()) {
+                        msc mscVar = msc.m1;
+                        dtc.f(mscVar.b, mscVar.a, mscVar.u0.getMeasuredWidth(), measuredHeight, 0);
+                        WindowInsets windowInsets = msc.m1.r0;
+                        if (windowInsets != null) {
+                            dtc.W = windowInsets.getSystemWindowInsetTop();
+                            msc.m1.r0.getSystemWindowInsetBottom();
+                        }
+                    }
                 }
-                canvas.restore();
-                return;
-            default:
-                super.c(canvas, f);
-                return;
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.l1) {
-            case 0:
-                ((brc) this.n1).d(getX(), getY());
-                super.dispatchDraw(canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.l1) {
-            case 1:
-                u89[] u89VarArr = (u89[]) this.m1;
-                if ((u89VarArr != null && (drawable == u89VarArr[0] || drawable == u89VarArr[1])) || super.verifyDrawable(drawable)) {
-                    return true;
+                msc.m1.d0.d.e();
+                msc.m1.e0.d.e();
+                msc.m1.c0.e();
+                msc.m1.b();
+            }
+            msc.m1 = null;
+            etc.c();
+            if (this.b) {
+                try {
+                    ((WindowManager) this.a.getSystemService("window")).removeView(this);
+                    return;
+                } catch (Exception unused) {
+                    return;
                 }
+            }
+            this.c.d();
+            animate().translationY(getMeasuredHeight()).alpha(0.0f).setListener(new tcb(this, (byte) 27)).setDuration(j).setInterpolator(n63.f).start();
+        }
+    }
+
+    public final void d() {
+        if (getParent() != null) {
+            ul.M3(this.a);
+            setVisibility(8);
+            ((WindowManager) this.a.getSystemService("window")).removeView(this);
+            OrientationHelper.cameraRotationDisabled = false;
+        }
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return onTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        if (!this.e) {
+            this.e = true;
+            if (!this.b) {
+                setTranslationY(getMeasuredHeight());
+                setAlpha(0.0f);
+                animate().translationY(0.0f).alpha(1.0f).setDuration(330L).setInterpolator(n63.f).start();
+            }
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.b) {
+            if (motionEvent.getAction() == 0) {
+                this.h = motionEvent.getX();
+                this.n = motionEvent.getY();
+                VelocityTracker velocityTracker = this.d;
+                if (velocityTracker == null) {
+                    velocityTracker = VelocityTracker.obtain();
+                    this.d = velocityTracker;
+                }
+                velocityTracker.clear();
                 return false;
-            default:
-                return super.verifyDrawable(drawable);
+            }
+            float f = 0.0f;
+            if (motionEvent.getAction() == 2) {
+                float x = motionEvent.getX() - this.h;
+                float y = motionEvent.getY() - this.n;
+                if (!this.r && Math.abs(y) > ul.b1(true, 0.4f) && Math.abs(y) / 3.0f > x) {
+                    this.n = motionEvent.getY();
+                    this.r = true;
+                    y = 0.0f;
+                }
+                if (this.r) {
+                    if (y >= 0.0f) {
+                        f = y;
+                    }
+                    VelocityTracker velocityTracker2 = this.d;
+                    if (velocityTracker2 == null) {
+                        velocityTracker2 = VelocityTracker.obtain();
+                        this.d = velocityTracker2;
+                    }
+                    velocityTracker2.addMovement(motionEvent);
+                    setTranslationY(f);
+                }
+                return this.r;
+            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                float translationY = getTranslationY();
+                VelocityTracker velocityTracker3 = this.d;
+                if (velocityTracker3 == null) {
+                    velocityTracker3 = VelocityTracker.obtain();
+                    this.d = velocityTracker3;
+                }
+                velocityTracker3.computeCurrentVelocity(1000);
+                float xVelocity = this.d.getXVelocity();
+                float yVelocity = this.d.getYVelocity();
+                if (translationY < getMeasuredHeight() / 3.0f && (xVelocity < 3500.0f || xVelocity < yVelocity)) {
+                    animate().translationY(0.0f).start();
+                } else {
+                    c(Math.max((int) ((200.0f / getMeasuredHeight()) * (getMeasuredHeight() - getTranslationY())), 50));
+                }
+                this.r = false;
+                return false;
+            }
         }
+        return false;
     }
 
-    public puc(Activity activity, int i, brc brcVar, boolean z) {
-        super(activity, i);
-        Paint paint = new Paint(1);
-        this.m1 = paint;
-        this.n1 = brcVar;
-        brcVar.a(this);
-        paint.setPathEffect(new CornerPathEffect(this.w));
-        if (z) {
-            j(true);
-        }
+    public void setLockOnScreen(boolean z) {
+        this.b = z;
     }
 }

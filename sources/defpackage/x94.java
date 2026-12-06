@@ -1,3 +1,3 @@
 package defpackage;
-public final class x94 {
+public abstract class x94 extends wg0 {
 }

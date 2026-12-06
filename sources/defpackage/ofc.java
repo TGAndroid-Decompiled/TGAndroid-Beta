@@ -1,53 +1,41 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public final class ofc extends MetricAffectingSpan {
-    public Typeface a;
-    public int b;
-    public int c;
+import android.content.res.Resources;
+import android.os.Build;
+import android.os.Trace;
+import android.util.Log;
+public abstract class ofc {
+    public static final paf a;
+    public static final an6 b;
 
-    public ofc() {
-        Typeface typeface = Typeface.DEFAULT;
-        this.c = -1;
-        this.a = typeface;
+    static {
+        caf.a("TypefaceCompat static init");
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 29) {
+            a = new paf();
+        } else if (i >= 28) {
+            a = new rfc();
+        } else if (i >= 26) {
+            a = new rfc();
+        } else {
+            if (i >= 24) {
+                if (qfc.c == null) {
+                    Log.w("TypefaceCompatApi24Impl", "Unable to collect necessary private methods.Fallback to legacy implementation.");
+                } else {
+                    a = new paf();
+                }
+            }
+            a = new paf();
+        }
+        b = new an6(16);
+        Trace.endSection();
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        int i = this.c;
-        if (i >= 0) {
-            this.b = lvb.w0(null, i, false);
-        }
-        Typeface typeface = this.a;
-        if (typeface != null) {
-            textPaint.setTypeface(typeface);
-        }
-        int i2 = this.b;
-        if (i2 != 0) {
-            textPaint.setColor(i2);
-        }
-        textPaint.setFlags(textPaint.getFlags() | 128);
+    public static android.graphics.Typeface a(android.content.Context r12, defpackage.fr4 r13, android.content.res.Resources r14, int r15, java.lang.String r16, int r17, int r18, defpackage.ar r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ofc.a(android.content.Context, fr4, android.content.res.Resources, int, java.lang.String, int, int, ar):android.graphics.Typeface");
     }
 
-    @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        Typeface typeface = this.a;
-        if (typeface != null) {
-            textPaint.setTypeface(typeface);
-        }
-        textPaint.setFlags(textPaint.getFlags() | 128);
-    }
-
-    public ofc(Typeface typeface) {
-        this.c = -1;
-        this.a = typeface;
-    }
-
-    public ofc(Typeface typeface, int i) {
-        this.c = -1;
-        this.a = typeface;
-        this.b = i;
+    public static String b(Resources resources, int i, String str, int i2, int i3) {
+        return resources.getResourcePackageName(i) + '-' + str + '-' + i2 + '-' + i + '-' + i3;
     }
 }

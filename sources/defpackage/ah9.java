@@ -1,63 +1,64 @@
 package defpackage;
+public final class ah9 implements fja {
+    public static final int g;
+    public static final tf9 h;
+    public final mzb a;
+    public final xl4 b;
+    public final ks c;
+    public final ch9 d;
+    public final cja e;
+    public final qo7 f;
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-public final class ah9 implements TextureView.SurfaceTextureListener {
-    public final rm0 a;
-    public final eh9 b;
+    static {
+        int i = ju3.d;
+        g = (int) ju3.d(gse.c(24, nu3.HOURS), nu3.SECONDS);
+        h = new tf9("com/google/firebase/sessions//");
+    }
 
-    public ah9(eh9 eh9Var, rm0 rm0Var) {
-        this.b = eh9Var;
-        this.a = rm0Var;
+    public ah9(mzb mzbVar, xl4 xl4Var, ks ksVar, ch9 ch9Var, cja cjaVar) {
+        mzbVar.getClass();
+        xl4Var.getClass();
+        ksVar.getClass();
+        ch9Var.getClass();
+        cjaVar.getClass();
+        this.a = mzbVar;
+        this.b = xl4Var;
+        this.c = ksVar;
+        this.d = ch9Var;
+        this.e = cjaVar;
+        this.f = new qo7();
+    }
+
+    public static String e(String str) {
+        tf9 tf9Var = h;
+        tf9Var.getClass();
+        String replaceAll = tf9Var.a.matcher(str).replaceAll("");
+        replaceAll.getClass();
+        return replaceAll;
     }
 
     @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        if (surfaceTexture != null) {
-            eh9 eh9Var = this.b;
-            if (eh9Var.d == null) {
-                ch9 ch9Var = new ch9(eh9Var, surfaceTexture, this.a);
-                eh9Var.d = ch9Var;
-                ch9Var.n = i;
-                ch9Var.r = i2;
-                eh9Var.i();
-                eh9Var.post(new zg9(this, (byte) 1));
-                u38 u38Var = eh9Var.c;
-                if (u38Var.v) {
-                    u38Var.f.f(new r38(u38Var, u38Var.w, (byte) 0));
-                    u38Var.w = null;
-                    u38Var.v = false;
-                }
-            }
+    public final java.lang.Object a(defpackage.bz2 r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ah9.a(bz2):java.lang.Object");
+    }
+
+    @Override
+    public final Boolean b() {
+        return this.e.a().a;
+    }
+
+    @Override
+    public final ju3 c() {
+        Integer num = this.e.a().c;
+        if (num != null) {
+            int i = ju3.d;
+            return new ju3(gse.c(num.intValue(), nu3.SECONDS));
         }
+        return null;
     }
 
     @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        eh9 eh9Var = this.b;
-        if (eh9Var.d != null && !eh9Var.E) {
-            u38 u38Var = eh9Var.c;
-            u38Var.f.f(new s38(u38Var, new zg9(this, (byte) 2), (byte) 0));
-        }
-        return true;
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        eh9 eh9Var = this.b;
-        ch9 ch9Var = eh9Var.d;
-        if (ch9Var == null) {
-            return;
-        }
-        ch9Var.n = i;
-        ch9Var.r = i2;
-        eh9Var.i();
-        ch9 ch9Var2 = eh9Var.d;
-        ch9Var2.postRunnable(ch9Var2.x);
-        eh9Var.d.postRunnable(new zg9(this, (byte) 0));
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    public final Double d() {
+        return this.e.a().b;
     }
 }

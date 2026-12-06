@@ -1,18 +1,20 @@
 package defpackage;
+public final class z7f implements nx7 {
+    public static final z7f a = new Object();
+    public static final yd4 b = new yd4("inferenceCommonLogEvent", f10.n(pvb.p(kvd.class, new ftd(1))));
+    public static final yd4 c = new yd4("imageInfo", f10.n(pvb.p(kvd.class, new ftd(2))));
+    public static final yd4 d = new yd4("subjectSegmenterOptions", f10.n(pvb.p(kvd.class, new ftd(3))));
+    public static final yd4 e = new yd4("subjectInfos", f10.n(pvb.p(kvd.class, new ftd(4))));
+    public static final yd4 f = new yd4("qualityScores", f10.n(pvb.p(kvd.class, new ftd(5))));
 
-import java.util.concurrent.Executor;
-public abstract class z7f {
-    public static k0e a(nlb nlbVar) {
-        fud fudVar = (fud) al7.c().a(fud.class);
-        orf b = wrf.b();
-        ?? fl7Var = new fl7((tze) fudVar.a.c(nlbVar), (Executor) fudVar.b.a.get());
-        ?? obj = new Object();
-        obj.c = shf.TYPE_THIN;
-        wqb wqbVar = new wqb((byte) 18, false);
-        wqbVar.c = nlbVar.a();
-        wqbVar.b = jif.NO_ERROR;
-        obj.d = new unf(wqbVar);
-        wub.c(1, new ee1(b, new ey((jg4) obj, 1), mif.ON_DEVICE_SUBJECT_SEGMENTATION_CREATE, b.c(), (byte) 5));
-        return fl7Var;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        lof lofVar = (lof) obj;
+        ox7 ox7Var = (ox7) obj2;
+        ox7Var.a(b, lofVar.a);
+        ox7Var.a(c, lofVar.b);
+        ox7Var.a(d, lofVar.c);
+        ox7Var.a(e, lofVar.d);
+        ox7Var.a(f, lofVar.e);
     }
 }

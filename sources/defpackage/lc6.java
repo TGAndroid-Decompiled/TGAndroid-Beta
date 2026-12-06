@@ -1,4 +1,7 @@
 package defpackage;
-public interface lc6 {
-    void e(Object obj, nn4 nn4Var);
+
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+public interface lc6 extends Future {
+    void b(Runnable runnable, Executor executor);
 }

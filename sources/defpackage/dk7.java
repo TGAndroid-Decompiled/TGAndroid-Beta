@@ -1,18 +1,14 @@
 package defpackage;
-public enum dk7 implements c39 {
-    UNKNOWN_OS(0),
-    ANDROID(1),
-    IOS(2),
-    WEB(3);
-    
-    public final byte a;
 
-    dk7(int i) {
-        this.a = i;
-    }
+import org.telegram.tgnet.TLRPC;
+public final class dk7 {
+    public final long a;
+    public final TLRPC.TL_messageReactions b;
+    public final TLRPC.TL_messageReactions c;
 
-    @Override
-    public final int a() {
-        return this.a;
+    public dk7(long j, TLRPC.Message message, TLRPC.Message message2) {
+        this.a = k97.R1(j, message2);
+        this.b = message.reactions;
+        this.c = message2.reactions;
     }
 }

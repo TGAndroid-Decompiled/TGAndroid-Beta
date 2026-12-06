@@ -1,55 +1,103 @@
 package defpackage;
-public final class h22 extends d6 {
-    public final byte a;
-    public final w22 b;
 
-    public h22(w22 w22Var, byte b) {
-        this.a = b;
-        this.b = w22Var;
+import android.view.View;
+public final class h22 extends ko {
+    public final byte b;
+    public final b32 c;
+
+    public h22(b32 b32Var, byte b) {
+        super("translation", (byte) 0);
+        this.b = b;
+        switch (b) {
+            case 1:
+                this.c = b32Var;
+                super("openProgress", (byte) 0);
+                return;
+            default:
+                this.c = b32Var;
+                return;
+        }
     }
 
     @Override
-    public final void b(int i) {
-        k22 k22Var;
-        byte b = this.a;
-        w22 w22Var = this.b;
+    public final void b(Object obj, float f) {
+        float f2;
+        byte b = this.b;
+        b32 b32Var = this.c;
         switch (b) {
             case 0:
-                k22 k22Var2 = w22Var.H1;
-                if (i == -1) {
-                    if (!k22Var2.r()) {
-                        w22Var.dismiss();
-                        return;
+                p22 p22Var = (p22) obj;
+                b32Var.i1 = f;
+                p22 p22Var2 = b32Var.I1;
+                if (p22Var2 != null) {
+                    if (!(p22Var2 instanceof u72) && !(b32Var.H1 instanceof u72)) {
+                        p22Var2.setAlpha(f);
+                        b32Var.H1.setAlpha(1.0f - f);
+                        b32Var.I1.D(f);
+                        b32Var.H1.D(1.0f - Math.min(1.0f, f / 0.7f));
+                        dz dzVar = b32Var.f3;
+                        if (dzVar.m) {
+                            dzVar.n = f;
+                            dzVar.o = f;
+                        }
+                    } else {
+                        int max = Math.max(p22Var2.getWidth(), b32Var.H1.getWidth());
+                        boolean z = b32Var.I1 instanceof u72;
+                        p22 p22Var3 = b32Var.H1;
+                        if (z) {
+                            p22Var3.setTranslationX((-max) * f);
+                            b32Var.I1.setTranslationX((1.0f - f) * max);
+                        } else {
+                            p22Var3.setTranslationX(max * f);
+                            b32Var.I1.setTranslationX((1.0f - f) * (-max));
+                        }
                     }
+                    b32Var.d.invalidate();
                     return;
                 }
-                k22Var2.I(i);
                 return;
             default:
-                nsa nsaVar = w22Var.h2;
-                if (i == -100) {
-                    nsaVar.T(w22Var.l2, w22Var.q2);
-                    return;
-                } else if (i == -101) {
-                    w22Var.s2.callOnClick();
-                    return;
-                } else if (i == -102) {
-                    s7 s7Var = w22Var.u2;
-                    if (s7Var != null) {
-                        s7Var.callOnClick();
-                        return;
+                b32 b32Var2 = (b32) obj;
+                w12 w12Var = b32Var.C2;
+                int childCount = w12Var.getChildCount();
+                for (int i = 0; i < childCount; i++) {
+                    float f3 = (3 - i) * 32.0f;
+                    View childAt = w12Var.getChildAt(i);
+                    if (f > f3) {
+                        float f4 = f - f3;
+                        if (f4 <= 200.0f) {
+                            float f5 = f4 / 200.0f;
+                            f2 = n63.g.getInterpolation(f5) * 1.1f;
+                            childAt.setAlpha(n63.j.getInterpolation(f5));
+                        } else {
+                            childAt.setAlpha(1.0f);
+                            float f6 = f4 - 200.0f;
+                            if (f6 <= 100.0f) {
+                                f2 = 1.1f - (n63.i.getInterpolation(f6 / 100.0f) * 0.1f);
+                            } else {
+                                f2 = 1.0f;
+                            }
+                        }
+                    } else {
+                        f2 = 0.0f;
                     }
-                    return;
-                } else if (i == -103) {
-                    nsaVar.T(w22Var.o2, w22Var.w2);
-                    return;
-                } else if (i != -1 && (k22Var = w22Var.j4) != null) {
-                    k22Var.I(i);
-                    return;
-                } else {
-                    w22Var.g2.getActionBarMenuOnItemClick().b(i);
-                    return;
+                    if (childAt instanceof s22) {
+                        ((s22) childAt).a.setAttachScale(f2);
+                    }
                 }
+                return;
+        }
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        switch (this.b) {
+            case 0:
+                p22 p22Var = (p22) obj;
+                return Float.valueOf(this.c.i1);
+            default:
+                b32 b32Var = (b32) obj;
+                return Float.valueOf(0.0f);
         }
     }
 }

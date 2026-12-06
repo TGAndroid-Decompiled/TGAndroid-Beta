@@ -1,63 +1,35 @@
 package defpackage;
 
-import android.os.Bundle;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-public final class l07 {
-    public static final l07 c = new l07(new Bundle(), null);
-    public final Bundle a;
-    public List b;
+public final class l07 implements Runnable {
+    public final byte a;
+    public final pm4 b;
+    public final sz6 c;
+    public final ArrayList d;
+    public final n07 e;
 
-    public l07(Bundle bundle, ArrayList arrayList) {
-        this.a = bundle;
-        this.b = arrayList;
+    public l07(n07 n07Var, pm4 pm4Var, sz6 sz6Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.e = n07Var;
+        this.b = pm4Var;
+        this.c = sz6Var;
+        this.d = arrayList;
     }
 
-    public static l07 b(Bundle bundle) {
-        if (bundle == null) {
-            return null;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.d;
+        sz6 sz6Var = this.c;
+        n07 n07Var = this.e;
+        pm4 pm4Var = this.b;
+        switch (b) {
+            case 0:
+                pm4Var.X(n07Var, sz6Var, arrayList);
+                return;
+            default:
+                pm4Var.X(n07Var, sz6Var, arrayList);
+                return;
         }
-        return new l07(bundle, null);
-    }
-
-    public final void a() {
-        if (this.b == null) {
-            ArrayList<String> stringArrayList = this.a.getStringArrayList("controlCategories");
-            this.b = stringArrayList;
-            if (stringArrayList == null || stringArrayList.isEmpty()) {
-                this.b = Collections.EMPTY_LIST;
-            }
-        }
-    }
-
-    public final ArrayList c() {
-        a();
-        return new ArrayList(this.b);
-    }
-
-    public final boolean d() {
-        a();
-        return this.b.isEmpty();
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof l07) {
-            l07 l07Var = (l07) obj;
-            a();
-            l07Var.a();
-            return this.b.equals(l07Var.b);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        a();
-        return this.b.hashCode();
-    }
-
-    public final String toString() {
-        return "MediaRouteSelector{ controlCategories=" + Arrays.toString(c().toArray()) + " }";
     }
 }

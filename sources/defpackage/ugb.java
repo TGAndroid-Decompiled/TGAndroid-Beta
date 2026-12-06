@@ -1,50 +1,59 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-public final class ugb extends chb {
-    public final ahb N;
+import android.view.View;
+import android.view.ViewGroup;
+public final class ugb extends be9 {
+    public final vgb c;
 
-    public ugb(ahb ahbVar, Context context, hvb hvbVar, rgb rgbVar) {
-        super(context, hvbVar, rgbVar);
-        this.N = ahbVar;
+    public ugb(vgb vgbVar) {
+        this.c = vgbVar;
     }
 
     @Override
-    public final void setContainerHeight(float f) {
-        int paddingTop;
-        super.setContainerHeight(f);
-        ahb ahbVar = this.N;
-        q95 q95Var = ahbVar.E;
-        float y = getY();
-        FrameLayout frameLayout = ahbVar.e;
-        if (frameLayout == null) {
-            paddingTop = 0;
-        } else {
-            paddingTop = frameLayout.getPaddingTop();
+    public final boolean D(ef9 ef9Var) {
+        if (ef9Var.f == 2) {
+            return true;
         }
-        q95Var.setTranslationY((Math.min(pl.M(150.0f), this.K) + (y - paddingTop)) - 1.0f);
-        if (frameLayout != null) {
-            frameLayout.invalidate();
-        }
+        return false;
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        int paddingTop;
-        super.setTranslationY(f);
-        ahb ahbVar = this.N;
-        q95 q95Var = ahbVar.E;
-        float y = getY();
-        FrameLayout frameLayout = ahbVar.e;
-        if (frameLayout == null) {
-            paddingTop = 0;
+    public final int b() {
+        return this.c.i1.size() + 2;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        if (i == 1) {
+            return 1;
+        }
+        return 2;
+    }
+
+    @Override
+    public final void t(defpackage.ef9 r10, int r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ugb.t(ef9, int):void");
+    }
+
+    @Override
+    public final ef9 x(ViewGroup viewGroup, int i) {
+        View view;
+        int M;
+        vgb vgbVar = this.c;
+        if (i != 0 && i != 1) {
+            view = new nhb(vgbVar.getContext(), vgbVar.H0);
         } else {
-            paddingTop = frameLayout.getPaddingTop();
+            view = new View(vgbVar.getContext());
+            if (i == 0) {
+                M = (ul.q.y + ul.m) - ul.M(306.0f);
+            } else {
+                M = ul.M(54.0f);
+            }
+            view.setLayoutParams(new qe9(-1, M));
         }
-        q95Var.setTranslationY((Math.min(pl.M(150.0f), this.K) + (y - paddingTop)) - 1.0f);
-        if (frameLayout != null) {
-            frameLayout.invalidate();
-        }
+        return new ef9(view);
     }
 }

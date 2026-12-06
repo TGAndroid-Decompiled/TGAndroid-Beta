@@ -1,51 +1,34 @@
 package defpackage;
 
-import android.hardware.GeomagneticField;
-import android.hardware.Sensor;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import android.location.Location;
-public final class hr2 implements SensorEventListener {
-    public float E;
-    public boolean F;
-    public float G;
-    public boolean H;
-    public long I;
-    public final og6 a;
-    public SensorManager b;
-    public Sensor c;
-    public Sensor d;
-    public Sensor e;
-    public boolean f;
-    public final float[] h = new float[9];
-    public final float[] n = new float[9];
-    public final float[] r = new float[4];
-    public final float[] s = new float[3];
-    public final float[] w = new float[3];
-    public boolean x;
-    public float y;
+import java.io.Serializable;
+public final class hr2 extends r08 implements Serializable {
+    public final g23 a;
 
-    public hr2(og6 og6Var) {
-        this.a = og6Var;
-    }
-
-    public final void a(Location location) {
-        if (location == null) {
-            return;
-        }
-        try {
-            this.y = new GeomagneticField((float) location.getLatitude(), (float) location.getLongitude(), (float) location.getAltitude(), System.currentTimeMillis()).getDeclination();
-        } catch (Exception e) {
-            ef4.g(e, true);
-        }
+    public hr2(g23 g23Var) {
+        this.a = g23Var;
     }
 
     @Override
-    public final void onSensorChanged(android.hardware.SensorEvent r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hr2.onSensorChanged(android.hardware.SensorEvent):void");
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj, obj2);
     }
 
     @Override
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if ((obj instanceof hr2) && this.a == ((hr2) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

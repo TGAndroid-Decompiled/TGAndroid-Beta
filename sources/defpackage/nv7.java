@@ -1,66 +1,19 @@
 package defpackage;
+public final class nv7 implements Runnable {
+    public final byte a;
+    public final xv7 b;
+    public final long c;
+    public final int d;
 
-import android.net.Uri;
-import org.telegram.tgnet.TLRPC;
-public final class nv7 {
-    public final int a;
-    public final long b;
-    public final boolean c;
-    public final String d;
-    public final TLRPC.User e;
-    public final TLRPC.Chat f;
-    public final eu7 g;
-    public final long h;
-    public final String i;
-    public final long[] j;
-    public final int k;
-    public final Uri l;
-    public final byte m;
-    public final boolean n;
-    public final boolean o;
-    public final boolean p;
-    public final byte q;
-    public final qv7 r;
-
-    public nv7(qv7 qv7Var, int i, long j, boolean z, String str, TLRPC.User user, TLRPC.Chat chat, eu7 eu7Var, long j2, String str2, long[] jArr, int i2, Uri uri, int i3, boolean z2, boolean z3, boolean z4, int i4) {
-        this.r = qv7Var;
-        this.h = j2;
-        this.i = str2;
-        this.j = jArr;
-        this.k = i2;
-        this.l = uri;
-        this.m = i3;
-        this.n = z2;
-        this.o = z3;
-        this.p = z4;
-        this.q = i4;
-        this.a = i;
-        this.d = str;
-        this.e = user;
-        this.f = chat;
-        this.g = eu7Var;
-        this.b = j;
-        this.c = z;
+    public nv7(xv7 xv7Var, long j, int i, byte b) {
+        this.a = b;
+        this.b = xv7Var;
+        this.c = j;
+        this.d = i;
     }
 
-    public final void a() {
-        eu7 eu7Var = this.g;
-        boolean z = e21.a;
-        int i = this.a;
-        if (z) {
-            StringBuilder l = io9.l(i, "show dialog notification with id ", " ");
-            l.append(this.b);
-            l.append(" user=");
-            l.append(this.e);
-            l.append(" chat=");
-            l.append(this.f);
-            ef4.l(l.toString());
-        }
-        try {
-            qv7.m0.e(null, i, eu7Var.b());
-        } catch (SecurityException e) {
-            ef4.g(e, true);
-            this.r.P(eu7Var, this.b, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q);
-        }
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nv7.run():void");
     }
 }

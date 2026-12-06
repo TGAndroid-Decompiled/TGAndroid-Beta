@@ -1,7 +1,35 @@
 package defpackage;
-public final class kj extends pw7 {
+
+import android.content.Context;
+public final class kj extends ww7 {
+    public final int[] z0;
+
+    public kj(Context context, nvb nvbVar, int[] iArr) {
+        super(context, nvbVar);
+        this.z0 = iArr;
+    }
+
     @Override
     public final CharSequence d(int i) {
-        return ag6.G(i, "Minutes", new Object[0]);
+        int i2 = this.z0[i];
+        if (i2 == 0) {
+            return fg6.M0(2131748051, null);
+        }
+        if (i2 < 60) {
+            return fg6.G(i2, "Minutes", new Object[0]);
+        }
+        if (i2 < 1440) {
+            return fg6.G(i2 / 60, "Hours", new Object[0]);
+        }
+        if (i2 < 10080) {
+            return fg6.G(i2 / 1440, "Days", new Object[0]);
+        }
+        if (i2 < 44640) {
+            return fg6.G(i2 / 10080, "Weeks", new Object[0]);
+        }
+        if (i2 < 525600) {
+            return fg6.G(i2 / 44640, "Months", new Object[0]);
+        }
+        return fg6.G(i2 / 525600, "Years", new Object[0]);
     }
 }

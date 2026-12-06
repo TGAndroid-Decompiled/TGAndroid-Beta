@@ -1,45 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class k71 extends v81 {
-    public final byte I = 1;
-    public final Object J;
+import java.util.ArrayList;
+public final class k71 implements Runnable {
+    public final byte a;
+    public final d81 b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public final ArrayList e;
+    public final h81 f;
 
-    public k71(bh3 bh3Var, Context context, e eVar) {
-        super(context, eVar, null, null);
-        this.J = bh3Var;
-    }
-
-    public final void f(boolean z) {
-        y71 y71Var = (y71) this.J;
-        if (z) {
-            dn0 dn0Var = y71Var.T;
-            if (dn0Var != null) {
-                dn0Var.a(true, true);
-            }
-            y71.b0(y71Var).f0();
-            return;
-        }
-        y71.c0(y71Var).L();
+    public k71(d81 d81Var, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, h81 h81Var, byte b) {
+        this.a = b;
+        this.b = d81Var;
+        this.c = arrayList;
+        this.d = arrayList2;
+        this.e = arrayList3;
+        this.f = h81Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.I) {
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((((bh3) this.J).m1 - a.getCurrentActionBarHeight()) - pl.m, 1073741824));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    public k71(y71 y71Var, Context context, y71 y71Var2, n25 n25Var, tra traVar) {
-        super(context, y71Var2, n25Var, traVar);
-        this.J = y71Var;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k71.run():void");
     }
 }

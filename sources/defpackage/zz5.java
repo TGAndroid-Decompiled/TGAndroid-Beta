@@ -1,22 +1,19 @@
 package defpackage;
-public final class zz5 extends vv4 implements lv4 {
-    public static final zz5 a = new vv4(3, a06.class, "registerSelectForOnJoin", "registerSelectForOnJoin(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
+public final class zz5 extends vz5 {
+    public final f06 e;
+
+    public zz5(f06 f06Var) {
+        this.e = f06Var;
+    }
 
     @Override
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        Object v;
-        a06 a06Var = (a06) obj;
-        if (obj2 == null) {
-            int i = a06.c;
-            do {
-                v = a06Var.v();
-                if (!(v instanceof jt5)) {
-                    throw null;
-                }
-            } while (a06Var.K(v) < 0);
-            tye.c(a06Var, true, new hi6());
-            throw null;
-        }
-        throw new ClassCastException();
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final void l(Throwable th) {
+        this.e.v();
+        throw null;
     }
 }

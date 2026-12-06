@@ -1,64 +1,35 @@
 package defpackage;
 
 import java.util.ArrayList;
-import java.util.Comparator;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class v57 implements Comparator {
-    public final lm6 a;
-    public final ArrayList b;
+public final class v57 implements vw6, wy2 {
+    public final g67 a;
 
-    public v57(lm6 lm6Var, ArrayList arrayList) {
-        this.a = lm6Var;
-        this.b = arrayList;
+    public v57(g67 g67Var) {
+        this.a = g67Var;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        long j;
-        long j2;
-        TLObject tLObject = (TLObject) obj;
-        TLObject tLObject2 = (TLObject) obj2;
-        if (tLObject instanceof TLRPC.User) {
-            j = ((TLRPC.User) tLObject).id;
+    public final void b(String str, ArrayList arrayList) {
+        boolean z;
+        g67 g67Var = this.a;
+        g67Var.O = arrayList;
+        g67Var.J = null;
+        g67Var.B0 = null;
+        g67Var.y = null;
+        g67Var.E = null;
+        g67Var.K = null;
+        g67Var.R = null;
+        g67Var.N = null;
+        g67Var.L = null;
+        g67Var.Q = null;
+        g67Var.f();
+        l67 l67Var = g67Var.W;
+        ArrayList arrayList2 = g67Var.O;
+        if (arrayList2 != null && !arrayList2.isEmpty()) {
+            z = true;
         } else {
-            j = -((TLRPC.Chat) tLObject).id;
+            z = false;
         }
-        if (tLObject2 instanceof TLRPC.User) {
-            j2 = ((TLRPC.User) tLObject2).id;
-        } else {
-            j2 = -((TLRPC.Chat) tLObject2).id;
-        }
-        lm6 lm6Var = this.a;
-        if (lm6Var.h(j) < 0 || lm6Var.h(j2) < 0) {
-            if (lm6Var.h(j) < 0) {
-                if (lm6Var.h(j2) < 0) {
-                    Long valueOf = Long.valueOf(j);
-                    ArrayList arrayList = this.b;
-                    int indexOf = arrayList.indexOf(valueOf);
-                    int indexOf2 = arrayList.indexOf(Long.valueOf(j2));
-                    if (indexOf != -1) {
-                        if (indexOf2 != -1) {
-                            if (indexOf >= indexOf2) {
-                                if (indexOf != indexOf2) {
-                                    return 1;
-                                }
-                                return 0;
-                            }
-                        } else if (indexOf2 != -1) {
-                            return 0;
-                        }
-                    } else if (indexOf2 != -1) {
-                        return 1;
-                    } else {
-                        return 0;
-                    }
-                } else {
-                    return 1;
-                }
-            }
-            return -1;
-        }
-        return 0;
+        l67Var.a(z);
     }
 }

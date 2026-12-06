@@ -1,7 +1,12 @@
 package defpackage;
+public interface coc {
+    public static final esf C = new esf((byte) 28);
 
-import android.graphics.Bitmap;
-public final class coc {
-    public Bitmap a;
-    public float b;
+    void B();
+
+    void b(foc focVar);
+
+    void onFirstFrameRendered();
+
+    void w();
 }

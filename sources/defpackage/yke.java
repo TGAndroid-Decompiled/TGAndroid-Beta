@@ -1,8 +1,17 @@
 package defpackage;
-public abstract class yke {
-    public static final int a = 0;
+public final class yke implements nx7 {
+    public static final yke a = new Object();
 
     static {
-        fne fneVar = fne.c;
+        pvb.y(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, new gwd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

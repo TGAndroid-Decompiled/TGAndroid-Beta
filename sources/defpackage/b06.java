@@ -1,27 +1,30 @@
 package defpackage;
+public final class b06 extends hl9 implements ov4 {
+    public ft7 b;
+    public si2 c;
+    public byte d;
+    public Object e;
+    public final f06 f;
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-public final class b06 implements DialogInterface.OnCancelListener {
-    public final byte a;
-    public final k5 b;
-    public final int c;
-
-    public b06(k5 k5Var, int i, byte b) {
-        this.a = b;
-        this.b = k5Var;
-        this.c = i;
+    public b06(bz2 bz2Var, f06 f06Var) {
+        super(2, bz2Var);
+        this.f = f06Var;
     }
 
     @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        switch (this.a) {
-            case 0:
-                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
-                return;
-            default:
-                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
-                return;
-        }
+    public final bz2 create(Object obj, bz2 bz2Var) {
+        b06 b06Var = new b06(bz2Var, this.f);
+        b06Var.e = obj;
+        return b06Var;
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        return ((b06) create((lfa) obj, (bz2) obj2)).invokeSuspend(chc.a);
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b06.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

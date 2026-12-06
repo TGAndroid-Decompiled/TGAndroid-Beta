@@ -1,83 +1,98 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class zgd extends khc implements ListIterator {
-    public final int b;
-    public int c;
-    public final chd d;
+import android.os.AsyncTask;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Set;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Semaphore;
+public final class zgd {
+    public if6 a;
+    public boolean b = false;
+    public boolean c = false;
+    public boolean d = true;
+    public boolean e = false;
+    public Executor f;
+    public volatile gy g;
+    public volatile gy h;
+    public final Semaphore i;
+    public final Set j;
 
-    public zgd(chd chdVar, int i) {
-        super((byte) 2);
-        int size = chdVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = chdVar;
-            return;
+    public zgd(SignInHubActivity signInHubActivity, Set set) {
+        signInHubActivity.getApplicationContext();
+        this.i = new Semaphore(0);
+        this.j = set;
+    }
+
+    public final void a() {
+        if (this.h == null && this.g != null) {
+            this.g.getClass();
+            if (this.f == null) {
+                this.f = AsyncTask.THREAD_POOL_EXECUTOR;
+            }
+            gy gyVar = this.g;
+            Executor executor = this.f;
+            if (gyVar.b != 1) {
+                int F = er8.F(gyVar.b);
+                if (F != 1) {
+                    if (F != 2) {
+                        fpb.c("We should never reach this state");
+                        return;
+                    } else {
+                        fpb.c("Cannot execute task: the task has already been executed (a task can be executed only once)");
+                        return;
+                    }
+                }
+                fpb.c("Cannot execute task: the task is already running.");
+                return;
+            }
+            gyVar.b = 2;
+            executor.execute(gyVar.a);
         }
-        zt3.g(dcf.c(i, size, "index"));
-        throw null;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
+    public final boolean b() {
+        if (this.g == null) {
+            return false;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
+        boolean z = this.b;
+        if (!z) {
+            if (z) {
+                c();
+            } else {
+                this.e = true;
+            }
         }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
+        gy gyVar = this.h;
+        gy gyVar2 = this.g;
+        if (gyVar != null) {
+            gyVar2.getClass();
+            this.g = null;
+            return false;
         }
-        ea5.o();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
+        gyVar2.getClass();
+        gy gyVar3 = this.g;
+        gyVar3.c.set(true);
+        boolean cancel = gyVar3.a.cancel(false);
+        if (cancel) {
+            this.h = this.g;
         }
-        ea5.o();
-        return null;
+        this.g = null;
+        return cancel;
     }
 
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
+    public final void c() {
+        b();
+        this.g = new gy(this);
+        a();
     }
 
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(64);
+        Class<?> cls = getClass();
+        sb.append(cls.getSimpleName());
+        sb.append("{");
+        sb.append(Integer.toHexString(System.identityHashCode(cls)));
+        sb.append(" id=0}");
+        return sb.toString();
     }
 }

@@ -1,10 +1,5 @@
 package defpackage;
-
-import java.util.ArrayList;
-public interface ood {
-    ArrayList a(lu5 lu5Var);
-
-    void zzb();
-
-    void zzc();
+public final class ood {
+    public final Object a = new Object();
+    public long b = Long.MIN_VALUE;
 }

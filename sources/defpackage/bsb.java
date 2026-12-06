@@ -1,18 +1,25 @@
 package defpackage;
-public final class bsb extends jn6 {
-    public String g;
+
+import java.util.Arrays;
+public final class bsb implements po {
+    public static final bsb b = new bsb(null);
+    public final String a;
 
     public bsb(String str) {
-        this.g = str;
+        this.a = str;
     }
 
-    @Override
-    public final void a(qyd qydVar) {
-        qydVar.o(this);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof bsb)) {
+            return false;
+        }
+        return o3f.a(this.a, ((bsb) obj).a);
     }
 
-    @Override
-    public final String f() {
-        return "literal=" + this.g;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 }

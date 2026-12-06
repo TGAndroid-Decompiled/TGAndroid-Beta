@@ -1,95 +1,105 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-public final class qmb extends Drawable {
-    public boolean a;
-    public final um b;
-    public final Drawable c;
-    public final Drawable d;
-    public int e = 255;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
+public final class qmb extends View {
+    public static final int h = 0;
+    public String a;
+    public Drawable b;
+    public boolean c;
+    public int d;
+    public final zm e;
+    public final rmb f;
 
-    public qmb(ld2 ld2Var) {
-        this.b = new um(420L, ld2Var, j63.h);
-        this.c = ld2Var.getContext().getResources().getDrawable(2131232800);
-        this.d = ld2Var.getContext().getResources().getDrawable(2131232801);
+    public qmb(rmb rmbVar, Context context) {
+        super(context);
+        this.f = rmbVar;
+        this.d = 0;
+        this.e = new zm(350L, this, new OvershootInterpolator(5.0f));
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        Drawable drawable = this.d;
-        drawable.setBounds(bounds);
-        drawable.setAlpha(this.e);
-        drawable.draw(canvas);
-        float d = this.b.d(this.a);
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float width = getBounds().width();
-        canvas.save();
-        if (d < 0.5f) {
-            float abs = Math.abs(d - 0.5f) + 0.5f;
-            canvas.scale(abs, abs, centerX, centerY);
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        if (isPressed()) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
         }
-        canvas.save();
-        int i = (d > 0.5f ? 1 : (d == 0.5f ? 0 : -1));
-        if (i > 0) {
-            float abs2 = Math.abs(d - 0.5f) + 0.5f;
-            float f = -abs2;
-            float f2 = width * 0.32f;
-            canvas.scale(f, f, getBounds().left + f2, getBounds().bottom - f2);
-            float f3 = 1.0f - abs2;
-            canvas.translate((-width) * f3 * 0.4f, f3 * width * 0.4f);
+        float e = ((1.0f - this.e.e(false, f)) * 0.2f) + 0.8f;
+        if (this.b != null) {
+            int height = getHeight() - getPaddingBottom();
+            this.b.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+            canvas.scale(e, e, getWidth() / 2, (getPaddingTop() + height) / 2);
+            Drawable drawable = this.b;
+            if (drawable instanceof jm) {
+                ((jm) drawable).p(System.currentTimeMillis());
+            }
+            this.b.draw(canvas);
         }
-        Rect bounds2 = getBounds();
-        Drawable drawable2 = this.c;
-        drawable2.setBounds(bounds2);
-        drawable2.setAlpha(this.e);
-        drawable2.draw(canvas);
-        canvas.restore();
-        canvas.save();
-        if (i > 0) {
-            float f4 = -(Math.abs(d - 0.5f) + 0.5f);
-            float f5 = 0.32f * width;
-            canvas.scale(f4, f4, getBounds().right - f5, getBounds().top + f5);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        Drawable drawable = this.b;
+        if (drawable instanceof jm) {
+            ((jm) drawable).b(this);
         }
-        canvas.rotate(180.0f, centerX, centerY);
-        if (i > 0) {
-            float abs3 = 1.0f - (Math.abs(d - 0.5f) + 0.5f);
-            canvas.translate((-width) * abs3 * 0.4f, width * abs3 * 0.4f);
+        this.c = true;
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        Drawable drawable = this.b;
+        if (drawable instanceof jm) {
+            ((jm) drawable).o(this);
         }
-        drawable2.setBounds(getBounds());
-        drawable2.setAlpha(this.e);
-        drawable2.draw(canvas);
-        canvas.restore();
-        canvas.restore();
+        this.c = false;
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return this.c.getIntrinsicHeight();
+    public final void onMeasure(int i, int i2) {
+        float f;
+        int M = ul.M(3.0f);
+        float f2 = 6.66f;
+        if (this.d == 0) {
+            f = 0.0f;
+        } else {
+            f = 6.66f;
+        }
+        int M2 = ul.M(f + 3.0f);
+        int M3 = ul.M(3.0f);
+        if (this.d != 0) {
+            f2 = 0.0f;
+        }
+        setPadding(M, M2, M3, ul.M(f2 + 3.0f));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(ul.M(44.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(52.0f), 1073741824));
+    }
+
+    public void setDirection(int i) {
+        this.d = i;
+        invalidate();
+    }
+
+    public void setImageDrawable(Drawable drawable) {
+        Drawable drawable2 = this.b;
+        if (drawable2 instanceof jm) {
+            ((jm) drawable2).o(this);
+        }
+        this.b = drawable;
+        if ((drawable instanceof jm) && this.c) {
+            ((jm) drawable).b(this);
+        }
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        return this.c.getIntrinsicWidth();
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.e = i;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        this.d.setColorFilter(colorFilter);
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+        invalidate();
     }
 }

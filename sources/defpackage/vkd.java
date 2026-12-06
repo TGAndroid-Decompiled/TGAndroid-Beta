@@ -1,13 +1,50 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.regex.Pattern;
-public abstract class vkd {
-    public static final lo a = new Object();
+import j$.util.Objects;
+public final class vkd extends fkd {
+    public static final vkd w = new vkd(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
 
-    static {
-        Charset charset = StandardCharsets.UTF_8;
-        Pattern pattern = re1.a;
+    public vkd(int i, Object[] objArr) {
+        super((byte) 3);
+        this.r = objArr;
+        this.s = i;
+    }
+
+    @Override
+    public final Object get(int i) {
+        phf.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final Object[] r() {
+        return this.r;
+    }
+
+    @Override
+    public final int s() {
+        return 0;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final int t() {
+        return this.s;
+    }
+
+    @Override
+    public final int w(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 }

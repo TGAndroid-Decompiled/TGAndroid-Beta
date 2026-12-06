@@ -1,139 +1,85 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
-public final class qz7 {
-    public final byte a;
-    public final int b;
-    public final boolean c;
-    public final int d;
-    public final long e;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class qz7 implements mkc {
+    public final int a;
+    public final TL_stars.TL_starGiftUnique b;
+    public final TLRPC.InputPeer c;
+    public final TLRPC.TL_textWithEntities d;
+    public final boolean e;
     public final long f;
-    public final long g;
-    public final long h;
-    public long i;
-    public final int j;
-    public boolean k;
-    public final String l;
-    public final int m;
+    public final az7 g;
+    public final Context h;
+    public final long i;
+    public final nvb j;
+    public final kza k;
+    public final h41 l;
+    public final lza m;
+    public final mza n;
+    public final long o;
 
-    public qz7(int i, int i2, boolean z, int i3, long j, long j2, long j3, long j4, int i4, String str, int i5) {
+    public qz7(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, TLRPC.InputPeer inputPeer, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, long j, az7 az7Var, Context context, long j2, nvb nvbVar, kza kzaVar, h41 h41Var, lza lzaVar, mza mzaVar, long j3) {
         this.a = i;
-        this.b = i2;
-        this.c = z;
-        this.d = i3;
-        this.e = j;
-        this.f = j2;
-        this.g = j3;
-        this.h = j4;
-        this.j = i4;
-        this.l = TextUtils.isEmpty(str) ? null : str;
-        this.m = i5;
+        this.b = tL_starGiftUnique;
+        this.c = inputPeer;
+        this.d = tL_textWithEntities;
+        this.e = z;
+        this.f = j;
+        this.g = az7Var;
+        this.h = context;
+        this.i = j2;
+        this.j = nvbVar;
+        this.k = kzaVar;
+        this.l = h41Var;
+        this.m = lzaVar;
+        this.n = mzaVar;
+        this.o = j3;
     }
 
-    public static String a(TL_wallet.WalletOnchainGiftAction walletOnchainGiftAction) {
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCreate) {
-            return ((TL_wallet.walletOnchainGiftActionOfferCreate) walletOnchainGiftAction).counterparty_address;
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferAccept) {
-            return ((TL_wallet.walletOnchainGiftActionOfferAccept) walletOnchainGiftAction).counterparty_address;
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCancel) {
-            return ((TL_wallet.walletOnchainGiftActionOfferCancel) walletOnchainGiftAction).counterparty_address;
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferDecline) {
-            return ((TL_wallet.walletOnchainGiftActionOfferDecline) walletOnchainGiftAction).counterparty_address;
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferExpire) {
-            return ((TL_wallet.walletOnchainGiftActionOfferExpire) walletOnchainGiftAction).counterparty_address;
-        }
-        return null;
-    }
-
-    public static defpackage.qz7 c(org.telegram.tgnet.tl.TL_wallet.walletTransaction r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qz7.c(org.telegram.tgnet.tl.TL_wallet$walletTransaction):qz7");
-    }
-
-    public static qz7 d(int i, TL_wallet.walletTransaction wallettransaction, long j, long j2, long j3, String str) {
-        long j4;
-        long j5 = wallettransaction.amount;
-        if (j5 != 0) {
-            j4 = Math.abs(j5);
-        } else {
-            j4 = j;
-        }
-        return new qz7(i, 2131232874, true, 0, j4, j2, 0L, j3, 0, str, 2131742612);
-    }
-
-    public static SpannableStringBuilder f(int i, long j) {
-        return t6b.b1(true, ag6.a0(null, null, i, "⭐️ " + c.s(j, false)), 0.7f, null);
-    }
-
-    public final CharSequence b() {
-        byte b = this.a;
-        long j = this.e;
-        long j2 = this.f;
-        switch (b) {
-            case 0:
-                if (j2 == 0) {
-                    j2 = Math.abs(j);
+    @Override
+    public final void a(Object obj) {
+        final mkc mkcVar = (mkc) obj;
+        final long j = this.f;
+        final az7 az7Var = this.g;
+        final TL_stars.TL_starGiftUnique tL_starGiftUnique = this.b;
+        final Context context = this.h;
+        final int i = this.a;
+        final long j2 = this.i;
+        final TLRPC.TL_textWithEntities tL_textWithEntities = this.d;
+        final boolean z = this.e;
+        final nvb nvbVar = this.j;
+        final kza kzaVar = this.k;
+        final h41 h41Var = this.l;
+        final lza lzaVar = this.m;
+        final mza mzaVar = this.n;
+        final long j3 = this.o;
+        wz7.s(i, tL_starGiftUnique, this.c, tL_textWithEntities, z, j, null, new fkc() {
+            @Override
+            public final void a(Object obj2, Object obj3) {
+                z65 z65Var = (z65) obj2;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj3;
+                mkc mkcVar2 = mkcVar;
+                if (z65Var != null && z65Var.b == j) {
+                    mkcVar2.a(z65Var);
+                    return;
                 }
-                return f(2131742652, j2);
-            case 1:
-                if (j != 0) {
-                    j2 = Math.abs(j);
+                mkcVar2.a(null);
+                az7 az7Var2 = az7Var;
+                Context context2 = context;
+                int i2 = i;
+                nvb nvbVar2 = nvbVar;
+                if (z65Var == null && (tL_error == null || !"STARGIFT_ONCHAIN_PRICE_CHANGED".equals(tL_error.text))) {
+                    wz7.x(context2, i2, nvbVar2, az7Var2.j(), tL_error, j3);
+                    return;
                 }
-                return f(2131742641, j2);
-            case 2:
-                return f(2131742651, Math.abs(j));
-            case 3:
-                if (j2 != 0) {
-                    return f(2131742645, j2);
-                }
-                return ag6.M0(2131742646, null);
-            case 4:
-                return ag6.M0(2131742644, null);
-            case 5:
-                return ag6.M0(2131742647, null);
-            case 6:
-                return ag6.M0(2131742650, null);
-            case 7:
-                return ag6.M0(2131742649, null);
-            case 8:
-                return ag6.M0(2131742648, null);
-            case 9:
-                return f(2131742643, j2);
-            default:
-                return "";
-        }
-    }
-
-    public final String e() {
-        switch (this.a) {
-            case 0:
-                return ag6.M0(2131742638, null);
-            case 1:
-                return ag6.M0(2131742635, null);
-            case 2:
-                return ag6.M0(2131742640, null);
-            case 3:
-                return ag6.M0(2131742637, null);
-            case 4:
-                return ag6.M0(2131742636, null);
-            case 5:
-                return ag6.M0(2131742647, null);
-            case 6:
-                return ag6.M0(2131742650, null);
-            case 7:
-                return ag6.M0(2131742649, null);
-            case 8:
-                return ag6.M0(2131742648, null);
-            case 9:
-                return ag6.M0(2131742639, null);
-            default:
-                return "";
-        }
+                az7Var2.dismiss();
+                String M0 = fg6.M0(2131749380, null);
+                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = tL_starGiftUnique;
+                wz7.w(tL_starGiftUnique2, M0);
+                wz7.e(context2, i2, tL_starGiftUnique2, j2, tL_textWithEntities, z, nvbVar2, kzaVar, h41Var, lzaVar, mzaVar);
+            }
+        });
     }
 }

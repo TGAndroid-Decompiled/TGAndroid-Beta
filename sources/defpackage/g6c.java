@@ -1,54 +1,33 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.TextView;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class g6c implements p02, wg7, ux7, kd9 {
-    public final f7c a;
+public final class g6c implements RequestDelegate {
+    public final long a;
+    public final int b;
+    public final l6c c;
 
-    public g6c(f7c f7cVar) {
-        this.a = f7cVar;
+    public g6c(l6c l6cVar, long j, int i) {
+        this.c = l6cVar;
+        this.a = j;
+        this.b = i;
     }
 
     @Override
-    public final tad A0(View view, tad tadVar) {
-        int i = tadVar.a.f(519).d;
-        f7c f7cVar = this.a;
-        f7cVar.h1 = i;
-        b7c b7cVar = f7cVar.s0;
-        if (b7cVar != null) {
-            b7cVar.setPadding(0, 0, 0, i);
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error == null) {
+            TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
+            l6c l6cVar = this.c;
+            qh7 messagesController = l6cVar.getMessagesController();
+            int i = tL_messages_affectedHistory.pts;
+            int i2 = tL_messages_affectedHistory.pts_count;
+            long j = this.a;
+            messagesController.W3(i, i2, j);
+            int i3 = tL_messages_affectedHistory.offset;
+            if (i3 > 0) {
+                l6cVar.c(this.b, i3, j);
+            }
         }
-        i5c i5cVar = f7cVar.n;
-        if (i5cVar != null) {
-            ((TextView) i5cVar.d).setTranslationY((-f7cVar.h1) - f7cVar.g1);
-        }
-        f7cVar.h.setTranslationY(((-f7cVar.Y0) - f7cVar.h1) - f7cVar.g1);
-        f7cVar.C0();
-        return tad.b;
-    }
-
-    @Override
-    public final boolean b(TLRPC.TL_error tL_error) {
-        return this.a.K0(tL_error);
-    }
-
-    @Override
-    public final void d(boolean z, boolean z2) {
-        f7c f7cVar = this.a;
-        f7cVar.V0.j(f7cVar.S0.b(), z, z2);
-    }
-
-    @Override
-    public final boolean mo11f(float f, float f2, int i, View view) {
-        return this.a.J0(view, f);
-    }
-
-    @Override
-    public final void k() {
-    }
-
-    @Override
-    public final void l(float f) {
     }
 }

@@ -1,149 +1,128 @@
 package defpackage;
 
-import android.content.Context;
-import android.hardware.display.DisplayManager;
-import android.os.Build;
-import android.os.SystemClock;
-import android.view.Choreographer;
-import android.view.Surface;
-public final class kmc {
-    public final mr6 a;
-    public final pmc b;
-    public final short c;
-    public boolean d;
-    public long g;
-    public boolean i;
-    public boolean l;
-    public boolean m;
-    public int e = 0;
-    public long f = -9223372036854775807L;
-    public long h = -9223372036854775807L;
-    public float j = 1.0f;
-    public eob k = eob.a;
+import android.graphics.SurfaceTexture;
+import java.nio.FloatBuffer;
+import java.util.ArrayList;
+import org.telegram.messenger.video.MediaCodecPlayer;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class kmc extends TLObject {
+    public static final int C = 0;
+    public MediaCodecPlayer B;
+    public int a;
+    public boolean b;
+    public boolean c;
+    public String d;
+    public float e = 1.0f;
+    public long f = 0;
+    public boolean i = true;
+    public float j;
+    public float k;
+    public int l;
+    public int m;
+    public long o;
+    public um2 r;
+    public FloatBuffer s;
+    public FloatBuffer t;
+    public ym u;
+    public float v;
+    public SurfaceTexture z;
 
-    public kmc(Context context, mr6 mr6Var, long j) {
-        this.a = mr6Var;
-        this.c = (int) j;
-        this.b = new pmc(context);
-    }
-
-    public final int a(long r29, long r31, long r33, long r35, boolean r37, boolean r38, long r39, long r41, defpackage.qz0 r43) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kmc.a(long, long, long, long, boolean, boolean, long, long, qz0):int");
-    }
-
-    public final boolean b(boolean z) {
-        if (z && (this.e == 3 || (this.m && !this.l))) {
-            this.h = -9223372036854775807L;
-            return true;
-        } else if (this.h == -9223372036854775807L) {
-            return false;
-        } else {
-            this.k.getClass();
-            if (SystemClock.elapsedRealtime() < this.h) {
-                return true;
+    public static ArrayList a(ufb ufbVar) {
+        if (ufbVar != null && ufbVar.T != null) {
+            ArrayList arrayList = new ArrayList();
+            for (int i = 0; i < ufbVar.T.size(); i++) {
+                ufb ufbVar2 = (ufb) ufbVar.T.get(i);
+                ?? tLObject = new TLObject();
+                tLObject.e = 1.0f;
+                tLObject.f = 0L;
+                tLObject.i = true;
+                tLObject.b = ufbVar2.K;
+                tLObject.c = ufbVar2.Y;
+                tLObject.d = ufbVar2.L.getAbsolutePath();
+                tLObject.e = ufbVar2.P;
+                tLObject.i = ufbVar2.U;
+                tLObject.f = ufbVar2.X;
+                tLObject.j = ufbVar2.V;
+                tLObject.k = ufbVar2.W;
+                tLObject.l = ufbVar2.k0;
+                tLObject.m = ufbVar2.l0;
+                tLObject.o = ufbVar2.h0;
+                tLObject.r = (um2) ufbVar.S.e.get(i);
+                arrayList.add(tLObject);
             }
-            this.h = -9223372036854775807L;
-            return false;
+            return arrayList;
         }
+        return null;
     }
 
-    public final void c(boolean z) {
-        long j;
-        this.i = z;
-        long j2 = this.c;
-        if (j2 > 0) {
-            this.k.getClass();
-            j = SystemClock.elapsedRealtime() + j2;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        boolean z2;
+        boolean z3;
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.a = readInt32;
+        boolean z4 = false;
+        if ((readInt32 & 1) != 0) {
+            z2 = true;
         } else {
-            j = -9223372036854775807L;
+            z2 = false;
         }
-        this.h = j;
-    }
-
-    public final void d() {
-        mmc mmcVar;
-        this.d = true;
-        this.k.getClass();
-        this.g = wjc.T(SystemClock.elapsedRealtime());
-        pmc pmcVar = this.b;
-        pmcVar.d = true;
-        pmcVar.b();
-        if (!pmcVar.b) {
-            DisplayManager displayManager = (DisplayManager) pmcVar.a.getSystemService("display");
-            mmc mmcVar2 = null;
-            if (displayManager != null) {
-                try {
-                    Choreographer choreographer = Choreographer.getInstance();
-                    if (Build.VERSION.SDK_INT >= 33) {
-                        mmcVar = new omc(choreographer, displayManager);
-                    } else {
-                        mmcVar = new mmc(choreographer, displayManager);
-                    }
-                    mmcVar2 = mmcVar;
-                } catch (RuntimeException e) {
-                    qnd.g("VideoFrameReleaseHelper", "Vsync sampling disabled due to platform error", e);
-                }
-            }
-            pmcVar.c = mmcVar2;
-            pmcVar.b = true;
-        }
-        mmc mmcVar3 = pmcVar.c;
-        if (mmcVar3 != null) {
-            mmcVar3.a();
-        }
-        pmcVar.c(false);
-    }
-
-    public final void e(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i == 2) {
-                    this.e = Math.min(this.e, 2);
-                } else {
-                    xob.b();
-                    return;
-                }
-            } else {
-                this.e = 0;
-            }
+        this.b = z2;
+        if ((readInt32 & 2) != 0) {
+            z3 = true;
         } else {
-            this.e = 1;
+            z3 = false;
         }
-        this.b.b();
+        this.i = z3;
+        if ((readInt32 & 4) != 0) {
+            z4 = true;
+        }
+        this.c = z4;
+        this.d = inputSerializedData.readString(z);
+        this.e = inputSerializedData.readFloat(z);
+        this.f = inputSerializedData.readInt64(z);
+        this.j = inputSerializedData.readFloat(z);
+        this.k = inputSerializedData.readFloat(z);
+        this.l = inputSerializedData.readInt32(z);
+        this.m = inputSerializedData.readInt32(z);
+        this.o = inputSerializedData.readInt64(z);
     }
 
-    public final void f(Surface surface) {
-        boolean z;
-        if (surface != null) {
-            z = true;
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        int i;
+        int i2;
+        int i3;
+        boolean z = this.b;
+        int i4 = this.a;
+        if (z) {
+            i = i4 | 1;
         } else {
-            z = false;
+            i = i4 & (-2);
         }
-        this.l = z;
-        this.m = false;
-        pmc pmcVar = this.b;
-        if (pmcVar.e != surface) {
-            pmcVar.a();
-            pmcVar.e = surface;
-            pmcVar.c(true);
-        }
-        this.e = Math.min(this.e, 1);
-    }
-
-    public final void g(float f) {
-        boolean z;
-        if (f > 0.0f) {
-            z = true;
+        this.a = i;
+        if (this.i) {
+            i2 = i | 2;
         } else {
-            z = false;
+            i2 = i & (-3);
         }
-        q4f.f(z);
-        if (f == this.j) {
-            return;
+        this.a = i2;
+        if (this.c) {
+            i3 = i2 | 4;
+        } else {
+            i3 = i2 & (-5);
         }
-        this.j = f;
-        pmc pmcVar = this.b;
-        pmcVar.h = f;
-        pmcVar.c(false);
+        this.a = i3;
+        outputSerializedData.writeInt32(i3);
+        outputSerializedData.writeString(this.d);
+        outputSerializedData.writeFloat(this.e);
+        outputSerializedData.writeInt64(this.f);
+        outputSerializedData.writeFloat(this.j);
+        outputSerializedData.writeFloat(this.k);
+        outputSerializedData.writeInt32(this.l);
+        outputSerializedData.writeInt32(this.m);
+        outputSerializedData.writeInt64(this.o);
     }
 }

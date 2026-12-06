@@ -1,106 +1,81 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
+import android.graphics.Rect;
 import android.view.View;
-import java.nio.charset.StandardCharsets;
-import java.util.Calendar;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.video.VideoAds;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-public final class ca5 implements View.OnClickListener {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public abstract class ca5 extends ba5 {
+    public final ArrayList Q;
+    public boolean R;
 
-    public ca5(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, Object obj7, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-        this.f = obj5;
-        this.h = obj6;
-        this.n = obj7;
+    public ca5(boolean z) {
+        super(1000, z);
+        this.Q = new ArrayList(4);
+        this.R = true;
+    }
+
+    public boolean A1(View view) {
+        return false;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        Object obj = this.n;
-        Object obj2 = this.h;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        Object obj5 = this.d;
-        Object obj6 = this.c;
-        Object obj7 = this.b;
-        switch (b) {
-            case 0:
-                nd5 nd5Var = (nd5) obj7;
-                pw7 pw7Var = (pw7) obj6;
-                xb5 xb5Var = (xb5) obj5;
-                yb5 yb5Var = (yb5) obj4;
-                TLRPC.Chat chat = (TLRPC.Chat) obj3;
-                k5 k5Var = (k5) obj2;
-                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj;
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                nd5Var.M2 = ofFloat;
-                ofFloat.setDuration(600L);
-                nd5Var.M2.addUpdateListener(new zb4(nd5Var, (byte) 12));
-                nd5Var.M2.addListener(new ac5(nd5Var));
-                nd5Var.M2.start();
-                boolean W = ne2.W(nd5Var.O2);
-                za5 za5Var = nd5Var.T2;
-                if (W) {
-                    za5Var.b(ag6.M0(2131743040, null), true);
-                } else {
-                    za5Var.b(ag6.M0(2131742899, null), true);
-                }
-                Calendar calendar = Calendar.getInstance();
-                boolean g = rj.g(null, null, 0L, 604800L, 3, pw7Var, xb5Var, yb5Var);
-                calendar.setTimeInMillis((pw7Var.getValue() * 86400000) + System.currentTimeMillis());
-                calendar.set(11, xb5Var.getValue());
-                calendar.set(12, yb5Var.getValue());
-                if (g) {
-                    calendar.set(13, 0);
-                }
-                nd5Var.Y3 = (int) (calendar.getTimeInMillis() / 1000);
-                nd5Var.E1(false);
-                TL_phone.createGroupCall creategroupcall = new TL_phone.createGroupCall();
-                creategroupcall.peer = kh7.l1(chat);
-                creategroupcall.random_id = Utilities.b.nextInt();
-                creategroupcall.schedule_date = nd5Var.Y3;
-                creategroupcall.flags |= 2;
-                ConnectionsManager.getInstance(k5Var.a).sendRequest(creategroupcall, new do0(nd5Var, chat, inputPeer, (byte) 28), 2);
-                return;
-            case 1:
-                ((VideoAds) obj7).lambda$show$17((u31) obj6, (TLRPC.TL_sponsoredMessage) obj5, (Context) obj4, (hvb) obj3, (VideoAds.AdLayout) obj2, (ulc) obj, view);
-                return;
-            default:
-                b61 b61Var = (b61) obj7;
-                txc txcVar = (txc) obj6;
-                akc akcVar = (akc) obj5;
-                String[] strArr = (String[]) obj4;
-                boolean[] zArr = (boolean[]) obj3;
-                xp7[] xp7VarArr = (xp7[]) obj2;
-                hvb hvbVar = (hvb) obj;
-                if (!b61Var.R) {
-                    if (txcVar != null && txcVar.getText().toString().getBytes(StandardCharsets.UTF_8).length > 960) {
-                        pl.D3(txcVar);
-                        return;
+    public final void Y0(defpackage.ij2 r22, defpackage.bf9 r23, defpackage.j96 r24, defpackage.i96 r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ca5.Y0(ij2, bf9, j96, i96):void");
+    }
+
+    @Override
+    public final void d1(ij2 ij2Var, int i, int i2) {
+        if (i >= 0) {
+            int r = r();
+            if (this.v) {
+                int i3 = r - 1;
+                for (int i4 = i3; i4 >= 0; i4--) {
+                    View q = q(i4);
+                    if (q.getBottom() + ((ViewGroup.MarginLayoutParams) ((qe9) q.getLayoutParams())).bottomMargin <= i) {
+                        if (q.getHeight() + q.getTop() <= i) {
+                        }
                     }
-                    b61Var.setLoading(true);
-                    akcVar.a(strArr[0], Boolean.valueOf(zArr[0]), new xr7(b61Var, xp7VarArr, hvbVar, (byte) 15));
+                    c1(ij2Var, i3, i4);
                     return;
                 }
                 return;
+            }
+            for (int i5 = 0; i5 < r; i5++) {
+                View q2 = q(i5);
+                if (q2.getBottom() + ((ViewGroup.MarginLayoutParams) ((qe9) q2.getLayoutParams())).bottomMargin <= i) {
+                    if (q2.getHeight() + q2.getTop() <= i) {
+                    }
+                }
+                c1(ij2Var, 0, i5);
+                return;
+            }
         }
     }
+
+    @Override
+    public final boolean e() {
+        return this.R;
+    }
+
+    @Override
+    public final int[] p1(int i, int i2, int[] iArr) {
+        if (iArr == null || iArr.length != i + 1 || iArr[iArr.length - 1] != i2) {
+            iArr = new int[i + 1];
+        }
+        iArr[0] = 0;
+        for (int i3 = 1; i3 <= i; i3++) {
+            iArr[i3] = (int) Math.ceil((i3 / i) * i2);
+        }
+        return iArr;
+    }
+
+    @Override
+    public final void v1(int i, View view, boolean z) {
+        aa5 aa5Var = (aa5) view.getLayoutParams();
+        Rect rect = aa5Var.b;
+        int i2 = rect.top + rect.bottom + ((ViewGroup.MarginLayoutParams) aa5Var).topMargin + ((ViewGroup.MarginLayoutParams) aa5Var).bottomMargin;
+        w1(pe9.s(false, this.K[aa5Var.f], i, rect.left + rect.right + ((ViewGroup.MarginLayoutParams) aa5Var).leftMargin + ((ViewGroup.MarginLayoutParams) aa5Var).rightMargin, ((ViewGroup.MarginLayoutParams) aa5Var).width), pe9.s(true, this.q.k(), this.l, i2, ((ViewGroup.MarginLayoutParams) aa5Var).height), view, z);
+    }
+
+    public abstract boolean z1(int i);
 }

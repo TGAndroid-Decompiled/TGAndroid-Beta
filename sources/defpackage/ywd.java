@@ -1,5 +1,10 @@
 package defpackage;
-public abstract class ywd {
-    public static final ese a = new ese("id");
-    public static final ese b = new ese("type");
+public final class ywd {
+    public static final ywd c = new Object();
+    public volatile Thread a;
+    public volatile ywd b;
+
+    public ywd() {
+        exd.h.d(this, Thread.currentThread());
+    }
 }

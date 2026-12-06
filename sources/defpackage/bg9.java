@@ -1,43 +1,22 @@
 package defpackage;
-public final class bg9 extends dt5 {
-    public final transient vs5 d;
-    public final transient cg9 e;
 
-    public bg9(vs5 vs5Var, cg9 cg9Var) {
-        this.d = vs5Var;
-        this.e = cg9Var;
+import android.os.Bundle;
+import android.util.Log;
+public final class bg9 {
+    public final cg9 a;
+
+    public bg9(cg9 cg9Var) {
+        this.a = cg9Var;
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.d.get(obj) != null) {
-            return true;
-        }
-        return false;
+    public static void a(String str, Bundle bundle) {
+        Log.d("MediaRouteProviderProxy", "Error: " + str + ", data: " + bundle);
     }
 
-    @Override
-    public final rs5 h() {
-        return this.e;
-    }
-
-    @Override
-    public final int i(int i, Object[] objArr) {
-        return this.e.i(i, objArr);
-    }
-
-    @Override
-    public final boolean m() {
-        return true;
-    }
-
-    @Override
-    public final khc iterator() {
-        return this.e.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.d.size();
+    public final void b(Bundle bundle) {
+        String string = bundle.getString("groupableTitle");
+        cg9 cg9Var = this.a;
+        cg9Var.g = string;
+        cg9Var.h = bundle.getString("transferableTitle");
     }
 }

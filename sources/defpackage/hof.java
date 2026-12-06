@@ -1,35 +1,100 @@
 package defpackage;
-public final class hof extends rrf {
-    private static final hof zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private long zzg;
 
-    static {
-        ?? rrfVar = new rrf();
-        zzb = rrfVar;
-        rrf.e(hof.class, rrfVar);
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class hof extends c4 {
+    public static final Parcelable.Creator<hof> CREATOR = new fdf((byte) 22);
+    public final String a;
+    public final int b;
+    public final int c;
+    public final String d;
+    public final String e;
+    public final boolean f;
+    public final String h;
+    public final boolean n;
+    public final int r;
+
+    public hof(String str, int i, int i2, String str2, jke jkeVar) {
+        r4f.h(str);
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.h = str2;
+        this.d = null;
+        this.e = null;
+        this.f = true;
+        this.n = false;
+        this.r = jkeVar.a;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof hof) {
+            hof hofVar = (hof) obj;
+            if (o3f.a(this.a, hofVar.a) && this.b == hofVar.b && this.c == hofVar.c && o3f.a(this.h, hofVar.h) && o3f.a(this.d, hofVar.d) && o3f.a(this.e, hofVar.e) && this.f == hofVar.f && this.n == hofVar.n && this.r == hofVar.r) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Integer.valueOf(this.c), this.h, this.d, this.e, Boolean.valueOf(this.f), Boolean.valueOf(this.n), Integer.valueOf(this.r)});
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("PlayLoggerContext[package=");
+        sb.append(this.a);
+        sb.append(",packageVersionCode=");
+        sb.append(this.b);
+        sb.append(",logSource=");
+        sb.append(this.c);
+        sb.append(",logSourceName=");
+        sb.append(this.h);
+        sb.append(",uploadAccount=");
+        sb.append(this.d);
+        sb.append(",loggingId=");
+        sb.append(this.e);
+        sb.append(",logAndroidId=");
+        sb.append(this.f);
+        sb.append(",isAnonymous=");
+        sb.append(this.n);
+        sb.append(",qosTier=");
+        return to9.l(sb, this.r, "]");
     }
 
     @Override
-    public final Object h(int i, rrf rrfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new qrf(zzb);
-                }
-                return new rrf();
-            }
-            return new otf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003ဂ\u0002", new Object[]{"zzd", "zze", lif.E, "zzf", "zzg"});
-        }
-        return (byte) 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.l(parcel, 2, this.a);
+        u6f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        u6f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        u6f.l(parcel, 5, this.d);
+        u6f.l(parcel, 6, this.e);
+        u6f.q(parcel, 7, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        u6f.l(parcel, 8, this.h);
+        u6f.q(parcel, 9, 4);
+        parcel.writeInt(this.n ? 1 : 0);
+        u6f.q(parcel, 10, 4);
+        parcel.writeInt(this.r);
+        u6f.s(parcel, r);
+    }
+
+    public hof(String str, int i, int i2, String str2, String str3, boolean z, String str4, boolean z2, int i3) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = str2;
+        this.e = str3;
+        this.f = z;
+        this.h = str4;
+        this.n = z2;
+        this.r = i3;
     }
 }

@@ -1,37 +1,29 @@
 package defpackage;
-public enum t3c extends f4c {
+public enum t3c extends m4c {
     public t3c() {
-        super("BetweenDoctypePublicAndSystemIdentifiers", 59);
+        super("AfterDoctypeName", 53);
     }
 
     @Override
-    public final void c(p1c p1cVar, jl1 jl1Var) {
-        char d = jl1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    a2c a2cVar = f4c.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            p1cVar.m(this);
-                            p1cVar.c = f4c.D0;
-                            return;
-                        }
-                        p1cVar.l(this);
-                        p1cVar.j();
-                        p1cVar.c = a2cVar;
-                        return;
-                    }
-                    p1cVar.j();
-                    p1cVar.c = a2cVar;
-                    return;
-                }
-                p1cVar.m(this);
-                p1cVar.c = f4c.B0;
-                return;
-            }
-            p1cVar.m(this);
-            p1cVar.c = f4c.A0;
+    public final void c(w1c w1cVar, pl1 pl1Var) {
+        boolean j = pl1Var.j();
+        h2c h2cVar = m4c.a;
+        if (j) {
+            w1cVar.l(this);
+            w1cVar.j();
+            w1cVar.c = h2cVar;
+        } else if (pl1Var.n('\t', '\n', '\r', '\f', ' ')) {
+            pl1Var.a();
+        } else if (pl1Var.m('>')) {
+            w1cVar.j();
+            w1cVar.a(h2cVar);
+        } else if (pl1Var.l("PUBLIC")) {
+            w1cVar.c = m4c.s0;
+        } else if (pl1Var.l("SYSTEM")) {
+            w1cVar.c = m4c.y0;
+        } else {
+            w1cVar.m(this);
+            w1cVar.a(m4c.D0);
         }
     }
 }

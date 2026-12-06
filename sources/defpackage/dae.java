@@ -1,17 +1,23 @@
 package defpackage;
-public final class dae implements gx7 {
-    public static final dae a = new Object();
 
-    static {
-        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class dae extends c4 {
+    public static final Parcelable.Creator<dae> CREATOR = new u2e((byte) 28);
+    public final int a;
+    public final String b;
+
+    public dae(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        u6f.l(parcel, 3, this.b);
+        u6f.s(parcel, r);
     }
 }

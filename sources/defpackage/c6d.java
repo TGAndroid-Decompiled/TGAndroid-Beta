@@ -1,33 +1,41 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class c6d extends TLObject {
-    public final ArrayList a = new ArrayList();
+import org.telegram.tgnet.TLRPC;
+public final class c6d implements mkc {
+    public final byte a;
+    public final d6d b;
 
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        for (int i = 0; i < readInt32; i++) {
-            d6d d6dVar = new d6d();
-            d6dVar.readParams(inputSerializedData, z);
-            if (!TextUtils.isEmpty(d6dVar.b)) {
-                this.a.add(d6dVar);
-            } else {
-                return;
-            }
-        }
+    public c6d(d6d d6dVar, byte b) {
+        this.a = b;
+        this.b = d6dVar;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        ArrayList arrayList = this.a;
-        outputSerializedData.writeInt32(arrayList.size());
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((d6d) arrayList.get(i)).serializeToStream(outputSerializedData);
+    public final void a(Object obj) {
+        byte b = this.a;
+        d6d d6dVar = this.b;
+        f6d f6dVar = (f6d) obj;
+        switch (b) {
+            case 0:
+                d6dVar.l = null;
+                d6dVar.i = true;
+                TLRPC.TL_webPage tL_webPage = d6dVar.j;
+                if (tL_webPage != null) {
+                    f6d.o(tL_webPage);
+                }
+                d6dVar.j = f6dVar.c;
+                d6dVar.c();
+                return;
+            default:
+                d6dVar.l = null;
+                d6dVar.i = true;
+                TLRPC.TL_webPage tL_webPage2 = d6dVar.j;
+                if (tL_webPage2 != null) {
+                    f6d.o(tL_webPage2);
+                }
+                d6dVar.j = f6dVar.c;
+                d6dVar.c();
+                return;
         }
     }
 }

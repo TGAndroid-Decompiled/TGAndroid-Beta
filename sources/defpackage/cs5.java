@@ -1,119 +1,196 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-public final class cs5 {
-    public float a;
-    public float b;
-    public float c;
-    public boolean e;
-    public final vvc f;
-    public final vvc g;
-    public ValueAnimator j;
-    public int k;
-    public float d = 0.0f;
-    public boolean h = false;
-    public float i = 1.0f;
+import android.graphics.Bitmap;
+import android.os.Trace;
+import java.util.ArrayDeque;
+public final class cs5 extends yh0 {
+    public final al0 K;
+    public final wb3 L;
+    public final ArrayDeque M;
+    public boolean N;
+    public boolean O;
+    public bs5 P;
+    public long Q;
+    public long R;
+    public byte S;
+    public int T;
+    public or4 U;
+    public bl0 V;
+    public wb3 W;
+    public a94 X;
+    public Bitmap Y;
+    public boolean Z;
+    public xe1 a0;
+    public xe1 b0;
+    public int c0;
+    public boolean d0;
 
-    public cs5(int i, int i2, int i3, int i4) {
-        ?? el0Var = new el0(i4 - 1);
-        this.f = el0Var;
-        ?? el0Var2 = new el0(i4);
-        this.g = el0Var2;
-        el0Var.a = i;
-        el0Var.b = i2;
-        el0Var2.a = i - i3;
-        el0Var2.b = i2 - i3;
-        el0Var.b();
-        el0Var2.b();
-        el0Var.d.setColor(-1);
-        el0Var.d.setAlpha(20);
-        el0Var2.d.setColor(-1);
-        el0Var2.d.setAlpha(36);
+    public cs5(al0 al0Var) {
+        super(4);
+        this.K = al0Var;
+        this.L = new wb3(0, 0);
+        this.P = bs5.c;
+        this.M = new ArrayDeque();
+        this.R = -9223372036854775807L;
+        this.Q = -9223372036854775807L;
+        this.S = (byte) 0;
+        this.T = 1;
     }
 
-    public final void a(Canvas canvas, float f, float f2, View view) {
-        vvc vvcVar = this.f;
-        Paint paint = vvcVar.d;
-        float f3 = (this.a * 0.4f) + 0.8f;
-        if (this.e || this.d != 0.0f) {
-            canvas.save();
-            float interpolation = j63.f.getInterpolation(this.d) * f3;
-            canvas.scale(interpolation, interpolation, f, f2);
-            vvcVar.g(this.a, this.i);
-            vvcVar.a(f, f2, canvas, paint);
-            float f4 = this.a;
-            float f5 = this.i;
-            vvc vvcVar2 = this.g;
-            vvcVar2.g(f4, f5);
-            vvcVar2.a(f, f2, canvas, paint);
-            canvas.restore();
-        }
-        if (!this.h || this.k != 0) {
-            int i = this.k;
-            if (i != 0) {
-                this.k = i - 1;
-            }
-            if (this.d != 0.0f) {
-                view.invalidate();
-            }
-        }
-    }
-
-    public final void b(double d) {
-        float f = ((float) d) / 80.0f;
-        float f2 = 0.0f;
-        if (!this.e) {
-            f = 0.0f;
-        }
-        if (f > 1.0f) {
-            f2 = 1.0f;
-        } else if (f >= 0.0f) {
-            f2 = f;
-        }
-        this.b = f2;
-        this.c = (f2 - this.a) / 200.0f;
-    }
-
-    public final void c() {
-        float f = this.b;
-        float f2 = this.a;
-        if (f != f2) {
-            float f3 = this.c;
-            float f4 = (16.0f * f3) + f2;
-            this.a = f4;
-            if (f3 > 0.0f) {
-                if (f4 > f) {
-                    this.a = f;
-                }
-            } else if (f4 < f) {
-                this.a = f;
-            }
-        }
-        boolean z = this.e;
-        if (z) {
-            float f5 = this.d;
-            if (f5 != 1.0f) {
-                float f6 = f5 + 0.045714285f;
-                this.d = f6;
-                if (f6 > 1.0f) {
-                    this.d = 1.0f;
+    @Override
+    public final void B(long j, long j2) {
+        if (!this.O) {
+            if (this.U == null) {
+                xp4 xp4Var = this.c;
+                xp4Var.b();
+                wb3 wb3Var = this.L;
+                wb3Var.clear();
+                int A = A(xp4Var, wb3Var, 2);
+                if (A == -5) {
+                    or4 or4Var = (or4) xp4Var.c;
+                    or4Var.getClass();
+                    this.U = or4Var;
+                    this.d0 = true;
+                } else if (A == -4) {
+                    u4f.p(wb3Var.isEndOfStream());
+                    this.N = true;
+                    this.O = true;
+                    return;
+                } else {
                     return;
                 }
-                return;
+            }
+            if (this.V == null) {
+                M();
+            }
+            try {
+                Trace.beginSection("drainAndFeedDecoder");
+                do {
+                } while (K(j));
+                do {
+                } while (L(j));
+                Trace.endSection();
+            } catch (oq5 e) {
+                throw e(e, null, false, 4003);
             }
         }
-        if (!z) {
-            float f7 = this.d;
-            if (f7 != 0.0f) {
-                float f8 = f7 - 0.045714285f;
-                this.d = f8;
-                if (f8 < 0.0f) {
-                    this.d = 0.0f;
-                }
-            }
+    }
+
+    @Override
+    public final int G(or4 or4Var) {
+        return al0.a(or4Var);
+    }
+
+    public final boolean K(long r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cs5.K(long):boolean");
+    }
+
+    public final boolean L(long r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cs5.L(long):boolean");
+    }
+
+    public final void M() {
+        if (!this.d0) {
+            return;
         }
+        or4 or4Var = this.U;
+        or4Var.getClass();
+        int a = al0.a(or4Var);
+        if (a != ez6.a(4, 0, 0, 0) && a != ez6.a(3, 0, 0, 0)) {
+            throw e(new Exception("Provided decoder factory can't create decoder for format."), this.U, false, 4005);
+        }
+        bl0 bl0Var = this.V;
+        if (bl0Var != null) {
+            bl0Var.release();
+        }
+        this.V = new bl0(this.K.a);
+        this.d0 = false;
+    }
+
+    public final void N() {
+        this.W = null;
+        this.S = (byte) 0;
+        this.R = -9223372036854775807L;
+        bl0 bl0Var = this.V;
+        if (bl0Var != null) {
+            bl0Var.release();
+            this.V = null;
+        }
+    }
+
+    @Override
+    public final void d(int i, Object obj) {
+        if (i == 15 || i != 23) {
+            return;
+        }
+        this.X = (a94) obj;
+    }
+
+    @Override
+    public final String i() {
+        return "ImageRenderer";
+    }
+
+    @Override
+    public final boolean n() {
+        return this.O;
+    }
+
+    @Override
+    public final boolean o() {
+        int i = this.T;
+        if (i != 3) {
+            if (i != 0 || !this.Z) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final void q() {
+        this.U = null;
+        this.P = bs5.c;
+        this.M.clear();
+        N();
+    }
+
+    @Override
+    public final void r(boolean z, boolean z2) {
+        this.T = z2 ? 1 : 0;
+    }
+
+    @Override
+    public final void s(long j, boolean z, boolean z2) {
+        this.T = Math.min(this.T, 1);
+        this.O = false;
+        this.N = false;
+        this.Y = null;
+        this.a0 = null;
+        this.b0 = null;
+        this.Z = false;
+        this.W = null;
+        bl0 bl0Var = this.V;
+        if (bl0Var != null) {
+            bl0Var.flush();
+        }
+        this.M.clear();
+    }
+
+    @Override
+    public final void t() {
+        N();
+    }
+
+    @Override
+    public final void v() {
+        N();
+        this.T = Math.min(this.T, 1);
+    }
+
+    @Override
+    public final void y(defpackage.or4[] r5, long r6, long r8, defpackage.j47 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cs5.y(or4[], long, long, j47):void");
     }
 }

@@ -1,30 +1,35 @@
 package defpackage;
+public final class ajf extends xrf {
+    private static final ajf zzb;
+    private int zzd;
+    private int zze = 0;
+    private Object zzf;
+    private long zzg;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ajf extends c4 {
-    public static final Parcelable.Creator<ajf> CREATOR = new zcf((byte) 10);
-    public final String a;
-    public final float b;
-    public final String c;
-    public final int d;
-
-    public ajf(float f, int i, String str, String str2) {
-        this.a = str;
-        this.b = f;
-        this.c = str2;
-        this.d = i;
+    static {
+        ajf ajfVar = new ajf();
+        zzb = ajfVar;
+        xrf.e(ajf.class, ajfVar);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.l(parcel, 1, this.a);
-        q6f.q(parcel, 2, 4);
-        parcel.writeFloat(this.b);
-        q6f.l(parcel, 3, this.c);
-        q6f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        q6f.s(parcel, r);
+    public final Object h(int i, xrf xrfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new wrf(zzb);
+                }
+                return new ajf();
+            }
+            return new utf(zzb, "\u0001\u0004\u0001\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001စ\u0000\u0002:\u0000\u00035\u0000\u00048\u0000", new Object[]{"zzf", "zze", "zzd", "zzg"});
+        }
+        return (byte) 1;
     }
 }

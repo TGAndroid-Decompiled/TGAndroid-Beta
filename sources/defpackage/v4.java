@@ -313,7 +313,7 @@ public final class v4 {
         sb.append(accessibilityNodeInfo.getMaxTextLength());
         sb.append("; stateDescription: ");
         if (i >= 30) {
-            charSequence = jra.l(accessibilityNodeInfo);
+            charSequence = wra.l(accessibilityNodeInfo);
         } else {
             charSequence = accessibilityNodeInfo.getExtras().getCharSequence("androidx.view.accessibility.AccessibilityNodeInfoCompat.STATE_DESCRIPTION_KEY");
         }
@@ -331,7 +331,7 @@ public final class v4 {
         sb.append(accessibilityNodeInfo.getViewIdResourceName());
         sb.append("; uniqueId: ");
         if (i >= 33) {
-            string = t4.h(accessibilityNodeInfo);
+            string = t4.i(accessibilityNodeInfo);
         } else {
             string = accessibilityNodeInfo.getExtras().getString("androidx.view.accessibility.AccessibilityNodeInfoCompat.UNIQUE_ID_KEY");
         }
@@ -379,7 +379,7 @@ public final class v4 {
         sb.append(accessibilityNodeInfo.isVisibleToUser());
         sb.append("; isTextSelectable: ");
         if (i >= 33) {
-            f = t4.i(accessibilityNodeInfo);
+            f = t4.j(accessibilityNodeInfo);
         } else {
             f = f(8388608);
         }

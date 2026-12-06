@@ -1,8 +1,10 @@
 package defpackage;
-public final class pz5 extends vv4 implements vu4 {
-    @Override
-    public final Object invoke(Object obj) {
-        ((qz5) this.receiver).l((Throwable) obj);
-        return vgc.a;
+
+import org.chromium.support_lib_boundary.JsReplyProxyBoundaryInterface;
+public final class pz5 {
+    public final JsReplyProxyBoundaryInterface a;
+
+    public pz5(JsReplyProxyBoundaryInterface jsReplyProxyBoundaryInterface) {
+        this.a = jsReplyProxyBoundaryInterface;
     }
 }

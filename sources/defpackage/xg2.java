@@ -1,19 +1,24 @@
 package defpackage;
-
-import java.util.Comparator;
-public final class xg2 implements Comparator {
+public final class xg2 implements Runnable {
     public final byte a;
-    public final int b;
-    public final Object c;
+    public final wh2 b;
 
-    public xg2(Object obj, int i, byte b) {
+    public xg2(wh2 wh2Var, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = i;
+        this.b = wh2Var;
     }
 
     @Override
-    public final int compare(java.lang.Object r17, java.lang.Object r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xg2.compare(java.lang.Object, java.lang.Object):int");
+    public final void run() {
+        byte b = this.a;
+        wh2 wh2Var = this.b;
+        switch (b) {
+            case 0:
+                wh2Var.u0();
+                return;
+            default:
+                wh2Var.getMessagesController().e3(0, wh2Var.N, true);
+                return;
+        }
     }
 }

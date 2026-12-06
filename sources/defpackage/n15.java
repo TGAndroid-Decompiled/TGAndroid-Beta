@@ -1,246 +1,199 @@
 package defpackage;
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
 import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.view.View;
+import android.graphics.RadialGradient;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-public class n15 extends ir2 {
-    public asb c;
-    public asb d;
-    public final um e;
-    private Path f;
-    private final Path h;
-    public final Paint n;
+public final class n15 extends Drawable {
+    public static u15 H = new u15();
+    public float A;
+    public int B;
+    public Integer C;
+    public long D;
+    public Bitmap E;
+    public Paint F;
+    public int G;
+    public final ViewGroup a;
+    public final nvb b;
+    public final Paint c;
+    public final Paint d;
+    public final RectF e;
+    private final Path f;
+    public final boolean g;
+    public TL_stars.starGiftAttributeBackdrop h;
+    public int i;
+    public RadialGradient j;
+    public final Matrix k;
+    public final m15 l;
+    public int[] m;
+    public LinearGradient n;
+    private final Path o;
+    public final Matrix p;
+    public boolean q;
     public final Paint r;
-    public final float s;
-    public e7b w;
+    public final zm s;
+    public float t;
+    public boolean u;
+    public int v;
+    public boolean w;
     public boolean x;
     public int y;
+    public int z;
 
-    public n15(View view, float f) {
-        super(view);
-        this.e = new um(new qk4(this, (byte) 21), 320L, j63.h, 0);
-        this.f = new Path();
-        this.h = new Path();
+    public n15(ViewGroup viewGroup, nvb nvbVar, boolean z) {
         Paint paint = new Paint(1);
-        this.n = paint;
+        this.c = paint;
         Paint paint2 = new Paint(1);
-        this.r = paint2;
-        this.y = -1;
-        Path path = this.f;
-        this.s = f;
-        d(path, f, false);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        ((Paint) this.b).setColor(-698031);
-        ((Paint) this.b).setPathEffect(new CornerPathEffect(pl.M(2.33f)));
-        paint2.setColor(0);
-        paint2.setStyle(Paint.Style.STROKE);
-        paint2.setStrokeJoin(Paint.Join.ROUND);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
+        this.d = paint2;
+        this.e = new RectF();
+        this.f = new Path();
+        this.k = new Matrix();
+        this.o = new Path();
+        this.p = new Matrix();
+        Paint paint3 = new Paint(1);
+        this.r = paint3;
+        this.s = new zm(new sk4(this, (byte) 20), 320L, n63.h);
+        this.t = ul.M(11.0f);
+        this.w = true;
+        this.x = false;
+        this.B = svb.d6;
+        this.a = viewGroup;
+        this.b = nvbVar;
+        m15 m15Var = new m15(this, viewGroup, ul.M(28.0f));
+        this.l = m15Var;
+        viewGroup.addOnAttachStateChangeListener(new jd(this, (byte) 10));
+        if (viewGroup.isAttachedToWindow()) {
+            m15Var.a();
+        }
+        this.g = z;
+        int t0 = svb.t0(nvbVar);
+        this.y = t0;
+        paint.setColor(t0);
+        a(z);
+        Paint.Style style = Paint.Style.STROKE;
+        paint3.setStyle(style);
+        paint2.setStyle(style);
     }
 
-    public static void d(Path path, float f, final boolean z) {
-        gkc gkcVar = new gkc() {
-            @Override
-            public final Object a(Object obj) {
-                float floatValue;
-                Float f2 = (Float) obj;
-                if (z) {
-                    floatValue = 48.0f - f2.floatValue();
-                } else {
-                    floatValue = f2.floatValue();
-                }
-                return Float.valueOf(floatValue);
+    public final void a(boolean z) {
+        int i;
+        if (z) {
+            i = svb.w0(svb.a6, this.b);
+        } else {
+            i = 0;
+        }
+        if (this.u == z && (!z || this.v == i)) {
+            return;
+        }
+        this.u = z;
+        Paint paint = this.c;
+        if (z) {
+            this.v = i;
+            paint.setShadowLayer(ul.M(1.66f), 0.0f, ul.M(0.33f), i);
+            return;
+        }
+        paint.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
+    }
+
+    public final void b(android.graphics.Canvas r33, float r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n15.b(android.graphics.Canvas, float):void");
+    }
+
+    public final int c() {
+        int t0 = svb.t0(this.b);
+        float f = this.A;
+        if (f > 0.0f) {
+            if (this.z == 0) {
+                return svb.r1(1.0f - f, t0);
             }
-        };
-        path.rewind();
-        float f2 = f * 24.5f;
-        path.moveTo(tg4.i((Float) gkcVar.a(Float.valueOf(46.83f)), f), pl.M(f2));
-        path.lineTo(tg4.i((Float) gkcVar.a(Float.valueOf(23.5f)), f), pl.M(1.17f * f));
-        path.cubicTo(tg4.i((Float) gkcVar.a(Float.valueOf(22.75f)), f), pl.M(0.42f * f), tg4.i((Float) gkcVar.a(Float.valueOf(21.73f)), f), 0.0f, tg4.i((Float) gkcVar.a(Float.valueOf(20.68f)), f), 0.0f);
-        float f3 = f * 0.05f;
-        path.cubicTo(tg4.i((Float) gkcVar.a(Float.valueOf(19.62f)), f), 0.0f, tg4.i((Float) gkcVar.a(Float.valueOf(2.73f)), f), pl.M(f3), tg4.i((Float) gkcVar.a(Float.valueOf(1.55f)), f), pl.M(f3));
-        path.cubicTo(tg4.i((Float) gkcVar.a(Float.valueOf(0.36f)), f), pl.M(f3), tg4.i((Float) gkcVar.a(Float.valueOf(-0.23f)), f), pl.M(1.4885f * f), tg4.i((Float) gkcVar.a(Float.valueOf(0.6f)), f), pl.M(2.32f * f));
-        path.lineTo(tg4.i((Float) gkcVar.a(Float.valueOf(45.72f)), f), pl.M(47.44f * f));
-        Float valueOf = Float.valueOf(48.0f);
-        path.cubicTo(tg4.i((Float) gkcVar.a(Float.valueOf(46.56f)), f), pl.M(48.28f * f), tg4.i((Float) gkcVar.a(valueOf), f), pl.M(47.68f * f), tg4.i((Float) gkcVar.a(valueOf), f), pl.M(46.5f * f));
-        path.cubicTo(tg4.i((Float) gkcVar.a(valueOf), f), pl.M(45.31f * f), tg4.i((Float) gkcVar.a(valueOf), f), pl.M(28.38f * f), tg4.i((Float) gkcVar.a(valueOf), f), pl.M(27.32f * f));
-        path.cubicTo(tg4.i((Float) gkcVar.a(valueOf), f), pl.M(26.26f * f), tg4.i((Float) gkcVar.a(Float.valueOf(47.5f)), f), pl.M(25.24f * f), tg4.i((Float) gkcVar.a(Float.valueOf(46.82f)), f), pl.M(f2));
-        path.close();
+            if (Color.alpha(t0) != 255) {
+                return qo2.f(this.A, t0, this.z);
+            }
+        }
+        return t0;
     }
 
-    public final void c(Canvas canvas, asb asbVar, float f) {
-        float f2;
-        float f3;
-        canvas.save();
-        canvas.translate(f, f);
-        float width = getBounds().width() / 2.0f;
-        float f4 = 6.0f;
-        if (this.x) {
-            f2 = -7.0f;
-        } else {
-            f2 = 6.0f;
+    public final void d() {
+        this.a.invalidate();
+        if (getCallback() != null) {
+            getCallback().invalidateDrawable(this);
         }
-        float M = width + pl.M(f2);
-        float height = getBounds().height() / 2.0f;
-        if (this.x) {
-            f4 = 5.0f;
-        }
-        float M2 = height - pl.M(f4);
-        if (this.x) {
-            f3 = -45.0f;
-        } else {
-            f3 = 45.0f;
-        }
-        canvas.rotate(f3, M, M2);
-        float min = Math.min(1.0f, pl.M(40.0f) / asbVar.c);
-        canvas.scale(min, min, M, M2);
-        asbVar.c(M - (asbVar.j() / 2.0f), M2 + pl.M(1.0f), 1.0f, this.y, canvas);
-        canvas.restore();
     }
 
     @Override
     public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        canvas.save();
-        canvas.translate(getBounds().right - pl.M(48.0f), getBounds().top);
-        Paint paint = this.r;
-        if (paint.getAlpha() > 0) {
-            paint.setStrokeWidth(pl.M(1.33f) << 1);
-            canvas.drawPath(this.f, paint);
-        }
-        canvas.drawPath(this.f, (Paint) this.b);
-        e7b e7bVar = this.w;
-        float f = this.s;
-        if (e7bVar != null) {
-            float f2 = f * 48.0f;
-            canvas2 = canvas;
-            canvas2.saveLayer(0.0f, 0.0f, pl.M(f2), pl.M(f2), null);
-            this.w.f(0, 0, pl.M(48.0f), pl.M(48.0f));
-            this.w.d();
-            this.w.a(canvas2, -1);
-            this.h.set(this.f);
-            this.h.toggleInverseFillType();
-            canvas2.drawPath(this.h, this.n);
-            canvas2.restore();
-            invalidateSelf();
-        } else {
-            canvas2 = canvas;
-        }
-        if (this.c != null) {
-            um umVar = this.e;
-            float e = umVar.e(false, 1.0f);
-            if (!umVar.i) {
-                this.d = null;
-            }
-            canvas2.save();
-            if (this.d != null && umVar.i) {
-                canvas2.clipPath(this.f);
-                float M = pl.M(f * 64.0f);
-                c(canvas2, this.d, M * e);
-                c(canvas2, this.c, (1.0f - e) * (-M));
-            } else {
-                c(canvas2, this.c, 0.0f);
-            }
-            canvas2.restore();
-        }
-        canvas2.restore();
+        b(canvas, 0.0f);
     }
 
-    public final void e(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop, boolean z, boolean z2) {
-        boolean z3;
-        float f;
-        float f2;
-        float f3;
-        Paint paint = (Paint) this.b;
-        if (stargiftattributebackdrop == null) {
-            paint.setShader(null);
+    public final void e(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {
+        if (this.h != stargiftattributebackdrop) {
+            this.j = null;
+        }
+        this.h = stargiftattributebackdrop;
+        d();
+    }
+
+    public final void f(TL_stars.starGiftAttributePattern stargiftattributepattern) {
+        this.D = 0L;
+        m15 m15Var = this.l;
+        if (stargiftattributepattern == null) {
+            m15Var.g(null, false);
             return;
         }
-        if (this.x) {
-            z3 = !z;
-        } else {
-            z3 = z;
+        m15Var.i(stargiftattributepattern.document, false);
+        TLRPC.Document document = stargiftattributepattern.document;
+        if (document != null) {
+            this.D = document.id;
         }
-        float M = pl.M(48.0f);
-        float M2 = pl.M(48.0f);
-        int i = stargiftattributebackdrop.center_color | (-16777216);
-        float f4 = -0.1f;
-        float f5 = 0.05f;
-        if (z3) {
-            f = -0.15f;
-            f2 = 0.07f;
-        } else {
-            f = -0.1f;
-            f2 = 0.05f;
+    }
+
+    public final void g(boolean z, boolean z2) {
+        if (this.q == z) {
+            return;
         }
-        float f6 = 0.125f;
-        float f7 = 0.0f;
-        if (z2) {
-            f3 = 0.125f;
-        } else {
-            f3 = 0.0f;
-        }
-        int a = lvb.a(f2, f - f3, i);
-        int i2 = stargiftattributebackdrop.edge_color | (-16777216);
-        if (z3) {
-            f4 = -0.15f;
-            f5 = 0.07f;
-        }
+        this.q = z;
         if (!z2) {
-            f6 = 0.0f;
+            this.s.a(z);
         }
-        int[] iArr = {a, lvb.a(f5, f4 - f6, i2)};
-        float f8 = 1.0f;
-        if (!z3) {
-            f7 = 1.0f;
-            f8 = 0.0f;
-        }
-        paint.setShader(new LinearGradient(0.0f, 0.0f, M, M2, iArr, new float[]{f8, f7}, Shader.TileMode.CLAMP));
+        d();
     }
 
-    public final void f(int i) {
-        Paint paint = (Paint) this.b;
-        paint.setShader(null);
-        paint.setColor(i);
+    @Override
+    public final int getOpacity() {
+        return -2;
     }
 
-    public final void g() {
-        Path path = this.f;
-        this.x = true;
-        d(path, this.s, true);
+    @Override
+    public final boolean getPadding(Rect rect) {
+        rect.set(ul.M(3.33f), ul.M(4.0f), ul.M(3.33f), ul.M(4.0f));
+        return true;
     }
 
-    public final void h(int i, String str, boolean z) {
-        Typeface typeface = null;
-        this.d = null;
-        this.e.e(true, 1.0f);
-        float f = i;
-        if (z) {
-            typeface = pl.o();
+    public final void h(int[] iArr) {
+        if (this.m == iArr) {
+            return;
         }
-        this.c = new asb(str, f, typeface);
-        invalidateSelf();
+        this.m = iArr;
+        this.n = null;
+        d();
     }
 
-    public final void i(int i, String str) {
-        asb asbVar = this.c;
-        if (asbVar == null) {
-            h(i, str, true);
-        } else if (TextUtils.equals(asbVar.i(), str)) {
-        } else {
-            this.d = this.c;
-            this.c = new asb(str, i, pl.o());
-            this.e.e(true, 0.0f);
-            invalidateSelf();
-        }
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

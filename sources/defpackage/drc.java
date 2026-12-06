@@ -1,21 +1,39 @@
 package defpackage;
 
-import android.opengl.EGLContext;
-import org.webrtc.EglBase14;
-public final class drc implements EglBase14.Context {
-    public final EGLContext a;
+import android.graphics.Rect;
+import android.os.Build;
+import android.util.Log;
+import android.view.View;
+import java.lang.reflect.Method;
+import java.util.WeakHashMap;
+public abstract class drc {
+    public static final Method a;
+    public static final boolean b;
 
-    public drc(EGLContext eGLContext) {
-        this.a = eGLContext;
+    static {
+        boolean z;
+        if (Build.VERSION.SDK_INT >= 27) {
+            z = true;
+        } else {
+            z = false;
+        }
+        b = z;
+        try {
+            Method declaredMethod = View.class.getDeclaredMethod("computeFitSystemWindows", Rect.class, Rect.class);
+            a = declaredMethod;
+            if (!declaredMethod.isAccessible()) {
+                declaredMethod.setAccessible(true);
+            }
+        } catch (NoSuchMethodException unused) {
+            Log.d("ViewUtils", "Could not find method computeFitSystemWindows. Oh well.");
+        }
     }
 
-    @Override
-    public final long getNativeEglContext() {
-        return this.a.getNativeHandle();
-    }
-
-    @Override
-    public final EGLContext getRawContext() {
-        return this.a;
+    public static boolean a(View view) {
+        WeakHashMap weakHashMap = gpc.a;
+        if (view.getLayoutDirection() == 1) {
+            return true;
+        }
+        return false;
     }
 }

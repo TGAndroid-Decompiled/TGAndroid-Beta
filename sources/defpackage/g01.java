@@ -1,54 +1,66 @@
 package defpackage;
 
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class g01 implements Runnable {
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.os.Bundle;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public abstract class g01 extends FrameLayout {
     public final byte a;
-    public final Object b;
-    public final int c;
-    public final int d;
-    public final Object e;
-    public final Object f;
+    public final ImageView b;
+    public final ImageView c;
+    public final f01 d;
 
-    public g01(int i, TLRPC.User user, TLRPC.Document document, int i2, xu0 xu0Var) {
-        this.a = (byte) 9;
-        this.c = i;
-        this.b = user;
-        this.f = document;
-        this.d = i2;
-        this.e = xu0Var;
+    public g01(Context context) {
+        super(context);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        addView(imageView, n0f.d(24, 24.0f, 51, 17.0f, 12.0f, 0.0f, 0.0f));
+        f01 f01Var = new f01(context, true, null, (byte) 0);
+        this.d = f01Var;
+        f01Var.setReportChanges(true);
+        f01Var.setDelegate(new v35(this, (byte) 10));
+        f01Var.setImportantForAccessibility(2);
+        addView(f01Var, n0f.d(-1, 38.0f, 51, 54.0f, 5.0f, 54.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        addView(imageView2, n0f.d(24, 24.0f, 53, 0.0f, 12.0f, 17.0f, 0.0f));
+        imageView.setImageResource(2131232083);
+        imageView2.setImageResource(2131232082);
+        this.a = (byte) 48;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g01.run():void");
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        int i = svb.m6;
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        qwb.s(this.b, i, null, mode);
+        qwb.s(this.c, i, null, mode);
     }
 
-    public g01(w01 w01Var, int i, Object obj, int i2, n01 n01Var, byte b) {
-        this.a = b;
-        this.b = w01Var;
-        this.c = i;
-        this.f = obj;
-        this.d = i2;
-        this.e = n01Var;
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.d.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
     }
 
-    public g01(Object obj, Object obj2, int i, Object obj3, int i2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.f = obj2;
-        this.c = i;
-        this.e = obj3;
-        this.d = i2;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(this.a), 1073741824));
     }
 
-    public g01(MediaController mediaController, int i, TLRPC.TL_error tL_error, TLObject tLObject, int i2) {
-        this.a = (byte) 2;
-        this.b = mediaController;
-        this.c = i;
-        this.f = tL_error;
-        this.e = tLObject;
-        this.d = i2;
+    @Override
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        if (!super.performAccessibilityAction(i, bundle) && !this.d.getSeekBarAccessibilityDelegate().g(this, i, bundle)) {
+            return false;
+        }
+        return true;
+    }
+
+    public void setProgress(float f) {
+        this.d.setProgress(f);
     }
 }

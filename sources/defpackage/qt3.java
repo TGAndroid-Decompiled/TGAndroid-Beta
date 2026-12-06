@@ -1,12 +1,20 @@
 package defpackage;
+
+import java.util.UUID;
 public interface qt3 {
-    void I(int i, d47 d47Var);
+    UUID a();
 
-    void N(int i, d47 d47Var, gl2 gl2Var);
+    boolean b();
 
-    void a(int i, d47 d47Var, Exception exc);
+    void c(tt3 tt3Var);
 
-    void n(int i, d47 d47Var, int i2);
+    void d(tt3 tt3Var);
 
-    void y(int i, d47 d47Var);
+    int e();
+
+    boolean f(String str);
+
+    pt3 g();
+
+    tu4 h();
 }

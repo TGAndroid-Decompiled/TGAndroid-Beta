@@ -1,64 +1,60 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
+import android.os.Handler;
 import android.os.Looper;
-public final class ggd extends w35 {
-    public final urb F;
+import android.os.Message;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class ggd implements Handler.Callback {
+    public final sg9 a;
+    public final ag9 n;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public volatile boolean e = false;
+    public final AtomicInteger f = new AtomicInteger(0);
+    public boolean h = false;
+    public final Object r = new Object();
 
-    public ggd(Context context, Looper looper, jg4 jg4Var, urb urbVar, d45 d45Var, e45 e45Var) {
-        super(270, jg4Var, d45Var, e45Var, context, looper);
-        this.F = urbVar;
+    public ggd(Looper looper, sg9 sg9Var) {
+        this.a = sg9Var;
+        this.n = new ag9(looper, this);
     }
 
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final void a(k45 k45Var) {
+        r4f.h(k45Var);
+        synchronized (this.r) {
+            ArrayList arrayList = this.d;
+            if (arrayList.contains(k45Var)) {
+                String valueOf = String.valueOf(k45Var);
+                StringBuilder sb = new StringBuilder(valueOf.length() + 67);
+                sb.append("registerConnectionFailedListener(): listener ");
+                sb.append(valueOf);
+                sb.append(" is already registered");
+                Log.w("GmsClientEvents", sb.toString());
+            } else {
+                arrayList.add(k45Var);
+            }
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
-        if (queryLocalInterface instanceof xfd) {
-            return (xfd) queryLocalInterface;
+    }
+
+    @Override
+    public final boolean handleMessage(Message message) {
+        int i = message.what;
+        if (i == 1) {
+            j45 j45Var = (j45) message.obj;
+            synchronized (this.r) {
+                if (this.e && this.a.l() && this.b.contains(j45Var)) {
+                    j45Var.onConnected(null);
+                }
+            }
+            return true;
         }
-        return new bcd(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
-    }
-
-    @Override
-    public final ab4[] f() {
-        return ard.c;
-    }
-
-    @Override
-    public final Bundle h() {
-        urb urbVar = this.F;
-        urbVar.getClass();
-        Bundle bundle = new Bundle();
-        String str = urbVar.a;
-        if (str != null) {
-            bundle.putString("api", str);
-        }
-        return bundle;
-    }
-
-    @Override
-    public final int i() {
-        return 203400000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.common.telemetry.service.START";
-    }
-
-    @Override
-    public final boolean p() {
-        return true;
+        StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 34);
+        sb.append("Don't know how to handle message: ");
+        sb.append(i);
+        Log.wtf("GmsClientEvents", sb.toString(), new Exception());
+        return false;
     }
 }

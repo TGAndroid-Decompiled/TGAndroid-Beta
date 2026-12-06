@@ -1,49 +1,31 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-public final class oyc extends Drawable {
-    public final Paint a = new Paint(1);
-    private final Path b = new Path();
-    public final RectF c = new RectF();
-    public final float[] d = {pl.M(24.0f), pl.M(24.0f), pl.M(24.0f), pl.M(24.0f), 0.0f, 0.0f, 0.0f, 0.0f};
+import android.content.Context;
+import android.view.View;
+public final class oyc extends xfc {
+    public static final int b = 0;
 
-    @Override
-    public final void draw(Canvas canvas) {
-        canvas.drawPath(this.b, this.a);
+    static {
+        xfc.h(new xfc());
     }
 
     @Override
-    public final int getOpacity() {
-        return -3;
+    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
+        ((pyc) view).a(yfcVar.k, yfcVar.m, yfcVar.n);
     }
 
     @Override
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        RectF rectF = this.c;
-        rectF.set(rect);
-        this.b.reset();
-        this.b.addRoundRect(rectF, this.d, Path.Direction.CW);
-        this.a.setShader(new LinearGradient(0.0f, rect.top, 0.0f, rect.bottom, new int[]{-16216082, -12207881}, new float[]{0.15f, 0.53f}, Shader.TileMode.CLAMP));
+    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
+        return new pyc(context, nvbVar);
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-        invalidateSelf();
+    public final boolean f() {
+        return false;
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-        invalidateSelf();
+    public final boolean g() {
+        return true;
     }
 }

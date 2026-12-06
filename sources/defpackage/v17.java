@@ -1,17 +1,26 @@
 package defpackage;
 
-import android.media.MediaDescription;
-import android.media.session.MediaSession;
-public abstract class v17 {
-    public static MediaSession.QueueItem a(MediaDescription mediaDescription, long j) {
-        return new MediaSession.QueueItem(mediaDescription, j);
+import android.media.session.MediaSessionManager;
+import android.text.TextUtils;
+public class v17 extends u17 {
+    @Override
+    public final f37 c() {
+        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
+        ?? obj = new Object();
+        String packageName = currentControllerInfo.getPackageName();
+        if (packageName != null) {
+            if (!TextUtils.isEmpty(packageName)) {
+                obj.a = new i37(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
+                return obj;
+            }
+            eg6.i("packageName should be nonempty");
+            return null;
+        }
+        i8d.i("package shouldn't be null");
+        return null;
     }
 
-    public static MediaDescription b(MediaSession.QueueItem queueItem) {
-        return queueItem.getDescription();
-    }
-
-    public static long c(MediaSession.QueueItem queueItem) {
-        return queueItem.getQueueId();
+    @Override
+    public final void d(f37 f37Var) {
     }
 }

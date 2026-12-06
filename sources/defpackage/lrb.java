@@ -1,88 +1,74 @@
 package defpackage;
+public final class lrb {
+    public static final lrb d;
+    public static final lrb e;
+    public static final lrb f;
+    public static final lrb g;
+    public static final lrb h;
+    public static final lrb i;
+    public final float[] a;
+    public final float[] b;
+    public final float[] c;
 
-import java.util.ArrayList;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class lrb implements Runnable {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-
-    public lrb(int i, String str, VoIPService voIPService, TLObject tLObject, TLRPC.TL_error tL_error) {
-        this.a = (byte) 1;
-        this.c = voIPService;
-        this.d = tLObject;
-        this.b = i;
-        this.e = str;
-        this.f = tL_error;
+    static {
+        lrb lrbVar = new lrb();
+        d = lrbVar;
+        float[] fArr = lrbVar.b;
+        fArr[0] = 0.55f;
+        fArr[1] = 0.74f;
+        float[] fArr2 = lrbVar.a;
+        fArr2[0] = 0.35f;
+        fArr2[1] = 1.0f;
+        lrb lrbVar2 = new lrb();
+        e = lrbVar2;
+        float[] fArr3 = lrbVar2.b;
+        fArr3[0] = 0.3f;
+        fArr3[1] = 0.5f;
+        fArr3[2] = 0.7f;
+        float[] fArr4 = lrbVar2.a;
+        fArr4[0] = 0.35f;
+        fArr4[1] = 1.0f;
+        lrb lrbVar3 = new lrb();
+        f = lrbVar3;
+        float[] fArr5 = lrbVar3.b;
+        fArr5[1] = 0.26f;
+        fArr5[2] = 0.45f;
+        float[] fArr6 = lrbVar3.a;
+        fArr6[0] = 0.35f;
+        fArr6[1] = 1.0f;
+        lrb lrbVar4 = new lrb();
+        g = lrbVar4;
+        float[] fArr7 = lrbVar4.b;
+        fArr7[0] = 0.55f;
+        fArr7[1] = 0.74f;
+        float[] fArr8 = lrbVar4.a;
+        fArr8[1] = 0.3f;
+        fArr8[2] = 0.4f;
+        lrb lrbVar5 = new lrb();
+        h = lrbVar5;
+        float[] fArr9 = lrbVar5.b;
+        fArr9[0] = 0.3f;
+        fArr9[1] = 0.5f;
+        fArr9[2] = 0.7f;
+        float[] fArr10 = lrbVar5.a;
+        fArr10[1] = 0.3f;
+        fArr10[2] = 0.4f;
+        lrb lrbVar6 = new lrb();
+        i = lrbVar6;
+        float[] fArr11 = lrbVar6.b;
+        fArr11[1] = 0.26f;
+        fArr11[2] = 0.45f;
+        float[] fArr12 = lrbVar6.a;
+        fArr12[1] = 0.3f;
+        fArr12[2] = 0.4f;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        int i = this.b;
-        Object obj4 = this.c;
-        switch (b) {
-            case 0:
-                orb orbVar = (orb) obj4;
-                ArrayList arrayList = (ArrayList) obj3;
-                lm6 lm6Var = (lm6) obj2;
-                lm6 lm6Var2 = (lm6) obj;
-                ArrayList arrayList2 = orbVar.o;
-                lm6 lm6Var3 = orbVar.i;
-                lm6 lm6Var4 = orbVar.h;
-                ArrayList arrayList3 = orbVar.g;
-                if (i == orbVar.c) {
-                    arrayList3.clear();
-                    arrayList3.addAll(arrayList);
-                    lm6Var4.b();
-                    for (int i2 = 0; i2 < lm6Var.m(); i2++) {
-                        lm6Var4.k(lm6Var.j(i2), (TLRPC.User) lm6Var.n(i2));
-                    }
-                    lm6Var3.b();
-                    for (int i3 = 0; i3 < lm6Var2.m(); i3++) {
-                        lm6Var3.k(lm6Var2.j(i3), (TLRPC.Chat) lm6Var2.n(i3));
-                    }
-                    orbVar.e = true;
-                    orbVar.f = false;
-                    if (orbVar.d == 0 && !arrayList3.isEmpty()) {
-                        orbVar.d = ((Long) arrayList3.get(0)).longValue();
-                    }
-                    ArrayList arrayList4 = new ArrayList(arrayList2);
-                    arrayList2.clear();
-                    for (int i4 = 0; i4 < arrayList4.size(); i4++) {
-                        mrb mrbVar = (mrb) arrayList4.get(i4);
-                        orbVar.c(mrbVar.a, mrbVar.b);
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                ((VoIPService) obj4).lambda$startConferenceGroupCall$36((TLObject) obj3, i, (String) obj2, (TLRPC.TL_error) obj);
-                return;
-            default:
-                pc0 pc0Var = (pc0) obj3;
-                TLRPC.User user = (TLRPC.User) obj2;
-                ((int[]) obj4)[0] = i;
-                pc0Var.q(user);
-                ((bf0) obj).g(user, pc0Var);
-                return;
-        }
-    }
-
-    public lrb(Object obj, int i, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = obj4;
+    public lrb() {
+        this.a = r1;
+        this.b = r2;
+        this.c = r0;
+        float[] fArr = {0.0f, 0.5f, 1.0f};
+        float[] fArr2 = {0.0f, 0.5f, 1.0f};
+        float[] fArr3 = {0.24f, 0.52f, 0.24f};
     }
 }

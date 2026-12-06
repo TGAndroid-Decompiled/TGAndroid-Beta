@@ -1,25 +1,28 @@
 package defpackage;
 public final class mc6 {
     public final Object a;
-    public m41 b = new m41();
-    public boolean c;
-    public boolean d;
+    public final String b;
 
-    public mc6(Object obj) {
+    public mc6(Object obj, String str) {
         this.a = obj;
+        this.b = str;
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        if (this != obj) {
+            if (obj instanceof mc6) {
+                mc6 mc6Var = (mc6) obj;
+                if (this.a == mc6Var.a && this.b.equals(mc6Var.b)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        if (obj != null && mc6.class == obj.getClass()) {
-            return this.a.equals(((mc6) obj).a);
-        }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        return this.a.hashCode();
+        return this.b.hashCode() + (System.identityHashCode(this.a) * 31);
     }
 }

@@ -1,93 +1,32 @@
 package defpackage;
+public enum uv8 {
+    d(2131231159, 2131232518, "MESSAGE"),
+    e(2131231160, 2131232519, "NOTIFICATION_MUTE"),
+    f(2131231166, 2131232524, "NOTIFICATION_UNMUTE"),
+    h(2131231159, 2131232518, "DISCUSS"),
+    n(2131231222, 2131231510, "GIFT"),
+    r(2131230863, 2131232371, "SHARE"),
+    s(2131231156, 2131232515, "CALL"),
+    w(2131231167, 2131232525, "VIDEO"),
+    x(2131231158, 2131232517, "JOIN"),
+    y(2131232699, 2131232341, "REPORT"),
+    E(2131231627, 2131231627, "LEAVE"),
+    F(2131231640, 2131231640, "VOICE_CHAT"),
+    G(2131231640, 2131231640, "STREAM"),
+    H(2131231165, 2131232523, "STORY"),
+    I(2131231164, 2131232522, "STOP"),
+    J(2131231161, 2131232520, "SET_PHOTO"),
+    EF16(2131231157, 2131232516, "EDIT_USERNAME"),
+    K(2131231157, 2131232516, "EDIT_INFO"),
+    L(2131231163, 2131232521, "SETTINGS");
+    
+    public final int a;
+    public final int b;
+    public final int c;
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.content.Intent;
-import android.graphics.RectF;
-import android.net.Uri;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class uv8 implements Runnable {
-    public final byte a;
-    public final ProfileActivity b;
-    public final TLRPC.User c;
-
-    public uv8(ProfileActivity profileActivity, TLRPC.User user, byte b) {
-        this.a = b;
-        this.b = profileActivity;
-        this.c = user;
-    }
-
-    @Override
-    public final void run() {
-        boolean z;
-        boolean z2;
-        switch (this.a) {
-            case 0:
-                ProfileActivity profileActivity = this.b;
-                TLRPC.User user = this.c;
-                RectF rectF = ProfileActivity.a7;
-                profileActivity.presentFragment(bw1.ga(user.id));
-                return;
-            case 1:
-                ProfileActivity profileActivity2 = this.b;
-                TLRPC.User user2 = this.c;
-                RectF rectF2 = ProfileActivity.a7;
-                if (profileActivity2.getParentActivity() != null) {
-                    TLRPC.UserFull userFull = profileActivity2.w2;
-                    if (userFull != null && userFull.video_calls_available) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    psc.m(user2, false, z, profileActivity2.getParentActivity(), profileActivity2.w2, profileActivity2.getAccountInstance());
-                    return;
-                }
-                return;
-            case 2:
-                ProfileActivity profileActivity3 = this.b;
-                TLRPC.User user3 = this.c;
-                RectF rectF3 = ProfileActivity.a7;
-                if (profileActivity3.getParentActivity() != null) {
-                    TLRPC.UserFull userFull2 = profileActivity3.w2;
-                    if (userFull2 != null && userFull2.video_calls_available) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    psc.m(user3, true, z2, profileActivity3.getParentActivity(), profileActivity3.w2, profileActivity3.getAccountInstance());
-                    return;
-                }
-                return;
-            case 3:
-                ProfileActivity profileActivity4 = this.b;
-                TLRPC.User user4 = this.c;
-                RectF rectF4 = ProfileActivity.a7;
-                try {
-                    Intent intent = new Intent("android.intent.action.DIAL", Uri.parse("tel:+" + user4.phone));
-                    intent.addFlags(268435456);
-                    profileActivity4.getParentActivity().startActivityForResult(intent, 500);
-                    return;
-                } catch (Exception e) {
-                    ef4.g(e, true);
-                    return;
-                }
-            default:
-                ProfileActivity profileActivity5 = this.b;
-                TLRPC.User user5 = this.c;
-                RectF rectF5 = ProfileActivity.a7;
-                try {
-                    ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", "+" + user5.phone));
-                    if (pl.E3()) {
-                        c41.b0(profileActivity5).i(ag6.M0(2131746969, null)).j();
-                        return;
-                    }
-                    return;
-                } catch (Exception e2) {
-                    ef4.g(e2, true);
-                    return;
-                }
-        }
+    uv8(int i, int i2, String str) {
+        this.a = r2;
+        this.b = i;
+        this.c = i2;
     }
 }

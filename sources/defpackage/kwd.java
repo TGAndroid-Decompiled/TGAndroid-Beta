@@ -1,11 +1,17 @@
 package defpackage;
-public final class kwd {
-    public static final kwd b = new kwd(new jwd("Failure occurred while trying to finish a future.", (byte) 0));
-    public static final kwd c = new kwd(new jwd("Failure.exception is unexpectedly null.", (byte) 1));
-    public final Throwable a;
+public final class kwd implements nx7 {
+    public static final kwd a = new Object();
 
-    public kwd(Throwable th) {
-        th.getClass();
-        this.a = th;
+    static {
+        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

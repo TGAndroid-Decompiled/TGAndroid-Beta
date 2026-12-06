@@ -1,47 +1,63 @@
 package defpackage;
+public final class ug6 implements Runnable {
+    public final byte a;
+    public final lh6 b;
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.tgnet.TLRPC;
-public final class ug6 extends d6 {
-    public final gh6 a;
-
-    public ug6(gh6 gh6Var) {
-        this.a = gh6Var;
+    public ug6(lh6 lh6Var, byte b) {
+        this.a = b;
+        this.b = lh6Var;
     }
 
     @Override
-    public final void b(int i) {
-        gh6 gh6Var = this.a;
-        if (i == -1) {
-            gh6Var.finishFragment();
-            return;
-        }
-        int i2 = 1;
-        if (i == 1) {
-            try {
-                TLRPC.GeoPoint geoPoint = gh6Var.J0.k.media.geo;
-                double d = geoPoint.lat;
-                double d2 = geoPoint._long;
-                gh6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
-            } catch (Exception e) {
-                ef4.g(e, true);
-            }
-        } else if (i == 5) {
-            gh6Var.C0(false);
-        } else if (i == 6) {
-            gh6Var.B0(null);
-        } else if ((i == 2 || i == 3 || i == 4) && gh6Var.F != null) {
-            gh6Var.D0();
-            q45 q45Var = gh6Var.F;
-            if (i != 3) {
-                if (i == 4) {
-                    i2 = 2;
-                } else {
-                    i2 = 0;
+    public final void run() {
+        byte b = this.a;
+        lh6 lh6Var = this.b;
+        switch (b) {
+            case 0:
+                lh6Var.u0();
+                return;
+            case 1:
+                bo5 bo5Var = lh6Var.G;
+                if (bo5Var != null) {
+                    lh6Var.F.h(bo5Var);
+                    lh6Var.G = null;
+                    return;
                 }
-            }
-            q45Var.j(i2);
+                return;
+            case 2:
+                lh6Var.x0();
+                return;
+            case 3:
+                lh6Var.getLocationController().o(0, lh6Var.m0, true);
+                lh6Var.y = false;
+                return;
+            case 4:
+                w45 w45Var = lh6Var.F;
+                if (w45Var != null) {
+                    w45Var.n(ul.M(70.0f), 0, ul.M(70.0f), lh6Var.o0());
+                }
+                if (!lh6Var.O.getRadiusSet()) {
+                    double d = lh6Var.M;
+                    int i = (d > 0.0d ? 1 : (d == 0.0d ? 0 : -1));
+                    xp4 xp4Var = lh6Var.L;
+                    if (i > 0) {
+                        xp4Var.I(d);
+                    } else if (xp4Var != null) {
+                        xp4Var.C();
+                        lh6Var.L = null;
+                    }
+                }
+                lh6Var.O = null;
+                return;
+            case 5:
+                lh6Var.D0();
+                return;
+            case 6:
+                lh6Var.D0();
+                return;
+            default:
+                ul.e3(new ug6(lh6Var, (byte) 1));
+                return;
         }
     }
 }

@@ -1,78 +1,47 @@
 package defpackage;
 
-import android.os.SystemClock;
-public final class kt2 {
-    public final eob a;
-    public boolean b;
+import java.io.Serializable;
+import java.util.Arrays;
+import java.util.Comparator;
+public final class kt2 extends r08 implements Serializable {
+    public final Comparator[] a;
 
-    public kt2() {
-        this(eob.a);
+    public kt2(h61 h61Var, h61 h61Var2) {
+        this.a = new Comparator[]{h61Var, h61Var2};
     }
 
-    public final synchronized void a() {
-        while (!this.b) {
-            this.a.getClass();
-            wait();
-        }
-    }
-
-    public final synchronized void b() {
-        boolean z = false;
-        while (!this.b) {
-            try {
-                this.a.getClass();
-                wait();
-            } catch (InterruptedException unused) {
-                z = true;
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        int i = 0;
+        while (true) {
+            Comparator[] comparatorArr = this.a;
+            if (i >= comparatorArr.length) {
+                return 0;
             }
-        }
-        if (z) {
-            Thread.currentThread().interrupt();
-        }
-    }
-
-    public final synchronized boolean c(long j) {
-        if (j <= 0) {
-            return this.b;
-        }
-        this.a.getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j2 = j + elapsedRealtime;
-        if (j2 < elapsedRealtime) {
-            b();
-        } else {
-            boolean z = false;
-            while (!this.b && elapsedRealtime < j2) {
-                try {
-                    this.a.getClass();
-                    wait(j2 - elapsedRealtime);
-                } catch (InterruptedException unused) {
-                    z = true;
-                }
-                this.a.getClass();
-                elapsedRealtime = SystemClock.elapsedRealtime();
+            int compare = comparatorArr[i].compare(obj, obj2);
+            if (compare != 0) {
+                return compare;
             }
-            if (z) {
-                Thread.currentThread().interrupt();
-            }
+            i++;
         }
-        return this.b;
     }
 
-    public final synchronized void d() {
-        this.b = false;
-    }
-
-    public final synchronized boolean e() {
-        if (this.b) {
-            return false;
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        this.b = true;
-        notifyAll();
-        return true;
+        if (obj instanceof kt2) {
+            return Arrays.equals(this.a, ((kt2) obj).a);
+        }
+        return false;
     }
 
-    public kt2(eob eobVar) {
-        this.a = eobVar;
+    public final int hashCode() {
+        return Arrays.hashCode(this.a);
+    }
+
+    public final String toString() {
+        return f10.k(new StringBuilder("Ordering.compound("), Arrays.toString(this.a), ")");
     }
 }

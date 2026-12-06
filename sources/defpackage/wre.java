@@ -1,121 +1,55 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class wre extends rhc {
-    public final byte b;
+import java.util.Arrays;
+public final class wre extends use {
+    public final long a;
 
-    public wre(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    public wre(long j) {
+        this.a = j;
     }
 
     @Override
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
+    public final int compareTo(Object obj) {
+        use useVar = (use) obj;
+        if (zza() != useVar.zza()) {
+            return zza() - useVar.zza();
         }
+        int i = (Math.abs(this.a) > Math.abs(((wre) useVar).a) ? 1 : (Math.abs(this.a) == Math.abs(((wre) useVar).a) ? 0 : -1));
+        if (i < 0) {
+            return -1;
+        }
+        if (i > 0) {
+            return 1;
+        }
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && wre.class == obj.getClass() && this.a == ((wre) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
+    }
+
+    public final String toString() {
+        return Long.toString(this.a);
     }
 
     @Override
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
+    public final int zza() {
+        byte b;
+        if (this.a >= 0) {
+            b = 0;
+        } else {
+            b = 32;
         }
-    }
-
-    @Override
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (kse.g) {
-                    kse.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    kse.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (kse.g) {
-                    kse.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    kse.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (kse.g) {
-                    kse.c(obj, j, b);
-                    return;
-                } else {
-                    kse.d(obj, j, b);
-                    return;
-                }
-            default:
-                if (kse.g) {
-                    kse.c(obj, j, b);
-                    return;
-                } else {
-                    kse.d(obj, j, b);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-        }
-    }
-
-    @Override
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-        }
-    }
-
-    @Override
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (kse.g) {
-                    return kse.j(obj, j);
-                }
-                return kse.k(obj, j);
-            default:
-                if (kse.g) {
-                    return kse.j(obj, j);
-                }
-                return kse.k(obj, j);
-        }
+        return use.c(b);
     }
 }

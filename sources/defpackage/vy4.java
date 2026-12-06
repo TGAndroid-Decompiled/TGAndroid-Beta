@@ -1,25 +1,25 @@
 package defpackage;
-
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class vy4 implements s7b {
-    public final TaskCompletionSource a;
-
-    public vy4(TaskCompletionSource taskCompletionSource) {
-        this.a = taskCompletionSource;
-    }
-
-    @Override
-    public final boolean a(Exception exc) {
-        return false;
-    }
-
-    @Override
-    public final boolean b(gb0 gb0Var) {
-        int i = gb0Var.b;
-        if (i == 3 || i == 4 || i == 5) {
-            this.a.trySetResult(gb0Var.a);
-            return true;
+public final class vy4 extends wy4 {
+    public vy4(CharSequence charSequence, byte b) {
+        super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION");
+        switch (b) {
+            case 2:
+                super(charSequence, "android.credentials.GetCredentialException.TYPE_UNKNOWN");
+                return;
+            case 3:
+                super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_UNSUPPORTED_EXCEPTION");
+                return;
+            default:
+                return;
         }
-        return false;
+    }
+
+    public vy4(CharSequence charSequence, String str) {
+        super(charSequence, str);
+        if (str.length() > 0) {
+            return;
+        }
+        eg6.i("type must not be empty");
+        throw null;
     }
 }

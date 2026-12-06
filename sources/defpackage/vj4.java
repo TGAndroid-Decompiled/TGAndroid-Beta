@@ -1,65 +1,33 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.HashSet;
-public final class vj4 extends View implements evb {
-    public final un a;
-    public hm0 b;
-    public String c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class vj4 extends AnimatorListenerAdapter {
+    public final byte a = 0;
+    public final e52 b;
 
-    public vj4(Activity activity) {
-        super(activity);
-        un unVar = new un(true, false, false);
-        this.a = unVar;
-        unVar.u(-1);
-        unVar.b = 17;
-        unVar.x(pl.o());
-        unVar.w(pl.M(14.0f));
-        unVar.setCallback(this);
+    public vj4(e52 e52Var) {
+        this.b = e52Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        un unVar = this.a;
-        int O = (int) (pl.O(30.0f) + unVar.c());
-        int width = (getWidth() - O) / 2;
-        int i = O + width;
-        hm0 hm0Var = this.b;
-        if (hm0Var != null) {
-            hm0Var.setBounds(width, 0, i, getHeight());
-            this.b.draw(canvas);
-        }
-        unVar.draw(canvas);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.setBounds(0, 0, i, i2);
-    }
-
-    @Override
-    public final void updateColors() {
-        hm0 hm0Var = this.b;
-        if (hm0Var != null) {
-            hm0Var.updateColors();
-            invalidate();
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        e52 e52Var = this.b;
+        switch (b) {
+            case 0:
+                ((gk4) e52Var.d).m0.e();
+                return;
+            default:
+                wn4 wn4Var = e52Var.b;
+                wn4Var.setAlpha(1.0f);
+                pe9.w0(wn4Var);
+                ((gk4) e52Var.d).b.removeView(wn4Var);
+                return;
         }
     }
 
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (!super.verifyDrawable(drawable) && drawable != this.a) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public vj4(e52 e52Var, pe9 pe9Var) {
+        this.b = e52Var;
     }
 }

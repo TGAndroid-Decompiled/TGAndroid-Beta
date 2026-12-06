@@ -1,36 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import org.telegram.tgnet.tl.TL_stats;
-public final class d9b extends bf0 {
-    public final hvb H;
-    public final f9b I;
+import org.telegram.tgnet.TLRPC;
+public final class d9b implements if2 {
+    public final TLRPC.TL_chatChannelParticipant a;
+    public final boolean b;
+    public final boolean[] c;
 
-    public d9b(f9b f9bVar, Context context, hvb hvbVar) {
-        super(context);
-        this.I = f9bVar;
-        this.H = hvbVar;
+    public d9b(TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant, boolean z, boolean[] zArr) {
+        this.a = tL_chatChannelParticipant;
+        this.b = z;
+        this.c = zArr;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int M;
-        f9b f9bVar = this.I;
-        aeb aebVar = f9bVar.r;
-        z8b z8bVar = f9bVar.w;
-        if (z8bVar != null && (z8bVar.a instanceof TL_stats.TL_postInteractionCountersStory)) {
-            float M2 = pl.M(1.0f);
-            aebVar.F.set(M2, M2, getMeasuredWidth() - M, getMeasuredHeight() - M);
-            aebVar.a = false;
-            aebVar.b = false;
-            aebVar.v = true;
-            aebVar.o = false;
-            aebVar.z = 1;
-            aebVar.J = this.H;
-            deb.h(0L, canvas, this.a, aebVar);
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = this.a;
+        if (i == 0) {
+            TLRPC.ChannelParticipant channelParticipant = tL_chatChannelParticipant.channelParticipant;
+            channelParticipant.admin_rights = null;
+            channelParticipant.rank = "";
             return;
         }
-        super.onDraw(canvas);
+        TLRPC.ChannelParticipant channelParticipant2 = tL_chatChannelParticipant.channelParticipant;
+        channelParticipant2.admin_rights = tL_chatAdminRights;
+        channelParticipant2.rank = str;
+        if (this.b) {
+            this.c[0] = true;
+        }
+    }
+
+    @Override
+    public final void a(TLRPC.User user) {
     }
 }

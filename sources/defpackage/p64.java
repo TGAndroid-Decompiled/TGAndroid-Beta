@@ -1,42 +1,90 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.AbstractMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_ephemeral;
-import org.telegram.tgnet.tl.TL_update;
-public final class p64 {
-    public final n64 a = new n64();
-    public final n64 b = new n64();
-    public final o64 c = new n64();
-    public final o64 d = new n64();
-    public final o64 e = new n64();
+import java.io.Serializable;
+public final class p64 extends z2 implements o64, Serializable {
+    public final Enum[] a;
 
-    public final void a(TL_update.TL_updateEditEphemeralMessage tL_updateEditEphemeralMessage, int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2) {
-        TL_ephemeral.EphemeralMessage ephemeralMessage = tL_updateEditEphemeralMessage.message;
-        if (ephemeralMessage.anchor_msg_id != 0) {
-            this.e.a.add(ephemeralMessage);
-        } else if (ephemeralMessage.welcome) {
-            TLRPC.TL_message b = q64.b(ephemeralMessage);
-            e97 e97Var = new e97(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true);
-            b.edit_date = ConnectionsManager.getInstance(i).getCurrentTime();
-            b.flags |= 32768;
-            this.b.a(ephemeralMessage, b, e97Var);
-        } else {
-            this.d.a.add(ephemeralMessage);
-        }
+    public p64(Enum[] enumArr) {
+        enumArr.getClass();
+        this.a = enumArr;
     }
 
-    public final void b(TL_update.TL_updateNewEphemeralMessage tL_updateNewEphemeralMessage, int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2) {
-        TL_ephemeral.EphemeralMessage ephemeralMessage = tL_updateNewEphemeralMessage.message;
-        if (ephemeralMessage.anchor_msg_id != 0) {
-            this.e.a.add(ephemeralMessage);
-        } else if (ephemeralMessage.welcome) {
-            TLRPC.TL_message b = q64.b(ephemeralMessage);
-            this.a.a(ephemeralMessage, b, new e97(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true));
-        } else {
-            this.c.a.add(ephemeralMessage);
+    @Override
+    public final boolean contains(Object obj) {
+        Enum r2;
+        if (obj instanceof Enum) {
+            Enum r3 = (Enum) obj;
+            int ordinal = r3.ordinal();
+            Enum[] enumArr = this.a;
+            enumArr.getClass();
+            if (ordinal >= 0 && ordinal < enumArr.length) {
+                r2 = enumArr[ordinal];
+            } else {
+                r2 = null;
+            }
+            if (r2 == r3) {
+                return true;
+            }
+            return false;
         }
+        return false;
+    }
+
+    @Override
+    public final Object get(int i) {
+        Enum[] enumArr = this.a;
+        int length = enumArr.length;
+        if (i >= 0 && i < length) {
+            return enumArr[i];
+        }
+        du3.g(f10.h(i, length, "index: ", ", size: "));
+        return null;
+    }
+
+    @Override
+    public final int h() {
+        return this.a.length;
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        Enum r3;
+        if (!(obj instanceof Enum)) {
+            return -1;
+        }
+        Enum r4 = (Enum) obj;
+        int ordinal = r4.ordinal();
+        Enum[] enumArr = this.a;
+        enumArr.getClass();
+        if (ordinal >= 0 && ordinal < enumArr.length) {
+            r3 = enumArr[ordinal];
+        } else {
+            r3 = null;
+        }
+        if (r3 != r4) {
+            return -1;
+        }
+        return ordinal;
+    }
+
+    @Override
+    public final int lastIndexOf(Object obj) {
+        Enum r3;
+        if (!(obj instanceof Enum)) {
+            return -1;
+        }
+        Enum r4 = (Enum) obj;
+        int ordinal = r4.ordinal();
+        Enum[] enumArr = this.a;
+        enumArr.getClass();
+        if (ordinal >= 0 && ordinal < enumArr.length) {
+            r3 = enumArr[ordinal];
+        } else {
+            r3 = null;
+        }
+        if (r3 != r4) {
+            return -1;
+        }
+        return ordinal;
     }
 }

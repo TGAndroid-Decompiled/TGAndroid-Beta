@@ -1,3 +1,3 @@
 package defpackage;
-public final class wq8 extends zx4 {
+public abstract class wq8 {
 }

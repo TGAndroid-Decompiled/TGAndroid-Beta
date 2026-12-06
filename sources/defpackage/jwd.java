@@ -1,15 +1,50 @@
 package defpackage;
-public final class jwd extends Throwable {
-    public final byte a;
 
-    public jwd(String str, byte b) {
-        super(str);
-        this.a = b;
+import java.util.Iterator;
+import java.util.Map;
+public final class jwd extends qvd {
+    public final rwd s;
+
+    public jwd(rwd rwdVar) {
+        super((byte) 4);
+        this.s = rwdVar;
     }
 
     @Override
-    public final Throwable fillInStackTrace() {
-        byte b = this.a;
-        return this;
+    public final bvd B() {
+        return new dwd(this);
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object obj2 = this.s.get(entry.getKey());
+            if (obj2 != null && obj2.equals(entry.getValue())) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final int hashCode() {
+        return mef.a(this.s.entrySet());
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return A().listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        return this.s.d.size();
+    }
+
+    @Override
+    public final rhc u() {
+        return A().listIterator(0);
     }
 }

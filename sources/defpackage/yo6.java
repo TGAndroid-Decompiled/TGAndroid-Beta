@@ -1,15 +1,17 @@
 package defpackage;
-public final class yo6 implements fv4 {
-    public final yi4 a;
-    public final Object b;
-
-    public yo6(yi4 yi4Var, Object obj) {
-        this.a = yi4Var;
-        this.b = obj;
-    }
-
-    @Override
-    public final Object apply(Object obj) {
-        return ((fv4) this.a.b).apply(obj);
+public final class yo6 {
+    public static xo6 a(Object obj, Object obj2) {
+        xo6 xo6Var = (xo6) obj;
+        xo6 xo6Var2 = (xo6) obj2;
+        if (!xo6Var2.isEmpty()) {
+            if (!xo6Var.a) {
+                xo6Var = xo6Var.c();
+            }
+            xo6Var.b();
+            if (!xo6Var2.isEmpty()) {
+                xo6Var.putAll(xo6Var2);
+            }
+        }
+        return xo6Var;
     }
 }

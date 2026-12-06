@@ -1,59 +1,24 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
-public class zr extends ImageView {
-    public Drawable a;
-    private Path b;
-    public int c;
-    public int d;
-
-    public zr(Context context) {
-        super(context);
-        this.b = new Path();
-        this.c = pl.M(5.0f);
-        this.d = pl.M(42.0f);
-    }
-
-    @Override
-    public void draw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.b);
-        canvas.scale((this.d / getWidth()) + 1.0f, (this.d / getHeight()) + 1.0f, getWidth() / 2.0f, getHeight() / 2.0f);
-        super.draw(canvas);
-        canvas.restore();
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            int i = this.c;
-            drawable.setBounds(-i, -i, getWidth() + this.c, getHeight() + this.c);
-            this.a.draw(canvas);
-        }
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.b.rewind();
-        this.b.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f, Path.Direction.CW);
-    }
-
-    public void setBackgroundOuterPadding(int i) {
-        this.d = i;
-    }
-
-    public void setForeground(int i) {
-        this.a = getContext().getDrawable(i);
-        invalidate();
-    }
-
-    public void setOuterPadding(int i) {
-        this.c = i;
-    }
-
-    public void setPadding(int i) {
-        setPadding(i, i, i, i);
+import android.graphics.Typeface;
+import android.widget.TextView;
+import org.telegram.ui.LaunchActivity;
+public final class zr extends u21 {
+    public zr(LaunchActivity launchActivity, s66 s66Var) {
+        super(launchActivity, null);
+        es esVar = new es(getContext());
+        TextView textView = new TextView(getContext());
+        addView(esVar, n0f.i(30.0f, 30.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
+        textView.setGravity(8388611);
+        textView.setPadding(0, ul.M(8.0f), 0, ul.M(8.0f));
+        qwb.X(textView, svb.wj, null);
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(Typeface.SANS_SERIF);
+        addView(textView, n0f.i(-1.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
+        esVar.setImageDrawable(launchActivity.getDrawable(s66Var.b));
+        esVar.setOuterPadding(ul.M(8.0f));
+        esVar.setBackgroundOuterPadding(ul.M(24.0f));
+        esVar.setForeground(s66Var.c);
+        to9.r(null, null, 2131754223, new Object[]{fg6.M0(s66Var.d, null)}, textView);
     }
 }

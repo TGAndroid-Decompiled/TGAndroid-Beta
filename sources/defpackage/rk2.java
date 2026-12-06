@@ -1,28 +1,24 @@
 package defpackage;
+public final class rk2 implements mua {
+    public final pk2 a;
+    public final tk2 b;
 
-import android.view.View;
-public interface rk2 {
-    void E1(View view, float f, float f2);
+    public rk2(tk2 tk2Var, pk2 pk2Var) {
+        this.b = tk2Var;
+        this.a = pk2Var;
+    }
 
-    void I(float f, float f2);
+    @Override
+    public final void j(int i) {
+        tk2 tk2Var = this.b;
+        tk2Var.p1 = i;
+        tk2Var.z0(true);
+    }
 
-    boolean W0(float f, float f2);
-
-    boolean Y0(View view, float f, float f2);
-
-    boolean Z1();
-
-    boolean e0();
-
-    long getLongPressDuration();
-
-    void j(View view, float f, float f2);
-
-    void m(float f, float f2);
-
-    void p0();
-
-    void s(View view, float f, float f2);
-
-    void w0();
+    @Override
+    public final void n() {
+        int measuredHeight = this.b.j1.getMeasuredHeight();
+        pk2 pk2Var = this.a;
+        pk2Var.z(0 - pk2Var.getScrollX(), measuredHeight - pk2Var.getScrollY(), false);
+    }
 }

@@ -1,99 +1,151 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Comparator;
-import java.util.UUID;
-public final class kt3 implements Comparator, Parcelable {
-    public static final Parcelable.Creator<kt3> CREATOR = new f41((byte) 15);
-    public final jt3[] a;
-    public int b;
-    public final String c;
-    public final int d;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Point;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import java.util.WeakHashMap;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+public final class kt3 extends FrameLayout {
+    public fp5 a;
+    public ActionBarLayout b;
+    public boolean c;
+    public final Paint d;
+    public zad e;
+    public uu5 f;
+    public uu5 h;
 
-    public kt3(Parcel parcel) {
-        this.c = parcel.readString();
-        jt3[] jt3VarArr = (jt3[]) parcel.createTypedArray(jt3.CREATOR);
-        String str = wjc.a;
-        this.a = jt3VarArr;
-        this.d = jt3VarArr.length;
-    }
-
-    public final kt3 a(String str) {
-        if (Objects.equals(this.c, str)) {
-            return this;
-        }
-        return new kt3(str, false, this.a);
-    }
-
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        jt3 jt3Var = (jt3) obj;
-        jt3 jt3Var2 = (jt3) obj2;
-        UUID uuid = n61.b;
-        if (uuid.equals(jt3Var.b)) {
-            if (uuid.equals(jt3Var2.b)) {
-                return 0;
-            }
-            return 1;
-        }
-        return jt3Var.b.compareTo(jt3Var2.b);
+    public kt3(Activity activity) {
+        super(activity);
+        this.d = new Paint(1);
+        uu5 uu5Var = uu5.e;
+        this.f = uu5Var;
+        this.h = uu5Var;
+        yv2 yv2Var = new yv2(this, (byte) 28);
+        WeakHashMap weakHashMap = gpc.a;
+        yoc.i(this, yv2Var);
+        setSystemUiVisibility(1280);
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && kt3.class == obj.getClass()) {
-            kt3 kt3Var = (kt3) obj;
-            if (Objects.equals(this.c, kt3Var.c) && Arrays.equals(this.a, kt3Var.a)) {
-                return true;
+    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
+        super.addView(view, i, layoutParams);
+        zad zadVar = this.e;
+        if (zadVar != null) {
+            if ((view instanceof ActionBarLayout) || view.getTag() == null) {
+                gpc.b(view, zadVar);
             }
         }
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        ActionBarLayout actionBarLayout = this.b;
+        if (actionBarLayout != null && actionBarLayout.getParent() == this) {
+            this.b.P(canvas, this);
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    public Paint getInternalNavbarPaint() {
+        return this.d;
+    }
+
+    @Override
+    public final boolean hasOverlappingRendering() {
         return false;
     }
 
-    public final int hashCode() {
-        int hashCode;
-        int i = this.b;
-        if (i == 0) {
-            String str = this.c;
-            if (str == null) {
-                hashCode = 0;
-            } else {
-                hashCode = str.hashCode();
-            }
-            int hashCode2 = (hashCode * 31) + Arrays.hashCode(this.a);
-            this.b = hashCode2;
-            return hashCode2;
-        }
-        return i;
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return ((ActionBarLayout) this.a).h();
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.c);
-        parcel.writeTypedArray(this.a, 0);
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        this.c = true;
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            if (childAt.getVisibility() != 8) {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                try {
+                    childAt.layout(layoutParams.leftMargin, layoutParams.topMargin + getPaddingTop(), layoutParams.leftMargin + childAt.getMeasuredWidth(), layoutParams.topMargin + childAt.getMeasuredHeight() + getPaddingTop());
+                } catch (Exception e) {
+                    if4.g(e, true);
+                    boolean z2 = j21.a;
+                    throw e;
+                }
+            }
+        }
+        this.c = false;
     }
 
-    public kt3(String str, boolean z, jt3... jt3VarArr) {
-        this.c = str;
-        jt3VarArr = z ? (jt3[]) jt3VarArr.clone() : jt3VarArr;
-        this.a = jt3VarArr;
-        this.d = jt3VarArr.length;
-        Arrays.sort(jt3VarArr, this);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int makeMeasureSpec;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        uu5 uu5Var = this.f;
+        int i3 = (size - uu5Var.a) - uu5Var.c;
+        int i4 = (size2 - uu5Var.b) - uu5Var.d;
+        Point point = ul.q;
+        point.x = i3;
+        point.y = i4;
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            if (childAt.getVisibility() != 8) {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec((size - layoutParams.leftMargin) - layoutParams.rightMargin, 1073741824);
+                int i6 = layoutParams.height;
+                if (i6 > 0) {
+                    makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(i6, 1073741824);
+                } else {
+                    makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((size2 - layoutParams.topMargin) - layoutParams.bottomMargin, 1073741824);
+                }
+                if ((childAt instanceof ActionBarLayout) && ((ActionBarLayout) childAt).h0()) {
+                    childAt.forceLayout();
+                }
+                childAt.measure(makeMeasureSpec2, makeMeasureSpec);
+            }
+        }
     }
 
-    public kt3(String str, ArrayList arrayList) {
-        this(str, false, (jt3[]) arrayList.toArray(new jt3[0]));
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (!this.c) {
+            super.requestLayout();
+        }
+    }
+
+    public void setActionBarLayout(ActionBarLayout actionBarLayout) {
+        this.b = actionBarLayout;
+    }
+
+    public void setInternalNavigationBarColor(int i) {
+        Paint paint = this.d;
+        if (paint.getColor() != i) {
+            paint.setColor(i);
+            invalidate();
+            int childCount = getChildCount();
+            for (int i2 = 0; i2 < childCount; i2++) {
+                getChildAt(i2).invalidate();
+            }
+        }
+    }
+
+    public void setParentActionBarLayout(fp5 fp5Var) {
+        this.a = fp5Var;
     }
 }

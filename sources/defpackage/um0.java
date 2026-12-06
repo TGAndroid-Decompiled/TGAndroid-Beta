@@ -3,154 +3,206 @@ package defpackage;
 import android.graphics.Bitmap;
 import android.graphics.BitmapShader;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.ColorFilter;
+import android.graphics.ComposeShader;
+import android.graphics.LinearGradient;
 import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
-import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class um0 extends Drawable {
-    public float a = 1.0f;
-    public final Paint b = new Paint(1);
-    public final Rect c = new Rect();
-    private final Path d = new Path();
-    public final float e;
-    public final float f;
-    public final Drawable g;
-    public final float h;
-    public final vm0 i;
+import android.os.Build;
+import java.util.HashSet;
+public final class um0 extends Drawable implements kvb {
+    public final Paint E;
+    public int F;
+    public boolean G;
+    public int H;
+    public final Paint a;
+    public final lm0 b;
+    public final Matrix c;
+    public LinearGradient d;
+    public final Matrix e;
+    public LinearGradient f;
+    public BitmapShader h;
+    public ComposeShader n;
+    public final Matrix r;
+    public final Paint s;
+    public Bitmap w;
+    public int x;
+    public boolean y;
 
-    public um0(vm0 vm0Var, float f, float f2, Drawable drawable, float f3) {
-        this.i = vm0Var;
-        this.e = f;
-        this.f = f2;
-        this.g = drawable;
-        this.h = f3;
+    public um0(lm0 lm0Var) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.c = new Matrix();
+        this.e = new Matrix();
+        this.r = new Matrix();
+        Paint paint2 = new Paint(1);
+        this.s = paint2;
+        bo boVar = new bo(this, (byte) 1);
+        this.E = new Paint(1);
+        this.H = 255;
+        this.b = lm0Var;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+        paint2.setFilterBitmap(true);
+        b(ul.M(40.0f), false);
+        lm0Var.setCallback(boVar);
+    }
+
+    public static LinearGradient a(int i, boolean z) {
+        int alpha = Color.alpha(i);
+        if (z) {
+            return new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{qo2.o(i, 0), qo2.o(i, (alpha * 96) / 285), qo2.o(i, (alpha * 176) / 285), qo2.o(i, (alpha * 232) / 285)}, (float[]) null, Shader.TileMode.CLAMP);
+        }
+        return new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{qo2.o(i, 0), qo2.o(i, (alpha * 96) / 255), qo2.o(i, (alpha * 176) / 255), qo2.o(i, (alpha * 232) / 255), qo2.o(i, (alpha * 255) / 255)}, (float[]) null, Shader.TileMode.CLAMP);
+    }
+
+    public final void b(int i, boolean z) {
+        if (this.x == i && this.y == z) {
+            return;
+        }
+        this.x = i;
+        this.y = z;
+        LinearGradient a = a(-16777216, z);
+        this.d = a;
+        this.a.setShader(a);
+        this.E.setShader(null);
+        Matrix matrix = this.c;
+        matrix.reset();
+        matrix.setScale(1.0f, i);
+        if (i < 0) {
+            matrix.postTranslate(0.0f, -i);
+        }
+        this.d.setLocalMatrix(matrix);
     }
 
     @Override
     public final void draw(Canvas canvas) {
-        Bitmap b;
-        vm0 vm0Var = this.i;
-        rm0 rm0Var = vm0Var.a;
-        Matrix matrix = vm0Var.p;
-        Paint paint = null;
-        if (rm0Var != null && (b = rm0Var.b()) != null) {
-            if (vm0Var.o == null || vm0Var.n != b) {
-                vm0Var.n = b;
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                BitmapShader bitmapShader = new BitmapShader(b, tileMode, tileMode);
-                vm0Var.o = bitmapShader;
-                vm0Var.h.setShader(bitmapShader);
-            }
-            matrix.reset();
-            matrix.postTranslate((-0.0f) - this.e, (-0.0f) - this.f);
-            View view = rm0Var.b;
-            if (view != null) {
-                matrix.preScale(view.getWidth() / b.getWidth(), rm0Var.b.getHeight() / b.getHeight());
-            }
-            vm0Var.o.setLocalMatrix(matrix);
-            vm0Var.h.setAlpha((int) (this.a * 255.0f));
-            paint = vm0Var.h;
-        }
-        Paint paint2 = paint;
+        int i;
+        boolean z;
         Rect bounds = getBounds();
-        Drawable drawable = this.g;
-        Paint paint3 = this.b;
-        float f = this.h;
-        if (paint2 == null && (rm0Var == null || !rm0Var.c())) {
-            if (drawable != null) {
-                drawable.setBounds(bounds);
-                drawable.draw(canvas);
-                return;
-            }
-            paint3.setColor(-14145495);
-            if (f > 0.0f) {
-                RectF rectF = pl.P;
-                rectF.set(bounds);
-                canvas.drawRoundRect(rectF, f, f, paint3);
-                return;
-            }
-            canvas.drawRect(bounds, paint3);
-        } else if (drawable != null) {
-            canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, 255, 31);
-            drawable.setBounds(bounds);
-            drawable.draw(canvas);
-            Rect rect = this.c;
-            if (rm0Var != null && rm0Var.c()) {
-                canvas.save();
-                getPadding(rect);
-                RectF rectF2 = pl.P;
-                rectF2.set(bounds.left + rect.left, bounds.top + rect.top, bounds.right - rect.right, bounds.bottom - rect.bottom);
-                this.d.rewind();
-                this.d.addRoundRect(rectF2, f, f, Path.Direction.CW);
-                canvas.clipPath(this.d);
-                vm0Var.b(canvas, false);
-                canvas.restore();
-            } else {
-                canvas.drawRect(bounds, paint2);
-            }
-            canvas.restore();
-            getPadding(rect);
-            RectF rectF3 = pl.P;
-            rectF3.set(bounds.left + rect.left, bounds.top + rect.top, bounds.right - rect.right, bounds.bottom - rect.bottom);
-            paint3.setColor(1711276032);
-            canvas.drawRoundRect(rectF3, f, f, paint3);
-        } else {
-            int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-            if (i > 0) {
-                RectF rectF4 = pl.P;
-                rectF4.set(bounds);
-                if (rm0Var != null && rm0Var.c()) {
-                    canvas.save();
-                    this.d.rewind();
-                    this.d.addRoundRect(rectF4, f, f, Path.Direction.CW);
-                    canvas.clipPath(this.d);
-                    vm0Var.b(canvas, false);
-                    canvas.restore();
-                } else {
-                    canvas.drawRoundRect(rectF4, f, f, paint2);
+        if (!bounds.isEmpty() && this.H != 0) {
+            lm0 lm0Var = this.b;
+            l35 w = lm0.w(lm0Var.r);
+            int i2 = 0;
+            if (!this.G) {
+                boolean z2 = w instanceof n35;
+                Matrix matrix = this.c;
+                Matrix matrix2 = this.e;
+                if (z2) {
+                    int i3 = ((n35) w).b;
+                    int i4 = this.F;
+                    Paint paint = this.E;
+                    if (i4 != i3 || this.f == null) {
+                        LinearGradient a = a(i3, this.y);
+                        this.f = a;
+                        this.F = i3;
+                        paint.setShader(a);
+                    }
+                    if (this.x < 0) {
+                        i2 = bounds.height() + this.x;
+                    }
+                    matrix2.set(matrix);
+                    matrix2.postTranslate(bounds.left, bounds.top + i2);
+                    this.f.setLocalMatrix(matrix2);
+                    paint.setAlpha(this.H);
+                    canvas.drawRect(bounds, paint);
+                    return;
+                } else if ((w instanceof m35) && (i = Build.VERSION.SDK_INT) >= 28) {
+                    m35 m35Var = (m35) w;
+                    Bitmap bitmap = m35Var.d;
+                    if (bitmap != null) {
+                        boolean z3 = true;
+                        if (this.F == -16777216 && this.f != null) {
+                            z = false;
+                        } else {
+                            this.f = a(-16777216, this.y);
+                            this.F = -16777216;
+                            z = true;
+                        }
+                        if (this.h != null && this.w == bitmap) {
+                            z3 = z;
+                        } else {
+                            this.w = bitmap;
+                            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                            BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+                            this.h = bitmapShader;
+                            if (i >= 33) {
+                                bitmapShader.setFilterMode(2);
+                            }
+                        }
+                        Paint paint2 = this.s;
+                        if (z3 || this.n == null) {
+                            ComposeShader composeShader = new ComposeShader(this.h, this.f, PorterDuff.Mode.DST_IN);
+                            this.n = composeShader;
+                            paint2.setShader(composeShader);
+                        }
+                        if (this.x < 0) {
+                            i2 = bounds.height() + this.x;
+                        }
+                        matrix2.set(matrix);
+                        matrix2.postTranslate(bounds.left, bounds.top + i2);
+                        this.f.setLocalMatrix(matrix2);
+                        Matrix matrix3 = m35Var.b;
+                        Matrix matrix4 = this.r;
+                        matrix4.set(matrix3);
+                        matrix4.postTranslate(-lm0Var.d, -lm0Var.e);
+                        this.h.setLocalMatrix(matrix4);
+                        paint2.setAlpha(this.H);
+                        canvas.drawRect(bounds, paint2);
+                        return;
+                    }
+                    return;
                 }
-            } else if (rm0Var != null && rm0Var.c()) {
-                canvas.save();
-                canvas.clipRect(bounds);
-                vm0Var.b(canvas, false);
-                canvas.restore();
-            } else {
-                canvas.drawRect(bounds, paint2);
             }
-            paint3.setColor(1711276032);
-            if (i > 0) {
-                RectF rectF5 = pl.P;
-                rectF5.set(bounds);
-                canvas.drawRoundRect(rectF5, f, f, paint3);
-                return;
+            int saveLayerAlpha = canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, this.H);
+            if (this.x < 0) {
+                i2 = bounds.height() + this.x;
             }
-            canvas.drawRect(bounds, paint3);
+            lm0Var.draw(canvas);
+            canvas.translate(bounds.left, bounds.top + i2);
+            canvas.drawRect(0.0f, -i2, bounds.width(), bounds.height() - i2, this.a);
+            canvas.restoreToCount(saveLayerAlpha);
         }
+    }
+
+    @Override
+    public final int getAlpha() {
+        return this.H;
     }
 
     @Override
     public final int getOpacity() {
-        return -2;
+        return 0;
     }
 
     @Override
-    public final boolean getPadding(Rect rect) {
-        Drawable drawable = this.g;
-        if (drawable != null) {
-            return drawable.getPadding(rect);
-        }
-        rect.set(0, 0, 0, 0);
-        return true;
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.b.setBounds(rect);
     }
 
     @Override
     public final void setAlpha(int i) {
-        this.a = i / 255.0f;
+        this.H = i;
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            this.b.updateColors();
+            invalidateSelf();
+        } catch (Exception e) {
+            if4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 
     @Override

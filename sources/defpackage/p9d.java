@@ -1,16 +1,20 @@
 package defpackage;
-
-import android.text.TextPaint;
-import java.util.ArrayList;
 public final class p9d {
-    public static final TextPaint b = new TextPaint();
-    public final ArrayList a;
+    public final r8d a;
+    public final float[] b;
+    public final float[] c;
+    public final double d;
+    public final double e;
+    public final boolean f;
+    public final float[] g;
 
-    public p9d(ArrayList arrayList) {
-        this.a = arrayList;
-    }
-
-    public static defpackage.p9d a(java.lang.String r38, defpackage.t0c r39, float r40) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p9d.a(java.lang.String, t0c, float):p9d");
+    public p9d(r8d r8dVar, float[] fArr, float[] fArr2, double d, double d2, boolean z, float[] fArr3) {
+        this.a = r8dVar;
+        this.b = fArr;
+        this.c = fArr2;
+        this.d = d;
+        this.e = d2;
+        this.f = z;
+        this.g = fArr3;
     }
 }

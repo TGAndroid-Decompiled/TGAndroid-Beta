@@ -1,42 +1,21 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.os.Parcel;
-import android.os.RemoteException;
-public abstract class m1e {
-    public static mue a;
+import java.nio.charset.Charset;
+public final class m1e {
+    public static final wvd b = new wvd((byte) 1);
+    public final a2e a;
 
-    public static qt9 a(Bitmap bitmap) {
+    public m1e() {
+        s3e s3eVar;
         try {
-            mue mueVar = a;
-            n4f.i(mueVar, "IBitmapDescriptorFactory is not initialized");
-            vie vieVar = (vie) mueVar;
-            Parcel R = vieVar.R();
-            rtd.b(R, bitmap);
-            Parcel Q = vieVar.Q(R, 6);
-            dp5 T = ix7.T(Q.readStrongBinder());
-            Q.recycle();
-            return new qt9(T);
-        } catch (RemoteException e) {
-            b8d.j(e);
-            return null;
+            s3eVar = (s3e) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
+        } catch (Exception unused) {
+            s3eVar = b;
         }
-    }
-
-    public static qt9 b(int i) {
-        try {
-            mue mueVar = a;
-            n4f.i(mueVar, "IBitmapDescriptorFactory is not initialized");
-            vie vieVar = (vie) mueVar;
-            Parcel R = vieVar.R();
-            R.writeInt(i);
-            Parcel Q = vieVar.Q(R, 1);
-            dp5 T = ix7.T(Q.readStrongBinder());
-            Q.recycle();
-            return new qt9(T);
-        } catch (RemoteException e) {
-            b8d.j(e);
-            return null;
-        }
+        s3e[] s3eVarArr = {wvd.b, s3eVar};
+        ?? obj = new Object();
+        obj.a = s3eVarArr;
+        Charset charset = iwd.a;
+        this.a = obj;
     }
 }

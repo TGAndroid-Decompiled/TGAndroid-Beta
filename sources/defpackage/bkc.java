@@ -1,6 +1,6 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-public interface bkc {
-    void h(Object obj, TLRPC.Document document, Boolean bool);
+public final class bkc extends IllegalArgumentException {
+    public bkc(int i, int i2) {
+        super(f10.h(i, i2, "Unpaired surrogate at index ", " of "));
+    }
 }

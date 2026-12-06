@@ -1,104 +1,103 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class qdb extends View {
-    public final uc8 a;
-    public boolean b;
-    public final um c;
-    public final ImageReceiver d;
-    public final ImageReceiver e;
-    public em f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.tl.TL_stories;
+public final class qdb extends odb {
+    public final ArrayList C;
 
-    public qdb(Context context, uc8 uc8Var) {
-        super(context);
-        this.c = new um(this);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.d = imageReceiver;
-        this.e = new ImageReceiver(this);
-        this.h = true;
-        this.a = uc8Var;
-        imageReceiver.A1 = true;
-        imageReceiver.y = true;
+    public qdb(int i, ArrayList arrayList) {
+        super(i, 0L, 3, -1, null);
+        this.C = new ArrayList();
+        F(arrayList);
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.d.I();
-        this.e.I();
-        this.s = true;
-        em emVar = this.f;
-        if (emVar != null) {
-            emVar.b(this);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.d.K();
-        this.e.K();
-        this.s = false;
-        em emVar = this.f;
-        if (emVar != null) {
-            emVar.o(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qdb.onDraw(android.graphics.Canvas):void");
-    }
-
-    public void setAllowDrawReaction(boolean z) {
-        if (this.h == z) {
-            return;
-        }
-        this.h = z;
-        invalidate();
-    }
-
-    public void setReaction(nb9 nb9Var) {
-        boolean z;
-        String str;
-        String str2;
-        if (nb9Var != null && ((str2 = nb9Var.f) == null || !str2.equals("❤"))) {
-            z = false;
-        } else {
-            z = true;
-        }
-        this.n = z;
-        if (nb9Var != null && (str = nb9Var.f) != null && str.equals("❤")) {
-            this.b = true;
-        } else {
-            this.b = false;
-        }
-        em emVar = this.f;
-        if (emVar != null) {
-            emVar.o(this);
-        }
-        this.f = null;
-        if (nb9Var != null) {
-            if (nb9Var.g != 0) {
-                em emVar2 = new em(3, nic.t0, nb9Var.g);
-                this.f = emVar2;
-                if (this.s) {
-                    emVar2.b(this);
-                }
-            } else {
-                TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) sw6.d0(nic.t0).r.get(nb9Var.f);
-                if (tL_availableReaction != null) {
-                    this.d.d0(lr5.b(tL_availableReaction.center_icon), "40_40_lastreactframe", nr3.f(tL_availableReaction.static_icon, lvb.a7, 1.0f, null), "webp", tL_availableReaction, 1);
-                }
+    public final void F(ArrayList arrayList) {
+        int i;
+        ArrayList arrayList2 = this.i;
+        arrayList2.size();
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            int size = arrayList.size();
+            i = this.c;
+            if (i2 >= size) {
+                break;
             }
+            TL_stories.StoryItem storyItem = (TL_stories.StoryItem) arrayList.get(i2);
+            if (storyItem != null) {
+                storyItem.messageId = arrayList2.size();
+                k97 k97Var = new k97(i, storyItem);
+                k97Var.r0(false);
+                ArrayList arrayList3 = new ArrayList();
+                arrayList3.add(Integer.valueOf(arrayList2.size()));
+                this.C.add(arrayList3);
+                arrayList2.add(k97Var);
+                i3++;
+            }
+            i2++;
         }
-        invalidate();
+        if (i3 > 0) {
+            yt7.f(i).k(yt7.C5, this);
+        }
+    }
+
+    @Override
+    public final k97 f(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.i;
+            if (i < arrayList.size()) {
+                return (k97) arrayList.get(i);
+            }
+            return null;
+        }
+        return null;
+    }
+
+    @Override
+    public final int g() {
+        return this.i.size();
+    }
+
+    @Override
+    public final ArrayList h() {
+        return new ArrayList(this.C);
+    }
+
+    @Override
+    public final int i() {
+        return this.i.size();
+    }
+
+    @Override
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final boolean l() {
+        return false;
+    }
+
+    @Override
+    public final boolean q(int i, List list, boolean z) {
+        return false;
+    }
+
+    @Override
+    public final boolean r(int i) {
+        return false;
+    }
+
+    @Override
+    public final void j() {
+    }
+
+    @Override
+    public final void s() {
+    }
+
+    @Override
+    public final void x() {
     }
 }

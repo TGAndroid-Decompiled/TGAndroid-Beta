@@ -1,57 +1,64 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.SessionsActivity;
-public final class qha implements lb1 {
-    public TLObject a = null;
-    public TLRPC.TL_error b = null;
-    public final SessionsActivity c;
+import android.media.session.MediaSession;
+import android.os.Bundle;
+import android.text.TextUtils;
+import j$.util.Objects;
+public final class qha {
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public final int a;
+    public final String b;
+    public final g47 c;
+    public final Bundle d;
+    public final MediaSession.Token e;
 
-    public qha(SessionsActivity sessionsActivity) {
-        this.c = sessionsActivity;
+    static {
+        String str = dkc.a;
+        f = "0";
+        g = "1";
+        h = "2";
+        i = "3";
+        j = "4";
+        k = "5";
+        l = "6";
+        m = "7";
+        n = "8";
+        o = "9";
     }
 
-    @Override
-    public final boolean C(String str, eb1 eb1Var) {
-        this.a = null;
-        this.b = null;
-        pl.f3(new ts9(this, str, eb1Var, (byte) 19), 750L);
-        return true;
+    public qha(int i2, String str, g47 g47Var, Bundle bundle, MediaSession.Token token) {
+        str.getClass();
+        this.a = i2;
+        this.b = str;
+        this.c = g47Var;
+        this.d = bundle;
+        this.e = token;
     }
 
-    @Override
-    public final String V() {
-        return null;
-    }
-
-    @Override
-    public final void v(String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.TL_authorization) {
-            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) tLObject;
-            boolean z = tL_authorization.password_pending;
-            SessionsActivity sessionsActivity = this.c;
-            if (z) {
-                sessionsActivity.e.add(0, tL_authorization);
-                sessionsActivity.V = 4;
-                sessionsActivity.p0(false);
-            } else {
-                sessionsActivity.d.add(0, tL_authorization);
+    public final boolean equals(Object obj) {
+        if (obj instanceof qha) {
+            qha qhaVar = (qha) obj;
+            if (this.a == qhaVar.a && TextUtils.equals(this.b, qhaVar.b) && this.c == qhaVar.c && Objects.equals(this.e, qhaVar.e)) {
+                return true;
             }
-            sessionsActivity.r0();
-            sessionsActivity.a.f();
-            sessionsActivity.r.m(0L, this.a, 11);
-        } else if (this.b != null) {
-            pl.e3(new pha(this, (byte) 0));
         }
+        return false;
     }
 
-    @Override
-    public final void m0(sm7 sm7Var) {
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), 0, 1011001300, 10, this.b, "", null, this.c, this.e, null);
     }
 
-    @Override
-    public final void onDismiss() {
+    public final String toString() {
+        return "SessionToken {pkg=" + this.b + " type=0 libraryVersion=1011001300 interfaceVersion=10 service= IMediaSession=" + this.c + " extras=" + this.d + "}";
     }
 }

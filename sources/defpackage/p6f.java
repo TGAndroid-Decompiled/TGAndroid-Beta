@@ -1,297 +1,246 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.media.MediaCodec;
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
+import java.io.File;
+import java.io.IOException;
+import java.io.RandomAccessFile;
+import java.nio.ByteBuffer;
 import java.util.ArrayList;
 public abstract class p6f {
-    public static void A(Parcel parcel, int i, int i2) {
-        int x = x(parcel, i);
-        if (x == i2) {
-            return;
+    public static sv9 a(File file, dv9 dv9Var, long j, long j2, boolean z, rv9 rv9Var) {
+        MediaFormat mediaFormat;
+        long j3;
+        long j4;
+        String str;
+        String str2;
+        MediaFormat mediaFormat2;
+        boolean z2;
+        dv9 dv9Var2 = dv9Var;
+        long max = Math.max(0L, j * 1000);
+        long max2 = Math.max(max, j2 * 1000);
+        MediaExtractor mediaExtractor = new MediaExtractor();
+        try {
+            mediaExtractor.setDataSource(file.getAbsolutePath());
+            int d = d(mediaExtractor, true);
+            int d2 = d(mediaExtractor, false);
+            if (d >= 0 && (!z || d2 >= 0)) {
+                MediaFormat trackFormat = mediaExtractor.getTrackFormat(d);
+                if (z) {
+                    mediaFormat = mediaExtractor.getTrackFormat(d2);
+                } else {
+                    mediaFormat = null;
+                }
+                mediaExtractor.release();
+                int i = rv9Var.c;
+                synchronized (dv9Var) {
+                    dv9Var2.t = i;
+                }
+                if (mediaFormat != null) {
+                    dv9Var2.n(mediaFormat, false);
+                }
+                mediaExtractor = new MediaExtractor();
+                try {
+                    mediaExtractor.setDataSource(file.getAbsolutePath());
+                    int d3 = d(mediaExtractor, true);
+                    long j5 = Long.MAX_VALUE;
+                    if (d3 >= 0) {
+                        mediaExtractor.selectTrack(d3);
+                        j3 = Long.MIN_VALUE;
+                        while (true) {
+                            if (mediaExtractor.getSampleTime() < 0) {
+                                break;
+                            }
+                            long sampleTime = mediaExtractor.getSampleTime();
+                            if ((mediaExtractor.getSampleFlags() & 1) != 0) {
+                                z2 = true;
+                            } else {
+                                z2 = false;
+                            }
+                            if (sampleTime >= max2) {
+                                break;
+                            }
+                            if (z2) {
+                                if (sampleTime <= max) {
+                                    j3 = sampleTime;
+                                } else {
+                                    j5 = sampleTime;
+                                    break;
+                                }
+                            }
+                            mediaExtractor.advance();
+                        }
+                    } else {
+                        j3 = Long.MIN_VALUE;
+                    }
+                    mediaExtractor.release();
+                    long[] jArr = {j3, j5};
+                    long j6 = jArr[0];
+                    long j7 = jArr[1];
+                    if (j6 != Long.MIN_VALUE) {
+                        if (j6 == max) {
+                            dv9Var2.n(trackFormat, true);
+                            b(file, dv9Var2, max, max, max2);
+                            str2 = "copy";
+                            j4 = 0;
+                        } else {
+                            long min = Math.min(j7, max2);
+                            ou9 ou9Var = new ou9((byte) 2);
+                            j4 = 0;
+                            q6f.c(file, j6, max, min, rv9Var.a, rv9Var.b, rv9Var.c, ou9Var);
+                            if (((MediaFormat) ou9Var.d) != null && !((ArrayList) ou9Var.b).isEmpty()) {
+                                boolean m = dv9.m(trackFormat, (MediaFormat) ou9Var.d, "csd-0", "csd-1");
+                                if (min >= max2) {
+                                    if (m) {
+                                        mediaFormat2 = trackFormat;
+                                    } else {
+                                        mediaFormat2 = (MediaFormat) ou9Var.d;
+                                    }
+                                    dv9Var2.n(mediaFormat2, true);
+                                    e(dv9Var2, ou9Var, max);
+                                    str2 = "reencode-range-in-gop";
+                                    max = max;
+                                } else {
+                                    if (m) {
+                                        dv9Var2.n(trackFormat, true);
+                                        e(dv9Var2, ou9Var, max);
+                                        b(file, dv9Var2, j7, max, max2);
+                                        max = max;
+                                        str = "reencode-head";
+                                    } else {
+                                        max = max;
+                                        q6f.c(file, j6, max, max2, rv9Var.a, rv9Var.b, rv9Var.c, new ti2(dv9Var2, max, (byte) 6));
+                                        str = "reencode-all";
+                                    }
+                                    str2 = str;
+                                }
+                            } else {
+                                du3.d("Re-encoded trim start produced no frames");
+                                return null;
+                            }
+                        }
+                        if (z) {
+                            mediaExtractor = new MediaExtractor();
+                            MediaCodec.BufferInfo bufferInfo = new MediaCodec.BufferInfo();
+                            ByteBuffer allocateDirect = ByteBuffer.allocateDirect(2097152);
+                            try {
+                                mediaExtractor.setDataSource(file.getAbsolutePath());
+                                int d4 = d(mediaExtractor, false);
+                                if (d4 >= 0) {
+                                    mediaExtractor.selectTrack(d4);
+                                    mediaExtractor.seekTo(max, 2);
+                                    while (mediaExtractor.getSampleTime() >= j4 && mediaExtractor.getSampleTime() < max) {
+                                        mediaExtractor.advance();
+                                    }
+                                    while (mediaExtractor.getSampleTime() >= j4 && mediaExtractor.getSampleTime() < max2) {
+                                        allocateDirect.clear();
+                                        int readSampleData = mediaExtractor.readSampleData(allocateDirect, 0);
+                                        if (readSampleData < 0) {
+                                            break;
+                                        }
+                                        bufferInfo.set(0, readSampleData, mediaExtractor.getSampleTime(), mediaExtractor.getSampleFlags());
+                                        dv9Var2.q(false, allocateDirect, bufferInfo, -max);
+                                        mediaExtractor.advance();
+                                        dv9Var2 = dv9Var;
+                                    }
+                                } else {
+                                    throw new IOException("Source track disappeared");
+                                }
+                            } finally {
+                            }
+                        }
+                        return new sv9(max / 1000, dv9Var.h(), str2);
+                    }
+                    du3.d("Trim range has no video sync sample");
+                    return null;
+                } finally {
+                }
+            }
+            throw new IOException("Source file has no required tracks");
+        } finally {
         }
-        String hexString = Integer.toHexString(x);
-        int length = String.valueOf(i2).length();
-        int length2 = String.valueOf(x).length();
-        StringBuilder sb = new StringBuilder(String.valueOf(hexString).length() + length + 19 + length2 + 4 + 1);
-        sb.append("Expected size ");
-        sb.append(i2);
-        sb.append(" got ");
-        sb.append(x);
-        throw new qr2(wx6.p(" (0x", hexString, ")", sb), parcel);
     }
 
-    public static void B(Parcel parcel, int i, int i2) {
-        if (i == i2) {
-            return;
+    public static void b(File file, dv9 dv9Var, long j, long j2, long j3) {
+        ByteBuffer byteBuffer;
+        MediaCodec.BufferInfo bufferInfo;
+        dv9 dv9Var2;
+        MediaExtractor mediaExtractor = new MediaExtractor();
+        MediaCodec.BufferInfo bufferInfo2 = new MediaCodec.BufferInfo();
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(2097152);
+        try {
+            mediaExtractor.setDataSource(file.getAbsolutePath());
+            int d = d(mediaExtractor, true);
+            if (d >= 0) {
+                mediaExtractor.selectTrack(d);
+                mediaExtractor.seekTo(j, 0);
+                while (mediaExtractor.getSampleTime() >= 0) {
+                    long sampleTime = mediaExtractor.getSampleTime();
+                    if (sampleTime >= j3) {
+                        break;
+                    }
+                    if (sampleTime >= j) {
+                        allocateDirect.clear();
+                        int readSampleData = mediaExtractor.readSampleData(allocateDirect, 0);
+                        if (readSampleData < 0) {
+                            break;
+                        }
+                        bufferInfo2.set(0, readSampleData, sampleTime, mediaExtractor.getSampleFlags());
+                        byteBuffer = allocateDirect;
+                        bufferInfo = bufferInfo2;
+                        dv9Var2 = dv9Var;
+                        dv9Var2.q(true, byteBuffer, bufferInfo, -j2);
+                    } else {
+                        byteBuffer = allocateDirect;
+                        bufferInfo = bufferInfo2;
+                        dv9Var2 = dv9Var;
+                    }
+                    mediaExtractor.advance();
+                    dv9Var = dv9Var2;
+                    allocateDirect = byteBuffer;
+                    bufferInfo2 = bufferInfo;
+                }
+                return;
+            }
+            throw new IOException("Source track disappeared");
+        } finally {
+            mediaExtractor.release();
         }
-        String hexString = Integer.toHexString(i);
-        int length = String.valueOf(i2).length();
-        int length2 = String.valueOf(i).length();
-        StringBuilder sb = new StringBuilder(String.valueOf(hexString).length() + length + 19 + length2 + 4 + 1);
-        sb.append("Expected size ");
-        sb.append(i2);
-        sb.append(" got ");
-        sb.append(i);
-        throw new qr2(wx6.p(" (0x", hexString, ")", sb), parcel);
     }
 
-    public static Bundle a(Parcel parcel, int i) {
-        int x = x(parcel, i);
-        int dataPosition = parcel.dataPosition();
-        if (x == 0) {
-            return null;
+    public static void c(File file) {
+        try {
+            RandomAccessFile randomAccessFile = new RandomAccessFile(file, "rw");
+            randomAccessFile.setLength(0L);
+            randomAccessFile.close();
+        } catch (IOException unused) {
         }
-        Bundle readBundle = parcel.readBundle();
-        parcel.setDataPosition(dataPosition + x);
-        return readBundle;
+        if (file.exists()) {
+            file.delete();
+        }
     }
 
-    public static byte[] b(Parcel parcel, int i) {
-        int x = x(parcel, i);
-        int dataPosition = parcel.dataPosition();
-        if (x == 0) {
-            return null;
-        }
-        byte[] createByteArray = parcel.createByteArray();
-        parcel.setDataPosition(dataPosition + x);
-        return createByteArray;
-    }
-
-    public static byte[][] c(Parcel parcel, int i) {
-        int x = x(parcel, i);
-        int dataPosition = parcel.dataPosition();
-        if (x == 0) {
-            return null;
-        }
-        int readInt = parcel.readInt();
-        byte[][] bArr = new byte[readInt];
-        for (int i2 = 0; i2 < readInt; i2++) {
-            bArr[i2] = parcel.createByteArray();
-        }
-        parcel.setDataPosition(dataPosition + x);
-        return bArr;
-    }
-
-    public static int[] d(Parcel parcel, int i) {
-        int x = x(parcel, i);
-        int dataPosition = parcel.dataPosition();
-        if (x == 0) {
-            return null;
-        }
-        int[] createIntArray = parcel.createIntArray();
-        parcel.setDataPosition(dataPosition + x);
-        return createIntArray;
-    }
-
-    public static ArrayList e(Parcel parcel, int i) {
-        int x = x(parcel, i);
-        int dataPosition = parcel.dataPosition();
-        if (x == 0) {
-            return null;
-        }
-        ArrayList arrayList = new ArrayList();
-        int readInt = parcel.readInt();
-        for (int i2 = 0; i2 < readInt; i2++) {
-            arrayList.add(Integer.valueOf(parcel.readInt()));
-        }
-        parcel.setDataPosition(dataPosition + x);
-        return arrayList;
-    }
-
-    public static long[] f(Parcel parcel, int i) {
-        int x = x(parcel, i);
-        int dataPosition = parcel.dataPosition();
-        if (x == 0) {
-            return null;
-        }
-        long[] createLongArray = parcel.createLongArray();
-        parcel.setDataPosition(dataPosition + x);
-        return createLongArray;
-    }
-
-    public static Parcelable g(Parcel parcel, int i, Parcelable.Creator creator) {
-        int x = x(parcel, i);
-        int dataPosition = parcel.dataPosition();
-        if (x == 0) {
-            return null;
-        }
-        Parcelable parcelable = (Parcelable) creator.createFromParcel(parcel);
-        parcel.setDataPosition(dataPosition + x);
-        return parcelable;
-    }
-
-    public static String h(Parcel parcel, int i) {
-        int x = x(parcel, i);
-        int dataPosition = parcel.dataPosition();
-        if (x == 0) {
-            return null;
-        }
-        String readString = parcel.readString();
-        parcel.setDataPosition(dataPosition + x);
-        return readString;
-    }
-
-    public static String[] i(Parcel parcel, int i) {
-        int x = x(parcel, i);
-        int dataPosition = parcel.dataPosition();
-        if (x == 0) {
-            return null;
-        }
-        String[] createStringArray = parcel.createStringArray();
-        parcel.setDataPosition(dataPosition + x);
-        return createStringArray;
-    }
-
-    public static ArrayList j(Parcel parcel, int i) {
-        int x = x(parcel, i);
-        int dataPosition = parcel.dataPosition();
-        if (x == 0) {
-            return null;
-        }
-        ArrayList<String> createStringArrayList = parcel.createStringArrayList();
-        parcel.setDataPosition(dataPosition + x);
-        return createStringArrayList;
-    }
-
-    public static Object[] k(Parcel parcel, int i, Parcelable.Creator creator) {
-        int x = x(parcel, i);
-        int dataPosition = parcel.dataPosition();
-        if (x == 0) {
-            return null;
-        }
-        Object[] createTypedArray = parcel.createTypedArray(creator);
-        parcel.setDataPosition(dataPosition + x);
-        return createTypedArray;
-    }
-
-    public static ArrayList l(Parcel parcel, int i, Parcelable.Creator creator) {
-        int x = x(parcel, i);
-        int dataPosition = parcel.dataPosition();
-        if (x == 0) {
-            return null;
-        }
-        ArrayList createTypedArrayList = parcel.createTypedArrayList(creator);
-        parcel.setDataPosition(dataPosition + x);
-        return createTypedArrayList;
-    }
-
-    public static void m(Parcel parcel, int i) {
-        if (parcel.dataPosition() == i) {
-            return;
-        }
-        StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 26);
-        sb.append("Overread allowed size end=");
-        sb.append(i);
-        throw new qr2(sb.toString(), parcel);
-    }
-
-    public static boolean n(Parcel parcel, int i) {
-        A(parcel, i, 4);
-        if (parcel.readInt() != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public static Boolean o(Parcel parcel, int i) {
-        boolean z;
-        int x = x(parcel, i);
-        if (x == 0) {
-            return null;
-        }
-        B(parcel, x, 4);
-        if (parcel.readInt() != 0) {
-            z = true;
+    public static int d(MediaExtractor mediaExtractor, boolean z) {
+        String str;
+        if (z) {
+            str = "video/";
         } else {
-            z = false;
+            str = "audio/";
         }
-        return Boolean.valueOf(z);
-    }
-
-    public static byte p(Parcel parcel, int i) {
-        A(parcel, i, 4);
-        return (byte) parcel.readInt();
-    }
-
-    public static double q(Parcel parcel, int i) {
-        A(parcel, i, 8);
-        return parcel.readDouble();
-    }
-
-    public static float r(Parcel parcel, int i) {
-        A(parcel, i, 4);
-        return parcel.readFloat();
-    }
-
-    public static Float s(Parcel parcel, int i) {
-        int x = x(parcel, i);
-        if (x == 0) {
-            return null;
-        }
-        B(parcel, x, 4);
-        return Float.valueOf(parcel.readFloat());
-    }
-
-    public static IBinder t(Parcel parcel, int i) {
-        int x = x(parcel, i);
-        int dataPosition = parcel.dataPosition();
-        if (x == 0) {
-            return null;
-        }
-        IBinder readStrongBinder = parcel.readStrongBinder();
-        parcel.setDataPosition(dataPosition + x);
-        return readStrongBinder;
-    }
-
-    public static int u(Parcel parcel, int i) {
-        A(parcel, i, 4);
-        return parcel.readInt();
-    }
-
-    public static Integer v(Parcel parcel, int i) {
-        int x = x(parcel, i);
-        if (x == 0) {
-            return null;
-        }
-        B(parcel, x, 4);
-        return Integer.valueOf(parcel.readInt());
-    }
-
-    public static long w(Parcel parcel, int i) {
-        A(parcel, i, 8);
-        return parcel.readLong();
-    }
-
-    public static int x(Parcel parcel, int i) {
-        if ((i & (-65536)) != -65536) {
-            return (char) (i >> 16);
-        }
-        return parcel.readInt();
-    }
-
-    public static void y(Parcel parcel, int i) {
-        parcel.setDataPosition(parcel.dataPosition() + x(parcel, i));
-    }
-
-    public static int z(Parcel parcel) {
-        int readInt = parcel.readInt();
-        int x = x(parcel, readInt);
-        char c = (char) readInt;
-        int dataPosition = parcel.dataPosition();
-        if (c == 20293) {
-            int i = x + dataPosition;
-            if (i >= dataPosition && i <= parcel.dataSize()) {
+        for (int i = 0; i < mediaExtractor.getTrackCount(); i++) {
+            String string = mediaExtractor.getTrackFormat(i).getString("mime");
+            if (string != null && string.startsWith(str)) {
                 return i;
             }
-            StringBuilder sb = new StringBuilder(String.valueOf(dataPosition).length() + 32 + String.valueOf(i).length());
-            sb.append("Size read is invalid start=");
-            sb.append(dataPosition);
-            sb.append(" end=");
-            sb.append(i);
-            throw new qr2(sb.toString(), parcel);
         }
-        throw new qr2("Expected object header. Got 0x".concat(String.valueOf(Integer.toHexString(readInt))), parcel);
+        return -1;
+    }
+
+    public static void e(dv9 dv9Var, ou9 ou9Var, long j) {
+        ArrayList arrayList = (ArrayList) ou9Var.b;
+        for (int i = 0; i < arrayList.size(); i++) {
+            dv9Var.q(true, (ByteBuffer) arrayList.get(i), (MediaCodec.BufferInfo) ((ArrayList) ou9Var.c).get(i), -j);
+        }
     }
 }

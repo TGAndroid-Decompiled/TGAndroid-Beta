@@ -1,104 +1,103 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class q57 implements RequestDelegate {
-    public final byte a = 0;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.KeyEvent;
+import android.view.View;
+public final class q57 extends AnimatorListenerAdapter {
+    public final byte a;
     public final boolean b;
-    public final nt7 c;
-    public final Serializable d;
-    public final Object e;
-    public final Serializable f;
-    public final Object g;
-    public final Object h;
+    public final float c;
+    public final KeyEvent.Callback d;
 
-    public q57(a67 a67Var, String str, boolean z, TLRPC.User user, String str2, ak7 ak7Var, String str3) {
-        this.c = a67Var;
-        this.d = str;
+    public q57(KeyEvent.Callback callback, boolean z, float f, byte b) {
+        this.a = b;
+        this.d = callback;
         this.b = z;
-        this.g = user;
-        this.e = str2;
-        this.h = ak7Var;
-        this.f = str3;
+        this.c = f;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        boolean z;
-        boolean[] zArr;
-        Object obj;
+    public final void onAnimationEnd(Animator animator) {
+        float f;
         byte b = this.a;
-        Object obj2 = this.h;
-        Object obj3 = this.g;
-        Serializable serializable = this.f;
-        Object obj4 = this.e;
-        Serializable serializable2 = this.d;
-        nt7 nt7Var = this.c;
+        boolean z = this.b;
+        KeyEvent.Callback callback = this.d;
         switch (b) {
             case 0:
-                pl.e3(new wu6((a67) nt7Var, (String) serializable2, this.b, tLObject, (TLRPC.User) obj3, (String) obj4, (ak7) obj2, (String) serializable, (byte) 4));
+                super.onAnimationEnd(animator);
+                if (!z) {
+                    super/*android.app.Dialog*/.dismiss();
+                    return;
+                }
                 return;
             default:
-                kea keaVar = (kea) nt7Var;
-                ArrayList arrayList = (ArrayList) serializable2;
-                TLObject tLObject2 = (TLObject) obj4;
-                ArrayList arrayList2 = (ArrayList) serializable;
-                ArrayList arrayList3 = (ArrayList) obj3;
-                wda wdaVar = (wda) obj2;
-                boolean z2 = this.b;
-                if (tL_error != null && ag4.r(tL_error.text)) {
-                    int c = ag4.c(tL_error.text);
-                    if (arrayList != null) {
-                        ArrayList arrayList4 = new ArrayList(arrayList);
-                        if (c >= 0) {
-                            for (int i = 0; i < arrayList4.size(); i++) {
-                                if (c == i) {
-                                    obj = arrayList4.get(i);
-                                } else {
-                                    obj = null;
-                                }
-                                arrayList4.set(i, obj);
-                            }
-                        }
-                        keaVar.getFileRefController().u(new Object[]{tLObject2, arrayList2, arrayList3, arrayList4, wdaVar, Boolean.valueOf(z2)}, arrayList4);
-                        return;
-                    } else if (wdaVar != null) {
-                        if (c >= 0 && (zArr = wdaVar.s) != null && c < zArr.length) {
-                            z = zArr[c];
-                        } else {
-                            z = wdaVar.r;
-                        }
-                        if (!z) {
-                            if (c < 0) {
-                                wdaVar.r = true;
-                            } else {
-                                boolean[] zArr2 = wdaVar.s;
-                                if (zArr2 == null) {
-                                    zArr2 = new boolean[wdaVar.x.size()];
-                                    wdaVar.s = zArr2;
-                                }
-                                zArr2[c] = true;
-                            }
-                            pl.e3(new j65(keaVar, tLObject2, c, wdaVar, arrayList2, z2, (byte) 4));
-                            return;
-                        }
-                    }
+                z1a z1aVar = (z1a) callback;
+                gwb gwbVar = z1aVar.e;
+                z1aVar.i0 = null;
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
                 }
-                pl.e3(new wca(keaVar, tL_error, tLObject, z2, arrayList2, arrayList3, tLObject2));
+                z1aVar.j0 = f;
+                for (int i = 0; i < gwbVar.getChildCount(); i++) {
+                    gwbVar.getChildAt(i).invalidate();
+                }
+                gwbVar.invalidate();
+                z1aVar.p();
+                if (!z) {
+                    float childCount = z1aVar.l0 * gwbVar.getChildCount();
+                    float f2 = this.c;
+                    float scrollX = (z1aVar.getScrollX() + f2) / (z1aVar.k0 * gwbVar.getChildCount());
+                    float measuredWidth = (childCount - z1aVar.getMeasuredWidth()) / childCount;
+                    if (scrollX > measuredWidth) {
+                        f2 = 0.0f;
+                        scrollX = measuredWidth;
+                    }
+                    float f3 = childCount * scrollX;
+                    if (f3 - f2 < 0.0f) {
+                        f3 = f2;
+                    }
+                    z1aVar.m0 = (z1aVar.getScrollX() + f2) - f3;
+                    int i2 = (int) (f3 - f2);
+                    z1aVar.n0 = i2;
+                    if (i2 < 0) {
+                        z1aVar.n0 = 0;
+                    }
+                    for (int i3 = 0; i3 < gwbVar.getChildCount(); i3++) {
+                        View childAt = gwbVar.getChildAt(i3);
+                        if (childAt instanceof lbb) {
+                            ((lbb) childAt).setExpanded(false);
+                        }
+                        childAt.getLayoutParams().width = ul.M(33.0f);
+                    }
+                    z1aVar.h0 = false;
+                    z1aVar.getLayoutParams().height = ul.M(36.0f);
+                    gwbVar.requestLayout();
+                    return;
+                }
                 return;
         }
     }
 
-    public q57(kea keaVar, ArrayList arrayList, TLObject tLObject, ArrayList arrayList2, ArrayList arrayList3, wda wdaVar, boolean z) {
-        this.c = keaVar;
-        this.d = arrayList;
-        this.e = tLObject;
-        this.f = arrayList2;
-        this.g = arrayList3;
-        this.h = wdaVar;
-        this.b = z;
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                super.onAnimationStart(animator);
+                r57 r57Var = ((s57) this.d).E;
+                r57Var.setVisibility(0);
+                if (this.b) {
+                    float f = this.c;
+                    r57Var.setScaleX(f);
+                    r57Var.setScaleY(f);
+                    return;
+                }
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
+        }
     }
 }

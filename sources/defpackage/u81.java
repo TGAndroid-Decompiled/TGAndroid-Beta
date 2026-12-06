@@ -1,16 +1,16 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.FrameLayout;
-public final class u81 extends FrameLayout {
-    public final td9 a;
+public final class u81 extends sqa {
+    public final v81 H0;
 
-    public u81(td9 td9Var, Context context) {
-        super(context);
-        this.a = td9Var;
-        setClipChildren(false);
-        setClipToPadding(false);
-        setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
-        addView(td9Var, new FrameLayout.LayoutParams(-1, -1));
+    public u81(v81 v81Var, Context context, ss2 ss2Var, int i) {
+        super(context, ss2Var, i);
+        this.H0 = v81Var;
+    }
+
+    @Override
+    public final void h() {
+        this.H0.w.G.g(null, (g81) getTag(), true);
     }
 }

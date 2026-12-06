@@ -1,19 +1,16 @@
 package defpackage;
-
-import java.util.concurrent.Executor;
 public final class lof {
-    public static final lof d = new lof();
-    public final Runnable a;
-    public final Executor b;
-    public lof c;
+    public final ehf a;
+    public final tgf b;
+    public final qpf c;
+    public final yqd d;
+    public final yqd e;
 
-    public lof() {
-        this.a = null;
-        this.b = null;
-    }
-
-    public lof(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    public lof(vn2 vn2Var) {
+        this.a = (ehf) vn2Var.b;
+        this.b = (tgf) vn2Var.c;
+        this.c = (qpf) vn2Var.d;
+        this.d = (yqd) vn2Var.e;
+        this.e = (yqd) vn2Var.f;
     }
 }

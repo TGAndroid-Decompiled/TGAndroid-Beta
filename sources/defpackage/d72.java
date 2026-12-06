@@ -1,206 +1,158 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.view.TextureView;
+import android.animation.ObjectAnimator;
+import android.view.View;
+import android.widget.FrameLayout;
 import androidx.recyclerview.widget.RecyclerView;
-import java.io.File;
-import org.telegram.messenger.a;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class d72 extends ee9 implements bn5 {
-    public Drawable a;
-    public final Drawable c;
-    public final s62 d;
-    public final ChatAttachAlertPhotoLayout f;
-    private final Path b = new Path();
-    public int e = -1;
+public final class d72 extends ue9 {
+    public final byte a;
+    public boolean b;
+    public final Object c;
 
-    public d72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, s62 s62Var) {
-        this.f = chatAttachAlertPhotoLayout;
-        this.d = s62Var;
-        this.c = chatAttachAlertPhotoLayout.getContext().getResources().getDrawable(2131230930).mutate();
+    public d72(syc sycVar) {
+        this.a = (byte) 1;
+        this.c = sycVar;
+        this.b = false;
     }
 
     @Override
-    public final void a(amb ambVar, RectF rectF) {
-        h(null, this.d, ambVar, rectF);
-    }
-
-    @Override
-    public final void e(Canvas canvas, RectF rectF) {
-        h(canvas, this.d, null, rectF);
-    }
-
-    @Override
-    public final void f(Canvas canvas, RecyclerView recyclerView) {
-        h(canvas, recyclerView, null, null);
-    }
-
-    public final void h(Canvas canvas, RecyclerView recyclerView, amb ambVar, RectF rectF) {
-        boolean z;
-        int top;
-        c72 c72Var;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        c72 c72Var2;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.f;
-        boolean z5 = chatAttachAlertPhotoLayout.p0;
-        if (z5 && canvas != null && rectF != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if ((z || (!z5 && !chatAttachAlertPhotoLayout.n0)) && chatAttachAlertPhotoLayout.S.e && !chatAttachAlertPhotoLayout.a1 && !chatAttachAlertPhotoLayout.b1) {
-            ue9 L = recyclerView.L(0);
-            if (L != null) {
-                top = L.a.getTop();
-            } else {
-                L = recyclerView.L(chatAttachAlertPhotoLayout.Y0);
-                if (L != null) {
-                    top = (L.a.getTop() - pl.M(2.0f)) - chatAttachAlertPhotoLayout.W0;
-                } else if (ambVar != null) {
-                    ambVar.b = true;
-                    return;
-                } else {
-                    return;
-                }
-            }
-            int left = L.a.getLeft();
-            int i = chatAttachAlertPhotoLayout.W0;
-            int i2 = left + i;
-            int M = pl.M(2.0f) + (i << 1) + top;
-            if (ambVar != null) {
-                ambVar.a(left);
-                ambVar.a(top);
-                ambVar.a(i2);
-                ambVar.a(M);
-            }
-            if (rectF == null || rectF.intersects(left, top, i2, M)) {
-                Drawable drawable = this.c;
-                if (ambVar != null) {
-                    if (this.a != null && ((c72Var2 = chatAttachAlertPhotoLayout.e0) == null || !c72Var2.isInited() || chatAttachAlertPhotoLayout.c0)) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    ambVar.b(z2);
-                    if (chatAttachAlertPhotoLayout.e0 != null) {
-                        z3 = true;
-                    } else {
-                        z3 = false;
-                    }
-                    ambVar.b(z3);
-                    if (drawable != null) {
-                        z4 = true;
-                    } else {
-                        z4 = false;
-                    }
-                    ambVar.b(z4);
-                }
-                if (canvas != null) {
-                    float M2 = pl.M(16.0f);
-                    this.b.rewind();
-                    float f = left;
-                    float f2 = top;
-                    this.b.addRoundRect(f, f2, i2 + M2, M + M2, M2, M2, Path.Direction.CW);
-                    canvas.save();
-                    canvas.clipPath(this.b);
-                    Drawable drawable2 = this.a;
-                    if (z) {
-                        if (drawable2 != null) {
-                            drawable2.setBounds(left, top, i2, M);
-                            this.a.draw(canvas);
+    public final void a(RecyclerView recyclerView, int i) {
+        md9 md9Var;
+        int topScrollOffset;
+        int topScrollOffset2;
+        byte b = this.a;
+        boolean z = false;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
+                x62 x62Var = chatAttachAlertPhotoLayout.Q;
+                b32 b32Var = chatAttachAlertPhotoLayout.d;
+                if (i == 0) {
+                    int q0 = b32Var.q0();
+                    int i2 = b32Var.s;
+                    if (((b32Var.f3.b[0] - i2) - q0) + i2 < b32Var.N0() && (md9Var = (md9) x62Var.L(0)) != null) {
+                        View view = md9Var.a;
+                        int top = view.getTop();
+                        topScrollOffset = chatAttachAlertPhotoLayout.getTopScrollOffset();
+                        if (top > topScrollOffset) {
+                            int top2 = view.getTop();
+                            topScrollOffset2 = chatAttachAlertPhotoLayout.getTopScrollOffset();
+                            x62Var.A0(0, top2 - topScrollOffset2, null);
+                            return;
                         }
-                        canvas.restore();
                         return;
                     }
-                    if (drawable2 != null && ((c72Var = chatAttachAlertPhotoLayout.e0) == null || !c72Var.isInited() || chatAttachAlertPhotoLayout.c0)) {
-                        this.a.setBounds(left, top, i2, M);
-                        this.a.draw(canvas);
-                    }
-                    c72 c72Var3 = chatAttachAlertPhotoLayout.e0;
-                    if (c72Var3 != null) {
-                        if (rectF != null) {
-                            this.e = chatAttachAlertPhotoLayout.d.M4;
-                            if (c72Var3.isInited() && !chatAttachAlertPhotoLayout.c0) {
-                                TextureView textureView = chatAttachAlertPhotoLayout.e0.getTextureView();
-                                if (canvas.isHardwareAccelerated() && i() && textureView != null && textureView.isAvailable() && textureView.getWidth() > 0 && textureView.getHeight() > 0) {
-                                    canvas.save();
-                                    canvas.clipRect(left, top, i2, M);
-                                    canvas.translate(textureView.getLeft() + left, textureView.getTop() + top);
-                                    textureView.draw(canvas);
-                                    canvas.restore();
-                                } else {
-                                    Drawable drawable3 = this.a;
-                                    if (drawable3 != null) {
-                                        drawable3.setBounds(left, top, i2, M);
-                                        this.a.draw(canvas);
-                                    }
-                                }
-                            }
-                        } else {
-                            c72Var3.b = true;
-                            canvas.save();
-                            canvas.clipRect(left, top, i2, M);
-                            canvas.translate(f, f2);
-                            chatAttachAlertPhotoLayout.e0.draw(canvas);
-                            canvas.restore();
-                            chatAttachAlertPhotoLayout.e0.b = false;
-                        }
-                    }
-                    if (drawable != null) {
-                        int M3 = pl.M(24.0f);
-                        int y = wx6.y(7.0f, i2, M3);
-                        int M4 = pl.M(7.0f) + top;
-                        drawable.setBounds(y, M4, y + M3, M3 + M4);
-                        drawable.draw(canvas);
-                    }
-                    canvas.restore();
-                    if (Build.VERSION.SDK_INT < 26) {
-                        chatAttachAlertPhotoLayout.Q.invalidate();
+                    return;
+                }
+                return;
+            case 1:
+                if (i == 0 && this.b) {
+                    this.b = false;
+                    ((syc) obj).g();
+                    return;
+                }
+                return;
+            default:
+                jhb jhbVar = (jhb) obj;
+                ce9 ce9Var = jhbVar.f;
+                if (i == 1) {
+                    ohb ohbVar = jhbVar.a0;
+                    int i3 = ohb.T1;
+                    if (ohbVar.d && jhbVar.y != null) {
+                        ohbVar.A0();
                     }
                 }
-            }
-        } else if (ambVar != null) {
-            ambVar.b = true;
+                if (i == 0) {
+                    jhbVar.T = !ce9Var.canScrollVertically(-1);
+                    ce9Var.canScrollVertically(1);
+                } else {
+                    z = true;
+                }
+                jhbVar.N = z;
+                return;
         }
     }
 
-    public final boolean i() {
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.f;
-        w22 w22Var = chatAttachAlertPhotoLayout.d;
-        if (w22Var.H4 != null && chatAttachAlertPhotoLayout.e0 != null && !chatAttachAlertPhotoLayout.c0 && !chatAttachAlertPhotoLayout.n0 && !chatAttachAlertPhotoLayout.p0 && !w22Var.g3 && !w22Var.N) {
-            if ((w22Var.H1 == chatAttachAlertPhotoLayout || w22Var.I1 == chatAttachAlertPhotoLayout) && n25.f().a) {
-                return true;
-            }
-            return false;
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        float f;
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
+                m72 m72Var = chatAttachAlertPhotoLayout.S;
+                b32 b32Var = chatAttachAlertPhotoLayout.d;
+                x62 x62Var = chatAttachAlertPhotoLayout.Q;
+                if (x62Var.getChildCount() > 0) {
+                    b32Var.q1(chatAttachAlertPhotoLayout, i2);
+                    if (m72Var.b() > 30) {
+                        boolean z = this.b;
+                        boolean z2 = b32Var.S0;
+                        if (z != z2) {
+                            this.b = z2;
+                            if (z2) {
+                                f = 1.0f;
+                            } else {
+                                f = 0.0f;
+                            }
+                            ObjectAnimator objectAnimator = chatAttachAlertPhotoLayout.A1;
+                            if (objectAnimator != null) {
+                                objectAnimator.cancel();
+                            }
+                            jd9 fastScroll = x62Var.getFastScroll();
+                            if (f > 0.0f) {
+                                fastScroll.setIsVisible(m72Var.E(x62Var));
+                            }
+                            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(fastScroll, View.ALPHA, fastScroll.getAlpha(), f);
+                            chatAttachAlertPhotoLayout.A1 = ofFloat;
+                            ofFloat.setDuration(100L);
+                            chatAttachAlertPhotoLayout.A1.start();
+                        }
+                    } else {
+                        ObjectAnimator objectAnimator2 = chatAttachAlertPhotoLayout.A1;
+                        if (objectAnimator2 != null) {
+                            objectAnimator2.cancel();
+                        }
+                        x62Var.getFastScroll().setAlpha(0.0f);
+                    }
+                    if (i2 != 0) {
+                        chatAttachAlertPhotoLayout.k0();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                if (i != 0 || i2 != 0) {
+                    this.b = true;
+                    return;
+                }
+                return;
+            default:
+                jhb jhbVar = (jhb) obj;
+                ohb ohbVar = jhbVar.a0;
+                ce9 ce9Var = jhbVar.f;
+                boolean canScrollVertically = ce9Var.canScrollVertically(1);
+                if (canScrollVertically != this.b) {
+                    jhbVar.r.invalidate();
+                    this.b = canScrollVertically;
+                }
+                jhbVar.e.invalidate();
+                int i3 = ohb.T1;
+                ohbVar.b.invalidate();
+                if (jhbVar.a == 6 && ce9Var.getChildCount() > 0 && RecyclerView.S(ce9Var.getChildAt(0)) >= qh7.s1(ohbVar.a).O1().L.size()) {
+                    qh7.s1(ohbVar.a).O1().R();
+                    return;
+                }
+                return;
         }
-        return false;
     }
 
-    public final void j() {
-        Bitmap bitmap;
-        try {
-            bitmap = BitmapFactory.decodeFile(new File(a.h(), "cthumb.jpg").getAbsolutePath());
-        } catch (Throwable unused) {
-            bitmap = null;
-        }
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.f;
-        if (bitmap != null) {
-            this.a = new BitmapDrawable(chatAttachAlertPhotoLayout.getContext().getResources(), bitmap);
-        } else {
-            this.a = chatAttachAlertPhotoLayout.getContext().getResources().getDrawable(2131231498).mutate();
-        }
-        s62 s62Var = chatAttachAlertPhotoLayout.Q;
-        if (s62Var != null) {
-            s62Var.invalidate();
-        }
+    public d72(FrameLayout frameLayout, byte b) {
+        this.a = b;
+        this.c = frameLayout;
     }
 }

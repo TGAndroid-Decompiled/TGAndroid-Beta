@@ -1,129 +1,124 @@
 package defpackage;
 
 import android.os.Bundle;
-import android.view.KeyEvent;
-import android.widget.TextView;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class g46 implements ll3, nd {
-    public final int a;
-    public final KeyEvent.Callback b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+public final class g46 implements Runnable {
+    public final byte a = 1;
+    public final LaunchActivity b;
+    public final TLObject c;
+    public final int d;
+    public final String e;
+    public final TLRPC.TL_error f;
+    public final uh5 h;
 
-    public g46(n52 n52Var, jv0 jv0Var, int i, t79 t79Var, TextView textView, fkc fkcVar) {
-        this.b = n52Var;
-        this.c = jv0Var;
-        this.a = i;
-        this.d = t79Var;
-        this.e = textView;
-        this.f = fkcVar;
-    }
-
-    @Override
-    public final boolean F() {
-        return false;
-    }
-
-    @Override
-    public final void n(qd qdVar, int i) {
-        int i2;
-        n52 n52Var = (n52) this.b;
-        jv0 jv0Var = (jv0) this.c;
-        t79 t79Var = (t79) this.d;
-        TextView textView = (TextView) this.e;
-        fkc fkcVar = (fkc) this.f;
-        String obj = n52Var.getText().toString();
-        if (obj.length() > 0 && obj.length() <= 32) {
-            u79 f = u79.f(this.a);
-            if (t79Var == null) {
-                i2 = -1;
-            } else {
-                i2 = t79Var.a;
-            }
-            t79 d = f.d(obj);
-            if (d != null && d.a != i2) {
-                pl.B3(n52Var);
-                textView.setText(ag6.M0(2131752635, null));
-                jv0Var.a(Boolean.TRUE);
-                return;
-            }
-            fkcVar.a(obj);
-            qdVar.dismiss();
-            return;
-        }
-        pl.B3(n52Var);
-        jv0Var.a(Boolean.FALSE);
-    }
-
-    @Override
-    public final boolean r(rl3 rl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, f7c f7cVar) {
-        String str;
-        TLRPC.TL_chatAdminRights tL_chatAdminRights;
-        final LaunchActivity launchActivity = (LaunchActivity) this.b;
-        final TLRPC.User user = (TLRPC.User) this.c;
-        final String str2 = (String) this.d;
-        final String str3 = (String) this.e;
-        final rl3 rl3Var2 = (rl3) this.f;
-        String str4 = LaunchActivity.C1;
-        final long j = ((zj7) arrayList.get(0)).a;
-        final TLRPC.Chat M0 = kh7.s1(launchActivity.P).M0(Long.valueOf(-j));
-        final int i3 = this.a;
-        if (M0 != null && (M0.creator || ((tL_chatAdminRights = M0.admin_rights) != null && tL_chatAdminRights.add_admins))) {
-            kh7.s1(i3).I(M0, user, new yg7() {
-                @Override
-                public final void a(boolean z3, TLRPC.TL_chatAdminRights tL_chatAdminRights2, String str5) {
-                    String str6 = LaunchActivity.C1;
-                    pl.e3(new c56(LaunchActivity.this, str2, tL_chatAdminRights2, z3, str3, i3, M0, rl3Var2, user, j, str5));
-                }
-            });
-        } else {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(launchActivity);
-            String M02 = ag6.M0(2131754456, null);
-            qd qdVar = alertDialog$Builder.a;
-            qdVar.S = M02;
-            if (M0 == null) {
-                str = "";
-            } else {
-                str = M0.title;
-            }
-            qdVar.U = pl.U2(ag6.a0("AddMembersAlertNamesText", null, 2131754392, bjc.r(user), str));
-            alertDialog$Builder.g(ag6.M0(2131752562, null), null);
-            alertDialog$Builder.j(ag6.M0(2131754456, null), new nd() {
-                @Override
-                public final void n(qd qdVar2, int i4) {
-                    String str5 = LaunchActivity.C1;
-                    Bundle l = zt2.l("scrollToTopOnResume", true);
-                    long j2 = -j;
-                    l.putLong("chat_id", j2);
-                    bw1 bw1Var = new bw1(l);
-                    int i5 = i3;
-                    rt7.f(i5).k(rt7.s, new Object[0]);
-                    kh7.s1(i5).k(j2, user, str3, bw1Var, false, null, null);
-                    ((ActionBarLayout) LaunchActivity.this.N()).U(bw1Var, true, false);
-                }
-            });
-            alertDialog$Builder.o();
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean t(rl3 rl3Var) {
-        return false;
-    }
-
-    public g46(LaunchActivity launchActivity, int i, TLRPC.User user, String str, String str2, rl3 rl3Var) {
+    public g46(LaunchActivity launchActivity, TLObject tLObject, int i, String str, TLRPC.TL_error tL_error, uh5 uh5Var) {
         this.b = launchActivity;
-        this.a = i;
-        this.c = user;
-        this.d = str;
-        this.e = str2;
-        this.f = rl3Var;
+        this.c = tLObject;
+        this.d = i;
+        this.e = str;
+        this.f = tL_error;
+        this.h = uh5Var;
+    }
+
+    @Override
+    public final void run() {
+        h41 b0;
+        int i;
+        int i2;
+        String str;
+        byte b = this.a;
+        uh5 uh5Var = this.h;
+        TLRPC.TL_error tL_error = this.f;
+        String str2 = this.e;
+        TLObject tLObject = this.c;
+        switch (b) {
+            case 0:
+                String str3 = LaunchActivity.C1;
+                if (tL_error != null) {
+                    e S = LaunchActivity.S();
+                    if (S != null) {
+                        if ("STARGIFT_ALREADY_BURNED".equalsIgnoreCase(tL_error.text)) {
+                            b0 = h41.b0(S);
+                            i = 2131624021;
+                            i2 = 2131743477;
+                        } else {
+                            b0 = h41.b0(S);
+                            i = 2131624012;
+                            i2 = 2131743478;
+                        }
+                        gu2.u(null, i2, b0, i, 36);
+                    } else {
+                        return;
+                    }
+                } else if (tLObject instanceof TL_stars.TL_payments_uniqueStarGift) {
+                    TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
+                    LaunchActivity launchActivity = this.b;
+                    qh7.s1(launchActivity.P).k4(tL_payments_uniqueStarGift.users, false);
+                    qh7.s1(launchActivity.P).d4(tL_payments_uniqueStarGift.chats, false);
+                    e S2 = LaunchActivity.S();
+                    TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
+                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
+                        m2b m2bVar = new m2b(launchActivity, this.d, 0L, null, null);
+                        m2bVar.h2(str2, (TL_stars.TL_starGiftUnique) starGift, null);
+                        if (S2 != null) {
+                            if (S2.getLastStoryViewer() != null && S2.getLastStoryViewer().K0) {
+                                S2.getLastStoryViewer().u(m2bVar);
+                            } else {
+                                S2.showDialog(m2bVar);
+                            }
+                        } else {
+                            m2bVar.show();
+                        }
+                    }
+                }
+                try {
+                    uh5Var.run();
+                    return;
+                } catch (Exception e) {
+                    if4.g(e, true);
+                    return;
+                }
+            default:
+                String str4 = LaunchActivity.C1;
+                boolean z = tLObject instanceof TLRPC.User;
+                LaunchActivity launchActivity2 = this.b;
+                if (z) {
+                    TLRPC.User user = (TLRPC.User) tLObject;
+                    qh7.s1(this.d).j4(user, false, false);
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("user_id", user.id);
+                    launchActivity2.t0(new gw1(bundle));
+                } else {
+                    StringBuilder p = er8.p("cant import contact token. token=", str2, " err=");
+                    if (tL_error == null) {
+                        str = null;
+                    } else {
+                        str = tL_error.text;
+                    }
+                    p.append(str);
+                    if4.d(p.toString());
+                    pvb.x(null, 2131747813, h41.b0((e) f10.g(1, launchActivity2.e0)), null);
+                }
+                try {
+                    uh5Var.run();
+                    return;
+                } catch (Exception e2) {
+                    if4.g(e2, true);
+                    return;
+                }
+        }
+    }
+
+    public g46(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, String str, uh5 uh5Var) {
+        this.b = launchActivity;
+        this.f = tL_error;
+        this.c = tLObject;
+        this.d = i;
+        this.e = str;
+        this.h = uh5Var;
     }
 }

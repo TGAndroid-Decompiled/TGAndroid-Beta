@@ -1,24 +1,14 @@
 package defpackage;
-
-import android.os.Build;
-public final class o80 implements gx7 {
+public final class o80 implements nx7 {
     public static final o80 a = new Object();
-    public static final ud4 b = ud4.c("packageName");
-    public static final ud4 c = ud4.c("versionName");
-    public static final ud4 d = ud4.c("appBuildVersion");
-    public static final ud4 e = ud4.c("deviceManufacturer");
-    public static final ud4 f = ud4.c("currentProcessDetails");
-    public static final ud4 g = ud4.c("appProcessDetails");
+    public static final yd4 b = new yd4("currentCacheSizeBytes", f10.n(f10.m(n39.class, new oy(1))));
+    public static final yd4 c = new yd4("maxCacheSizeBytes", f10.n(f10.m(n39.class, new oy(2))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        gk gkVar = (gk) obj;
-        hx7 hx7Var = (hx7) obj2;
-        hx7Var.a(b, gkVar.a);
-        hx7Var.a(c, gkVar.b);
-        hx7Var.a(d, gkVar.c);
-        hx7Var.a(e, Build.MANUFACTURER);
-        hx7Var.a(f, gkVar.d);
-        hx7Var.a(g, gkVar.e);
+        vcb vcbVar = (vcb) obj;
+        ox7 ox7Var = (ox7) obj2;
+        ox7Var.g(b, vcbVar.a);
+        ox7Var.g(c, vcbVar.b);
     }
 }

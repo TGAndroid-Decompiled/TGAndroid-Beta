@@ -1,19 +1,20 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class sm6 extends c4 {
-    public static final Parcelable.Creator<sm6> CREATOR = new oue((byte) 10);
-    public String a;
-    public tm6 b;
-    public czb c;
+import java.util.Arrays;
+public abstract class sm6 {
+    public static final byte[] a;
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.l(parcel, 2, this.a);
-        q6f.k(parcel, 3, this.b, i);
-        q6f.k(parcel, 5, this.c, i);
-        q6f.s(parcel, r);
+    static {
+        byte[] bArr = new byte[128];
+        Arrays.fill(bArr, (byte) -1);
+        for (int i = 0; i < 10; i++) {
+            bArr[i + 48] = (byte) i;
+        }
+        for (int i2 = 0; i2 < 26; i2++) {
+            byte b = (byte) (i2 + 10);
+            bArr[i2 + 65] = b;
+            bArr[i2 + 97] = b;
+        }
+        a = bArr;
     }
 }

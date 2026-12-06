@@ -1,171 +1,225 @@
 package defpackage;
+public final class s1b implements Runnable {
+    public final byte a;
+    public final y1b b;
 
-import android.content.Context;
-import android.graphics.Camera;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-public final class s1b extends View {
-    public float E;
-    public float F;
-    public final Camera G;
-    public final oo3 H;
-    public final RectF I;
-    public n1b a;
-    public n1b b;
-    public n1b c;
-    public float d;
-    public float e;
-    public float f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public m1b s;
-    public m1b w;
-    public m1b x;
-    public float y;
-
-    public s1b(Context context) {
-        super(context);
-        this.G = new Camera();
-        this.H = new oo3((byte) 8);
-        this.I = new RectF();
-    }
-
-    public final void a(Canvas canvas, m1b m1bVar, float f, float f2, float f3, int[] iArr, int[] iArr2, int[] iArr3) {
-        float f4;
-        float f5;
-        float f6;
-        if (m1bVar != null) {
-            Matrix matrix = m1bVar.d;
-            Paint paint = m1bVar.c;
-            float f7 = (f - 0.5f) / 1.5f;
-            float l = Utilities.l(1.0f - Math.abs(f7));
-            float max = Math.max(0.8f * f2, pl.M(180.0f));
-            float g = cq1.g(f7, max, 1.8f, f2 / 2.0f);
-            float min = Math.min(pl.M(176.0f), f3) / 2.0f;
-            float f8 = g - max;
-            float f9 = g + max;
-            canvas.saveLayerAlpha(f8, 0.0f, f9, f3, 255, 31);
-            matrix.reset();
-            matrix.postTranslate(g, min);
-            m1bVar.e.setLocalMatrix(matrix);
-            paint.setAlpha((int) (l * 255.0f));
-            canvas.drawRect(f8, 0.0f, f9, f3, paint);
-            canvas.save();
-            float M = pl.M(90.0f);
-            RectF rectF = this.I;
-            rectF.set(f8, 0.0f, f8 + M, f3);
-            oo3 oo3Var = this.H;
-            oo3Var.r(canvas, rectF, 0, 1.0f);
-            rectF.set(f9 - M, 0.0f, f9, f3);
-            oo3Var.r(canvas, rectF, 2, 1.0f);
-            canvas.restore();
-            canvas.restore();
-            for (int i = 0; i < iArr.length; i++) {
-                float width = (getWidth() / (iArr.length - 1)) * i;
-                if (width >= f8 && width <= f9) {
-                    f6 = Math.min(Utilities.l((width - f8) / max), Utilities.l(1.0f - ((width - (f9 - max)) / max)));
-                } else {
-                    f6 = 0.0f;
-                }
-                iArr[i] = lvb.v(iArr[i], lvb.p1(l * f6, m1bVar.g));
-            }
-            for (int i2 = 0; i2 < iArr2.length; i2++) {
-                float width2 = (getWidth() / (iArr2.length - 1)) * i2;
-                if (width2 >= f8 && width2 <= f9) {
-                    f5 = Math.min(Utilities.l((width2 - f8) / max), Utilities.l(1.0f - ((width2 - (f9 - max)) / max)));
-                } else {
-                    f5 = 0.0f;
-                }
-                iArr2[i2] = lvb.v(iArr2[i2], lvb.p1(l * f5, m1bVar.f));
-            }
-            for (int i3 = 0; i3 < iArr3.length; i3++) {
-                float width3 = (getWidth() / (iArr2.length - 1)) * i3;
-                if (width3 >= f8 && width3 <= f9) {
-                    f4 = Math.min(Utilities.l((width3 - f8) / max), Utilities.l(1.0f - ((width3 - (f9 - max)) / max)));
-                } else {
-                    f4 = 0.0f;
-                }
-                iArr3[i3] = lvb.v(iArr3[i3], lvb.p1(l * f4, m1bVar.h));
-            }
-        }
-    }
-
-    public final void b(Canvas canvas, n1b n1bVar, float f, boolean z) {
-        if (n1bVar == null) {
-            return;
-        }
-        ImageReceiver imageReceiver = n1bVar.d;
-        float f2 = f;
-        if (z) {
-            f2 = Math.max(0.5f, f2);
-        }
-        float f3 = imageReceiver.L0;
-        float f4 = imageReceiver.M0;
-        float f5 = imageReceiver.N0;
-        float f6 = imageReceiver.O0;
-        float alpha = imageReceiver.getAlpha();
-        float f7 = (f2 - 0.5f) / 1.5f;
-        float l = Utilities.l(1.0f - Math.abs(f7));
-        float width = (getWidth() / 2.0f) - (pl.M(220.0f) * f7);
-        float M = pl.M(80.0f);
-        float T1 = pl.T1(0.85f, 1.0f, l);
-        float M2 = pl.M(160.0f);
-        canvas.save();
-        float f8 = ((M2 / 2.0f) * f7) + width;
-        canvas.translate(f8, M);
-        Camera camera = this.G;
-        camera.save();
-        camera.rotateY(f7 * (-30.0f));
-        camera.applyToCanvas(canvas);
-        camera.restore();
-        canvas.translate(-f8, -M);
-        float f9 = M2 * T1;
-        float f10 = f9 / 2.0f;
-        imageReceiver.i0(width - f10, M - f10, f9, f9);
-        imageReceiver.setAlpha(l);
-        imageReceiver.h(canvas, null);
-        imageReceiver.i0(f3, f4, f5, f6);
-        imageReceiver.setAlpha(alpha);
-        canvas.restore();
-    }
-
-    public final void c() {
-        boolean z;
-        if (this.a == null && this.b == null && this.c == null && this.s == null && this.w == null && this.x == null) {
-            z = false;
-        } else {
-            z = true;
-        }
-        this.c = null;
-        this.b = null;
-        this.a = null;
-        this.f = 0.0f;
-        this.e = 0.0f;
-        this.d = 0.0f;
-        this.r = false;
-        this.n = false;
-        this.h = false;
-        this.x = null;
-        this.w = null;
-        this.s = null;
-        this.F = 0.0f;
-        this.E = 0.0f;
-        this.y = 0.0f;
-        if (z) {
-            invalidate();
-        }
+    public s1b(y1b y1bVar, byte b) {
+        this.a = b;
+        this.b = y1bVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        b(canvas, this.a, this.d, this.h);
-        b(canvas, this.b, this.e, this.n);
-        b(canvas, this.c, this.f, this.r);
+    public final void run() {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        boolean z6;
+        boolean z7;
+        boolean z8;
+        boolean z9;
+        boolean z10;
+        boolean z11;
+        boolean z12;
+        boolean z13;
+        boolean z14;
+        byte b = this.a;
+        y1b y1bVar = this.b;
+        switch (b) {
+            case 0:
+                y1bVar.b();
+                return;
+            case 1:
+                i2b i2bVar = y1bVar.a;
+                if (!y1bVar.u) {
+                    y1bVar.v = false;
+                    if (y1bVar.o) {
+                        boolean z15 = true;
+                        y1bVar.u = true;
+                        long currentTimeMillis = System.currentTimeMillis();
+                        float min = Math.min(((float) (currentTimeMillis - y1bVar.m)) / 1000.0f, 0.25f);
+                        float f = y1bVar.n + min;
+                        y1bVar.n = f;
+                        u1b u1bVar = y1bVar.j;
+                        if (f > ul.T1(0.1f, 1.0f, y1bVar.t)) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        float f2 = u1bVar.f(z, min);
+                        u1b u1bVar2 = y1bVar.k;
+                        if (y1bVar.n > ul.T1(0.1f, 1.0f, y1bVar.t)) {
+                            z2 = true;
+                        } else {
+                            z2 = false;
+                        }
+                        float f3 = u1bVar2.f(z2, min);
+                        float f4 = y1bVar.i.f(y1bVar.j.b(0.5f), min);
+                        u1b u1bVar3 = y1bVar.h;
+                        if (y1bVar.j.b(0.5f) && y1bVar.i.b(0.5f)) {
+                            z3 = true;
+                        } else {
+                            z3 = false;
+                        }
+                        float f5 = u1bVar3.f(z3, min);
+                        y1bVar.m = currentTimeMillis;
+                        if (y1bVar.j.c() && y1bVar.i.c() && y1bVar.h.c() && !y1bVar.p) {
+                            y1bVar.p = true;
+                            ul.e3(new s1b(y1bVar, (byte) 2));
+                        }
+                        if (y1bVar.j.c() && y1bVar.i.c() && y1bVar.h.b(0.25f) && !y1bVar.q) {
+                            y1bVar.q = true;
+                            ul.e3(new s1b(y1bVar, (byte) 3));
+                        }
+                        d2b d2bVar = y1bVar.b;
+                        if (d2bVar != null) {
+                            u1b u1bVar4 = y1bVar.h;
+                            t1b t1bVar = u1bVar4.b;
+                            float f6 = u1bVar4.e - f5;
+                            float f7 = f6 - 1.0f;
+                            t1b t1bVar2 = u1bVar4.i;
+                            if (t1bVar == t1bVar2) {
+                                z12 = true;
+                            } else {
+                                z12 = false;
+                            }
+                            t1b t1bVar3 = u1bVar4.c;
+                            if (t1bVar3 == t1bVar2) {
+                                z13 = true;
+                            } else {
+                                z13 = false;
+                            }
+                            t1b t1bVar4 = u1bVar4.d;
+                            float f8 = f6 + 1.0f;
+                            if (t1bVar4 == t1bVar2) {
+                                z14 = true;
+                            } else {
+                                z14 = false;
+                            }
+                            d2bVar.a(t1bVar, f7, z12, t1bVar3, f6, z13, t1bVar4, f8, z14);
+                        }
+                        d2b d2bVar2 = y1bVar.c;
+                        if (d2bVar2 != null) {
+                            u1b u1bVar5 = y1bVar.i;
+                            t1b t1bVar5 = u1bVar5.b;
+                            float f9 = u1bVar5.e - f4;
+                            float f10 = f9 - 1.0f;
+                            t1b t1bVar6 = u1bVar5.i;
+                            if (t1bVar5 == t1bVar6) {
+                                z9 = true;
+                            } else {
+                                z9 = false;
+                            }
+                            t1b t1bVar7 = u1bVar5.c;
+                            if (t1bVar7 == t1bVar6) {
+                                z10 = true;
+                            } else {
+                                z10 = false;
+                            }
+                            t1b t1bVar8 = u1bVar5.d;
+                            float f11 = f9 + 1.0f;
+                            if (t1bVar8 == t1bVar6) {
+                                z11 = true;
+                            } else {
+                                z11 = false;
+                            }
+                            d2bVar2.a(t1bVar5, f10, z9, t1bVar7, f9, z10, t1bVar8, f11, z11);
+                        }
+                        d2b d2bVar3 = y1bVar.d;
+                        if (d2bVar3 != null) {
+                            u1b u1bVar6 = y1bVar.k;
+                            t1b t1bVar9 = u1bVar6.b;
+                            float f12 = u1bVar6.e - f3;
+                            float f13 = f12 - 1.0f;
+                            t1b t1bVar10 = u1bVar6.i;
+                            if (t1bVar9 == t1bVar10) {
+                                z6 = true;
+                            } else {
+                                z6 = false;
+                            }
+                            t1b t1bVar11 = u1bVar6.c;
+                            if (t1bVar11 == t1bVar10) {
+                                z7 = true;
+                            } else {
+                                z7 = false;
+                            }
+                            t1b t1bVar12 = u1bVar6.d;
+                            float f14 = f12 + 1.0f;
+                            if (t1bVar12 == t1bVar10) {
+                                z8 = true;
+                            } else {
+                                z8 = false;
+                            }
+                            d2bVar3.a(t1bVar9, f13, z6, t1bVar11, f12, z7, t1bVar12, f14, z8);
+                        }
+                        i2bVar.g(0, ((x1b) y1bVar.i.c).c, true);
+                        b2b b2bVar = i2bVar.c;
+                        u1b u1bVar7 = y1bVar.h;
+                        t1b t1bVar13 = u1bVar7.b;
+                        w1b w1bVar = (w1b) t1bVar13;
+                        float f15 = u1bVar7.e - f5;
+                        float f16 = f15 - 1.0f;
+                        t1b t1bVar14 = u1bVar7.i;
+                        if (t1bVar13 == t1bVar14) {
+                            z4 = true;
+                        } else {
+                            z4 = false;
+                        }
+                        t1b t1bVar15 = u1bVar7.c;
+                        w1b w1bVar2 = (w1b) t1bVar15;
+                        if (t1bVar15 == t1bVar14) {
+                            z5 = true;
+                        } else {
+                            z5 = false;
+                        }
+                        t1b t1bVar16 = u1bVar7.d;
+                        w1b w1bVar3 = (w1b) t1bVar16;
+                        float f17 = f15 + 1.0f;
+                        if (t1bVar16 != t1bVar14) {
+                            z15 = false;
+                        }
+                        u1b u1bVar8 = y1bVar.j;
+                        float f18 = u1bVar8.e - f2;
+                        b2bVar.a = w1bVar;
+                        b2bVar.b = w1bVar2;
+                        b2bVar.c = w1bVar3;
+                        b2bVar.d = f16;
+                        b2bVar.e = f15;
+                        b2bVar.f = f17;
+                        b2bVar.h = z4;
+                        b2bVar.n = z5;
+                        b2bVar.r = z15;
+                        b2bVar.s = (v1b) u1bVar8.b;
+                        b2bVar.w = (v1b) u1bVar8.c;
+                        b2bVar.x = (v1b) u1bVar8.d;
+                        b2bVar.y = f18 - 1.0f;
+                        b2bVar.E = f18;
+                        b2bVar.F = f18 + 1.0f;
+                        b2bVar.invalidate();
+                        y1bVar.u = false;
+                        y1bVar.b();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 2:
+                y1bVar.o = false;
+                y1bVar.a.c.c();
+                yya yyaVar = y1bVar.r;
+                if (yyaVar != null) {
+                    yyaVar.run();
+                    return;
+                }
+                return;
+            default:
+                yya yyaVar2 = y1bVar.s;
+                if (yyaVar2 != null) {
+                    yyaVar2.run();
+                    return;
+                }
+                return;
+        }
     }
 }

@@ -1,17 +1,23 @@
 package defpackage;
-public abstract class vqf {
-    public static ubf a;
-
-    public static synchronized dqf a(gpf gpfVar) {
-        dqf dqfVar;
-        synchronized (vqf.class) {
-            ubf ubfVar = a;
-            if (ubfVar == null) {
-                ubfVar = new ubf((byte) 3);
-                a = ubfVar;
+public final class vqf extends zqf {
+    @Override
+    public final byte h(int i) {
+        if (((47 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                throw new ArrayIndexOutOfBoundsException(to9.k(i, "Index < 0: "));
             }
-            dqfVar = (dqf) ubfVar.c(gpfVar);
+            throw new ArrayIndexOutOfBoundsException(xg4.n(i, "Index > length: ", ", 47"));
         }
-        return dqfVar;
+        return this.b[i];
+    }
+
+    @Override
+    public final byte i(int i) {
+        return this.b[i];
+    }
+
+    @Override
+    public final int j() {
+        return 47;
     }
 }

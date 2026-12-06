@@ -1,60 +1,50 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class v27 implements e17 {
-    public final z27 a;
+import android.text.TextUtils;
+public final class v27 implements d37 {
+    public final byte a;
+    public final e37 b;
+    public final Object c;
 
-    public v27(z27 z27Var) {
-        this.a = z27Var;
+    public v27(e37 e37Var, Object obj, byte b) {
+        this.a = b;
+        this.b = e37Var;
+        this.c = obj;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void a(l17 l17Var) {
+        byte b = this.a;
+        Object obj = this.c;
+        e37 e37Var = this.b;
+        switch (b) {
+            case 0:
+                m27 m27Var = e37Var.j;
+                m27Var.t();
+                ((wo2) obj).e(m27Var.t);
+                return;
+            default:
+                String str = ((bx6) obj).a;
+                if (TextUtils.isEmpty(str)) {
+                    vnd.f("MediaSessionLegacyStub", "onRemoveQueueItem(): Media ID shouldn't be null");
+                    return;
+                }
+                m27 m27Var2 = e37Var.j;
+                m27Var2.t();
+                in8 in8Var = m27Var2.t;
+                if (!in8Var.m0(17)) {
+                    vnd.f("MediaSessionLegacyStub", "Can't remove item by ID without COMMAND_GET_TIMELINE being available");
+                    return;
+                }
+                uzb y0 = in8Var.y0();
+                tzb tzbVar = new tzb();
+                for (int i = 0; i < y0.o(); i++) {
+                    if (TextUtils.equals(y0.m(i, tzbVar, 0L).b.a, str)) {
+                        in8Var.O(i);
+                        return;
+                    }
+                }
+                return;
         }
-        if (obj != null && obj.getClass() == v27.class) {
-            return Objects.equals(this.a, ((v27) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a);
-    }
-
-    @Override
-    public final void e() {
-    }
-
-    @Override
-    public final void b(int i) {
-    }
-
-    @Override
-    public final void a(int i, bga bgaVar) {
-    }
-
-    @Override
-    public final void d(int i, b76 b76Var) {
-    }
-
-    @Override
-    public final void f(int i, mm8 mm8Var) {
-    }
-
-    @Override
-    public final void g(int i, aha ahaVar) {
-    }
-
-    @Override
-    public final void c(int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void h(int i, xm8 xm8Var, mm8 mm8Var, boolean z, boolean z2) {
-    }
-
-    @Override
-    public final void i(int i, xga xgaVar, boolean z, boolean z2, int i2) {
     }
 }

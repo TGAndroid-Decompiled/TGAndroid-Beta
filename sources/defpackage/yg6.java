@@ -1,65 +1,53 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class yg6 implements roa {
-    public final gh6 a;
+import androidx.recyclerview.widget.RecyclerView;
+public final class yg6 extends ue9 {
+    public final byte a;
+    public final lh6 b;
 
-    public yg6(gh6 gh6Var) {
-        this.a = gh6Var;
+    public yg6(lh6 lh6Var, byte b) {
+        this.a = b;
+        this.b = lh6Var;
     }
 
     @Override
-    public final void W() {
-        int Y;
-        boolean z;
-        gh6 gh6Var = this.a;
-        zg6 zg6Var = gh6Var.R0;
-        if (zg6Var == null) {
-            Y = 0;
-        } else {
-            Y = zg6Var.Y(8);
+    public final void a(RecyclerView recyclerView, int i) {
+        byte b = this.a;
+        boolean z = true;
+        lh6 lh6Var = this.b;
+        switch (b) {
+            case 0:
+                if (i == 1 && lh6Var.u0 && lh6Var.v0) {
+                    ul.v1(lh6Var.getParentActivity().getCurrentFocus());
+                    return;
+                }
+                return;
+            default:
+                if (i == 0) {
+                    z = false;
+                }
+                lh6Var.N = z;
+                if (!z && lh6Var.I != null) {
+                    lh6Var.I = null;
+                    return;
+                }
+                return;
         }
-        gh6Var.S0.setText(ag6.G(Y, "LocationStories", new Object[0]));
-        wg6 wg6Var = gh6Var.Q;
-        if (Y > 0) {
-            z = true;
-        } else {
-            z = false;
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
+            case 1:
+                lh6 lh6Var = this.b;
+                lh6Var.N0(false);
+                if (lh6Var.I != null) {
+                    lh6Var.K += i2;
+                    return;
+                }
+                return;
+            default:
+                return;
         }
-        if (wg6Var.a0 != z) {
-            wg6Var.a0 = z;
-            wg6Var.f();
-            gh6Var.R.A0(0, pl.M(200.0f), null);
-        }
-    }
-
-    @Override
-    public final boolean Y() {
-        return false;
-    }
-
-    @Override
-    public final td9 e() {
-        return this.a.R;
-    }
-
-    @Override
-    public final TLRPC.Chat f() {
-        return null;
-    }
-
-    @Override
-    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
-        return false;
-    }
-
-    @Override
-    public final boolean u() {
-        return true;
-    }
-
-    @Override
-    public final void K() {
     }
 }

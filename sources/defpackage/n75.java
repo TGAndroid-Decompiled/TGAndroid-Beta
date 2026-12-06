@@ -1,13 +1,5 @@
 package defpackage;
 
-import android.app.Person;
-import android.media.session.MediaSessionManager;
-public abstract class n75 {
-    public static Person.Builder a() {
-        return new Person.Builder();
-    }
-
-    public static void b(int i, int i2, String str) {
-        new MediaSessionManager.RemoteUserInfo(str, i, i2);
-    }
+import org.telegram.tgnet.tl.TL_wallet;
+public final class n75 extends TL_wallet.walletTransactionPeerStaking {
 }

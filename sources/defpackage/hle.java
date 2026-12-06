@@ -1,6 +1,17 @@
 package defpackage;
-public interface hle {
-    rne zzb(Class cls);
+public final class hle implements nx7 {
+    public static final hle a = new Object();
 
-    boolean zzc(Class cls);
+    static {
+        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -1,27 +1,39 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class nq7 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final lr7 b;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class nq7 extends fu5 {
+    public static final Pattern e = Pattern.compile(" *$");
 
-    public nq7(lr7 lr7Var, byte b) {
-        this.a = b;
-        this.b = lr7Var;
+    @Override
+    public final pn6 b() {
+        int i;
+        this.d++;
+        pn6 pn6Var = (pn6) this.b.d;
+        if (pn6Var instanceof isb) {
+            isb isbVar = (isb) pn6Var;
+            if (isbVar.g.endsWith(" ")) {
+                String str = isbVar.g;
+                Matcher matcher = e.matcher(str);
+                if (matcher.find()) {
+                    i = matcher.end() - matcher.start();
+                } else {
+                    i = 0;
+                }
+                if (i > 0) {
+                    isbVar.g = gu2.m(i, 0, str);
+                }
+                if (i >= 2) {
+                    return new x44((byte) 1);
+                }
+                return new x44((byte) 2);
+            }
+        }
+        return new x44((byte) 2);
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        lr7 lr7Var = this.b;
-        switch (b) {
-            case 0:
-                lr7Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                lr7Var.Z1();
-                return;
-            default:
-                lr7Var.k1();
-                return;
-        }
+    public final char c() {
+        return '\n';
     }
 }

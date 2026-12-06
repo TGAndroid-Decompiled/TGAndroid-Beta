@@ -1,30 +1,43 @@
 package defpackage;
+
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 public final class xwa implements Runnable {
     public final byte a;
-    public final ywa b;
-    public final int c;
+    public final zwa b;
 
-    public xwa(ywa ywaVar, int i, byte b) {
+    public xwa(zwa zwaVar, byte b) {
         this.a = b;
-        this.b = ywaVar;
-        this.c = i;
+        this.b = zwaVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        int i = this.c;
-        ywa ywaVar = this.b;
+        zwa zwaVar = this.b;
         switch (b) {
             case 0:
-                ywaVar.post(new xwa(ywaVar, i, (byte) 1));
+                if (zwaVar.j.isEmpty()) {
+                    zwaVar.i = true;
+                    zwa.n = null;
+                    ywa ywaVar = zwaVar.f;
+                    if (ywaVar != null) {
+                        ywaVar.a = false;
+                        zwaVar.f = null;
+                    }
+                    zwaVar.d.removeView(zwaVar.e);
+                    if (zwaVar.d.getParent() instanceof ViewGroup) {
+                        ((ViewGroup) zwaVar.d.getParent()).removeView(zwaVar.d);
+                        return;
+                    }
+                    return;
+                }
                 return;
             default:
-                if (i == ywaVar.h) {
-                    ywaVar.f = false;
-                    ywaVar.d = true;
-                    ywaVar.b();
-                    return;
+                ArrayList arrayList = zwaVar.j;
+                for (int i = 0; i < arrayList.size(); i++) {
+                    ((View) arrayList.get(i)).invalidate();
                 }
                 return;
         }

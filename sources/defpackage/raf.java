@@ -1,13 +1,17 @@
 package defpackage;
-public abstract class raf {
-    public static byte a(long j) {
-        boolean z;
-        if ((j >> 8) == 0) {
-            z = true;
-        } else {
-            z = false;
+public final class raf implements nx7 {
+    public static final raf a = new Object();
+
+    static {
+        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
         }
-        q4f.d(j, "out of range: %s", z);
-        return (byte) j;
+        throw new ClassCastException();
     }
 }

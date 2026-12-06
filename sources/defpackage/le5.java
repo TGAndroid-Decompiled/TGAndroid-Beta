@@ -1,56 +1,44 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class le5 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final ne5 b;
+import android.view.View;
+import java.util.List;
+import org.telegram.messenger.voip.GroupCallMessage;
+public final class le5 extends ee3 {
+    public final ne5 F;
 
-    public le5(ne5 ne5Var, byte b) {
-        this.a = b;
-        this.b = ne5Var;
+    public le5(ne5 ne5Var) {
+        this.F = ne5Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        float f = 0.0f;
-        int i = 0;
-        ne5 ne5Var = this.b;
-        switch (b) {
-            case 0:
-                ne5Var.F = false;
-                ne5Var.invalidate();
-                return;
-            case 1:
-                me5 me5Var = ne5Var.b0;
-                if (!ne5Var.W) {
-                    f = 1.0f;
-                }
-                ne5Var.a0 = f;
-                me5Var.setAlpha(f);
-                if (ne5Var.W) {
-                    i = 8;
-                }
-                me5Var.setVisibility(i);
-                ne5Var.a.invalidate();
-                return;
-            case 2:
-                super.onAnimationEnd(animator);
-                ne5Var.H0 = null;
-                je5 je5Var = ne5Var.a;
-                je5Var.setRotationY(0.0f);
-                if (!ne5Var.I0) {
-                    je5Var.d.a();
-                    return;
-                }
-                return;
-            case 3:
-                ne5Var.F = false;
-                return;
-            default:
-                ne5Var.F = false;
-                return;
+    public final float A(View view) {
+        return 0.6f;
+    }
+
+    @Override
+    public final void w(ef9 ef9Var) {
+        wb9 wb9Var;
+        me5 me5Var;
+        ne5 ne5Var = this.F;
+        ke5 ke5Var = ne5Var.T0;
+        int b = ef9Var.b();
+        List list = ke5Var.c;
+        GroupCallMessage groupCallMessage = null;
+        if (list != null && b >= 0 && b < list.size()) {
+            groupCallMessage = (GroupCallMessage) ke5Var.c.get(b);
+        }
+        if (groupCallMessage != null && (wb9Var = groupCallMessage.visibleReaction) != null) {
+            View view = ef9Var.a;
+            if ((view instanceof fe5) && (me5Var = ne5Var.Y0) != null) {
+                td5 td5Var = ((vb5) me5Var).a;
+                sb9 sb9Var = new sb9(td5Var.getContext(), null, td5Var.z1, (fe5) view, null, 0.0f, 0.0f, wb9Var, td5Var.a, 1, false);
+                sb9.B = sb9Var;
+                pb9 pb9Var = sb9Var.i;
+                pb9Var.setTag(2131296593, 1);
+                td5Var.c.addView(pb9Var);
+                sb9Var.s = true;
+                sb9Var.y = System.currentTimeMillis();
+            }
         }
     }
 }

@@ -1,29 +1,121 @@
 package defpackage;
 
-import java.util.concurrent.TimeUnit;
-public abstract class bse {
-    public static final long a(long j) {
-        long j2 = (j << 1) + 1;
-        int i = fu3.d;
-        int i2 = hu3.a;
-        return j2;
+import sun.misc.Unsafe;
+public final class bse extends yhc {
+    public final byte b;
+
+    public bse(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
     }
 
-    public static final long b(long j) {
-        long j2 = j << 1;
-        int i = fu3.d;
-        int i2 = hu3.a;
-        return j2;
-    }
-
-    public static final long c(int i, ju3 ju3Var) {
-        if (ju3Var.compareTo(ju3.SECONDS) <= 0) {
-            return b(TimeUnit.NANOSECONDS.convert(i, ju3Var.a));
+    @Override
+    public final double k(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                return Double.longBitsToDouble(unsafe.getLong(obj, j));
+            default:
+                return Double.longBitsToDouble(unsafe.getLong(obj, j));
         }
-        return d(i, ju3Var);
     }
 
-    public static final long d(long r5, defpackage.ju3 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bse.d(long, ju3):long");
+    @Override
+    public final float p(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                return Float.intBitsToFloat(unsafe.getInt(obj, j));
+            default:
+                return Float.intBitsToFloat(unsafe.getInt(obj, j));
+        }
+    }
+
+    @Override
+    public final void s(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (pse.g) {
+                    pse.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    pse.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+            default:
+                if (pse.g) {
+                    pse.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    pse.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void u(Object obj, long j, byte b) {
+        switch (this.b) {
+            case 0:
+                if (pse.g) {
+                    pse.c(obj, j, b);
+                    return;
+                } else {
+                    pse.d(obj, j, b);
+                    return;
+                }
+            default:
+                if (pse.g) {
+                    pse.c(obj, j, b);
+                    return;
+                } else {
+                    pse.d(obj, j, b);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void v(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+        }
+    }
+
+    @Override
+    public final void w(Object obj, long j, float f) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+            default:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+        }
+    }
+
+    @Override
+    public final boolean x(Object obj, long j) {
+        switch (this.b) {
+            case 0:
+                if (pse.g) {
+                    return pse.j(obj, j);
+                }
+                return pse.k(obj, j);
+            default:
+                if (pse.g) {
+                    return pse.j(obj, j);
+                }
+                return pse.k(obj, j);
+        }
     }
 }

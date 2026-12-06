@@ -1,35 +1,32 @@
 package defpackage;
-public final class ofb implements Runnable {
-    public final byte a;
-    public final ufb b;
 
-    public ofb(ufb ufbVar, byte b) {
-        this.a = b;
-        this.b = ufbVar;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.tl.TL_stories;
+public abstract class ofb {
+    public static void a(TL_stories.StoryItem storyItem, NativeByteBuffer nativeByteBuffer) {
+        if (nativeByteBuffer == null) {
+            return;
+        }
+        int readInt32 = nativeByteBuffer.readInt32(true);
+        if (readInt32 == 1) {
+            new nfb(storyItem).readParams(nativeByteBuffer, true);
+        } else {
+            ql4.i(to9.k(readInt32, "(story) can't read params version = "));
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ufb ufbVar = this.b;
-        switch (b) {
-            case 0:
-                ufbVar.b();
-                return;
-            case 1:
-                pl.e3(new ofb(ufbVar, (byte) 0));
-                return;
-            case 2:
-                ufbVar.dismiss();
-                return;
-            default:
-                pw9 pw9Var = ufbVar.I;
-                if (pw9Var != null) {
-                    pw9Var.a(null);
-                    ufbVar.I = null;
-                }
-                ufbVar.dismiss();
-                return;
+    public static NativeByteBuffer b(TL_stories.StoryItem storyItem) {
+        if (storyItem.detectedLng == null && storyItem.translatedLng == null && !storyItem.translated && storyItem.translatedText == null) {
+            return null;
+        }
+        nfb nfbVar = new nfb(storyItem);
+        try {
+            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(nfbVar.getObjectSize());
+            nfbVar.serializeToStream(nativeByteBuffer);
+            return nativeByteBuffer;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
         }
     }
 }

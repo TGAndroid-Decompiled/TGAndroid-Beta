@@ -1,25 +1,21 @@
 package defpackage;
 
-import android.content.Context;
-public final class u7a extends aab {
-    public final x6a H3;
-
-    public u7a(x6a x6aVar, Context context, int i, hvb hvbVar) {
-        super(i, hvbVar, context);
-        this.H3 = x6aVar;
-    }
-
-    @Override
-    public final boolean H1() {
-        if (!rc6.e(16388) && this.H3.G.a0 != 4) {
-            return false;
-        }
-        return true;
-    }
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class u7a extends FrameLayout {
+    public FrameLayout a;
+    public gj b;
+    public kr8 c;
+    public String d;
+    public ValueAnimator e;
+    public float f;
+    public Boolean h;
+    public ValueAnimator n;
 
     @Override
-    public final void N1(int i) {
-        super.N1(i);
-        this.H3.d(false);
+    public final void onMeasure(int i, int i2) {
+        setPadding(ul.M(5.0f), ul.M(8.0f), ul.M(5.0f), ul.M(8.0f));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + ul.M(44.0f), 1073741824));
     }
 }

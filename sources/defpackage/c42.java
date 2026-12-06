@@ -1,34 +1,24 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class c42 implements h42 {
-    public final byte a;
-    public final TLRPC.User b;
+import android.content.Context;
+import android.view.View;
+public final class c42 extends m96 {
+    public final d42 r;
 
-    public c42(TLRPC.User user, byte b) {
-        this.a = b;
-        this.b = user;
+    public c42(d42 d42Var, Context context) {
+        super(context);
+        this.r = d42Var;
     }
 
     @Override
-    public final String run() {
-        nd8 g;
-        StringBuilder sb;
-        String str;
-        byte b = this.a;
-        TLRPC.User user = this.b;
-        switch (b) {
-            case 0:
-                g = nd8.g();
-                sb = new StringBuilder("+");
-                str = user.phone;
-                break;
-            default:
-                g = nd8.g();
-                sb = new StringBuilder("+");
-                str = user.phone;
-                break;
-        }
-        return wub.l(sb, str, g);
+    public final int k(int i, View view) {
+        int k = super.k(i, view);
+        o42 o42Var = (o42) this.r.V;
+        return to9.f(8.0f, o42Var.L.getPaddingTop() - o42Var.d.T.c, k);
+    }
+
+    @Override
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

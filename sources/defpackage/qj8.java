@@ -1,133 +1,267 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextPaint;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.PhotoViewer;
-public final class qj8 extends View {
-    public final Paint a;
-    public final TextPaint b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public final String h;
-    public final String n;
-    public int r;
-    public final PhotoViewer s;
-
-    public qj8(Context context, PhotoViewer photoViewer) {
-        super(context);
-        this.s = photoViewer;
-        this.a = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        textPaint.setTextSize(pl.M(14.0f));
-        textPaint.setColor(-3289651);
-        this.h = ag6.M0(2131754732, "AccDescrVideoCompressLow");
-        this.n = ag6.M0(2131754733, "AccDescrVideoCompressHigh");
-        setImportantForAccessibility(1);
-        setFocusable(true);
-        setAccessibilityDelegate(new vc6(this, (byte) 1));
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+public class qj8 implements wj8 {
+    @Override
+    public CharSequence B(int i) {
+        return null;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        float f;
-        if (this.s.f8 != 1) {
-            this.f = (((getMeasuredWidth() - (this.c * this.s.f8)) - (((this.s.f8 << 1) - 2) * this.d)) - (this.e << 1)) / (this.s.f8 - 1);
-        } else {
-            this.f = ((getMeasuredWidth() - (this.c * this.s.f8)) - (this.d << 1)) - (this.e << 1);
-        }
-        int M = pl.M(6.0f) + (getMeasuredHeight() / 2);
-        for (int i2 = 0; i2 < this.s.f8; i2++) {
-            int i3 = this.e;
-            int i4 = this.f + (this.d << 1);
-            int i5 = this.c;
-            int i6 = (i5 / 2) + ((i4 + i5) * i2) + i3;
-            int i7 = this.s.e8;
-            Paint paint = this.a;
-            if (i2 <= i7) {
-                paint.setColor(-11292945);
-            } else {
-                paint.setColor(1728053247);
-            }
-            float f2 = i6;
-            float f3 = M;
-            if (i2 == this.s.e8) {
-                i = pl.M(6.0f);
-            } else {
-                i = this.c / 2;
-            }
-            canvas.drawCircle(f2, f3, i, this.a);
-            if (i2 != 0) {
-                int i8 = ((i6 - (this.c / 2)) - this.d) - this.f;
-                float f4 = 0.0f;
-                if (i2 == this.s.e8 + 1) {
-                    f = pl.O(2.0f);
-                } else {
-                    f = 0.0f;
-                }
-                if (i2 == this.s.e8) {
-                    f4 = pl.O(2.0f);
-                }
-                canvas.drawRect(f + i8, M - pl.M(1.0f), (i8 + this.f) - f4, pl.M(2.0f) + M, this.a);
-            }
-        }
-        canvas.drawText(this.h, this.e, M - pl.M(16.0f), this.b);
-        canvas.drawText(this.n, (getMeasuredWidth() - this.e) - this.b.measureText(this.n), M - pl.M(16.0f), this.b);
+    public int D(int i, lmc lmcVar) {
+        return -1;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.c = pl.M(8.0f);
-        this.d = pl.M(2.0f);
-        this.e = pl.M(18.0f);
+    public int G() {
+        return 0;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        float x = motionEvent.getX();
-        if (motionEvent.getAction() == 0) {
-            this.r = this.s.e8;
-            getParent().requestDisallowInterceptTouchEvent(true);
-        }
-        int i = 0;
-        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
-            while (true) {
-                if (i >= this.s.f8) {
-                    break;
-                }
-                int i2 = this.e;
-                int i3 = this.f;
-                int i4 = this.d;
-                int i5 = this.c;
-                int i6 = i5 / 2;
-                int i7 = (((i4 << 1) + i3 + i5) * i) + i2 + i6;
-                int i8 = (i3 / 2) + i6 + i4;
-                if (x > i7 - i8 && x < i7 + i8) {
-                    if (this.s.e8 != i) {
-                        this.s.e8 = i;
-                        this.s.O();
-                        invalidate();
-                        return true;
-                    }
-                } else {
-                    i++;
-                }
-            }
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (this.s.e8 != this.r) {
-                this.s.x1(1);
-            }
-            this.s.K6 = false;
-            return true;
-        }
+    public boolean H() {
         return true;
+    }
+
+    @Override
+    public boolean J() {
+        return false;
+    }
+
+    @Override
+    public boolean K() {
+        return this instanceof fu1;
+    }
+
+    @Override
+    public xj8 M(k97 k97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return null;
+    }
+
+    @Override
+    public boolean N() {
+        return true;
+    }
+
+    @Override
+    public boolean O() {
+        return false;
+    }
+
+    @Override
+    public boolean P() {
+        return false;
+    }
+
+    @Override
+    public boolean Q() {
+        return this instanceof ybb;
+    }
+
+    @Override
+    public int R(Object obj) {
+        return -1;
+    }
+
+    @Override
+    public int S(int i) {
+        return -1;
+    }
+
+    @Override
+    public boolean T() {
+        return !(this instanceof au1);
+    }
+
+    @Override
+    public final boolean U() {
+        return !(this instanceof cu1);
+    }
+
+    @Override
+    public k97 V() {
+        return null;
+    }
+
+    @Override
+    public long a() {
+        return 0L;
+    }
+
+    @Override
+    public boolean a0() {
+        return false;
+    }
+
+    @Override
+    public boolean b() {
+        return false;
+    }
+
+    @Override
+    public String c0() {
+        return null;
+    }
+
+    @Override
+    public ArrayList d() {
+        return null;
+    }
+
+    @Override
+    public CharSequence d0(int i) {
+        return null;
+    }
+
+    @Override
+    public boolean h() {
+        return !(this instanceof au1);
+    }
+
+    @Override
+    public boolean i() {
+        return false;
+    }
+
+    @Override
+    public vr5 k(int i) {
+        return null;
+    }
+
+    @Override
+    public boolean l() {
+        return false;
+    }
+
+    @Override
+    public boolean o() {
+        return false;
+    }
+
+    @Override
+    public boolean p() {
+        return false;
+    }
+
+    @Override
+    public boolean q() {
+        return false;
+    }
+
+    @Override
+    public boolean s() {
+        return !(this instanceof wa2);
+    }
+
+    @Override
+    public boolean t() {
+        return !(this instanceof a72);
+    }
+
+    @Override
+    public HashMap u() {
+        return null;
+    }
+
+    @Override
+    public boolean v() {
+        return false;
+    }
+
+    @Override
+    public boolean w(int i) {
+        return false;
+    }
+
+    @Override
+    public int x() {
+        return -1;
+    }
+
+    @Override
+    public boolean y() {
+        return !(this instanceof s12);
+    }
+
+    @Override
+    public boolean z() {
+        return false;
+    }
+
+    @Override
+    public void A(int i) {
+    }
+
+    @Override
+    public void C() {
+    }
+
+    @Override
+    public void E(boolean z) {
+    }
+
+    @Override
+    public void F() {
+    }
+
+    @Override
+    public void I() {
+    }
+
+    @Override
+    public void W() {
+    }
+
+    @Override
+    public void X(int i) {
+    }
+
+    @Override
+    public void Y(gw1 gw1Var) {
+    }
+
+    @Override
+    public void Z(int i) {
+    }
+
+    @Override
+    public void b0(int i) {
+    }
+
+    @Override
+    public void c(lmc lmcVar) {
+    }
+
+    @Override
+    public void e() {
+    }
+
+    @Override
+    public void f(CharSequence charSequence) {
+    }
+
+    @Override
+    public void j() {
+    }
+
+    @Override
+    public void m() {
+    }
+
+    @Override
+    public void n() {
+    }
+
+    @Override
+    public void r() {
+    }
+
+    @Override
+    public void g(String str, String str2, boolean z) {
+    }
+
+    @Override
+    public void L(int i, lmc lmcVar, boolean z, int i2, int i3, boolean z2) {
     }
 }

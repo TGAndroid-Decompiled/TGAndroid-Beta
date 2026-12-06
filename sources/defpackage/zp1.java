@@ -1,39 +1,41 @@
 package defpackage;
+
+import org.telegram.tgnet.TLRPC;
 public final class zp1 implements Runnable {
     public final byte a = 1;
-    public final byte b;
-    public final bw1 c;
-    public final boolean d;
+    public final gw1 b;
+    public final TLRPC.TL_attachMenuBot c;
+    public final TLRPC.TL_error d;
+    public final TLRPC.User e;
 
-    public zp1(int i, bw1 bw1Var, boolean z) {
-        this.b = i;
-        this.c = bw1Var;
-        this.d = z;
+    public zp1(gw1 gw1Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.TL_error tL_error, TLRPC.User user) {
+        this.b = gw1Var;
+        this.c = tL_attachMenuBot;
+        this.d = tL_error;
+        this.e = user;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        boolean z = this.d;
-        bw1 bw1Var = this.c;
-        byte b2 = this.b;
+        TLRPC.User user = this.e;
+        TLRPC.TL_error tL_error = this.d;
+        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
+        gw1 gw1Var = this.b;
         switch (b) {
             case 0:
-                bw1Var.hd(b2, z);
+                gw1Var.k9(tL_attachMenuBot, tL_error, user);
                 return;
             default:
-                if (b2 != 2) {
-                    bw1Var.ja();
-                    bw1Var.Dc();
-                }
-                xq2.f(c41.b0(bw1Var), b2, z);
+                gw1Var.i9(tL_attachMenuBot, tL_error, user);
                 return;
         }
     }
 
-    public zp1(bw1 bw1Var, boolean z, int i) {
-        this.c = bw1Var;
-        this.d = z;
-        this.b = i;
+    public zp1(gw1 gw1Var, TLRPC.TL_error tL_error, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user) {
+        this.b = gw1Var;
+        this.d = tL_error;
+        this.c = tL_attachMenuBot;
+        this.e = user;
     }
 }

@@ -1,149 +1,105 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.view.MotionEvent;
-import android.view.View;
+import android.content.Context;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.WeakHashMap;
-public final class r04 extends View {
-    public static final long g0 = System.currentTimeMillis();
-    public static final String[] h0 = new String[100];
-    public float E;
-    public long F;
-    public final RectF G;
-    public float H;
-    public float I;
-    public final ht9 J;
-    private final Path K;
-    public float L;
-    public final RectF M;
-    public final RectF N;
-    public final WeakHashMap O;
-    private final Path P;
-    public final int[] Q;
-    public LinearGradient R;
-    public final Paint S;
-    public final Paint.FontMetrics T;
-    public r59 U;
-    public float V;
-    public float W;
-    public final vp8 a;
-    public float a0;
-    public j69 b;
-    public long b0;
-    public final Paint c;
-    public long c0;
-    public final Paint d;
-    public boolean d0;
-    public final TextPaint e;
-    public final int[] e0;
-    public final int[] f;
-    public final RectF f0;
-    public final int[] h;
-    public final HashMap n;
-    public final ArrayList r;
-    public final ArrayList s;
-    public final ArrayList w;
-    public float x;
-    public float y;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public abstract class r04 implements ut7 {
+    public final ArrayList a;
+    public ArrayList b;
+    public ArrayList[] c;
+    public final int d;
+    public boolean e = false;
+    public final t04 f;
 
-    public r04(Activity activity, vp8 vp8Var) {
-        super(activity);
-        this.c = new Paint(1);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        TextPaint textPaint = new TextPaint(1);
-        this.e = textPaint;
-        this.f = new int[2];
-        this.h = new int[2];
-        this.n = new HashMap();
-        this.r = new ArrayList();
-        this.s = new ArrayList();
-        this.w = new ArrayList();
-        this.G = new RectF();
-        this.H = Float.NaN;
-        this.I = -1.0f;
-        this.J = new ht9();
-        this.K = new Path();
-        this.L = Float.NaN;
-        this.M = new RectF();
-        this.N = new RectF();
-        this.O = new WeakHashMap();
-        this.P = new Path();
-        this.Q = new int[2];
-        this.S = new Paint(1);
-        this.T = new Paint.FontMetrics();
-        this.V = Float.NaN;
-        this.a0 = 0.45f;
-        this.e0 = new int[2];
-        this.f0 = new RectF();
-        this.a = vp8Var;
-        textPaint.setTypeface(pl.o());
-        textPaint.setTextSize(pl.M(10.0f));
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        paint.setStyle(Paint.Style.STROKE);
+    public r04(t04 t04Var, int i, ArrayList arrayList) {
+        this.f = t04Var;
+        this.d = i;
+        this.a = arrayList == null ? new ArrayList() : arrayList;
     }
 
-    public static float b(float[] fArr, long j) {
-        float min = Math.min(1.0f, ((float) (j - fArr[2])) / 180.0f);
-        float f = fArr[1];
-        float max = 1.0f - Math.max(0.0f, Math.min(1.0f, min));
-        return ((1.0f - ((max * max) * max)) * (fArr[0] - f)) + f;
-    }
-
-    public final boolean a(android.graphics.Canvas r38, android.view.ViewGroup r39, java.util.ArrayList r40, long r41) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.r04.a(android.graphics.Canvas, android.view.ViewGroup, java.util.ArrayList, long):boolean");
-    }
-
-    @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override
-    public final void onDraw(android.graphics.Canvas r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.r04.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int i = 0;
-        if (this.y >= 0.5f) {
-            if (this.G.contains(motionEvent.getX(), motionEvent.getY())) {
-                if (motionEvent.getActionMasked() == 1) {
-                    int i2 = 0;
-                    while (true) {
-                        ArrayList arrayList = this.r;
-                        if (i >= arrayList.size()) {
-                            break;
-                        }
-                        q04 q04Var = (q04) arrayList.get(i);
-                        if (!q04Var.d) {
-                            if (Math.abs(motionEvent.getX() - q04Var.b) < pl.M(34.0f) / 2.0f) {
-                                z69 z69Var = ((l69) this.a.b).d;
-                                ArrayList arrayList2 = z69Var.J;
-                                if (i2 >= 0 && i2 < arrayList2.size()) {
-                                    arrayList2.remove(i2);
-                                    z69Var.c();
-                                    z69Var.i0();
-                                }
-                                invalidate();
-                                return true;
+    public final void a(int i, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+        int i2;
+        ArrayList<Long> arrayList;
+        if (i >= 0) {
+            ArrayList[] arrayListArr = this.c;
+            if (i < arrayListArr.length) {
+                if (tL_messages_stickerSet != null && tL_messages_stickerSet.documents != null) {
+                    arrayListArr[i] = new ArrayList();
+                    for (int i3 = 0; i3 < tL_messages_stickerSet.documents.size(); i3++) {
+                        TLRPC.Document document = tL_messages_stickerSet.documents.get(i3);
+                        if (document == null) {
+                            this.c[i].add(null);
+                        } else {
+                            ?? obj = new Object();
+                            long j = document.id;
+                            for (int i4 = 0; i4 < tL_messages_stickerSet.packs.size() && ((arrayList = tL_messages_stickerSet.packs.get(i4).documents) == null || !arrayList.contains(Long.valueOf(j))); i4++) {
                             }
-                            i2++;
+                            obj.a = tL_messages_stickerSet;
+                            obj.b = document.id;
+                            this.c[i].add(obj);
+                            if (this.f.x1) {
+                                TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
+                                if (stickerSet != null && !stickerSet.emojis) {
+                                    i2 = 10;
+                                } else {
+                                    i2 = 16;
+                                }
+                                if (this.c[i].size() >= i2) {
+                                    return;
+                                }
+                            } else {
+                                continue;
+                            }
                         }
-                        i++;
                     }
+                    return;
                 }
-                return true;
+                arrayListArr[i] = new ArrayList(12);
+                for (int i5 = 0; i5 < 12; i5++) {
+                    this.c[i].add(null);
+                }
             }
         }
-        return false;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TLRPC.StickerSet stickerSet;
+        ts1 ts1Var;
+        if (i == yt7.D0) {
+            for (int i3 = 0; i3 < this.b.size(); i3++) {
+                if (this.b.get(i3) == null) {
+                    yw6 d0 = yw6.d0(this.d);
+                    ArrayList arrayList = this.a;
+                    TLRPC.TL_messages_stickerSet n0 = d0.n0((TLRPC.InputStickerSet) arrayList.get(i3), true);
+                    if (this.b.size() == 1 && n0 != null && (stickerSet = n0.set) != null && !stickerSet.emojis) {
+                        t04 t04Var = this.f;
+                        t04Var.dismiss();
+                        Context context = t04Var.getContext();
+                        e eVar = t04Var.i1;
+                        TLRPC.InputStickerSet inputStickerSet = (TLRPC.InputStickerSet) arrayList.get(i3);
+                        e eVar2 = t04Var.i1;
+                        if (eVar2 instanceof gw1) {
+                            ts1Var = ((gw1) eVar2).a0;
+                        } else {
+                            ts1Var = null;
+                        }
+                        new icb(context, eVar, inputStickerSet, null, ts1Var, t04Var.H0).show();
+                        return;
+                    }
+                    this.b.set(i3, n0);
+                    if (n0 != null) {
+                        a(i3, n0);
+                    }
+                }
+            }
+            t04 t04Var2 = ((f04) this).h;
+            t04Var2.D0();
+            zw zwVar = t04Var2.m1;
+            if (zwVar != null && zwVar.getAdapter() != null) {
+                zwVar.getAdapter().f();
+            }
+        }
     }
 }

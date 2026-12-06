@@ -1,166 +1,260 @@
 package defpackage;
+public final class tva {
+    public final int a;
+    public final int b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final rva i;
+    public int j;
+    public int k;
+    public int l;
+    public int m;
+    public int n;
+    public int o;
+    public int p;
+    public double q;
 
-import android.media.AudioDescriptor;
-import android.media.AudioDeviceInfo;
-import android.media.AudioProfile;
-import android.os.Build;
-import j$.util.Comparator$CC;
-import j$.util.Comparator$EL;
-import j$.util.List;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.TreeSet;
-public abstract class tva {
-    public static final yf9 a = rs5.u(12);
-
-    public static rs5 a(AudioDeviceInfo audioDeviceInfo) {
-        List<AudioProfile> audioProfiles = audioDeviceInfo.getAudioProfiles();
-        TreeSet treeSet = new TreeSet(Comparator$EL.reversed(Comparator$CC.comparing(new x00((byte) 0))));
-        for (AudioProfile audioProfile : audioProfiles) {
-            if (audioProfile.getEncapsulationType() != 1 && wjc.N(audioProfile.getFormat())) {
-                for (int i : audioProfile.getChannelMasks()) {
-                    treeSet.add(Integer.valueOf(i));
-                }
-            }
+    public tva(int i, int i2, float f, float f2, int i3, boolean z) {
+        rva svaVar;
+        this.a = i;
+        this.b = i2;
+        this.c = f;
+        this.d = f2;
+        this.e = i / i3;
+        this.f = i / 400;
+        int i4 = i / 65;
+        this.g = i4;
+        this.h = i4 << 1;
+        if (z) {
+            svaVar = new qva(this);
+        } else {
+            svaVar = new sva(this);
         }
-        return rs5.q(treeSet);
+        this.i = svaVar;
     }
 
-    public static rs5 b(AudioDeviceInfo audioDeviceInfo) {
-        int type;
-        rs5 rs5Var;
-        int speakerLayoutChannelMask;
-        boolean a2 = vqe.a(audioDeviceInfo.getType());
-        yf9 yf9Var = a;
-        if (!a2) {
-            if (audioDeviceInfo.getType() == 1) {
-                return rs5.u(4);
-            }
-            int type2 = audioDeviceInfo.getType();
-            int i = Build.VERSION.SDK_INT;
-            if (type2 == 2) {
-                if (i >= 36 && (speakerLayoutChannelMask = audioDeviceInfo.getSpeakerLayoutChannelMask()) != 0 && speakerLayoutChannelMask != 1) {
-                    return rs5.u(Integer.valueOf(speakerLayoutChannelMask));
-                }
-                qnd.f("SpeakerLayoutUtil", "Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.");
-                return yf9Var;
-            }
-            if (i >= 31) {
-                if (audioDeviceInfo.getType() == 10) {
-                    rs5 a3 = a(audioDeviceInfo);
-                    if (!a3.isEmpty()) {
-                        return a3;
-                    }
-                    rs5 n = vy.n(audioDeviceInfo.getAudioDescriptors());
-                    if (!n.isEmpty()) {
-                        return n;
-                    }
-                } else {
-                    int type3 = audioDeviceInfo.getType();
-                    if (i >= 31 && type3 == 29) {
-                        rs5 a4 = a(audioDeviceInfo);
-                        if (!a4.isEmpty()) {
-                            return a4;
+    public final void a(int i, int i2) {
+        rva rvaVar = this.i;
+        rvaVar.i(i2);
+        Object g = rvaVar.g();
+        int i3 = this.b;
+        System.arraycopy(g, i * i3, rvaVar.h(), this.k * i3, i3 * i2);
+        this.k += i2;
+    }
+
+    public final void b() {
+        int i;
+        float f;
+        int i2;
+        int i3;
+        double d;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        int i10;
+        long j;
+        long j2;
+        int i11;
+        boolean z;
+        int i12 = this.k;
+        float f2 = this.c;
+        float f3 = this.d;
+        double d2 = f2 / f3;
+        float f4 = this.e * f3;
+        int i13 = (d2 > 1.0000100135803223d ? 1 : (d2 == 1.0000100135803223d ? 0 : -1));
+        int i14 = this.a;
+        int i15 = 1;
+        rva rvaVar = this.i;
+        int i16 = this.b;
+        if (i13 <= 0 && d2 >= 0.9999899864196777d) {
+            a(0, this.j);
+            this.j = 0;
+        } else {
+            int i17 = this.j;
+            int i18 = this.h;
+            if (i17 >= i18) {
+                int i19 = 0;
+                while (true) {
+                    int i20 = this.o;
+                    if (i20 > 0) {
+                        int min = Math.min(i18, i20);
+                        a(i19, min);
+                        this.o -= min;
+                        i19 += min;
+                        f = f4;
+                        d = d2;
+                        i6 = i15;
+                        i4 = i18;
+                    } else {
+                        if (i14 > 4000) {
+                            i = i14 / 4000;
+                        } else {
+                            i = i15;
                         }
-                        List<AudioDescriptor> audioDescriptors = audioDeviceInfo.getAudioDescriptors();
-                        if (i >= 34) {
-                            if (i >= 34 && audioDescriptors != null) {
-                                ArrayList arrayList = new ArrayList();
-                                for (AudioDescriptor audioDescriptor : audioDescriptors) {
-                                    AudioDescriptor a5 = w00.a(audioDescriptor);
-                                    if (a5.getStandard() == 2) {
-                                        byte[] descriptor = a5.getDescriptor();
-                                        if (descriptor.length != 3) {
-                                            qnd.f("AudioDescriptorUtil", "Invalid SADB length: " + descriptor.length);
-                                        } else {
-                                            int i2 = 0;
-                                            if (Build.VERSION.SDK_INT >= 34 && descriptor.length == 3) {
-                                                byte b = descriptor[0];
-                                                if ((b & 1) != 0) {
-                                                    i2 = 12;
-                                                }
-                                                if ((b & 2) != 0) {
-                                                    i2 |= 32;
-                                                }
-                                                if ((b & 4) != 0) {
-                                                    i2 |= 16;
-                                                }
-                                                if ((b & 8) != 0) {
-                                                    i2 |= 192;
-                                                }
-                                                if ((b & 16) != 0) {
-                                                    i2 |= 1024;
-                                                }
-                                                if ((b & 32) != 0) {
-                                                    i2 |= 768;
-                                                }
-                                                if ((b & 128) != 0) {
-                                                    i2 |= 201326592;
-                                                }
-                                                byte b2 = descriptor[1];
-                                                if ((b2 & 1) != 0) {
-                                                    i2 |= 81920;
-                                                }
-                                                if ((b2 & 2) != 0) {
-                                                    i2 |= 8192;
-                                                }
-                                                if ((b2 & 4) != 0) {
-                                                    i2 |= 32768;
-                                                }
-                                                if ((b2 & 8) != 0) {
-                                                    i2 |= 6144;
-                                                }
-                                                if ((b2 & 16) != 0) {
-                                                    i2 |= 33554432;
-                                                }
-                                                if ((b2 & 32) != 0) {
-                                                    i2 |= 262144;
-                                                }
-                                                if ((b2 & 64) != 0) {
-                                                    i2 |= 6144;
-                                                }
-                                                if ((b2 & 128) != 0) {
-                                                    i2 |= 3145728;
-                                                }
-                                                byte b3 = descriptor[2];
-                                                if ((b3 & 1) != 0) {
-                                                    i2 |= 655360;
-                                                }
-                                                if ((b3 & 2) != 0) {
-                                                    i2 |= 8388608;
-                                                }
-                                                if ((b3 & 4) != 0) {
-                                                    i2 |= 20971520;
-                                                }
-                                            }
-                                            arrayList.add(Integer.valueOf(i2));
-                                        }
-                                    }
+                        int i21 = this.g;
+                        int i22 = this.f;
+                        if (i16 == i15 && i == i15) {
+                            i2 = rvaVar.e(i19, i22, i21);
+                            f = f4;
+                        } else {
+                            rvaVar.d(i19, i);
+                            f = f4;
+                            int q = rvaVar.q(i22 / i, i21 / i);
+                            if (i != i15) {
+                                int i23 = q * i;
+                                int i24 = i << 2;
+                                int i25 = i23 - i24;
+                                int i26 = i23 + i24;
+                                if (i25 >= i22) {
+                                    i22 = i25;
                                 }
-                                List.EL.sort(arrayList, new ta((byte) 3));
-                                rs5Var = rs5.q(arrayList);
+                                if (i26 <= i21) {
+                                    i21 = i26;
+                                }
+                                if (i16 == i15) {
+                                    i2 = rvaVar.e(i19, i22, i21);
+                                } else {
+                                    rvaVar.d(i19, i15);
+                                    i2 = rvaVar.q(i22, i21);
+                                }
                             } else {
-                                ps5 ps5Var = rs5.b;
-                                rs5Var = yf9.e;
-                            }
-                            if (!rs5Var.isEmpty()) {
-                                return rs5Var;
+                                i2 = q;
                             }
                         }
-                        rs5 n2 = vy.n(audioDescriptors);
-                        if (!n2.isEmpty()) {
-                            return n2;
+                        if (rvaVar.j()) {
+                            i3 = this.p;
+                        } else {
+                            i3 = i2;
+                        }
+                        rvaVar.f();
+                        this.p = i2;
+                        int i27 = (d2 > 1.0d ? 1 : (d2 == 1.0d ? 0 : -1));
+                        double d3 = this.q;
+                        if (i27 > 0) {
+                            if (d2 >= 2.0d) {
+                                i7 = i15;
+                                double d4 = (i3 / (d2 - 1.0d)) + d3;
+                                i8 = (int) Math.round(d4);
+                                d = d2;
+                                this.q = d4 - i8;
+                                rvaVar = rvaVar;
+                            } else {
+                                d = d2;
+                                i7 = i15;
+                                double d5 = (((2.0d - d) * i3) / (d - 1.0d)) + d3;
+                                int round = (int) Math.round(d5);
+                                this.o = round;
+                                this.q = d5 - round;
+                                i8 = i3;
+                            }
+                            rvaVar.i(i8);
+                            int i28 = i18;
+                            int i29 = i8;
+                            rvaVar.m(i29, this.b, this.k, i19, i19 + i3);
+                            this.k += i29;
+                            i19 = i3 + i29 + i19;
+                            i4 = i28;
+                            i6 = i7;
+                        } else {
+                            d = d2;
+                            int i30 = i15;
+                            i4 = i18;
+                            if (d < 0.5d) {
+                                double d6 = ((i3 * d) / (1.0d - d)) + d3;
+                                i5 = (int) Math.round(d6);
+                                this.q = d6 - i5;
+                            } else {
+                                double d7 = ((((2.0d * d) - 1.0d) * i3) / (1.0d - d)) + d3;
+                                int round2 = (int) Math.round(d7);
+                                this.o = round2;
+                                this.q = d7 - round2;
+                                i5 = i3;
+                            }
+                            int i31 = i3 + i5;
+                            rvaVar.i(i31);
+                            i6 = i30;
+                            System.arraycopy(rvaVar.g(), i19 * i16, rvaVar.h(), this.k * i16, i3 * i16);
+                            int i32 = i19;
+                            rvaVar.m(i5, this.b, this.k + i3, i3 + i19, i32);
+                            this.k += i31;
+                            i19 = i32 + i5;
                         }
                     }
+                    if (i19 + i4 > i17) {
+                        break;
+                    }
+                    i18 = i4;
+                    f4 = f;
+                    i15 = i6;
+                    d2 = d;
                 }
-            }
-            if (i >= 31 && ((type = audioDeviceInfo.getType()) == 11 || type == 12 || (i >= 31 && type == 22))) {
-                rs5 a6 = a(audioDeviceInfo);
-                if (!a6.isEmpty()) {
-                    return a6;
+                int i33 = this.j - i19;
+                System.arraycopy(rvaVar.g(), i19 * i16, rvaVar.g(), 0, i33 * i16);
+                this.j = i33;
+                if (f == 1.0f && this.k != i12) {
+                    long j3 = i14 / f;
+                    long j4 = i14;
+                    while (j3 != 0 && j4 != 0 && j3 % 2 == 0 && j4 % 2 == 0) {
+                        j3 /= 2;
+                        j4 /= 2;
+                    }
+                    int i34 = this.k - i12;
+                    rvaVar.n(i34);
+                    System.arraycopy(rvaVar.h(), i12 * i16, rvaVar.l(), this.l * i16, i34 * i16);
+                    this.k = i12;
+                    this.l += i34;
+                    int i35 = 0;
+                    while (true) {
+                        i9 = this.l - 1;
+                        if (i35 >= i9) {
+                            break;
+                        }
+                        while (true) {
+                            i10 = this.m + 1;
+                            j = i10;
+                            j2 = this.n;
+                            i11 = i6;
+                            if (j * j3 <= j2 * j4) {
+                                break;
+                            }
+                            rvaVar.i(i11);
+                            rvaVar.k(j4, i35, j3);
+                            this.n += i11;
+                            this.k += i11;
+                        }
+                        this.m = i10;
+                        if (j == j4) {
+                            this.m = 0;
+                            if (j2 == j3) {
+                                z = i11;
+                            } else {
+                                z = 0;
+                            }
+                            u4f.p(z);
+                            this.n = 0;
+                        }
+                        i35++;
+                        i6 = i11;
+                    }
+                    if (i9 != 0) {
+                        System.arraycopy(rvaVar.l(), i9 * i16, rvaVar.l(), 0, (this.l - i9) * i16);
+                        this.l -= i9;
+                        return;
+                    }
+                    return;
                 }
             }
         }
-        return yf9Var;
+        f = f4;
+        i6 = 1;
+        if (f == 1.0f) {
+        }
     }
 }

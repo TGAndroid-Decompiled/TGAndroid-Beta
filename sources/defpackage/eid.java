@@ -1,33 +1,38 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public final class eid implements IInterface {
-    public final IBinder a;
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+public final class eid implements os2, OnSuccessListener, OnFailureListener {
+    public final byte a;
 
-    public eid(IBinder iBinder) {
-        this.a = iBinder;
+    public eid(oe1 oe1Var) {
+        this.a = (byte) 3;
     }
 
-    public final void a(n0e n0eVar, yy4 yy4Var) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("com.google.android.gms.common.internal.IGmsServiceBroker");
-            obtain.writeStrongBinder(n0eVar);
-            obtain.writeInt(1);
-            zcf.a(yy4Var, obtain, 0);
-            this.a.transact(46, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
+    @Override
+    public final Object d0(vn2 vn2Var) {
+        switch (this.a) {
+            case 0:
+                gl7 gl7Var = (gl7) vn2Var.b(gl7.class);
+                return new ol7((byte) 0);
+            default:
+                return new yg9(vn2Var.G(xg9.class));
         }
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final void onFailure(Exception exc) {
+        Log.e("OptionalModuleUtils", "Failed to request modules install request", exc);
+    }
+
+    @Override
+    public final void onSuccess(Object obj) {
+        rcf.a("com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES", (Bundle) obj);
+    }
+
+    public eid(byte b) {
+        this.a = b;
     }
 }

@@ -1,22 +1,20 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class d53 extends c4 {
-    public static final Parcelable.Creator<d53> CREATOR = new f41((byte) 14);
-    public final Bundle a;
+import android.content.Context;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
+public final class d53 extends s43 {
+    public final Context e;
+    public j43 f;
+    public Executor g;
+    public CancellationSignal h;
+    public final s33 i;
 
-    public d53(Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = q6f.r(parcel, 20293);
-        q6f.b(parcel, 1, this.a);
-        q6f.s(parcel, r);
+    public d53(Context context) {
+        context.getClass();
+        this.e = context;
+        this.i = new s33(this, new Handler(Looper.getMainLooper()), (byte) 3);
     }
 }

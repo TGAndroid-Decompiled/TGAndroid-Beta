@@ -1,16 +1,17 @@
 package defpackage;
-public abstract class m1f {
-    public static void a(long j, String str) {
-        if (j >= 0) {
-            return;
-        }
-        throw new IllegalArgumentException(str + " (" + j + ") must be >= 0");
+public final class m1f implements nx7 {
+    public static final m1f a = new Object();
+
+    static {
+        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public static void b(boolean z) {
-        if (z) {
-            return;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
         }
-        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+        throw new ClassCastException();
     }
 }

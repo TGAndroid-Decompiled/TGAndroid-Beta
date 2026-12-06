@@ -1,3 +1,12 @@
 package defpackage;
-public final class uxe {
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class uxe {
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
+        }
+        return null;
+    }
 }

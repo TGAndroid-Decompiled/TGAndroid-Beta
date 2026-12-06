@@ -1,4 +1,17 @@
 package defpackage;
-public interface irf {
-    void a(ey eyVar);
+public final class irf {
+    public final boolean equals(Object obj) {
+        if (obj == this || (obj instanceof irf)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return -535171828;
+    }
+
+    public final String toString() {
+        return "MLKitLoggingOptions{libraryName=subject-segmentation, enableFirelog=true, firelogEventType=1}";
+    }
 }

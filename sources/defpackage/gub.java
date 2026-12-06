@@ -1,54 +1,45 @@
 package defpackage;
 
-import android.content.ClipData;
-import android.content.Context;
-import android.text.Editable;
-import android.text.Selection;
-import android.text.Spanned;
-import android.util.Log;
-import android.view.View;
-import android.widget.TextView;
-public final class gub {
-    public static yx2 a(View view, yx2 yx2Var) {
-        CharSequence coerceToStyledText;
-        if (Log.isLoggable("ReceiveContent", 3)) {
-            Log.d("ReceiveContent", "onReceive: " + yx2Var);
+import android.animation.ValueAnimator;
+public final class gub implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final hub b;
+
+    public gub(hub hubVar, byte b) {
+        this.a = b;
+        this.b = hubVar;
+    }
+
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        hub hubVar = this.b;
+        switch (b) {
+            case 0:
+                hubVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hubVar.invalidate();
+                return;
+            case 1:
+                hubVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hubVar.invalidate();
+                return;
+            case 2:
+                hubVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hubVar.invalidate();
+                return;
+            case 3:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hubVar.s = floatValue;
+                hubVar.x = (int) ((hubVar.h * floatValue) + 0.0f);
+                hubVar.invalidate();
+                return;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hubVar.w = floatValue2;
+                int i = hubVar.r;
+                hubVar.y = i + ((int) Math.ceil((hubVar.n - i) * floatValue2));
+                hubVar.invalidate();
+                return;
         }
-        xx2 xx2Var = yx2Var.a;
-        if (xx2Var.f() == 2) {
-            return yx2Var;
-        }
-        ClipData b = xx2Var.b();
-        int a = xx2Var.a();
-        TextView textView = (TextView) view;
-        Editable editable = (Editable) textView.getText();
-        Context context = textView.getContext();
-        boolean z = false;
-        for (int i = 0; i < b.getItemCount(); i++) {
-            ClipData.Item itemAt = b.getItemAt(i);
-            if ((a & 1) != 0) {
-                coerceToStyledText = itemAt.coerceToText(context);
-                if (coerceToStyledText instanceof Spanned) {
-                    coerceToStyledText = coerceToStyledText.toString();
-                }
-            } else {
-                coerceToStyledText = itemAt.coerceToStyledText(context);
-            }
-            if (coerceToStyledText != null) {
-                if (!z) {
-                    int selectionStart = Selection.getSelectionStart(editable);
-                    int selectionEnd = Selection.getSelectionEnd(editable);
-                    int max = Math.max(0, Math.min(selectionStart, selectionEnd));
-                    int max2 = Math.max(0, Math.max(selectionStart, selectionEnd));
-                    Selection.setSelection(editable, max2);
-                    editable.replace(max, max2, coerceToStyledText);
-                    z = true;
-                } else {
-                    editable.insert(Selection.getSelectionEnd(editable), "\n");
-                    editable.insert(Selection.getSelectionEnd(editable), coerceToStyledText);
-                }
-            }
-        }
-        return null;
     }
 }

@@ -1,25 +1,32 @@
 package defpackage;
-
-import android.view.View;
-public final class a7 implements View.OnClickListener {
+public final class a7 implements Runnable {
     public final byte a;
-    public final b8 b;
+    public final t7 b;
+    public final int c;
 
-    public a7(b8 b8Var, byte b) {
+    public a7(t7 t7Var, int i, byte b) {
         this.a = b;
-        this.b = b8Var;
+        this.b = t7Var;
+        this.c = i;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        b8 b8Var = this.b;
+        int i = this.c;
+        t7 t7Var = this.b;
         switch (b) {
             case 0:
-                b8Var.b();
+                if (t7Var.b.getSwipeBack() != null) {
+                    t7Var.b.getSwipeBack().e(i);
+                    return;
+                }
                 return;
             default:
-                b8Var.b();
+                if (t7Var.b.getSwipeBack() != null) {
+                    t7Var.b.getSwipeBack().e(i);
+                    return;
+                }
                 return;
         }
     }

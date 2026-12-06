@@ -1,46 +1,49 @@
 package defpackage;
-public class hbd {
-    public static final dbd c;
-    public static final ebd d;
-    public static final fbd e;
-    public static final hbd[] f;
-    public final ibd a;
-    public final byte b;
-    hbd EF0;
-    hbd EF1;
-    hbd EF2;
 
-    static {
-        hbd hbdVar = new hbd("DOUBLE", 0, ibd.d, 1);
-        hbd hbdVar2 = new hbd("FLOAT", 1, ibd.c, 5);
-        ibd ibdVar = ibd.b;
-        hbd hbdVar3 = new hbd("INT64", 2, ibdVar, 0);
-        hbd hbdVar4 = new hbd("UINT64", 3, ibdVar, 0);
-        ibd ibdVar2 = ibd.a;
-        hbd hbdVar5 = new hbd("INT32", 4, ibdVar2, 0);
-        hbd hbdVar6 = new hbd("FIXED64", 5, ibdVar, 1);
-        hbd hbdVar7 = new hbd("FIXED32", 6, ibdVar2, 5);
-        hbd hbdVar8 = new hbd("BOOL", 7, ibd.e, 0);
-        ?? hbdVar9 = new hbd("STRING", 8, ibd.f, 2);
-        c = hbdVar9;
-        ibd ibdVar3 = ibd.r;
-        ?? hbdVar10 = new hbd("GROUP", 9, ibdVar3, 3);
-        d = hbdVar10;
-        ?? hbdVar11 = new hbd("MESSAGE", 10, ibdVar3, 2);
-        e = hbdVar11;
-        f = new hbd[]{hbdVar, hbdVar2, hbdVar3, hbdVar4, hbdVar5, hbdVar6, hbdVar7, hbdVar8, hbdVar9, hbdVar10, hbdVar11, new hbd("BYTES", 11, ibd.h, 2), new hbd("UINT32", 12, ibdVar2, 0), new hbd("ENUM", 13, ibd.n, 0), new hbd("SFIXED32", 14, ibdVar2, 5), new hbd("SFIXED64", 15, ibdVar, 1), new hbd("SINT32", 16, ibdVar2, 0), new hbd("SINT64", 17, ibdVar, 0)};
+import android.graphics.RectF;
+import android.view.View;
+import java.util.WeakHashMap;
+public final class hbd implements Runnable {
+    public final byte a;
+    public final ibd b;
+
+    public hbd(ibd ibdVar, byte b) {
+        this.a = b;
+        this.b = ibdVar;
     }
 
-    public hbd(String str, int i, ibd ibdVar, int i2) {
-        this.a = ibdVar;
-        this.b = i2;
-    }
-
-    public static hbd valueOf(String str) {
-        return (hbd) Enum.valueOf(hbd.class, str);
-    }
-
-    public static hbd[] values() {
-        return (hbd[]) f.clone();
+    @Override
+    public final void run() {
+        zad a;
+        byte b = this.a;
+        ibd ibdVar = this.b;
+        switch (b) {
+            case 0:
+                if (ibdVar.w != 0) {
+                    ibdVar.i(false);
+                    return;
+                }
+                return;
+            default:
+                int i = ibdVar.H;
+                if (i != 0) {
+                    int i2 = i - 1;
+                    ibdVar.H = i2;
+                    if (i2 == 0) {
+                        if (ibdVar.I) {
+                            a = ibdVar.r;
+                        } else {
+                            View view = ibdVar.F;
+                            RectF rectF = x9d.e;
+                            WeakHashMap weakHashMap = gpc.a;
+                            a = x9d.a(zoc.a(view), view, view.getRootView());
+                        }
+                        ibdVar.k(a, false);
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
     }
 }

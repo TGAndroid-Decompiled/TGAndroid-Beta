@@ -1,35 +1,45 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class l91 implements View.OnClickListener {
-    public final byte a;
-    public final ja1 b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.util.SparseArray;
+public final class l91 extends AnimatorListenerAdapter {
+    public final o91 a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final int e;
+    public final boolean f;
+    public final m91 h;
 
-    public l91(ja1 ja1Var, byte b) {
-        this.a = b;
-        this.b = ja1Var;
+    public l91(m91 m91Var, o91 o91Var, float f, float f2, float f3, int i, boolean z) {
+        this.h = m91Var;
+        this.a = o91Var;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = i;
+        this.f = z;
     }
 
     @Override
-    public final void onClick(View view) {
-        switch (this.a) {
-            case 0:
-                Long l = (Long) view.getTag();
-                ja1 ja1Var = this.b;
-                le2 g1 = ja1Var.getMessagesController().g1(l.longValue(), false, null);
-                TLRPC.Chat M0 = ja1Var.getMessagesController().M0(l);
-                ja1Var.M = M0;
-                if (g1 != null) {
-                    psc.l(M0, null, false, null, ja1Var.getParentActivity(), ja1Var, ja1Var.getAccountInstance());
-                    return;
-                }
-                ja1Var.N = l;
-                ja1Var.getMessagesController().e3(0, l.longValue(), true);
-                return;
-            default:
-                ja1.k0(this.b);
-                return;
+    public final void onAnimationCancel(Animator animator) {
+        float f = this.b;
+        o91 o91Var = this.a;
+        o91Var.a = f;
+        o91Var.b = this.c;
+        o91Var.c = this.d;
+        this.h.invalidate();
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        m91 m91Var = this.h;
+        SparseArray sparseArray = m91Var.w;
+        int i = this.e;
+        sparseArray.remove(i);
+        if (!this.f) {
+            m91Var.x.remove(i);
         }
     }
 }

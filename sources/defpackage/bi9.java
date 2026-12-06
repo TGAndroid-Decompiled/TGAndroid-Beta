@@ -1,28 +1,18 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.Editable;
-import android.text.TextUtils;
-public final class bi9 extends dw3 {
-    public final ci9 F;
-
-    public bi9(ci9 ci9Var, Context context, hvb hvbVar) {
-        super(context, "", true, false, 1024, hvbVar);
-        this.F = ci9Var;
-    }
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class bi9 extends FrameLayout {
+    public View a;
+    public TextView b;
 
     @Override
-    public final void b(Editable editable) {
-        boolean z;
-        ci9 ci9Var = this.F;
-        b61 b61Var = ci9Var.s;
-        if (b61Var != null) {
-            if (!ci9Var.d.optional && TextUtils.isEmpty(ci9Var.n.getText())) {
-                z = false;
-            } else {
-                z = true;
-            }
-            b61Var.setEnabled(z);
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ul.M(80.0f), 1073741824));
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

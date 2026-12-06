@@ -1,12 +1,11 @@
 package defpackage;
 
-import android.view.View;
-public interface qp7 {
-    void addOnLayoutChangeListener(View.OnLayoutChangeListener onLayoutChangeListener);
-
-    int getMeasuredHeight();
-
-    int getTop();
-
-    void removeOnLayoutChangeListener(View.OnLayoutChangeListener onLayoutChangeListener);
+import androidx.core.widget.NestedScrollView;
+public abstract class qp7 {
+    public static void a(NestedScrollView nestedScrollView, float f) {
+        try {
+            nestedScrollView.setFrameContentVelocity(f);
+        } catch (LinkageError unused) {
+        }
+    }
 }

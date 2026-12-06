@@ -1,182 +1,145 @@
 package defpackage;
+public final class lzb implements ly6, ky6 {
+    public final ly6 a;
+    public final long b;
+    public ky6 c;
 
-import j$.util.Objects;
-import java.util.HashMap;
-public final class lzb extends nzb {
-    public final yf9 e;
-    public final yf9 f;
-    public final int[] g;
-    public final int[] h;
-    public final vs5 i;
+    public lzb(ly6 ly6Var, long j) {
+        this.a = ly6Var;
+        this.b = j;
+    }
 
-    public lzb(yf9 yf9Var, yf9 yf9Var2, int[] iArr) {
-        boolean z;
-        int i;
-        int i2;
-        yf9 yf9Var3 = yf9Var;
-        int i3 = yf9Var3.d;
-        int i4 = yf9Var3.d;
-        int i5 = 1;
-        if (i3 == iArr.length) {
-            z = true;
-        } else {
-            z = false;
+    @Override
+    public final void a(ly6 ly6Var) {
+        ky6 ky6Var = this.c;
+        ky6Var.getClass();
+        ky6Var.a(this);
+    }
+
+    @Override
+    public final long c(j94[] j94VarArr, boolean[] zArr, c0a[] c0aVarArr, boolean[] zArr2, long j) {
+        c0a[] c0aVarArr2 = new c0a[c0aVarArr.length];
+        int i = 0;
+        while (true) {
+            c0a c0aVar = null;
+            if (i >= c0aVarArr.length) {
+                break;
+            }
+            kzb kzbVar = (kzb) c0aVarArr[i];
+            if (kzbVar != null) {
+                c0aVar = kzbVar.a;
+            }
+            c0aVarArr2[i] = c0aVar;
+            i++;
         }
-        q4f.f(z);
-        this.g = iArr;
-        this.h = new int[iArr.length];
-        for (int i6 = 0; i6 < iArr.length; i6++) {
-            this.h[iArr[i6]] = i6;
-        }
-        os5 p = rs5.p();
-        int i7 = 0;
-        while (i7 < i4) {
-            mzb mzbVar = (mzb) yf9Var3.get(i7);
-            if (i4 > i5 && Objects.equals(mzbVar.a, mzb.p)) {
-                mzb mzbVar2 = new mzb();
-                i = i7;
-                i2 = i4;
-                mzbVar2.b(new Object(), mzbVar.b, mzbVar.c, mzbVar.d, mzbVar.e, mzbVar.f, mzbVar.g, mzbVar.h, mzbVar.i, mzbVar.k, mzbVar.l, mzbVar.m, mzbVar.n, mzbVar.o);
-                mzbVar2.j = mzbVar.j;
-                mzbVar = mzbVar2;
+        ly6 ly6Var = this.a;
+        long j2 = this.b;
+        long c = ly6Var.c(j94VarArr, zArr, c0aVarArr2, zArr2, j - j2);
+        for (int i2 = 0; i2 < c0aVarArr.length; i2++) {
+            c0a c0aVar2 = c0aVarArr2[i2];
+            if (c0aVar2 == null) {
+                c0aVarArr[i2] = null;
             } else {
-                i = i7;
-                i2 = i4;
-            }
-            p.c(mzbVar);
-            i7 = i + 1;
-            yf9Var3 = yf9Var;
-            i4 = i2;
-            i5 = 1;
-        }
-        this.e = p.f();
-        os5 p2 = rs5.p();
-        HashMap hashMap = new HashMap(k1f.a(yf9Var2.d));
-        for (int i8 = 0; i8 < yf9Var2.d; i8++) {
-            kzb kzbVar = (kzb) yf9Var2.get(i8);
-            if (kzbVar.b == null) {
-                kzb kzbVar2 = new kzb();
-                Object obj = kzbVar.a;
-                Object obj2 = new Object();
-                int i9 = kzbVar.c;
-                long j = kzbVar.d;
-                long j2 = kzbVar.e;
-                ea eaVar = ea.c;
-                kzbVar2.h(obj, obj2, i9, j, j2, kzbVar.f);
-                kzbVar = kzbVar2;
-            }
-            p2.c(kzbVar);
-            Object obj3 = kzbVar.b;
-            obj3.getClass();
-            if (!hashMap.containsKey(obj3)) {
-                hashMap.put(obj3, Integer.valueOf(i8));
+                c0a c0aVar3 = c0aVarArr[i2];
+                if (c0aVar3 == null || ((kzb) c0aVar3).a != c0aVar2) {
+                    c0aVarArr[i2] = new kzb(c0aVar2, j2);
+                }
             }
         }
-        this.f = p2.f();
-        this.i = vs5.b(hashMap);
+        return c + j2;
     }
 
     @Override
-    public final int a(boolean z) {
-        if (p()) {
-            return -1;
+    public final void d() {
+        String str = dkc.a;
+        this.a.d();
+    }
+
+    @Override
+    public final boolean e() {
+        return this.a.e();
+    }
+
+    @Override
+    public final long g() {
+        long g = this.a.g();
+        if (g == Long.MIN_VALUE) {
+            return Long.MIN_VALUE;
         }
-        if (!z) {
-            return 0;
+        return g + this.b;
+    }
+
+    @Override
+    public final long h(long j, d6a d6aVar) {
+        long j2 = this.b;
+        return this.a.h(j - j2, d6aVar) + j2;
+    }
+
+    @Override
+    public final void j() {
+        this.a.j();
+    }
+
+    @Override
+    public final long k(long j) {
+        long j2 = this.b;
+        return this.a.k(j - j2) + j2;
+    }
+
+    @Override
+    public final void l(long j) {
+        this.a.l(j - this.b);
+    }
+
+    @Override
+    public final long n() {
+        long n = this.a.n();
+        if (n == -9223372036854775807L) {
+            return -9223372036854775807L;
         }
-        return this.g[0];
+        return n + this.b;
     }
 
     @Override
-    public final int b(Object obj) {
-        Integer num = (Integer) this.i.get(obj);
-        if (num == null) {
-            return -1;
+    public final void o(ky6 ky6Var, long j) {
+        this.c = ky6Var;
+        this.a.o(this, j - this.b);
+    }
+
+    @Override
+    public final m9c p() {
+        return this.a.p();
+    }
+
+    @Override
+    public final void q(nfa nfaVar) {
+        ly6 ly6Var = (ly6) nfaVar;
+        ky6 ky6Var = this.c;
+        ky6Var.getClass();
+        ky6Var.q(this);
+    }
+
+    @Override
+    public final boolean r(nf6 nf6Var) {
+        ?? obj = new Object();
+        long j = nf6Var.a;
+        obj.b = nf6Var.b;
+        obj.c = nf6Var.c;
+        obj.a = j - this.b;
+        return this.a.r(new nf6(obj));
+    }
+
+    @Override
+    public final long s() {
+        long s = this.a.s();
+        if (s == Long.MIN_VALUE) {
+            return Long.MIN_VALUE;
         }
-        return num.intValue();
+        return s + this.b;
     }
 
     @Override
-    public final int c(boolean z) {
-        if (p()) {
-            return -1;
-        }
-        yf9 yf9Var = this.e;
-        if (z) {
-            return this.g[yf9Var.d - 1];
-        }
-        return yf9Var.d - 1;
-    }
-
-    @Override
-    public final int e(int i, int i2, boolean z) {
-        if (i2 == 1) {
-            return i;
-        }
-        if (i == c(z)) {
-            if (i2 == 2) {
-                return a(z);
-            }
-            return -1;
-        } else if (z) {
-            return this.g[this.h[i] + 1];
-        } else {
-            return i + 1;
-        }
-    }
-
-    @Override
-    public final kzb f(int i, kzb kzbVar, boolean z) {
-        kzb kzbVar2 = (kzb) this.f.get(i);
-        Object obj = kzbVar2.a;
-        Object obj2 = kzbVar2.b;
-        int i2 = kzbVar2.c;
-        long j = kzbVar2.d;
-        long j2 = kzbVar2.e;
-        ea eaVar = ea.c;
-        kzbVar.h(obj, obj2, i2, j, j2, kzbVar2.f);
-        return kzbVar;
-    }
-
-    @Override
-    public final int h() {
-        return this.f.d;
-    }
-
-    @Override
-    public final int k(int i, int i2, boolean z) {
-        if (i2 == 1) {
-            return i;
-        }
-        if (i == a(z)) {
-            if (i2 == 2) {
-                return c(z);
-            }
-            return -1;
-        } else if (z) {
-            return this.g[this.h[i] - 1];
-        } else {
-            return i - 1;
-        }
-    }
-
-    @Override
-    public final Object l(int i) {
-        Object obj = ((kzb) this.f.get(i)).b;
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final mzb m(int i, mzb mzbVar, long j) {
-        mzb mzbVar2 = (mzb) this.e.get(i);
-        mzbVar.b(mzbVar2.a, mzbVar2.b, mzbVar2.c, mzbVar2.d, mzbVar2.e, mzbVar2.f, mzbVar2.g, mzbVar2.h, mzbVar2.i, mzbVar2.k, mzbVar2.l, mzbVar2.m, mzbVar2.n, mzbVar2.o);
-        mzbVar.j = mzbVar2.j;
-        return mzbVar;
-    }
-
-    @Override
-    public final int o() {
-        return this.e.d;
+    public final void t(long j) {
+        this.a.t(j - this.b);
     }
 }

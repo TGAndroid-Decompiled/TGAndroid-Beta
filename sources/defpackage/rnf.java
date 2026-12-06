@@ -1,27 +1,19 @@
 package defpackage;
-public final class rnf extends rrf {
+public final class rnf extends xrf {
     private static final rnf zzb;
     private int zzd;
     private int zze;
     private int zzf;
-    private zrf zzg;
-    private zrf zzh;
-    private int zzi;
+    private egf zzg;
 
     static {
-        rnf rnfVar = new rnf();
-        zzb = rnfVar;
-        rrf.e(rnf.class, rnfVar);
-    }
-
-    public rnf() {
-        ntf ntfVar = ntf.d;
-        this.zzg = ntfVar;
-        this.zzh = ntfVar;
+        ?? xrfVar = new xrf();
+        zzb = xrfVar;
+        xrf.e(rnf.class, xrfVar);
     }
 
     @Override
-    public final Object h(int i, rrf rrfVar) {
+    public final Object h(int i, xrf xrfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -32,11 +24,11 @@ public final class rnf extends rrf {
                         }
                         return zzb;
                     }
-                    return new qrf(zzb);
+                    return new wrf(zzb);
                 }
-                return new rnf();
+                return new xrf();
             }
-            return new otf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0002\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003\u001b\u0004\u001b\u0005᠌\u0002", new Object[]{"zzd", "zze", gl2.y, "zzf", tj5.y, "zzg", ejf.class, "zzh", ejf.class, "zzi", gl2.r});
+            return new utf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဋ\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", grf.w, "zzf", "zzg"});
         }
         return (byte) 1;
     }

@@ -1,7 +1,10 @@
 package defpackage;
-public final class hl0 extends fl0 {
-    @Override
-    public final void a(qyd qydVar) {
-        qydVar.a(this);
+public final class hl0 {
+    public final int a;
+    public int b;
+    public int c;
+
+    public hl0(int i) {
+        this.a = i;
     }
 }

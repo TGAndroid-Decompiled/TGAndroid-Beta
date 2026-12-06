@@ -1,8 +1,11 @@
 package defpackage;
 public final class fqb {
-    public int a;
+    public final lqb a;
+    public final nqb b;
+    public boolean c = true;
 
-    public fqb(int i) {
-        this.a = i;
+    public fqb(lqb lqbVar, nqb nqbVar) {
+        this.a = lqbVar;
+        this.b = nqbVar;
     }
 }

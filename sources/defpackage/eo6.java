@@ -1,48 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class eo6 implements da6 {
-    public final no6 a;
+public final class eo6 implements RequestDelegate {
+    public final byte a;
+    public final to6 b;
 
-    public eo6(no6 no6Var) {
-        this.a = no6Var;
+    public eo6(to6 to6Var, byte b) {
+        this.a = b;
+        this.b = to6Var;
     }
 
     @Override
-    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-        this.a.j0(tL_chatInviteExported);
-    }
-
-    @Override
-    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
-        no6 no6Var = this.a;
-        ArrayList arrayList = no6Var.j0;
-        if (tLObject instanceof TLRPC.TL_messages_exportedChatInvite) {
-            TLRPC.TL_chatInviteExported tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) ((TLRPC.TL_messages_exportedChatInvite) tLObject).invite;
-            no6Var.f0(tL_chatInviteExported2);
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (((TLRPC.TL_chatInviteExported) arrayList.get(i)).link.equals(tL_chatInviteExported.link)) {
-                    if (tL_chatInviteExported2.revoked) {
-                        fo6 l0 = no6Var.l0();
-                        arrayList.remove(i);
-                        no6Var.k0.add(0, tL_chatInviteExported2);
-                        no6Var.n0(l0);
-                        return;
-                    }
-                    arrayList.set(i, tL_chatInviteExported2);
-                    no6Var.o0(true);
-                    return;
-                }
-            }
-        }
-    }
-
-    @Override
-    public final void c(TLObject tLObject) {
-        if (tLObject instanceof TLRPC.TL_chatInviteExported) {
-            pl.f3(new e86(this, tLObject, (byte) 29), 200L);
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        to6 to6Var = this.b;
+        switch (b) {
+            case 0:
+                ul.e3(new j86(to6Var, tL_error, (byte) 28));
+                return;
+            default:
+                ul.e3(new do6(to6Var, tL_error, tLObject, (byte) 1));
+                return;
         }
     }
 }

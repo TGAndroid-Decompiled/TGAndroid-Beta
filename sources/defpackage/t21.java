@@ -1,10 +1,12 @@
 package defpackage;
-public interface t21 {
-    void a();
 
-    void b();
+import android.widget.FrameLayout;
+public abstract class t21 extends FrameLayout implements y21 {
+    @Override
+    public final void a() {
+    }
 
-    void c();
-
-    void d(u31 u31Var);
+    @Override
+    public final void b() {
+    }
 }

@@ -2,17 +2,17 @@ package org.telegram.ui.Components;
 
 import android.content.Context;
 import org.telegram.ui.Components.ThemeEditorView;
-public final class v extends td9 {
-    public final ThemeEditorView.EditorAlert f3;
+public final class v extends ce9 {
+    public final ThemeEditorView.EditorAlert g3;
 
     public v(ThemeEditorView.EditorAlert editorAlert, Context context) {
         super(context, null);
-        this.f3 = editorAlert;
+        this.g3 = editorAlert;
     }
 
     @Override
-    public final boolean I0(float f) {
-        if (f >= pl.M(48.0f) + this.f3.u1 + pl.m) {
+    public final boolean J0(float f) {
+        if (f >= ul.M(48.0f) + this.g3.u1 + ul.m) {
             return true;
         }
         return false;

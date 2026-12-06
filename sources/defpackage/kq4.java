@@ -1,85 +1,105 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ViewGroup;
-import org.telegram.tgnet.tl.TL_chatlists;
-public final class kq4 extends sd9 {
-    public final rq4 c;
+import java.util.List;
+public final class kq4 implements ia4 {
+    public final r48 a = new r48(4);
+    public final r48 b = new r48(9);
+    public final r48 c = new r48(11);
+    public final r48 d = new r48();
+    public final p1a e;
+    public ka4 f;
+    public byte g;
+    public boolean h;
+    public long i;
+    public int j;
+    public short k;
+    public int l;
+    public long m;
+    public boolean n;
+    public c50 o;
+    public goc p;
 
-    public kq4(rq4 rq4Var) {
-        this.c = rq4Var;
+    public kq4() {
+        ?? g43Var = new g43(new wq3());
+        g43Var.b = -9223372036854775807L;
+        g43Var.c = new long[0];
+        g43Var.d = new long[0];
+        this.e = g43Var;
+        this.g = (byte) 1;
     }
 
     @Override
-    public final boolean D(ue9 ue9Var) {
-        if (ue9Var.f == 2) {
-            int b = ue9Var.b();
-            rq4 rq4Var = this.c;
-            if (b >= rq4Var.i2 && ue9Var.b() <= rq4Var.j2) {
-                return true;
+    public final int b(defpackage.ja4 r34, defpackage.z21 r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kq4.b(ja4, z21):int");
+    }
+
+    @Override
+    public final boolean c(ja4 ja4Var) {
+        r48 r48Var = this.a;
+        hd3 hd3Var = (hd3) ja4Var;
+        hd3Var.d(r48Var.a, 0, 3, false);
+        r48Var.N(0);
+        if (r48Var.D() == 4607062) {
+            hd3Var.d(r48Var.a, 0, 2, false);
+            r48Var.N(0);
+            if ((r48Var.H() & 250) == 0) {
+                hd3Var.d(r48Var.a, 0, 4, false);
+                r48Var.N(0);
+                int m = r48Var.m();
+                hd3Var.f = 0;
+                hd3Var.a(m, false);
+                hd3Var.d(r48Var.a, 0, 4, false);
+                r48Var.N(0);
+                if (r48Var.m() == 0) {
+                    return true;
+                }
             }
-            return false;
         }
         return false;
     }
 
     @Override
-    public final int b() {
-        return this.c.f2;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        rq4 rq4Var = this.c;
-        if (i != rq4Var.g2 && i != rq4Var.k2 && i != rq4Var.o2) {
-            if (i != rq4Var.h2 && i != rq4Var.l2) {
-                return 2;
-            }
-            return 3;
-        }
-        return 1;
-    }
-
-    @Override
-    public final void t(defpackage.ue9 r10, int r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kq4.t(ue9, int):void");
-    }
-
-    @Override
-    public final ue9 x(ViewGroup viewGroup, int i) {
-        qq4 qq4Var;
-        qq4 qq4Var2;
-        boolean z;
-        rq4 rq4Var = this.c;
-        if (i == 0) {
-            Context context = rq4Var.getContext();
-            if (!(rq4Var.Q1 instanceof TL_chatlists.TL_chatlists_chatlistInviteAlready) && rq4Var.R1 == null) {
-                z = false;
-            } else {
-                z = true;
-            }
-            qq4Var = new qq4(rq4Var, context, z, rq4Var.W1, rq4Var.U1, rq4Var.V1);
-            rq4Var.e2 = qq4Var;
+    public final void d(long j, long j2) {
+        if (j == 0) {
+            this.g = (byte) 1;
+            this.h = false;
         } else {
-            qq4Var = null;
-            if (i == 1) {
-                ?? tsbVar = new tsb(rq4Var.getContext());
-                jwb.h(lvb.a7, null, tsbVar);
-                qq4Var2 = tsbVar;
-            } else if (i == 2) {
-                ?? dh5Var = new dh5(rq4Var.getContext(), 1, 0, false);
-                jwb.h(lvb.d6, null, dh5Var);
-                qq4Var2 = dh5Var;
-            } else if (i == 3) {
-                ?? oq4Var = new oq4(rq4Var.getContext());
-                jwb.h(lvb.d6, null, oq4Var);
-                qq4Var2 = oq4Var;
-            }
-            qq4Var = qq4Var2;
+            this.g = (byte) 3;
         }
-        return new ue9(qq4Var);
+        this.j = 0;
+    }
+
+    @Override
+    public final List e() {
+        ws5 ws5Var = ys5.b;
+        return ig9.e;
+    }
+
+    @Override
+    public final void f(ka4 ka4Var) {
+        this.f = ka4Var;
+    }
+
+    public final r48 g(hd3 hd3Var) {
+        int i = this.l;
+        r48 r48Var = this.d;
+        byte[] bArr = r48Var.a;
+        if (i > bArr.length) {
+            r48Var.L(0, new byte[Math.max(bArr.length << 1, i)]);
+        } else {
+            r48Var.N(0);
+        }
+        r48Var.M(this.l);
+        hd3Var.c(r48Var.a, 0, this.l, false);
+        return r48Var;
+    }
+
+    @Override
+    public final ia4 a() {
+        return this;
+    }
+
+    @Override
+    public final void release() {
     }
 }

@@ -1,20 +1,14 @@
 package defpackage;
+public final class uzc {
+    public final float a;
+    public final float b;
+    public final boolean c;
+    public final boolean d;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class uzc extends wn3 {
-    public final vzc M;
-
-    public uzc(vzc vzcVar, Context context) {
-        super(context);
-        this.M = vzcVar;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.M.y && super.onTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
+    public uzc(float f, float f2, boolean z, boolean z2) {
+        this.a = f;
+        this.b = f2;
+        this.c = z;
+        this.d = z2;
     }
 }

@@ -1,16 +1,29 @@
 package defpackage;
 
-import java.io.Closeable;
-public final class t73 implements Closeable {
-    public l39 a;
-    public su5 b;
-    public l39 c;
-    public mc9 d;
-    public l39 e;
-    public l39 f;
+import android.os.StrictMode;
+import java.util.Locale;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.atomic.AtomicLong;
+public final class t73 implements ThreadFactory {
+    public static final ThreadFactory e = Executors.defaultThreadFactory();
+    public final AtomicLong a = new AtomicLong();
+    public final String b;
+    public final byte c;
+    public final StrictMode.ThreadPolicy d;
+
+    public t73(String str, int i, StrictMode.ThreadPolicy threadPolicy) {
+        this.b = str;
+        this.c = i;
+        this.d = threadPolicy;
+    }
 
     @Override
-    public final void close() {
-        ((uy9) this.e.mo4get()).close();
+    public final Thread newThread(Runnable runnable) {
+        Thread newThread = e.newThread(new dx2(this, runnable, (byte) 23));
+        Locale locale = Locale.ROOT;
+        long andIncrement = this.a.getAndIncrement();
+        newThread.setName(this.b + " Thread #" + andIncrement);
+        return newThread;
     }
 }

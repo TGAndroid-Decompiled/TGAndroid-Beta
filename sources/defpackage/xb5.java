@@ -1,7 +1,8 @@
 package defpackage;
-public final class xb5 extends pw7 {
-    @Override
-    public final CharSequence d(int i) {
-        return ag6.G(i, "Hours", new Object[0]);
+public final class xb5 {
+    public final td5 a;
+
+    public xb5(td5 td5Var) {
+        this.a = td5Var;
     }
 }

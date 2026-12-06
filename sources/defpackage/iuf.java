@@ -1,88 +1,123 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.RemoteException;
-import com.google.android.gms.cast.CastDevice;
-public final class iuf extends w35 {
-    public static final ui6 I = new ui6("CastClientImplCxless", null);
-    public final CastDevice F;
-    public final Bundle G;
-    public final String H;
+import java.lang.reflect.Field;
+import java.nio.Buffer;
+import sun.misc.Unsafe;
+public abstract class iuf {
+    public static final Unsafe a;
+    public static final Class b;
+    public static final yhc c;
+    public static final boolean d;
+    public static final boolean e;
+    public static final long f;
+    public static final boolean g;
 
-    public iuf(Context context, Looper looper, jg4 jg4Var, CastDevice castDevice, Bundle bundle, String str, d45 d45Var, e45 e45Var) {
-        super(10, jg4Var, d45Var, e45Var, context, looper);
-        this.F = castDevice;
-        this.G = bundle;
-        this.H = str;
+    static {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.iuf.<clinit>():void");
     }
 
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public static void a(Class cls) {
+        if (e) {
+            c.a.arrayIndexScale(cls);
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastDeviceController");
-        if (queryLocalInterface instanceof wjd) {
-            return (wjd) queryLocalInterface;
-        }
-        return new wjd(iBinder);
     }
 
-    @Override
-    public final void c() {
+    public static Field b() {
+        Field field;
+        Field field2;
+        int i = pqf.a;
         try {
+            field = Buffer.class.getDeclaredField("effectiveDirectAddress");
+        } catch (Throwable unused) {
+            field = null;
+        }
+        if (field == null) {
             try {
-                ((wjd) k()).Z();
-            } finally {
-                super.c();
+                field2 = Buffer.class.getDeclaredField("address");
+            } catch (Throwable unused2) {
+                field2 = null;
             }
-        } catch (RemoteException | IllegalStateException e) {
-            I.a(e, "Error while disconnecting the controller interface", new Object[0]);
+            if (field2 == null || field2.getType() != Long.TYPE) {
+                return null;
+            }
+            return field2;
+        }
+        return field;
+    }
+
+    public static void c(Object obj, long j, byte b2) {
+        yhc yhcVar = c;
+        long j2 = (-4) & j;
+        int i = yhcVar.a.getInt(obj, j2);
+        int i2 = ((~((int) j)) & 3) << 3;
+        yhcVar.a.putInt(obj, j2, (i & (~(255 << i2))) | ((b2 & 255) << i2));
+    }
+
+    public static void d(Object obj, long j, byte b2) {
+        yhc yhcVar = c;
+        long j2 = (-4) & j;
+        int i = (((int) j) & 3) << 3;
+        yhcVar.a.putInt(obj, j2, (yhcVar.a.getInt(obj, j2) & (~(255 << i))) | ((b2 & 255) << i));
+    }
+
+    public static int e(Object obj, long j) {
+        return c.a.getInt(obj, j);
+    }
+
+    public static long f(Object obj, long j) {
+        return c.a.getLong(obj, j);
+    }
+
+    public static Object g(Object obj, long j) {
+        return c.a.getObject(obj, j);
+    }
+
+    public static void h(Object obj, long j, int i) {
+        c.a.putInt(obj, j, i);
+    }
+
+    public static void i(Object obj, long j, Object obj2) {
+        c.a.putObject(obj, j, obj2);
+    }
+
+    public static boolean j(Object obj, long j) {
+        if (((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) (((~j) & 3) << 3))) & 255)) != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean k(Object obj, long j) {
+        if (((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean l(Class cls) {
+        int i = pqf.a;
+        try {
+            Class cls2 = b;
+            Class cls3 = Boolean.TYPE;
+            cls2.getMethod("peekLong", cls, cls3);
+            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
+            Class cls4 = Integer.TYPE;
+            cls2.getMethod("pokeInt", cls, cls4, cls3);
+            cls2.getMethod("peekInt", cls, cls3);
+            cls2.getMethod("pokeByte", cls, Byte.TYPE);
+            cls2.getMethod("peekByte", cls);
+            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
+            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
+            return true;
+        } catch (Throwable unused) {
+            return false;
         }
     }
 
-    @Override
-    public final ab4[] f() {
-        return lrd.e;
-    }
-
-    @Override
-    public final Bundle h() {
-        Bundle bundle = new Bundle();
-        I.b("getRemoteService()", new Object[0]);
-        CastDevice castDevice = this.F;
-        castDevice.getClass();
-        bundle.putParcelable("com.google.android.gms.cast.EXTRA_CAST_DEVICE", castDevice);
-        bundle.putLong("com.google.android.gms.cast.EXTRA_CAST_FLAGS", 0L);
-        bundle.putString("connectionless_client_record_id", this.H);
-        Bundle bundle2 = this.G;
-        if (bundle2 != null) {
-            bundle.putAll(bundle2);
+    public static int m(Class cls) {
+        if (e) {
+            return c.a.arrayBaseOffset(cls);
         }
-        return bundle;
-    }
-
-    @Override
-    public final int i() {
-        return 19390000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.cast.internal.ICastDeviceController";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+        return -1;
     }
 }

@@ -1,29 +1,36 @@
 package defpackage;
 
-import org.telegram.ui.PrivacyControlActivity;
-public final class vt8 implements nd {
-    public final byte a;
-    public final PrivacyControlActivity b;
+import java.util.Arrays;
+public final class vt8 extends gq5 {
+    public final String b;
+    public final byte[] c;
 
-    public vt8(PrivacyControlActivity privacyControlActivity, byte b) {
-        this.a = b;
-        this.b = privacyControlActivity;
+    public vt8(String str, byte[] bArr) {
+        super("PRIV");
+        this.b = str;
+        this.c = bArr;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && vt8.class == obj.getClass()) {
+                vt8 vt8Var = (vt8) obj;
+                if (this.b.equals(vt8Var.b) && Arrays.equals(this.c, vt8Var.c)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.c) + gu2.i(527, 31, this.b);
     }
 
     @Override
-    public final void n(qd qdVar, int i) {
-        byte b = this.a;
-        PrivacyControlActivity privacyControlActivity = this.b;
-        switch (b) {
-            case 0:
-                privacyControlActivity.J0();
-                return;
-            case 1:
-                privacyControlActivity.finishFragment();
-                return;
-            default:
-                privacyControlActivity.finishFragment();
-                return;
-        }
+    public final String toString() {
+        return this.a + ": owner=" + this.b;
     }
 }

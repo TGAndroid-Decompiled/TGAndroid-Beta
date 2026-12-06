@@ -1,31 +1,36 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class qv6 implements fkc {
-    public final byte a;
-    public final sw6 b;
-    public final TLRPC.StickerSet c;
+import org.telegram.SQLite.SQLitePreparedStatement;
+public final class qv6 implements Runnable {
+    public final yw6 a;
+    public final long b;
+    public final byte c;
+    public final double d;
 
-    public qv6(sw6 sw6Var, TLRPC.StickerSet stickerSet, byte b) {
-        this.a = b;
-        this.b = sw6Var;
-        this.c = stickerSet;
+    public qv6(yw6 yw6Var, long j, int i, double d) {
+        this.a = yw6Var;
+        this.b = j;
+        this.c = i;
+        this.d = d;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        TLRPC.StickerSet stickerSet = this.c;
-        sw6 sw6Var = this.b;
-        ArrayList arrayList = (ArrayList) obj;
-        switch (b) {
-            case 0:
-                sw6Var.h1(stickerSet.id, false);
-                return;
-            default:
-                sw6Var.i1(stickerSet.id, false);
-                return;
+    public final void run() {
+        yw6 yw6Var = this.a;
+        long j = this.b;
+        byte b = this.c;
+        double d = this.d;
+        try {
+            SQLitePreparedStatement executeFast = yw6Var.getMessagesStorage().b.executeFast("REPLACE INTO chat_hints VALUES(?, ?, ?, ?)");
+            executeFast.requery();
+            executeFast.bindLong(1, j);
+            executeFast.bindInteger(2, b);
+            executeFast.bindDouble(3, d);
+            executeFast.bindInteger(4, ((int) System.currentTimeMillis()) / 1000);
+            executeFast.step();
+            executeFast.dispose();
+        } catch (Exception e) {
+            if4.g(e, true);
         }
     }
 }

@@ -1,12 +1,10 @@
 package defpackage;
+public final class i7e {
+    public final zvd a;
+    public final j7e b;
 
-import android.content.res.Configuration;
-import android.os.Build;
-public abstract class i7e {
-    public static cg6 a(Configuration configuration) {
-        if (Build.VERSION.SDK_INT >= 24) {
-            return new cg6(new fg6(ji0.j(configuration)));
-        }
-        return cg6.a(configuration.locale);
+    public i7e(zvd zvdVar, String str, Object[] objArr) {
+        this.a = zvdVar;
+        this.b = new j7e(zvdVar.getClass(), str, objArr);
     }
 }

@@ -1,17 +1,8 @@
 package defpackage;
-public final class a7e implements gx7 {
-    public static final a7e a = new Object();
-
-    static {
-        wub.z(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, new bwd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class a7e {
+    public static qr2 a() {
+        ?? f06Var = new f06(true);
+        f06Var.y(null);
+        return f06Var;
     }
 }

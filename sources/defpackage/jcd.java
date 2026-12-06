@@ -1,46 +1,42 @@
 package defpackage;
-public final class jcd extends kcd {
-    public final transient int r;
-    public final transient int s;
-    public final kcd w;
+public final class jcd extends vdd {
+    public final byte h;
+    public final Object n;
 
-    public jcd(kcd kcdVar, int i, int i2) {
-        super((byte) 0);
-        this.w = kcdVar;
-        this.r = i;
-        this.s = i2;
+    public jcd(Object obj, byte b) {
+        this.h = b;
+        this.n = obj;
     }
 
     @Override
-    public final Object get(int i) {
-        ybf.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final int i() {
-        return this.w.j() + this.r + this.s;
-    }
-
-    @Override
-    public final int j() {
-        return this.w.j() + this.r;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.w.k();
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final kcd subList(int i, int i2) {
-        ybf.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final void b() {
+        switch (this.h) {
+            case 0:
+                kcd kcdVar = (kcd) ((yfa) this.n).b;
+                kcdVar.b.b("unlinkToDeath", new Object[0]);
+                kcdVar.n.asBinder().unlinkToDeath(kcdVar.k, 0);
+                kcdVar.n = null;
+                kcdVar.g = false;
+                return;
+            default:
+                synchronized (((kcd) this.n).f) {
+                    if (((kcd) this.n).l.get() > 0 && ((kcd) this.n).l.decrementAndGet() > 0) {
+                        ((kcd) this.n).b.b("Leaving the connection open for other ongoing calls.", new Object[0]);
+                        return;
+                    }
+                    kcd kcdVar2 = (kcd) this.n;
+                    if (kcdVar2.n != null) {
+                        kcdVar2.b.b("Unbind from service.", new Object[0]);
+                        kcd kcdVar3 = (kcd) this.n;
+                        kcdVar3.a.unbindService(kcdVar3.m);
+                        kcdVar2 = (kcd) this.n;
+                        kcdVar2.g = false;
+                        kcdVar2.n = null;
+                        kcdVar2.m = null;
+                    }
+                    kcdVar2.e();
+                    return;
+                }
+        }
     }
 }

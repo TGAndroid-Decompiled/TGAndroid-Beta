@@ -1,12 +1,12 @@
 package defpackage;
-public final class hv9 {
-    public final long a;
-    public final long b;
-    public final String c;
+public final class hv9 extends ud0 {
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
 
-    public hv9(long j, long j2, String str) {
-        this.a = j;
-        this.b = j2;
-        this.c = str;
+    public hv9(boolean r8, boolean r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hv9.<init>(boolean, boolean):void");
     }
 }

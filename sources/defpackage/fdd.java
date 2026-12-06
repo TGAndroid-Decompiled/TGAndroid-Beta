@@ -1,3 +1,3 @@
 package defpackage;
-public final class fdd extends bcd implements jdd {
+public final class fdd extends hcd implements hdd {
 }

@@ -1,65 +1,40 @@
 package defpackage;
+public final class n02 {
+    public static final n02 d;
+    public static final n02 e;
+    public static final n02[] f;
+    public final m02 a;
+    public final m02 b;
+    public final int c;
 
-import android.content.Context;
-import android.view.View;
-public final class n02 extends hd0 {
-    public final byte e;
-
-    public n02(byte b, Context context, boolean z) {
-        super(context, z);
-        this.e = b;
+    static {
+        m02 m02Var = m02.a;
+        m02 m02Var2 = m02.b;
+        n02 n02Var = new n02("VOICE_TO_VIDEO", 0, m02Var, m02Var2, 2131624329);
+        d = n02Var;
+        m02 m02Var3 = m02.c;
+        m02 m02Var4 = m02.d;
+        n02 n02Var2 = new n02("STICKER_TO_KEYBOARD", 1, m02Var3, m02Var4, 2131624227);
+        m02 m02Var5 = m02.e;
+        n02 n02Var3 = new n02("SMILE_TO_KEYBOARD", 2, m02Var5, m02Var4, 2131624194);
+        n02 n02Var4 = new n02("VIDEO_TO_VOICE", 3, m02Var2, m02Var, 2131624329);
+        e = n02Var4;
+        n02 n02Var5 = new n02("KEYBOARD_TO_STICKER", 4, m02Var4, m02Var3, 2131624077);
+        m02 m02Var6 = m02.f;
+        f = new n02[]{n02Var, n02Var2, n02Var3, n02Var4, n02Var5, new n02("KEYBOARD_TO_GIF", 5, m02Var4, m02Var6, 2131624075), new n02("KEYBOARD_TO_SMILE", 6, m02Var4, m02Var5, 2131624076), new n02("GIF_TO_KEYBOARD", 7, m02Var6, m02Var4, 2131624032), new n02("GIF_TO_SMILE", 8, m02Var6, m02Var5, 2131624033), new n02("SMILE_TO_GIF", 9, m02Var5, m02Var6, 2131624193), new n02("SMILE_TO_STICKER", 10, m02Var5, m02Var3, 2131624195), new n02("STICKER_TO_SMILE", 11, m02Var3, m02Var5, 2131624228)};
     }
 
-    @Override
-    public final void invalidate() {
-        switch (this.e) {
-            case 1:
-                if (vm5.c) {
-                    vm5.b.add(this);
-                    return;
-                } else {
-                    super.invalidate();
-                    return;
-                }
-            default:
-                super.invalidate();
-                return;
-        }
+    public n02(String str, int i, m02 m02Var, m02 m02Var2, int i2) {
+        this.a = m02Var;
+        this.b = m02Var2;
+        this.c = i2;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        switch (this.e) {
-            case 0:
-                int i4 = this.a.n;
-                if (i4 == 0) {
-                    i3 = 0;
-                } else {
-                    i3 = cq1.i(i4, 1, 20, 24);
-                }
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(pl.M(i3), 1073741824), i2);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
+    public static n02 valueOf(String str) {
+        return (n02) Enum.valueOf(n02.class, str);
     }
 
-    @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        switch (this.e) {
-            case 1:
-                if (vm5.c) {
-                    vm5.b.add(this);
-                    return;
-                } else {
-                    super.invalidate(i, i2, i3, i4);
-                    return;
-                }
-            default:
-                super.invalidate(i, i2, i3, i4);
-                return;
-        }
+    public static n02[] values() {
+        return (n02[]) f.clone();
     }
 }

@@ -1,12 +1,50 @@
 package defpackage;
-public final class ug9 {
-    public final hi6 a;
 
-    public ug9(hi6 hi6Var) {
-        this.a = hi6Var;
+import com.google.android.gms.cast.MediaError;
+import java.util.ArrayList;
+public abstract class ug9 {
+    public void a() {
     }
 
-    public final String toString() {
-        return "Removed[" + this.a + ']';
+    public void c() {
+    }
+
+    public void d() {
+    }
+
+    public void e() {
+    }
+
+    public void f() {
+    }
+
+    public void g() {
+    }
+
+    public void o() {
+    }
+
+    public void b(MediaError mediaError) {
+    }
+
+    public void i(int[] iArr) {
+    }
+
+    public void k(sy6[] sy6VarArr) {
+    }
+
+    public void l(int[] iArr) {
+    }
+
+    public void n(int[] iArr) {
+    }
+
+    public void j(int[] iArr, int i) {
+    }
+
+    public void m(ArrayList arrayList, ArrayList arrayList2, int i) {
+    }
+
+    public void h(String str, long j, int i, long j2, long j3) {
     }
 }

@@ -1,44 +1,34 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-public final class fg2 implements Executor {
-    public final byte a;
-    public final Object b;
+import android.widget.Toast;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.ResultCallback;
+import org.telegram.tgnet.TLRPC;
+public final class fg2 implements ResultCallback {
+    public final vg2 a;
+    public final jg2 b;
 
-    public fg2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public fg2(jg2 jg2Var, vg2 vg2Var) {
+        this.b = jg2Var;
+        this.a = vg2Var;
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((vq3) obj).b(runnable);
-                return;
-            case 1:
-                ((gob) obj).e(runnable);
-                return;
-            case 2:
-                ((q35) obj).post(runnable);
-                return;
-            case 3:
-                wjc.X(((g27) obj).l, runnable);
-                return;
-            case 4:
-                ((y27) obj).m0(runnable);
-                return;
-            case 5:
-                ((a47) obj).R(runnable);
-                return;
-            case 6:
-                ((jy9) obj).b.post(runnable);
-                return;
-            default:
-                ((wq3) obj).postRunnable(runnable);
-                return;
-        }
+    public final void onComplete(Object obj) {
+        List list = (List) obj;
+        ArrayList d = this.a.d(7);
+        jg2 jg2Var = this.b;
+        yt7.f(jg2Var.a).d(new cc2(this, d, (byte) 8));
+        jg2Var.Q1 = false;
+    }
+
+    @Override
+    public final void onError(TLRPC.TL_error tL_error) {
+        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
+    }
+
+    @Override
+    public final void onError(Throwable th) {
     }
 }

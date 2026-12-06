@@ -1,62 +1,90 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextPaint;
-import android.view.View;
+import android.graphics.Path;
+import android.view.MotionEvent;
 import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class os8 extends FrameLayout implements evb {
-    public static final int f = 0;
-    public final bf0 a;
-    public final ns8 b;
-    public final Paint c;
-    public boolean d;
-    public final pc0 e;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class os8 extends LinearLayout {
+    public final TextView a;
+    public final TextView b;
+    public final FrameLayout c;
+    public final mb4 d;
+    public final ls8 e;
+    public boolean f;
+    public boolean h;
+    public final PremiumPreviewFragment n;
 
-    public os8(Context context, float f2) {
+    public os8(PremiumPreviewFragment premiumPreviewFragment, Context context) {
         super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = true;
-        this.e = new pc0((hvb) null);
-        bf0 bf0Var = new bf0(getContext());
-        this.a = bf0Var;
-        bf0Var.setRoundRadius(pl.M(f2));
-        ?? view = new View(context);
-        TextPaint textPaint = new TextPaint(1);
-        view.a = textPaint;
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        int i = lvb.a7;
-        textPaint.setColor(lvb.w0(null, i, false));
-        io9.o(textPaint, pl.M(11.5f));
-        this.b = view;
-        view.setAlpha(0.0f);
-        addView(bf0Var, j0f.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
-        addView((View) view, j0f.d(26, 26.0f, 85, 0.0f, 0.0f, 1.0f, 3.0f));
-        paint.setColor(lvb.w0(null, i, false));
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.d) {
-            canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (getMeasuredHeight() / 2.0f) - pl.M(2.0f), this.c);
+        int i;
+        int i2;
+        int i3;
+        this.n = premiumPreviewFragment;
+        setOrientation(1);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        boolean z = premiumPreviewFragment.h0;
+        if (z) {
+            i = 175;
+        } else {
+            i = 190;
         }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.c.setColor(lvb.w0(null, lvb.a7, false));
-            invalidate();
-        } catch (Exception e) {
-            ef4.g(e, true);
+        addView(frameLayout, n0f.r(i, i, 1));
+        boolean z2 = premiumPreviewFragment.i0;
+        if (z) {
+            i2 = 1;
+        } else {
+            i2 = 0;
         }
+        mb4 mb4Var = new mb4(this, context, z2 ? 1 : 0, i2, context);
+        this.d = mb4Var;
+        frameLayout.addView(mb4Var, n0f.c(-1.0f, -1));
+        frameLayout.setClipChildren(false);
+        setClipChildren(false);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextSize(1, 22.0f);
+        textView.setTypeface(ul.o());
+        textView.setGravity(1);
+        if (z) {
+            i3 = 8;
+        } else {
+            i3 = 20;
+        }
+        addView(textView, n0f.q(-2, -2, 0.0f, 1, 16, i3, 16, 0));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextSize(1, 14.0f);
+        textView2.setLineSpacing(ul.M(2.0f), 1.0f);
+        textView2.setGravity(1);
+        addView(textView2, n0f.q(-1, -2, 0.0f, 1, 16, 7, 16, 0));
+        ls8 ls8Var = new ls8(this, context);
+        this.e = ls8Var;
+        ls8Var.setOverScrollMode(2);
+        ls8Var.setLayoutManager(new l96());
+        ls8Var.setAdapter(new ns8(this, context));
+        ls8Var.setOnItemClickListener(new hk4(this, (byte) 22));
+        ls8Var.setSelectorTransformer(new gw0(this, new Path(), new float[8], (byte) 2));
+        setClipChildren(false);
+        setClipToPadding(false);
+        addView(ls8Var, n0f.k(12.0f, 16.0f, 12.0f, 4.0f, -1, -2));
+        a();
+        b();
+    }
+
+    public final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.os8.a():void");
+    }
+
+    public final void b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.os8.b():void");
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return true;
     }
 }

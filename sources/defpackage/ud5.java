@@ -1,83 +1,57 @@
 package defpackage;
+public final class ud5 implements wa4 {
+    public final xa4 a;
+    public final xa4 b;
+    public final in0 c;
+    public final in0 d;
+    public final juc e;
+    public final dd5 f;
+    public boolean h;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public abstract class ud5 extends FrameLayout {
-    public int a;
-    public vf5 b;
-    public ne5 c;
-    public me2 d;
-    public boolean e;
-    public final boolean f;
-
-    public ud5(Context context, boolean z) {
-        super(context);
-        this.f = z;
-    }
-
-    public float getItemHeight() {
-        int measuredHeight;
-        vf5 vf5Var = this.b;
-        if (vf5Var != null) {
-            measuredHeight = vf5Var.F();
-        } else {
-            measuredHeight = getMeasuredHeight();
-        }
-        return measuredHeight;
-    }
-
-    public me2 getParticipant() {
-        return this.d;
-    }
-
-    public ne5 getRenderer() {
-        return this.c;
+    public ud5(juc jucVar, dd5 dd5Var) {
+        n63 n63Var = n63.h;
+        this.a = new xa4(1, this, n63Var, 350L);
+        this.b = new xa4(2, this, n63Var, 350L);
+        this.c = new in0(0, this, n63Var, 350L, true);
+        this.d = new in0(3, this, n63Var, 350L, true);
+        this.h = true;
+        this.e = jucVar;
+        this.f = dd5Var;
     }
 
     @Override
-    public void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = true;
+    public final void q(int i, float f, float f2, xa4 xa4Var) {
+        int i2;
+        juc jucVar = this.e;
+        if (i == 1) {
+            jucVar.setTranslationX(this.a.f);
+        }
+        if (i == 2) {
+            jucVar.setTranslationY(this.b.f);
+        }
+        in0 in0Var = this.d;
+        in0 in0Var2 = this.c;
+        if (i == 0) {
+            jucVar.setAlpha(ul.T1(0.5f, 1.0f, in0Var.e) * in0Var2.e);
+            jucVar.setScaleX(ul.T1(0.3f, 1.0f, f));
+            jucVar.setScaleY(ul.T1(0.3f, 1.0f, f));
+            if (f > 0.0f) {
+                i2 = 0;
+            } else {
+                i2 = 8;
+            }
+            jucVar.setVisibility(i2);
+        }
+        if (i == 3) {
+            jucVar.setAlpha(ul.T1(0.5f, 1.0f, in0Var.e) * in0Var2.e);
+        }
+        dd5 dd5Var = this.f;
+        if (dd5Var != null) {
+            dd5Var.run();
+        }
     }
 
     @Override
-    public void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.e = false;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int i3;
-        float f2;
-        if (this.f) {
-            ((View) getParent()).getMeasuredWidth();
-            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.F(), 1073741824));
-            return;
-        }
-        if (nd5.q5) {
-            f = 3.0f;
-        } else {
-            f = 2.0f;
-        }
-        int M = pl.q.x - (pl.M(14.0f) << 1);
-        if (nd5.q5) {
-            i3 = -pl.M(90.0f);
-        } else {
-            i3 = 0;
-        }
-        float f3 = M + i3;
-        if (nd5.r5) {
-            f2 = f3 / 2.0f;
-        } else {
-            f2 = f3 / f;
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (f2 + pl.M(4.0f)), 1073741824));
-    }
-
-    public void setRenderer(ne5 ne5Var) {
-        this.c = ne5Var;
+    public final void J(float f, int i) {
     }
 }

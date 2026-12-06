@@ -1,28 +1,45 @@
 package defpackage;
-public final class df3 extends jf3 implements Comparable {
-    public final int e;
-    public final int f;
 
-    public df3(int i, f9c f9cVar, int i2, gf3 gf3Var, int i3) {
-        super(i, f9cVar, i2);
-        int i4;
-        this.e = wx6.c(i3, gf3Var.B0) ? 1 : 0;
-        mr4 mr4Var = this.d;
-        int i5 = mr4Var.A;
-        int i6 = -1;
-        if (i5 != -1 && (i4 = mr4Var.B) != -1) {
-            i6 = i5 * i4;
-        }
-        this.f = i6;
+import android.content.Context;
+import android.content.Intent;
+import android.view.View;
+public final class df3 implements View.OnClickListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+
+    public df3(e5c e5cVar) {
+        this.a = (byte) 2;
+        this.c = e5cVar;
+        Context context = e5cVar.a.getContext();
+        CharSequence charSequence = e5cVar.h;
+        ?? obj = new Object();
+        obj.e = 4096;
+        obj.g = 4096;
+        obj.l = null;
+        obj.m = null;
+        obj.n = false;
+        obj.o = false;
+        obj.p = 16;
+        obj.i = context;
+        obj.a = charSequence;
+        this.b = obj;
     }
 
     @Override
-    public final int a() {
-        return this.e;
+    public final void onClick(android.view.View r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.df3.onClick(android.view.View):void");
     }
 
-    @Override
-    public final int compareTo(Object obj) {
-        return Integer.compare(this.f, ((df3) obj).f);
+    public df3(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
+    }
+
+    public df3(Context context, Intent intent) {
+        this.a = (byte) 3;
+        this.b = context;
+        this.c = intent;
     }
 }

@@ -1,64 +1,94 @@
 package defpackage;
-public final class pg9 implements uia {
-    public static final int g;
-    public static final jf9 h;
-    public final fzb a;
-    public final vl4 b;
-    public final fs c;
-    public final rg9 d;
-    public final ria e;
-    public final ko7 f;
+public final class pg9 extends kt5 {
+    public static final Object[] r;
+    public static final pg9 s;
+    public final transient Object[] d;
+    public final transient int e;
+    public final transient Object[] f;
+    public final transient int h;
+    public final transient int n;
 
     static {
-        int i = fu3.d;
-        g = (int) fu3.d(bse.c(24, ju3.HOURS), ju3.SECONDS);
-        h = new jf9("com/google/firebase/sessions//");
+        Object[] objArr = new Object[0];
+        r = objArr;
+        s = new pg9(0, 0, 0, objArr, objArr);
     }
 
-    public pg9(fzb fzbVar, vl4 vl4Var, fs fsVar, rg9 rg9Var, ria riaVar) {
-        fzbVar.getClass();
-        vl4Var.getClass();
-        fsVar.getClass();
-        rg9Var.getClass();
-        riaVar.getClass();
-        this.a = fzbVar;
-        this.b = vl4Var;
-        this.c = fsVar;
-        this.d = rg9Var;
-        this.e = riaVar;
-        this.f = new ko7();
-    }
-
-    public static String e(String str) {
-        jf9 jf9Var = h;
-        jf9Var.getClass();
-        String replaceAll = jf9Var.a.matcher(str).replaceAll("");
-        replaceAll.getClass();
-        return replaceAll;
+    public pg9(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
+        this.d = objArr;
+        this.e = i;
+        this.f = objArr2;
+        this.h = i2;
+        this.n = i3;
     }
 
     @Override
-    public final java.lang.Object a(defpackage.wy2 r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pg9.a(wy2):java.lang.Object");
-    }
-
-    @Override
-    public final Boolean b() {
-        return this.e.a().a;
-    }
-
-    @Override
-    public final fu3 c() {
-        Integer num = this.e.a().c;
-        if (num != null) {
-            int i = fu3.d;
-            return new fu3(bse.c(num.intValue(), ju3.SECONDS));
+    public final boolean contains(Object obj) {
+        if (obj != null) {
+            Object[] objArr = this.f;
+            if (objArr.length != 0) {
+                int b = twe.b(obj);
+                while (true) {
+                    int i = b & this.h;
+                    Object obj2 = objArr[i];
+                    if (obj2 == null) {
+                        return false;
+                    }
+                    if (obj2.equals(obj)) {
+                        return true;
+                    }
+                    b = i + 1;
+                }
+            }
         }
-        return null;
+        return false;
     }
 
     @Override
-    public final Double d() {
-        return this.e.a().b;
+    public final int hashCode() {
+        return this.e;
+    }
+
+    @Override
+    public final int i(int i, Object[] objArr) {
+        Object[] objArr2 = this.d;
+        int i2 = this.n;
+        System.arraycopy(objArr2, 0, objArr, i, i2);
+        return i + i2;
+    }
+
+    @Override
+    public final Object[] j() {
+        return this.d;
+    }
+
+    @Override
+    public final int k() {
+        return this.n;
+    }
+
+    @Override
+    public final int l() {
+        return 0;
+    }
+
+    @Override
+    public final boolean m() {
+        return false;
+    }
+
+    @Override
+    public final rhc iterator() {
+        return h().listIterator(0);
+    }
+
+    @Override
+    public final ys5 r() {
+        return ys5.o(this.n, this.d);
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

@@ -1,44 +1,93 @@
 package defpackage;
 
-import android.content.Context;
-public final class an7 extends b61 {
-    public final byte m0;
-    public final mz0 n0;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class an7 extends Drawable {
+    public zm7 a;
+    public final Paint b;
+    public int c;
+    public int d;
+    public final long e;
+    public int f;
 
-    public an7(mz0 mz0Var, Context context, hvb hvbVar, byte b) {
-        super(hvbVar, context, true);
-        this.m0 = b;
-        this.n0 = mz0Var;
+    public an7() {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = 255;
+        this.d = 255;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(ul.M(1.0f));
+        this.e = System.currentTimeMillis();
+    }
+
+    public final void a(int i) {
+        if (i != this.f) {
+            int alpha = Color.alpha(i);
+            this.d = alpha;
+            this.b.setColor(qo2.o(i, (int) ((alpha / 255.0f) * this.c)));
+        }
+        this.f = i;
     }
 
     @Override
-    public final float b(float f, float f2) {
-        byte b = this.m0;
-        boolean z = true;
-        mz0 mz0Var = this.n0;
-        switch (b) {
-            case 0:
-                cn7 cn7Var = (cn7) mz0Var;
-                if (cn7Var.e2 != 0.0f) {
-                    z = false;
-                }
-                cn7Var.e2 = f;
-                if (z) {
-                    cn7Var.f2 = new ji2(cn7Var, (byte) 2);
-                    cn7Var.U0(false);
-                }
-                return f;
-            default:
-                ijc ijcVar = (ijc) mz0Var;
-                if (ijcVar.j2 != 0.0f) {
-                    z = false;
-                }
-                ijcVar.j2 = f;
-                if (z) {
-                    ijcVar.k2 = new ji2(ijcVar, (byte) 4);
-                    ijcVar.Z0(false);
-                }
-                return f;
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        int min = Math.min(bounds.width(), bounds.height());
+        Paint paint = this.b;
+        canvas.drawCircle(bounds.centerX(), bounds.centerY(), (min >> 1) - ul.M(0.5f), paint);
+        long currentTimeMillis = System.currentTimeMillis();
+        canvas.save();
+        long j = this.e;
+        canvas.rotate(((((float) (currentTimeMillis - j)) % 1500.0f) * 360.0f) / 1500.0f, bounds.centerX(), bounds.centerY());
+        canvas.drawLine(bounds.centerX(), bounds.centerY(), bounds.centerX(), bounds.centerY() - ul.M(3.0f), paint);
+        canvas.restore();
+        canvas.save();
+        canvas.rotate(((((float) (currentTimeMillis - j)) % 4500.0f) * 360.0f) / 4500.0f, bounds.centerX(), bounds.centerY());
+        canvas.drawLine(bounds.centerX(), bounds.centerY(), ul.M(2.3f) + bounds.centerX(), bounds.centerY(), paint);
+        canvas.restore();
+    }
+
+    @Override
+    public final Drawable.ConstantState getConstantState() {
+        zm7 zm7Var = this.a;
+        if (zm7Var == null) {
+            ?? constantState = new Drawable.ConstantState();
+            this.a = constantState;
+            return constantState;
         }
+        return zm7Var;
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return ul.M(12.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return ul.M(12.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        if (this.c != i) {
+            this.c = i;
+            float f = this.d / 255.0f;
+            this.b.setAlpha((int) (f * i));
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

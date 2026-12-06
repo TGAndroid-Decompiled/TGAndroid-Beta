@@ -1,79 +1,88 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class z28 extends bw1 {
-    public final yjc Vd;
-    public final j38 Wd;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+public final class z28 extends FrameLayout {
+    public final byte a;
+    public final oib b;
 
-    public z28(j38 j38Var, yjc yjcVar) {
-        super(null);
-        this.Wd = j38Var;
-        this.Vd = yjcVar;
-    }
-
-    @Override
-    public final boolean X7() {
-        return false;
-    }
-
-    @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint;
-        TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint2;
-        if (messageMedia instanceof TLRPC.TL_messageMediaGeo) {
-            tL_mediaAreaGeoPoint2 = new TL_stories.TL_mediaAreaGeoPoint();
-            tL_mediaAreaGeoPoint2.geo = messageMedia.geo;
-        } else if (messageMedia instanceof TLRPC.TL_messageMediaVenue) {
-            TLRPC.TL_messageMediaVenue tL_messageMediaVenue = (TLRPC.TL_messageMediaVenue) messageMedia;
-            long j2 = tL_messageMediaVenue.query_id;
-            if (j2 != -1 && j2 != -2) {
-                TL_stories.TL_inputMediaAreaVenue tL_inputMediaAreaVenue = new TL_stories.TL_inputMediaAreaVenue();
-                tL_inputMediaAreaVenue.query_id = tL_messageMediaVenue.query_id;
-                tL_inputMediaAreaVenue.result_id = tL_messageMediaVenue.result_id;
-                tL_mediaAreaGeoPoint = tL_inputMediaAreaVenue;
-            } else {
-                TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint3 = new TL_stories.TL_mediaAreaGeoPoint();
-                tL_mediaAreaGeoPoint3.geo = messageMedia.geo;
-                TL_stories.TL_geoPointAddress tL_geoPointAddress = tL_messageMediaVenue.geoAddress;
-                tL_mediaAreaGeoPoint3.address = tL_geoPointAddress;
-                if (tL_geoPointAddress != null) {
-                    tL_mediaAreaGeoPoint3.flags |= 1;
-                }
-                Utilities.e.b(new mj7(messageMedia, tL_mediaAreaGeoPoint3, (byte) 29));
-                tL_mediaAreaGeoPoint = tL_mediaAreaGeoPoint3;
-            }
-            tL_mediaAreaGeoPoint2 = tL_mediaAreaGeoPoint;
-        } else {
-            return;
+    public z28(oib oibVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = oibVar;
+                super(context);
+                return;
+            default:
+                this.b = oibVar;
+                setWillNotDraw(false);
+                return;
         }
-        this.Vd.a(messageMedia, tL_mediaAreaGeoPoint2);
     }
 
     @Override
-    public final Activity getParentActivity() {
-        return pl.X(this.Wd.getContext());
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 1:
+                if (this.b.Q1) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+        }
     }
 
     @Override
-    public final hvb getResourceProvider() {
-        return this.Wd.A1;
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                super.onDraw(canvas);
+                oib oibVar = this.b;
+                Paint paint = oibVar.R0;
+                z18 z18Var = oibVar.L0;
+                paint.setAlpha((int) ((1.0f - oibVar.T0) * z18Var.getAlpha() * 20.0f));
+                RectF rectF = ul.P;
+                z18Var.b(rectF);
+                m38 m38Var = oibVar.t0;
+                int top = m38Var.getTop();
+                float translationY = z18Var.getTranslationY() + m38Var.getTranslationY() + z18Var.getTop() + top;
+                float f = rectF.left;
+                k28 k28Var = oibVar.M0;
+                rectF.set(ul.T1(f, k28Var.getLeft(), oibVar.T0), ul.T1(rectF.top + translationY, k28Var.getTop() - k28Var.getTranslationY(), oibVar.T0), ul.T1(rectF.right, k28Var.getRight(), oibVar.T0), ul.T1(translationY + rectF.bottom, k28Var.getBottom() - k28Var.getTranslationY(), oibVar.T0));
+                float M = ul.M(ul.W1(oibVar.T0, 32, 16));
+                Paint paint2 = oibVar.S0;
+                int alpha = paint2.getAlpha();
+                paint2.setAlpha((int) (alpha * oibVar.T0));
+                canvas.drawRoundRect(rectF, M, M, paint2);
+                paint2.setAlpha(alpha);
+                canvas.drawRoundRect(rectF, M, M, paint);
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
     }
 
     @Override
-    public final TLRPC.User h() {
-        return nic.h(this.currentAccount).f();
-    }
-
-    @Override
-    public final boolean isLightStatusBar() {
-        return false;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                if (motionEvent.getActionMasked() == 0) {
+                    oib oibVar = this.b;
+                    if (oibVar.U0) {
+                        oibVar.J0(false);
+                        return true;
+                    }
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return false;
+        }
     }
 }

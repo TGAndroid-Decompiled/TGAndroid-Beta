@@ -1,29 +1,47 @@
 package defpackage;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class tdd extends pdd {
-    public final TaskCompletionSource h;
-    public final pdd n;
-    public final ecd r;
+import android.os.Process;
+import android.os.RemoteException;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.IllegalFormatException;
+import java.util.Locale;
+public final class tdd {
+    public final String a;
 
-    public tdd(ecd ecdVar, TaskCompletionSource taskCompletionSource, TaskCompletionSource taskCompletionSource2, pdd pddVar) {
-        super(taskCompletionSource);
-        this.h = taskCompletionSource2;
-        this.n = pddVar;
-        this.r = ecdVar;
+    public tdd(String str) {
+        int myUid = Process.myUid();
+        int myPid = Process.myPid();
+        this.a = ("UID: [" + myUid + "]  PID: [" + myPid + "] ").concat(str);
     }
 
-    @Override
-    public final void b() {
-        synchronized (this.r.f) {
-            ecd ecdVar = this.r;
-            TaskCompletionSource taskCompletionSource = this.h;
-            ecdVar.e.add(taskCompletionSource);
-            taskCompletionSource.getTask().addOnCompleteListener(new wqb(ecdVar, taskCompletionSource, false, (byte) 6));
-            if (this.r.l.getAndIncrement() > 0) {
-                this.r.b.b("Already connected to the service.", new Object[0]);
+    public static String d(String str, String str2, Object... objArr) {
+        if (objArr.length > 0) {
+            try {
+                str2 = String.format(Locale.US, str2, objArr);
+            } catch (IllegalFormatException e) {
+                Log.e("PlayCore", "Unable to format ".concat(str2), e);
+                str2 = xg4.q(str2, " [", TextUtils.join(", ", objArr), "]");
             }
-            ecd.b(this.r, this.n);
+        }
+        return xg4.y(str, " : ", str2);
+    }
+
+    public final void a(RemoteException remoteException, String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 6)) {
+            Log.e("PlayCore", d(this.a, str, objArr), remoteException);
+        }
+    }
+
+    public final void b(String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 4)) {
+            Log.i("PlayCore", d(this.a, str, objArr));
+        }
+    }
+
+    public final void c(String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 5)) {
+            Log.w("PlayCore", d(this.a, str, objArr));
         }
     }
 }

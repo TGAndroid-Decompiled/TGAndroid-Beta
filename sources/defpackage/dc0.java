@@ -1,17 +1,111 @@
 package defpackage;
 
 import android.app.Activity;
-public final class dc0 extends lc0 {
-    public final cc0 H;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+import java.util.ArrayList;
+import org.telegram.messenger.FilesMigrationService;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
+public final class dc0 extends qy0 {
+    public final byte h1 = 1;
+    public e i1;
 
-    public dc0(mc0 mc0Var, Activity activity, cc0 cc0Var) {
-        super(mc0Var, activity);
-        this.H = cc0Var;
+    public dc0(rc0 rc0Var, Activity activity) {
+        super(activity, true);
+        this.i1 = rc0Var;
     }
 
     @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.H.invalidate();
+    public final boolean A() {
+        switch (this.h1) {
+            case 1:
+                return false;
+            default:
+                return super.A();
+        }
+    }
+
+    @Override
+    public final boolean B() {
+        switch (this.h1) {
+            case 1:
+                return false;
+            default:
+                return super.B();
+        }
+    }
+
+    @Override
+    public final void E() {
+        switch (this.h1) {
+            case 0:
+                super.E();
+                rc0 rc0Var = (rc0) this.i1;
+                ul.X2(rc0Var.getParentActivity(), rc0Var.getClassGuid());
+                rc0Var.T = null;
+                return;
+            default:
+                super.E();
+                return;
+        }
+    }
+
+    @Override
+    public final void dismiss() {
+        switch (this.h1) {
+            case 0:
+                super.dismiss();
+                rc0 rc0Var = (rc0) this.i1;
+                rc0Var.K.G1(rc0Var.Z);
+                rc0Var.f = true;
+                rc0Var.fragmentView.invalidate();
+                rc0Var.e.animate().setListener(new h0(this, (byte) 17)).alpha(0.0f).setDuration(200L).start();
+                return;
+            default:
+                super.dismiss();
+                FilesMigrationService.e = null;
+                return;
+        }
+    }
+
+    public final void y0() {
+        boolean z;
+        Activity parentActivity = ((xl3) this.i1).getParentActivity();
+        boolean z2 = false;
+        if (parentActivity.checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int i = Build.VERSION.SDK_INT;
+        if ((i >= 33 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_IMAGES") == 0 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_VIDEO") == 0 && parentActivity.checkSelfPermission("android.permission.READ_MEDIA_AUDIO") == 0) || (i < 33 && parentActivity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") == 0)) {
+            z2 = true;
+        }
+        if (z2 && z) {
+            boolean z3 = FilesMigrationService.c;
+            a.b.startService(new Intent(a.b, FilesMigrationService.class));
+            dismiss();
+            return;
+        }
+        ArrayList arrayList = new ArrayList();
+        if (!z2) {
+            if (i >= 33) {
+                arrayList.add("android.permission.READ_MEDIA_IMAGES");
+                arrayList.add("android.permission.READ_MEDIA_VIDEO");
+                arrayList.add("android.permission.READ_MEDIA_AUDIO");
+            } else {
+                arrayList.add("android.permission.READ_EXTERNAL_STORAGE");
+            }
+        }
+        if (!z) {
+            arrayList.add("android.permission.WRITE_EXTERNAL_STORAGE");
+        }
+        parentActivity.requestPermissions((String[]) arrayList.toArray(new String[arrayList.size()]), 4);
+    }
+
+    public dc0(Context context, boolean z) {
+        super(context, z);
     }
 }

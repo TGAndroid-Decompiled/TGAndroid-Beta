@@ -1,17 +1,13 @@
 package defpackage;
-public final class ezd implements gx7 {
-    public static final ezd a = new Object();
-
-    static {
-        wub.z(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, new akd(1)), 2)), 3)));
+public abstract class ezd {
+    public boolean a() {
+        return false;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public abstract void c();
+
+    public abstract void d();
+
+    public void b() {
     }
 }

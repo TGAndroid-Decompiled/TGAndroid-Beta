@@ -1,214 +1,308 @@
 package defpackage;
 
-import android.net.Uri;
+import android.graphics.drawable.Drawable;
+import android.os.Looper;
+import android.util.SparseArray;
+import android.view.Choreographer;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class dj2 {
-    public int a;
-    public int b;
-    public final Object c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object g;
-    public Object h;
+import java.lang.reflect.Field;
+import java.util.Iterator;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class dj2 implements Choreographer.FrameCallback {
+    public static final long[] r;
+    public static dj2 s;
+    public final Choreographer a;
+    public final SparseArray b;
+    public final qf9 c;
+    public final qf9 d;
+    public final qf9 e;
+    public long f;
+    public long h;
+    public int n;
 
-    public dj2(RecyclerView recyclerView) {
-        this.h = recyclerView;
-        ArrayList arrayList = new ArrayList();
-        this.c = arrayList;
-        this.d = null;
-        this.e = new ArrayList();
-        this.f = DesugarCollections.unmodifiableList(arrayList);
-        this.a = 2;
-        this.b = 2;
+    static {
+        int i;
+        boolean z;
+        int i2;
+        int i3 = 60;
+        long[] jArr = new long[60];
+        int i4 = 0;
+        while (i4 < i3) {
+            int i5 = i4 + 1;
+            int i6 = 2;
+            int i7 = 1;
+            for (int i8 = 2; i8 <= i3; i8++) {
+                if (i3 % i8 == 0 && Math.abs(i8 - i5) < Math.abs(i7 - i5)) {
+                    i7 = i8;
+                }
+            }
+            int i9 = i3 / i7;
+            long j = 0;
+            for (int i10 = 0; i10 < i3; i10 += i9) {
+                j |= 1 << i10;
+            }
+            int i11 = i5 - i7;
+            int abs = Math.abs(i11);
+            int i12 = 0;
+            while (i12 < abs) {
+                int i13 = (((i12 << 1) + 1) * 60) / (abs << 1);
+                int i14 = 0;
+                while (true) {
+                    i = i3;
+                    if (i14 < i3) {
+                        int i15 = 0;
+                        while (i15 < i6) {
+                            if (i15 == 0) {
+                                i2 = i14;
+                            } else {
+                                i2 = -i14;
+                            }
+                            int i16 = ((i13 + i2) + 60) % 60;
+                            long j2 = 1 << i16;
+                            long j3 = j & j2;
+                            if (i11 > 0) {
+                                if (j3 == 0 && (i9 % 2 != 0 || i16 % 2 != 0)) {
+                                    j |= j2;
+                                    z = true;
+                                    break;
+                                }
+                                i15++;
+                                i6 = 2;
+                            } else if (j3 == 0) {
+                                i15++;
+                                i6 = 2;
+                            } else {
+                                j &= ~j2;
+                                z = true;
+                                break;
+                            }
+                        }
+                        z = false;
+                        if (!z) {
+                            i14++;
+                            i3 = i;
+                            i6 = 2;
+                        }
+                    }
+                }
+                i12++;
+                i3 = i;
+                i6 = 2;
+            }
+            jArr[i4] = j;
+            i4 = i5;
+        }
+        r = jArr;
     }
 
-    public final void a(ue9 ue9Var, boolean z) {
-        RecyclerView.n(ue9Var);
-        if (ue9Var.e(16384)) {
-            ue9Var.p(0, 16384);
-            zoc.l(ue9Var.a, null);
-        }
-        if (z) {
-            RecyclerView recyclerView = (RecyclerView) this.h;
-            yd9 yd9Var = recyclerView.x;
-            if (yd9Var != null) {
-                yd9Var.A(ue9Var);
-            }
-            if (recyclerView.v0 != null) {
-                recyclerView.f.w(ue9Var);
-            }
-        }
-        ue9Var.t = null;
-        me9 me9Var = (me9) this.g;
-        if (me9Var == null) {
-            me9Var = new me9();
-            this.g = me9Var;
-        }
-        int i = ue9Var.f;
-        ArrayList arrayList = me9Var.b(i).a;
-        if (((le9) me9Var.a.get(i)).b <= arrayList.size()) {
+    public dj2() {
+        Choreographer choreographer = Choreographer.getInstance();
+        this.a = choreographer;
+        this.b = new SparseArray();
+        this.c = new qf9(0, false);
+        this.d = new qf9(0, false);
+        this.e = new qf9(0, false);
+        choreographer.postFrameCallback(this);
+    }
+
+    public static void c() {
+        if (Looper.myLooper() == Looper.getMainLooper()) {
             return;
         }
-        ue9Var.o();
-        arrayList.add(ue9Var);
+        fpb.c("Choreographer60FpsContent must be used on the main thread");
     }
 
-    public final int b(int i) {
-        RecyclerView recyclerView = (RecyclerView) this.h;
-        re9 re9Var = recyclerView.v0;
-        if (i >= 0 && i < re9Var.b()) {
-            if (!re9Var.g) {
-                return i;
+    public static dj2 d() {
+        c();
+        dj2 dj2Var = s;
+        if (dj2Var == null) {
+            dj2 dj2Var2 = new dj2();
+            s = dj2Var2;
+            return dj2Var2;
+        }
+        return dj2Var;
+    }
+
+    public final void a(int i, Runnable runnable) {
+        c();
+        if (runnable == null) {
+            return;
+        }
+        int max = Math.max(1, Math.min(i, 60));
+        g(runnable);
+        e(max).c.add(runnable);
+    }
+
+    public final void b(xm xmVar, int i) {
+        c();
+        int max = Math.max(1, Math.min(i, 60));
+        f(xmVar);
+        e(max).b.add(xmVar);
+    }
+
+    @Override
+    public final void doFrame(long j) {
+        long j2 = this.h;
+        long j3 = 0;
+        if (j2 == 0) {
+            this.h = j;
+        } else {
+            long j4 = (j - j2) + this.f;
+            this.f = j4;
+            this.h = j;
+            if (j4 >= 16666666) {
+                this.f = j4 % 16666666;
+                qf9 qf9Var = this.d;
+                qf9 qf9Var2 = this.c;
+                qf9 qf9Var3 = this.e;
+                SparseArray sparseArray = this.b;
+                long j5 = 1 << this.n;
+                int i = 0;
+                while (i < sparseArray.size()) {
+                    cj2 cj2Var = (cj2) sparseArray.valueAt(i);
+                    if ((cj2Var.a & j5) != j3) {
+                        qf9 qf9Var4 = cj2Var.d;
+                        if (qf9Var4 != null) {
+                            cj2Var.d = null;
+                            Iterator it = qf9Var4.iterator();
+                            while (it.hasNext()) {
+                                ((Runnable) it.next()).run();
+                            }
+                        }
+                        Iterator it2 = cj2Var.b.iterator();
+                        while (it2.hasNext()) {
+                            xm xmVar = (xm) it2.next();
+                            switch (xmVar.a) {
+                                case 0:
+                                    ym ymVar = (ym) xmVar.b;
+                                    int i2 = ymVar.R0 + 1;
+                                    ymVar.R0 = i2;
+                                    if (i2 > 10) {
+                                        ymVar.S0 = true;
+                                    }
+                                    ymVar.i();
+                                    if (!ymVar.V0) {
+                                        break;
+                                    } else {
+                                        ymVar.U0 = true;
+                                        ymVar.t();
+                                        break;
+                                    }
+                                case 1:
+                                    Field field = EditTextBoldCursor.F1;
+                                    ((EditTextBoldCursor) xmVar.b).invalidate();
+                                    break;
+                                default:
+                                    d99 d99Var = (d99) xmVar.b;
+                                    int i3 = d99Var.L0 + 1;
+                                    d99Var.L0 = i3;
+                                    if (i3 > 10) {
+                                        d99Var.M0 = true;
+                                    }
+                                    d99Var.h();
+                                    if (!d99Var.P0) {
+                                        break;
+                                    } else {
+                                        d99Var.O0 = true;
+                                        d99Var.t();
+                                        break;
+                                    }
+                            }
+                        }
+                        Iterator it3 = cj2Var.c.iterator();
+                        while (it3.hasNext()) {
+                            ((Runnable) it3.next()).run();
+                        }
+                    }
+                    i++;
+                    j3 = 0;
+                }
+                Iterator it4 = qf9Var3.iterator();
+                while (it4.hasNext()) {
+                    ((View) it4.next()).invalidate();
+                }
+                Iterator it5 = qf9Var2.iterator();
+                while (it5.hasNext()) {
+                    ((Drawable) it5.next()).invalidateSelf();
+                }
+                qf9Var3.clear();
+                qf9Var2.clear();
+                if (this.n % 2 == 0) {
+                    Iterator it6 = qf9Var.iterator();
+                    while (it6.hasNext()) {
+                        ((Drawable) it6.next()).invalidateSelf();
+                    }
+                    qf9Var.clear();
+                }
+                int i4 = this.n + 1;
+                this.n = i4;
+                if (i4 == 60) {
+                    this.n = 0;
+                }
             }
-            return recyclerView.d.f(i, 0);
         }
-        StringBuilder l = io9.l(i, "invalid position ", ". State item count is ");
-        l.append(re9Var.b());
-        l.append(recyclerView.D());
-        throw new IndexOutOfBoundsException(l.toString());
+        this.a.postFrameCallback(this);
     }
 
-    public final dj2 c(q10 q10Var) {
-        return new dj2((mr4) this.c, (mr4) this.d, this.a, this.b, q10Var, (i30) this.f, (nzb) this.g, this.h);
+    public final cj2 e(int i) {
+        int max = Math.max(1, Math.min(i, 60));
+        SparseArray sparseArray = this.b;
+        cj2 cj2Var = (cj2) sparseArray.get(max);
+        if (cj2Var == null) {
+            cj2 cj2Var2 = new cj2(r[max - 1]);
+            sparseArray.put(max, cj2Var2);
+            return cj2Var2;
+        }
+        return cj2Var;
     }
 
-    public final boolean d() {
-        return Objects.equals(((mr4) this.c).t, "audio/raw");
-    }
-
-    public final void e(yd9 yd9Var, yd9 yd9Var2) {
-        ((ArrayList) this.c).clear();
-        f();
-        me9 me9Var = (me9) this.g;
-        if (me9Var == null) {
-            me9Var = new me9();
-            this.g = me9Var;
-        }
-        if (yd9Var != null) {
-            me9Var.b--;
-        }
-        if (me9Var.b == 0) {
-            me9Var.a();
-        }
-        if (yd9Var2 != null) {
-            me9Var.b++;
-        }
-    }
-
-    public final void f() {
-        ArrayList arrayList = (ArrayList) this.e;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            g(size);
-        }
-        arrayList.clear();
-        int[] iArr = RecyclerView.R0;
-        co coVar = ((RecyclerView) this.h).u0;
-        int[] iArr2 = coVar.b;
-        if (iArr2 != null) {
-            Arrays.fill(iArr2, -1);
-        }
-        coVar.e = 0;
-    }
-
-    public final void g(int i) {
-        ArrayList arrayList = (ArrayList) this.e;
-        a((ue9) arrayList.get(i), true);
-        arrayList.remove(i);
-    }
-
-    public final void h(View view) {
-        RecyclerView recyclerView = (RecyclerView) this.h;
-        ue9 V = RecyclerView.V(view);
-        if (V.l()) {
-            recyclerView.removeDetachedView(view, false);
-        }
-        if (V.k()) {
-            V.p.l(V);
-        } else if (V.s()) {
-            V.l &= -33;
-        }
-        i(V);
-        if (recyclerView.d0 != null && !V.i()) {
-            recyclerView.d0.f(V);
-        }
-    }
-
-    public final void i(defpackage.ue9 r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dj2.i(ue9):void");
-    }
-
-    public final void j(View view) {
-        de9 de9Var;
-        RecyclerView recyclerView = (RecyclerView) this.h;
-        ue9 V = RecyclerView.V(view);
-        if (!V.e(12) && V.m() && (de9Var = recyclerView.d0) != null && !de9Var.c(V, V.d())) {
-            ArrayList arrayList = (ArrayList) this.d;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                this.d = arrayList;
+    public final void f(xm xmVar) {
+        c();
+        if (xmVar != null) {
+            int i = 0;
+            while (true) {
+                SparseArray sparseArray = this.b;
+                if (i < sparseArray.size() && !((cj2) sparseArray.valueAt(i)).b.remove(xmVar)) {
+                    i++;
+                } else {
+                    return;
+                }
             }
-            V.p = this;
-            V.q = true;
-            arrayList.add(V);
-        } else if (V.h() && !V.j() && !recyclerView.x.b) {
-            zf6.i("Called scrap view with an invalid view. Invalid views cannot be reused from scrap, they should rebound from recycler pool.".concat(recyclerView.D()));
-        } else {
-            V.p = this;
-            V.q = false;
-            ((ArrayList) this.c).add(V);
         }
     }
 
-    public final defpackage.ue9 k(int r29, long r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dj2.k(int, long):ue9");
-    }
-
-    public final void l(ue9 ue9Var) {
-        if (ue9Var.q) {
-            ((ArrayList) this.d).remove(ue9Var);
-        } else {
-            ((ArrayList) this.c).remove(ue9Var);
-        }
-        ue9Var.p = null;
-        ue9Var.q = false;
-        ue9Var.l &= -33;
-    }
-
-    public final void m() {
-        int i;
-        ArrayList arrayList = (ArrayList) this.e;
-        fe9 fe9Var = ((RecyclerView) this.h).y;
-        if (fe9Var != null) {
-            i = fe9Var.i;
-        } else {
-            i = 0;
-        }
-        this.b = this.a + i;
-        for (int size = arrayList.size() - 1; size >= 0 && arrayList.size() > this.b; size--) {
-            g(size);
+    public final void g(Runnable runnable) {
+        c();
+        if (runnable != null) {
+            int i = 0;
+            while (true) {
+                SparseArray sparseArray = this.b;
+                if (i < sparseArray.size() && !((cj2) sparseArray.valueAt(i)).c.remove(runnable)) {
+                    i++;
+                } else {
+                    return;
+                }
+            }
         }
     }
 
-    public dj2(mr4 mr4Var, mr4 mr4Var2, int i, int i2, q10 q10Var, i30 i30Var, nzb nzbVar, Object obj) {
-        this.c = mr4Var;
-        this.d = mr4Var2;
-        this.a = i;
-        this.b = i2;
-        this.e = q10Var;
-        this.f = i30Var;
-        this.g = nzbVar;
-        this.h = obj;
-    }
-
-    public dj2(String str, Uri uri, String str2) {
-        this.c = str;
-        this.g = uri;
-        this.d = str2;
+    public final void h(Runnable runnable) {
+        c();
+        if (runnable != null) {
+            int i = 0;
+            while (true) {
+                SparseArray sparseArray = this.b;
+                if (i < sparseArray.size()) {
+                    qf9 qf9Var = ((cj2) sparseArray.valueAt(i)).d;
+                    if (qf9Var == null || !qf9Var.remove(runnable)) {
+                        i++;
+                    } else {
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            }
+        }
     }
 }

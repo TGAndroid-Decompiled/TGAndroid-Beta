@@ -1,382 +1,332 @@
 package defpackage;
 
+import android.animation.AnimatorSet;
+import android.animation.TimeInterpolator;
 import android.animation.ValueAnimator;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
+import android.content.Context;
+import android.graphics.drawable.BitmapDrawable;
+import android.os.Build;
+import android.text.TextUtils;
+import android.view.KeyEvent;
 import android.view.View;
-import java.util.Random;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class gd0 {
-    public float A;
-    public boolean B;
-    public boolean a;
-    public boolean d;
-    public ValueAnimator f;
-    public boolean g;
-    public Runnable j;
-    public int k;
-    public boolean l;
-    public final boolean m;
-    public int n;
-    public int o;
-    public int p;
-    public final View r;
-    public int s;
-    public boolean w;
+import android.view.animation.OvershootInterpolator;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.Components.RadialProgress2;
+public abstract class gd0 extends FrameLayout implements ut7 {
+    public static final int G = 0;
+    public dd0 E;
+    public boolean F;
+    public final OvershootInterpolator a;
+    public final ld b;
+    public final yc0 c;
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout d;
+    public final zc0 e;
+    public final nvb f;
+    public final m35 h;
+    public AnimatorSet n;
+    public boolean r;
+    public hd0[] s;
+    public final View w;
     public boolean x;
-    public ndb y;
-    public final Random z;
-    public final fd0[] b = new fd0[3];
-    public final fd0[] c = new fd0[3];
-    public float e = 1.0f;
-    public final Paint h = new Paint(1);
-    public final Paint i = new Paint(1);
-    public int q = pl.M(1.67f);
-    public float t = 0.8f;
-    public float u = 1.0f;
-    public short v = 220;
+    public String y;
 
-    public gd0(View view, boolean z) {
-        j63 j63Var = j63.f;
-        this.z = new Random();
-        this.r = view;
-        for (int i = 0; i < 3; i++) {
-            fd0[] fd0VarArr = this.b;
-            ?? obj = new Object();
-            fd0VarArr[i] = obj;
-            obj.e = new ImageReceiver(view);
-            ImageReceiver imageReceiver = this.b[i].e;
-            imageReceiver.K0 = true;
-            imageReceiver.q0(pl.M(12.0f));
-            this.b[i].a = new pc0((hvb) null);
-            this.b[i].a.s(pl.M(12.0f));
-            fd0[] fd0VarArr2 = this.c;
-            ?? obj2 = new Object();
-            fd0VarArr2[i] = obj2;
-            obj2.e = new ImageReceiver(view);
-            ImageReceiver imageReceiver2 = this.c[i].e;
-            imageReceiver2.K0 = true;
-            imageReceiver2.q0(pl.M(12.0f));
-            this.c[i].a = new pc0((hvb) null);
-            this.c[i].a.s(pl.M(12.0f));
+    public gd0(Context context, nvb nvbVar, zc0 zc0Var) {
+        super(context);
+        this.a = new OvershootInterpolator(1.02f);
+        m35 m35Var = new m35();
+        this.h = m35Var;
+        nm0 nm0Var = new nm0(m35Var, m35Var, m35Var);
+        this.e = zc0Var;
+        this.f = nvbVar;
+        nm0Var.h = new wqc(this);
+        nm0Var.i = this;
+        View view = new View(context);
+        this.w = view;
+        view.setOnClickListener(new k1(this, (byte) 15));
+        addView(view, n0f.c(-1.0f, -1));
+        ld ldVar = new ld((byte) 2, context, this);
+        this.b = ldVar;
+        addView(ldVar, n0f.c(-1.0f, -1));
+        yc0 yc0Var = new yc0(context, nvbVar);
+        this.c = yc0Var;
+        mj mjVar = wpc.a;
+        yc0Var.setOutlineProvider(new upc(0, ul.M(12.0f)));
+        yc0Var.setElevation(ul.M(4.0f));
+        yc0Var.setClipToOutline(true);
+        ldVar.addView(yc0Var, n0f.e(0, 0, 1));
+        if (Build.VERSION.SDK_INT >= 28) {
+            yc0Var.setOutlineSpotShadowColor(Integer.MIN_VALUE);
+            yc0Var.setOutlineAmbientShadowColor(Integer.MIN_VALUE);
         }
-        this.m = z;
-        this.i.setColor(0);
-        this.i.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(2131232588, 0, nvbVar, context);
+        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        lm0 c = nm0Var.c(actionBarPopupWindow$ActionBarPopupWindowLayout, null, false);
+        c.q(c2e.k(nvbVar));
+        c.r(ul.M(8.0f));
+        c.T.e = true;
+        c.s(ul.M(12.0f));
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setBackground(c);
+        ldVar.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, n0f.h(-2.0f, -2.0f, 8388611));
     }
 
-    public final void a(boolean z, boolean z2) {
-        fd0[] fd0VarArr;
-        fd0[] fd0VarArr2;
-        if (this.d && z) {
-            fd0[] fd0VarArr3 = new fd0[3];
-            int i = 0;
-            boolean z3 = false;
-            while (true) {
-                fd0VarArr = this.b;
-                fd0VarArr2 = this.c;
-                if (i >= 3) {
-                    break;
+    public final void a(bd0 bd0Var) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        this.s = bd0Var.i;
+        if (bd0Var.c != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        yc0 yc0Var = this.c;
+        yc0Var.c = z;
+        yc0Var.invalidate();
+        this.y = bd0Var.f;
+        dd0 dd0Var = this.E;
+        if (dd0Var != null) {
+            if (dd0Var.g) {
+                dd0Var.g = false;
+                dd0Var.b.n(dd0Var.a, dd0Var.e);
+            }
+            this.E = null;
+        }
+        dd0 dd0Var2 = bd0Var.j;
+        if (dd0Var2 != null) {
+            this.E = dd0Var2;
+            fd0 fd0Var = new fd0(this, bd0Var, (byte) 0);
+            if (!dd0Var2.g) {
+                dd0Var2.g = true;
+                dd0Var2.f = fd0Var;
+                dd0Var2.b.a(dd0Var2.a, dd0Var2.e);
+                dd0Var2.a();
+            }
+        }
+        int i = uic.t0;
+        sr5 sr5Var = bd0Var.c;
+        String str = bd0Var.e;
+        sr5 sr5Var2 = bd0Var.a;
+        sr5 sr5Var3 = bd0Var.b;
+        String str2 = bd0Var.d;
+        BitmapDrawable bitmapDrawable = bd0Var.g;
+        Object obj = bd0Var.h;
+        gf0 gf0Var = (gf0) yc0Var.d;
+        gf0Var.getImageReceiver().d = i;
+        gf0Var.getImageReceiver().Y(sr5Var, str, sr5Var2, null, sr5Var3, str2, bitmapDrawable, 0L, null, obj, 1);
+        gf0Var.f();
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.d;
+        actionBarPopupWindow$ActionBarPopupWindowLayout.d();
+        int i2 = 0;
+        while (true) {
+            hd0[] hd0VarArr = this.s;
+            if (i2 < hd0VarArr.length) {
+                hd0 hd0Var = hd0VarArr[i2];
+                String M0 = fg6.M0(hd0Var.b, hd0Var.a);
+                if (i2 == 0) {
+                    z2 = true;
+                } else {
+                    z2 = false;
                 }
-                fd0VarArr3[i] = fd0VarArr[i];
-                fd0 fd0Var = fd0VarArr[i];
-                long j = fd0Var.g;
-                fd0 fd0Var2 = fd0VarArr2[i];
-                if (j != fd0Var2.g) {
+                if (i2 == this.s.length - 1) {
                     z3 = true;
                 } else {
-                    fd0Var.d = fd0Var2.d;
+                    z3 = false;
                 }
-                i++;
-            }
-            if (!z3) {
-                this.e = 1.0f;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = actionBarPopupWindow$ActionBarPopupWindowLayout;
+                c8 c = t7.c(z2, z3, actionBarPopupWindow$ActionBarPopupWindowLayout2, hd0Var.c, M0, false, this.f);
+                c.setTag(Integer.valueOf(i2));
+                c.setOnClickListener(new t(this, hd0Var, (byte) 23));
+                i2++;
+                actionBarPopupWindow$ActionBarPopupWindowLayout = actionBarPopupWindow$ActionBarPopupWindowLayout2;
+            } else {
+                b(true);
                 return;
             }
-            for (int i2 = 0; i2 < 3; i2++) {
-                int i3 = 0;
-                while (true) {
-                    if (i3 < 3) {
-                        if (fd0VarArr[i3].g == fd0VarArr2[i2].g) {
-                            fd0VarArr3[i3] = null;
-                            if (i2 == i3) {
-                                fd0 fd0Var3 = fd0VarArr2[i2];
-                                fd0Var3.i = -1;
-                                bg5 bg5Var = fd0Var3.b;
-                                fd0 fd0Var4 = fd0VarArr[i2];
-                                fd0Var3.b = fd0Var4.b;
-                                fd0Var4.b = bg5Var;
-                            } else {
-                                fd0 fd0Var5 = fd0VarArr2[i2];
-                                fd0Var5.i = 2;
-                                fd0Var5.j = i3;
-                            }
-                        } else {
-                            i3++;
+        }
+    }
+
+    public final void b(final boolean z) {
+        TimeInterpolator timeInterpolator;
+        long j;
+        if (this.r == z) {
+            return;
+        }
+        this.r = z;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        if (z) {
+            timeInterpolator = this.a;
+        } else {
+            timeInterpolator = n63.h;
+        }
+        ofFloat.setInterpolator(timeInterpolator);
+        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+            public final gd0 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                byte b = r3;
+                boolean z2 = z;
+                gd0 gd0Var = this.b;
+                switch (b) {
+                    case 0:
+                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = gd0Var.d;
+                        ld ldVar = gd0Var.b;
+                        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                        if (!z2) {
+                            floatValue = 1.0f - floatValue;
                         }
-                    } else {
-                        fd0VarArr2[i2].i = 0;
-                        break;
-                    }
+                        float a = t1f.a(floatValue, 0.0f, 1.0f);
+                        float f = (0.3f * floatValue) + 0.7f;
+                        ldVar.setScaleX(f);
+                        ldVar.setScaleY(f);
+                        ldVar.setAlpha(a);
+                        float f2 = 1.0f - floatValue;
+                        gd0Var.c.setTranslationY(ul.M(40.0f) * f2);
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((-ul.M(70.0f)) * f2);
+                        float f3 = (floatValue * 0.05f) + 0.95f;
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setScaleX(f3);
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setScaleY(f3);
+                        return;
+                    default:
+                        float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                        if (!z2) {
+                            floatValue2 = 1.0f - floatValue2;
+                        }
+                        gd0Var.w.setAlpha(floatValue2);
+                        gd0Var.invalidate();
+                        return;
                 }
             }
-            for (int i4 = 0; i4 < 3; i4++) {
-                fd0 fd0Var6 = fd0VarArr3[i4];
-                if (fd0Var6 != null) {
-                    fd0Var6.i = 1;
-                }
-            }
-            ValueAnimator valueAnimator = this.f;
-            if (valueAnimator != null) {
-                valueAnimator.removeAllListeners();
-                this.f.cancel();
-                if (this.w) {
-                    k();
-                    this.w = false;
-                }
-            }
-            this.e = 0.0f;
-            if (z2) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                this.f = ofFloat;
-                ofFloat.addUpdateListener(new g0(this, (byte) 13));
-                this.f.addListener(new h0(this, (byte) 20));
-                this.f.setDuration(this.v);
-                this.f.setInterpolator(j63.f);
-                this.f.start();
-            } else {
-                this.w = true;
-            }
-            d();
-            return;
-        }
-        this.e = 1.0f;
-        k();
-    }
+        });
+        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+        ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+            public final gd0 b;
 
-    public final int b() {
-        float f;
-        int i = this.s;
-        if (i != 0) {
-            return i;
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                byte b = r3;
+                boolean z2 = z;
+                gd0 gd0Var = this.b;
+                switch (b) {
+                    case 0:
+                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = gd0Var.d;
+                        ld ldVar = gd0Var.b;
+                        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                        if (!z2) {
+                            floatValue = 1.0f - floatValue;
+                        }
+                        float a = t1f.a(floatValue, 0.0f, 1.0f);
+                        float f = (0.3f * floatValue) + 0.7f;
+                        ldVar.setScaleX(f);
+                        ldVar.setScaleY(f);
+                        ldVar.setAlpha(a);
+                        float f2 = 1.0f - floatValue;
+                        gd0Var.c.setTranslationY(ul.M(40.0f) * f2);
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((-ul.M(70.0f)) * f2);
+                        float f3 = (floatValue * 0.05f) + 0.95f;
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setScaleX(f3);
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setScaleY(f3);
+                        return;
+                    default:
+                        float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                        if (!z2) {
+                            floatValue2 = 1.0f - floatValue2;
+                        }
+                        gd0Var.w.setAlpha(floatValue2);
+                        gd0Var.invalidate();
+                        return;
+                }
+            }
+        });
+        AnimatorSet animatorSet = this.n;
+        if (animatorSet != null) {
+            animatorSet.cancel();
         }
-        int i2 = this.k;
-        if (i2 != 4 && i2 != 10) {
-            f = 24.0f;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.n = animatorSet2;
+        if (z) {
+            j = 190;
         } else {
-            f = 32.0f;
+            j = 150;
         }
-        return pl.M(f);
+        animatorSet2.setDuration(j);
+        this.n.playTogether(ofFloat, ofFloat2);
+        this.n.addListener(new a8((byte) 4, this, z));
+        this.n.start();
     }
 
-    public final float c() {
-        boolean z;
-        float f;
-        int M;
-        int i = this.k;
-        int i2 = 0;
-        if (i != 4 && i != 10) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (i == 11) {
-            M = pl.M(12.0f);
-        } else {
-            int i3 = this.s;
-            if (i3 != 0) {
-                M = (int) (i3 * this.t);
-            } else {
-                if (z) {
-                    f = 24.0f;
-                } else {
-                    f = 20.0f;
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        yc0 yc0Var = this.c;
+        boolean z = yc0Var.c;
+        RadialProgress2 radialProgress2 = (RadialProgress2) yc0Var.e;
+        if (z && !TextUtils.isEmpty(this.y)) {
+            if (i == yt7.a2) {
+                if (TextUtils.equals((String) objArr[0], this.y)) {
+                    radialProgress2.o(true, 1.0f);
                 }
-                M = pl.M(f);
-            }
-        }
-        int i4 = 0;
-        for (int i5 = 0; i5 < 3; i5++) {
-            if (this.b[i5].g != 0) {
-                i4++;
-            }
-        }
-        int max = Math.max(0, i4 - 1) * M;
-        if (i4 > 0) {
-            i2 = b();
-        }
-        return max + i2;
-    }
-
-    public final void d() {
-        View view = this.r;
-        if (view != null) {
-            view.invalidate();
-        }
-    }
-
-    public final void e() {
-        if (!this.B) {
-            this.B = true;
-            for (int i = 0; i < 3; i++) {
-                this.b[i].e.I();
-                this.c[i].e.I();
+            } else if (i == yt7.Z1 && TextUtils.equals((String) objArr[0], this.y)) {
+                radialProgress2.o(true, Math.min(1.0f, ((float) ((Long) objArr[1]).longValue()) / ((float) ((Long) objArr[2]).longValue())));
             }
         }
     }
 
-    public final void f() {
-        if (this.B) {
-            this.B = false;
-            this.d = false;
-            for (int i = 0; i < 3; i++) {
-                this.b[i].e.K();
-                this.c[i].e.K();
-            }
-            if (this.k == 3) {
-                lvb.E0().a(0.0f);
-            }
+    @Override
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        KeyEvent.DispatcherState keyDispatcherState;
+        if (keyEvent.getKeyCode() != 4 && keyEvent.getKeyCode() != 111) {
+            return super.dispatchKeyEvent(keyEvent);
         }
-    }
-
-    public final void g(android.graphics.Canvas r39) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gd0.g(android.graphics.Canvas):void");
-    }
-
-    public final void h(int i) {
-        pc0 pc0Var;
-        pc0 pc0Var2;
-        for (int i2 = 0; i2 < 3; i2++) {
-            fd0 fd0Var = this.b[i2];
-            if (fd0Var != null && (pc0Var2 = fd0Var.a) != null) {
-                pc0Var2.s(i);
-            }
-            fd0 fd0Var2 = this.c[i2];
-            if (fd0Var2 != null && (pc0Var = fd0Var2.a) != null) {
-                pc0Var.s(i);
-            }
+        if (getKeyDispatcherState() == null) {
+            return super.dispatchKeyEvent(keyEvent);
         }
-    }
-
-    public final void i(int i) {
-        this.n = i;
-        View view = this.r;
-        if (view != null) {
-            view.requestLayout();
-        }
-    }
-
-    public final void j(int i, int i2, TLObject tLObject) {
-        TLRPC.User user;
-        TLRPC.Chat chat;
-        fd0[] fd0VarArr = this.c;
-        fd0 fd0Var = fd0VarArr[i];
-        fd0Var.g = 0L;
-        fd0Var.f = null;
-        if (tLObject == null) {
-            fd0Var.e.g0(null);
-            d();
-            return;
-        }
-        fd0Var.d = -1L;
-        fd0Var.h = tLObject;
-        if (tLObject instanceof TLRPC.GroupCallParticipant) {
-            TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) tLObject;
-            fd0Var.f = groupCallParticipant;
-            long C1 = e97.C1(groupCallParticipant.peer);
-            if (uh3.D(C1)) {
-                user = kh7.s1(i2).X1(Long.valueOf(C1));
-                fd0VarArr[i].a.q(user);
-                chat = null;
-            } else {
-                TLRPC.Chat M0 = kh7.s1(i2).M0(Long.valueOf(-C1));
-                fd0VarArr[i].a.p(M0);
-                chat = M0;
-                user = null;
+        if (keyEvent.getAction() == 0 && keyEvent.getRepeatCount() == 0) {
+            KeyEvent.DispatcherState keyDispatcherState2 = getKeyDispatcherState();
+            if (keyDispatcherState2 != null) {
+                keyDispatcherState2.startTracking(keyEvent, this);
             }
-            if (this.k == 4) {
-                if (C1 == nic.h(k5.a(i2).a).e()) {
-                    fd0VarArr[i].d = 0L;
-                } else if (this.m) {
-                    fd0VarArr[i].d = groupCallParticipant.lastActiveDate;
-                } else {
-                    fd0VarArr[i].d = groupCallParticipant.active_date;
-                }
-            } else {
-                fd0VarArr[i].d = groupCallParticipant.active_date;
-            }
-            fd0VarArr[i].g = C1;
-        } else if (tLObject instanceof TLRPC.User) {
-            TLRPC.User user2 = (TLRPC.User) tLObject;
-            if (user2.self && this.a) {
-                fd0Var.a.f(1);
-                fd0VarArr[i].a.p = 0.6f;
-            } else {
-                fd0Var.a.f(0);
-                pc0 pc0Var = fd0VarArr[i].a;
-                pc0Var.p = 1.0f;
-                pc0Var.q(user2);
-            }
-            fd0VarArr[i].g = user2.id;
-            user = user2;
-            chat = null;
-        } else if (tLObject instanceof TLRPC.Chat) {
-            chat = (TLRPC.Chat) tLObject;
-            fd0Var.a.f(0);
-            pc0 pc0Var2 = fd0VarArr[i].a;
-            pc0Var2.p = 1.0f;
-            pc0Var2.p(chat);
-            fd0VarArr[i].g = -chat.id;
-            user = null;
+            return true;
+        } else if (keyEvent.getAction() == 1 && (keyDispatcherState = getKeyDispatcherState()) != null && keyDispatcherState.isTracking(keyEvent) && !keyEvent.isCanceled()) {
+            b(false);
+            return true;
         } else {
-            user = null;
-            chat = null;
+            return super.dispatchKeyEvent(keyEvent);
         }
-        int b = b();
-        if (tLObject instanceof TL_stories.StoryItem) {
-            TL_stories.StoryItem storyItem = (TL_stories.StoryItem) tLObject;
-            fd0VarArr[i].g = storyItem.id;
-            TLRPC.MessageMedia messageMedia = storyItem.media;
-            TLRPC.Document document = messageMedia.document;
-            if (document != null) {
-                TLRPC.PhotoSize x = ze4.x(document.thumbs, 50, true, null, false);
-                fd0VarArr[i].e.Z(lr5.c(ze4.x(storyItem.media.document.thumbs, 50, true, x, true), storyItem.media.document), tg4.n(b, b, "_"), lr5.c(x, storyItem.media.document), tg4.n(b, b, "_"), null, 0L, null, storyItem, 0);
-            } else {
-                TLRPC.Photo photo = messageMedia.photo;
-                if (photo != null) {
-                    TLRPC.PhotoSize x2 = ze4.x(photo.sizes, 50, true, null, false);
-                    fd0VarArr[i].e.Z(lr5.i(ze4.x(storyItem.media.photo.sizes, 50, true, x2, true), storyItem.media.photo), tg4.n(b, b, "_"), lr5.i(x2, storyItem.media.photo), tg4.n(b, b, "_"), null, 0L, null, storyItem, 0);
-                }
-            }
-        } else if (user != null) {
-            if (user.self && this.a) {
-                fd0 fd0Var2 = fd0VarArr[i];
-                fd0Var2.e.g0(fd0Var2.a);
-            } else {
-                fd0 fd0Var3 = fd0VarArr[i];
-                fd0Var3.e.U(user, fd0Var3.a, null);
-            }
-        } else {
-            fd0 fd0Var4 = fd0VarArr[i];
-            fd0Var4.e.U(chat, fd0Var4.a, null);
-        }
-        fd0VarArr[i].e.q0(b / 2);
-        float f = b;
-        fd0VarArr[i].e.i0(0.0f, 0.0f, f, f);
-        d();
     }
 
-    public final void k() {
-        for (int i = 0; i < 3; i++) {
-            fd0[] fd0VarArr = this.b;
-            fd0 fd0Var = fd0VarArr[i];
-            fd0[] fd0VarArr2 = this.c;
-            fd0VarArr[i] = fd0VarArr2[i];
-            fd0VarArr2[i] = fd0Var;
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        yt7.f(uic.t0).b(this, yt7.a2);
+        yt7.f(uic.t0).b(this, yt7.Z1);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        yt7.f(uic.t0).n(this, yt7.a2);
+        yt7.f(uic.t0).n(this, yt7.Z1);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        if (i != 0 && i2 != 0 && this.r) {
+            this.w.setBackground(null);
+            ul.e3(new k00(this, (byte) 7));
+        }
+        yl0.d(this.h, this);
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.d;
+        if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
+            actionBarPopupWindow$ActionBarPopupWindowLayout.invalidate();
         }
     }
 }

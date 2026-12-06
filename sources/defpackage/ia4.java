@@ -1,15 +1,18 @@
 package defpackage;
 
-import java.util.Arrays;
 import java.util.List;
-public final class ia4 {
-    public final int a;
-    public final List b;
-    public final List c;
+public interface ia4 {
+    ia4 a();
 
-    public ia4(int i, i36[] i36VarArr, arf[] arfVarArr) {
-        this.a = i;
-        this.b = Arrays.asList(i36VarArr);
-        this.c = Arrays.asList(arfVarArr);
-    }
+    int b(ja4 ja4Var, z21 z21Var);
+
+    boolean c(ja4 ja4Var);
+
+    void d(long j, long j2);
+
+    List e();
+
+    void f(ka4 ka4Var);
+
+    void release();
 }

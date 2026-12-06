@@ -1,44 +1,25 @@
 package defpackage;
+
+import java.util.Collections;
+import java.util.List;
 public final class r9c {
-    public static final r9c b;
     public static final String c;
-    public final rs5 a;
+    public static final String d;
+    public final l9c a;
+    public final ys5 b;
 
     static {
-        ps5 ps5Var = rs5.b;
-        b = new r9c(yf9.e);
-        String str = wjc.a;
+        String str = dkc.a;
         c = "0";
+        d = "1";
     }
 
-    public r9c(yf9 yf9Var) {
-        this.a = rs5.q(yf9Var);
-    }
-
-    public final boolean a(int i) {
-        int i2 = 0;
-        while (true) {
-            rs5 rs5Var = this.a;
-            if (i2 >= rs5Var.size()) {
-                return false;
-            }
-            q9c q9cVar = (q9c) rs5Var.get(i2);
-            boolean[] zArr = q9cVar.e;
-            int length = zArr.length;
-            int i3 = 0;
-            while (true) {
-                if (i3 >= length) {
-                    break;
-                } else if (zArr[i3]) {
-                    if (q9cVar.b.c == i) {
-                        return true;
-                    }
-                } else {
-                    i3++;
-                }
-            }
-            i2++;
+    public r9c(l9c l9cVar, List list) {
+        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= l9cVar.a)) {
+            throw new IndexOutOfBoundsException();
         }
+        this.a = l9cVar;
+        this.b = ys5.q(list);
     }
 
     public final boolean equals(Object obj) {
@@ -46,12 +27,19 @@ public final class r9c {
             return true;
         }
         if (obj != null && r9c.class == obj.getClass()) {
-            return this.a.equals(((r9c) obj).a);
+            r9c r9cVar = (r9c) obj;
+            if (this.a.equals(r9cVar.a) && this.b.equals(r9cVar.b)) {
+                return true;
+            }
         }
         return false;
     }
 
     public final int hashCode() {
-        return this.a.hashCode();
+        return (this.b.hashCode() * 31) + this.a.hashCode();
+    }
+
+    public r9c(l9c l9cVar, int i) {
+        this(l9cVar, ys5.u(Integer.valueOf(i)));
     }
 }

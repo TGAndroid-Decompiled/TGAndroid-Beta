@@ -1,9 +1,24 @@
 package defpackage;
 
-import android.graphics.Point;
-import android.view.Display;
-public abstract class a77 {
-    public static void a(Display display, Point point) {
-        display.getRealSize(point);
+import android.view.CollapsibleActionView;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class a77 extends FrameLayout implements hn2 {
+    public final CollapsibleActionView a;
+
+    public a77(View view) {
+        super(view.getContext());
+        this.a = (CollapsibleActionView) view;
+        addView(view);
+    }
+
+    @Override
+    public final void onActionViewCollapsed() {
+        this.a.onActionViewCollapsed();
+    }
+
+    @Override
+    public final void onActionViewExpanded() {
+        this.a.onActionViewExpanded();
     }
 }

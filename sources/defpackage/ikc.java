@@ -1,6 +1,6 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 public interface ikc {
-    void b(int i, TLObject tLObject);
+    void g(Object obj, TLRPC.Document document, Boolean bool);
 }

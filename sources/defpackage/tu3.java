@@ -1,4 +1,10 @@
 package defpackage;
-public interface tu3 {
-    void a(axa axaVar, boolean z, float f, float f2);
+public final class tu3 {
+    public final int a;
+    public final int b;
+
+    public tu3(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
 }

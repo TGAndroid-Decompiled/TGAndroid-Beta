@@ -1,10 +1,11 @@
 package defpackage;
+public abstract class hod {
+    public static ClassLoader a;
+    public static Thread b;
+    public static final String[] c = {"Ad", "what's this?", "Ad · what's this?", "Sponsored"};
+    public static long d = 1;
 
-import java.io.Closeable;
-public final class hod implements Closeable {
-    public static final hod a = new Object();
-
-    @Override
-    public final void close() {
+    public static synchronized java.lang.ClassLoader a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hod.a():java.lang.ClassLoader");
     }
 }

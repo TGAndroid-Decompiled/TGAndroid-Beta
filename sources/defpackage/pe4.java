@@ -1,37 +1,56 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLRPC;
 public final class pe4 implements Runnable {
-    public final byte a;
-    public final ze4 b;
-    public final String c;
+    public final df4 a;
+    public final ne4[] b;
+    public final TLRPC.Document c;
+    public final sr5 d;
+    public final Object e;
+    public final int f;
+    public final oe4 h;
+    public final long n;
+    public final boolean r;
+    public final int s;
+    public final CountDownLatch w;
 
-    public pe4(ze4 ze4Var, String str, byte b) {
-        this.a = b;
-        this.b = ze4Var;
-        this.c = str;
+    public pe4(df4 df4Var, ne4[] ne4VarArr, TLRPC.Document document, sr5 sr5Var, Object obj, int i, oe4 oe4Var, long j, boolean z, int i2, CountDownLatch countDownLatch) {
+        this.a = df4Var;
+        this.b = ne4VarArr;
+        this.c = document;
+        this.d = sr5Var;
+        this.e = obj;
+        this.f = i;
+        this.h = oe4Var;
+        this.n = j;
+        this.r = z;
+        this.s = i2;
+        this.w = countDownLatch;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
-            case 0:
-                ze4 ze4Var = this.b;
-                je4 je4Var = (je4) ze4Var.w.remove(this.c);
-                if (je4Var != null && ((ArrayList) je4Var.e1.d).remove(je4Var)) {
-                    Utilities.d.b(new zd4(je4Var, (byte) 7));
-                    return;
-                }
-                return;
-            default:
-                ze4 ze4Var2 = this.b;
-                je4 je4Var2 = (je4) ze4Var2.w.remove(this.c);
-                if (je4Var2 != null && ((ArrayList) je4Var2.e1.d).remove(je4Var2)) {
-                    Utilities.d.b(new zd4(je4Var2, (byte) 7));
-                    return;
-                }
-                return;
+        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated;
+        long j;
+        TLRPC.Document document = this.c;
+        sr5 sr5Var = this.d;
+        String str = null;
+        if (document == null && sr5Var != null) {
+            tL_fileLocationToBeDeprecated = sr5Var.f;
+        } else {
+            tL_fileLocationToBeDeprecated = null;
         }
+        if (document == null && sr5Var != null) {
+            str = "mp4";
+        }
+        String str2 = str;
+        if (document == null && sr5Var != null) {
+            j = sr5Var.r;
+        } else {
+            j = 0;
+        }
+        this.b[0] = this.a.a0(document, null, null, tL_fileLocationToBeDeprecated, sr5Var, this.e, str2, j, this.f, this.h, this.n, this.r, this.s);
+        this.w.countDown();
     }
 }

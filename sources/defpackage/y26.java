@@ -1,32 +1,30 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.ViewGroup;
-public final class y26 extends l18 {
-    private Path o3;
-    public final ri8 p3;
+import android.graphics.PointF;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
+public final class y26 extends mbb {
+    public final i36 A0;
 
-    public y26(ri8 ri8Var, Context context) {
-        super(context);
-        this.p3 = ri8Var;
-        this.o3 = new Path();
+    public y26(i36 i36Var, Context context, PointF pointF, float f, float f2, fua fuaVar, TLRPC.Document document, Object obj) {
+        super(context, pointF, f, f2, fuaVar, document, obj);
+        this.A0 = i36Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        ViewGroup barView;
-        ri8 ri8Var = this.p3;
-        barView = ri8Var.getBarView();
-        RectF rectF = pl.P;
-        rectF.set(pl.W1(ri8Var.H1, barView.getLeft() - getLeft(), 0), pl.W1(ri8Var.H1, barView.getTop() - getTop(), 0), pl.W1(ri8Var.H1, barView.getRight() - getLeft(), getWidth()), pl.W1(ri8Var.H1, barView.getBottom() - getTop(), getHeight()));
-        this.o3.rewind();
-        this.o3.addRoundRect(rectF, pl.M(32.0f), pl.M(32.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.o3);
-        super.draw(canvas);
-        canvas.restore();
+    public final void q(d99 d99Var) {
+        PhotoViewer photoViewer = ((zi8) this.A0).T1;
+        inc incVar = photoViewer.G2;
+        if (incVar == null) {
+            return;
+        }
+        long S = incVar.S();
+        long j = photoViewer.s8;
+        long j2 = 0;
+        if (j > 0) {
+            j2 = j / 1000;
+        }
+        d99Var.Q(S - j2);
     }
 }

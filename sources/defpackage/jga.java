@@ -1,36 +1,36 @@
 package defpackage;
 
-import java.io.FileInputStream;
-import java.io.IOException;
-public final class jga implements mfa {
-    public final tga a;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.SessionsActivity;
+public final class jga implements View.OnClickListener {
+    public final zha a;
+    public final TLRPC.TL_authorization b;
+    public final SessionsActivity c;
+    public final kga d;
 
-    public jga(tga tgaVar) {
-        tgaVar.getClass();
-        this.a = tgaVar;
+    public jga(kga kgaVar, zha zhaVar, TLRPC.TL_authorization tL_authorization, SessionsActivity sessionsActivity) {
+        this.d = kgaVar;
+        this.a = zhaVar;
+        this.b = tL_authorization;
+        this.c = sessionsActivity;
     }
 
     @Override
-    public final Object e() {
-        return new iga(this.a.a(null), null, null);
-    }
-
-    @Override
-    public final void m(Object obj, egc egcVar) {
-        byte[] bytes = w06.d.b(iga.Companion.serializer(), (iga) obj).getBytes(ll1.a);
-        bytes.getClass();
-        egcVar.a.write(bytes);
-    }
-
-    @Override
-    public final Object q(FileInputStream fileInputStream) {
-        try {
-            w06 w06Var = w06.d;
-            String str = new String(j3e.b(fileInputStream), ll1.a);
-            yrf yrfVar = w06Var.b;
-            return (iga) w06Var.a(iga.Companion.serializer(), str);
-        } catch (Exception e) {
-            throw new IOException("Cannot parse session data", e);
+    public final void onClick(View view) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.d.i1.getParentActivity());
+        String M0 = fg6.M0(2131743799, null);
+        wd wdVar = alertDialog$Builder.a;
+        wdVar.U = M0;
+        wdVar.S = fg6.M0(2131754058, null);
+        alertDialog$Builder.j(fg6.M0(2131743804, null), new db8(this, this.a, this.b, (byte) 12));
+        alertDialog$Builder.g(fg6.M0(2131752563, null), null);
+        this.c.showDialog(wdVar);
+        TextView textView = (TextView) wdVar.f(-1);
+        if (textView != null) {
+            qwb.X(textView, svb.q7, null);
         }
     }
 }

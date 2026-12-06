@@ -1,40 +1,48 @@
 package defpackage;
-public enum n3c extends f4c {
+public enum n3c extends m4c {
     public n3c() {
-        super("AfterDoctypePublicKeyword", 54);
+        super("CommentEnd", 48);
     }
 
     @Override
-    public final void c(p1c p1cVar, jl1 jl1Var) {
-        char d = jl1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    a2c a2cVar = f4c.a;
+    public final void c(w1c w1cVar, pl1 pl1Var) {
+        m1c m1cVar = w1cVar.n;
+        char d = pl1Var.d();
+        l3c l3cVar = m4c.k0;
+        if (d != 0) {
+            if (d != '!') {
+                if (d != '-') {
+                    h2c h2cVar = m4c.a;
                     if (d != '>') {
                         if (d != 65535) {
-                            p1cVar.m(this);
-                            p1cVar.c = f4c.D0;
+                            w1cVar.m(this);
+                            StringBuilder sb = m1cVar.e;
+                            sb.append("--");
+                            sb.append(d);
+                            w1cVar.c = l3cVar;
                             return;
                         }
-                        p1cVar.l(this);
-                        p1cVar.j();
-                        p1cVar.c = a2cVar;
+                        w1cVar.l(this);
+                        w1cVar.i();
+                        w1cVar.c = h2cVar;
                         return;
                     }
-                    p1cVar.m(this);
-                    p1cVar.j();
-                    p1cVar.c = a2cVar;
+                    w1cVar.i();
+                    w1cVar.c = h2cVar;
                     return;
                 }
-                p1cVar.m(this);
-                p1cVar.c = f4c.v0;
+                w1cVar.m(this);
+                m1cVar.e.append('-');
                 return;
             }
-            p1cVar.m(this);
-            p1cVar.c = f4c.u0;
+            w1cVar.m(this);
+            w1cVar.c = m4c.n0;
             return;
         }
-        p1cVar.c = f4c.t0;
+        w1cVar.m(this);
+        StringBuilder sb2 = m1cVar.e;
+        sb2.append("--");
+        sb2.append((char) 65533);
+        w1cVar.c = l3cVar;
     }
 }

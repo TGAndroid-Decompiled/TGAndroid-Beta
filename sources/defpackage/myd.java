@@ -1,40 +1,13 @@
 package defpackage;
 public abstract class myd {
-    public boolean a(b4 b4Var, w3 w3Var, w3 w3Var2) {
-        synchronized (b4Var) {
-            if (b4Var.b == w3Var) {
-                b4Var.b = w3Var2;
-                return true;
+    public static void a(int i, int i2, int i3) {
+        if (i >= 0 && i2 <= i3) {
+            if (i <= i2) {
+                return;
             }
-            return false;
+            eg6.i(f10.h(i, i2, "fromIndex: ", " > toIndex: "));
+            return;
         }
-    }
-
-    public boolean b(b4 b4Var, Object obj, Object obj2) {
-        synchronized (b4Var) {
-            if (b4Var.a == obj) {
-                b4Var.a = obj2;
-                return true;
-            }
-            return false;
-        }
-    }
-
-    public boolean c(b4 b4Var, a4 a4Var, a4 a4Var2) {
-        synchronized (b4Var) {
-            if (b4Var.c == a4Var) {
-                b4Var.c = a4Var2;
-                return true;
-            }
-            return false;
-        }
-    }
-
-    public void d(a4 a4Var, a4 a4Var2) {
-        a4Var.b = a4Var2;
-    }
-
-    public void e(a4 a4Var, Thread thread) {
-        a4Var.a = thread;
+        eg6.g(i3, gu2.o("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
     }
 }

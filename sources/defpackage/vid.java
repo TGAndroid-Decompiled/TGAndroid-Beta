@@ -1,9 +1,37 @@
 package defpackage;
-public final class vid {
-    public static final ui6 b = new ui6("DiscoveryManager", null);
-    public final qld a;
 
-    public vid(qld qldVar) {
-        this.a = qldVar;
+import java.util.Iterator;
+public final class vid extends muf {
+    public final transient hjd h;
+    public final transient xid n;
+
+    public vid(hjd hjdVar, xid xidVar) {
+        super((byte) 3);
+        this.h = hjdVar;
+        this.n = xidVar;
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

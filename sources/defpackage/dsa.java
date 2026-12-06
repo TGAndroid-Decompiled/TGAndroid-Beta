@@ -1,16 +1,8 @@
 package defpackage;
+public interface dsa {
+    float l0();
 
-import android.telephony.SubscriptionManager;
-import org.telegram.messenger.Utilities;
-public final class dsa extends SubscriptionManager.OnSubscriptionsChangedListener {
-    public boolean a;
+    int p0();
 
-    @Override
-    public final void onSubscriptionsChanged() {
-        if (this.a) {
-            this.a = false;
-        } else {
-            Utilities.d.b(new cl6((byte) 29));
-        }
-    }
+    void y(boolean z);
 }

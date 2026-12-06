@@ -1,19 +1,18 @@
 package defpackage;
-public final class wmf extends rrf {
+public final class wmf extends xrf {
     private static final wmf zzb;
     private int zzd;
-    private long zze;
-    private long zzf;
-    private zrf zzg = ntf.d;
+    private int zze;
+    private int zzf;
 
     static {
-        wmf wmfVar = new wmf();
-        zzb = wmfVar;
-        rrf.e(wmf.class, wmfVar);
+        ?? xrfVar = new xrf();
+        zzb = xrfVar;
+        xrf.e(wmf.class, xrfVar);
     }
 
     @Override
-    public final Object h(int i, rrf rrfVar) {
+    public final Object h(int i, xrf xrfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -24,11 +23,12 @@ public final class wmf extends rrf {
                         }
                         return zzb;
                     }
-                    return new qrf(zzb);
+                    return new wrf(zzb);
                 }
-                return new wmf();
+                return new xrf();
             }
-            return new otf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဂ\u0000\u0002ဂ\u0001\u0003\u001b", new Object[]{"zzd", "zze", "zzf", "zzg", zmf.class});
+            zj5 zj5Var = zj5.w;
+            return new utf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", zj5Var, "zzf", zj5Var});
         }
         return (byte) 1;
     }

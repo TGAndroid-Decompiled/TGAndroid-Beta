@@ -116,7 +116,7 @@ public class Logging {
                 return;
             }
         }
-        zf6.i("Logging tag or message may not be null.");
+        eg6.i("Logging tag or message may not be null.");
     }
 
     public static void v(String str, String str2) {

@@ -1,12 +1,19 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_iv;
-public final class gp6 {
-    public final TL_iv.PageBlock a;
-    public final int b;
+import java.util.Map;
+public final class gp6 implements kv4 {
+    public final ip6 a;
 
-    public gp6(int i, TL_iv.PageBlock pageBlock) {
-        this.a = pageBlock;
-        this.b = i;
+    public gp6(ip6 ip6Var) {
+        this.a = ip6Var;
+    }
+
+    @Override
+    public final Object apply(Object obj) {
+        Map.Entry entry = (Map.Entry) obj;
+        ip6 ip6Var = this.a;
+        ip6Var.getClass();
+        entry.getClass();
+        return new fp6(entry, ip6Var);
     }
 }

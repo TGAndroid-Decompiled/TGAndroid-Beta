@@ -1,28 +1,25 @@
 package defpackage;
+public final class rs1 implements Runnable {
+    public final gw1 a;
 
-import android.content.Context;
-public final class rs1 extends hw1 {
-    public final bw1 N;
-
-    public rs1(bw1 bw1Var, Context context, hvb hvbVar, lr1 lr1Var, jm0 jm0Var) {
-        super(context, hvbVar, lr1Var, jm0Var);
-        this.N = bw1Var;
+    public rs1(gw1 gw1Var) {
+        this.a = gw1Var;
     }
 
     @Override
-    public final void setVisibility(int i) {
-        boolean z;
-        super.setVisibility(i);
-        etf etfVar = this.N.Gd;
-        boolean z2 = false;
-        if (i == 0) {
-            z = true;
-        } else {
-            z = false;
+    public final void run() {
+        String G;
+        gw1 gw1Var = this.a;
+        k97 k97Var = gw1Var.v5;
+        if (k97Var != null && gw1Var.n9 != null) {
+            int max = Math.max(0, k97Var.k.ttl_period - (gw1Var.getConnectionsManager().getCurrentTime() - gw1Var.v5.k.date));
+            if (max < 86400) {
+                G = ul.h0(max, false, true);
+            } else {
+                G = fg6.G(Math.round(max / 86400.0f), "Days", new Object[0]);
+            }
+            gw1Var.n9.setSubtext(fg6.a0(null, null, 2131753838, G));
+            ul.f3(gw1Var.o9, 1000L);
         }
-        if (getMeasuredWidth() > 0) {
-            z2 = true;
-        }
-        etfVar.s(3, z, z2);
     }
 }

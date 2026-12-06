@@ -1,8 +1,32 @@
 package defpackage;
-public final class mg9 {
-    public final m39 a;
 
-    public mg9(m39 m39Var) {
-        this.a = m39Var;
+import j$.util.Objects;
+public final class mg9 extends ys5 {
+    public final transient Object[] c;
+    public final transient boolean d;
+    public final transient int e;
+
+    public mg9(int i, int i2, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
+        this.e = i2;
+    }
+
+    @Override
+    public final Object get(int i) {
+        u4f.j(i, this.e);
+        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final boolean m() {
+        return true;
+    }
+
+    @Override
+    public final int size() {
+        return this.e;
     }
 }

@@ -1,208 +1,115 @@
 package defpackage;
 
-import java.io.IOException;
-public abstract class fdf {
-    public static int a(int i, byte[] bArr, int i2, int i3, tnd tndVar) {
-        if ((i >>> 3) != 0) {
-            int i4 = i & 7;
-            if (i4 != 0) {
-                if (i4 != 1) {
-                    if (i4 != 2) {
-                        if (i4 != 3) {
-                            if (i4 == 5) {
-                                return i2 + 4;
-                            }
-                            throw new IOException("Protocol message contained an invalid tag (zero).");
-                        }
-                        int i5 = (i & (-8)) | 4;
-                        int i6 = 0;
-                        while (i2 < i3) {
-                            i2 = d(bArr, i2, tndVar);
-                            i6 = tndVar.a;
-                            if (i6 == i5) {
-                                break;
-                            }
-                            i2 = a(i6, bArr, i2, i3, tndVar);
-                        }
-                        if (i2 <= i3 && i6 == i5) {
-                            return i2;
-                        }
-                        throw uxd.b();
-                    }
-                    return d(bArr, i2, tndVar) + tndVar.a;
-                }
-                return i2 + 8;
-            }
-            return e(bArr, i2, tndVar);
-        }
-        throw new IOException("Protocol message contained an invalid tag (zero).");
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.cast.CastDevice;
+import com.google.android.gms.wallet.MaskedWallet;
+public final class fdf implements Parcelable.Creator {
+    public final byte a;
+
+    public fdf(byte b) {
+        this.a = b;
     }
 
-    public static int b(int i, byte[] bArr, int i2, int i3, bbe bbeVar, tnd tndVar) {
-        Object i4;
-        if ((i >>> 3) != 0) {
-            int i5 = i & 7;
-            if (i5 != 0) {
-                if (i5 != 1) {
-                    if (i5 != 2) {
-                        if (i5 != 3) {
-                            if (i5 == 5) {
-                                bbeVar.a(i, Integer.valueOf(f(i2, bArr)));
-                                return i2 + 4;
-                            }
-                            throw new IOException("Protocol message contained an invalid tag (zero).");
-                        }
-                        bbe b = bbe.b();
-                        int i6 = (i & (-8)) | 4;
-                        int i7 = 0;
-                        while (true) {
-                            if (i2 >= i3) {
-                                break;
-                            }
-                            int d = d(bArr, i2, tndVar);
-                            int i8 = tndVar.a;
-                            if (i8 != i6) {
-                                i2 = b(i8, bArr, d, i3, b, tndVar);
-                                i7 = i8;
-                            } else {
-                                i7 = i8;
-                                i2 = d;
-                                break;
-                            }
-                        }
-                        if (i2 <= i3 && i7 == i6) {
-                            bbeVar.a(i, b);
-                            return i2;
-                        }
-                        throw uxd.b();
-                    }
-                    int d2 = d(bArr, i2, tndVar);
-                    int i9 = tndVar.a;
-                    if (i9 == 0) {
-                        i4 = eqd.c;
-                    } else {
-                        i4 = eqd.i(d2, i9, bArr);
-                    }
-                    bbeVar.a(i, i4);
-                    return d2 + i9;
-                }
-                bbeVar.a(i, Long.valueOf(h(i2, bArr)));
-                return i2 + 8;
-            }
-            int e = e(bArr, i2, tndVar);
-            bbeVar.a(i, Long.valueOf(tndVar.b));
-            return e;
-        }
-        throw new IOException("Protocol message contained an invalid tag (zero).");
+    public static void a(ez4 ez4Var, Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        int i2 = ez4Var.a;
+        u6f.q(parcel, 1, 4);
+        parcel.writeInt(i2);
+        int i3 = ez4Var.b;
+        u6f.q(parcel, 2, 4);
+        parcel.writeInt(i3);
+        int i4 = ez4Var.c;
+        u6f.q(parcel, 3, 4);
+        parcel.writeInt(i4);
+        u6f.l(parcel, 4, ez4Var.d);
+        u6f.f(parcel, 5, ez4Var.e);
+        u6f.o(parcel, 6, ez4Var.f, i);
+        u6f.b(parcel, 7, ez4Var.h);
+        u6f.k(parcel, 8, ez4Var.n, i);
+        u6f.o(parcel, 10, ez4Var.r, i);
+        u6f.o(parcel, 11, ez4Var.s, i);
+        boolean z = ez4Var.w;
+        u6f.q(parcel, 12, 4);
+        parcel.writeInt(z ? 1 : 0);
+        int i5 = ez4Var.x;
+        u6f.q(parcel, 13, 4);
+        parcel.writeInt(i5);
+        boolean z2 = ez4Var.y;
+        u6f.q(parcel, 14, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        u6f.l(parcel, 15, ez4Var.E);
+        u6f.s(parcel, r);
     }
 
-    public static int c(int i, byte[] bArr, int i2, tnd tndVar) {
-        int i3;
-        int i4 = i & 127;
-        int i5 = i2 + 1;
-        byte b = bArr[i2];
-        if (b >= 0) {
-            i3 = b << 7;
-        } else {
-            int i6 = i4 | ((b & Byte.MAX_VALUE) << 7);
-            int i7 = i2 + 2;
-            byte b2 = bArr[i5];
-            if (b2 >= 0) {
-                tndVar.a = i6 | (b2 << 14);
-                return i7;
-            }
-            i4 = i6 | ((b2 & Byte.MAX_VALUE) << 14);
-            i5 = i2 + 3;
-            byte b3 = bArr[i7];
-            if (b3 >= 0) {
-                i3 = b3 << 21;
-            } else {
-                int i8 = i4 | ((b3 & Byte.MAX_VALUE) << 21);
-                int i9 = i2 + 4;
-                byte b4 = bArr[i5];
-                if (b4 >= 0) {
-                    tndVar.a = i8 | (b4 << 28);
-                    return i9;
-                }
-                int i10 = i8 | ((b4 & Byte.MAX_VALUE) << 28);
-                while (true) {
-                    int i11 = i9 + 1;
-                    if (bArr[i9] >= 0) {
-                        tndVar.a = i10;
-                        return i11;
-                    }
-                    i9 = i11;
-                }
-            }
-        }
-        tndVar.a = i4 | i3;
-        return i5;
+    @Override
+    public final java.lang.Object createFromParcel(android.os.Parcel r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fdf.createFromParcel(android.os.Parcel):java.lang.Object");
     }
 
-    public static int d(byte[] bArr, int i, tnd tndVar) {
-        int i2 = i + 1;
-        byte b = bArr[i];
-        if (b >= 0) {
-            tndVar.a = b;
-            return i2;
+    @Override
+    public final Object[] newArray(int i) {
+        switch (this.a) {
+            case 0:
+                return new o9f[i];
+            case 1:
+                return new ez4[i];
+            case 2:
+                return new h60[i];
+            case 3:
+                return new q9f[i];
+            case 4:
+                return new ddf[i];
+            case 5:
+                return new ag0[i];
+            case 6:
+                return new zcf[i];
+            case 7:
+                return new re1[i];
+            case 8:
+                return new mv5[i];
+            case 9:
+                return new k1d[i];
+            case 10:
+                return new gjf[i];
+            case 11:
+                return new ljf[i];
+            case 12:
+                return new zhf[i];
+            case 13:
+                return new dif[i];
+            case 14:
+                return new eif[i];
+            case 15:
+                return new x61[i];
+            case 16:
+                return new zx5[i];
+            case 17:
+                return new imf[i];
+            case 18:
+                return new jmf[i];
+            case 19:
+                return new omf[i];
+            case 20:
+                return new zm6[i];
+            case 21:
+                return new CastDevice[i];
+            case 22:
+                return new hof[i];
+            case 23:
+                return new MaskedWallet[i];
+            case 24:
+                return new zpf[i];
+            case 25:
+                return new aqf[i];
+            case 26:
+                return new tpf[i];
+            case 27:
+                return new hsf[i];
+            case 28:
+                return new tsf[i];
+            default:
+                return new vsf[i];
         }
-        return c(b, bArr, i2, tndVar);
-    }
-
-    public static int e(byte[] bArr, int i, tnd tndVar) {
-        byte b;
-        int i2 = i + 1;
-        long j = bArr[i];
-        if (j >= 0) {
-            tndVar.b = j;
-            return i2;
-        }
-        int i3 = i + 2;
-        byte b2 = bArr[i2];
-        long j2 = (j & 127) | ((b2 & Byte.MAX_VALUE) << 7);
-        int i4 = 7;
-        while (b2 < 0) {
-            int i5 = i3 + 1;
-            i4 += 7;
-            j2 |= (b & Byte.MAX_VALUE) << i4;
-            b2 = bArr[i3];
-            i3 = i5;
-        }
-        tndVar.b = j2;
-        return i3;
-    }
-
-    public static int f(int i, byte[] bArr) {
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
-    }
-
-    public static int g(byte[] bArr, int i, tnd tndVar) {
-        int d = d(bArr, i, tndVar);
-        int i2 = tndVar.a;
-        if (i2 == 0) {
-            tndVar.c = "";
-            return d;
-        }
-        int i3 = d + i2;
-        if (jde.a.b(bArr, d, i3)) {
-            tndVar.c = new String(bArr, d, i2, dwd.a);
-            return i3;
-        }
-        throw new IOException("Protocol message had invalid UTF-8.");
-    }
-
-    public static long h(int i, byte[] bArr) {
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
-    }
-
-    public static int i(byte[] bArr, int i, tnd tndVar) {
-        int d = d(bArr, i, tndVar);
-        int i2 = tndVar.a;
-        if (i2 == 0) {
-            tndVar.c = eqd.c;
-            return d;
-        }
-        tndVar.c = eqd.i(d, i2, bArr);
-        return d + i2;
     }
 }

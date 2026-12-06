@@ -1,21 +1,18 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class y9c extends c4 {
-    public static final Parcelable.Creator<y9c> CREATOR = new shd((byte) 25);
-    public int a;
-    public String b;
-    public String c;
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
+import android.graphics.drawable.ShapeDrawable;
+public final class y9c extends ShapeDrawable.ShaderFactory {
+    public final yp5 a;
+
+    public y9c(yp5 yp5Var) {
+        this.a = yp5Var;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        int i2 = this.a;
-        q6f.q(parcel, 1, 4);
-        parcel.writeInt(i2);
-        q6f.l(parcel, 2, this.b);
-        q6f.l(parcel, 3, this.c);
-        q6f.s(parcel, r);
+    public final Shader resize(int i, int i2) {
+        yp5 yp5Var = this.a;
+        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, yp5Var.a, yp5Var.b, Shader.TileMode.CLAMP);
     }
 }

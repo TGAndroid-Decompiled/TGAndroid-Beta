@@ -1,118 +1,237 @@
 package defpackage;
 
+import java.lang.reflect.Array;
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.Iterator;
-import java.util.Map;
-public final class bt implements Iterator, Map.Entry {
-    public int a;
-    public int b = -1;
-    public boolean c;
-    public final ct d;
+public final class bt implements Collection {
+    public final byte a = 1;
+    public final Object b;
 
-    public bt(ct ctVar) {
-        this.d = ctVar;
-        this.a = ctVar.c - 1;
+    public bt(Object[] objArr) {
+        objArr.getClass();
+        this.b = objArr;
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (this.c) {
-            if (obj instanceof Map.Entry) {
-                Map.Entry entry = (Map.Entry) obj;
-                Object key = entry.getKey();
-                int i = this.b;
-                ct ctVar = this.d;
-                if (yv5.a(key, ctVar.f(i)) && yv5.a(entry.getValue(), ctVar.i(this.b))) {
+    public final boolean add(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    @Override
+    public final boolean addAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    @Override
+    public final void clear() {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+            default:
+                ((ht) this.b).clear();
+                return;
+        }
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                return lt.a((Object[]) obj2, obj);
+            default:
+                if (((ht) obj2).b(obj) >= 0) {
                     return true;
                 }
-            }
-            return false;
+                return false;
         }
-        xob.c("This container does not support retaining Map.Entry objects");
-        return false;
     }
 
     @Override
-    public final Object getKey() {
-        if (this.c) {
-            return this.d.f(this.b);
+    public final boolean containsAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                collection.getClass();
+                Collection<Object> collection2 = collection;
+                if (collection2.isEmpty()) {
+                    return true;
+                }
+                for (Object obj : collection2) {
+                    if (!lt.a((Object[]) this.b, obj)) {
+                        return false;
+                    }
+                }
+                return true;
+            default:
+                for (Object obj2 : collection) {
+                    if (!contains(obj2)) {
+                        return false;
+                    }
+                }
+                return true;
         }
-        xob.c("This container does not support retaining Map.Entry objects");
-        return null;
     }
 
     @Override
-    public final Object getValue() {
-        if (this.c) {
-            return this.d.i(this.b);
+    public final boolean isEmpty() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                if (((Object[]) obj).length == 0) {
+                    return true;
+                }
+                return false;
+            default:
+                return ((ht) obj).isEmpty();
         }
-        xob.c("This container does not support retaining Map.Entry objects");
-        return null;
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.b < this.a) {
-            return true;
+    public final Iterator iterator() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                Object[] objArr = (Object[]) obj;
+                objArr.getClass();
+                return new w2(objArr);
+            default:
+                return new et((ht) obj, (byte) 1);
         }
-        return false;
     }
 
     @Override
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        if (this.c) {
-            int i2 = this.b;
-            ct ctVar = this.d;
-            Object f = ctVar.f(i2);
-            Object i3 = ctVar.i(this.b);
-            if (f == null) {
-                hashCode = 0;
-            } else {
-                hashCode = f.hashCode();
-            }
-            if (i3 != null) {
-                i = i3.hashCode();
-            }
-            return hashCode ^ i;
+    public final boolean remove(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+            default:
+                ht htVar = (ht) this.b;
+                int b = htVar.b(obj);
+                if (b >= 0) {
+                    htVar.g(b);
+                    return true;
+                }
+                return false;
         }
-        xob.c("This container does not support retaining Map.Entry objects");
-        return 0;
     }
 
     @Override
-    public final Object next() {
-        if (hasNext()) {
-            this.b++;
-            this.c = true;
-            return this;
+    public final boolean removeAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+            default:
+                ht htVar = (ht) this.b;
+                int i = htVar.c;
+                int i2 = 0;
+                boolean z = false;
+                while (i2 < i) {
+                    if (collection.contains(htVar.i(i2))) {
+                        htVar.g(i2);
+                        i2--;
+                        i--;
+                        z = true;
+                    }
+                    i2++;
+                }
+                return z;
         }
-        ea5.o();
-        return null;
     }
 
     @Override
-    public final void remove() {
-        if (this.c) {
-            this.d.g(this.b);
-            this.b--;
-            this.a--;
-            this.c = false;
-            return;
+    public final boolean retainAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+            default:
+                ht htVar = (ht) this.b;
+                int i = htVar.c;
+                int i2 = 0;
+                boolean z = false;
+                while (i2 < i) {
+                    if (!collection.contains(htVar.i(i2))) {
+                        htVar.g(i2);
+                        i2--;
+                        i--;
+                        z = true;
+                    }
+                    i2++;
+                }
+                return z;
         }
-        xob.b();
     }
 
     @Override
-    public final Object setValue(Object obj) {
-        if (this.c) {
-            return this.d.h(this.b, obj);
+    public final int size() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((Object[]) obj).length;
+            default:
+                return ((ht) obj).c;
         }
-        xob.c("This container does not support retaining Map.Entry objects");
-        return null;
     }
 
-    public final String toString() {
-        return getKey() + "=" + getValue();
+    @Override
+    public final Object[] toArray(Object[] objArr) {
+        switch (this.a) {
+            case 0:
+                objArr.getClass();
+                return pb3.c(this, objArr);
+            default:
+                ht htVar = (ht) this.b;
+                int i = htVar.c;
+                if (objArr.length < i) {
+                    objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), i);
+                }
+                for (int i2 = 0; i2 < i; i2++) {
+                    objArr[i2] = htVar.i(i2);
+                }
+                if (objArr.length > i) {
+                    objArr[i] = null;
+                }
+                return objArr;
+        }
+    }
+
+    public bt(ht htVar) {
+        this.b = htVar;
+    }
+
+    @Override
+    public final Object[] toArray() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                Object[] objArr = (Object[]) obj;
+                objArr.getClass();
+                Object[] copyOf = Arrays.copyOf(objArr, objArr.length, Object[].class);
+                copyOf.getClass();
+                return copyOf;
+            default:
+                ht htVar = (ht) obj;
+                int i = htVar.c;
+                Object[] objArr2 = new Object[i];
+                for (int i2 = 0; i2 < i; i2++) {
+                    objArr2[i2] = htVar.i(i2);
+                }
+                return objArr2;
+        }
     }
 }

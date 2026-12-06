@@ -1,107 +1,77 @@
 package defpackage;
 
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-public final class dd2 extends jd2 {
-    public final boolean d;
-    public final ld2 e;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class dd2 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final long c;
+    public final Object d;
 
-    public dd2(ld2 ld2Var, int i) {
-        this.e = ld2Var;
-        this.d = i;
+    public dd2(long j, int i, k97 k97Var) {
+        this.a = (byte) 4;
+        this.c = j;
+        this.b = i;
+        this.d = k97Var;
+    }
+
+    private final void a() {
+        int i;
+        k5 k5Var = (k5) this.d;
+        vea B = vea.B(k5Var.a);
+        ArrayList arrayList = (ArrayList) B.a.get("group_" + this.c);
+        if (arrayList != null && !arrayList.isEmpty()) {
+            hea heaVar = (hea) arrayList.get(0);
+            k97 k97Var = (k97) f10.g(1, heaVar.x);
+            heaVar.G = k97Var.f1();
+            k97Var.k.params.put("final", "1");
+            TLRPC.TL_messages_messages tL_messages_messages = new TLRPC.TL_messages_messages();
+            tL_messages_messages.messages.add(k97Var.k);
+            if (!heaVar.I && !heaVar.J) {
+                gk7 a0 = gk7.a0(k5Var.a);
+                long j = heaVar.a;
+                if (this.b != 0) {
+                    i = 1;
+                } else {
+                    i = 0;
+                }
+                a0.j1(-2, 0, i, j, 0L, tL_messages_messages, false);
+            }
+            B.s0(heaVar, true);
+        }
+    }
+
+    private final void b() {
+        Long l = (Long) this.d;
+        e S = LaunchActivity.S();
+        if (S != null) {
+            gw1 ga = gw1.ga(l.longValue());
+            S.presentFragment(ga);
+            TLRPC.Chat M0 = qh7.s1(this.b).M0(Long.valueOf(-l.longValue()));
+            if (M0 != null) {
+                ul.f3(new k56(ga, this.c, M0, (byte) 1), 250L);
+            }
+        }
     }
 
     @Override
-    public final void a() {
-        float f;
-        boolean z;
-        w87 w87Var;
-        rd2 rd2Var;
-        int i;
-        int i2;
-        Rect bounds = getBounds();
-        RectF rectF = this.b;
-        rectF.set(bounds.left, bounds.top, bounds.right, bounds.bottom);
-        this.c.rewind();
-        ld2 ld2Var = this.e;
-        int[] iArr = ld2Var.L2;
-        boolean z2 = this.d;
-        int i3 = iArr[z2 ? 1 : 0];
-        if (i3 != 3 && i3 != 4) {
-            float f2 = 0.0f;
-            if (i3 == 2) {
-                e97 e97Var = ld2Var.T5;
-                if (e97Var != null && e97Var.P3()) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                for (int i4 = 0; i4 < 4; i4++) {
-                    if (!ld2Var.E2) {
-                        if (z) {
-                            i = 3;
-                        } else {
-                            i = 2;
-                        }
-                        if (i4 == i) {
-                            float[] fArr = ld2.Md;
-                            int i5 = i4 << 1;
-                            float M = pl.M(tla.T0);
-                            fArr[i5 + 1] = M;
-                            fArr[i5] = M;
-                        } else if (((ld2Var.F6 && ld2Var.M == null) || ld2Var.G) && (i4 == 2 || i4 == 3)) {
-                            float[] fArr2 = ld2.Md;
-                            int i6 = i4 << 1;
-                            int i7 = i6 + 1;
-                            if (ld2Var.G) {
-                                i2 = Math.min(5, tla.T0);
-                            } else {
-                                i2 = tla.T0;
-                            }
-                            float M2 = pl.M(i2);
-                            fArr2[i7] = M2;
-                            fArr2[i6] = M2;
-                        }
-                    }
-                    float[] fArr3 = ld2.Md;
-                    int i8 = i4 << 1;
-                    fArr3[i8 + 1] = 0.0f;
-                    fArr3[i8] = 0.0f;
-                }
-                if (!z && !ld2Var.K && (w87Var = ld2Var.M) == null && (w87Var == null || ((rd2Var = ld2Var.x2) != null && rd2Var.b))) {
-                    this.c.moveTo(rectF.left + pl.M(6.0f), rectF.top);
-                    this.c.lineTo(rectF.left + pl.M(6.0f), (rectF.bottom - pl.M(6.0f)) - pl.M(5.0f));
-                    RectF rectF2 = pl.P;
-                    rectF2.set(rectF.left + pl.M(-7.0f), rectF.bottom - pl.M(23.0f), rectF.left + pl.M(6.0f), rectF.bottom);
-                    this.c.arcTo(rectF2, 0.0f, 83.0f, false);
-                    float f3 = rectF.right;
-                    float[] fArr4 = ld2.Md;
-                    float f4 = rectF.bottom;
-                    rectF2.set(f3 - (fArr4[4] * 2.0f), f4 - (fArr4[5] * 2.0f), f3, f4);
-                    this.c.arcTo(rectF2, 90.0f, -90.0f, false);
-                    this.c.lineTo(rectF.right, rectF.top);
-                    this.c.close();
-                } else {
-                    this.c.addRoundRect(rectF, ld2.Md, Path.Direction.CW);
-                }
-                this.c.close();
-                return;
-            }
-            if (i3 == 0) {
-                f2 = pl.M(6.0f);
-            }
-            this.c.addRoundRect(rectF, f2, f2, Path.Direction.CW);
-            return;
-        }
-        Path path = this.c;
-        float centerX = rectF.centerX();
-        float centerY = rectF.centerY();
-        if (iArr[z2 ? 1 : 0] == 3) {
-            f = 16.0f;
-        } else {
-            f = 20.0f;
-        }
-        path.addCircle(centerX, centerY, pl.M(f), Path.Direction.CW);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dd2.run():void");
+    }
+
+    public dd2(Object obj, int i, long j, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = i;
+        this.c = j;
+    }
+
+    public dd2(Object obj, long j, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = j;
+        this.b = i;
     }
 }

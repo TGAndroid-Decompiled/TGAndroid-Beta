@@ -1,87 +1,63 @@
 package defpackage;
+public final class es1 extends uc2 {
+    public Runnable W;
+    public final gw1 X;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class es1 extends em1 {
-    public final bw1 z2;
-
-    public es1(bw1 bw1Var, hvb hvbVar, Context context) {
-        super(hvbVar, context, false);
-        this.z2 = bw1Var;
+    public es1(gw1 gw1Var, gw1 gw1Var2, cs1 cs1Var, nvb nvbVar) {
+        super(gw1Var2, cs1Var, nvbVar);
+        this.X = gw1Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        a aVar;
-        bw1 bw1Var = this.z2;
-        if (bw1Var.T8 == null) {
-            float y = ((bw1Var.A0.getY() + bw1Var.R9) - getY()) - pl.M(4.0f);
-            aVar = ((e) bw1Var).actionBar;
-            if (aVar.getVisibility() == 0 || bw1Var.Ca != null) {
-                y -= a.getCurrentActionBarHeight() / 2.0f;
-            }
-            if (y > 0.0f) {
-                if (y < getMeasuredHeight()) {
-                    canvas.save();
-                    canvas.clipRect(0.0f, y, getMeasuredWidth(), getMeasuredHeight());
-                    super.onDraw(canvas);
-                    canvas.restore();
-                    return;
-                }
-                return;
-            }
-            super.onDraw(canvas);
+    public final void F() {
+        gw1 gw1Var = this.X;
+        if (gw1Var.ga == -1) {
+            gw1Var.ga = gw1Var.getNotificationCenter().p(gw1.Sd, gw1Var.ga, false);
         }
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        a aVar;
-        if (getAlpha() != 0.0f) {
-            bw1 bw1Var = this.z2;
-            aVar = ((e) bw1Var).actionBar;
-            if (!aVar.C() && !bw1Var.b8()) {
-                return super.onInterceptTouchEvent(motionEvent);
-            }
-            return false;
+    public final void N() {
+        super.N();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            ul.r(runnable);
+            this.W = null;
         }
-        return false;
+        ds1 ds1Var = new ds1(this, (byte) 1);
+        this.W = ds1Var;
+        ul.e3(ds1Var);
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        a aVar;
-        if (getAlpha() != 0.0f) {
-            bw1 bw1Var = this.z2;
-            aVar = ((e) bw1Var).actionBar;
-            if (!aVar.C() && !bw1Var.b8()) {
-                return super.onTouchEvent(motionEvent);
-            }
-            return false;
+    public final void V() {
+        gw1 gw1Var = this.X;
+        gw1Var.ga = gw1Var.getNotificationCenter().p(gw1.Sd, gw1Var.ga, false);
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            ul.r(runnable);
+            this.W = null;
         }
-        return false;
+        if (j21.a) {
+            if4.b("chatItemAnimator disable notifications");
+        }
+        p1 p1Var = gw1Var.a0.getAdjustPanLayoutHelper().h;
+        ul.r(p1Var);
+        p1Var.run();
+        ky1 ky1Var = gw1Var.a0.M4;
+        ul.r(ky1Var);
+        ky1Var.run();
     }
 
     @Override
-    public final void setAlpha(float f) {
-        int i;
-        super.setAlpha(f);
-        if (f > 0.0f) {
-            i = 0;
-        } else {
-            i = 4;
+    public final void g() {
+        super.g();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            ul.r(runnable);
         }
-        setVisibility(i);
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            invalidate();
-        }
-        super.setTranslationY(f);
+        ds1 ds1Var = new ds1(this, (byte) 0);
+        this.W = ds1Var;
+        ul.e3(ds1Var);
     }
 }

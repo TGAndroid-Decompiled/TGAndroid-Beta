@@ -1,21 +1,20 @@
 package defpackage;
 public abstract class ume {
-    public static dke a(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        if (i != 4) {
-                            return null;
-                        }
-                        return dke.NEVER;
-                    }
-                    return dke.FAST_IF_RADIO_AWAKE;
-                }
-                return dke.UNMETERED_OR_DAILY;
+    public static final void a(oz2 oz2Var, Throwable th) {
+        try {
+            sk skVar = (sk) oz2Var.get(zj5.b);
+            if (skVar != null) {
+                skVar.c(th);
+            } else {
+                pme.a(oz2Var, th);
             }
-            return dke.UNMETERED_ONLY;
+        } catch (Throwable th2) {
+            if (th != th2) {
+                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
+                bte.a(runtimeException, th);
+                th = runtimeException;
+            }
+            pme.a(oz2Var, th);
         }
-        return dke.DEFAULT;
     }
 }

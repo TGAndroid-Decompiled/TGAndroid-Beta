@@ -1,3 +1,3 @@
 package defpackage;
-public enum ebd extends hbd {
+public final class ebd extends dbd {
 }

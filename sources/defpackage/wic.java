@@ -1,28 +1,46 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stories;
-public final class wic implements Runnable {
-    public final xic a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.UserInfoActivity;
+public final class wic implements mkc {
+    public final byte a;
+    public final UserInfoActivity b;
 
-    public wic(xic xicVar) {
-        this.a = xicVar;
+    public wic(UserInfoActivity userInfoActivity, byte b) {
+        this.a = b;
+        this.b = userInfoActivity;
     }
 
     @Override
-    public final void run() {
-        xic xicVar = this.a;
-        int i = xicVar.a;
-        ArrayList arrayList = xicVar.d;
-        if (!arrayList.isEmpty()) {
-            ArrayList arrayList2 = new ArrayList(arrayList);
-            arrayList.clear();
-            TL_stories.TL_stories_getPeerMaxIDs tL_stories_getPeerMaxIDs = new TL_stories.TL_stories_getPeerMaxIDs();
-            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                tL_stories_getPeerMaxIDs.id.add(kh7.s1(i).j1(((Long) arrayList2.get(i2)).longValue()));
-            }
-            ConnectionsManager.getInstance(i).sendRequestTyped(tL_stories_getPeerMaxIDs, new qc((byte) 0), new xe7(this, arrayList2, (byte) 18));
+    public final void a(Object obj) {
+        byte b = this.a;
+        UserInfoActivity userInfoActivity = this.b;
+        switch (b) {
+            case 0:
+                userInfoActivity.K = (TL_account.TL_birthday) obj;
+                ya yaVar = userInfoActivity.y;
+                if (yaVar != null) {
+                    yaVar.h3.O(true);
+                }
+                userInfoActivity.f0(true);
+                return;
+            default:
+                TLRPC.Chat chat = (TLRPC.Chat) obj;
+                if (userInfoActivity.L != chat) {
+                    userInfoActivity.L = chat;
+                    if (chat != null) {
+                        gu2.u(null, 2131751191, h41.b0(userInfoActivity), 2131623990, 36);
+                    }
+                    userInfoActivity.f0(true);
+                    ya yaVar2 = userInfoActivity.y;
+                    if (yaVar2 != null) {
+                        yaVar2.h3.O(true);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
     }
 }

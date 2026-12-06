@@ -1,35 +1,107 @@
 package defpackage;
-public final class wt6 implements Runnable {
-    public final byte a;
-    public final sw6 b;
-    public final long c;
-    public final long d;
-    public final int[] e;
 
-    public wt6(sw6 sw6Var, long j, long j2, int[] iArr, byte b) {
+import android.content.SharedPreferences;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class wt6 implements RequestDelegate {
+    public final byte a;
+    public final yw6 b;
+    public final SharedPreferences c;
+
+    public wt6(yw6 yw6Var, SharedPreferences sharedPreferences, byte b) {
         this.a = b;
-        this.b = sw6Var;
-        this.c = j;
-        this.d = j2;
-        this.e = iArr;
+        this.b = yw6Var;
+        this.c = sharedPreferences;
     }
 
     @Override
-    public final void run() {
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        int[] iArr = this.e;
-        long j = this.d;
-        long j2 = this.c;
-        sw6 sw6Var = this.b;
+        final SharedPreferences sharedPreferences = this.c;
+        final yw6 yw6Var = this.b;
         switch (b) {
             case 0:
-                sw6Var.getNotificationCenter().k(37, Long.valueOf(j2), Long.valueOf(j), iArr);
+                ul.e3(new oa5(this.b, tL_error, tLObject, this.c, (byte) 25));
                 return;
             case 1:
-                sw6Var.getNotificationCenter().k(37, Long.valueOf(j2), Long.valueOf(j), iArr);
+                ul.e3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        SharedPreferences sharedPreferences2 = sharedPreferences;
+                        TLObject tLObject2 = tLObject;
+                        yw6 yw6Var2 = yw6Var;
+                        switch (b2) {
+                            case 0:
+                                yw6Var2.getClass();
+                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
+                                    SerializedData serializedData = new SerializedData(tLObject2.getObjectSize());
+                                    tLObject2.serializeToStream(serializedData);
+                                    SharedPreferences.Editor edit = sharedPreferences2.edit();
+                                    yw6Var2.O1 = (TLRPC.TL_emojiList) tLObject2;
+                                    edit.putString("replyicons", Utilities.f(serializedData.toByteArray()));
+                                    edit.putLong("replyicons_last_check", System.currentTimeMillis());
+                                    edit.apply();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
+                                    SerializedData serializedData2 = new SerializedData(tLObject2.getObjectSize());
+                                    tLObject2.serializeToStream(serializedData2);
+                                    SharedPreferences.Editor edit2 = sharedPreferences2.edit();
+                                    yw6Var2.P1 = (TLRPC.TL_emojiList) tLObject2;
+                                    edit2.putString("restrictedstatuses", Utilities.f(serializedData2.toByteArray()));
+                                    edit2.putLong("restrictedstatuses_last_check", System.currentTimeMillis());
+                                    edit2.apply();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
                 return;
             default:
-                sw6Var.getNotificationCenter().k(37, Long.valueOf(j2), Long.valueOf(j), iArr);
+                yw6Var.getClass();
+                ul.e3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        SharedPreferences sharedPreferences2 = sharedPreferences;
+                        TLObject tLObject2 = tLObject;
+                        yw6 yw6Var2 = yw6Var;
+                        switch (b2) {
+                            case 0:
+                                yw6Var2.getClass();
+                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
+                                    SerializedData serializedData = new SerializedData(tLObject2.getObjectSize());
+                                    tLObject2.serializeToStream(serializedData);
+                                    SharedPreferences.Editor edit = sharedPreferences2.edit();
+                                    yw6Var2.O1 = (TLRPC.TL_emojiList) tLObject2;
+                                    edit.putString("replyicons", Utilities.f(serializedData.toByteArray()));
+                                    edit.putLong("replyicons_last_check", System.currentTimeMillis());
+                                    edit.apply();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
+                                    SerializedData serializedData2 = new SerializedData(tLObject2.getObjectSize());
+                                    tLObject2.serializeToStream(serializedData2);
+                                    SharedPreferences.Editor edit2 = sharedPreferences2.edit();
+                                    yw6Var2.P1 = (TLRPC.TL_emojiList) tLObject2;
+                                    edit2.putString("restrictedstatuses", Utilities.f(serializedData2.toByteArray()));
+                                    edit2.putLong("restrictedstatuses_last_check", System.currentTimeMillis());
+                                    edit2.apply();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
                 return;
         }
     }

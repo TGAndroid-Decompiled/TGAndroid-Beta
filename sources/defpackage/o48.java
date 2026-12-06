@@ -1,45 +1,43 @@
 package defpackage;
+public final class o48 extends y1 {
+    public final n48 a = new pn6();
+    public final xa6 b = new xa6();
 
-import java.io.IOException;
-public class o48 extends IOException {
-    public final boolean a;
-    public final byte b;
-
-    public o48(String str, Exception exc, boolean z, int i) {
-        super(str, exc);
-        this.a = z;
-        this.b = i;
-    }
-
-    public static o48 a(String str, Exception exc) {
-        return new o48(str, exc, true, 1);
-    }
-
-    public static o48 b(String str, Exception exc) {
-        return new o48(str, exc, true, 4);
-    }
-
-    public static o48 c(String str) {
-        return new o48(str, null, true, 8);
-    }
-
-    public static o48 d(String str) {
-        return new o48(str, null, false, 1);
+    @Override
+    public final void a(java.lang.CharSequence r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o48.a(java.lang.CharSequence):void");
     }
 
     @Override
-    public String getMessage() {
-        String str;
-        String message = super.getMessage();
-        if (message != null) {
-            str = message.concat(" ");
-        } else {
-            str = "";
+    public final boolean c() {
+        return true;
+    }
+
+    @Override
+    public final void d() {
+        if (this.b.b.length() == 0) {
+            this.a.g();
         }
-        StringBuilder sb = new StringBuilder(str);
-        sb.append("{contentIsMalformed=");
-        sb.append(this.a);
-        sb.append(", dataType=");
-        return io9.k(sb, this.b, "}");
+    }
+
+    @Override
+    public final ll0 e() {
+        return this.a;
+    }
+
+    @Override
+    public final void g(cu5 cu5Var) {
+        StringBuilder sb = this.b.b;
+        if (sb.length() > 0) {
+            cu5Var.a(sb.toString(), this.a);
+        }
+    }
+
+    @Override
+    public final lm2 h(tr3 tr3Var) {
+        if (!tr3Var.h) {
+            return lm2.a(tr3Var.b);
+        }
+        return null;
     }
 }

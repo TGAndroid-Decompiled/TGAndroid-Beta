@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class mu5 {
+public interface mu5 {
 }

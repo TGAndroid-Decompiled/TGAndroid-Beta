@@ -1,85 +1,85 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.DialogInterface;
+import android.app.Dialog;
 import android.os.Bundle;
-import android.util.Base64;
-import org.json.JSONObject;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class x58 implements f43 {
-    public final vl6 a;
-    public final Context b;
-    public final int c;
+import android.view.KeyEvent;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import java.util.WeakHashMap;
+import org.telegram.ui.LaunchActivity;
+public final class x58 extends Dialog {
+    public final FrameLayout a;
+    public final w58 b;
 
-    public x58(vl6 vl6Var, Context context, int i) {
-        this.a = vl6Var;
-        this.b = context;
-        this.c = i;
+    public x58(LaunchActivity launchActivity) {
+        super(launchActivity, 2131755352);
+        ul.T(getWindow());
+        FrameLayout frameLayout = new FrameLayout(launchActivity);
+        this.a = frameLayout;
+        ts7 ts7Var = new ts7((byte) 25);
+        WeakHashMap weakHashMap = gpc.a;
+        yoc.i(frameLayout, ts7Var);
+        w58 w58Var = new w58(this, launchActivity);
+        this.b = w58Var;
+        frameLayout.addView(w58Var, n0f.e(-1, -1, 119));
+    }
+
+    public static void a(x58 x58Var) {
+        super.dismiss();
     }
 
     @Override
-    public final void a(Object obj) {
-        qy4 qy4Var = (qy4) obj;
-        boolean z = qy4Var instanceof ws7;
-        vl6 vl6Var = this.a;
-        if (z) {
-            vl6Var.a(0L, null, "EMPTY");
-        } else if (qy4Var instanceof ny4) {
-            vl6Var.a(0L, null, "CANCELLED");
-        } else if (qy4Var instanceof ry4) {
-            vl6Var.a(0L, null, "CANCELLED");
-        } else if (qy4Var != null) {
-            vl6Var.a(0L, null, qy4Var.getMessage());
+    public final void dismiss() {
+        LaunchActivity launchActivity;
+        if (this.b.i() && (launchActivity = LaunchActivity.H1) != null) {
+            launchActivity.moveTaskToBack(true);
         }
     }
 
     @Override
-    public final void onResult(Object obj) {
-        final vl6 vl6Var = this.a;
-        b43 b43Var = ((ty4) obj).a;
-        TL_account.finishPasskeyLogin finishpasskeylogin = new TL_account.finishPasskeyLogin();
-        finishpasskeylogin.credential = new TL_account.inputPasskeyCredentialPublicKey();
-        try {
-            JSONObject jSONObject = new JSONObject(((Bundle) b43Var.a).getString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON"));
-            finishpasskeylogin.credential.id = jSONObject.getString("id");
-            finishpasskeylogin.credential.raw_id = jSONObject.getString("rawId");
-            JSONObject jSONObject2 = jSONObject.getJSONObject("response");
-            TL_account.inputPasskeyResponseLogin inputpasskeyresponselogin = new TL_account.inputPasskeyResponseLogin();
-            TLRPC.TL_dataJSON tL_dataJSON = new TLRPC.TL_dataJSON();
-            inputpasskeyresponselogin.client_data = tL_dataJSON;
-            tL_dataJSON.data = new String(Base64.decode(jSONObject2.getString("clientDataJSON"), 8));
-            inputpasskeyresponselogin.authenticator_data = Base64.decode(jSONObject2.getString("authenticatorData"), 8);
-            inputpasskeyresponselogin.signature = Base64.decode(jSONObject2.getString("signature"), 8);
-            String str = new String(Base64.decode(jSONObject2.getString("userHandle"), 8));
-            inputpasskeyresponselogin.user_handle = str;
-            int parseInt = Integer.parseInt(str.split(":")[0]);
-            final long parseLong = Long.parseLong(inputpasskeyresponselogin.user_handle.split(":")[1]);
-            finishpasskeylogin.credential.response = inputpasskeyresponselogin;
-            qd qdVar = new qd(3, null, this.b);
-            qdVar.q(500L);
-            int i = this.c;
-            if (parseInt != ConnectionsManager.getInstance(i).getCurrentDatacenterId()) {
-                int currentDatacenterId = ConnectionsManager.getInstance(i).getCurrentDatacenterId();
-                long currentAuthKeyId = ConnectionsManager.getInstance(i).getCurrentAuthKeyId();
-                ConnectionsManager.getInstance(i).setDefaultDatacenterId(parseInt);
-                finishpasskeylogin.flags |= 1;
-                finishpasskeylogin.from_dc_id = currentDatacenterId;
-                finishpasskeylogin.from_auth_key_id = currentAuthKeyId;
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        LaunchActivity launchActivity;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
+            if (this.b.i() && (launchActivity = LaunchActivity.H1) != null) {
+                launchActivity.moveTaskToBack(true);
             }
-            final int sendRequestTyped = ConnectionsManager.getInstance(i).sendRequestTyped(finishpasskeylogin, new qc((byte) 0), new az4(qdVar, vl6Var, parseLong, (byte) 4), parseInt, 72);
-            final int i2 = this.c;
-            qdVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                @Override
-                public final void onCancel(DialogInterface dialogInterface) {
-                    ConnectionsManager.getInstance(i2).cancelRequest(sendRequestTyped, true);
-                    vl6Var.a(Long.valueOf(parseLong), null, "CANCELLED");
-                }
-            });
-        } catch (Exception e) {
-            ef4.g(e, true);
-            vl6Var.a(0L, null, e.getMessage());
+            return true;
         }
+        return super.dispatchKeyEvent(keyEvent);
+    }
+
+    @Override
+    public final void onBackPressed() {
+        LaunchActivity launchActivity;
+        if (this.b.i() && (launchActivity = LaunchActivity.H1) != null) {
+            launchActivity.moveTaskToBack(true);
+        }
+    }
+
+    @Override
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        window.setWindowAnimations(2131755178);
+        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
+        FrameLayout frameLayout = this.a;
+        setContentView(frameLayout, layoutParams);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.height = -1;
+        attributes.gravity = 119;
+        attributes.dimAmount = 0.0f;
+        int i = attributes.flags & (-3);
+        attributes.flags = i;
+        attributes.softInputMode = 16;
+        boolean z = j21.a;
+        attributes.flags = i | 8192;
+        ul.h2();
+        attributes.flags |= -2013198976;
+        window.setAttributes(attributes);
+        frameLayout.setSystemUiVisibility(256);
+        ul.k3(this, false);
     }
 }

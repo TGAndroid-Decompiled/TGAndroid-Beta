@@ -1,192 +1,182 @@
 package defpackage;
 
-import android.os.SystemClock;
-import java.util.Arrays;
-import java.util.List;
-public abstract class uh0 implements f94 {
-    public static final ta g = new ta((byte) 7);
-    public final f9c a;
-    public final int b;
-    public final int[] c;
-    public final mr4[] d;
-    public final long[] e;
-    public int f;
+import android.net.Uri;
+import android.os.Looper;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
+public abstract class uh0 {
+    public final ArrayList a = new ArrayList(1);
+    public final HashSet b = new HashSet(1);
+    public final cq c = new cq(new CopyOnWriteArrayList(), 0, (Object) null, (byte) 9);
+    public final tt3 d = new tt3(new CopyOnWriteArrayList(), 0, null);
+    public Looper e;
+    public uzb f;
+    public cn8 g;
+    public pc3 h;
 
-    public uh0(int i, f9c f9cVar, int[] iArr) {
-        boolean z;
-        mr4[] mr4VarArr;
-        int i2 = 0;
-        if (iArr.length > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        q4f.p(z);
-        f9cVar.getClass();
-        this.a = f9cVar;
-        int length = iArr.length;
-        this.b = length;
-        this.d = new mr4[length];
-        int i3 = 0;
-        while (true) {
-            int length2 = iArr.length;
-            mr4VarArr = this.d;
-            if (i3 >= length2) {
-                break;
-            }
-            mr4VarArr[i3] = f9cVar.d[iArr[i3]];
-            i3++;
-        }
-        Arrays.sort(mr4VarArr, g);
-        this.c = new int[this.b];
-        while (true) {
-            int i4 = this.b;
-            if (i2 < i4) {
-                this.c[i2] = f9cVar.a(this.d[i2]);
-                i2++;
-            } else {
-                this.e = new long[i4];
-                return;
-            }
+    public abstract boolean a(tx6 tx6Var);
+
+    public final cq b(j47 j47Var) {
+        return new cq((CopyOnWriteArrayList) this.c.d, 0, j47Var, (byte) 9);
+    }
+
+    public abstract ly6 c(j47 j47Var, f27 f27Var, long j);
+
+    public final void d(k47 k47Var) {
+        HashSet hashSet = this.b;
+        boolean isEmpty = hashSet.isEmpty();
+        hashSet.remove(k47Var);
+        if (!isEmpty && hashSet.isEmpty()) {
+            e();
         }
     }
 
-    @Override
-    public final boolean a(int i, long j) {
-        if (this.e[i] > j) {
-            return true;
+    public final void f(k47 k47Var) {
+        this.e.getClass();
+        HashSet hashSet = this.b;
+        boolean isEmpty = hashSet.isEmpty();
+        hashSet.add(k47Var);
+        if (isEmpty) {
+            g();
         }
-        return false;
     }
 
-    @Override
-    public final f9c c() {
-        return this.a;
+    public uzb h() {
+        return null;
     }
 
-    @Override
-    public final int e(mr4 mr4Var) {
-        for (int i = 0; i < this.b; i++) {
-            if (this.d[i] == mr4Var) {
-                return i;
-            }
-        }
-        return -1;
-    }
+    public abstract tx6 i();
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && getClass() == obj.getClass()) {
-            uh0 uh0Var = (uh0) obj;
-            if (this.a.equals(uh0Var.a) && Arrays.equals(this.c, uh0Var.c)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final void f() {
-        Arrays.fill(this.e, 0L);
-    }
-
-    @Override
-    public final boolean g(long j, gj2 gj2Var, List list) {
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.f;
-        if (i == 0) {
-            int hashCode = Arrays.hashCode(this.c) + (System.identityHashCode(this.a) * 31);
-            this.f = hashCode;
-            return hashCode;
-        }
-        return i;
-    }
-
-    @Override
-    public final mr4 i(int i) {
-        return this.d[i];
-    }
-
-    @Override
-    public final int j(int i) {
-        return this.c[i];
-    }
-
-    @Override
-    public int k(long j, List list) {
-        return list.size();
-    }
-
-    @Override
-    public final int length() {
-        return this.c.length;
-    }
-
-    @Override
-    public final int m() {
-        return this.c[d()];
-    }
-
-    @Override
-    public final mr4 n() {
-        return this.d[d()];
-    }
-
-    @Override
-    public final boolean p(int i, long j) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean a = a(i, elapsedRealtime);
-        for (int i2 = 0; i2 < this.b && !a; i2++) {
-            if (i2 != i && !a(i2, elapsedRealtime)) {
-                a = true;
-            } else {
-                a = false;
-            }
-        }
-        if (!a) {
-            return false;
-        }
-        long[] jArr = this.e;
-        jArr[i] = Math.max(jArr[i], wjc.a(elapsedRealtime, j));
+    public boolean j() {
         return true;
     }
 
-    @Override
-    public final int u(int i) {
-        for (int i2 = 0; i2 < this.b; i2++) {
-            if (this.c[i2] == i) {
-                return i2;
+    public final void l(k47 k47Var, cn8 cn8Var, pc3 pc3Var) {
+        boolean z;
+        Looper myLooper = Looper.myLooper();
+        Looper looper = this.e;
+        if (looper != null && looper != myLooper) {
+            z = false;
+        } else {
+            z = true;
+        }
+        u4f.f(z);
+        this.g = cn8Var;
+        this.h = pc3Var;
+        uzb uzbVar = this.f;
+        this.a.add(k47Var);
+        if (this.e == null) {
+            this.e = myLooper;
+            this.b.add(k47Var);
+            pc3Var.getClass();
+            m(pc3Var);
+        } else if (uzbVar != null) {
+            f(k47Var);
+            k47Var.a(this, uzbVar);
+        }
+    }
+
+    public abstract void m(nac nacVar);
+
+    public final void n(uzb uzbVar) {
+        this.f = uzbVar;
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((k47) obj).a(this, uzbVar);
+        }
+    }
+
+    public void o(ly6 ly6Var) {
+        em5[] em5VarArr;
+        dm5[] dm5VarArr;
+        fl5 fl5Var = (fl5) ly6Var;
+        fl5Var.b.e.remove(fl5Var);
+        for (em5 em5Var : fl5Var.K) {
+            if (em5Var.U) {
+                for (dm5 dm5Var : em5Var.M) {
+                    dm5Var.l();
+                    qt3 qt3Var = dm5Var.h;
+                    if (qt3Var != null) {
+                        qt3Var.c(dm5Var.e);
+                        dm5Var.h = null;
+                        dm5Var.g = null;
+                    }
+                }
+            }
+            cl5 cl5Var = em5Var.d;
+            int m = cl5Var.s.m();
+            rd3 rd3Var = cl5Var.g;
+            Uri b = cl5Var.e[m].b();
+            qd3 qd3Var = (qd3) rd3Var.d.get(b);
+            if (qd3Var != null) {
+                HashMap hashMap = qd3Var.b;
+                u4f.p(hashMap.containsKey(b));
+                pd3 pd3Var = (pd3) hashMap.get(b);
+                pd3Var.getClass();
+                pd3Var.x = false;
+            }
+            cl5Var.o = null;
+            em5Var.s.f0(em5Var);
+            em5Var.I.removeCallbacksAndMessages(null);
+            em5Var.Y = true;
+            em5Var.J.clear();
+        }
+        fl5Var.H = null;
+    }
+
+    public final void p(k47 k47Var) {
+        ArrayList arrayList = this.a;
+        arrayList.remove(k47Var);
+        if (arrayList.isEmpty()) {
+            this.e = null;
+            this.f = null;
+            this.g = null;
+            this.b.clear();
+            q();
+            return;
+        }
+        d(k47Var);
+    }
+
+    public abstract void q();
+
+    public final void r(ut3 ut3Var) {
+        CopyOnWriteArrayList copyOnWriteArrayList = this.d.c;
+        Iterator it = copyOnWriteArrayList.iterator();
+        while (it.hasNext()) {
+            st3 st3Var = (st3) it.next();
+            if (st3Var.b == ut3Var) {
+                copyOnWriteArrayList.remove(st3Var);
             }
         }
-        return -1;
     }
 
-    @Override
-    public void enable() {
+    public final void s(n47 n47Var) {
+        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) this.c.d;
+        Iterator it = copyOnWriteArrayList.iterator();
+        while (it.hasNext()) {
+            m47 m47Var = (m47) it.next();
+            if (m47Var.b == n47Var) {
+                copyOnWriteArrayList.remove(m47Var);
+            }
+        }
     }
 
-    @Override
-    public void l() {
+    public abstract void t(tx6 tx6Var);
+
+    public void e() {
     }
 
-    @Override
-    public final void s() {
+    public void g() {
     }
 
-    @Override
-    public final void t() {
-    }
-
-    @Override
-    public final void h(boolean z) {
-    }
-
-    @Override
-    public void q(float f) {
+    public void k() {
     }
 }

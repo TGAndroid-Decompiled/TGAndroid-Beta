@@ -1,135 +1,146 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
+import j$.util.Comparator$CC;
 import java.util.ArrayList;
-public final class vz8 extends vj2 {
-    public final ArrayList c = new ArrayList();
+import java.util.Collections;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class vz8 {
+    public final int a;
+    public boolean b;
+    public boolean c;
+    public int e;
+    public long f;
+    public int g;
     public final ArrayList d = new ArrayList();
-    public final Context e;
-    public final Paint f;
-    public bf0 g;
-    public final wz8 h;
+    public final ArrayList h = new ArrayList();
 
-    public vz8(wz8 wz8Var, Context context, yw8 yw8Var) {
-        this.h = wz8Var;
-        this.e = context;
-        this.g = yw8Var;
-        Paint paint = new Paint(1);
-        this.f = paint;
-        paint.setColor(-16777216);
+    public vz8(int i) {
+        this.a = i;
     }
 
-    @Override
-    public final void a(vpc vpcVar, Object obj) {
-        tz8 tz8Var = (tz8) obj;
-        View view = tz8Var.b;
-        if (view != null) {
-            vpcVar.removeView(view);
+    public final void a() {
+        int i = 0;
+        this.b = false;
+        this.c = true;
+        ArrayList arrayList = this.h;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
         }
-        if (tz8Var.a) {
+        arrayList.clear();
+    }
+
+    public final void b(TLRPC.UserFull userFull) {
+        ArrayList arrayList = this.d;
+        if (userFull != null && (userFull.flags2 & 64) != 0) {
+            long j = userFull.personal_channel_id;
+            int i = userFull.personal_channel_message;
+            if (this.c || this.b) {
+                if (this.f == j && this.g == i) {
+                    return;
+                }
+                this.c = false;
+                arrayList.clear();
+            }
+            int i2 = this.e + 1;
+            this.e = i2;
+            this.b = true;
+            this.f = j;
+            this.g = i;
+            int i3 = this.a;
+            long e = uic.h(i3).e();
+            gk7 a0 = gk7.a0(i3);
+            a0.a.b(new ni7(this, i, a0, j, e, i2));
             return;
         }
-        rz8 rz8Var = tz8Var.c;
-        if (rz8Var.getImageReceiver().n0 != null) {
-            Drawable t = rz8Var.getImageReceiver().t();
-            if (t instanceof tm) {
-                ((tm) t).w(rz8Var);
-            }
-        }
-        rz8Var.setRoundRadius(0);
-        vpcVar.removeView(rz8Var);
-        rz8Var.getImageReceiver().c();
-    }
-
-    @Override
-    public final int b() {
-        return this.c.size();
-    }
-
-    @Override
-    public final int c(Object obj) {
-        int indexOf = this.c.indexOf((tz8) obj);
-        if (indexOf == -1) {
-            return -2;
-        }
-        return indexOf;
-    }
-
-    @Override
-    public final CharSequence d(int i) {
-        return (k(i) + 1) + "/" + this.h.getRealCount();
-    }
-
-    @Override
-    public final java.lang.Object e(defpackage.vpc r46, int r47) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vz8.e(vpc, int):java.lang.Object");
-    }
-
-    @Override
-    public final boolean f(View view, Object obj) {
-        tz8 tz8Var = (tz8) obj;
-        if (tz8Var.a) {
-            if (view == tz8Var.b) {
-                return true;
-            }
-            return false;
-        } else if (view == tz8Var.c) {
-            return true;
-        } else {
-            return false;
-        }
-    }
-
-    @Override
-    public final void g() {
-        ArrayList arrayList;
-        int size;
-        int i = 0;
-        while (true) {
-            arrayList = this.d;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            if (arrayList.get(i) != null) {
-                ((bf0) arrayList.get(i)).getImageReceiver().c();
-            }
-            i++;
-        }
-        ArrayList arrayList2 = this.c;
-        arrayList2.clear();
+        this.e++;
+        this.c = true;
         arrayList.clear();
-        wz8 wz8Var = this.h;
-        int size2 = wz8Var.Y0.size();
-        if (wz8Var.j1) {
-            size2++;
-        }
-        tg7 tg7Var = wz8Var.T0;
-        if (tg7Var == null) {
-            size = 0;
-        } else {
-            size = tg7Var.b.size();
-        }
-        int max = Math.max(size, size2) + (j() << 1);
-        for (int i2 = 0; i2 < max; i2++) {
-            arrayList2.add(new Object());
-            arrayList.add(null);
-        }
-        super.g();
+        a();
     }
 
-    @Override
-    public final int j() {
-        wz8 wz8Var = this.h;
-        int size = wz8Var.Y0.size();
-        if (wz8Var.j1) {
-            size++;
+    public final void c(TLObject tLObject, gk7 gk7Var, long j, int i, ArrayList arrayList) {
+        if (tLObject instanceof TLRPC.messages_Messages) {
+            TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+            int i2 = this.a;
+            qh7.s1(i2).k4(messages_messages.users, false);
+            qh7.s1(i2).d4(messages_messages.chats, false);
+            gk7Var.o1(messages_messages.users, messages_messages.chats, true, true);
+            gk7Var.j1(3, 0, 0, -j, 0L, messages_messages, false);
+            if (i == this.e && !messages_messages.messages.isEmpty()) {
+                ArrayList arrayList2 = this.d;
+                arrayList2.clear();
+                Collections.sort(arrayList, Comparator$CC.comparingInt(new an((byte) 10)));
+                TLRPC.Message message = (TLRPC.Message) f10.g(1, messages_messages.messages);
+                long j2 = message.grouped_id;
+                if (j2 != 0) {
+                    ArrayList<TLRPC.Message> arrayList3 = messages_messages.messages;
+                    int size = arrayList3.size();
+                    int i3 = 0;
+                    while (i3 < size) {
+                        TLRPC.Message message2 = arrayList3.get(i3);
+                        i3++;
+                        TLRPC.Message message3 = message2;
+                        if (message3.grouped_id == j2) {
+                            arrayList2.add(new k97(i2, message3, false, true));
+                        }
+                    }
+                } else {
+                    arrayList2.add(new k97(i2, message, false, true));
+                }
+                if (!arrayList2.isEmpty()) {
+                    a();
+                }
+            }
+        } else if (i != this.e) {
+        } else {
+            a();
         }
-        if (size >= 2) {
-            return wz8Var.getOffscreenPageLimit();
+    }
+
+    public final void d(int i, int i2, long j, gk7 gk7Var, ArrayList arrayList) {
+        if (i != this.e) {
+            return;
         }
-        return 0;
+        boolean isEmpty = arrayList.isEmpty();
+        int i3 = this.a;
+        if (!isEmpty) {
+            ArrayList arrayList2 = this.d;
+            arrayList2.clear();
+            Collections.sort(arrayList, Comparator$CC.comparingInt(new an((byte) 9)));
+            TLRPC.Message message = (TLRPC.Message) arrayList.get(arrayList.size() - 1);
+            long j2 = message.grouped_id;
+            if (j2 != 0) {
+                int size = arrayList.size();
+                int i4 = 0;
+                while (i4 < size) {
+                    Object obj = arrayList.get(i4);
+                    i4++;
+                    TLRPC.Message message2 = (TLRPC.Message) obj;
+                    if (message2.grouped_id == j2) {
+                        arrayList2.add(new k97(i3, message2, false, true));
+                    }
+                }
+            } else {
+                arrayList2.add(new k97(i3, message, false, true));
+            }
+            if (!arrayList2.isEmpty()) {
+                a();
+                return;
+            }
+        }
+        TLRPC.TL_channels_getMessages tL_channels_getMessages = new TLRPC.TL_channels_getMessages();
+        tL_channels_getMessages.channel = qh7.s1(i3).h1(j);
+        for (int i5 = 10; i5 >= 0; i5--) {
+            int i6 = i2 - i5;
+            if (i6 >= 0) {
+                tL_channels_getMessages.id.add(Integer.valueOf(i6));
+            }
+        }
+        ConnectionsManager.getInstance(i3).sendRequest(tL_channels_getMessages, new gg7(this, gk7Var, j, i, arrayList));
     }
 }

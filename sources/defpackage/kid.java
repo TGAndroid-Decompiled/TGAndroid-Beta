@@ -1,55 +1,33 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class kid extends acd {
-    public final byte b;
-    public final TaskCompletionSource c;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public final class kid implements IInterface {
+    public final IBinder a;
 
-    public kid(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 14);
-        this.b = b;
-        this.c = taskCompletionSource;
+    public kid(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    @Override
-    public final void Q(Status status, boolean z) {
-        switch (this.b) {
-            case 1:
-                i8f.a(status, Boolean.valueOf(z), this.c);
-                return;
-            default:
-                return;
+    public final void a(r0e r0eVar, ez4 ez4Var) {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("com.google.android.gms.common.internal.IGmsServiceBroker");
+            obtain.writeStrongBinder(r0eVar);
+            obtain.writeInt(1);
+            fdf.a(ez4Var, obtain, 0);
+            this.a.transact(46, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
         }
     }
 
     @Override
-    public final void R(Status status, d88 d88Var) {
-        switch (this.b) {
-            case 0:
-                int i = l80.b;
-                boolean b = status.b();
-                TaskCompletionSource taskCompletionSource = this.c;
-                if (b) {
-                    taskCompletionSource.setResult(d88Var);
-                    return;
-                } else {
-                    taskCompletionSource.setException(gzd.a(status));
-                    return;
-                }
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void S(int i, boolean z) {
-        switch (this.b) {
-            case 1:
-                i8f.a(new Status(i, null, null, null), Boolean.valueOf(z), this.c);
-                return;
-            default:
-                return;
-        }
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

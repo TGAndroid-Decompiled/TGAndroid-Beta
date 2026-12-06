@@ -1,94 +1,101 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.Button;
-public final class l29 extends Button {
-    public final RectF a;
-    public final Paint b;
-    public boolean c;
-    public float d;
-    public long e;
-    public int f;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import java.io.File;
+import java.io.IOException;
+public abstract class l29 {
+    public static final uk9 a = new Object();
+    public static final Object b = new Object();
+    public static ol7 c = null;
 
-    public l29(Context context) {
-        super(context);
-        setAllCaps(false);
-        setTextSize(1, 14.0f);
-        setTypeface(pl.o());
-        setOutlineProvider(null);
-        abf.a(this, 8.0f, 0.0f, 8.0f, 0.0f);
-        int M = pl.M(60.0f);
-        setMinWidth(M);
-        setMinimumWidth(M);
-        this.a = new RectF();
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(pl.M(2.0f));
+    public static long a(Context context) {
+        PackageManager packageManager = context.getApplicationContext().getPackageManager();
+        if (Build.VERSION.SDK_INT >= 33) {
+            return j29.a(packageManager, context).lastUpdateTime;
+        }
+        return packageManager.getPackageInfo(context.getPackageName(), 0).lastUpdateTime;
     }
 
-    public final void a(boolean z, boolean z2) {
-        float f;
-        if (this.c != z) {
-            this.c = z;
-            if (!z2) {
-                if (z) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                this.d = f;
-            }
-            this.e = System.currentTimeMillis();
-            invalidate();
-        }
+    public static ol7 b() {
+        ol7 ol7Var = new ol7((byte) 24);
+        c = ol7Var;
+        a.k(ol7Var);
+        return c;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (!this.c && this.d == 0.0f) {
-            return;
-        }
-        int measuredWidth = getMeasuredWidth() - pl.M(11.0f);
-        RectF rectF = this.a;
-        rectF.set(measuredWidth, pl.M(3.0f), pl.M(8.0f) + measuredWidth, pl.M(11.0f));
-        int min = Math.min(255, (int) (this.d * 255.0f));
-        Paint paint = this.b;
-        paint.setAlpha(min);
-        canvas.drawArc(rectF, this.f, 220.0f, false, paint);
-        long currentTimeMillis = System.currentTimeMillis();
-        if (Math.abs(this.e - System.currentTimeMillis()) < 1000) {
-            long j = currentTimeMillis - this.e;
-            int i = (int) (this.f + (((float) (360 * j)) / 2000.0f));
-            this.f = i - ((i / 360) * 360);
-            boolean z = this.c;
-            float f = this.d;
-            if (z) {
-                if (f < 1.0f) {
-                    float f2 = (((float) j) / 200.0f) + f;
-                    this.d = f2;
-                    if (f2 > 1.0f) {
-                        this.d = 1.0f;
+    public static void c(Context context, boolean z) {
+        boolean z2;
+        boolean z3;
+        k29 a2;
+        int i;
+        if (z || c == null) {
+            synchronized (b) {
+                if (!z) {
+                    if (c != null) {
+                        return;
                     }
                 }
-            } else if (f > 0.0f) {
-                float f3 = f - (((float) j) / 200.0f);
-                this.d = f3;
-                if (f3 < 0.0f) {
-                    this.d = 0.0f;
+                int i2 = Build.VERSION.SDK_INT;
+                if (i2 >= 28 && i2 != 30) {
+                    File file = new File(new File("/data/misc/profiles/ref/", context.getPackageName()), "primary.prof");
+                    long length = file.length();
+                    int i3 = 0;
+                    if (file.exists() && length > 0) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    File file2 = new File(new File("/data/misc/profiles/cur/0/", context.getPackageName()), "primary.prof");
+                    long length2 = file2.length();
+                    if (file2.exists() && length2 > 0) {
+                        z3 = true;
+                    } else {
+                        z3 = false;
+                    }
+                    try {
+                        long a3 = a(context);
+                        File file3 = new File(context.getFilesDir(), "profileInstalled");
+                        if (file3.exists()) {
+                            try {
+                                a2 = k29.a(file3);
+                            } catch (IOException unused) {
+                                b();
+                                return;
+                            }
+                        } else {
+                            a2 = null;
+                        }
+                        if (a2 != null && a2.c == a3 && (i = a2.b) != 2) {
+                            i3 = i;
+                        } else if (z2) {
+                            i3 = 1;
+                        } else if (z3) {
+                            i3 = 2;
+                        }
+                        if (z && z3 && i3 != 1) {
+                            i3 = 2;
+                        }
+                        if (a2 != null && a2.b == 2 && i3 == 1 && length < a2.d) {
+                            i3 = 3;
+                        }
+                        k29 k29Var = new k29(1, i3, a3, length2);
+                        if (a2 == null || !a2.equals(k29Var)) {
+                            try {
+                                k29Var.b(file3);
+                            } catch (IOException unused2) {
+                            }
+                        }
+                        b();
+                        return;
+                    } catch (PackageManager.NameNotFoundException unused3) {
+                        b();
+                        return;
+                    }
                 }
+                b();
             }
         }
-        this.e = currentTimeMillis;
-        postInvalidateOnAnimation();
-    }
-
-    public void setProgressColor(int i) {
-        this.b.setColor(i);
     }
 }

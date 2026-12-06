@@ -1,93 +1,20 @@
 package defpackage;
+public final class dt6 {
+    public final String a;
+    public final xk4 b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public int f;
+    public boolean g;
+    public int h;
+    public boolean i;
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.Parcel;
-import java.lang.ref.WeakReference;
-public final class dt6 extends Binder implements mo5 {
-    public final WeakReference a;
-
-    public dt6() {
-        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
-        this.a = new WeakReference(null);
-    }
-
-    @Override
-    public final void g(int i) {
-        if (this.a.get() == null) {
-            return;
-        }
-        ucc.d();
-    }
-
-    @Override
-    public final void i(int i) {
-        if (this.a.get() == null) {
-            return;
-        }
-        ucc.d();
-    }
-
-    @Override
-    public final void j(fm8 fm8Var) {
-        if (this.a.get() == null) {
-            return;
-        }
-        ucc.d();
-    }
-
-    @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        fm8 fm8Var;
-        if (i != 3) {
-            if (i != 9) {
-                if (i != 1598968902) {
-                    WeakReference weakReference = this.a;
-                    switch (i) {
-                        case 11:
-                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                            parcel.readInt();
-                            if (weakReference.get() != null) {
-                                ucc.d();
-                                return false;
-                            }
-                            break;
-                        case 12:
-                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                            i(parcel.readInt());
-                            return true;
-                        case 13:
-                            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                            if (weakReference.get() != null) {
-                                ucc.d();
-                                return false;
-                            }
-                            break;
-                        default:
-                            return super.onTransact(i, parcel, parcel2, i2);
-                    }
-                    return true;
-                }
-                parcel2.getClass();
-                parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
-                return true;
-            }
-            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-            g(parcel.readInt());
-            return true;
-        }
-        parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-        if (parcel.readInt() != 0) {
-            fm8Var = fm8.CREATOR.createFromParcel(parcel);
-        } else {
-            fm8Var = null;
-        }
-        j(fm8Var);
-        return true;
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        return this;
+    public dt6(String str, long j, long j2, long j3, xk4 xk4Var) {
+        this.b = xk4Var;
+        this.a = str;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
     }
 }

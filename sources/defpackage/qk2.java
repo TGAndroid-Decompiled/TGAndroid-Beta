@@ -1,41 +1,18 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.util.Log;
-public final class qk2 {
-    public static final no j = new no("ClearcutLogger.API", new vv5((byte) 10), new Object());
-    public final Context a;
-    public final String b;
-    public final int c;
-    public final String d;
-    public final int e;
-    public final dke f;
-    public final sd4 g;
-    public final aje h;
-    public final lkf i;
+import android.app.Activity;
+import android.widget.LinearLayout;
+public final class qk2 extends LinearLayout {
+    public final tk2 a;
 
-    public qk2(Context context) {
-        ?? a45Var = new a45(context, j, (ko) null, new arf((byte) 13));
-        aje ajeVar = aje.a;
-        lkf lkfVar = new lkf(context);
-        this.e = -1;
-        dke dkeVar = dke.DEFAULT;
-        this.f = dkeVar;
-        this.a = context;
-        this.b = context.getPackageName();
-        int i = 0;
-        try {
-            i = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
-        } catch (PackageManager.NameNotFoundException e) {
-            Log.wtf("ClearcutLogger", "This can't happen.", e);
-        }
-        this.c = i;
-        this.e = -1;
-        this.d = "VISION";
-        this.g = a45Var;
-        this.h = ajeVar;
-        this.f = dkeVar;
-        this.i = lkfVar;
+    public qk2(tk2 tk2Var, Activity activity) {
+        super(activity);
+        this.a = tk2Var;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.a.y0();
     }
 }

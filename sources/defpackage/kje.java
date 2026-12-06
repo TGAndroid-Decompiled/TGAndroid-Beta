@@ -1,36 +1,35 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class kje extends ohe {
-    public final transient wje s;
-    public final transient qje w;
+import java.io.Serializable;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+public final class kje extends iff implements Serializable {
+    public final MessageDigest a;
+    public final int b;
+    public final boolean c;
+    public final String d;
 
-    public kje(wje wjeVar, qje qjeVar) {
-        super((byte) 5);
-        this.s = wjeVar;
-        this.w = qjeVar;
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.s.get(obj) != null) {
-            return true;
+    public kje() {
+        boolean z;
+        try {
+            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+            this.a = messageDigest;
+            this.b = messageDigest.getDigestLength();
+            this.d = "Hashing.sha256()";
+            try {
+                messageDigest.clone();
+                z = true;
+            } catch (CloneNotSupportedException unused) {
+                z = false;
+            }
+            this.c = z;
+        } catch (NoSuchAlgorithmException e) {
+            s37.b(e);
+            throw null;
         }
-        return false;
     }
 
-    @Override
-    public final Iterator iterator() {
-        return this.w.listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        return this.w.p(objArr);
-    }
-
-    @Override
-    public final int size() {
-        return this.s.h;
+    public final String toString() {
+        return this.d;
     }
 }

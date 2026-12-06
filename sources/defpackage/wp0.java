@@ -1,12 +1,7 @@
 package defpackage;
+
+import org.telegram.tgnet.TLRPC;
 public final class wp0 {
-    public boolean a;
+    public TLRPC.User a;
     public boolean b;
-    public boolean c;
-    public boolean d;
-    public String e;
-    public long f;
-    public int g;
-    public int h;
-    public String i;
 }

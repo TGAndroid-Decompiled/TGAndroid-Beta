@@ -1,26 +1,26 @@
 package defpackage;
 
-import android.os.Bundle;
-import com.google.android.gms.cast.CastDevice;
-import java.util.Arrays;
-import java.util.UUID;
-public final class he1 implements ko {
-    public final CastDevice a;
-    public final ruf b;
-    public final Bundle c;
-    public final String d = UUID.randomUUID().toString();
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.identity.intents.model.UserAddress;
+public final class he1 extends c4 {
+    public static final Parcelable.Creator<he1> CREATOR = new u2e((byte) 18);
+    public String a;
+    public String b;
+    public String c;
+    public int d;
+    public UserAddress e;
 
-    public he1(z17 z17Var) {
-        this.a = (CastDevice) z17Var.b;
-        this.b = (ruf) z17Var.c;
-        this.c = (Bundle) z17Var.d;
-    }
-
-    public final boolean equals(java.lang.Object r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.he1.equals(java.lang.Object):boolean");
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.c, 0, this.d});
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.l(parcel, 1, this.a);
+        u6f.l(parcel, 2, this.b);
+        u6f.l(parcel, 3, this.c);
+        int i2 = this.d;
+        u6f.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        u6f.k(parcel, 5, this.e, i);
+        u6f.s(parcel, r);
     }
 }

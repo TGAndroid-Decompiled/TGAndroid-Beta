@@ -1,13 +1,11 @@
 package defpackage;
 
 import android.app.Activity;
-import android.content.Intent;
-public interface n76 {
-    void a(String str, j76 j76Var);
+public final class n76 {
+    public final Activity a;
 
-    j76 b(Class cls, String str);
-
-    Activity e();
-
-    void startActivityForResult(Intent intent, int i);
+    public n76(Activity activity) {
+        r4f.i(activity, "Activity must not be null");
+        this.a = activity;
+    }
 }

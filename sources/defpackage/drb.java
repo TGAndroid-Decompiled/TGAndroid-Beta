@@ -1,6 +1,11 @@
 package defpackage;
-public final class drb extends o48 {
-    public drb(String str) {
-        super(str, null, false, 1);
+
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class drb extends ViewOutlineProvider {
+    @Override
+    public final void getOutline(View view, Outline outline) {
+        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), ul.M(16.0f));
     }
 }

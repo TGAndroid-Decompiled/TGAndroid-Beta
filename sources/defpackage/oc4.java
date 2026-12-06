@@ -1,52 +1,26 @@
 package defpackage;
+public final class oc4 implements Runnable {
+    public final byte a;
+    public final tc4 b;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.TextPaint;
-import android.text.style.LeadingMarginSpan;
-import android.text.style.LineHeightSpan;
-import android.text.style.MetricAffectingSpan;
-public final class oc4 extends MetricAffectingSpan implements LeadingMarginSpan, LineHeightSpan {
-    public final float a;
-
-    public oc4(float f) {
-        this.a = f;
+    public oc4(tc4 tc4Var, byte b) {
+        this.a = b;
+        this.b = tc4Var;
     }
 
     @Override
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        if (charSequence instanceof Spanned) {
-            Spanned spanned = (Spanned) charSequence;
-            if (i <= spanned.getSpanStart(this)) {
-                fontMetricsInt.ascent -= pl.M(10.0f);
-                fontMetricsInt.top -= pl.M(10.0f);
-            }
-            if (i2 >= spanned.getSpanEnd(this)) {
-                fontMetricsInt.descent = pl.M(10.0f) + fontMetricsInt.descent;
-                fontMetricsInt.bottom = pl.M(10.0f) + fontMetricsInt.bottom;
-            }
+    public final void run() {
+        byte b = this.a;
+        tc4 tc4Var = this.b;
+        switch (b) {
+            case 0:
+                tc4Var.U = false;
+                tc4Var.T = true;
+                tc4Var.g();
+                return;
+            default:
+                tc4Var.post(new oc4(tc4Var, (byte) 0));
+                return;
         }
-    }
-
-    @Override
-    public final int getLeadingMargin(boolean z) {
-        return pl.M(2.0f);
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setTextSize(this.a);
-    }
-
-    @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.setTextSize(this.a);
-        textPaint.setTextScaleX(1.0f);
-    }
-
-    @Override
-    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
     }
 }

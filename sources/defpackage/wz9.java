@@ -1,235 +1,238 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.SaveToGallerySettingsActivity;
-public final class wz9 extends la {
-    public final SaveToGallerySettingsActivity d;
+import android.media.MediaCodec;
+import android.os.Build;
+import java.nio.ByteBuffer;
+import java.util.Arrays;
+import java.util.HashMap;
+public final class wz9 {
+    public final f27 a;
+    public final int b;
+    public final r48 c;
+    public xz0 d;
+    public xz0 e;
+    public xz0 f;
+    public long g;
 
-    public wz9(SaveToGallerySettingsActivity saveToGallerySettingsActivity) {
-        this.d = saveToGallerySettingsActivity;
-    }
-
-    @Override
-    public final boolean D(ue9 ue9Var) {
-        int i = ue9Var.f;
-        if (i == 1 || i == 2 || i == 4 || i == 6) {
-            return true;
+    public wz9(f27 f27Var) {
+        this.a = f27Var;
+        synchronized (f27Var) {
+            fg0 fg0Var = ((je3) f27Var.d).c;
         }
-        return false;
+        this.b = 65536;
+        this.c = new r48(32);
+        xz0 xz0Var = new xz0(0L, 65536);
+        this.d = xz0Var;
+        this.e = xz0Var;
+        this.f = xz0Var;
     }
 
-    @Override
-    public final int b() {
-        return this.d.s.size();
+    public static xz0 d(xz0 xz0Var, long j, ByteBuffer byteBuffer, int i) {
+        while (j >= xz0Var.b) {
+            xz0Var = (xz0) xz0Var.d;
+        }
+        while (i > 0) {
+            int min = Math.min(i, (int) (xz0Var.b - j));
+            bk bkVar = (bk) xz0Var.c;
+            byteBuffer.put(bkVar.a, ((int) (j - xz0Var.a)) + bkVar.b, min);
+            i -= min;
+            j += min;
+            if (j == xz0Var.b) {
+                xz0Var = (xz0) xz0Var.d;
+            }
+        }
+        return xz0Var;
     }
 
-    @Override
-    public final int d(int i) {
-        return ((xz9) this.d.s.get(i)).a;
+    public static xz0 e(xz0 xz0Var, long j, byte[] bArr, int i) {
+        while (j >= xz0Var.b) {
+            xz0Var = (xz0) xz0Var.d;
+        }
+        int i2 = i;
+        while (i2 > 0) {
+            int min = Math.min(i2, (int) (xz0Var.b - j));
+            bk bkVar = (bk) xz0Var.c;
+            System.arraycopy(bkVar.a, ((int) (j - xz0Var.a)) + bkVar.b, bArr, i - i2, min);
+            i2 -= min;
+            j += min;
+            if (j == xz0Var.b) {
+                xz0Var = (xz0) xz0Var.d;
+            }
+        }
+        return xz0Var;
     }
 
-    @Override
-    public final void t(ue9 ue9Var, int i) {
-        String str;
-        View view = ue9Var.a;
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.d;
-        ArrayList arrayList = saveToGallerySettingsActivity.s;
-        boolean z = false;
-        if (((xz9) arrayList.get(i)).a == 1) {
-            dsb dsbVar = (dsb) view;
-            if (saveToGallerySettingsActivity.w.size() > 0) {
+    public static xz0 f(xz0 xz0Var, wb3 wb3Var, xe1 xe1Var, r48 r48Var) {
+        boolean z;
+        if (wb3Var.getFlag(1073741824)) {
+            long j = xe1Var.b;
+            int i = 1;
+            r48Var.K(1);
+            xz0 e = e(xz0Var, j, r48Var.a, 1);
+            long j2 = j + 1;
+            byte b = r48Var.a[0];
+            if ((b & 128) != 0) {
                 z = true;
-            }
-            dsbVar.setNeedDivider(z);
-        } else if (((xz9) arrayList.get(i)).a == 6) {
-            hsb hsbVar = (hsb) view;
-            a0a c0 = saveToGallerySettingsActivity.c0();
-            if (i == saveToGallerySettingsActivity.e) {
-                hsbVar.f(ag6.M0(2131745592, null), c0.a, true);
-                int i2 = lvb.ck;
-                hsbVar.c(saveToGallerySettingsActivity.getThemedColor(i2), 2131232146);
-                saveToGallerySettingsActivity.b0(hsbVar, i2);
-                return;
-            }
-            hsbVar.f(ag6.M0(2131745585, null), c0.b, false);
-            int i3 = lvb.Zj;
-            hsbVar.c(saveToGallerySettingsActivity.getThemedColor(i3), 2131232149);
-            saveToGallerySettingsActivity.b0(hsbVar, i3);
-        } else if (((xz9) arrayList.get(i)).a == 7) {
-            tsb tsbVar = (tsb) view;
-            if (i == saveToGallerySettingsActivity.h) {
-                long j = saveToGallerySettingsActivity.c0().c;
-                if (saveToGallerySettingsActivity.c != null) {
-                    tsbVar.setText(ag6.a0("SaveToGalleryVideoHintCurrent", null, 2131745588, new Object[0]));
-                    return;
-                }
-                int i4 = saveToGallerySettingsActivity.a;
-                if (i4 == 1) {
-                    tsbVar.setText(ag6.a0("SaveToGalleryVideoHintUser", null, 2131745586, new Object[0]));
-                    return;
-                } else if (i4 == 4) {
-                    tsbVar.setText(ag6.a0("SaveToGalleryVideoHintChannels", null, 2131745589, new Object[0]));
-                    return;
-                } else if (i4 == 2) {
-                    tsbVar.setText(ag6.a0("SaveToGalleryVideoHintGroup", null, 2131745587, new Object[0]));
-                    return;
-                } else {
-                    return;
-                }
-            }
-            tsbVar.setText(((xz9) arrayList.get(i)).d);
-        } else if (((xz9) arrayList.get(i)).a == 5) {
-            ((pj5) view).setText(((xz9) arrayList.get(i)).d);
-        } else if (((xz9) arrayList.get(i)).a == 2) {
-            kic kicVar = (kic) view;
-            zz9 zz9Var = ((xz9) arrayList.get(i)).c;
-            TLObject b2 = saveToGallerySettingsActivity.getMessagesController().b2(zz9Var.d);
-            if (b2 instanceof TLRPC.User) {
-                TLRPC.User user = (TLRPC.User) b2;
-                if (user.self) {
-                    str = ag6.M0(2131745573, null);
-                } else {
-                    str = ix2.m(0, user.first_name, user.last_name);
-                }
-            } else if (b2 instanceof TLRPC.Chat) {
-                str = ((TLRPC.Chat) b2).title;
             } else {
-                str = null;
+                z = false;
             }
-            kicVar.setSelfAsSavedMessages(true);
-            StringBuilder sb = new StringBuilder();
-            if (zz9Var.a()) {
-                if (zz9Var.a) {
-                    sb.append(ag6.M0(2131745592, null));
-                }
-                if (zz9Var.b) {
-                    if (sb.length() != 0) {
-                        sb.append(", ");
-                    }
-                    long j2 = zz9Var.c;
-                    if (j2 > 0 && j2 < 4194304000L) {
-                        sb.append(ag6.a0("SaveToGalleryVideosUpTo", null, 2131745584, pl.j0(j2, true, false)));
-                    } else {
-                        sb.append(ag6.a0("SaveToGalleryVideos", null, 2131745585, new Object[0]));
-                    }
+            int i2 = b & Byte.MAX_VALUE;
+            j63 j63Var = wb3Var.b;
+            byte[] bArr = j63Var.a;
+            if (bArr == null) {
+                j63Var.a = new byte[16];
+            } else {
+                Arrays.fill(bArr, (byte) 0);
+            }
+            xz0Var = e(e, j2, j63Var.a, i2);
+            long j3 = j2 + i2;
+            if (z) {
+                r48Var.K(2);
+                xz0Var = e(xz0Var, j3, r48Var.a, 2);
+                j3 += 2;
+                i = r48Var.H();
+            }
+            int[] iArr = j63Var.d;
+            if (iArr == null || iArr.length < i) {
+                iArr = new int[i];
+            }
+            int[] iArr2 = j63Var.e;
+            if (iArr2 == null || iArr2.length < i) {
+                iArr2 = new int[i];
+            }
+            if (z) {
+                int i3 = i * 6;
+                r48Var.K(i3);
+                xz0Var = e(xz0Var, j3, r48Var.a, i3);
+                j3 += i3;
+                r48Var.N(0);
+                for (int i4 = 0; i4 < i; i4++) {
+                    iArr[i4] = r48Var.H();
+                    iArr2[i4] = r48Var.E();
                 }
             } else {
-                sb.append(ag6.M0(2131745593, null));
+                iArr[0] = 0;
+                iArr2[0] = xe1Var.a - ((int) (j3 - xe1Var.b));
             }
-            if (i == arrayList.size() - 1 || ((xz9) arrayList.get(i + 1)).a == 2) {
-                z = true;
+            o9c o9cVar = (o9c) xe1Var.c;
+            String str = dkc.a;
+            byte[] bArr2 = o9cVar.b;
+            byte[] bArr3 = j63Var.a;
+            byte b2 = o9cVar.a;
+            int i5 = o9cVar.c;
+            int i6 = o9cVar.d;
+            j63Var.f = i;
+            j63Var.d = iArr;
+            j63Var.e = iArr2;
+            j63Var.b = bArr2;
+            j63Var.a = bArr3;
+            j63Var.c = b2;
+            j63Var.g = i5;
+            j63Var.h = i6;
+            MediaCodec.CryptoInfo cryptoInfo = j63Var.i;
+            cryptoInfo.numSubSamples = i;
+            cryptoInfo.numBytesOfClearData = iArr;
+            cryptoInfo.numBytesOfEncryptedData = iArr2;
+            cryptoInfo.key = bArr2;
+            cryptoInfo.iv = bArr3;
+            cryptoInfo.mode = b2;
+            if (Build.VERSION.SDK_INT >= 24) {
+                i63 i63Var = j63Var.j;
+                i63Var.getClass();
+                i63Var.a(i5, i6);
             }
-            kicVar.d(b2, str, sb, z);
+            long j4 = xe1Var.b;
+            int i7 = (int) (j3 - j4);
+            xe1Var.b = j4 + i7;
+            xe1Var.a -= i7;
+        }
+        if (wb3Var.hasSupplementalData()) {
+            r48Var.K(4);
+            xz0 e2 = e(xz0Var, xe1Var.b, r48Var.a, 4);
+            int E = r48Var.E();
+            xe1Var.b += 4;
+            xe1Var.a -= 4;
+            wb3Var.c(E);
+            xz0 d = d(e2, xe1Var.b, wb3Var.c, E);
+            xe1Var.b += E;
+            int i8 = xe1Var.a - E;
+            xe1Var.a = i8;
+            ByteBuffer byteBuffer = wb3Var.f;
+            if (byteBuffer != null && byteBuffer.capacity() >= i8) {
+                wb3Var.f.clear();
+            } else {
+                wb3Var.f = ByteBuffer.allocate(i8);
+            }
+            return d(d, xe1Var.b, wb3Var.f, xe1Var.a);
+        }
+        wb3Var.c(xe1Var.a);
+        return d(xz0Var, xe1Var.b, wb3Var.c, xe1Var.a);
+    }
+
+    public final void a(xz0 xz0Var) {
+        if (((bk) xz0Var.c) == null) {
+            return;
+        }
+        f27 f27Var = this.a;
+        synchronized (f27Var) {
+            ((je3) f27Var.d).c.z(xz0Var);
+            xz0 xz0Var2 = xz0Var;
+            while (xz0Var2 != null) {
+                bk bkVar = (bk) xz0Var2.c;
+                bkVar.getClass();
+                f27Var.g0(bkVar);
+                xz0Var2 = (xz0) xz0Var2.d;
+                if (xz0Var2 == null || ((bk) xz0Var2.c) == null) {
+                    xz0Var2 = null;
+                }
+            }
+        }
+        xz0Var.c = null;
+        xz0Var.d = null;
+    }
+
+    public final void b(long j) {
+        xz0 xz0Var;
+        if (j != -1) {
+            while (true) {
+                xz0Var = this.d;
+                if (j < xz0Var.b) {
+                    break;
+                }
+                f27 f27Var = this.a;
+                bk bkVar = (bk) xz0Var.c;
+                synchronized (f27Var) {
+                    ((je3) f27Var.d).c.y(bkVar);
+                    f27Var.g0(bkVar);
+                }
+                xz0 xz0Var2 = this.d;
+                xz0Var2.c = null;
+                xz0Var2.d = null;
+                this.d = (xz0) xz0Var2.d;
+            }
+            if (this.e.a < xz0Var.a) {
+                this.e = xz0Var;
+            }
         }
     }
 
-    @Override
-    public final ue9 x(ViewGroup viewGroup, int i) {
-        LinearLayout linearLayout;
-        float f;
-        TLObject M0;
-        jic jicVar;
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.d;
-        View view = null;
-        switch (i) {
-            case 1:
-                dsb dsbVar = new dsb(viewGroup.getContext());
-                dsbVar.o(2131232107, ag6.M0(2131747597, null), true);
-                dsbVar.g(lvb.v6, lvb.u6);
-                jwb.h(lvb.d6, null, dsbVar);
-                view = dsbVar;
-                break;
-            case 2:
-                View kicVar = new kic(4, 0, null, viewGroup.getContext(), false, false);
-                jwb.h(lvb.d6, null, kicVar);
-                linearLayout = kicVar;
-                view = linearLayout;
-                break;
-            case 3:
-                jicVar = new mja(viewGroup.getContext(), (io9) null);
-                view = jicVar;
-                break;
-            case 4:
-                dsb dsbVar2 = new dsb(viewGroup.getContext());
-                dsbVar2.k(ag6.M0(2131747589, null), false);
-                dsbVar2.g(-1, lvb.p7);
-                jwb.h(lvb.d6, null, dsbVar2);
-                jicVar = dsbVar2;
-                view = jicVar;
-                break;
-            case 5:
-                View pj5Var = new pj5(viewGroup.getContext());
-                jwb.h(lvb.d6, null, pj5Var);
-                jicVar = pj5Var;
-                view = jicVar;
-                break;
-            case 6:
-                View hsbVar = new hsb(viewGroup.getContext());
-                jwb.h(lvb.d6, null, hsbVar);
-                jicVar = hsbVar;
-                view = jicVar;
-                break;
-            case 7:
-                view = new tsb(viewGroup.getContext());
-                break;
-            case 8:
-                LinearLayout linearLayout2 = new LinearLayout(saveToGallerySettingsActivity.getParentActivity());
-                linearLayout2.setOrientation(1);
-                n5a n5aVar = new n5a(saveToGallerySettingsActivity.getParentActivity());
-                FrameLayout frameLayout = new FrameLayout(saveToGallerySettingsActivity.getParentActivity());
-                yz9 yz9Var = new yz9(saveToGallerySettingsActivity, saveToGallerySettingsActivity.getParentActivity());
-                yz9Var.setTextSize(pl.M(13.0f));
-                yz9Var.setText(pl.j0(524288L, true, false));
-                frameLayout.addView(yz9Var, j0f.e(-2, -2, 83));
-                yz9 yz9Var2 = new yz9(saveToGallerySettingsActivity, saveToGallerySettingsActivity.getParentActivity());
-                yz9Var2.setTextSize(pl.M(13.0f));
-                frameLayout.addView(yz9Var2, j0f.e(-2, -2, 81));
-                yz9 yz9Var3 = new yz9(saveToGallerySettingsActivity, saveToGallerySettingsActivity.getParentActivity());
-                yz9Var3.setTextSize(pl.M(13.0f));
-                yz9Var3.setText(pl.j0(4194304000L, true, false));
-                frameLayout.addView(yz9Var3, j0f.e(-2, -2, 85));
-                linearLayout2.addView(frameLayout, j0f.t(-1, 20, 0, 21, 10, 21, 0));
-                linearLayout2.addView(n5aVar, j0f.t(-1, 38, 0, 5, 0, 5, 4));
-                long j = saveToGallerySettingsActivity.c0().c;
-                if (j < 0 || j > 4194304000L) {
-                    j = 4194304000L;
+    public final int c(int i) {
+        bk a;
+        xz0 xz0Var = this.f;
+        if (((bk) xz0Var.c) == null) {
+            f27 f27Var = this.a;
+            synchronized (f27Var) {
+                a = ((je3) f27Var.d).c.a();
+                ((HashMap) f27Var.b).put(a, (cn8) f27Var.c);
+                ie3 ie3Var = (ie3) ((je3) f27Var.d).o.get((cn8) f27Var.c);
+                if (ie3Var != null) {
+                    ie3Var.a();
                 }
-                n5aVar.setReportChanges(true);
-                n5aVar.setDelegate(new rn2(this, n5aVar, yz9Var, yz9Var2, yz9Var3));
-                if (((float) j) > 7.340032E7f) {
-                    f = a10.B((float) (j - 104857600), 4.0894464E9f, 0.3f, 0.7f);
-                } else {
-                    f = (((float) (j - 524288)) / 1.0433331E8f) * 0.7f;
-                }
-                n5aVar.setProgress(f);
-                n5aVar.y.n(false, n5aVar.getProgress());
-                jwb.h(lvb.d6, null, linearLayout2);
-                linearLayout = linearLayout2;
-                view = linearLayout;
-                break;
-            case 9:
-                jic jicVar2 = new jic(saveToGallerySettingsActivity.getParentActivity(), saveToGallerySettingsActivity.getResourceProvider());
-                if (uh3.D(saveToGallerySettingsActivity.b)) {
-                    M0 = kh7.s1(SaveToGallerySettingsActivity.Z(saveToGallerySettingsActivity)).X1(Long.valueOf(saveToGallerySettingsActivity.b));
-                } else {
-                    M0 = kh7.s1(SaveToGallerySettingsActivity.a0(saveToGallerySettingsActivity)).M0(Long.valueOf(-saveToGallerySettingsActivity.b));
-                }
-                jicVar2.a(null, M0);
-                jwb.h(lvb.d6, saveToGallerySettingsActivity.getResourceProvider(), jicVar2);
-                jicVar = jicVar2;
-                view = jicVar;
-                break;
-            case 10:
-                jicVar = new mja(viewGroup.getContext(), (io9) null);
-                view = jicVar;
-                break;
+            }
+            xz0 xz0Var2 = new xz0(this.f.b, this.b);
+            xz0Var.c = a;
+            xz0Var.d = xz0Var2;
         }
-        return wx6.h(view, view, -1, -2);
+        return Math.min(i, (int) (this.f.b - this.g));
     }
 }

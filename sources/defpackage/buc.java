@@ -1,28 +1,37 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class buc implements ValueAnimator.AnimatorUpdateListener {
+import org.telegram.messenger.voip.VoIPService;
+public final class buc implements Runnable {
     public final byte a;
-    public final cuc b;
+    public final VoIPService b;
 
-    public buc(cuc cucVar, byte b) {
+    public buc(VoIPService voIPService, byte b) {
         this.a = b;
-        this.b = cucVar;
+        this.b = voIPService;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        cuc cucVar = this.b;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                cucVar.getClass();
-                cucVar.R = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cucVar.a(cucVar.S, cucVar.T);
+                VoIPService.z(voIPService);
+                return;
+            case 1:
+                VoIPService.h(voIPService);
+                return;
+            case 2:
+                VoIPService.e1(voIPService);
+                return;
+            case 3:
+                VoIPService.r1(voIPService);
+                return;
+            case 4:
+                VoIPService.H0(voIPService);
                 return;
             default:
-                cucVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cucVar.invalidate();
+                VoIPService.m0(voIPService);
                 return;
         }
     }

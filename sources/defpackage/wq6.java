@@ -1,18 +1,22 @@
 package defpackage;
+public abstract class wq6 extends lj2 {
+    public final long s;
 
-import android.os.Bundle;
-public interface wq6 {
-    void a(int i, f63 f63Var, long j, int i2);
+    public wq6(l93 l93Var, r93 r93Var, or4 or4Var, int i, Object obj, long j, long j2, long j3, String str) {
+        super(l93Var, r93Var, 1, or4Var, i, obj, j, j2, str);
+        or4Var.getClass();
+        this.s = j3;
+    }
 
-    void b(int i, int i2, int i3, long j);
+    public long b() {
+        long j = this.s;
+        if (j == -1) {
+            return -1L;
+        }
+        return j + 1;
+    }
 
-    void c();
-
-    void flush();
-
-    void setParameters(Bundle bundle);
-
-    void shutdown();
-
-    void start();
+    public boolean d() {
+        throw null;
+    }
 }

@@ -1,10 +1,14 @@
 package defpackage;
-public final class v60 implements gx7 {
+public final class v60 implements nx7 {
     public static final v60 a = new Object();
-    public static final ud4 b = ud4.c("trigger");
+    public static final yd4 b = yd4.c("key");
+    public static final yd4 c = yd4.c("value");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ((hx7) obj2).e(b, ((j90) ((c13) obj)).a);
+        e13 e13Var = (e13) obj;
+        ox7 ox7Var = (ox7) obj2;
+        ox7Var.a(b, ((k90) e13Var).a);
+        ox7Var.a(c, ((k90) e13Var).b);
     }
 }

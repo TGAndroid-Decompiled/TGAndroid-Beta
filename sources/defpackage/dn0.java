@@ -1,85 +1,77 @@
 package defpackage;
 
-import android.view.View;
-import android.view.animation.Interpolator;
-public final class dn0 implements sa4 {
-    public final int a;
-    public final sa4 b;
-    public Interpolator c;
-    public long d;
-    public float e;
-    public boolean f;
-    public ta4 h;
+import android.os.Bundle;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PrivacyControlActivity;
+public final class dn0 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final long c;
 
-    public dn0(int i, sa4 sa4Var, Interpolator interpolator, long j, boolean z) {
-        float f;
-        this.a = i;
-        this.b = sa4Var;
-        this.c = interpolator;
-        this.d = j;
-        this.f = z;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        this.e = f;
+    public dn0(int i, long j, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = j;
     }
 
     @Override
-    public final void A(int i, float f, float f2, ta4 ta4Var) {
-        if (this.e != f) {
-            this.e = f;
-            this.b.A(this.a, f, -1.0f, null);
-        }
-    }
-
-    @Override
-    public final void J(float f, int i) {
-        this.b.J(f, this.a);
-    }
-
-    public final void a(boolean z, boolean z2) {
-        float f;
-        if (this.f != z || !z2) {
-            this.f = z;
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            ta4 ta4Var = this.h;
-            if (z2) {
-                if (ta4Var == null) {
-                    ta4 ta4Var2 = new ta4(0, this, this.c, this.d, this.e);
-                    this.h = ta4Var2;
-                    ta4Var = ta4Var2;
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        int i = this.b;
+        switch (b) {
+            case 0:
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    S.presentFragment(gw1.fa(i, j));
+                    return;
                 }
-                ta4Var.a(f);
                 return;
-            }
-            if (ta4Var != null) {
-                ta4Var.c(f);
-            }
-            float f2 = this.e;
-            if (f2 != f) {
-                int i = (f2 > f ? 1 : (f2 == f ? 0 : -1));
-                int i2 = this.a;
-                sa4 sa4Var = this.b;
-                if (i != 0) {
-                    this.e = f;
-                    sa4Var.A(i2, f, -1.0f, null);
+            case 1:
+                vea.B(i).q0(tea.b("/privacy", this.c, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                return;
+            case 2:
+                try {
+                    SQLitePreparedStatement executeFast = gk7.a0(i).b.executeFast("REPLACE INTO search_recent VALUES(?, ?)");
+                    executeFast.requery();
+                    executeFast.bindLong(1, j);
+                    executeFast.bindInteger(2, (int) (System.currentTimeMillis() / 1000));
+                    executeFast.step();
+                    executeFast.dispose();
+                    return;
+                } catch (Exception e) {
+                    if4.g(e, true);
+                    return;
                 }
-                sa4Var.J(f, i2);
-            }
+            default:
+                e S2 = LaunchActivity.S();
+                if (S2 != null) {
+                    if (j >= 0) {
+                        S2.presentFragment(new PrivacyControlActivity(10, false));
+                        return;
+                    }
+                    long j2 = -j;
+                    if (se2.V(qh7.s1(i).M0(Long.valueOf(j2)))) {
+                        S2.presentFragment(new eq8(j2));
+                        return;
+                    }
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("chat_id", j2);
+                    bundle.putInt("type", 3);
+                    wh2 wh2Var = new wh2(bundle);
+                    wh2Var.B0(qh7.s1(i).N0(j2));
+                    S2.presentFragment(wh2Var);
+                    return;
+                }
+                return;
         }
     }
 
-    public dn0(int i, sa4 sa4Var, j63 j63Var, long j) {
-        this(i, sa4Var, j63Var, j, false);
-    }
-
-    public dn0(long j, View view, Interpolator interpolator) {
-        this(0, new cn0(view), interpolator, j, false);
+    public dn0(long j, int i, byte b) {
+        this.a = b;
+        this.c = j;
+        this.b = i;
     }
 }

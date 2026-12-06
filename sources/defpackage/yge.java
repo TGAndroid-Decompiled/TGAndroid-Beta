@@ -1,12 +1,17 @@
 package defpackage;
-public final class yge {
-    public final Object a;
-    public final Object b;
-    public final Object c;
+public final class yge implements nx7 {
+    public static final yge a = new Object();
 
-    public yge(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+    static {
+        pvb.y(pvb.o(nld.class, new gkd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

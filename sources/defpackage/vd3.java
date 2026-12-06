@@ -1,74 +1,31 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-public final class vd3 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final wd3 b;
-    public final ViewPropertyAnimator c;
-    public final View d;
-    public final yd3 e;
+import java.util.concurrent.Executor;
+public final class vd3 extends t74 implements Executor {
+    public static final vd3 c = new rz2();
+    public static final rz2 d;
 
-    public vd3(yd3 yd3Var, wd3 wd3Var, ViewPropertyAnimator viewPropertyAnimator, View view, byte b) {
-        this.a = b;
-        this.e = yd3Var;
-        this.b = wd3Var;
-        this.c = viewPropertyAnimator;
-        this.d = view;
+    static {
+        qhc qhcVar = qhc.c;
+        int i = tob.a;
+        if (64 >= i) {
+            i = 64;
+        }
+        d = qhcVar.e(j8f.b(i, 12, "kotlinx.coroutines.io.parallelism"));
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        yd3 yd3Var = this.e;
-        View view = this.d;
-        ViewPropertyAnimator viewPropertyAnimator = this.c;
-        wd3 wd3Var = this.b;
-        switch (b) {
-            case 0:
-                viewPropertyAnimator.setListener(null);
-                view.setAlpha(1.0f);
-                if (yd3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                ue9 ue9Var = wd3Var.a;
-                yd3Var.O();
-                yd3Var.d(wd3Var.a);
-                yd3Var.B.remove(wd3Var.a);
-                yd3Var.G();
-                return;
-            default:
-                viewPropertyAnimator.setListener(null);
-                view.setAlpha(1.0f);
-                if (yd3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                ue9 ue9Var2 = wd3Var.b;
-                yd3Var.O();
-                yd3Var.d(wd3Var.b);
-                yd3Var.B.remove(wd3Var.b);
-                yd3Var.G();
-                return;
-        }
+    public final void close() {
+        throw new IllegalStateException("Cannot be invoked on Dispatchers.IO");
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                ue9 ue9Var = this.b.a;
-                return;
-            default:
-                ue9 ue9Var2 = this.b.b;
-                return;
-        }
+    public final void execute(Runnable runnable) {
+        c(c54.a, runnable);
+    }
+
+    @Override
+    public final String toString() {
+        return "Dispatchers.IO";
     }
 }

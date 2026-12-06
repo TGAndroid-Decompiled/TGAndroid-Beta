@@ -1,77 +1,69 @@
 package defpackage;
 
-import java.util.List;
-import java.util.Map;
-public final class il5 extends nl5 {
-    public final byte d;
+import android.net.Uri;
+import j$.util.Objects;
+import java.util.ArrayList;
+public final class il5 {
+    public final String a;
+    public final Uri b;
+    public final Uri c;
+    public final long d;
     public final long e;
-    public final boolean f;
-    public final boolean g;
-    public final long h;
+    public final long f;
+    public final long g;
+    public final ArrayList h;
     public final boolean i;
-    public final int j;
+    public final long j;
     public final long k;
-    public final int l;
-    public final long m;
-    public final long n;
+    public final ys5 l;
+    public final ys5 m;
+    public final ig9 n;
     public final boolean o;
-    public final boolean p;
-    public final kt3 q;
-    public final rs5 r;
-    public final rs5 s;
-    public final vs5 t;
-    public final long u;
-    public final hl5 v;
-    public final rs5 w;
-    public final fl5 x;
+    public final String p;
+    public final String q;
+    public final long r;
+    public final long s;
+    public final String t;
 
-    public il5(int i, String str, List list, long j, boolean z, long j2, boolean z2, int i2, long j3, int i3, long j4, long j5, boolean z3, boolean z4, boolean z5, kt3 kt3Var, List list2, List list3, hl5 hl5Var, Map map, List list4, fl5 fl5Var) {
-        super(str, list, z3);
-        long j6;
-        this.d = i;
-        this.h = j2;
-        this.g = z;
-        this.i = z2;
-        this.j = i2;
-        this.k = j3;
-        this.l = i3;
-        this.m = j4;
-        this.n = j5;
-        this.o = z4;
-        this.p = z5;
-        this.q = kt3Var;
-        this.r = rs5.q(list2);
-        this.s = rs5.q(list3);
-        this.t = vs5.b(map);
-        this.w = rs5.q(list4);
-        this.x = fl5Var;
-        if (!list3.isEmpty()) {
-            dl5 dl5Var = (dl5) oye.b(list3);
-            j6 = dl5Var.e + dl5Var.c;
-            this.u = j6;
-        } else if (!list2.isEmpty()) {
-            fl5 fl5Var2 = (fl5) oye.b(list2);
-            j6 = fl5Var2.e + fl5Var2.c;
-            this.u = j6;
-        } else {
-            this.u = 0L;
-            j6 = 0;
-        }
-        long j7 = -9223372036854775807L;
-        if (j != -9223372036854775807L) {
-            if (j >= 0) {
-                j7 = Math.min(j6, j);
-            } else {
-                j7 = Math.max(0L, j6 + j);
-            }
-        }
-        this.e = j7;
-        this.f = j >= 0;
-        this.v = hl5Var;
+    public il5(String str, Uri uri, Uri uri2, long j, long j2, long j3, long j4, ArrayList arrayList, boolean z, long j5, long j6, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, boolean z2, String str2, String str3, long j7, long j8, String str4) {
+        u4f.f(uri == null ? uri2 != null : uri2 == null);
+        this.a = str;
+        this.b = uri;
+        this.c = uri2;
+        this.d = j;
+        this.e = j2;
+        this.f = j3;
+        this.g = j4;
+        this.h = arrayList;
+        this.i = z;
+        this.j = j5;
+        this.k = j6;
+        this.l = ys5.q(arrayList2);
+        this.m = ys5.q(arrayList3);
+        this.n = ys5.w(new g23((byte) 25), arrayList4);
+        this.o = z2;
+        this.p = str2;
+        this.q = str3;
+        this.r = j7;
+        this.s = j8;
+        this.t = str4;
     }
 
-    @Override
-    public final Object a(List list) {
-        return this;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof il5) {
+                il5 il5Var = (il5) obj;
+                if (this.d == il5Var.d && this.e == il5Var.e && this.f == il5Var.f && this.g == il5Var.g && this.i == il5Var.i && this.j == il5Var.j && this.k == il5Var.k && this.o == il5Var.o && this.r == il5Var.r && this.s == il5Var.s && this.a.equals(il5Var.a) && Objects.equals(this.b, il5Var.b) && Objects.equals(this.c, il5Var.c) && this.h.equals(il5Var.h) && Objects.equals(this.l, il5Var.l) && Objects.equals(this.m, il5Var.m) && Objects.equals(this.n, il5Var.n) && Objects.equals(this.p, il5Var.p) && Objects.equals(this.q, il5Var.q) && Objects.equals(this.t, il5Var.t)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c, Long.valueOf(this.d), Long.valueOf(this.e), Long.valueOf(this.f), Long.valueOf(this.g), this.h, Boolean.valueOf(this.i), Long.valueOf(this.j), Long.valueOf(this.k), this.l, this.m, this.n, Boolean.valueOf(this.o), this.p, this.q, Long.valueOf(this.r), Long.valueOf(this.s), this.t);
     }
 }

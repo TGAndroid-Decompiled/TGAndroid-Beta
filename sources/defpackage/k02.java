@@ -2,221 +2,287 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
+import android.graphics.Typeface;
+import android.os.SystemClock;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.view.View;
-import java.util.HashSet;
-public final class k02 extends View implements evb {
-    public LinearGradient E;
-    public int F;
-    public int G;
-    public int H;
-    public int I;
-    public int J;
-    public pm0 a;
-    public pm0 b;
-    public int c;
-    public int d;
-    public h35 e;
-    public int f;
-    public int h;
-    public final Paint n;
-    public LinearGradient r;
-    public LinearGradient s;
-    public hvb w;
-    public final Paint x;
-    public LinearGradient y;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class k02 extends View {
+    public StaticLayout E;
+    public float F;
+    public TextPaint G;
+    public final float H;
+    public float I;
+    public final ChatActivityEnterView J;
+    public boolean a;
+    public boolean b;
+    public String c;
+    public long d;
+    public long e;
+    public long f;
+    public long h;
+    public long n;
+    public boolean r;
+    public final SpannableStringBuilder s;
+    public final SpannableStringBuilder w;
+    public SpannableStringBuilder x;
+    public StaticLayout y;
 
-    public k02(Context context) {
+    public k02(ChatActivityEnterView chatActivityEnterView, Context context) {
         super(context);
-        this.n = new Paint();
-        this.x = new Paint();
+        this.J = chatActivityEnterView;
+        this.s = new SpannableStringBuilder();
+        this.w = new SpannableStringBuilder();
+        this.x = new SpannableStringBuilder();
+        this.H = ul.M(15.0f);
     }
 
-    public final void a() {
-        this.a.setBounds(0, 0, getMeasuredWidth(), this.c);
-        this.b.setBounds(0, getMeasuredHeight() - this.d, getMeasuredWidth(), getMeasuredHeight());
-        this.s = null;
-        this.r = null;
+    public final void a(long j) {
+        this.a = true;
+        long currentTimeMillis = System.currentTimeMillis() - j;
+        this.d = currentTimeMillis;
+        this.h = j;
+        this.f = currentTimeMillis;
+        invalidate();
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(this.f));
-    }
-
-    public final LinearGradient b(boolean z) {
-        int i = this.h;
-        int o = mo2.o(i, (Color.alpha(i) << 1) / 3);
-        int o2 = mo2.o(this.h, 0);
-        if (z) {
-            return new LinearGradient(0.0f, 0.0f, 0.0f, this.c, new int[]{i, o, o2}, new float[]{0.0f, 0.82f, 1.0f}, Shader.TileMode.CLAMP);
+    public final void b() {
+        if (this.a) {
+            this.a = false;
+            if (this.d > 0) {
+                this.e = System.currentTimeMillis();
+            }
+            invalidate();
         }
-        return new LinearGradient(0.0f, getMeasuredHeight() - this.d, 0.0f, getMeasuredHeight(), new int[]{o2, o, i}, new float[]{0.0f, 0.18f, 1.0f}, Shader.TileMode.CLAMP);
+        this.f = 0L;
     }
 
-    public final void c(jm0 jm0Var, mm0 mm0Var) {
-        hm0 c = jm0Var.c(this, null, false);
-        c.q(mm0Var);
-        pm0 pm0Var = new pm0(c);
-        this.a = pm0Var;
-        pm0Var.b(-pl.M(30.0f), true);
-        hm0 c2 = jm0Var.c(this, null, false);
-        c2.q(mm0Var);
-        pm0 pm0Var2 = new pm0(c2);
-        this.b = pm0Var2;
-        pm0Var2.b(pl.M(30.0f), true);
+    public float getLeftProperty() {
+        return this.I;
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        Paint paint;
-        super.onDraw(canvas);
-        if (lvb.g1(this.w)) {
-            int w0 = lvb.w0(null, lvb.Ca, false);
-            int w02 = lvb.w0(null, lvb.Da, false);
-            int measuredHeight = getMeasuredHeight();
-            if (this.y == null || this.G != w0 || this.F != w02 || this.H != this.c || this.I != this.d || this.J != measuredHeight) {
-                this.G = w0;
-                this.F = w02;
-                this.H = this.c;
-                this.I = this.d;
-                this.J = measuredHeight;
-                int[] iArr = {w0, w02, mo2.o(w02, 0)};
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                this.y = new LinearGradient(0.0f, 0.0f, 0.0f, Math.max(1, this.c), iArr, new float[]{0.0f, 0.557f, 1.0f}, tileMode);
-                this.E = new LinearGradient(0.0f, measuredHeight, 0.0f, measuredHeight - Math.max(1, this.d), iArr, new float[]{0.0f, 0.557f, 1.0f}, tileMode);
-            }
-            int i = this.c;
-            Paint paint2 = this.x;
-            if (i > 0 && this.a.H > 0) {
-                paint2.setShader(this.y);
-                paint2.setAlpha(this.a.H);
-                canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.c, paint2);
-            }
-            if (this.d > 0) {
-                paint2.setShader(this.E);
-                paint2.setAlpha(255);
-                canvas2 = canvas;
-                canvas2.drawRect(0.0f, measuredHeight - this.d, getMeasuredWidth(), measuredHeight, paint2);
+        long j;
+        long j2;
+        SpannableStringBuilder spannableStringBuilder;
+        long min;
+        String str;
+        int threadMessageId;
+        int i;
+        int i2;
+        TextPaint textPaint = this.G;
+        ChatActivityEnterView chatActivityEnterView = this.J;
+        if (textPaint == null) {
+            TextPaint textPaint2 = new TextPaint(1);
+            this.G = textPaint2;
+            textPaint2.setTextSize(ul.M(14.0f));
+            this.G.setTypeface(ul.o());
+            this.G.setFontFeatureSettings("tnum");
+            TextPaint textPaint3 = this.G;
+            int i3 = svb.G6;
+            int i4 = ChatActivityEnterView.W7;
+            textPaint3.setColor(chatActivityEnterView.I0(i3));
+        }
+        long currentTimeMillis = System.currentTimeMillis();
+        if (this.a) {
+            if (this.r) {
+                j = this.h;
             } else {
-                canvas2 = canvas;
+                j = currentTimeMillis - this.d;
             }
         } else {
-            canvas2 = canvas;
-            this.a.draw(canvas2);
-            this.b.draw(canvas2);
+            j = this.e - this.d;
         }
-        if (Color.alpha(this.h) != 0) {
-            int i2 = this.c;
-            Paint paint3 = this.n;
-            if (i2 > 0 && this.a.H > 0) {
-                LinearGradient linearGradient = this.r;
-                if (linearGradient == null) {
-                    linearGradient = b(true);
-                    this.r = linearGradient;
-                }
-                paint3.setShader(linearGradient);
-                paint3.setAlpha(this.a.H);
-                paint = paint3;
-                canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.c, paint);
+        long j3 = j / 1000;
+        int i5 = ((int) (j % 1000)) / 10;
+        long j4 = 0;
+        if (chatActivityEnterView.d1 && j >= 59500 && !this.b) {
+            chatActivityEnterView.s3 = -1.0f;
+            e02 e02Var = chatActivityEnterView.O3;
+            if (chatActivityEnterView.P) {
+                i2 = Integer.MAX_VALUE;
             } else {
-                paint = paint3;
+                i2 = 0;
             }
-            if (this.d > 0) {
-                LinearGradient linearGradient2 = this.s;
-                if (linearGradient2 == null) {
-                    linearGradient2 = b(false);
-                    this.s = linearGradient2;
+            e02Var.R1(3, 0, i2, chatActivityEnterView.n7, 0L, true);
+            iy1 iy1Var = chatActivityEnterView.K0;
+            chatActivityEnterView.n7 = 0L;
+            iy1Var.setEffect(0L);
+            this.b = true;
+        }
+        if (this.a && currentTimeMillis > this.f + 5000) {
+            this.f = currentTimeMillis;
+            qh7 s1 = qh7.s1(chatActivityEnterView.R);
+            long j5 = chatActivityEnterView.F3;
+            threadMessageId = chatActivityEnterView.getThreadMessageId();
+            long j6 = threadMessageId;
+            if (chatActivityEnterView.d1) {
+                i = 7;
+            } else {
+                i = 1;
+            }
+            s1.Q4(i, 0, j5, j6, null);
+        }
+        long j7 = (int) j3;
+        Typeface typeface = ul.a;
+        StringBuilder sb = new StringBuilder();
+        long j8 = j7 / 60;
+        if (j8 >= 60) {
+            sb.append(j8 / 60);
+            sb.append(":");
+            ul.q2(j8 % 60, sb);
+            sb.append(":");
+            ul.q2(j7 % 60, sb);
+            sb.append(",");
+            sb.append(i5 / 10);
+        } else {
+            sb.append(j8);
+            sb.append(":");
+            ul.q2(j7 % 60, sb);
+            sb.append(",");
+            sb.append(i5 / 10);
+        }
+        String sb2 = sb.toString();
+        if (sb2.length() >= 3 && (str = this.c) != null && str.length() >= 3 && sb2.length() == this.c.length() && sb2.charAt(sb2.length() - 3) != this.c.charAt(sb2.length() - 3)) {
+            int length = sb2.length();
+            SpannableStringBuilder spannableStringBuilder2 = this.s;
+            spannableStringBuilder2.clear();
+            SpannableStringBuilder spannableStringBuilder3 = this.w;
+            spannableStringBuilder3.clear();
+            this.x.clear();
+            spannableStringBuilder2.append((CharSequence) sb2);
+            spannableStringBuilder3.append((CharSequence) this.c);
+            this.x.append((CharSequence) sb2);
+            int i6 = -1;
+            int i7 = -1;
+            int i8 = 0;
+            int i9 = 0;
+            int i10 = 0;
+            while (true) {
+                j2 = j4;
+                if (i8 >= length - 1) {
+                    break;
                 }
-                paint.setShader(linearGradient2);
-                paint.setAlpha(255);
-                canvas.drawRect(0.0f, getMeasuredHeight() - this.d, getMeasuredWidth(), getMeasuredHeight(), paint);
+                if (this.c.charAt(i8) != sb2.charAt(i8)) {
+                    if (i10 == 0) {
+                        i7 = i8;
+                    }
+                    i10++;
+                    if (i9 != 0) {
+                        h03 h03Var = new h03((byte) 1);
+                        if (i8 == length - 2) {
+                            i9++;
+                        }
+                        int i11 = i9 + i6;
+                        spannableStringBuilder2.setSpan(h03Var, i6, i11, 33);
+                        spannableStringBuilder3.setSpan(h03Var, i6, i11, 33);
+                        i9 = 0;
+                    }
+                } else {
+                    if (i9 == 0) {
+                        i6 = i8;
+                    }
+                    i9++;
+                    if (i10 != 0) {
+                        this.x.setSpan(new h03((byte) 1), i7, i10 + i7, 33);
+                        i10 = 0;
+                    }
+                }
+                i8++;
+                j4 = j2;
+            }
+            if (i9 != 0) {
+                h03 h03Var2 = new h03((byte) 1);
+                int i12 = i9 + i6 + 1;
+                spannableStringBuilder2.setSpan(h03Var2, i6, i12, 33);
+                spannableStringBuilder3.setSpan(h03Var2, i6, i12, 33);
+            }
+            if (i10 != 0) {
+                this.x.setSpan(new h03((byte) 1), i7, i10 + i7, 33);
+            }
+            TextPaint textPaint4 = this.G;
+            int measuredWidth = getMeasuredWidth();
+            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+            this.y = new StaticLayout(spannableStringBuilder2, textPaint4, measuredWidth, alignment, 1.0f, 0.0f, false);
+            this.E = new StaticLayout(spannableStringBuilder3, this.G, getMeasuredWidth(), alignment, 1.0f, 0.0f, false);
+            this.F = 1.0f;
+        } else {
+            j2 = 0;
+            SpannableStringBuilder spannableStringBuilder4 = this.x;
+            if (spannableStringBuilder4 == null) {
+                spannableStringBuilder4 = new SpannableStringBuilder(sb2);
+                this.x = spannableStringBuilder4;
+            }
+            if (spannableStringBuilder4.length() != 0 && this.x.length() == sb2.length()) {
+                this.x.replace(spannableStringBuilder.length() - 1, this.x.length(), (CharSequence) sb2, (sb2.length() - 1) - (sb2.length() - this.x.length()), sb2.length());
+            } else {
+                this.x.clear();
+                this.x.append((CharSequence) sb2);
             }
         }
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        a();
-    }
-
-    public void setFadeHeightBottom(int i) {
-        this.b.b(i, true);
-    }
-
-    public void setFadeHeightTop(int i) {
-        this.a.b(-i, true);
-    }
-
-    public void setFadeTopAlpha(int i) {
-        pm0 pm0Var = this.a;
-        if (pm0Var.H != i) {
-            pm0Var.H = i;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j9 = this.n;
+        if (j9 == j2) {
+            min = 16;
+        } else {
+            min = Math.min(50L, elapsedRealtime - j9);
+        }
+        this.n = elapsedRealtime;
+        float f = this.F;
+        if (f != 0.0f) {
+            float f2 = f - (((float) min) / 116.0f);
+            this.F = f2;
+            if (f2 < 0.0f) {
+                this.F = 0.0f;
+            }
+        }
+        float measuredHeight = getMeasuredHeight() / 2;
+        if (this.F == 0.0f) {
+            this.x.clearSpans();
+            StaticLayout staticLayout = new StaticLayout(this.x, this.G, getMeasuredWidth(), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            canvas.save();
+            to9.n(staticLayout.getHeight(), 2.0f, measuredHeight, 0.0f, canvas);
+            staticLayout.draw(canvas);
+            canvas.restore();
+            this.I = staticLayout.getLineWidth(0) + 0.0f;
+        } else {
+            StaticLayout staticLayout2 = this.y;
+            float f3 = this.H;
+            if (staticLayout2 != null) {
+                canvas.save();
+                this.G.setAlpha((int) ((1.0f - this.F) * 255.0f));
+                canvas.translate(0.0f, (measuredHeight - (this.y.getHeight() / 2.0f)) - (this.F * f3));
+                this.y.draw(canvas);
+                canvas.restore();
+            }
+            if (this.E != null) {
+                canvas.save();
+                this.G.setAlpha((int) (this.F * 255.0f));
+                canvas.translate(0.0f, xg4.A(1.0f, this.F, f3, measuredHeight - (this.E.getHeight() / 2.0f)));
+                this.E.draw(canvas);
+                canvas.restore();
+            }
+            canvas.save();
+            this.G.setAlpha(255);
+            StaticLayout staticLayout3 = new StaticLayout(this.x, this.G, getMeasuredWidth(), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            to9.n(staticLayout3.getHeight(), 2.0f, measuredHeight, 0.0f, canvas);
+            staticLayout3.draw(canvas);
+            canvas.restore();
+            this.I = staticLayout3.getLineWidth(0) + 0.0f;
+        }
+        this.c = sb2;
+        if ((this.a || this.F != 0.0f) && !this.r) {
             invalidate();
         }
     }
 
-    public void setFadeZoneBottom(int i) {
-        if (this.d != i) {
-            this.d = i;
-            a();
-            invalidate();
-        }
-    }
-
-    public void setFadeZoneTop(int i) {
-        if (this.c != i) {
-            this.c = i;
-            a();
-            invalidate();
-        }
-    }
-
-    public void setIgnoreFastWay(boolean z) {
-        this.a.G = z;
-        this.b.G = z;
-    }
-
-    public void setOverlayColor(int i) {
-        if (this.h != i) {
-            this.h = i;
-            this.s = null;
-            this.r = null;
-            invalidate();
-        }
-    }
-
-    public void setResourcesProvider(hvb hvbVar) {
-        this.w = hvbVar;
-    }
-
-    public void setup(jm0 jm0Var) {
-        c(jm0Var, null);
-    }
-
-    public void setupColorKey(int i) {
-        this.f = i;
-        if (this.e == null) {
-            h35 h35Var = new h35();
-            this.e = h35Var;
-            h35Var.a(lvb.w0(null, i, false));
-            h35 h35Var2 = this.e;
-            setup(new jm0(h35Var2, h35Var2, h35Var2));
-        }
-    }
-
-    @Override
-    public final void updateColors() {
-        int i;
-        h35 h35Var = this.e;
-        if (h35Var != null && (i = this.f) != -1) {
-            h35Var.a(lvb.w0(null, i, false));
-            invalidate();
-        }
+    public void setExternalFrameClock(boolean z) {
+        this.r = z;
+        this.n = SystemClock.elapsedRealtime();
+        invalidate();
     }
 }

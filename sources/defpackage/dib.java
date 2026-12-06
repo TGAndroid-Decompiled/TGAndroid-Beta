@@ -1,49 +1,30 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-public final class dib extends AnimatorListenerAdapter {
+import android.content.DialogInterface;
+public final class dib implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final bjb b;
+    public final kjb b;
 
-    public dib(bjb bjbVar, byte b) {
+    public dib(kjb kjbVar, byte b) {
         this.a = b;
-        this.b = bjbVar;
+        this.b = kjbVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        bjb bjbVar = this.b;
+        kjb kjbVar = this.b;
         switch (b) {
             case 0:
-                bjbVar.k2 = null;
-                bjbVar.r.setTranslationY(0.0f);
-                bjbVar.r.b(0.0f);
-                return;
-            case 1:
-                bjbVar.n.removeView(bjbVar.N0);
-                bjbVar.N0 = null;
-                bjbVar.o2 = null;
-                bjbVar.q2 = null;
-                x16 x16Var = bjbVar.d1.M;
-                boolean z = true;
-                if (bjbVar.g0 == 1) {
-                    z = false;
-                }
-                x16Var.b(z);
+                kjbVar.Y0.x(3, false);
+                kjbVar.r0 = null;
                 return;
             default:
-                lib libVar = bjbVar.E2;
-                if (libVar != null) {
-                    if (libVar.getParent() != null) {
-                        ((ViewGroup) bjbVar.E2.getParent()).removeView(bjbVar.E2);
-                    }
-                    bjbVar.E2 = null;
+                zib zibVar = kjbVar.Y0;
+                if (zibVar != null) {
+                    zibVar.x(4, false);
+                    return;
                 }
-                bjbVar.G2 = null;
-                super.onAnimationEnd(animator);
                 return;
         }
     }

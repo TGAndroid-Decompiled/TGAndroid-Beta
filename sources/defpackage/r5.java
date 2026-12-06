@@ -13,38 +13,38 @@ public final class r5 implements ValueAnimator.AnimatorUpdateListener {
 
     @Override
     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        r6 r6Var;
+        s6 s6Var;
         byte b = this.a;
         a aVar = this.b;
         switch (b) {
             case 0:
-                l79 l79Var = aVar.f1;
-                if (l79Var != null) {
-                    l79Var.run();
+                u79 u79Var = aVar.f1;
+                if (u79Var != null) {
+                    u79Var.run();
                     return;
                 }
                 return;
             case 1:
-                l79 l79Var2 = aVar.f1;
-                if (l79Var2 != null) {
-                    l79Var2.run();
+                u79 u79Var2 = aVar.f1;
+                if (u79Var2 != null) {
+                    u79Var2.run();
                     return;
                 }
                 return;
             case 2:
                 aVar.p0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 if (aVar.a != null && aVar.S0) {
-                    float M = pl.M(23.0f);
-                    float W1 = pl.W1(aVar.p0, pl.M(18.33f), pl.M(23.0f));
+                    float M = ul.M(23.0f);
+                    float W1 = ul.W1(aVar.p0, ul.M(18.33f), ul.M(23.0f));
                     aVar.a.t(W1, M, M, W1);
                     aVar.invalidate();
                 }
-                if (aVar.Q0 && (r6Var = aVar.F) != null) {
-                    r6Var.setTranslationX(-pl.T1(pl.M(10.0f), pl.M(5.0f), aVar.p0));
+                if (aVar.Q0 && (s6Var = aVar.F) != null) {
+                    s6Var.setTranslationX(-ul.T1(ul.M(10.0f), ul.M(5.0f), aVar.p0));
                 }
-                l79 l79Var3 = aVar.f1;
-                if (l79Var3 != null) {
-                    l79Var3.run();
+                u79 u79Var3 = aVar.f1;
+                if (u79Var3 != null) {
+                    u79Var3.run();
                     return;
                 }
                 return;

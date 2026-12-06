@@ -1,12 +1,47 @@
 package defpackage;
+public final class o1b {
+    public final byte a;
+    public final byte b;
+    public float c;
 
-import org.telegram.tgnet.tl.TL_stars;
-public final class o1b extends k1b {
-    public final TL_stars.starGiftAttributePattern c;
+    public o1b(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
 
-    public o1b(TL_stars.starGiftAttributePattern stargiftattributepattern) {
-        this.a = stargiftattributepattern.name;
-        this.b = stargiftattributepattern.getRarityPermille();
-        this.c = stargiftattributepattern;
+    public final float a(int i) {
+        byte b = this.b;
+        byte b2 = this.a;
+        if (b == i) {
+            if (b2 == i) {
+                return 1.0f;
+            }
+            return this.c;
+        } else if (b2 == i) {
+            return 1.0f - this.c;
+        } else {
+            return 0.0f;
+        }
+    }
+
+    public final boolean b(int i) {
+        if (this.a != i && this.b != i) {
+            return false;
+        }
+        return true;
+    }
+
+    public final boolean c(int i) {
+        if (this.b == i) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean d(int i) {
+        if (this.b == i) {
+            return true;
+        }
+        return false;
     }
 }

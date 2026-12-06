@@ -1,28 +1,20 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.StickersActivity;
-public final class jbb extends ndc {
-    public final StickersActivity b;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public final class jbb extends CharacterStyle implements UpdateAppearance {
+    public final int a;
+    public final nvb b;
 
-    public jbb(StickersActivity stickersActivity) {
-        this.b = stickersActivity;
+    public jbb(int i, nvb nvbVar) {
+        this.a = i;
+        this.b = nvbVar;
     }
 
     @Override
-    public final void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z) {
-        int i;
-        StickersActivity stickersActivity = this.b;
-        i = ((e) stickersActivity).currentAccount;
-        sw6.d0(i).i2(stickersActivity.getParentActivity(), stickerSetCovered, 2, this.b, false, false);
-    }
-
-    @Override
-    public final void h(TLRPC.StickerSetCovered stickerSetCovered) {
-        int i;
-        StickersActivity stickersActivity = this.b;
-        i = ((e) stickersActivity).currentAccount;
-        sw6.d0(i).i2(stickersActivity.getParentActivity(), stickerSetCovered, 0, this.b, false, false);
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(svb.w0(this.a, this.b));
+        textPaint.setUnderlineText(true);
     }
 }

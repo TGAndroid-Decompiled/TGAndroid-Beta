@@ -1,8 +1,12 @@
 package defpackage;
 
-import java.io.Closeable;
-public interface n36 extends Closeable, o76, e08 {
-    @Override
-    @ly7(f76.ON_DESTROY)
-    void close();
+import android.graphics.PointF;
+public final class n36 {
+    public final PointF a;
+    public final int b;
+
+    public n36(PointF pointF, int i) {
+        this.a = pointF;
+        this.b = i;
+    }
 }

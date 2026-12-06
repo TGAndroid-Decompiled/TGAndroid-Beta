@@ -1,81 +1,67 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-public final class rr6 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final long c;
-    public final int d;
-    public final Object e;
+import android.os.Handler;
+import android.os.Message;
+import android.os.SystemClock;
+import android.view.Surface;
+public final class rr6 implements Handler.Callback {
+    public final Handler a;
+    public final sr6 b;
 
-    public rr6(Object obj, int i, long j, int i2, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.b = i;
-        this.c = j;
-        this.d = i2;
+    public rr6(sr6 sr6Var, ar6 ar6Var) {
+        this.b = sr6Var;
+        Handler q = dkc.q(this);
+        this.a = q;
+        ar6Var.m(this, q);
+    }
+
+    public final void a(long j) {
+        boolean z;
+        Surface surface;
+        sr6 sr6Var = this.b;
+        bec becVar = sr6Var.c1;
+        if (this == sr6Var.Q1 && sr6Var.c0 != null) {
+            if (j == Long.MAX_VALUE) {
+                sr6Var.M0 = true;
+                return;
+            }
+            try {
+                sr6Var.I0(j);
+                foc focVar = sr6Var.L1;
+                if (!focVar.equals(foc.d) && !focVar.equals(sr6Var.M1)) {
+                    sr6Var.M1 = focVar;
+                    becVar.v(focVar);
+                }
+                sr6Var.O0.e++;
+                rmc rmcVar = sr6Var.f1;
+                if (rmcVar.e != 3) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                rmcVar.e = 3;
+                rmcVar.k.getClass();
+                rmcVar.g = dkc.T(SystemClock.elapsedRealtime());
+                if (z && (surface = sr6Var.v1) != null) {
+                    becVar.t(surface);
+                    sr6Var.y1 = true;
+                }
+                sr6Var.n0(j);
+            } catch (j84 e) {
+                sr6Var.N0 = e;
+            }
+        }
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                MediaController mediaController = (MediaController) this.e;
-                int i = this.b;
-                long j = this.c;
-                int i2 = this.d;
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                mediaController.H1 = null;
-                if (mediaController.I1) {
-                    MediaController.l0(true);
-                    TLRPC.TL_document tL_document = new TLRPC.TL_document();
-                    mediaController.g1 = tL_document;
-                    tL_document.file_reference = new byte[0];
-                    tL_document.dc_id = Integer.MIN_VALUE;
-                    tL_document.id = tla.p();
-                    mediaController.g1.user_id = nic.h(i).e();
-                    mediaController.g1.mime_type = "audio/ogg";
-                    tla.x();
-                    try {
-                        s30 s30Var = new s30(a.b, ze4.A(1), new cs6(mediaController));
-                        mediaController.G1 = s30Var;
-                        if (s30Var.c()) {
-                            if (e21.a) {
-                                ef4.b("AudioRecorderV2 selected: account=" + i + ", dialog=" + j + ", guid=" + i2);
-                                return;
-                            }
-                            return;
-                        }
-                        throw new IllegalStateException("Unable to start AudioRecorderV2");
-                    } catch (Exception e) {
-                        ef4.e("AudioRecorderV2 failed", e);
-                        rt7.f(mediaController.i1).k(159, Integer.valueOf(mediaController.h1));
-                        mediaController.u(false);
-                        return;
-                    }
-                }
-                return;
-            default:
-                ak7 ak7Var = (ak7) this.e;
-                int i3 = this.b;
-                long j2 = this.c;
-                int i4 = this.d;
-                try {
-                    SQLiteDatabase sQLiteDatabase = ak7Var.b;
-                    Locale locale = Locale.US;
-                    sQLiteDatabase.executeFast("UPDATE OR REPLACE widget_state SET mid = " + i3 + " WHERE uid = " + j2 + " AND mid = " + i4).stepThis().dispose();
-                    SQLiteDatabase sQLiteDatabase2 = ak7Var.b;
-                    sQLiteDatabase2.executeFast("UPDATE OR REPLACE widget_heights SET mid = " + i3 + " WHERE uid = " + j2 + " AND mid = " + i4).stepThis().dispose();
-                    return;
-                } catch (Exception e2) {
-                    ak7Var.p(e2, true);
-                    return;
-                }
+    public final boolean handleMessage(Message message) {
+        if (message.what != 0) {
+            return false;
         }
+        int i = message.arg1;
+        int i2 = message.arg2;
+        String str = dkc.a;
+        a(((i & 4294967295L) << 32) | (i2 & 4294967295L));
+        return true;
     }
 }

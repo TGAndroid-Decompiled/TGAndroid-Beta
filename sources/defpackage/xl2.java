@@ -1,51 +1,49 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-public final class xl2 extends wl2 {
-    public SpannableStringBuilder c;
+import java.util.ArrayList;
+import org.telegram.messenger.support.LongSparseIntArray;
+public final class xl2 implements Runnable {
+    public final byte a = 0;
+    public final boolean b;
+    public final int c;
+    public final long d;
+    public final int e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
 
-    @Override
-    public final int getSpanEnd(Object obj) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.getSpanEnd(obj);
-        }
-        return super.getSpanEnd(obj);
+    public xl2(gm2 gm2Var, long j, dm2 dm2Var, int i, int i2, boolean z, et4 et4Var) {
+        this.f = gm2Var;
+        this.d = j;
+        this.h = dm2Var;
+        this.c = i;
+        this.e = i2;
+        this.b = z;
+        this.n = et4Var;
     }
 
     @Override
-    public final int getSpanFlags(Object obj) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.getSpanFlags(obj);
-        }
-        return super.getSpanFlags(obj);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xl2.run():void");
     }
 
-    @Override
-    public final int getSpanStart(Object obj) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.getSpanStart(obj);
-        }
-        return super.getSpanStart(obj);
+    public xl2(yw6 yw6Var, boolean z, ArrayList arrayList, int i, long j, int i2, Runnable runnable) {
+        this.f = yw6Var;
+        this.b = z;
+        this.h = arrayList;
+        this.c = i;
+        this.d = j;
+        this.e = i2;
+        this.n = runnable;
     }
 
-    @Override
-    public final Object[] getSpans(int i, int i2, Class cls) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.getSpans(i, i2, cls);
-        }
-        return super.getSpans(i, i2, cls);
-    }
-
-    @Override
-    public final int nextSpanTransition(int i, int i2, Class cls) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.nextSpanTransition(i, i2, cls);
-        }
-        return super.nextSpanTransition(i, i2, cls);
+    public xl2(xv7 xv7Var, LongSparseIntArray longSparseIntArray, ArrayList arrayList, long j, int i, int i2, boolean z) {
+        this.f = xv7Var;
+        this.h = longSparseIntArray;
+        this.n = arrayList;
+        this.d = j;
+        this.c = i;
+        this.e = i2;
+        this.b = z;
     }
 }

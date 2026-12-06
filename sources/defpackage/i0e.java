@@ -1,15 +1,16 @@
 package defpackage;
 
-import java.lang.ref.PhantomReference;
-import java.lang.ref.ReferenceQueue;
-import java.util.Set;
-public final class i0e extends PhantomReference {
-    public final Set a;
-    public final fw b;
+import android.os.Build;
+public abstract class i0e {
+    public static final int a;
 
-    public i0e(ek2 ek2Var, ReferenceQueue referenceQueue, Set set, fw fwVar) {
-        super(ek2Var, referenceQueue);
-        this.a = set;
-        this.b = fwVar;
+    static {
+        int i;
+        if (Build.VERSION.SDK_INT >= 31) {
+            i = 33554432;
+        } else {
+            i = 0;
+        }
+        a = i;
     }
 }

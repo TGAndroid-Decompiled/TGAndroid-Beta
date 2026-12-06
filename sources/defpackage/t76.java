@@ -1,3 +1,3 @@
 package defpackage;
-public @interface t76 {
+public interface t76 {
 }

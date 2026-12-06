@@ -1,23 +1,28 @@
 package defpackage;
 
-import java.util.concurrent.CountDownLatch;
+import java.util.ArrayList;
 public final class ai7 implements Runnable {
     public final byte a;
-    public final ak7 b;
-    public final long c;
-    public final boolean[] d;
-    public final CountDownLatch e;
+    public final gk7 b;
+    public final ArrayList c;
+    public final boolean d;
 
-    public ai7(ak7 ak7Var, long j, boolean[] zArr, CountDownLatch countDownLatch, byte b) {
-        this.a = b;
-        this.b = ak7Var;
-        this.c = j;
-        this.d = zArr;
-        this.e = countDownLatch;
+    public ai7(gk7 gk7Var, boolean z, ArrayList arrayList) {
+        this.a = (byte) 2;
+        this.b = gk7Var;
+        this.d = z;
+        this.c = arrayList;
     }
 
     @Override
     public final void run() {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.ai7.run():void");
+    }
+
+    public ai7(gk7 gk7Var, ArrayList arrayList, boolean z, byte b) {
+        this.a = b;
+        this.b = gk7Var;
+        this.c = arrayList;
+        this.d = z;
     }
 }

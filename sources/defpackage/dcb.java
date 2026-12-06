@@ -1,28 +1,18 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.NumberTextView;
-public final class dcb implements TextWatcher {
-    public final NumberTextView a;
-    public final ccb b;
+import android.content.Context;
+import android.view.View;
+public final class dcb extends nab {
+    public final ecb P;
 
-    public dcb(NumberTextView numberTextView, ccb ccbVar) {
-        this.a = numberTextView;
-        this.b = ccbVar;
+    public dcb(ecb ecbVar, Context context, nvb nvbVar) {
+        super(nvbVar, context, false);
+        this.P = ecbVar;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        this.a.a(50 - Character.codePointCount(editable, 0, editable.length()), true);
-        this.b.setErrorText(null);
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void onMeasure(int i, int i2) {
+        icb icbVar = this.P.r;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(icbVar.E1, 1073741824), View.MeasureSpec.makeMeasureSpec(icbVar.E1, 1073741824));
     }
 }

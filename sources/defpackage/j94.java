@@ -1,34 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-public final class j94 extends ahc {
-    public final byte Q;
+import java.util.List;
+public interface j94 {
+    boolean a(int i, long j);
 
-    public j94(td9 td9Var, Context context, int i, int i2, boolean z, yjc yjcVar, hvb hvbVar, byte b) {
-        super(td9Var, context, i, i2, z, yjcVar, hvbVar);
-        this.Q = b;
-    }
+    void b(long j, long j2, long j3, List list, xq6[] xq6VarArr);
 
-    @Override
-    public final boolean D(ue9 ue9Var) {
-        switch (this.Q) {
-            case 0:
-                return false;
-            default:
-                return super.D(ue9Var);
-        }
-    }
+    l9c c();
 
-    @Override
-    public final int I(int i) {
-        switch (this.Q) {
-            case 1:
-                if (i == lvb.i5) {
-                    return -15921907;
-                }
-                return lvb.v0(i, this.x);
-            default:
-                return super.I(i);
-        }
-    }
+    int d();
+
+    int e(or4 or4Var);
+
+    void enable();
+
+    void f();
+
+    boolean g(long j, lj2 lj2Var, List list);
+
+    void h(boolean z);
+
+    or4 i(int i);
+
+    int j(int i);
+
+    int k(long j, List list);
+
+    void l();
+
+    int length();
+
+    int m();
+
+    or4 n();
+
+    int o();
+
+    boolean p(int i, long j);
+
+    void q(float f);
+
+    Object r();
+
+    void s();
+
+    void t();
+
+    int u(int i);
 }

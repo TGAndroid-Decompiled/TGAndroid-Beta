@@ -1,33 +1,44 @@
 package defpackage;
 
-import android.view.animation.Interpolator;
-public final class fl implements Interpolator {
-    public final double a;
-    public final double b;
-    public final double c;
-    public final double d;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class fl extends CharacterStyle {
+    public final byte a;
+    public int b;
 
-    public fl(double d, double d2, double d3, double d4) {
-        this.a = d;
-        this.b = d2;
-        this.c = d3;
-        this.d = d4;
+    public fl() {
+        this.a = (byte) 2;
+        this.b = 0;
     }
 
     @Override
-    public final float getInterpolation(float f) {
-        double exp;
-        double d = this.a;
-        int i = (d > 1.0d ? 1 : (d == 1.0d ? 0 : -1));
-        double d2 = this.d;
-        double d3 = this.b;
-        if (i < 0) {
-            double exp2 = Math.exp((-f) * d * d3);
-            double d4 = this.c * f;
-            exp = ((Math.sin(d4) * d2) + (Math.cos(d4) * 1.0d)) * exp2;
-        } else {
-            exp = Math.exp((-f) * d3) * ((d2 * f) + 1.0d);
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                textPaint.setUnderlineText(false);
+                textPaint.setTypeface(ul.o());
+                textPaint.setColor(this.b);
+                return;
+            case 1:
+                textPaint.setUnderlineText(false);
+                textPaint.setColor(this.b);
+                return;
+            case 2:
+                textPaint.setAlpha((int) ((this.b / 255.0f) * textPaint.getAlpha()));
+                return;
+            default:
+                textPaint.setColor(svb.r1(textPaint.getAlpha() / 255.0f, this.b));
+                return;
         }
-        return (float) (1.0d - exp);
+    }
+
+    public fl(int i, byte b) {
+        this.a = b;
+        this.b = i;
+    }
+
+    public fl(byte b, int i, boolean z) {
+        this.a = b;
+        this.b = i;
     }
 }

@@ -1,28 +1,33 @@
 package defpackage;
 
-import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 public final class do6 implements Runnable {
-    public final no6 a;
+    public final byte a;
+    public final to6 b;
+    public final TLRPC.TL_error c;
+    public final TLObject d;
 
-    public do6(no6 no6Var) {
-        this.a = no6Var;
+    public do6(to6 to6Var, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = to6Var;
+        this.c = tL_error;
+        this.d = tLObject;
     }
 
     @Override
     public final void run() {
-        no6 no6Var = this.a;
-        if (no6Var.b == null) {
-            return;
+        byte b = this.a;
+        TLObject tLObject = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        to6 to6Var = this.b;
+        switch (b) {
+            case 0:
+                to6Var.g0(tLObject, tL_error);
+                return;
+            default:
+                to6Var.getNotificationCenter().d(new do6(to6Var, tL_error, tLObject, (byte) 0));
+                return;
         }
-        for (int i = 0; i < no6Var.b.getChildCount(); i++) {
-            View childAt = no6Var.b.getChildAt(i);
-            if (childAt instanceof ko6) {
-                ko6 ko6Var = (ko6) childAt;
-                if (ko6Var.J) {
-                    ko6Var.b(ko6Var.n, ko6Var.r);
-                }
-            }
-        }
-        pl.f3(this, 500L);
     }
 }

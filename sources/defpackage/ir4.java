@@ -1,19 +1,16 @@
 package defpackage;
-
-import android.net.Uri;
-public final class ir4 {
-    public final Uri a;
-    public final int b;
+public final class ir4 implements fr4 {
+    public final yq4 a;
+    public final yq4 b;
     public final int c;
-    public final boolean d;
-    public final int e;
+    public final int d;
+    public final String e;
 
-    public ir4(Uri uri, int i, int i2, boolean z, int i3) {
-        uri.getClass();
-        this.a = uri;
-        this.b = i;
+    public ir4(yq4 yq4Var, yq4 yq4Var2, int i, int i2, String str) {
+        this.a = yq4Var;
+        this.b = yq4Var2;
+        this.d = i;
         this.c = i2;
-        this.d = z;
-        this.e = i3;
+        this.e = str;
     }
 }

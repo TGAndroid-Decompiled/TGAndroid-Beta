@@ -1,71 +1,50 @@
 package defpackage;
 
-import android.content.res.Resources;
-import android.os.Build;
-import android.util.Base64;
-import j$.util.Objects;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-public final class j50 implements vmb {
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpSender;
+import org.webrtc.TimestampAligner;
+public final class j50 implements pc6, ov2, NativeLifecycleLock.NativePointerCallable {
     public final byte a;
+    public final long b;
 
-    public j50(byte b) {
+    public j50(byte b, long j) {
         this.a = b;
+        this.b = j;
     }
 
     @Override
-    public final Object get() {
-        boolean z;
-        Object ql7Var;
+    public final void accept(Object obj) {
+        ((in8) obj).f(this.b);
+    }
+
+    @Override
+    public final Object call(long j) {
+        Boolean lambda$setTrack$0;
+        Long lambda$translateTimestamp$0;
         switch (this.a) {
-            case 0:
-                if (Build.VERSION.SDK_INT > 37 && Objects.equals(wjc.J("persist.audio.compressed_offload_implicit_aac"), "false")) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                return Boolean.valueOf(z);
-            case 1:
-                ExecutorService newSingleThreadExecutor = Executors.newSingleThreadExecutor();
-                if (newSingleThreadExecutor instanceof ql7) {
-                    return (ql7) newSingleThreadExecutor;
-                }
-                if (newSingleThreadExecutor instanceof ScheduledExecutorService) {
-                    ql7Var = new tl7((ScheduledExecutorService) newSingleThreadExecutor);
-                } else {
-                    ql7Var = new ql7(newSingleThreadExecutor);
-                }
-                return ql7Var;
             case 2:
-                byte[] bArr = new byte[12];
-                me3.i.nextBytes(bArr);
-                return Base64.encodeToString(bArr, 10);
+                return MediaStream.m(this.b, j);
             case 3:
-                return new de3(new ag0(), 50000, 1000, 50000, 50000, 1000, 1000, 2000, 1000, true, dg9.h);
+                return MediaStream.f(this.b, j);
             case 4:
-                String J = wjc.J("ro.vendor.api_level");
-                if (J == null) {
-                    J = "";
-                }
-                return kye.f(J);
+                return MediaStream.k(this.b, j);
             case 5:
-                Resources system = Resources.getSystem();
-                int i = system.getDisplayMetrics().widthPixels;
-                try {
-                    i = system.getDimensionPixelSize(system.getIdentifier("config_mediaMetadataBitmapMaxSize", "dimen", "android"));
-                } catch (Resources.NotFoundException unused) {
-                }
-                return Integer.valueOf(i);
-            case 6:
-                try {
-                    return Class.forName("androidx.media3.effect.DefaultVideoFrameProcessor$Factory$Builder");
-                } catch (Exception e) {
-                    rla.l(e);
-                    return null;
-                }
+                lambda$setTrack$0 = RtpSender.lambda$setTrack$0(this.b, j);
+                return lambda$setTrack$0;
             default:
-                throw new IllegalStateException();
+                lambda$translateTimestamp$0 = TimestampAligner.lambda$translateTimestamp$0(this.b, j);
+                return lambda$translateTimestamp$0;
+        }
+    }
+
+    @Override
+    public final void invoke(Object obj) {
+        x40 x40Var;
+        lc3 lc3Var = (lc3) obj;
+        nc3 nc3Var = lc3Var.a;
+        if (lc3Var == nc3Var.j && (x40Var = nc3Var.n) != null) {
+            x40Var.m(this.b);
         }
     }
 }

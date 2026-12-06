@@ -1,28 +1,16 @@
 package defpackage;
-public enum ope implements z0f {
-    UNKNOWN_FORMAT(0),
-    CONTACT_INFO(1),
-    EMAIL(2),
-    ISBN(3),
-    PHONE(4),
-    PRODUCT(5),
-    SMS(6),
-    TEXT(7),
-    URL(8),
-    WIFI(9),
-    GEO(10),
-    CALENDAR_EVENT(11),
-    DRIVER_LICENSE(12),
-    BOARDING_PASS(13);
-    
-    public final byte a;
 
-    ope(int i) {
-        this.a = i;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class ope implements IInterface {
+    public final IBinder a;
+
+    public ope(IBinder iBinder) {
+        this.a = iBinder;
     }
 
     @Override
-    public final String toString() {
-        return "<" + ope.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

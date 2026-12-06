@@ -1,127 +1,84 @@
 package defpackage;
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import java.util.ArrayList;
-public class j2b {
-    public boolean B;
-    public Matrix[] C;
-    public float[][] D;
-    public int[] E;
-    public float[] F;
-    public boolean G;
-    public boolean M;
-    public hvb O;
-    public long Q;
-    public long R;
-    public boolean g;
-    public boolean h;
-    public gkc l;
-    public boolean m;
-    public final short p;
-    public boolean q;
-    public int z;
-    public final RectF a = new RectF();
-    public final RectF b = new RectF();
-    public final RectF c = new RectF();
-    public Bitmap[] d = new Bitmap[3];
-    public boolean[] e = new boolean[3];
-    public boolean[] f = new boolean[3];
-    public final Paint i = new Paint();
-    public float j = 0.0f;
-    public float k = 0.0f;
-    public final ArrayList n = new ArrayList();
-    public float o = 1.0f;
-    public byte r = 14;
-    public byte s = 12;
-    public byte t = 10;
-    public float u = 0.85f;
-    public float v = 0.85f;
-    public float w = 0.9f;
-    public short x = 2000;
-    public short y = 1000;
-    public final float A = 1000.0f / pl.r;
-    public boolean H = false;
-    public boolean I = true;
-    public boolean J = false;
-    public boolean K = false;
-    public boolean L = true;
-    public int N = -1;
-    public int P = lvb.Lk;
-    public int S = 0;
+import android.graphics.Path;
+public final class j2b extends mr2 {
+    public final g61 c;
+    public final Paint d;
+    private final Path e;
+    public final long f;
+    public float h;
 
-    public j2b(int i) {
-        this.p = i;
-        this.B = i < 50;
+    public j2b(g61 g61Var, int i) {
+        super(g61Var);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        Path path = new Path();
+        this.e = path;
+        this.f = System.currentTimeMillis();
+        this.h = 1.0f;
+        this.c = g61Var;
+        ((Paint) this.b).setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setColor(i);
+        path.rewind();
+        path.moveTo(-ul.O(2.91f), ul.O(1.08f));
+        path.lineTo(0.0f, -ul.O(1.08f));
+        path.lineTo(ul.O(2.91f), ul.O(1.08f));
     }
 
-    public final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j2b.a():void");
-    }
-
-    public int b() {
-        int i = this.N;
-        int i2 = this.P;
-        hvb hvbVar = this.O;
-        if (i == 100) {
-            return mo2.o(lvb.v0(i2, hvbVar), 200);
-        }
-        return lvb.v0(i2, hvbVar);
-    }
-
-    public final void c() {
-        a();
-        boolean z = this.G;
-        short s = this.p;
-        if (z) {
-            int length = this.d.length;
-            this.C = new Matrix[length];
-            this.D = new float[length];
-            this.E = new int[length];
-            this.F = new float[length];
-            for (int i = 0; i < length; i++) {
-                this.C[i] = new Matrix();
-                this.D[i] = new float[s << 1];
-            }
-        }
-        ArrayList arrayList = this.n;
-        if (arrayList.isEmpty()) {
-            for (int i2 = 0; i2 < s; i2++) {
-                arrayList.add(new i2b(this));
-            }
-        }
-    }
-
-    public final void d(Canvas canvas) {
-        e(canvas, 1.0f);
-    }
-
-    public final void e(android.graphics.Canvas r19, float r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j2b.e(android.graphics.Canvas, float):void");
-    }
-
-    public final void f() {
-        long currentTimeMillis = System.currentTimeMillis();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.n;
-            if (i < arrayList.size()) {
-                ((i2b) arrayList.get(i)).b(currentTimeMillis);
-                i++;
+    @Override
+    public final void draw(Canvas canvas) {
+        float f;
+        Paint paint = (Paint) this.b;
+        paint.setAlpha((int) (this.h * 255.0f));
+        canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint);
+        float currentTimeMillis = ((float) ((System.currentTimeMillis() - this.f) % 400)) / 400.0f;
+        Paint paint2 = this.d;
+        int alpha = paint2.getAlpha();
+        paint2.setAlpha((int) (alpha * this.h));
+        paint2.setStrokeWidth(ul.O(1.33f));
+        canvas.save();
+        to9.n(iq1.g(1.166f, 2.0f, ul.O(2.16f) * 3.0f), 2.0f, getBounds().centerY(), getBounds().centerX(), canvas);
+        for (int i = 0; i < 4; i++) {
+            if (i == 0) {
+                f = 1.0f - currentTimeMillis;
+            } else if (i == 3) {
+                f = currentTimeMillis;
             } else {
-                return;
+                f = 1.0f;
             }
+            paint2.setAlpha((int) (f * 255.0f * this.h));
+            canvas.save();
+            float T1 = ul.T1(0.5f, 1.0f, f);
+            canvas.scale(T1, T1);
+            canvas.drawPath(this.e, paint2);
+            canvas.restore();
+            canvas.translate(0.0f, ul.O(3.3260002f) * f);
+        }
+        canvas.restore();
+        paint2.setAlpha(alpha);
+        g61 g61Var = this.c;
+        if (g61Var != null) {
+            g61Var.invalidate();
         }
     }
 
-    public final void g() {
-        int v0 = lvb.v0(this.P, this.O);
-        if (this.z != v0) {
-            this.z = v0;
-            a();
-        }
+    @Override
+    public final int getIntrinsicHeight() {
+        return ul.M(18.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return ul.M(18.0f);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.h = i / 255.0f;
     }
 }

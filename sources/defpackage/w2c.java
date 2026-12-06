@@ -1,31 +1,11 @@
 package defpackage;
-public enum w2c extends f4c {
+public enum w2c extends m4c {
     public w2c() {
-        super("Rcdata", 2);
+        super("ScriptDataDoubleEscapeEnd", 32);
     }
 
     @Override
-    public final void c(p1c p1cVar, jl1 jl1Var) {
-        char i = jl1Var.i();
-        if (i != 0) {
-            if (i != '&') {
-                if (i != '<') {
-                    if (i != 65535) {
-                        p1cVar.h(jl1Var.g('&', '<', 0));
-                        return;
-                    } else {
-                        p1cVar.g(new h1c());
-                        return;
-                    }
-                }
-                p1cVar.a(f4c.s);
-                return;
-            }
-            p1cVar.a(f4c.d);
-            return;
-        }
-        p1cVar.m(this);
-        jl1Var.a();
-        p1cVar.f((char) 65533);
+    public final void c(w1c w1cVar, pl1 pl1Var) {
+        m4c.a(w1cVar, pl1Var, m4c.L, m4c.S);
     }
 }

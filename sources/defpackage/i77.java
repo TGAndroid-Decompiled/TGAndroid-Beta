@@ -1,20 +1,13 @@
 package defpackage;
 
-import android.content.Context;
-public interface i77 {
-    boolean b(jlb jlbVar);
+import android.transition.Transition;
+import android.widget.PopupWindow;
+public abstract class i77 {
+    public static void a(PopupWindow popupWindow, Transition transition) {
+        popupWindow.setEnterTransition(transition);
+    }
 
-    boolean c();
-
-    boolean d(s67 s67Var);
-
-    void f(o67 o67Var, boolean z);
-
-    void h(h77 h77Var);
-
-    boolean i(s67 s67Var);
-
-    void j();
-
-    void k(Context context, o67 o67Var);
+    public static void b(PopupWindow popupWindow, Transition transition) {
+        popupWindow.setExitTransition(transition);
+    }
 }

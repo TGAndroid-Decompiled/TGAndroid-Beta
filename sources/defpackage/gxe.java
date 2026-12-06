@@ -1,17 +1,21 @@
 package defpackage;
-public final class gxe implements gx7 {
-    public static final gxe a = new Object();
 
-    static {
-        wub.z(wub.q(fvd.class, new atd(1)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class gxe {
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
+        }
+        return null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
+    public static void b(Parcel parcel, Parcelable parcelable) {
+        if (parcelable != null) {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, 0);
+            return;
         }
-        throw new ClassCastException();
+        parcel.writeInt(0);
     }
 }

@@ -1,59 +1,47 @@
 package defpackage;
-public final class w4e implements t7e {
-    public final uvd a;
-    public final hbe b;
-    public final jsd c;
+public final class w4e extends q4e {
+    public static final w4e e = new w4e(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
 
-    public w4e(hbe hbeVar, jsd jsdVar, uvd uvdVar) {
-        this.b = hbeVar;
-        jsdVar.getClass();
-        this.c = jsdVar;
-        this.a = uvdVar;
+    public w4e(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
     }
 
     @Override
-    public final Object a() {
-        return ((svd) this.a.a(5)).c();
+    public final Object get(int i) {
+        sef.a(i, this.d);
+        Object obj = this.c[i];
+        obj.getClass();
+        return obj;
     }
 
     @Override
-    public final void b(Object obj) {
-        this.b.getClass();
-        ((uvd) obj).zzjp.d = false;
-        this.c.getClass();
-        zt2.t(obj);
-        throw null;
+    public final int h(Object[] objArr) {
+        Object[] objArr2 = this.c;
+        int i = this.d;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 
     @Override
-    public final void c(java.lang.Object r7, byte[] r8, int r9, int r10, defpackage.tnd r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.w4e.c(java.lang.Object, byte[], int, int, tnd):void");
+    public final int i() {
+        return this.d;
     }
 
     @Override
-    public final void d(uvd uvdVar, uvd uvdVar2) {
-        e8e.a(this.b, uvdVar, uvdVar2);
+    public final boolean k() {
+        return false;
     }
 
     @Override
-    public final int e(uvd uvdVar) {
-        this.b.getClass();
-        return uvdVar.zzjp.hashCode();
+    public final Object[] l() {
+        return this.c;
     }
 
     @Override
-    public final boolean f(uvd uvdVar, uvd uvdVar2) {
-        this.b.getClass();
-        if (!uvdVar.zzjp.equals(uvdVar2.zzjp)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean g(Object obj) {
-        this.c.getClass();
-        zt2.t(obj);
-        throw null;
+    public final int size() {
+        return this.d;
     }
 }

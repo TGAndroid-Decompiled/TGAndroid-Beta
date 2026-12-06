@@ -1,39 +1,26 @@
 package defpackage;
 
-import android.os.Bundle;
-public final class fgd implements d45, e45 {
-    public final no a;
-    public final boolean b;
-    public oed c;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class fgd extends c4 {
+    public static final Parcelable.Creator<fgd> CREATOR = new eed((byte) 12);
+    public final int a;
+    public final wu2 b;
+    public final ogd c;
 
-    public fgd(no noVar, boolean z) {
-        this.a = noVar;
-        this.b = z;
+    public fgd(int i, wu2 wu2Var, ogd ogdVar) {
+        this.a = i;
+        this.b = wu2Var;
+        this.c = ogdVar;
     }
 
     @Override
-    public final void onConnected(Bundle bundle) {
-        n4f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnected(bundle);
-    }
-
-    @Override
-    public final void onConnectionFailed(su2 su2Var) {
-        no noVar = this.a;
-        boolean z = this.b;
-        n4f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        oed oedVar = this.c;
-        oedVar.a.lock();
-        try {
-            oedVar.m.y1(su2Var, noVar, z);
-        } finally {
-            oedVar.a.unlock();
-        }
-    }
-
-    @Override
-    public final void onConnectionSuspended(int i) {
-        n4f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnectionSuspended(i);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        u6f.k(parcel, 2, this.b, i);
+        u6f.k(parcel, 3, this.c, i);
+        u6f.s(parcel, r);
     }
 }

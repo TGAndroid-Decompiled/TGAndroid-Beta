@@ -1,32 +1,33 @@
 package defpackage;
 
-import android.view.Surface;
-public final class bx9 implements iy9 {
-    public final cx9 a;
-    public final iy9 b;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_phone;
+public final class bx9 implements NativeInstance.PayloadCallback, NativeInstance.VideoSourcesCallback {
+    public final fx9 a;
 
-    public bx9(cx9 cx9Var, iy9 iy9Var) {
-        this.a = cx9Var;
-        this.b = iy9Var;
+    public bx9(fx9 fx9Var) {
+        this.a = fx9Var;
     }
 
     @Override
-    public final void a(int i, int i2) {
-        if (this.a.W != i || this.a.X != i2) {
-            this.a.W = i;
-            this.a.X = i2;
-            pl.e3(new ax9(this, (byte) 0));
+    public final void run(long j, int[] iArr) {
+        fx9 fx9Var = this.a;
+        if (fx9Var.P == null) {
+            return;
         }
-        this.b.a(i, i2);
+        TL_phone.getGroupParticipants getgroupparticipants = new TL_phone.getGroupParticipants();
+        getgroupparticipants.call = fx9Var.f;
+        getgroupparticipants.offset = "";
+        int i = 0;
+        while (i < iArr.length) {
+            i = xg4.g(iArr[i], i, 1, getgroupparticipants.sources);
+        }
+        ConnectionsManager.getInstance(fx9Var.e).sendRequest(getgroupparticipants, new jd7(fx9Var, iArr, j, (byte) 15));
     }
 
     @Override
-    public final boolean b() {
-        return this.b.b();
-    }
-
-    @Override
-    public final Surface getSurface() {
-        return this.b.getSurface();
+    public final void run(int i, String str) {
+        this.a.s(i, str);
     }
 }

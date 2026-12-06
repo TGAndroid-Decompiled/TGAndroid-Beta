@@ -1,18 +1,12 @@
 package defpackage;
-public enum bxe {
-    BROADCAST_ACTION_UNSPECIFIED(0),
-    PURCHASES_UPDATED_ACTION(1),
-    LOCAL_PURCHASES_UPDATED_ACTION(2),
-    ALTERNATIVE_BILLING_ACTION(3);
-    
-    public final byte a;
 
-    bxe(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final String toString() {
-        return Integer.toString(this.a);
+import android.content.SharedPreferences;
+public abstract class bxe {
+    public static void a() {
+        SharedPreferences.Editor edit = qh7.e1().edit();
+        for (wk5 wk5Var : wk5.values()) {
+            edit.remove(wk5Var.a);
+        }
+        edit.apply();
     }
 }

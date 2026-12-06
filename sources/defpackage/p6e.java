@@ -1,44 +1,102 @@
 package defpackage;
-public abstract class p6e {
-    public static Object a(int i) {
-        if (i >= 2 && i <= 1073741824 && Integer.highestOneBit(i) == i) {
-            if (i <= 256) {
-                return new byte[i];
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class p6e extends c4 {
+    public static final Parcelable.Creator<p6e> CREATOR = new tbe((byte) 2);
+    public final hof a;
+    public byte[] b;
+    public final int[] c;
+    public final String[] d;
+    public final int[] e;
+    public final byte[][] f;
+    public final l94[] h;
+    public final boolean n;
+    public final vpe r;
+
+    public p6e(hof hofVar, byte[] bArr, int[] iArr, String[] strArr, int[] iArr2, byte[][] bArr2, boolean z, l94[] l94VarArr) {
+        this.a = hofVar;
+        this.b = bArr;
+        this.c = iArr;
+        this.d = strArr;
+        this.r = null;
+        this.e = iArr2;
+        this.f = bArr2;
+        this.h = l94VarArr;
+        this.n = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof p6e) {
+            p6e p6eVar = (p6e) obj;
+            if (o3f.a(this.a, p6eVar.a) && Arrays.equals(this.b, p6eVar.b) && Arrays.equals(this.c, p6eVar.c) && Arrays.equals(this.d, p6eVar.d) && o3f.a(this.r, p6eVar.r) && o3f.a(null, null) && o3f.a(null, null) && Arrays.equals(this.e, p6eVar.e) && Arrays.deepEquals(this.f, p6eVar.f) && Arrays.equals(this.h, p6eVar.h) && this.n == p6eVar.n) {
+                return true;
             }
-            if (i <= 65536) {
-                return new short[i];
-            }
-            return new int[i];
         }
-        zf6.i(io9.j(i, "must be power of 2 between 2^1 and 2^30: "));
-        return null;
+        return false;
     }
 
-    public static int b(int i, int i2, int i3) {
-        return (i & (~i3)) | (i2 & i3);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.r, null, null, this.e, this.f, this.h, Boolean.valueOf(this.n)});
     }
 
-    public static int c(java.lang.Object r9, java.lang.Object r10, int r11, java.lang.Object r12, int[] r13, java.lang.Object[] r14, java.lang.Object[] r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p6e.c(java.lang.Object, java.lang.Object, int, java.lang.Object, int[], java.lang.Object[], java.lang.Object[]):int");
-    }
-
-    public static int d(int i, Object obj) {
-        if (obj instanceof byte[]) {
-            return ((byte[]) obj)[i] & 255;
-        }
-        if (obj instanceof short[]) {
-            return ((short[]) obj)[i] & 65535;
-        }
-        return ((int[]) obj)[i];
-    }
-
-    public static void e(int i, int i2, Object obj) {
-        if (obj instanceof byte[]) {
-            ((byte[]) obj)[i] = (byte) i2;
-        } else if (obj instanceof short[]) {
-            ((short[]) obj)[i] = (short) i2;
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("LogEventParcelable[");
+        sb.append(this.a);
+        sb.append(", LogEventBytes: ");
+        byte[] bArr = this.b;
+        if (bArr == null) {
+            str = null;
         } else {
-            ((int[]) obj)[i] = i2;
+            str = new String(bArr);
         }
+        sb.append(str);
+        sb.append(", TestCodes: ");
+        sb.append(Arrays.toString(this.c));
+        sb.append(", MendelPackages: ");
+        sb.append(Arrays.toString(this.d));
+        sb.append(", LogEvent: ");
+        sb.append(this.r);
+        sb.append(", ExtensionProducer: null, VeProducer: null, ExperimentIDs: ");
+        sb.append(Arrays.toString(this.e));
+        sb.append(", ExperimentTokens: ");
+        sb.append(Arrays.toString(this.f));
+        sb.append(", ExperimentTokensParcelables: ");
+        sb.append(Arrays.toString(this.h));
+        sb.append(", AddPhenotypeExperimentTokens: ");
+        sb.append(this.n);
+        sb.append("]");
+        return sb.toString();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.k(parcel, 2, this.a, i);
+        u6f.c(parcel, 3, this.b);
+        u6f.g(parcel, 4, this.c);
+        u6f.m(parcel, 5, this.d);
+        u6f.g(parcel, 6, this.e);
+        u6f.d(parcel, 7, this.f);
+        u6f.q(parcel, 8, 4);
+        parcel.writeInt(this.n ? 1 : 0);
+        u6f.o(parcel, 9, this.h, i);
+        u6f.s(parcel, r);
+    }
+
+    public p6e(hof hofVar, vpe vpeVar) {
+        this.a = hofVar;
+        this.r = vpeVar;
+        this.c = null;
+        this.d = null;
+        this.e = null;
+        this.f = null;
+        this.h = null;
+        this.n = true;
     }
 }

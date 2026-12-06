@@ -1,38 +1,14 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.a;
-public final class iz0 extends a {
-    public final bua I1;
-    public final mz0 J1;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+public interface iz0 {
+    Context getContext();
 
-    public iz0(mz0 mz0Var, Context context, bua buaVar) {
-        super(context, null);
-        this.J1 = mz0Var;
-        this.I1 = buaVar;
-    }
+    RectF getRect();
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        mz0 mz0Var = this.J1;
-        if (mz0Var.B1 && mz0Var.C1) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
+    void setDrawingFromOverlay(boolean z);
 
-    @Override
-    public final void setAlpha(float f) {
-        if (getAlpha() != f) {
-            super.setAlpha(f);
-            this.I1.invalidate();
-        }
-    }
-
-    @Override
-    public final void setTag(Object obj) {
-        super.setTag(obj);
-        this.J1.Q0();
-    }
+    float y(Canvas canvas, RectF rectF, float f, RectF rectF2, float f2);
 }

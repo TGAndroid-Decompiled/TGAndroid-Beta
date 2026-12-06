@@ -1,70 +1,43 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
+import android.content.SharedPreferences;
 import org.telegram.tgnet.TLRPC;
-public final class qg7 {
-    public static int q = 10;
-    public int a;
-    public String b;
-    public int d;
-    public volatile int e;
-    public int f;
-    public int g;
-    public int m;
-    public boolean n;
-    public final int o;
-    public boolean p;
-    public ArrayList c = new ArrayList();
-    public ArrayList h = new ArrayList();
-    public ArrayList i = new ArrayList();
-    public final LongSparseIntArray j = new LongSparseIntArray();
-    public final ArrayList k = new ArrayList();
-    public final ArrayList l = new ArrayList();
+public final class qg7 extends f81 {
+    public final qh7 e;
 
-    public qg7() {
-        int i = q;
-        q = i + 1;
-        this.o = i;
+    public qg7(qh7 qh7Var) {
+        this.e = qh7Var;
     }
 
-    public final boolean a(k5 k5Var, long j) {
-        TLRPC.Dialog dialog = (TLRPC.Dialog) kh7.s1(k5Var.a).T.f(j);
-        if (dialog == null) {
-            return false;
-        }
-        return b(k5Var, j, dialog, false);
+    @Override
+    public final boolean b(Object obj) {
+        Integer num = (Integer) obj;
+        return true;
     }
 
-    public final boolean b(defpackage.k5 r10, long r11, org.telegram.tgnet.TLRPC.Dialog r13, boolean r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qg7.b(k5, long, org.telegram.tgnet.TLRPC$Dialog, boolean):boolean");
+    @Override
+    public final void e(int i, Object obj, fkc fkcVar) {
+        Integer num = (Integer) obj;
+        this.e.getMessagesStorage().a.b(new mg7(i, (f) fkcVar, (byte) 1));
     }
 
-    public final boolean c() {
-        int i = this.g;
-        int i2 = kh7.u5;
-        if ((i & 512) > 0) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void f(int i, Object obj, long j, e81 e81Var) {
+        Integer num = (Integer) obj;
+        TLRPC.TL_messages_getAvailableEffects tL_messages_getAvailableEffects = new TLRPC.TL_messages_getAvailableEffects();
+        tL_messages_getAvailableEffects.hash = (int) j;
+        this.e.getConnectionsManager().sendRequest(tL_messages_getAvailableEffects, new ng7(e81Var, (byte) 1));
     }
 
-    public final boolean d() {
-        if (this.a == 0) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void g(int i, Object obj, Object obj2) {
+        Integer num = (Integer) obj;
+        gk7.a0(i).a.b(new kn3(i, (TLRPC.messages_AvailableEffects) obj2, (byte) 27));
     }
 
-    public final boolean e() {
-        if (c()) {
-            int i = this.g;
-            int i2 = kh7.u5;
-            if ((i & 1024) > 0) {
-                return true;
-            }
-            return false;
-        }
-        return false;
+    @Override
+    public final void h(int i, long j) {
+        SharedPreferences.Editor edit = this.e.a4.edit();
+        edit.putLong("effects_last_" + i, j).apply();
     }
 }

@@ -1,22 +1,8 @@
 package defpackage;
-public final class hwd {
-    public static final hwd c;
-    public static final hwd d;
-    public final boolean a;
-    public final RuntimeException b;
+public interface hwd {
+    public static final int D = 0;
 
     static {
-        if (zwd.f) {
-            d = null;
-            c = null;
-            return;
-        }
-        d = new hwd(false, null);
-        c = new hwd(true, null);
-    }
-
-    public hwd(boolean z, RuntimeException runtimeException) {
-        this.a = z;
-        this.b = runtimeException;
+        uvd.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", fxe.PURCHASES_UPDATED_ACTION, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", fxe.LOCAL_PURCHASES_UPDATED_ACTION, "com.android.vending.billing.ALTERNATIVE_BILLING", fxe.ALTERNATIVE_BILLING_ACTION}, null);
     }
 }

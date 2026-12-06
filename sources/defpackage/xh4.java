@@ -1,28 +1,29 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class xh4 extends FrameLayout {
-    public ImageView a;
-    public TextView b;
-    public int c;
-    public boolean d;
-    public Boolean e;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class xh4 implements RequestDelegate {
+    public final byte a;
+    public final vi4 b;
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        TextView textView = this.b;
-        super.onDraw(canvas);
-        if (this.d) {
-            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), lvb.j0);
-        }
+    public xh4(vi4 vi4Var, byte b) {
+        this.a = b;
+        this.b = vi4Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(48.0f), 1073741824));
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        vi4 vi4Var = this.b;
+        switch (b) {
+            case 0:
+                ul.e3(new h24(vi4Var, tLObject, (byte) 29));
+                return;
+            default:
+                vi4Var.getClass();
+                ul.e3(new ix2(vi4Var, tL_error, tLObject, (byte) 29));
+                return;
+        }
     }
 }

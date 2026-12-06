@@ -1,81 +1,36 @@
 package defpackage;
 
 import android.view.View;
-import android.view.Window;
-public class uad extends rbf {
-    public final Window a;
-    public final vp8 b;
+import android.view.WindowInsets;
+public class uad extends tad {
+    public static final zad r;
 
-    public uad(Window window, vp8 vp8Var) {
-        this.a = window;
-        this.b = vp8Var;
+    static {
+        WindowInsets windowInsets;
+        windowInsets = WindowInsets.CONSUMED;
+        r = zad.h(null, windowInsets);
+    }
+
+    public uad(zad zadVar, WindowInsets windowInsets) {
+        super(zadVar, windowInsets);
     }
 
     @Override
-    public final void a() {
-        for (int i = 1; i <= 512; i <<= 1) {
-            if ((519 & i) != 0) {
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i == 8) {
-                            ((mc9) this.b.b).l();
-                        }
-                    } else {
-                        f(2);
-                    }
-                } else {
-                    f(4);
-                }
-            }
-        }
+    public uu5 f(int i) {
+        return uu5.c(this.c.getInsets(xad.a(i)));
     }
 
     @Override
-    public final void c(boolean z) {
-        if (z) {
-            Window window = this.a;
-            window.clearFlags(67108864);
-            window.addFlags(Integer.MIN_VALUE);
-            f(8192);
-            return;
-        }
-        g(8192);
+    public uu5 g(int i) {
+        return uu5.c(this.c.getInsetsIgnoringVisibility(xad.a(i)));
     }
 
     @Override
-    public final void d() {
-        this.a.getDecorView().setTag(356039078, 2);
-        g(2048);
-        f(4096);
+    public boolean p(int i) {
+        return this.c.isVisible(xad.a(i));
     }
 
     @Override
-    public final void e() {
-        for (int i = 1; i <= 512; i <<= 1) {
-            if ((519 & i) != 0) {
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i == 8) {
-                            ((mc9) this.b.b).p();
-                        }
-                    } else {
-                        g(2);
-                    }
-                } else {
-                    g(4);
-                    this.a.clearFlags(1024);
-                }
-            }
-        }
-    }
-
-    public final void f(int i) {
-        View decorView = this.a.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
-    }
-
-    public final void g(int i) {
-        View decorView = this.a.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
+    public final void d(View view) {
     }
 }

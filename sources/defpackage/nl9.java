@@ -1,28 +1,46 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class nl9 extends qfc {
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class nl9 extends Binder implements lp5 {
     public static final int b = 0;
+    public final ol9 a;
 
-    static {
-        qfc.h(new qfc());
+    public nl9(ol9 ol9Var) {
+        this.a = ol9Var;
+        attachInterface(this, lp5.h);
     }
 
     @Override
-    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
-        ((ol9) view).h((kl0) rfcVar.H, (xo9) rfcVar.I);
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        Object obj;
+        String str = lp5.h;
+        if (i >= 1 && i <= 16777215) {
+            parcel.enforceInterface(str);
+        }
+        if (i == 1598968902) {
+            parcel2.writeString(str);
+            return true;
+        } else if (i != 1) {
+            return super.onTransact(i, parcel, parcel2, i2);
+        } else {
+            int readInt = parcel.readInt();
+            Parcelable.Creator creator = Bundle.CREATOR;
+            if (parcel.readInt() != 0) {
+                obj = creator.createFromParcel(parcel);
+            } else {
+                obj = null;
+            }
+            this.a.a(readInt, (Bundle) obj);
+            return true;
+        }
     }
 
     @Override
-    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
-        ol9 ol9Var = new ol9(i, hvbVar, context);
-        ol9Var.setBackground(new kn9(lvb.v0(lvb.d6, hvbVar)));
-        return ol9Var;
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
+    public final IBinder asBinder() {
+        return this;
     }
 }

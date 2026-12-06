@@ -1,193 +1,484 @@
 package defpackage;
 
-import android.graphics.Color;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.text.TextPaint;
-import java.util.Locale;
-import org.json.JSONObject;
-public abstract class k9d {
-    public static final int[] a = {lvb.ra, lvb.Vc, lvb.ee, lvb.Xc, lvb.Nd};
-    public static final int[] b = {lvb.rb, lvb.Wc, lvb.jc, lvb.Yc, lvb.Tb};
-    public static final int[] c = {lvb.ub, lvb.vb, lvb.wb};
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import org.telegram.utils.twidget.p;
+import org.telegram.utils.twidget.z;
+public final class k9d {
+    public boolean A;
+    public boolean B;
+    public boolean C;
+    public boolean D;
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public byte H;
+    public int I;
+    public float J;
+    public float K;
+    public int L;
+    public long M;
+    public float N;
+    public float O;
+    public float P;
+    public float Q;
+    public int R;
+    public final j9d a;
+    public final float b;
+    public final Handler c = new Handler(Looper.getMainLooper());
+    public final Paint d;
+    public final Matrix e;
+    public final float[] f;
+    public final float[] g;
+    private final Path h;
+    public final RectF i;
+    public final float[] j;
+    public final i9d k;
+    public final i9d l;
+    public final p m;
+    public final i9d n;
+    public o9d o;
+    public f9d p;
+    public boolean q;
+    public boolean r;
+    public long s;
+    public long t;
+    public float u;
+    public float v;
+    public boolean w;
+    public boolean x;
+    public boolean y;
+    public boolean z;
 
-    public static String a(hvb hvbVar, boolean z) {
-        boolean o;
-        int[] iArr;
-        int i;
-        Object obj;
-        String str = "light";
-        if (hvbVar != null) {
-            o = hvbVar.b();
-        } else {
-            o = lvb.I.o();
-        }
-        if (z) {
-            iArr = b;
-        } else {
-            iArr = a;
-        }
-        try {
-            int b2 = b(hvbVar, z);
-            if (o) {
-                i = -16777216;
-            } else {
-                i = -1;
+    public k9d(j9d j9dVar, float f) {
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.e = new Matrix();
+        this.f = new float[9];
+        this.g = new float[7];
+        this.h = new Path();
+        this.i = new RectF();
+        this.j = new float[8];
+        this.k = new Runnable(this) {
+            public final k9d b;
+
+            {
+                this.b = this;
             }
-            int v = lvb.v(i, b2);
-            int v0 = lvb.v0(iArr[1], hvbVar);
-            int v02 = lvb.v0(iArr[2], hvbVar);
-            int v03 = lvb.v0(iArr[3], hvbVar);
-            int v04 = lvb.v0(iArr[4], hvbVar);
-            int v05 = lvb.v0(lvb.Fi, hvbVar);
-            int v06 = lvb.v0(lvb.Ji, hvbVar);
-            int v2 = lvb.v(v, lvb.p1(0.1f, v04));
-            JSONObject jSONObject = new JSONObject();
-            jSONObject.put("bg_color", c(v, v));
-            jSONObject.put("text_color", c(v0, v));
-            jSONObject.put("hint_color", c(v02, v));
-            jSONObject.put("link_color", c(v03, v));
-            jSONObject.put("button_color", c(v05, v));
-            jSONObject.put("button_text_color", c(v06, v05));
-            jSONObject.put("secondary_bg_color", c(v2, v));
-            jSONObject.put("accent_text_color", c(v04, v));
-            jSONObject.put("subtitle_text_color", c(v02, v));
-            jSONObject.put("destructive_text_color", c(lvb.v0(lvb.p7, hvbVar), v));
-            jSONObject.put("section_bg_color", c(v, v));
-            jSONObject.put("section_header_text_color", c(v04, v));
-            jSONObject.put("section_separator_color", c(lvb.p1(0.12f, v0), v));
-            jSONObject.put("header_bg_color", c(v2, v));
-            jSONObject.put("bottom_bar_bg_color", c(v2, v));
-            JSONObject jSONObject2 = new JSONObject();
-            jSONObject2.put("text", c(v04, v));
-            JSONObject jSONObject3 = new JSONObject();
-            if (!o) {
-                obj = "light";
-            } else {
-                obj = "dark";
+
+            @Override
+            public final void run() {
+                f9d f9dVar;
+                byte b = r2;
+                k9d k9dVar = this.b;
+                switch (b) {
+                    case 0:
+                        k9dVar.l(false, false, false);
+                        return;
+                    case 1:
+                        if (k9dVar.w && k9dVar.x) {
+                            k9dVar.a(k9dVar.m.f(SystemClock.uptimeMillis()));
+                            k9dVar.p();
+                            return;
+                        }
+                        return;
+                    default:
+                        if (k9dVar.o != null && (f9dVar = k9dVar.p) != null) {
+                            o9d d = f9dVar.d();
+                            o9d o9dVar = k9dVar.o;
+                            if (d == o9dVar) {
+                                o9dVar.a.f();
+                                k9dVar.a.i();
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                }
             }
-            jSONObject3.put("colorScheme", obj);
-            jSONObject3.put("params", jSONObject);
-            jSONObject3.put("button", jSONObject2);
-            jSONObject3.put("text", f());
-            return jSONObject3.toString();
-        } catch (Exception e) {
-            ef4.g(e, true);
-            StringBuilder sb = new StringBuilder("{\"colorScheme\":\"");
-            if (o) {
-                str = "dark";
+        };
+        this.l = new Runnable(this) {
+            public final k9d b;
+
+            {
+                this.b = this;
             }
-            return a10.k(sb, str, "\"}");
-        }
+
+            @Override
+            public final void run() {
+                f9d f9dVar;
+                byte b = r2;
+                k9d k9dVar = this.b;
+                switch (b) {
+                    case 0:
+                        k9dVar.l(false, false, false);
+                        return;
+                    case 1:
+                        if (k9dVar.w && k9dVar.x) {
+                            k9dVar.a(k9dVar.m.f(SystemClock.uptimeMillis()));
+                            k9dVar.p();
+                            return;
+                        }
+                        return;
+                    default:
+                        if (k9dVar.o != null && (f9dVar = k9dVar.p) != null) {
+                            o9d d = f9dVar.d();
+                            o9d o9dVar = k9dVar.o;
+                            if (d == o9dVar) {
+                                o9dVar.a.f();
+                                k9dVar.a.i();
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                }
+            }
+        };
+        this.m = new Object();
+        this.n = new Runnable(this) {
+            public final k9d b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                f9d f9dVar;
+                byte b = r2;
+                k9d k9dVar = this.b;
+                switch (b) {
+                    case 0:
+                        k9dVar.l(false, false, false);
+                        return;
+                    case 1:
+                        if (k9dVar.w && k9dVar.x) {
+                            k9dVar.a(k9dVar.m.f(SystemClock.uptimeMillis()));
+                            k9dVar.p();
+                            return;
+                        }
+                        return;
+                    default:
+                        if (k9dVar.o != null && (f9dVar = k9dVar.p) != null) {
+                            o9d d = f9dVar.d();
+                            o9d o9dVar = k9dVar.o;
+                            if (d == o9dVar) {
+                                o9dVar.a.f();
+                                k9dVar.a.i();
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                }
+            }
+        };
+        this.L = -1;
+        this.a = j9dVar;
+        this.b = f;
+        paint.setTextSize(f * 14.0f);
+        paint.setColor(-8355712);
     }
 
-    public static int b(hvb hvbVar, boolean z) {
+    public static int k(MotionEvent motionEvent) {
         int i;
         int i2;
         int i3;
-        if (z) {
-            i = b[0];
-        } else {
-            i = a[0];
-        }
-        int v0 = lvb.v0(i, hvbVar);
-        if (z) {
-            int[] iArr = c;
-            int i4 = iArr[0];
-            if (hvbVar != null) {
-                i2 = hvbVar.k(i4);
-            } else {
-                i2 = lvb.lm.get(i4);
-            }
-            if (i2 != 0) {
-                int red = Color.red(v0);
-                int green = Color.green(v0);
-                int blue = Color.blue(v0);
-                int i5 = 1;
-                for (int i6 : iArr) {
-                    if (hvbVar != null) {
-                        i3 = hvbVar.k(i6);
-                    } else {
-                        i3 = lvb.lm.get(i6);
-                    }
-                    if (i3 != 0) {
-                        int red2 = Color.red(i3) + red;
-                        int green2 = Color.green(i3) + green;
-                        i5++;
-                        blue = Color.blue(i3) + blue;
-                        green = green2;
-                        red = red2;
-                    }
-                }
-                return Color.argb(Color.alpha(v0), red / i5, green / i5, blue / i5);
-            }
-        }
-        return v0;
-    }
-
-    public static String c(int i, int i2) {
-        int v = lvb.v(i2, i);
-        return String.format(Locale.US, "#%02x%02x%02x", Integer.valueOf(Color.red(v)), Integer.valueOf(Color.green(v)), Integer.valueOf(Color.blue(v)));
-    }
-
-    public static String d(boolean z) {
-        String str;
-        StringBuilder sb = new StringBuilder("{\"colorScheme\":\"");
-        if (z) {
-            str = "dark";
-        } else {
-            str = "light";
-        }
-        return a10.k(sb, str, "\"}");
-    }
-
-    public static int e(hvb hvbVar, boolean z) {
-        int i;
-        int[] iArr;
-        int[] iArr2;
-        int i2;
-        int i3 = 0;
-        if (hvbVar == null ? lvb.I.o() : hvbVar.b()) {
+        int metaState = motionEvent.getMetaState();
+        int i4 = 0;
+        if ((metaState & 2) != 0) {
             i = 1;
         } else {
             i = 0;
         }
-        if (z) {
-            iArr = b;
+        if ((metaState & 4096) != 0) {
+            i2 = 2;
         } else {
-            iArr = a;
+            i2 = 0;
         }
-        for (int i4 : iArr) {
-            i = (i * 31) + lvb.v0(i4, hvbVar);
+        int i5 = i | i2;
+        if ((65536 & metaState) != 0) {
+            i3 = 4;
+        } else {
+            i3 = 0;
         }
-        if (z) {
-            for (int i5 : c) {
-                int i6 = i * 31;
-                if (hvbVar != null) {
-                    i2 = hvbVar.k(i5);
-                } else {
-                    i2 = lvb.lm.get(i5);
-                }
-                i = i6 + i2;
-            }
+        int i6 = i5 | i3;
+        if ((metaState & 1) != 0) {
+            i4 = 8;
         }
-        int v0 = (((lvb.v0(lvb.p7, hvbVar) + ((lvb.v0(lvb.Ji, hvbVar) + ((lvb.v0(lvb.Fi, hvbVar) + (i * 31)) * 31)) * 31)) * 31) + tla.R0) * 31;
-        TextPaint textPaint = lvb.o2;
-        if (textPaint != null) {
-            i3 = Float.floatToIntBits(textPaint.getTextSize());
-        }
-        return ct9.k0() + ((v0 + i3) * 31);
+        return i6 | i4;
     }
 
-    public static JSONObject f() {
-        JSONObject jSONObject = new JSONObject();
-        jSONObject.put("fontSize", tla.R0);
-        TextPaint textPaint = lvb.o2;
-        if (textPaint != null && textPaint.getTextSize() > 0.0f) {
-            Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
-            jSONObject.put("lineHeight", Math.round(Math.max(1.0f, Math.min(3.0f, ((fontMetrics.descent - fontMetrics.ascent) + fontMetrics.leading) / textPaint.getTextSize())) * 100.0f) / 100.0d);
+    public final void a(int i) {
+        if (i != -1) {
+            this.L = i;
+            if ((i & 32) != 0 && !this.A) {
+                this.A = true;
+                f9d f9dVar = this.p;
+                float f = this.P;
+                float f2 = this.Q;
+                boolean z = this.E;
+                int i2 = this.I;
+                byte b = this.H;
+                z zVar = f9dVar.e;
+                if (zVar != null) {
+                    zVar.i(3, f, f2, 0, true, z, i2, b);
+                }
+            }
+            int i3 = i & 3;
+            j9d j9dVar = this.a;
+            if (i3 == 2) {
+                h();
+                if (((i >> 6) & 7) == 1 && !this.D) {
+                    this.D = true;
+                    j9dVar.d();
+                }
+            } else if (i3 == 1 && o() && !this.C) {
+                if (this.B) {
+                    j9dVar.b(true);
+                } else {
+                    i();
+                }
+            }
         }
-        int round = Math.round(ct9.k0() / pl.p);
-        jSONObject.put("padding", "8px " + round + "px");
-        return jSONObject;
+    }
+
+    public final void b(f9d f9dVar) {
+        if (this.p != f9dVar) {
+            r();
+            this.p = f9dVar;
+            if (f9dVar == null) {
+                return;
+            }
+            f9dVar.g = this;
+            f9dVar.l(this.q);
+        }
+    }
+
+    public final boolean c(android.graphics.Canvas r26, int r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k9d.c(android.graphics.Canvas, int):boolean");
+    }
+
+    public final void d() {
+        if (!this.F) {
+            return;
+        }
+        this.F = false;
+        f9d f9dVar = this.p;
+        if (f9dVar != null && !this.r) {
+            float f = this.J;
+            float f2 = this.K;
+            z zVar = f9dVar.e;
+            if (zVar != null) {
+                long j = zVar.v;
+                if (!zVar.A && j != 0) {
+                    zVar.c.e(j, 1, f, f2, 0);
+                }
+            }
+        }
+        this.a.setCursor("auto");
+    }
+
+    public final void e() {
+        i9d i9dVar = this.k;
+        Handler handler = this.c;
+        handler.removeCallbacks(i9dVar);
+        handler.removeCallbacks(this.l);
+        this.w = false;
+        this.x = false;
+    }
+
+    public final void f() {
+        f9d f9dVar;
+        if (this.G) {
+            this.G = false;
+            this.A = true;
+        }
+        if (this.w && !this.A && (f9dVar = this.p) != null) {
+            this.A = true;
+            float f = this.P;
+            float f2 = this.Q;
+            boolean z = this.E;
+            int i = this.I;
+            byte b = this.H;
+            z zVar = f9dVar.e;
+            if (zVar != null) {
+                zVar.i(3, f, f2, 0, true, z, i, b);
+            }
+        }
+    }
+
+    public final void g() {
+        if (this.G) {
+            this.G = false;
+            f9d f9dVar = this.p;
+            if (f9dVar != null) {
+                float f = this.N;
+                float f2 = this.O;
+                boolean z = this.E;
+                int i = this.I;
+                byte b = this.H;
+                z zVar = f9dVar.e;
+                if (zVar != null) {
+                    zVar.i(0, f, f2, 0, true, z, i, b);
+                }
+            }
+        }
+    }
+
+    public final void h() {
+        if (!this.C) {
+            this.C = true;
+            if (this.B) {
+                this.a.b(false);
+            }
+        }
+    }
+
+    public final void i() {
+        if (!this.B && !this.C) {
+            this.B = true;
+            this.a.b(true);
+        }
+    }
+
+    public final float j(float f) {
+        int i;
+        if (fg6.a0 && (i = this.R) > 0) {
+            return (i / this.b) - f;
+        }
+        return f;
+    }
+
+    public final void l(boolean z, boolean z2, boolean z3) {
+        boolean z4;
+        boolean z5;
+        if (this.w && !this.x) {
+            this.c.removeCallbacks(this.k);
+            this.x = true;
+            int b = this.m.b(this.M, j(this.N), this.O, z, z2, z3, this.E, this.H);
+            boolean z6 = false;
+            if ((b & 2048) != 0) {
+                z4 = true;
+            } else {
+                z4 = false;
+            }
+            if (z && !z4) {
+                z5 = true;
+            } else {
+                z5 = false;
+            }
+            this.y = z5;
+            if (z3 && !z4) {
+                z6 = true;
+            }
+            this.z = z6;
+            a(b);
+            if (this.P != this.N || this.Q != this.O) {
+                a(this.m.d(SystemClock.uptimeMillis(), j(this.P), this.Q));
+            }
+            if (!this.y && !this.z && !this.E) {
+                h();
+            } else {
+                i();
+                if ((this.y || this.E) && !this.C) {
+                    this.a.b(true);
+                }
+            }
+            p();
+        }
+    }
+
+    public final void m(MotionEvent motionEvent, boolean z) {
+        f9d f9dVar;
+        z zVar;
+        float f = this.b;
+        int actionMasked = motionEvent.getActionMasked();
+        if (z && actionMasked != 10 && (f9dVar = this.p) != null && !this.r && (zVar = f9dVar.e) != null && zVar.I) {
+            this.F = true;
+            this.J = motionEvent.getX() / f;
+            float y = motionEvent.getY() / f;
+            this.K = y;
+            f9d f9dVar2 = this.p;
+            float f2 = this.J;
+            int k = k(motionEvent);
+            z zVar2 = f9dVar2.e;
+            if (zVar2 != null) {
+                long j = zVar2.v;
+                if (!zVar2.A && j != 0) {
+                    zVar2.c.e(j, 0, f2, y, k);
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        d();
+    }
+
+    public final boolean n(android.view.MotionEvent r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k9d.n(android.view.MotionEvent):boolean");
+    }
+
+    public final boolean o() {
+        int i = this.L;
+        int i2 = (i >> 2) & 7;
+        if ((i & 3) == 1) {
+            if (i2 == 4 || i2 == 5 || i2 == 3) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final void p() {
+        Handler handler = this.c;
+        i9d i9dVar = this.l;
+        handler.removeCallbacks(i9dVar);
+        double c = this.m.c();
+        if (this.w && c >= 0.0d) {
+            handler.postDelayed(i9dVar, Math.max(0L, ((long) Math.ceil(c)) - SystemClock.uptimeMillis()));
+        }
+    }
+
+    public final void q(boolean z) {
+        if (this.q != z) {
+            this.q = z;
+            f9d f9dVar = this.p;
+            if (f9dVar != null && !this.r) {
+                f9dVar.l(z);
+            }
+        }
+    }
+
+    public final void r() {
+        if (this.p == null) {
+            return;
+        }
+        if (this.r) {
+            this.r = false;
+            this.p = null;
+            return;
+        }
+        f();
+        d();
+        this.p.l(false);
+        f9d f9dVar = this.p;
+        if (f9dVar.g == this) {
+            f9dVar.g = null;
+        }
+        this.p = null;
+        this.c.removeCallbacks(this.n);
+        this.o = null;
+        e();
+        this.m.e();
     }
 }

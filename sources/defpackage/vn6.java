@@ -1,4 +1,14 @@
 package defpackage;
+
+import android.view.MotionEvent;
 public interface vn6 {
-    boolean d(wn6 wn6Var, boolean z);
+    q35 B();
+
+    void G();
+
+    boolean X(MotionEvent motionEvent, boolean z);
+
+    q35 j();
+
+    void w();
 }

@@ -1,70 +1,194 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.text.SpannableStringBuilder;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.Shader;
+import android.graphics.drawable.BitmapDrawable;
+import android.text.TextPaint;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class tl9 extends View {
-    public final sq9 a;
-    public final int b;
-    public boolean c;
-    public boolean d;
-    public final yi7 e;
-    public final wl9 f;
+import android.view.animation.AccelerateDecelerateInterpolator;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+public final class tl9 extends FrameLayout {
+    public final byte a = 0;
+    public int b;
+    public int c;
+    public final Object d;
+    public Object e;
+    public final Object f;
 
-    public tl9(wl9 wl9Var, Context context, TL_keyboard.PageButton pageButton, int i) {
+    public tl9(Context context, rjb rjbVar) {
         super(context);
-        this.f = wl9Var;
-        this.b = i;
-        int i2 = wl9Var.n;
-        int d = a10.d(32.0f, pl.q.x, pl.M(240.0f));
-        hvb hvbVar = wl9Var.r;
-        l79 l79Var = new l79(this, (byte) 14);
-        vr9 vr9Var = new vr9(i2, d, hvbVar);
-        SpannableStringBuilder l = vr9Var.l(pageButton.text, vr9.Q(16, 13));
-        TL_keyboard.InlineButtonType inlineButtonType = pageButton.type;
-        sq9 sq9Var = new sq9(vr9Var, d, l, pageButton, inlineButtonType, pageButton.style, inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeDisabled, false, false, false, false, Boolean.FALSE, l79Var);
-        this.a = sq9Var;
-        this.e = new yi7(this, i, (byte) 17);
-        sq9Var.e = sq9Var.h();
-        setContentDescription(bt9.l(pageButton.text));
-        setClickable(true);
-        setLongClickable(true);
+        this.b = -1;
+        int i = 0;
+        this.c = 0;
+        this.f = new rcb(this, (byte) 3);
+        ImageView imageView = new ImageView(context);
+        imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        addView(imageView, -1, -1);
+        View view = new View(context);
+        view.setBackgroundColor(1677721600);
+        addView(view, -1, -1);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setPadding(0, ul.M(48.0f), 0, ul.M(48.0f));
+        linearLayout.setGravity(1);
+        TextView textView = new TextView(context);
+        textView.setTextColor(-1);
+        textView.setTypeface(ul.o());
+        textView.setText(fg6.M0(2131744362, null));
+        textView.setTextSize(1, 20.0f);
+        linearLayout.addView(textView, n0f.o(-2, -2));
+        TextView textView2 = new TextView(context);
+        textView2.setTextColor(-1761607681);
+        textView2.setText(fg6.M0(2131744359, null));
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity(1);
+        linearLayout.addView(textView2, n0f.k(68.0f, 8.0f, 68.0f, 36.0f, -2, -2));
+        ArrayList arrayList = new ArrayList(4);
+        this.d = arrayList;
+        arrayList.add(new ydb(context, 2131624230, fg6.M0(2131744366, null), fg6.M0(2131744365, null)));
+        arrayList.add(new ydb(context, 2131624232, fg6.M0(2131744361, null), fg6.M0(2131744360, null)));
+        arrayList.add(new ydb(context, 2131624229, fg6.M0(2131744368, null), fg6.M0(2131744367, null)));
+        arrayList.add(new ydb(context, 2131624231, fg6.M0(2131744364, null), fg6.M0(2131744363, null)));
+        int measuredWidth = rjbVar.getMeasuredWidth() - ul.M(100.0f);
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            ydb ydbVar = (ydb) obj;
+            TextPaint textPaint = ydbVar.e;
+            String str = ydbVar.a;
+            int length = str.length();
+            Rect rect = ydbVar.r;
+            textPaint.getTextBounds(str, 0, length, rect);
+            int width = rect.width();
+            TextPaint textPaint2 = ydbVar.f;
+            String str2 = ydbVar.b;
+            textPaint2.getTextBounds(str2, 0, str2.length(), rect);
+            int max = Math.max(width, rect.width()) + ul.M(8.0f) + ul.M(88.0f);
+            if (max > measuredWidth) {
+                measuredWidth = max;
+            }
+        }
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(ul.M(8.0f) + measuredWidth > rjbVar.getMeasuredWidth() ? rjbVar.getMeasuredWidth() - ul.M(8.0f) : measuredWidth, ul.M(64.0f));
+        layoutParams.setMargins(0, ul.M(5.0f), 0, ul.M(5.0f));
+        ArrayList arrayList2 = (ArrayList) this.d;
+        int size2 = arrayList2.size();
+        while (i < size2) {
+            Object obj2 = arrayList2.get(i);
+            i++;
+            linearLayout.addView((ydb) obj2, layoutParams);
+        }
+        TextView textView3 = new TextView(context);
+        textView3.setTextColor(-1);
+        textView3.setTypeface(ul.o());
+        textView3.setText(fg6.M0(2131744369, null));
+        textView3.setTextSize(1, 14.0f);
+        linearLayout.addView(textView3, n0f.k(0.0f, 73.0f, 0.0f, 0.0f, -2, -2));
+        addView(linearLayout, n0f.e(-1, -2, 17));
+        BitmapDrawable bitmapDrawable = new BitmapDrawable(getContext().getResources(), ul.j2(12.0f, 10, rjbVar));
+        bitmapDrawable.setColorFilter(new PorterDuffColorFilter(-587202560, PorterDuff.Mode.DST_OVER));
+        imageView.setImageDrawable(bitmapDrawable);
+        getViewTreeObserver().addOnGlobalLayoutListener(new xdb(this, textView3, rjbVar, textView2));
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a.k(this);
+    public final void a(boolean z) {
+        ValueAnimator valueAnimator = (ValueAnimator) this.e;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.e = ofFloat;
+        if (z) {
+            ofFloat.setStartDelay(50L);
+        }
+        ((ValueAnimator) this.e).setDuration(350L);
+        ((ValueAnimator) this.e).setInterpolator(new AccelerateDecelerateInterpolator());
+        ((ValueAnimator) this.e).getCurrentPlayTime();
+        ((ValueAnimator) this.e).addListener(new tcb(this, (byte) 1));
+        ((ValueAnimator) this.e).addUpdateListener(new dba(this, (byte) 22));
+        ((ValueAnimator) this.e).start();
+        ul.f3((rcb) this.f, (((ydb) ((ArrayList) this.d).get(this.c)).c.n() << 1) + 100);
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        pl.r(this.e);
-        this.a.a.h(this);
-        super.onDetachedFromWindow();
+    public final void b() {
+        ArrayList arrayList = (ArrayList) this.d;
+        ul.r((rcb) this.f);
+        ValueAnimator valueAnimator = (ValueAnimator) this.e;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.e = null;
+        }
+        int i = this.b;
+        if (i != -1) {
+            ydb ydbVar = (ydb) arrayList.get(i);
+            d99 d99Var = ydbVar.c;
+            d99Var.I(0);
+            d99Var.stop();
+            ydbVar.n = 0.0f;
+            ydbVar.invalidate();
+        }
+        ydb ydbVar2 = (ydb) arrayList.get(this.c);
+        d99 d99Var2 = ydbVar2.c;
+        d99Var2.I(0);
+        d99Var2.stop();
+        ydbVar2.n = 0.0f;
+        ydbVar2.invalidate();
+        c();
+    }
+
+    public final void c() {
+        int i = this.c + 1;
+        this.c = i;
+        ArrayList arrayList = (ArrayList) this.d;
+        if (i >= arrayList.size()) {
+            this.c = 0;
+        }
+        int i2 = this.b + 1;
+        this.b = i2;
+        if (i2 >= arrayList.size()) {
+            this.b = 0;
+        }
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        int height = getHeight();
-        sq9 sq9Var = this.a;
-        canvas.translate(0.0f, (height - sq9Var.c()) / 2.0f);
-        sq9Var.a(canvas);
-        canvas.restore();
+        switch (this.a) {
+            case 0:
+                int w0 = svb.w0(svb.h5, (nvb) this.e);
+                Paint paint = (Paint) this.d;
+                if (paint.getShader() == null || this.b != w0 || this.c != getHeight()) {
+                    this.b = w0;
+                    this.c = getHeight();
+                    int alpha = Color.alpha(w0);
+                    paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, ul.M(24.0f), new int[]{qo2.o(w0, 0), qo2.o(w0, (alpha * 153) / 255), qo2.o(w0, (alpha * 230) / 255), w0}, new float[]{0.0f, 0.45f, 0.8f, 1.0f}, Shader.TileMode.CLAMP));
+                }
+                paint.setAlpha((int) (((float[]) this.f)[0] * 255.0f));
+                canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        sq9 sq9Var = this.a;
-        setMeasuredDimension(sq9Var.e, pl.M(8.0f) + sq9Var.c());
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tl9.onTouchEvent(android.view.MotionEvent):boolean");
+    public tl9(Context context, nvb nvbVar, float[] fArr) {
+        super(context);
+        this.e = nvbVar;
+        this.f = fArr;
+        this.d = new Paint();
+        setWillNotDraw(false);
     }
 }

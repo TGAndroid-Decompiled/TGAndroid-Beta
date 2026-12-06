@@ -1,99 +1,88 @@
 package defpackage;
-public abstract class gfc {
-    public static final ct8 a = new ct8("UNDEFINED", (byte) 19);
-    public static final ct8 b = new ct8("REUSABLE_CLAIMED", (byte) 19);
 
-    public static void a(int i, Object obj) {
-        if (obj != null && !b(i, obj)) {
-            ClassCastException classCastException = new ClassCastException(wx6.o(obj.getClass().getName(), " cannot be cast to ", io9.j(i, "kotlin.jvm.functions.Function")));
-            yv5.d(classCastException, gfc.class.getName());
-            throw classCastException;
-        }
+import android.app.Dialog;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class gfc implements Runnable {
+    public final byte a;
+    public final lfc b;
+    public final TLRPC.TL_error c;
+
+    public gfc(lfc lfcVar, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = lfcVar;
+        this.c = tL_error;
     }
 
-    public static boolean b(int i, Object obj) {
-        int i2;
-        if (obj instanceof kv4) {
-            if (obj instanceof tv4) {
-                i2 = ((tv4) obj).getArity();
-            } else if (obj instanceof tu4) {
-                i2 = 0;
-            } else if (obj instanceof vu4) {
-                i2 = 1;
-            } else if (obj instanceof jv4) {
-                i2 = 2;
-            } else if (obj instanceof lv4) {
-                i2 = 3;
-            } else {
-                i2 = -1;
-            }
-            if (i2 == i) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public static final void c(wy2 wy2Var, Object obj) {
-        Object pr2Var;
-        ngc ngcVar;
-        if (wy2Var instanceof ar3) {
-            ar3 ar3Var = (ar3) wy2Var;
-            mz2 mz2Var = ar3Var.d;
-            xy2 xy2Var = ar3Var.e;
-            Throwable a2 = yk9.a(obj);
-            if (a2 == null) {
-                pr2Var = obj;
-            } else {
-                pr2Var = new pr2(a2, false);
-            }
-            if (mz2Var.d(xy2Var.getContext())) {
-                ar3Var.f = pr2Var;
-                ar3Var.c = 1;
-                mz2Var.c(xy2Var.getContext(), ar3Var);
-                return;
-            }
-            a74 a3 = qyb.a();
-            if (a3.c >= 4294967296L) {
-                ar3Var.f = pr2Var;
-                ar3Var.c = 1;
-                xs xsVar = a3.e;
-                if (xsVar == null) {
-                    xsVar = new xs();
-                    a3.e = xsVar;
-                }
-                xsVar.addLast(ar3Var);
-                return;
-            }
-            a3.g(true);
-            try {
-                mz5 mz5Var = (mz5) xy2Var.getContext().get(tj5.c);
-                if (mz5Var != null && !mz5Var.isActive()) {
-                    ar3Var.resumeWith(e6f.a(mz5Var.getCancellationException()));
-                } else {
-                    Object obj2 = ar3Var.h;
-                    jz2 context = xy2Var.getContext();
-                    Object c = mqd.c(context, obj2);
-                    if (c != mqd.a) {
-                        ngcVar = dme.c(xy2Var, context, c);
-                    } else {
-                        ngcVar = null;
+    @Override
+    public final void run() {
+        String G;
+        String G2;
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.c;
+        lfc lfcVar = this.b;
+        switch (b) {
+            case 0:
+                lfcVar.B0();
+                if (tL_error == null) {
+                    lfcVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(lfcVar.getParentActivity());
+                    alertDialog$Builder.j(fg6.M0(2131747506, null), new cfc(lfcVar, (byte) 3));
+                    String M0 = fg6.M0(2131747111, null);
+                    wd wdVar = alertDialog$Builder.a;
+                    wdVar.U = M0;
+                    wdVar.S = fg6.M0(2131743528, null);
+                    Dialog showDialog = lfcVar.showDialog(wdVar);
+                    if (showDialog != null) {
+                        showDialog.setCanceledOnTouchOutside(false);
+                        showDialog.setCancelable(false);
+                        return;
                     }
-                    xy2Var.resumeWith(obj);
-                    if (ngcVar == null || ngcVar.S()) {
-                        mqd.a(context, c);
-                    }
-                }
-                do {
-                } while (a3.i());
-            } finally {
-                try {
                     return;
-                } finally {
+                } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
+                    int intValue = Utilities.z(tL_error.text).intValue();
+                    if (intValue < 60) {
+                        G = fg6.G(intValue, "Seconds", new Object[0]);
+                    } else {
+                        G = fg6.G(intValue / 60, "Minutes", new Object[0]);
+                    }
+                    lfcVar.L0(fg6.M0(2131743528, null), fg6.a0("FloodWaitTime", null, 2131750639, G));
+                    return;
+                } else {
+                    lfcVar.L0(fg6.M0(2131743528, null), tL_error.text);
+                    return;
                 }
-            }
-            return;
+            case 1:
+                lfcVar.B0();
+                if (tL_error == null) {
+                    if (lfcVar.getParentActivity() != null) {
+                        lfcVar.l0(new bfc(lfcVar, (byte) 5));
+                        return;
+                    }
+                    return;
+                } else if (tL_error.text.startsWith("CODE_INVALID")) {
+                    lfcVar.D0();
+                    return;
+                } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
+                    int intValue2 = Utilities.z(tL_error.text).intValue();
+                    if (intValue2 < 60) {
+                        G2 = fg6.G(intValue2, "Seconds", new Object[0]);
+                    } else {
+                        G2 = fg6.G(intValue2 / 60, "Minutes", new Object[0]);
+                    }
+                    lfcVar.L0(fg6.M0(2131689472, null), fg6.a0("FloodWaitTime", null, 2131750639, G2));
+                    return;
+                } else {
+                    lfcVar.L0(fg6.M0(2131689472, null), tL_error.text);
+                    return;
+                }
+            case 2:
+                lfcVar.w0(tL_error);
+                return;
+            default:
+                lfcVar.r0(tL_error);
+                return;
         }
-        wy2Var.resumeWith(obj);
     }
 }

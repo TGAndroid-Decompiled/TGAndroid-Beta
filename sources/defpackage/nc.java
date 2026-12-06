@@ -1,246 +1,238 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.util.Base64;
-import android.util.LongSparseArray;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.SweepGradient;
+import android.os.SystemClock;
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_aicompose;
-public abstract class nc {
-    public static final LongSparseArray a = new LongSparseArray();
-    public static final LongSparseArray b = new LongSparseArray();
+import java.util.Random;
+public final class nc {
+    public float[] D;
+    public float[] E;
+    public float[] F;
+    public int G;
+    public long I;
+    public final iy1 a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public final zm e;
+    public final zm f;
+    public long g;
+    public LinearGradient r;
+    public SweepGradient s;
+    public int u;
+    public final Paint h = new Paint(1);
+    private final Path i = new Path();
+    public final Paint j = new Paint(1);
+    public final Paint k = new Paint(1);
+    public final Paint l = new Paint(1);
+    public final Paint m = new Paint(1);
+    public final Paint n = new Paint(1);
+    private final Path o = new Path();
+    public final RectF p = new RectF();
+    public final Matrix q = new Matrix();
+    public float t = -1.0f;
+    public final float[] v = new float[3];
+    public final float[] w = new float[3];
+    public final float[] x = new float[3];
+    public final float[] y = new float[3];
+    public final long[] z = new long[3];
+    public final int[] A = new int[3];
+    public final boolean[] B = new boolean[3];
+    public final Random C = new Random(5905022);
+    public float H = -1.0f;
+    public float J = Float.NaN;
+    public float K = Float.NaN;
+    public final float[] L = new float[5];
+    public final float[] M = new float[5];
+    public final float[] N = new float[5];
+    public final float[] O = new float[5];
+    public final float[] P = new float[5];
+    public final ArrayList Q = new ArrayList();
 
-    public static TL_aicompose.AiComposeTone a(int i, TL_aicompose.InputAiComposeTone inputAiComposeTone) {
-        if (inputAiComposeTone != null) {
-            ArrayList arrayList = kh7.s1(i).Q1().b;
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
-                if ((inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneID) && (aiComposeTone instanceof TL_aicompose.TL_aiComposeTone) && ((TL_aicompose.inputAiComposeToneID) inputAiComposeTone).id == ((TL_aicompose.TL_aiComposeTone) aiComposeTone).id) {
-                    return aiComposeTone;
-                }
-                if ((inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneSlug) && (aiComposeTone instanceof TL_aicompose.TL_aiComposeTone) && TextUtils.equals(((TL_aicompose.inputAiComposeToneSlug) inputAiComposeTone).slug, ((TL_aicompose.TL_aiComposeTone) aiComposeTone).slug)) {
-                    return aiComposeTone;
-                }
-                if ((inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneDefault) && (aiComposeTone instanceof TL_aicompose.TL_aiComposeToneDefault) && TextUtils.equals(((TL_aicompose.inputAiComposeToneDefault) inputAiComposeTone).tone, ((TL_aicompose.TL_aiComposeToneDefault) aiComposeTone).tone)) {
-                    return aiComposeTone;
-                }
-            }
-            return null;
+    public nc(iy1 iy1Var) {
+        this.a = iy1Var;
+        Random random = new Random(31249L);
+        float[] fArr = {-1.0f, 1.0f, -0.6f, 0.7f, -0.85f};
+        for (int i = 0; i < 5; i++) {
+            this.L[i] = random.nextFloat() * 2.0f;
+            this.M[i] = er8.e(random, 0.55f, 0.75f);
+            this.N[i] = fArr[i] * ul.M(random.nextInt(5) + 9);
+            this.O[i] = ul.M((random.nextFloat() * 1.4f) + 1.6f);
+            this.P[i] = ul.M(random.nextInt(6) + 6);
         }
-        return null;
+        this.e = new zm(iy1Var, 0L, 420L, n63.h);
+        this.f = new zm(iy1Var, 0L, 360L, n63.g);
+        this.i.moveTo(0.0f, -1.0f);
+        this.i.quadTo(0.2f, -0.2f, 1.0f, 0.0f);
+        this.i.quadTo(0.2f, 0.2f, 0.0f, 1.0f);
+        this.i.quadTo(-0.2f, 0.2f, -1.0f, 0.0f);
+        this.i.quadTo(-0.2f, -0.2f, 0.0f, -1.0f);
+        this.i.close();
+        Paint paint = this.k;
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        Paint paint2 = this.k;
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint2.setStrokeCap(cap);
+        this.m.setStyle(style);
+        this.m.setStrokeCap(cap);
     }
 
-    public static mc b(int i, long j) {
-        String str;
-        mc mcVar;
-        mc mcVar2;
-        String str2;
-        String str3;
-        if (j == 0) {
-            return null;
+    public final void a(float f, int i) {
+        if (this.t == f && this.u == i) {
+            return;
         }
+        this.t = f;
+        this.u = i;
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, f * 2.2f, 0.0f, new int[]{16777215, 16777215, 956301311, 16777215, 16777215}, new float[]{0.0f, 0.3f, 0.5f, 0.7f, 1.0f}, Shader.TileMode.REPEAT);
+        this.r = linearGradient;
+        this.j.setShader(linearGradient);
+        SweepGradient sweepGradient = new SweepGradient(0.0f, 0.0f, new int[]{9497855, 9497855, -1935871745, -421988097, -1}, new float[]{0.0f, 0.55f, 0.8f, 0.95f, 1.0f});
+        this.s = sweepGradient;
+        this.k.setShader(sweepGradient);
+        int f2 = qo2.f(0.55f, i, -6297345) & 16777215;
+        this.n.setShader(new RadialGradient(0.0f, 0.0f, f + ul.M(4.0f), new int[]{f2, Integer.MIN_VALUE | f2, f2}, new float[]{(f - ul.M(1.0f)) / (ul.M(4.0f) + f), (ul.M(0.5f) + f) / (f + ul.M(4.0f)), 1.0f}, Shader.TileMode.CLAMP));
+    }
+
+    public final void b(android.graphics.Canvas r56, android.graphics.RectF r57, int r58, int r59) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nc.b(android.graphics.Canvas, android.graphics.RectF, int, int):void");
+    }
+
+    public final void c(Canvas canvas, RectF rectF, int i) {
+        float f;
+        float f2;
+        float f3;
+        float d = this.f.d(this.c);
+        if (d <= 0.003f) {
+            return;
+        }
+        float height = rectF.height() / 2.0f;
+        a(height, i);
+        float f4 = f();
+        canvas.save();
+        this.o.rewind();
+        this.o.addCircle(rectF.centerX(), rectF.centerY(), height, Path.Direction.CW);
+        canvas.clipPath(this.o);
+        canvas.translate(rectF.centerX(), rectF.centerY());
+        Matrix matrix = this.q;
+        matrix.reset();
+        float f5 = -height;
+        float f6 = 1.0f;
+        matrix.setTranslate((((f4 / 1.25f) % 1.0f) * 2.2f * height) + (1.1f * f5), 0.0f);
+        matrix.postRotate(-32.0f);
+        this.r.setLocalMatrix(matrix);
+        float f7 = 255.0f;
+        Paint paint = this.j;
+        paint.setAlpha((int) (d * 255.0f));
+        canvas.drawRect(f5, f5, height, height, paint);
         int i2 = 0;
-        if (!uh3.B(j)) {
-            sw6 d0 = sw6.d0(i);
-            d0.k();
-            TL_aicompose.inputAiComposeStyle inputaicomposestyle = (TL_aicompose.inputAiComposeStyle) d0.r1.f(j);
-            if (inputaicomposestyle != null) {
-                ?? obj = new Object();
-                if (TextUtils.isEmpty(inputaicomposestyle.to_lang)) {
-                    str2 = null;
-                } else {
-                    str2 = inputaicomposestyle.to_lang;
+        while (i2 < 5) {
+            float f8 = (this.L[i2] + f4) / this.M[i2];
+            int floor = (int) Math.floor(f8);
+            float f9 = f8 - floor;
+            float f10 = ((((104729 * i2) + (floor * 7919)) & 1023) / 1023.0f) - 0.5f;
+            float M = (ul.M(3.0f) * f10) + this.N[i2];
+            float x = f10.x(f9, height, 2.1f, 1.05f * f5);
+            float f11 = (x * (-0.848f)) - (M * 0.53f);
+            float f12 = (M * (-0.848f)) + (x * 0.53f);
+            float sin = ((float) Math.sin(f9 * 3.141592653589793d)) * d * 0.5f;
+            if (sin <= 0.01f) {
+                f = d;
+                f2 = f6;
+                f3 = f7;
+            } else {
+                float z = pvb.z(f10, 0.3f, f6, this.O[i2]);
+                float f13 = this.P[i2];
+                int i3 = 0;
+                while (i3 < 4) {
+                    float f14 = i3 / 4.0f;
+                    int i4 = i3 + 1;
+                    float f15 = i4 / 4.0f;
+                    float f16 = f6;
+                    float f17 = f16 - f14;
+                    float f18 = f7;
+                    float max = Math.max(ul.M(0.5f), z * 0.55f * f17);
+                    Paint paint2 = this.m;
+                    paint2.setStrokeWidth(max);
+                    paint2.setColor(Color.argb((int) (sin * f18 * 0.55f * f17 * f17), 255, 255, 255));
+                    float f19 = f13 * (-0.848f);
+                    float f20 = f13 * 0.53f;
+                    float f21 = f12 - (f20 * f15);
+                    canvas.drawLine(f11 - (f19 * f14), f12 - (f14 * f20), f11 - (f19 * f15), f21, paint2);
+                    z = z;
+                    i3 = i4;
+                    f11 = f11;
+                    f12 = f12;
+                    d = d;
+                    f6 = f16;
+                    f7 = f18;
                 }
-                obj.c = str2;
-                TL_aicompose.InputAiComposeTone d = d(inputaicomposestyle.tone);
-                obj.d = d;
-                obj.b = inputaicomposestyle.emojify;
-                if (obj.c == null) {
-                    i2 = 1;
-                }
-                obj.f = i2;
-                TL_aicompose.AiComposeTone a2 = a(i, d);
-                if (a2 != null && !TextUtils.isEmpty(a2.title)) {
-                    str3 = a2.title;
-                } else {
-                    str3 = null;
-                }
-                String str4 = obj.c;
-                if (str4 != null) {
-                    String A0 = dbc.A0(dbc.F0(str4, null, null));
-                    if (str3 != null) {
-                        A0 = wx6.o(str3, " ", A0);
-                    }
-                    obj.e = A0;
-                } else {
-                    if (str3 == null) {
-                        str3 = ag6.M0(2131754960, null);
-                    }
-                    obj.e = str3;
-                }
-                if (obj.b) {
-                    obj.e = a10.k(new StringBuilder(), obj.e, " + Emoji");
-                }
-                return obj;
+                float f22 = f12;
+                f = d;
+                f2 = f6;
+                f3 = f7;
+                float f23 = z;
+                Paint paint3 = this.h;
+                paint3.setColor(-1);
+                paint3.setAlpha((int) (sin * f3));
+                canvas.save();
+                canvas.translate(f11, f22);
+                canvas.rotate(f9 * 30.0f);
+                canvas.scale(f23, f23);
+                canvas.drawPath(this.i, paint3);
+                canvas.restore();
+            }
+            i2++;
+            f6 = f2;
+            f7 = f3;
+            d = f;
+        }
+        canvas.restore();
+    }
+
+    public final void d() {
+        this.a.invalidate();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.Q;
+            if (i < arrayList.size()) {
+                ((View) arrayList.get(i)).invalidate();
+                i++;
+            } else {
+                return;
             }
         }
-        LongSparseArray longSparseArray = a;
-        long j2 = (j << 3) + i;
-        LongSparseArray longSparseArray2 = b;
-        if (longSparseArray2.get(j2) != null) {
-            mcVar2 = (mc) longSparseArray.get(j2);
+    }
+
+    public final void e(boolean z) {
+        long j;
+        if (this.c == z) {
+            return;
+        }
+        this.c = z;
+        if (z) {
+            this.g = SystemClock.uptimeMillis();
+        }
+        if (z) {
+            j = 300;
         } else {
-            String string = a.b.getSharedPreferences("anim_ai_always", 0).getString(c(i, j), null);
-            if (string != null) {
-                try {
-                    SerializedData serializedData = new SerializedData(Base64.decode(string, 2));
-                    ?? obj2 = new Object();
-                    serializedData.readInt32(false);
-                    obj2.f = serializedData.readInt32(false);
-                    obj2.a = serializedData.readBool(false);
-                    obj2.b = serializedData.readBool(false);
-                    if (serializedData.readBool(false)) {
-                        str = serializedData.readString(false);
-                    } else {
-                        str = null;
-                    }
-                    obj2.c = str;
-                    obj2.e = serializedData.readString(false);
-                    if (serializedData.readBool(false)) {
-                        obj2.d = TL_aicompose.InputAiComposeTone.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-                    }
-                    serializedData.cleanup();
-                    mcVar = obj2;
-                } catch (Throwable unused) {
-                }
-                longSparseArray.put(j2, mcVar);
-                longSparseArray2.put(j2, Boolean.TRUE);
-                mcVar2 = mcVar;
-            }
-            mcVar = null;
-            longSparseArray.put(j2, mcVar);
-            longSparseArray2.put(j2, Boolean.TRUE);
-            mcVar2 = mcVar;
+            j = 560;
         }
-        if (mcVar2 == null) {
-            return null;
-        }
-        if (!mcVar2.a && !uh3.B(j)) {
-            return null;
-        }
-        return mcVar2;
+        this.f.g = j;
+        d();
     }
 
-    public static String c(int i, long j) {
-        return i + "_" + j;
-    }
-
-    public static TL_aicompose.InputAiComposeTone d(TL_aicompose.InputAiComposeTone inputAiComposeTone) {
-        if (((inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneDefault) && TextUtils.isEmpty(((TL_aicompose.inputAiComposeToneDefault) inputAiComposeTone).tone)) || (inputAiComposeTone instanceof TL_aicompose.inputAiComposeToneSingleUse)) {
-            return null;
-        }
-        return inputAiComposeTone;
-    }
-
-    public static void e(int i, long j, mc mcVar) {
-        boolean z;
-        mc mcVar2;
-        boolean z2;
-        TL_aicompose.inputAiComposeStyle inputaicomposestyle;
-        TL_aicompose.inputAiComposeStyle inputaicomposestyle2;
-        String str;
-        if (j != 0) {
-            boolean z3 = true;
-            if (mcVar != null && (mcVar.a || uh3.B(j))) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (z) {
-                mcVar2 = mcVar;
-            } else {
-                mcVar2 = null;
-            }
-            LongSparseArray longSparseArray = a;
-            LongSparseArray longSparseArray2 = b;
-            long j2 = (j << 3) + i;
-            if (mcVar2 != null || longSparseArray2.get(j2) == null || longSparseArray.get(j2) != null) {
-                longSparseArray.put(j2, mcVar2);
-                longSparseArray2.put(j2, Boolean.TRUE);
-                if (mcVar2 == null) {
-                    a.b.getSharedPreferences("anim_ai_always", 0).edit().remove(c(i, j)).apply();
-                } else {
-                    SerializedData serializedData = new SerializedData();
-                    serializedData.writeInt32(1);
-                    serializedData.writeInt32(mcVar2.f);
-                    serializedData.writeBool(mcVar2.a);
-                    serializedData.writeBool(mcVar2.b);
-                    if (mcVar2.c != null) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    serializedData.writeBool(z2);
-                    String str2 = mcVar2.c;
-                    if (str2 != null) {
-                        serializedData.writeString(str2);
-                    }
-                    String str3 = mcVar2.e;
-                    if (str3 == null) {
-                        str3 = "";
-                    }
-                    serializedData.writeString(str3);
-                    TL_aicompose.InputAiComposeTone d = d(mcVar2.d);
-                    if (d == null) {
-                        z3 = false;
-                    }
-                    serializedData.writeBool(z3);
-                    if (d != null) {
-                        d.serializeToStream(serializedData);
-                    }
-                    a.b.getSharedPreferences("anim_ai_always", 0).edit().putString(c(i, j), Base64.encodeToString(serializedData.toByteArray(), 2)).apply();
-                    serializedData.cleanup();
-                }
-            }
-            if (!uh3.B(j)) {
-                sw6 d0 = sw6.d0(i);
-                if (mcVar != null && !z) {
-                    inputaicomposestyle = new TL_aicompose.inputAiComposeStyle();
-                    inputaicomposestyle.tone = d(mcVar.d);
-                    if (TextUtils.isEmpty(mcVar.c)) {
-                        str = null;
-                    } else {
-                        str = mcVar.c;
-                    }
-                    inputaicomposestyle.to_lang = str;
-                    inputaicomposestyle.emojify = mcVar.b;
-                } else {
-                    inputaicomposestyle = null;
-                }
-                if (!uh3.B(j)) {
-                    TLRPC.InputPeer j1 = d0.getMessagesController().j1(j);
-                    d0.k();
-                    TL_aicompose.inputAiComposeStyle inputaicomposestyle3 = (TL_aicompose.inputAiComposeStyle) d0.r1.f(j);
-                    if (sw6.A0(inputaicomposestyle)) {
-                        inputaicomposestyle2 = null;
-                    } else {
-                        inputaicomposestyle2 = inputaicomposestyle;
-                    }
-                    if (!sw6.j(inputaicomposestyle3, inputaicomposestyle2)) {
-                        d0.G1(j, inputaicomposestyle2);
-                        TL_aicompose.setChatStyle setchatstyle = new TL_aicompose.setChatStyle();
-                        setchatstyle.peer = j1;
-                        setchatstyle.style = inputaicomposestyle2;
-                        d0.getConnectionsManager().sendRequestTyped(setchatstyle, new qc((byte) 0), new xn3(d0, j, inputaicomposestyle2, inputaicomposestyle3));
-                    }
-                }
-            }
-        }
+    public final float f() {
+        return ((float) (SystemClock.uptimeMillis() - this.g)) / 1000.0f;
     }
 }

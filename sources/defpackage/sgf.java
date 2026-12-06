@@ -1,57 +1,36 @@
 package defpackage;
-public abstract class sgf {
-    public static String a(pve pveVar) {
-        StringBuilder sb = new StringBuilder(pveVar.i());
-        for (int i = 0; i < pveVar.i(); i++) {
-            byte h = pveVar.h(i);
-            if (h != 34) {
-                if (h != 39) {
-                    if (h != 92) {
-                        switch (h) {
-                            case 7:
-                                sb.append("\\a");
-                                continue;
-                            case 8:
-                                sb.append("\\b");
-                                continue;
-                            case 9:
-                                sb.append("\\t");
-                                continue;
-                            case 10:
-                                sb.append("\\n");
-                                continue;
-                            case 11:
-                                sb.append("\\v");
-                                continue;
-                            case 12:
-                                sb.append("\\f");
-                                continue;
-                            case 13:
-                                sb.append("\\r");
-                                continue;
-                            default:
-                                if (h >= 32 && h <= 126) {
-                                    sb.append((char) h);
-                                    continue;
-                                } else {
-                                    sb.append('\\');
-                                    sb.append((char) (((h >>> 6) & 3) + 48));
-                                    sb.append((char) (((h >>> 3) & 7) + 48));
-                                    sb.append((char) ((h & 7) + 48));
-                                    break;
-                                }
-                                break;
+public final class sgf extends xrf {
+    private static final sgf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
+
+    static {
+        ?? xrfVar = new xrf();
+        zzb = xrfVar;
+        xrf.e(sgf.class, xrfVar);
+    }
+
+    @Override
+    public final Object h(int i, xrf xrfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
                         }
-                    } else {
-                        sb.append("\\\\");
+                        return zzb;
                     }
-                } else {
-                    sb.append("\\'");
+                    return new wrf(zzb);
                 }
-            } else {
-                sb.append("\\\"");
+                return new xrf();
             }
+            return new utf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဋ\u0000\u0002ဋ\u0001\u0003᠌\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", ll2.s, "zzh"});
         }
-        return sb.toString();
+        return (byte) 1;
     }
 }

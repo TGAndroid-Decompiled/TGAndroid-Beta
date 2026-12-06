@@ -1,45 +1,51 @@
 package defpackage;
 
-import java.io.IOException;
-import java.io.InterruptedIOException;
-import java.net.SocketTimeoutException;
-public class om5 extends j93 {
-    public final byte b;
+import java.util.regex.Pattern;
+public final class om5 extends y1 {
+    public static final Pattern[][] e = {new Pattern[]{null, null}, new Pattern[]{Pattern.compile("^<(?:script|pre|style)(?:\\s|>|$)", 2), Pattern.compile("</(?:script|pre|style)>", 2)}, new Pattern[]{Pattern.compile("^<!--"), Pattern.compile("-->")}, new Pattern[]{Pattern.compile("^<[?]"), Pattern.compile("\\?>")}, new Pattern[]{Pattern.compile("^<![A-Z]"), Pattern.compile(">")}, new Pattern[]{Pattern.compile("^<!\\[CDATA\\["), Pattern.compile("\\]\\]>")}, new Pattern[]{Pattern.compile("^</?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|section|source|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?:\\s|[/]?[>]|$)", 2), null}, new Pattern[]{Pattern.compile("^(?:<[A-Za-z][A-Za-z0-9-]*(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^\"'=<>`\\x00-\\x20]+|'[^']*'|\"[^\"]*\"))?)*\\s*/?>|</[A-Za-z][A-Za-z0-9-]*\\s*[>])\\s*$", 2), null}};
+    public final Pattern b;
+    public final nm5 a = new pn6();
+    public boolean c = false;
+    public rd d = new rd((byte) 1);
 
-    public om5(java.io.IOException r2, int r3, int r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.om5.<init>(java.io.IOException, int, int):void");
+    public om5(Pattern pattern) {
+        this.b = pattern;
     }
 
-    public static om5 a(IOException iOException, int i) {
-        int i2;
-        String message = iOException.getMessage();
-        if (iOException instanceof SocketTimeoutException) {
-            i2 = 2002;
-        } else if (iOException instanceof InterruptedIOException) {
-            i2 = 1004;
-        } else if (message != null && wzd.c(message).matches("cleartext.*not permitted.*")) {
-            i2 = 2007;
-        } else {
-            i2 = 2001;
+    @Override
+    public final void a(CharSequence charSequence) {
+        rd rdVar = this.d;
+        StringBuilder sb = (StringBuilder) rdVar.c;
+        if (rdVar.b != 0) {
+            sb.append('\n');
         }
-        if (i2 == 2007) {
-            return new om5("Cleartext HTTP traffic not permitted. See https://developer.android.com/guide/topics/media/issues/cleartext-not-permitted", iOException, 2007);
+        sb.append(charSequence);
+        rdVar.b++;
+        Pattern pattern = this.b;
+        if (pattern != null && pattern.matcher(charSequence).find()) {
+            this.c = true;
         }
-        return new om5(iOException, i2, i);
     }
 
-    public om5(String str, int i) {
-        super(str, i == 2000 ? 2001 : i);
-        this.b = (byte) 1;
+    @Override
+    public final void d() {
+        this.a.g = ((StringBuilder) this.d.c).toString();
+        this.d = null;
     }
 
-    public om5() {
-        super(2008);
-        this.b = (byte) 1;
+    @Override
+    public final ll0 e() {
+        return this.a;
     }
 
-    public om5(String str, IOException iOException, int i) {
-        super(str, iOException, i == 2000 ? 2001 : i);
-        this.b = (byte) 1;
+    @Override
+    public final lm2 h(tr3 tr3Var) {
+        if (!this.c) {
+            if (tr3Var.h && this.b == null) {
+                return null;
+            }
+            return lm2.a(tr3Var.b);
+        }
+        return null;
     }
 }

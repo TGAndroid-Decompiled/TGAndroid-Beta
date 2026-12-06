@@ -1,65 +1,84 @@
 package defpackage;
 
-import android.app.Activity;
-import android.text.SpannableString;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
+import android.text.SpannableStringBuilder;
+import android.view.KeyEvent;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class fa2 extends g8a {
-    public boolean f2;
-    public final ha2 g2;
+import org.telegram.tgnet.tl.TL_stories;
+public final class fa2 implements mkc {
+    public final byte a;
+    public final ma2 b;
 
-    public fa2(ha2 ha2Var, ha2 ha2Var2, Activity activity, hvb hvbVar, int i) {
-        super(ha2Var2, activity, false, null, 6, false, hvbVar, 16, i);
-        this.g2 = ha2Var;
-        this.f2 = true;
-        setDrawBackground(false);
+    public fa2(ma2 ma2Var, byte b) {
+        this.a = b;
+        this.b = ma2Var;
     }
 
     @Override
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        ha2 ha2Var = this.g2;
-        int i = ha2Var.O;
-        ArrayList arrayList = ha2Var.J;
-        LinkedHashMap linkedHashMap = ha2Var.I;
-        if (linkedHashMap.containsKey(l)) {
-            arrayList.remove(l);
-            pm pmVar = (pm) linkedHashMap.remove(l);
-            pmVar.setRemoved(new fz1(this, pmVar, (byte) 23));
-            ha2Var.c0(pmVar);
-            ha2Var.b.x(l, true);
-            ha2Var.e0(false);
-        } else if (linkedHashMap.size() - (linkedHashMap.containsKey(-1L) ? 1 : 0) >= i) {
-            c41.b0(ha2Var).t(ag6.G(i, "ReactionMaxCountError", new Object[0]), null).j();
-        } else {
-            try {
-                int editTextSelectionEnd = ha2Var.h.getEditTextSelectionEnd();
-                SpannableString spannableString = new SpannableString("b");
-                pm e = qb9.e(document, l, ha2Var.h.getFontMetricsInt());
-                e.cacheType = em.f();
-                e.setAdded();
-                arrayList.add(p1f.b(editTextSelectionEnd, 0, arrayList.size()), l);
-                linkedHashMap.put(l, e);
-                spannableString.setSpan(e, 0, spannableString.length(), 33);
-                ha2Var.h.getText().insert(editTextSelectionEnd, spannableString);
-                ha2Var.h.setSelection(editTextSelectionEnd + spannableString.length());
-                ha2Var.b.x(l, true);
-                ha2Var.e0(true);
-                ha2Var.c0(e);
-            } catch (Exception e2) {
-                ef4.g(e2, true);
-            }
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.f2) {
-            this.f2 = false;
-            this.g2.b.r(null);
+    public final void a(Object obj) {
+        um[] umVarArr;
+        osb osbVar;
+        long j;
+        byte b = this.a;
+        ma2 ma2Var = this.b;
+        switch (b) {
+            case 0:
+                ma2Var.X = (TL_stories.TL_premium_boostsStatus) obj;
+                if (!ma2Var.I.keySet().equals(ma2Var.K.keySet())) {
+                    ma2Var.e0(false);
+                    return;
+                }
+                return;
+            case 1:
+                Boolean bool = (Boolean) obj;
+                ea2 ea2Var = ma2Var.b0;
+                if (!ma2Var.g0()) {
+                    int editTextSelectionEnd = ma2Var.h.getEditTextSelectionEnd();
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ma2Var.h.getText());
+                    for (um umVar : (um[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), um.class)) {
+                        if (spannableStringBuilder.getSpanEnd(umVar) == editTextSelectionEnd) {
+                            ma2Var.I.remove(Long.valueOf(umVar.documentId));
+                            ma2Var.J.remove(Long.valueOf(umVar.documentId));
+                            ma2Var.b.A(Long.valueOf(umVar.documentId));
+                            if (umVar.documentId == -1 && (osbVar = ma2Var.r) != null) {
+                                osbVar.setChecked(false);
+                                ma2Var.h.setMaxLength(ma2Var.O);
+                            }
+                            if (bool.booleanValue()) {
+                                ma2Var.h.dispatchKeyEvent(new KeyEvent(0, 67));
+                                ul.r(ea2Var);
+                                ul.f3(ea2Var, 350L);
+                                return;
+                            }
+                            umVar.setRemoved(new wj7(ma2Var, umVar, editTextSelectionEnd, (byte) 17));
+                            ma2Var.c0(umVar);
+                            ma2Var.e0(false);
+                            return;
+                        }
+                    }
+                    return;
+                }
+                return;
+            case 2:
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
+                if (!ma2Var.isFinishing()) {
+                    ma2Var.s.setLoading(false);
+                    if (tL_error.text.equals("CHAT_NOT_MODIFIED")) {
+                        ma2Var.finishFragment();
+                        return;
+                    }
+                    kz1 kz1Var = new kz1(ma2Var, tL_error, (byte) 22);
+                    if (ma2Var.X == null) {
+                        j = 200;
+                    } else {
+                        j = 0;
+                    }
+                    ul.f3(kz1Var, j);
+                    return;
+                }
+                return;
+            default:
+                ma2Var.V = ((Integer) obj).intValue();
+                return;
         }
     }
 }

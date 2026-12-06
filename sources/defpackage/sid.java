@@ -1,29 +1,32 @@
 package defpackage;
-public final class sid extends ar2 {
-    public final byte f;
-    public final cr2 h;
 
-    public sid(cr2 cr2Var, byte b) {
-        super(cr2Var, (byte) 0);
-        this.f = b;
-        this.h = cr2Var;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class sid extends c4 {
+    public static final Parcelable.Creator<sid> CREATOR = new yhd((byte) 11);
+    public final long a;
+
+    public sid(long j) {
+        this.a = j;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof sid) || this.a != ((sid) obj).a) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a)});
     }
 
     @Override
-    public final Object b(int i) {
-        byte b = this.f;
-        cr2 cr2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = cr2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new kkd(cr2Var, i);
-            default:
-                Object[] objArr2 = cr2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 1, 8);
+        parcel.writeLong(this.a);
+        u6f.s(parcel, r);
     }
 }

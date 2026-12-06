@@ -1,143 +1,143 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.a;
+import android.graphics.drawable.Drawable;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.SecretMediaViewer;
-public final class si8 extends dj8 {
-    public final byte p0;
-    public final nt7 q0;
+public final class si8 extends inc {
+    public final byte o0;
+    public final ut7 p0;
 
-    public si8(nt7 nt7Var, Context context, gj8 gj8Var, FrameLayout frameLayout, byte b) {
-        super(context, gj8Var, frameLayout);
-        this.p0 = b;
-        this.q0 = nt7Var;
+    public si8(ut7 ut7Var, byte b) {
+        this.o0 = b;
+        this.p0 = ut7Var;
     }
 
     @Override
-    public final boolean D() {
-        switch (this.p0) {
+    public final void f0() {
+        byte b = this.o0;
+        ut7 ut7Var = this.p0;
+        switch (b) {
             case 0:
-                return !((PhotoViewer) this.q0).s;
-            default:
-                return super.D();
-        }
-    }
-
-    @Override
-    public final void E() {
-        switch (this.p0) {
-            case 1:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) this.q0;
-                if (secretMediaViewer.K && getScrollY() <= 0) {
-                    pl.f3(secretMediaViewer.q1, 3000L);
+                super.f0();
+                PhotoViewer photoViewer = (PhotoViewer) ut7Var;
+                if (photoViewer.t4 == 0) {
+                    photoViewer.q1(false);
+                }
+                if (!photoViewer.U8) {
+                    yo.F(S());
+                    yo.z(false);
                     return;
                 }
                 return;
             default:
+                super.f0();
+                ((SecretMediaViewer) ut7Var).V.a(false, true);
                 return;
         }
     }
 
     @Override
-    public final void F() {
-        switch (this.p0) {
-            case 1:
-                pl.r(((SecretMediaViewer) this.q0).q1);
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void G() {
-        boolean z;
-        switch (this.p0) {
-            case 1:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) this.q0;
-                if (secretMediaViewer.J0 == null) {
-                    if (getScrollY() < getMeasuredHeight() / 3.0f && secretMediaViewer.j0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    secretMediaViewer.l(z, true);
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void invalidate() {
-        boolean z;
-        boolean z2;
-        int i;
-        boolean z3;
-        switch (this.p0) {
+    public final void g0() {
+        byte b = this.o0;
+        ut7 ut7Var = this.p0;
+        switch (b) {
             case 0:
-                super.invalidate();
-                PhotoViewer photoViewer = (PhotoViewer) this.q0;
-                uh8[] uh8VarArr = photoViewer.X0;
-                ImageView[] imageViewArr = photoViewer.y3;
-                if (photoViewer.K) {
-                    int scrollY = getScrollY();
-                    float translationY = photoViewer.R1.getTranslationY();
-                    float f = 0.0f;
-                    if (scrollY == 0 && translationY == 0.0f) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (scrollY == 0 && translationY == 0.0f) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    if (!z) {
-                        int b = uh8VarArr[0].b() + uh8VarArr[0].j;
-                        if (D()) {
-                            i = pl.m;
-                        } else {
-                            i = 0;
-                        }
-                        int top = (((photoViewer.a2.getTop() + ((int) translationY)) - scrollY) + (a.getCurrentActionBarHeight() + i)) - pl.M(12.0f);
-                        if (top > pl.M(32.0f) + ((int) imageViewArr[0].getY())) {
-                            z3 = true;
-                        } else {
-                            z3 = false;
-                        }
-                        if (top > b) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        z2 = z3;
-                    }
-                    if (photoViewer.z3) {
-                        if (imageViewArr[0].getTag() != null && ((Integer) imageViewArr[0].getTag()).intValue() == 3 && z2) {
-                            imageViewArr[0].setTag(2);
-                            imageViewArr[0].animate().alpha(1.0f).setDuration(150L).setListener(new e58(this, (byte) 12)).start();
-                        } else if (imageViewArr[0].getTag() == null && !z2) {
-                            imageViewArr[0].setTag(3);
-                            imageViewArr[0].animate().alpha(0.0f).setListener(null).setDuration(150L).start();
-                        }
-                    }
-                    uh8 uh8Var = uh8VarArr[0];
-                    if (z) {
-                        f = 1.0f;
-                    }
-                    uh8Var.e(2, f, true);
+                super.g0();
+                PhotoViewer photoViewer = (PhotoViewer) ut7Var;
+                Drawable[] drawableArr = PhotoViewer.e9;
+                photoViewer.q1(true);
+                if (!photoViewer.U8) {
+                    yo.F(S());
+                    yo.z(true);
                     return;
                 }
                 return;
             default:
-                super.invalidate();
+                super.g0();
+                ((SecretMediaViewer) ut7Var).V.a(true, true);
+                return;
+        }
+    }
+
+    @Override
+    public final void o0(long j) {
+        switch (this.o0) {
+            case 0:
+                p0(j, false);
+                PhotoViewer photoViewer = (PhotoViewer) this.p0;
+                if (photoViewer.s1) {
+                    photoViewer.B1(j);
+                }
+                if (!photoViewer.U8) {
+                    yo.F(j);
+                    return;
+                }
+                return;
+            default:
+                super.o0(j);
+                return;
+        }
+    }
+
+    @Override
+    public final void onRenderedFirstFrame() {
+        im8 j;
+        switch (this.o0) {
+            case 0:
+                super.onRenderedFirstFrame();
+                PhotoViewer photoViewer = (PhotoViewer) this.p0;
+                boolean z = true;
+                photoViewer.S = true;
+                if (photoViewer.E2) {
+                    photoViewer.f0.invalidate();
+                }
+                photoViewer.N2();
+                if (!yo.w() && !photoViewer.r) {
+                    z = false;
+                }
+                s0(z);
+                if (!photoViewer.U8) {
+                    yo.F(S());
+                    x84 x84Var = this.d;
+                    float f = 1.0f;
+                    if (x84Var != null && (j = x84Var.j()) != null) {
+                        f = j.a;
+                    }
+                    yo.B(f);
+                    return;
+                }
+                return;
+            default:
+                super.onRenderedFirstFrame();
+                return;
+        }
+    }
+
+    @Override
+    public final void t0(boolean z) {
+        switch (this.o0) {
+            case 1:
+                super.t0(z);
+                ((SecretMediaViewer) this.p0).V.a(z, true);
+                return;
+            default:
+                super.t0(z);
+                return;
+        }
+    }
+
+    @Override
+    public final void u0(float f) {
+        switch (this.o0) {
+            case 0:
+                super.u0(f);
+                if (!((PhotoViewer) this.p0).U8) {
+                    yo.B(f);
+                    return;
+                }
+                return;
+            default:
+                super.u0(f);
                 return;
         }
     }

@@ -1,29 +1,36 @@
 package defpackage;
-public final class sma implements fkc {
+public final class sma implements Runnable {
     public final byte a;
-    public final bqa b;
+    public final oqa b;
+    public final int c;
 
-    public sma(bqa bqaVar, byte b) {
+    public sma(oqa oqaVar, int i, byte b) {
         this.a = b;
-        this.b = bqaVar;
+        this.b = oqaVar;
+        this.c = i;
     }
 
     @Override
-    public final void a(Object obj) {
-        r3a r3aVar;
+    public final void run() {
         byte b = this.a;
-        bqa bqaVar = this.b;
-        gdb gdbVar = (gdb) obj;
+        int i = this.c;
+        oqa oqaVar = this.b;
         switch (b) {
             case 0:
-                bqaVar.getClass();
-                r3aVar = new r3a(bqaVar, gdbVar, (byte) 20);
-                break;
+                oqaVar.Y0(i, oqaVar.m1, oqaVar.y1);
+                return;
+            case 1:
+                oqaVar.r1(i, false);
+                return;
+            case 2:
+                oqaVar.s1(i);
+                return;
+            case 3:
+                oqaVar.Z0(i, oqaVar.m1, oqaVar.y1);
+                return;
             default:
-                int[] iArr = bqa.v2;
-                r3aVar = new r3a(bqaVar, gdbVar, (byte) 20);
-                break;
+                oqaVar.s1(i);
+                return;
         }
-        pl.f3(r3aVar, 100L);
     }
 }

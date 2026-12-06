@@ -1,30 +1,32 @@
 package defpackage;
 
-import android.net.Uri;
-public final class hk implements Runnable {
-    public final byte a;
-    public final jk b;
+import android.content.Context;
+import java.util.ArrayList;
+public final class hk {
+    public volatile Object a;
+    public final Object b;
+    public volatile Object c;
 
-    public hk(jk jkVar, byte b) {
-        this.a = b;
-        this.b = jkVar;
+    public hk(n08 n08Var) {
+        lcf lcfVar = new lcf((byte) 18);
+        zj5 zj5Var = new zj5((byte) 28);
+        this.c = lcfVar;
+        this.b = new ArrayList();
+        this.a = zj5Var;
+        n08Var.a(new pg(this));
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        jk jkVar = this.b;
-        switch (b) {
-            case 0:
-                jkVar.a.unregisterReceiver(jkVar.d);
-                return;
-            case 1:
-                jkVar.a();
-                return;
-            default:
-                Uri uri = jk.g;
-                jkVar.b();
-                return;
+    public final boolean a() {
+        try {
+            Context context = (Context) this.b;
+            return context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData.getBoolean("com.google.android.play.billingclient.enableBillingOverridesTesting", false);
+        } catch (Exception e) {
+            bud.i("BillingClient", "Unable to retrieve metadata value for enableBillingOverridesTesting.", e);
+            return false;
         }
+    }
+
+    public hk(Object obj) {
+        this.b = obj;
     }
 }

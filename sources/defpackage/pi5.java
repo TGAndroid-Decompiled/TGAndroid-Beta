@@ -1,35 +1,32 @@
 package defpackage;
+public final class pi5 {
+    public final p9c a;
+    public long b;
+    public boolean c;
+    public int d;
+    public long e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public long k;
+    public long l;
+    public boolean m;
 
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import android.view.Choreographer;
-public abstract class pi5 {
-    private static volatile Choreographer choreographer;
-
-    static {
-        Object xk9Var;
-        try {
-            xk9Var = new oi5(a(Looper.getMainLooper()), false);
-        } catch (Throwable th) {
-            xk9Var = new xk9(th);
-        }
-        if (xk9Var instanceof xk9) {
-            xk9Var = null;
-        }
-        oi5 oi5Var = (oi5) xk9Var;
+    public pi5(p9c p9cVar) {
+        this.a = p9cVar;
     }
 
-    public static final Handler a(Looper looper) {
-        if (Build.VERSION.SDK_INT >= 28) {
-            Object invoke = Handler.class.getDeclaredMethod("createAsync", Looper.class).invoke(null, looper);
-            invoke.getClass();
-            return (Handler) invoke;
-        }
-        try {
-            return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
-        } catch (NoSuchMethodException unused) {
-            return new Handler(looper);
+    public final void a(int i) {
+        long j = this.l;
+        if (j != -9223372036854775807L) {
+            long j2 = this.b;
+            long j3 = this.k;
+            if (j2 != j3) {
+                boolean z = this.m;
+                this.a.a(j, z ? 1 : 0, (int) (j2 - j3), i, null);
+            }
         }
     }
 }

@@ -2,12 +2,12 @@ package defpackage;
 
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class dh2 implements df2 {
+public final class dh2 implements if2 {
     public final TLObject a;
-    public final rh2 b;
+    public final wh2 b;
 
-    public dh2(rh2 rh2Var, TLObject tLObject) {
-        this.b = rh2Var;
+    public dh2(wh2 wh2Var, TLObject tLObject) {
+        this.b = wh2Var;
         this.a = tLObject;
     }
 

@@ -1,27 +1,38 @@
 package defpackage;
+
+import java.util.Map;
 public final class l74 {
-    public final double a;
-    public double b;
-    public double c;
+    public final String a;
+    public final long b;
+    public final Map c;
 
-    public l74(double d) {
-        this.a = d != 0.0d ? Math.exp((-0.6931471805599453d) / d) : 0.0d;
+    public l74(String str, long j, Map map) {
+        map.getClass();
+        this.a = str;
+        this.b = j;
+        this.c = map;
     }
 
-    public final double a() {
-        double d = this.a;
-        if (d != 0.0d) {
-            double pow = 1.0d - Math.pow(d, this.c);
-            if (pow != 0.0d) {
-                return this.b / pow;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof l74) {
+                l74 l74Var = (l74) obj;
+                if (!this.a.equals(l74Var.a) || this.b != l74Var.b || !dw5.a(this.c, l74Var.c)) {
+                    return false;
+                }
+                return true;
             }
+            return false;
         }
-        return this.b;
+        return true;
     }
 
-    public final void b(double d, double d2) {
-        double pow = Math.pow(this.a, d);
-        this.b = (pow * this.b) + ((1.0d - pow) * d2);
-        this.c += d;
+    public final int hashCode() {
+        long j = this.b;
+        return this.c.hashCode() + (((this.a.hashCode() * 31) + ((int) (j ^ (j >>> 32)))) * 31);
+    }
+
+    public final String toString() {
+        return "EventMetadata(sessionId=" + this.a + ", timestamp=" + this.b + ", additionalCustomKeys=" + this.c + ')';
     }
 }

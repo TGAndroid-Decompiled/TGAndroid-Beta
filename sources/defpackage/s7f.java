@@ -1,18 +1,17 @@
 package defpackage;
-public abstract class s7f {
-    public static String a(String str, String str2) {
-        int length = str.length() - str2.length();
-        if (length >= 0 && length <= 1) {
-            StringBuilder sb = new StringBuilder(str2.length() + str.length());
-            for (int i = 0; i < str.length(); i++) {
-                sb.append(str.charAt(i));
-                if (str2.length() > i) {
-                    sb.append(str2.charAt(i));
-                }
-            }
-            return sb.toString();
+public final class s7f implements nx7 {
+    public static final s7f a = new Object();
+
+    static {
+        pvb.y(pvb.p(kvd.class, new ftd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
         }
-        zf6.i("Invalid input received");
-        return null;
+        throw new ClassCastException();
     }
 }

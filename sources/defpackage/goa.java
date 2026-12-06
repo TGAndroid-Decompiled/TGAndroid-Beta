@@ -1,40 +1,40 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class goa implements xla {
-    public final bqa a;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
+public final class goa extends cma {
+    public final oqa m0;
 
-    public goa(bqa bqaVar) {
-        this.a = bqaVar;
+    public goa(oqa oqaVar, Context context, nvb nvbVar) {
+        super(0, nvbVar, context);
+        this.m0 = oqaVar;
     }
 
     @Override
-    public final void a(TLRPC.WebPage webPage, e97 e97Var) {
-        bqa bqaVar = this.a;
-        nx3.D0(bqaVar.y1, e97Var, bqaVar.u1, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
-    }
-
-    @Override
-    public final boolean b() {
-        return !this.a.F1;
-    }
-
-    @Override
-    public final void c(String str, boolean z) {
-        bqa bqaVar = this.a;
-        e eVar = bqaVar.y1;
-        if (z) {
-            ly0 i = xq8.i(eVar.getParentActivity(), false, 1, null);
-            i.O = str;
-            i.P = false;
-            CharSequence[] charSequenceArr = {ag6.M0(2131747491, "Open"), ag6.M0(2131751724, "Copy")};
-            wh whVar = new wh(this, str, (byte) 13);
-            i.L = charSequenceArr;
-            i.K = whVar;
-            eVar.showDialog(i);
-            return;
+    public final boolean d(k97 k97Var) {
+        ArrayList arrayList;
+        long playlistTopicId;
+        oqa oqaVar = this.m0;
+        dqa[] dqaVarArr = oqaVar.w1;
+        if (!k97.R4(k97Var.k) && !k97Var.h4()) {
+            if (!k97Var.J3()) {
+                return false;
+            }
+            MediaController z = MediaController.z();
+            ArrayList arrayList2 = dqaVarArr[4].a;
+            long j = oqaVar.f1;
+            playlistTopicId = oqaVar.getPlaylistTopicId();
+            return z.q0(arrayList2, k97Var, j, true, null, playlistTopicId);
         }
-        bqaVar.c1(str);
+        boolean V = MediaController.z().V(k97Var);
+        MediaController z2 = MediaController.z();
+        if (V) {
+            arrayList = dqaVarArr[4].a;
+        } else {
+            arrayList = null;
+        }
+        z2.u0(arrayList, false);
+        return V;
     }
 }

@@ -1,307 +1,175 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.content.res.Resources;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.util.SparseArray;
-import android.util.StateSet;
-public final class in extends Drawable.ConstantState {
-    public boolean A;
-    public ColorFilter B;
-    public boolean C;
-    public ColorStateList D;
-    public PorterDuff.Mode E;
-    public boolean F;
-    public boolean G;
-    public int[][] H;
-    public lm6 I;
-    public qva J;
-    public final ln a;
-    public Resources b;
-    public int c;
-    public int d;
-    public int e;
-    public SparseArray f;
-    public Drawable[] g;
-    public int h;
-    public boolean i;
-    public boolean j;
-    public Rect k;
-    public boolean l;
-    public boolean m;
-    public int n;
-    public int o;
-    public int p;
-    public int q;
-    public boolean r;
-    public int s;
-    public boolean t;
-    public boolean u;
-    public boolean v;
-    public boolean w;
-    public int x;
-    public int y;
-    public int z;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.Components.ClippingImageView;
+import org.telegram.ui.Components.PollVotesAlert$UserCell;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.SecretMediaViewer;
+public final class in extends ko {
+    public final byte b;
 
-    public in(in inVar, ln lnVar, Resources resources) {
-        Resources resources2;
-        int i;
-        this.i = false;
-        this.l = false;
-        this.w = true;
-        this.y = 0;
-        this.z = 0;
-        this.a = lnVar;
-        if (resources != null) {
-            resources2 = resources;
-        } else if (inVar != null) {
-            resources2 = inVar.b;
-        } else {
-            resources2 = null;
-        }
-        this.b = resources2;
-        if (inVar != null) {
-            i = inVar.c;
-        } else {
-            i = 0;
-        }
-        int i2 = ln.K;
-        i = resources != null ? resources.getDisplayMetrics().densityDpi : i;
-        i = i == 0 ? 160 : i;
-        this.c = i;
-        if (inVar != null) {
-            this.d = inVar.d;
-            this.e = inVar.e;
-            this.u = true;
-            this.v = true;
-            this.i = inVar.i;
-            this.l = inVar.l;
-            this.w = inVar.w;
-            this.x = inVar.x;
-            this.y = inVar.y;
-            this.z = inVar.z;
-            this.A = inVar.A;
-            this.B = inVar.B;
-            this.C = inVar.C;
-            this.D = inVar.D;
-            this.E = inVar.E;
-            this.F = inVar.F;
-            this.G = inVar.G;
-            if (inVar.c == i) {
-                if (inVar.j) {
-                    this.k = inVar.k != null ? new Rect(inVar.k) : null;
-                    this.j = true;
+    public in(String str, byte b) {
+        super(str, (byte) 0);
+        this.b = b;
+    }
+
+    @Override
+    public final void b(Object obj, float f) {
+        switch (this.b) {
+            case 0:
+                jn jnVar = (jn) obj;
+                if (jnVar.e != f) {
+                    jnVar.e = f;
+                    jnVar.g.invalidate();
+                    return;
                 }
-                if (inVar.m) {
-                    this.n = inVar.n;
-                    this.o = inVar.o;
-                    this.p = inVar.p;
-                    this.q = inVar.q;
-                    this.m = true;
-                }
-            }
-            if (inVar.r) {
-                this.s = inVar.s;
-                this.r = true;
-            }
-            if (inVar.t) {
-                this.t = true;
-            }
-            Drawable[] drawableArr = inVar.g;
-            this.g = new Drawable[drawableArr.length];
-            this.h = inVar.h;
-            SparseArray sparseArray = inVar.f;
-            if (sparseArray != null) {
-                this.f = sparseArray.clone();
-            } else {
-                this.f = new SparseArray(this.h);
-            }
-            int i3 = this.h;
-            for (int i4 = 0; i4 < i3; i4++) {
-                Drawable drawable = drawableArr[i4];
-                if (drawable != null) {
-                    Drawable.ConstantState constantState = drawable.getConstantState();
-                    if (constantState != null) {
-                        this.f.put(i4, constantState);
-                    } else {
-                        this.g[i4] = drawableArr[i4];
+                return;
+            case 1:
+                ((ImageReceiver) obj).i1 = f;
+                return;
+            case 2:
+                ((ClippingImageView) obj).setAnimationProgress(f);
+                return;
+            case 3:
+                ((PhotoViewer) obj).setAnimationValue(f);
+                return;
+            case 4:
+                ((sh3) obj).setClipProgress(f);
+                return;
+            case 5:
+                ((d31) obj).setInOutOffset(f);
+                return;
+            case 6:
+                gw1.Md = (int) f;
+                return;
+            case 7:
+                ((qd2) obj).setTimeAlpha(f);
+                return;
+            case 8:
+                ((g97) obj).d = f;
+                return;
+            case 9:
+                ((v52) obj).b(f);
+                return;
+            case 10:
+                ((PollVotesAlert$UserCell) obj).setPlaceholderAlpha(f);
+                return;
+            case 11:
+                ((fy8) obj).setCrossfadeProgress(f);
+                return;
+            case 12:
+                k89 k89Var = (k89) obj;
+                k89Var.H = f;
+                k89Var.c();
+                k89Var.invalidateSelf();
+                return;
+            case 13:
+                k89 k89Var2 = (k89) obj;
+                k89Var2.I = f;
+                k89Var2.invalidateSelf();
+                return;
+            case 14:
+                ((SecretMediaViewer) obj).setVideoCrossfadeAlpha(f);
+                return;
+            case 15:
+                ((SecretMediaViewer) obj).setAnimationValue(f);
+                return;
+            case 16:
+                h5a h5aVar = (h5a) obj;
+                if (h5aVar.a != f) {
+                    h5aVar.a = f;
+                    SecretMediaViewer secretMediaViewer = h5aVar.r;
+                    secretMediaViewer.R.setAlpha(f);
+                    if (h5aVar.b) {
+                        tta ttaVar = secretMediaViewer.R;
+                        ttaVar.setPivotX(ttaVar.getWidth());
+                        tta ttaVar2 = secretMediaViewer.R;
+                        ttaVar2.setPivotY(ttaVar2.getHeight());
+                        float f2 = 1.0f - f;
+                        float f3 = 1.0f - (0.1f * f2);
+                        secretMediaViewer.R.setScaleX(f3);
+                        secretMediaViewer.R.setScaleY(f3);
+                        qnc qncVar = secretMediaViewer.P;
+                        if (qncVar.y != f2) {
+                            qncVar.y = f2;
+                            qncVar.v.invalidate();
+                            return;
+                        }
+                        return;
                     }
+                    if (h5aVar.c) {
+                        h5aVar.setTranslationY((1.0f - f) * ul.O(24.0f));
+                    }
+                    secretMediaViewer.Q.setAlpha(f);
+                    return;
                 }
-            }
-        } else {
-            this.g = new Drawable[10];
-            this.h = 0;
-        }
-        if (inVar != null) {
-            this.H = inVar.H;
-            this.I = inVar.I;
-            this.J = inVar.J;
-            return;
-        }
-        this.H = new int[this.g.length];
-        this.I = new lm6();
-        this.J = new qva();
-    }
-
-    public final int a(Drawable drawable) {
-        int i = this.h;
-        if (i >= this.g.length) {
-            int i2 = i + 10;
-            Drawable[] drawableArr = new Drawable[i2];
-            Drawable[] drawableArr2 = this.g;
-            if (drawableArr2 != null) {
-                System.arraycopy(drawableArr2, 0, drawableArr, 0, i);
-            }
-            this.g = drawableArr;
-            int[][] iArr = new int[i2];
-            System.arraycopy(this.H, 0, iArr, 0, i);
-            this.H = iArr;
-        }
-        drawable.mutate();
-        drawable.setVisible(false, true);
-        drawable.setCallback(this.a);
-        this.g[i] = drawable;
-        this.h++;
-        this.e |= drawable.getChangingConfigurations();
-        this.r = false;
-        this.t = false;
-        this.k = null;
-        this.j = false;
-        this.m = false;
-        this.u = false;
-        return i;
-    }
-
-    public final void b() {
-        this.m = true;
-        c();
-        int i = this.h;
-        Drawable[] drawableArr = this.g;
-        this.o = -1;
-        this.n = -1;
-        this.q = 0;
-        this.p = 0;
-        for (int i2 = 0; i2 < i; i2++) {
-            Drawable drawable = drawableArr[i2];
-            int intrinsicWidth = drawable.getIntrinsicWidth();
-            if (intrinsicWidth > this.n) {
-                this.n = intrinsicWidth;
-            }
-            int intrinsicHeight = drawable.getIntrinsicHeight();
-            if (intrinsicHeight > this.o) {
-                this.o = intrinsicHeight;
-            }
-            int minimumWidth = drawable.getMinimumWidth();
-            if (minimumWidth > this.p) {
-                this.p = minimumWidth;
-            }
-            int minimumHeight = drawable.getMinimumHeight();
-            if (minimumHeight > this.q) {
-                this.q = minimumHeight;
-            }
-        }
-    }
-
-    public final void c() {
-        SparseArray sparseArray = this.f;
-        if (sparseArray != null) {
-            int size = sparseArray.size();
-            for (int i = 0; i < size; i++) {
-                int keyAt = this.f.keyAt(i);
-                Drawable[] drawableArr = this.g;
-                Drawable newDrawable = ((Drawable.ConstantState) this.f.valueAt(i)).newDrawable(this.b);
-                newDrawable.setLayoutDirection(this.x);
-                Drawable mutate = newDrawable.mutate();
-                mutate.setCallback(this.a);
-                drawableArr[keyAt] = mutate;
-            }
-            this.f = null;
+                return;
+            case 17:
+                osb osbVar = (osb) obj;
+                osbVar.setAnimationProgress(f);
+                osbVar.invalidate();
+                return;
+            case 18:
+                psb psbVar = (psb) obj;
+                psb.a(psbVar, f);
+                psbVar.invalidate();
+                return;
+            case 19:
+                ntb ntbVar = (ntb) obj;
+                ntb.a(ntbVar, f);
+                ntbVar.invalidate();
+                return;
+            default:
+                ((ujc) obj).C0(f);
+                return;
         }
     }
 
     @Override
-    public final boolean canApplyTheme() {
-        int i = this.h;
-        Drawable[] drawableArr = this.g;
-        for (int i2 = 0; i2 < i; i2++) {
-            Drawable drawable = drawableArr[i2];
-            if (drawable != null) {
-                if (drawable.canApplyTheme()) {
-                    return true;
-                }
-            } else {
-                Drawable.ConstantState constantState = (Drawable.ConstantState) this.f.get(i2);
-                if (constantState != null && constantState.canApplyTheme()) {
-                    return true;
-                }
-            }
+    public final Object get(Object obj) {
+        switch (this.b) {
+            case 0:
+                return Float.valueOf(((jn) obj).e);
+            case 1:
+                return Float.valueOf(((ImageReceiver) obj).i1);
+            case 2:
+                return Float.valueOf(((ClippingImageView) obj).getAnimationProgress());
+            case 3:
+                return Float.valueOf(((PhotoViewer) obj).getAnimationValue());
+            case 4:
+                return Float.valueOf(((sh3) obj).getClipProgress());
+            case 5:
+                return Float.valueOf(((d31) obj).inOutOffset);
+            case 6:
+                return Float.valueOf(gw1.Md);
+            case 7:
+                return Float.valueOf(((qd2) obj).getTimeAlpha());
+            case 8:
+                return Float.valueOf(((g97) obj).d);
+            case 9:
+                return Float.valueOf(((v52) obj).d);
+            case 10:
+                return Float.valueOf(((PollVotesAlert$UserCell) obj).getPlaceholderAlpha());
+            case 11:
+                return Float.valueOf(((fy8) obj).T);
+            case 12:
+                return Float.valueOf(((k89) obj).H);
+            case 13:
+                return Float.valueOf(((k89) obj).I);
+            case 14:
+                return Float.valueOf(((SecretMediaViewer) obj).getVideoCrossfadeAlpha());
+            case 15:
+                return Float.valueOf(((SecretMediaViewer) obj).getAnimationValue());
+            case 16:
+                return Float.valueOf(((h5a) obj).a);
+            case 17:
+                return Float.valueOf(((osb) obj).s);
+            case 18:
+                return Float.valueOf(((psb) obj).h);
+            case 19:
+                return Float.valueOf(((ntb) obj).f);
+            default:
+                return Float.valueOf(((ujc) obj).u1);
         }
-        return false;
-    }
-
-    public final Drawable d(int i) {
-        int indexOfKey;
-        Drawable drawable = this.g[i];
-        if (drawable != null) {
-            return drawable;
-        }
-        SparseArray sparseArray = this.f;
-        if (sparseArray == null || (indexOfKey = sparseArray.indexOfKey(i)) < 0) {
-            return null;
-        }
-        Drawable newDrawable = ((Drawable.ConstantState) this.f.valueAt(indexOfKey)).newDrawable(this.b);
-        newDrawable.setLayoutDirection(this.x);
-        Drawable mutate = newDrawable.mutate();
-        mutate.setCallback(this.a);
-        this.g[i] = mutate;
-        this.f.removeAt(indexOfKey);
-        if (this.f.size() == 0) {
-            this.f = null;
-        }
-        return mutate;
-    }
-
-    public final int e(int i) {
-        Object obj;
-        if (i < 0) {
-            return 0;
-        }
-        qva qvaVar = this.J;
-        Integer num = 0;
-        qvaVar.getClass();
-        int a = ss3.a(qvaVar.c, i, qvaVar.a);
-        if (a >= 0 && (obj = qvaVar.b[a]) != gqd.a) {
-            num = obj;
-        }
-        return num.intValue();
-    }
-
-    public final int f(int[] iArr) {
-        int[][] iArr2 = this.H;
-        int i = this.h;
-        for (int i2 = 0; i2 < i; i2++) {
-            if (StateSet.stateSetMatches(iArr2[i2], iArr)) {
-                return i2;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public final int getChangingConfigurations() {
-        return this.d | this.e;
-    }
-
-    @Override
-    public final Drawable newDrawable() {
-        return new ln(this, null);
-    }
-
-    @Override
-    public final Drawable newDrawable(Resources resources) {
-        return new ln(this, resources);
     }
 }

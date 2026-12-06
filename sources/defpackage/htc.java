@@ -1,108 +1,109 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.WallpapersListActivity;
 public final class htc implements Runnable {
     public final byte a;
-    public final boolean b;
-    public final nt7 c;
-    public final Object d;
+    public final VoIPService b;
 
-    public htc(nt7 nt7Var, Object obj, boolean z, byte b) {
+    public htc(VoIPService voIPService, byte b) {
         this.a = b;
-        this.c = nt7Var;
-        this.d = obj;
-        this.b = z;
+        this.b = voIPService;
     }
 
     @Override
     public final void run() {
-        d4d d4dVar;
-        int i;
-        TLRPC.WallPaperSettings wallPaperSettings;
-        boolean z;
-        TLRPC.WallPaperSettings wallPaperSettings2;
-        TLRPC.WallPaperSettings wallPaperSettings3;
-        TLRPC.Document document;
         byte b = this.a;
-        boolean z2 = this.b;
-        Object obj = this.d;
-        nt7 nt7Var = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                ((VoIPService) nt7Var).lambda$startConferenceGroupCall$55((ArrayList) obj, z2);
+                voIPService.lambda$endConnectionServiceCall$124();
+                return;
+            case 1:
+                voIPService.lambda$playStartRecordSound$117();
+                return;
+            case 2:
+                voIPService.lambda$playAllowTalkSound$118();
+                return;
+            case 3:
+                voIPService.lambda$getConnectionAndStartCall$103();
+                return;
+            case 4:
+                voIPService.lambda$callFailed$112();
+                return;
+            case 5:
+                voIPService.lambda$callFailed$113();
+                return;
+            case 6:
+                voIPService.lambda$callEnded$120();
+                return;
+            case 7:
+                voIPService.lambda$callEnded$121();
+                return;
+            case 8:
+                voIPService.lambda$callEnded$122();
+                return;
+            case 9:
+                voIPService.lambda$callEnded$123();
+                return;
+            case 10:
+                voIPService.lambda$onCallUpdated$19();
+                return;
+            case 11:
+                voIPService.lambda$onCallUpdated$20();
+                return;
+            case 12:
+                voIPService.lambda$setMicMute$0();
+                return;
+            case 13:
+                voIPService.lambda$onCallUpdated$21();
+                return;
+            case 14:
+                voIPService.lambda$switchToSpeaker$89();
+                return;
+            case 15:
+                voIPService.lambda$convertToConferenceCall$33();
+                return;
+            case 16:
+                voIPService.updateBroadcastVideoRequests();
+                return;
+            case 17:
+                voIPService.lambda$initiateActualEncryptedCall$81();
+                return;
+            case 18:
+                voIPService.lambda$loadResources$106();
+                return;
+            case 19:
+                voIPService.lambda$setupCaptureDevice$14();
+                return;
+            case 20:
+                voIPService.lambda$startOutgoingCall$8();
+                return;
+            case 21:
+                voIPService.lambda$onStartCommand$2();
+                return;
+            case 22:
+                voIPService.lambda$onStartCommand$3();
+                return;
+            case 23:
+                voIPService.lambda$createFirstGroupInstance$69();
+                return;
+            case 24:
+                voIPService.lambda$declineIncomingCall$101();
+                return;
+            case 25:
+                voIPService.callFailed();
+                return;
+            case 26:
+                voIPService.lambda$startGroupCheckShortpoll$68();
+                return;
+            case 27:
+                voIPService.lambda$onDestroy$96();
+                return;
+            case 28:
+                voIPService.lambda$startConnectingSound$86();
                 return;
             default:
-                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) nt7Var;
-                TLObject tLObject = (TLObject) obj;
-                ArrayList arrayList = wallpapersListActivity.Y;
-                HashMap hashMap = wallpapersListActivity.Z;
-                boolean z3 = wallpapersListActivity.r;
-                HashMap hashMap2 = wallpapersListActivity.e0;
-                ArrayList arrayList2 = wallpapersListActivity.b0;
-                if (tLObject instanceof TL_account.TL_wallPapers) {
-                    TL_account.TL_wallPapers tL_wallPapers = (TL_account.TL_wallPapers) tLObject;
-                    wallpapersListActivity.d0.clear();
-                    hashMap2.clear();
-                    char c = 2;
-                    boolean z4 = true;
-                    if (!z3 && !z3) {
-                        arrayList2.clear();
-                        hashMap.clear();
-                        arrayList.clear();
-                        arrayList.addAll(tL_wallPapers.wallpapers);
-                        arrayList2.addAll(wallpapersListActivity.c0);
-                    }
-                    int size = tL_wallPapers.wallpapers.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        TLRPC.WallPaper wallPaper = tL_wallPapers.wallpapers.get(i2);
-                        if (!"fqv01SQemVIBAAAApND8LDRUhRU".equals(wallPaper.slug)) {
-                            if ((wallPaper instanceof TLRPC.TL_wallPaper) && !(wallPaper.document instanceof TLRPC.TL_documentEmpty)) {
-                                hashMap.put(wallPaper.slug, wallPaper);
-                                if (wallPaper.pattern && (document = wallPaper.document) != null && !hashMap2.containsKey(Long.valueOf(document.id))) {
-                                    wallpapersListActivity.d0.add(wallPaper);
-                                    hashMap2.put(Long.valueOf(wallPaper.document.id), wallPaper);
-                                }
-                                if (z3 != z4 && ((!(z = wallPaper.pattern) || ((wallPaperSettings3 = wallPaper.settings) != null && wallPaperSettings3.background_color != 0)) && ((z3 != c || z) && (lvb.I.o() || (wallPaperSettings2 = wallPaper.settings) == null || wallPaperSettings2.intensity >= 0)))) {
-                                    arrayList2.add(wallPaper);
-                                }
-                            } else if (wallPaper.settings.background_color != 0 && (lvb.I.o() || (wallPaperSettings = wallPaper.settings) == null || wallPaperSettings.intensity >= 0)) {
-                                TLRPC.WallPaperSettings wallPaperSettings4 = wallPaper.settings;
-                                int i3 = wallPaperSettings4.second_background_color;
-                                if (i3 != 0 && (i = wallPaperSettings4.third_background_color) != 0) {
-                                    d4dVar = new d4d(wallPaperSettings4.background_color, i3, i, wallPaperSettings4.fourth_background_color, null);
-                                } else {
-                                    d4dVar = new d4d(wallPaperSettings4.background_color, i3, wallPaperSettings4.rotation, null);
-                                }
-                                d4dVar.a = wallPaper.slug;
-                                d4dVar.h = wallPaperSettings4.intensity / 100.0f;
-                                d4dVar.f = pl.s1(wallPaperSettings4.rotation, false);
-                                d4dVar.k = wallPaper;
-                                arrayList2.add(d4dVar);
-                            }
-                        }
-                        i2++;
-                        c = 2;
-                        z4 = true;
-                    }
-                    wallpapersListActivity.B0();
-                    wallpapersListActivity.getMessagesStorage().r1(1, tL_wallPapers.wallpapers);
-                }
-                qd qdVar = wallpapersListActivity.M;
-                if (qdVar != null) {
-                    qdVar.dismiss();
-                    if (!z2) {
-                        wallpapersListActivity.G.C0(0);
-                        return;
-                    }
-                    return;
-                }
+                voIPService.lambda$onGroupCallUpdated$16();
                 return;
         }
     }

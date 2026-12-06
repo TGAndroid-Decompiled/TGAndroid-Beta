@@ -1,16 +1,17 @@
 package defpackage;
-public enum b2c extends f4c {
+public enum b2c extends m4c {
     public b2c() {
-        super("ScriptDataEscapeStart", 19);
+        super("RawtextLessthanSign", 13);
     }
 
     @Override
-    public final void c(p1c p1cVar, jl1 jl1Var) {
-        if (jl1Var.m('-')) {
-            p1cVar.f('-');
-            p1cVar.a(f4c.K);
+    public final void c(w1c w1cVar, pl1 pl1Var) {
+        if (pl1Var.m('/')) {
+            w1cVar.e();
+            w1cVar.a(m4c.E);
             return;
         }
-        p1cVar.c = f4c.f;
+        w1cVar.f('<');
+        w1cVar.c = m4c.e;
     }
 }

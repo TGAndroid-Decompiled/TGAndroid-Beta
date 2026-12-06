@@ -1,79 +1,148 @@
 package defpackage;
 
-import android.text.Layout;
+import android.content.Context;
 import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
 import android.text.TextPaint;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_stories;
-public final class y9a {
-    public final ImageReceiver a;
-    public int b;
-    public StaticLayout c;
-    public final TextPaint d;
-    public yaa e;
-    public final z9a f;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+public final class y9a extends lg0 {
+    public final ii2 s;
+    public TLRPC.TL_help_country w;
+    public final TextPaint x;
+    public final lx9 y;
 
-    public y9a(z9a z9aVar) {
-        this.f = z9aVar;
-        ImageReceiver imageReceiver = new ImageReceiver(z9aVar);
-        this.a = imageReceiver;
-        TextPaint textPaint = new TextPaint(1);
-        this.d = textPaint;
-        imageReceiver.A1 = true;
-        imageReceiver.q0(pl.M(6.0f));
-        textPaint.setColor(-1);
-        textPaint.setTextSize(pl.M(13.0f));
+    public y9a(Context context, nvb nvbVar) {
+        super(context, nvbVar);
+        int i;
+        TextPaint textPaint = new TextPaint();
+        this.x = textPaint;
+        this.y = new lx9(this, (byte) 18);
+        textPaint.setTextSize(ul.M(20.0f));
+        this.f.setVisibility(8);
+        this.c.setVisibility(8);
+        ii2 ii2Var = new ii2(21, nvbVar, context);
+        this.s = ii2Var;
+        ii2Var.b(svb.B5, svb.j7, svb.C5);
+        ii2Var.setDrawUnchecked(true);
+        ii2Var.setDrawBackgroundAsArc(10);
+        addView(ii2Var);
+        ii2Var.a(false, false);
+        if (fg6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        ii2Var.setLayoutParams(n0f.d(24, 24.0f, i | 16, 13.0f, 0.0f, 14.0f, 0.0f));
     }
 
-    public final void a(int i) {
-        z9a z9aVar = this.f;
-        ArrayList arrayList = z9aVar.F;
-        if (i >= 0 && i < arrayList.size()) {
-            this.e = (yaa) arrayList.get(i);
-            boolean z = z9aVar.w;
-            ImageReceiver imageReceiver = this.a;
-            if (z) {
-                imageReceiver.I();
-            }
-            yaa yaaVar = this.e;
-            TL_stories.StoryItem storyItem = yaaVar.a;
-            if (storyItem != null) {
-                deb.x(imageReceiver, storyItem);
-            } else {
-                ldb ldbVar = yaaVar.b;
-                h55[] h55VarArr = deb.a;
-                if (ldbVar.c.K) {
-                    imageReceiver.Z(lr5.g(ldbVar.f), "320_180", null, null, null, 0L, null, null, 0);
-                } else {
-                    imageReceiver.Z(lr5.g(ldbVar.e), "320_180", null, null, null, 0L, null, null, 0);
-                }
-            }
-            b();
+    @Override
+    public final int a() {
+        return 22;
+    }
+
+    @Override
+    public final boolean b() {
+        return true;
+    }
+
+    @Override
+    public final void c(boolean z, boolean z2) {
+        ii2 ii2Var = this.s;
+        if (ii2Var.getVisibility() == 0) {
+            ii2Var.a(z, z2);
         }
     }
 
-    public final void b() {
+    @Override
+    public final void d() {
+        int i;
+        float f;
+        float f2;
+        int i2;
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        boolean z = fg6.a0;
+        int i3 = 3;
+        if (z) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        int i4 = i | 16;
+        if (z) {
+            f = 20.0f;
+        } else {
+            f = 52.0f;
+        }
+        if (z) {
+            f2 = 52.0f;
+        } else {
+            f2 = 20.0f;
+        }
+        this.d.setLayoutParams(n0f.d(-1, -2.0f, i4, f, 0.0f, f2, 0.0f));
+        boolean z2 = fg6.a0;
+        if (z2) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        int i5 = i2 | 16;
+        if (z2) {
+            f3 = 20.0f;
+        } else {
+            f3 = 52.0f;
+        }
+        if (z2) {
+            f4 = 52.0f;
+        } else {
+            f4 = 20.0f;
+        }
+        this.e.setLayoutParams(n0f.d(-1, -2.0f, i5, f3, 0.0f, f4, 0.0f));
+        boolean z3 = fg6.a0;
+        if (z3) {
+            i3 = 5;
+        }
+        int i6 = i3 | 16;
+        if (z3) {
+            f5 = 15.0f;
+        } else {
+            f5 = 20.0f;
+        }
+        if (z3) {
+            f6 = 20.0f;
+        } else {
+            f6 = 15.0f;
+        }
+        this.f.setLayoutParams(n0f.d(22, 22.0f, i6, f5, 0.0f, f6, 0.0f));
+    }
+
+    public final void f() {
+        TLRPC.TL_help_country tL_help_country = this.w;
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        TL_stories.StoryItem storyItem = this.e.a;
-        if (storyItem != null) {
-            z9a.a(spannableStringBuilder, storyItem.views, false);
+        CharSequence o = yx3.o(fg6.E0(tL_help_country.iso2), this.x.getFontMetricsInt(), 0, this.y);
+        if (o != null) {
+            spannableStringBuilder.append(o).append((CharSequence) " ");
+            spannableStringBuilder.setSpan(new x9a(16), o.length(), o.length() + 1, 0);
+        } else {
+            spannableStringBuilder.append((CharSequence) " ");
+            spannableStringBuilder.setSpan(new x9a(34), 0, 1, 0);
         }
-        if (spannableStringBuilder.length() == 0) {
-            this.c = null;
-            return;
+        String i0 = fg6.i0(2131750474, tL_help_country.iso2);
+        if (TextUtils.isEmpty(i0)) {
+            i0 = tL_help_country.default_name;
         }
-        z9a z9aVar = this.f;
-        int i = (int) (z9aVar.K + 1.0f);
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        TextPaint textPaint = this.d;
-        StaticLayout c = u7b.c(spannableStringBuilder, textPaint, i, alignment, 0.0f, null, Integer.MAX_VALUE, 1, true);
-        this.c = c;
-        if (c.getLineCount() > 1) {
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("");
-            z9a.a(spannableStringBuilder2, this.e.a.views, true);
-            this.c = u7b.c(spannableStringBuilder2, textPaint, (int) (z9aVar.K + 1.0f), alignment, 0.0f, null, Integer.MAX_VALUE, 2, true);
-        }
+        spannableStringBuilder.append((CharSequence) i0);
+        this.d.k(spannableStringBuilder);
+    }
+
+    public TLRPC.TL_help_country getCountry() {
+        return this.w;
+    }
+
+    @Override
+    public int getFullHeight() {
+        return 44;
     }
 }

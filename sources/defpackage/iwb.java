@@ -1,136 +1,159 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.util.SparseArray;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.IdentityHashMap;
-public final class iwb implements lv2 {
-    public final IdentityHashMap a = new IdentityHashMap();
-    public boolean b;
-    public boolean c;
-    public HashSet d;
-    public boolean e;
+import android.view.ViewParent;
+public final class iwb extends ce9 {
+    public final byte g3;
 
-    public final void a() {
-        this.a.clear();
-        this.d = null;
-        this.e = false;
+    public iwb(Context context) {
+        super(context);
+        this.g3 = (byte) 12;
     }
 
     @Override
-    public final void accept(Object obj) {
-        b((View) obj);
+    public final Integer b1(int i) {
+        switch (this.g3) {
+            case 1:
+                return 0;
+            case 2:
+                return 0;
+            case 5:
+                return 0;
+            case 8:
+                return 0;
+            case 13:
+                return 0;
+            default:
+                return super.b1(i);
+        }
     }
 
-    public final void b(View view) {
-        me9 recycledViewPool;
-        if (view != null && this.a.put(view, Boolean.TRUE) == null) {
-            int i = 0;
-            if (!this.c) {
-                if (view instanceof evb) {
-                    try {
-                        ((evb) view).updateColors();
-                    } catch (Exception e) {
-                        ef4.g(e, true);
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.g3) {
+            case 0:
+                if (getParent() != null && getParent().getParent() != null) {
+                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+                }
+                return super.onInterceptTouchEvent(motionEvent);
+            case 6:
+                if (getParent() != null && getParent().getParent() != null) {
+                    ViewParent parent = getParent().getParent();
+                    boolean z = true;
+                    if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
+                        z = false;
                     }
+                    parent.requestDisallowInterceptTouchEvent(z);
                 }
-                try {
-                    jwb.a0(view);
-                } catch (Exception e2) {
-                    ef4.g(e2, true);
-                }
-                Drawable background = view.getBackground();
-                if (background instanceof evb) {
-                    try {
-                        ((evb) background).updateColors();
-                    } catch (Exception e3) {
-                        ef4.g(e3, true);
+                return super.onInterceptTouchEvent(motionEvent);
+            case 11:
+                if (getParent() != null && getParent().getParent() != null) {
+                    ViewParent parent2 = getParent().getParent();
+                    boolean z2 = true;
+                    if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
+                        z2 = false;
                     }
-                    background.invalidateSelf();
+                    parent2.requestDisallowInterceptTouchEvent(z2);
                 }
-                Drawable foreground = view.getForeground();
-                if (foreground instanceof evb) {
-                    try {
-                        ((evb) foreground).updateColors();
-                    } catch (Exception e4) {
-                        ef4.g(e4, true);
-                    }
-                    foreground.invalidateSelf();
+                return super.onInterceptTouchEvent(motionEvent);
+            case 14:
+                if (getParent() != null && getParent().getParent() != null) {
+                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
                 }
-                view.invalidate();
-            } else {
-                HashSet hashSet = this.d;
-                if (view instanceof evb) {
-                    ((evb) view).addColorKeys(hashSet);
-                }
-                ewb o = jwb.o(view, false);
-                if (o != null) {
-                    for (int i2 = 0; i2 < 6; i2++) {
-                        dwb dwbVar = o.a[i2];
-                        if (dwbVar != null) {
-                            jwb.f(dwbVar, hashSet);
-                        }
-                    }
-                    if (o.b != null) {
-                        for (int i3 = 0; i3 < o.b.size(); i3++) {
-                            jwb.f((dwb) o.b.get(i3), hashSet);
-                        }
-                    }
-                    if (o.c != null) {
-                        for (int i4 = 0; i4 < o.c.size(); i4++) {
-                            jwb.f((dwb) o.c.get(i4), hashSet);
-                        }
-                    }
-                    dwb dwbVar2 = o.e;
-                    if (dwbVar2 != null) {
-                        jwb.f(dwbVar2, hashSet);
-                    }
-                    dwb dwbVar3 = o.f;
-                    if (dwbVar3 != null) {
-                        jwb.f(dwbVar3, hashSet);
-                    }
-                }
-            }
-            if (view instanceof RecyclerView) {
-                RecyclerView recyclerView = (RecyclerView) view;
-                boolean z = this.b;
-                for (int i5 = 0; i5 < recyclerView.getChildCount(); i5++) {
-                    b(recyclerView.getChildAt(i5));
-                }
-                for (int i6 = 0; i6 < recyclerView.getHiddenChildCount(); i6++) {
-                    b(recyclerView.X(i6));
-                }
-                for (int i7 = 0; i7 < recyclerView.getAttachedScrapChildCount(); i7++) {
-                    b(recyclerView.P(i7));
-                }
-                for (int i8 = 0; i8 < recyclerView.getCachedChildCount(); i8++) {
-                    b(recyclerView.Q(i8));
-                }
-                if (z && (recycledViewPool = recyclerView.getRecycledViewPool()) != null) {
-                    ArrayList arrayList = new ArrayList();
-                    SparseArray sparseArray = recycledViewPool.a;
-                    for (int i9 = 0; i9 < sparseArray.size(); i9++) {
-                        ArrayList arrayList2 = ((le9) sparseArray.valueAt(i9)).a;
-                        for (int i10 = 0; i10 < arrayList2.size(); i10++) {
-                            arrayList.add(((ue9) arrayList2.get(i10)).a);
-                        }
-                    }
-                    while (i < arrayList.size()) {
-                        b((View) arrayList.get(i));
-                        i++;
-                    }
-                }
-            } else if (view instanceof ViewGroup) {
-                ViewGroup viewGroup = (ViewGroup) view;
-                while (i < viewGroup.getChildCount()) {
-                    b(viewGroup.getChildAt(i));
-                    i++;
-                }
-            }
+                return super.onInterceptTouchEvent(motionEvent);
+            default:
+                return super.onInterceptTouchEvent(motionEvent);
         }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.g3) {
+            case 4:
+                int size = View.MeasureSpec.getSize(i2);
+                int b = (getAdapter().b() * ul.M(50.0f)) + ul.M(4.0f);
+                if (b <= size) {
+                    size = b;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, 1073741824));
+                return;
+            case 9:
+                int size2 = View.MeasureSpec.getSize(i2);
+                int b2 = (getAdapter().b() * ul.M(50.0f)) + ul.M(4.0f);
+                if (b2 <= size2) {
+                    size2 = b2;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.g3) {
+            case 12:
+                if (motionEvent.getAction() == 0) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        switch (this.g3) {
+            case 3:
+                rect.bottom = ul.M(60.0f) + rect.bottom;
+                return super.requestChildRectangleOnScreen(view, rect, z);
+            case 10:
+                rect.bottom = ul.M(60.0f) + rect.bottom;
+                return super.requestChildRectangleOnScreen(view, rect, z);
+            default:
+                return super.requestChildRectangleOnScreen(view, rect, z);
+        }
+    }
+
+    @Override
+    public final boolean requestFocus(int i, Rect rect) {
+        switch (this.g3) {
+            case 7:
+                return false;
+            default:
+                return super.requestFocus(i, rect);
+        }
+    }
+
+    @Override
+    public final void v0(View view, View view2) {
+        switch (this.g3) {
+            case 3:
+                if (view instanceof to8) {
+                    super.v0(view, view2);
+                    return;
+                }
+                return;
+            case 10:
+                if (view instanceof to8) {
+                    super.v0(view, view2);
+                    return;
+                }
+                return;
+            default:
+                super.v0(view, view2);
+                return;
+        }
+    }
+
+    public iwb(Context context, nvb nvbVar, byte b) {
+        super(context, nvbVar);
+        this.g3 = b;
     }
 }

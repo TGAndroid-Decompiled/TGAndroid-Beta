@@ -1,7 +1,11 @@
 package defpackage;
 
-import android.content.BroadcastReceiver;
-public abstract class mob extends BroadcastReceiver {
-    public static final int a = 0;
-    public static final int b = 0;
+import android.os.Handler;
+import android.os.Looper;
+public final class mob {
+    public static final mob a = new Object();
+
+    public final oob a(Looper looper, Handler.Callback callback) {
+        return new oob(new Handler(looper, callback));
+    }
 }

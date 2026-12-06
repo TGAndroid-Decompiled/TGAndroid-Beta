@@ -1,53 +1,25 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import java.util.Locale;
-public final class xye extends c4 {
-    public static final Parcelable.Creator<xye> CREATOR = new obe((byte) 4);
-    public final String a;
-    public final int b;
-    public final int c;
-
-    public xye(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-    }
-
-    public final boolean equals(Object obj) {
-        String str;
-        String str2;
-        if (this == obj) {
-            return true;
+public abstract class xye {
+    public static final void a(oz2 oz2Var) {
+        rz5 rz5Var = (rz5) oz2Var.get(zj5.c);
+        if (rz5Var != null && !rz5Var.isActive()) {
+            throw rz5Var.getCancellationException();
         }
-        if (obj != null && xye.class == obj.getClass()) {
-            xye xyeVar = (xye) obj;
-            if (this.b == xyeVar.b && this.c == xyeVar.c && ((str2 = this.a) == (str = xyeVar.a) || (str2 != null && str2.equals(str)))) {
-                return true;
-            }
+    }
+
+    public static final rz5 b(oz2 oz2Var) {
+        rz5 rz5Var = (rz5) oz2Var.get(zj5.c);
+        if (rz5Var != null) {
+            return rz5Var;
         }
-        return false;
+        ka5.i(oz2Var, "Current context doesn't contain Job in it: ");
+        return null;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Integer.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        Locale locale = Locale.US;
-        return a10.k(zt2.o("WebIconParcelable{", this.b, "x", this.c, " - "), this.a, "}");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.l(parcel, 1, this.a);
-        q6f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        q6f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        q6f.s(parcel, r);
+    public static final lr3 c(rz5 rz5Var, boolean z, vz5 vz5Var) {
+        if (rz5Var instanceof f06) {
+            return ((f06) rz5Var).z(z, vz5Var);
+        }
+        return rz5Var.invokeOnCompletion(vz5Var.k(), z, new zv4(1, vz5Var, vz5.class, "invoke", "invoke(Ljava/lang/Throwable;)V", 0));
     }
 }

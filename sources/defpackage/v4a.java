@@ -1,51 +1,56 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import org.telegram.ui.SecretMediaViewer;
-public final class v4a extends AnimatorListenerAdapter {
+import android.app.Activity;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class v4a implements Runnable {
     public final byte a;
-    public final SecretMediaViewer b;
+    public final z4a b;
+    public final Activity c;
+    public final wd d;
 
-    public v4a(SecretMediaViewer secretMediaViewer, byte b) {
+    public v4a(z4a z4aVar, Activity activity, wd wdVar, byte b) {
         this.a = b;
-        this.b = secretMediaViewer;
+        this.b = z4aVar;
+        this.c = activity;
+        this.d = wdVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        SecretMediaViewer secretMediaViewer = this.b;
+        wd wdVar = this.d;
+        Activity activity = this.c;
+        z4a z4aVar = this.b;
         switch (b) {
             case 0:
-                Runnable runnable = secretMediaViewer.n0;
-                if (runnable != null) {
-                    runnable.run();
-                    secretMediaViewer.n0 = null;
-                    return;
-                }
-                return;
-            case 1:
-                AnimatorSet animatorSet = secretMediaViewer.H;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    secretMediaViewer.G.setVisibility(8);
-                    secretMediaViewer.H = null;
-                    secretMediaViewer.Z.scrollTo(0, 0);
-                    return;
-                }
-                return;
-            case 2:
-                Runnable runnable2 = secretMediaViewer.n0;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    secretMediaViewer.n0 = null;
-                    return;
+                z4aVar.n = false;
+                if (!activity.isFinishing()) {
+                    try {
+                        wdVar.dismiss();
+                        return;
+                    } catch (Exception e) {
+                        if4.g(e, true);
+                        return;
+                    }
                 }
                 return;
             default:
-                secretMediaViewer.J0 = null;
-                secretMediaViewer.e.invalidate();
+                if (!activity.isFinishing()) {
+                    z4aVar.n = false;
+                    try {
+                        wdVar.dismiss();
+                    } catch (Exception e2) {
+                        if4.g(e2, true);
+                    }
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
+                    String M0 = fg6.M0(2131689472, null);
+                    wd wdVar2 = alertDialog$Builder.a;
+                    wdVar2.S = M0;
+                    wdVar2.U = fg6.M0(2131751708, null);
+                    alertDialog$Builder.j(fg6.M0(2131747506, null), null);
+                    alertDialog$Builder.o().setCanceledOnTouchOutside(true);
+                    return;
+                }
                 return;
         }
     }

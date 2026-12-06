@@ -1,175 +1,89 @@
 package defpackage;
 
-import android.text.Editable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class tb8 implements q22 {
-    public final wc8 a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.ImageView;
+public final class tb8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final dd8 c;
 
-    public tb8(wc8 wc8Var) {
-        this.a = wc8Var;
+    public tb8(dd8 dd8Var, boolean z, byte b) {
+        this.a = b;
+        this.c = dd8Var;
+        this.b = z;
     }
 
     @Override
-    public final void b0() {
-        this.a.V1.V();
-    }
-
-    @Override
-    public final void f0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
-        k5 accountInstance;
-        Editable editable2;
-        boolean z3;
-        wc8 wc8Var = this.a;
-        TL_stories.StoryItem storyItem = wc8Var.I1.a;
-        if (storyItem != null && !(storyItem instanceof TL_stories.TL_storyItemSkipped)) {
-            accountInstance = wc8Var.getAccountInstance();
-            if (editable != null) {
-                editable2 = editable;
-            } else {
-                editable2 = null;
-            }
-            long j3 = wc8Var.v1;
-            vq3 vq3Var = kea.J;
-            new Thread(new hca(null, arrayList, j3, accountInstance, editable2, false, null, null, null, null, z, i, i2, storyItem, null, j, z2, j2, null)).start();
-            if (j2 <= 0) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            wc8Var.c0(z3);
-        }
-    }
-
-    @Override
-    public final void o(p1 p1Var) {
-        rt7.f(this.a.w2).d(p1Var);
-    }
-
-    @Override
-    public final void u0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        TL_stories.StoryItem storyItem;
-        boolean z5;
-        boolean z6;
-        k5 accountInstance;
-        int i4;
-        String str;
-        String str2;
-        wc8 wc8Var = this.a;
-        if (wc8Var.D0.n0 && (storyItem = wc8Var.I1.a) != null && !(storyItem instanceof TL_stories.TL_storyItemSkipped)) {
-            if (i != 8 && i != 7 && (i != 4 || wc8Var.C2.p1.getSelectedPhotos().isEmpty())) {
-                e51 e51Var = wc8Var.C2;
-                if (e51Var != null) {
-                    e51Var.Y(i);
+    public final void onAnimationEnd(Animator animator) {
+        float f;
+        float hideInterfaceAlpha;
+        byte b = this.a;
+        boolean z = this.b;
+        dd8 dd8Var = this.c;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    dd8Var.R2.setVisibility(8);
+                    dd8Var.R2.k();
                     return;
                 }
                 return;
-            }
-            boolean z7 = true;
-            if (i != 8) {
-                wc8Var.C2.W(true);
-            }
-            HashMap<Object, Object> selectedPhotos = wc8Var.C2.p1.getSelectedPhotos();
-            ArrayList<Object> selectedPhotosOrder = wc8Var.C2.p1.getSelectedPhotosOrder();
-            if (!selectedPhotos.isEmpty()) {
-                int i5 = 0;
-                int i6 = 0;
-                while (i6 < Math.ceil(selectedPhotos.size() / 10.0f)) {
-                    int i7 = i6 * 10;
-                    int min = Math.min(10, selectedPhotos.size() - i7);
-                    ArrayList arrayList = new ArrayList();
-                    for (int i8 = i5; i8 < min; i8++) {
-                        int i9 = i7 + i8;
-                        if (i9 < selectedPhotosOrder.size()) {
-                            ws6 ws6Var = (ws6) selectedPhotos.get(selectedPhotosOrder.get(i9));
-                            ?? obj = new Object();
-                            boolean z8 = ws6Var.b;
-                            if (!z8 && (str2 = ws6Var.h) != null) {
-                                obj.c = str2;
-                            } else {
-                                String str3 = ws6Var.I;
-                                if (str3 != null) {
-                                    obj.c = str3;
-                                }
-                            }
-                            obj.e = ws6Var.c;
-                            obj.f = ws6Var.g;
-                            obj.o = z8;
-                            CharSequence charSequence = ws6Var.a;
-                            if (charSequence != null) {
-                                str = charSequence.toString();
-                            } else {
-                                str = null;
-                            }
-                            obj.d = str;
-                            obj.i = ws6Var.n;
-                            obj.j = ws6Var.r;
-                            obj.h = ws6Var.x;
-                            obj.k = ws6Var.s;
-                            obj.r = ws6Var.L;
-                            obj.t = kea.h(ws6Var.a);
-                            obj.u = ws6Var.M;
-                            arrayList.add(obj);
-                            ws6Var.e();
-                        }
-                    }
-                    if (i6 == 0) {
-                        z6 = ((jea) arrayList.get(i5)).t;
-                    } else {
-                        z6 = i5;
-                    }
-                    HashMap<Object, Object> hashMap = selectedPhotos;
-                    accountInstance = wc8Var.getAccountInstance();
-                    ArrayList<Object> arrayList2 = selectedPhotosOrder;
-                    boolean z9 = i5;
-                    long j3 = wc8Var.v1;
-                    if (i != 4 && !z4) {
-                        i4 = z9 ? 1 : 0;
-                    } else {
-                        i4 = z9 ? 1 : 0;
-                        z9 = 1;
-                    }
-                    kea.W(accountInstance, arrayList, j3, null, null, storyItem, null, z9, z, null, null, z2, i2, i3, z6, null, null, 0L, false, 0L, wc8Var.V1.getSendMonoForumPeerId(), wc8Var.V1.getSendMessageSuggestionParams(), null, false);
-                    i6++;
-                    z7 = true;
-                    selectedPhotos = hashMap;
-                    selectedPhotosOrder = arrayList2;
-                    i5 = i4;
-                }
-                boolean z10 = z7;
-                int i10 = i5;
-                wc8Var.V1.setFieldText("");
-                if (j2 <= 0) {
-                    z5 = z10;
+            default:
+                phb phbVar = dd8Var.c0;
+                b6 b6Var = dd8Var.V;
+                ImageView imageView = dd8Var.U;
+                ImageView imageView2 = dd8Var.T;
+                ad8 ad8Var = dd8Var.O0;
+                float f2 = 0.0f;
+                if (z) {
+                    f = 1.0f;
                 } else {
-                    z5 = i10;
+                    f = 0.0f;
                 }
-                wc8Var.c0(z5);
-            }
+                dd8Var.D3 = f;
+                ad8Var.setTranslationY((-ul.M(8.0f)) * dd8Var.D3);
+                ad8Var.setAlpha(1.0f - dd8Var.D3);
+                imageView2.setTranslationY((-ul.M(8.0f)) * dd8Var.D3);
+                imageView2.setAlpha(1.0f - dd8Var.D3);
+                imageView.setTranslationY((-ul.M(8.0f)) * dd8Var.D3);
+                imageView.setAlpha(1.0f - dd8Var.D3);
+                b6Var.setTranslationY((-ul.M(8.0f)) * dd8Var.D3);
+                b6Var.setAlpha((1.0f - dd8Var.D3) * dd8Var.E2);
+                ec8 ec8Var = dd8Var.w1;
+                if (ec8Var != null) {
+                    ec8Var.setTranslationY(ul.M(8.0f) * dd8Var.D3);
+                    dd8Var.w1.setAlpha(1.0f - dd8Var.D3);
+                }
+                if (phbVar != null) {
+                    phbVar.setTranslationY((-ul.M(8.0f)) * dd8Var.D3);
+                    phbVar.setAlpha(1.0f - dd8Var.D3);
+                }
+                dd8Var.k0.setAlpha(1.0f - dd8Var.D3);
+                zc8 zc8Var = dd8Var.q1;
+                if (zc8Var != null) {
+                    f2 = ((ujb) zc8Var).d.W;
+                }
+                hideInterfaceAlpha = dd8Var.getHideInterfaceAlpha();
+                ec8 ec8Var2 = dd8Var.d0;
+                if (ec8Var2 != null) {
+                    ec8Var2.setAlpha((1.0f - dd8Var.D3) * (1.0f - f2) * hideInterfaceAlpha);
+                }
+                ImageView imageView3 = dd8Var.n0;
+                if (imageView3 != null) {
+                    imageView3.setAlpha((1.0f - dd8Var.D3) * (1.0f - f2) * hideInterfaceAlpha);
+                }
+                ec8 ec8Var3 = dd8Var.p0;
+                if (ec8Var3 != null) {
+                    ec8Var3.setAlpha((1.0f - dd8Var.D3) * (1.0f - f2) * hideInterfaceAlpha);
+                }
+                wb8 wb8Var = dd8Var.B1;
+                if (wb8Var != null) {
+                    wb8Var.setAlpha(1.0f - dd8Var.D3);
+                    dd8Var.invalidate();
+                }
+                dd8Var.C0.invalidate();
+                return;
         }
-    }
-
-    @Override
-    public final boolean x() {
-        return this.a.I0();
-    }
-
-    @Override
-    public final boolean z0() {
-        return false;
-    }
-
-    @Override
-    public final void L() {
-    }
-
-    @Override
-    public final void e0(Object obj) {
-    }
-
-    @Override
-    public final void p0(TLRPC.User user) {
     }
 }

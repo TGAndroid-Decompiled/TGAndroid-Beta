@@ -1,40 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class rfb extends FrameLayout {
-    private final Path a;
-    public final RectF b;
-    public final ufb c;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
+public final class rfb implements sfb, w3d {
+    public final byte a;
+    public final File b;
 
-    public rfb(ufb ufbVar, Context context) {
-        super(context);
-        this.c = ufbVar;
-        this.a = new Path();
-        this.b = new RectF();
+    public rfb(File file, byte b) {
+        this.a = b;
+        this.b = file;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.a);
-        super.draw(canvas);
-        canvas.restore();
+    public final InputStream a() {
+        byte b = this.a;
+        File file = this.b;
+        switch (b) {
+            case 2:
+                return new FileInputStream(file);
+            case 3:
+                if (!file.exists()) {
+                    return null;
+                }
+                return new FileInputStream(file);
+            case 4:
+                if (!file.exists()) {
+                    return null;
+                }
+                return new FileInputStream(file);
+            default:
+                return new FileInputStream(file);
+        }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.rewind();
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        this.a.addRoundRect(rectF, pl.M(10.0f), pl.M(10.0f), Path.Direction.CW);
-        sfb sfbVar = this.c.f;
-        if (sfbVar != null) {
-            sfbVar.setMaxWidth(getMeasuredWidth() - pl.M(32.0f));
+    public final Bitmap g(BitmapFactory.Options options) {
+        byte b = this.a;
+        File file = this.b;
+        switch (b) {
+            case 0:
+                return BitmapFactory.decodeFile(file.getPath(), options);
+            default:
+                return BitmapFactory.decodeFile(file.getPath(), options);
         }
     }
 }

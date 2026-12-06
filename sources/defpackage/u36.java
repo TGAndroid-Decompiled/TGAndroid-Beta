@@ -1,326 +1,152 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.RadioButton;
-import org.telegram.ui.LanguageSelectActivity;
-public final class u36 extends sd9 {
-    public final byte c;
-    public final Context d;
-    public final boolean e;
-    public final e f;
+import android.os.SystemClock;
+import com.google.android.gms.tasks.CancellationTokenSource;
+import com.google.android.gms.tasks.Task;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
+public final class u36 implements s36 {
+    public final waf a;
+    public final cbf b;
+    public final Executor c;
+    public final AtomicReference d;
+    public final CancellationTokenSource e = new CancellationTokenSource();
+    public final xte f;
 
-    public u36(e eVar, Context context, boolean z, byte b) {
-        this.c = b;
-        this.f = eVar;
-        this.d = context;
-        this.e = z;
+    public u36(gje gjeVar, waf wafVar, Executor executor) {
+        this.a = wafVar;
+        this.c = executor;
+        this.d = new AtomicReference(gjeVar);
+        gjeVar.getClass();
+        this.f = xte.TYPE_THICK;
+        this.b = new cbf(gl7.c().b(), (byte) 0);
+    }
+
+    public static final ote e() {
+        rgd rgdVar = new rgd();
+        rgdVar.b = Float.valueOf(-1.0f);
+        return new ote(rgdVar);
     }
 
     @Override
-    public final boolean D(ue9 ue9Var) {
-        switch (this.c) {
-            case 0:
-                int i = ue9Var.f;
-                if (i != 0 && i != 4 && i != 5 && i != 2) {
-                    return false;
-                }
-                return true;
-            default:
-                if (ue9Var.f != 0) {
-                    return false;
-                }
-                return true;
+    public final eb4[] a() {
+        return this.f == xte.TYPE_THICK ? m08.a : new eb4[]{m08.b};
+    }
+
+    public final Task c(final String str) {
+        boolean z;
+        r4f.i(str, "Text can not be null");
+        final gje gjeVar = (gje) this.d.get();
+        if (gjeVar != null) {
+            z = true;
+        } else {
+            z = false;
         }
+        r4f.j("LanguageIdentification has been closed", z);
+        final boolean z2 = !((AtomicBoolean) gjeVar.c).get();
+        return gjeVar.a(this.c, new Callable() {
+            @Override
+            public final Object call() {
+                u36 u36Var = u36.this;
+                gje gjeVar2 = gjeVar;
+                String str2 = str;
+                boolean z3 = z2;
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                try {
+                    String h = gjeVar2.h(str2.substring(0, Math.min(str2.length(), 200)));
+                    ?? obj = new Object();
+                    xe3 xe3Var = new xe3((byte) 3);
+                    xe3Var.b = h;
+                    obj.a = new gze(xe3Var);
+                    u36Var.d(elapsedRealtime, z3, new j0f(obj), due.NO_ERROR);
+                    return h;
+                } catch (RuntimeException e) {
+                    u36Var.d(elapsedRealtime, z3, null, due.UNKNOWN_ERROR);
+                    throw e;
+                }
+            }
+        }, this.e.getToken());
     }
 
     @Override
-    public final int b() {
+    @sy7(k76.ON_DESTROY)
+    public void close() {
+        String a;
+        gje gjeVar = (gje) this.d.getAndSet(null);
+        if (gjeVar == null) {
+            return;
+        }
+        this.e.cancel();
+        gjeVar.g(this.c);
+        ?? obj = new Object();
+        obj.c = this.f;
+        g0e g0eVar = new g0e((byte) 7);
+        g0eVar.c = e();
+        obj.d = new j1f(g0eVar);
+        jy jyVar = new jy((zfa) obj, 1);
+        waf wafVar = this.a;
+        Task task = wafVar.e;
+        if (task.isSuccessful()) {
+            a = (String) task.getResult();
+        } else {
+            a = h76.c.a(wafVar.g);
+        }
+        pvb.c(1, new je1(wafVar, jyVar, lue.ON_DEVICE_LANGUAGE_IDENTIFICATION_CLOSE, a, (byte) 3));
+    }
+
+    public final void d(long j, boolean z, j0f j0fVar, due dueVar) {
+        String a;
         int i;
-        int i2;
-        byte b = this.c;
-        int i3 = 1;
-        e eVar = this.f;
-        boolean z = this.e;
-        switch (b) {
-            case 0:
-                LanguageSelectActivity languageSelectActivity = (LanguageSelectActivity) eVar;
-                if (z) {
-                    ArrayList arrayList = languageSelectActivity.e;
-                    if (arrayList == null) {
-                        return 0;
-                    }
-                    return arrayList.size();
-                }
-                if (!languageSelectActivity.getMessagesController().N2() && !languageSelectActivity.getMessagesController().M2()) {
-                    i2 = 1;
-                } else {
-                    if (languageSelectActivity.getMessagesController().N2()) {
-                        i = 3;
-                    } else {
-                        i = 2;
-                    }
-                    if (languageSelectActivity.getMessagesController().M2() && !languageSelectActivity.getMessagesController().N3()) {
-                        i++;
-                    }
-                    if (languageSelectActivity.f0() || languageSelectActivity.g0()) {
-                        i++;
-                    }
-                    i2 = i + 1;
-                }
-                int size = languageSelectActivity.f.size() + i2 + 1;
-                if (!languageSelectActivity.h.isEmpty()) {
-                    return size + languageSelectActivity.h.size() + 1;
-                }
-                return size;
-            default:
-                vk9 vk9Var = (vk9) eVar;
-                if (z) {
-                    ArrayList arrayList2 = vk9Var.f;
-                    if (arrayList2 == null) {
-                        return 0;
-                    }
-                    return arrayList2.size();
-                }
-                if (vk9Var.e < 0) {
-                    i3 = 0;
-                }
-                return vk9Var.h.size() + i3;
+        long elapsedRealtime = SystemClock.elapsedRealtime() - j;
+        waf wafVar = this.a;
+        lue lueVar = lue.ON_DEVICE_LANGUAGE_IDENTIFICATION_DETECT;
+        wafVar.getClass();
+        long elapsedRealtime2 = SystemClock.elapsedRealtime();
+        HashMap hashMap = wafVar.i;
+        if (hashMap.get(lueVar) == null || elapsedRealtime2 - ((Long) hashMap.get(lueVar)).longValue() > 30000) {
+            hashMap.put(lueVar, Long.valueOf(elapsedRealtime2));
+            g0e g0eVar = new g0e((byte) 7);
+            g0eVar.c = e();
+            g0e g0eVar2 = new g0e((byte) 6);
+            g0eVar2.b = Long.valueOf(Long.MAX_VALUE & elapsedRealtime);
+            g0eVar2.d = Boolean.valueOf(z);
+            g0eVar2.c = dueVar;
+            g0eVar.b = new lse(g0eVar2);
+            if (j0fVar != null) {
+                g0eVar.d = j0fVar;
+            }
+            ?? obj = new Object();
+            obj.c = this.f;
+            obj.d = new j1f(g0eVar);
+            jy jyVar = new jy((zfa) obj, 0);
+            Task task = wafVar.e;
+            if (task.isSuccessful()) {
+                a = (String) task.getResult();
+            } else {
+                a = h76.c.a(wafVar.g);
+            }
+            pvb.c(1, new je1(wafVar, jyVar, lueVar, a, (byte) 3));
         }
-    }
-
-    @Override
-    public final int d(int i) {
-        int i2;
-        byte b = this.c;
-        e eVar = this.f;
-        boolean z = this.e;
-        switch (b) {
-            case 0:
-                LanguageSelectActivity languageSelectActivity = (LanguageSelectActivity) eVar;
-                if (!z) {
-                    if (!languageSelectActivity.getMessagesController().N2() && !languageSelectActivity.getMessagesController().M2()) {
-                        i2 = i;
-                    } else {
-                        int i3 = i - 1;
-                        if (i != 0) {
-                            if (!languageSelectActivity.getMessagesController().N2()) {
-                                languageSelectActivity.manualTranslationPosition = -1;
-                            } else {
-                                int i4 = i - 2;
-                                if (i3 == 0) {
-                                    languageSelectActivity.manualTranslationPosition = i;
-                                    return 2;
-                                }
-                                i3 = i4;
-                            }
-                            if (!languageSelectActivity.getMessagesController().M2() || languageSelectActivity.getMessagesController().N3()) {
-                                languageSelectActivity.autoTranslationPosition = -1;
-                            } else {
-                                int i5 = i3 - 1;
-                                if (i3 == 0) {
-                                    languageSelectActivity.autoTranslationPosition = i;
-                                    return 2;
-                                }
-                                i3 = i5;
-                            }
-                            if (languageSelectActivity.f0() || languageSelectActivity.g0()) {
-                                languageSelectActivity.doNotTranslatePosition = i;
-                                int i6 = i3 - 1;
-                                if (i3 == 0) {
-                                    return 4;
-                                }
-                                i3 = i6;
-                            }
-                            i2 = i3 - 1;
-                            if (i3 == 0) {
-                                languageSelectActivity.n = i;
-                                return 6;
-                            }
-                        }
-                        return 3;
-                    }
-                    int i7 = i2 - 1;
-                    if (i2 != 0) {
-                        if (!languageSelectActivity.h.isEmpty()) {
-                            if (i7 == languageSelectActivity.h.size()) {
-                                return 1;
-                            }
-                            if (i7 == languageSelectActivity.f.size() + languageSelectActivity.h.size() + 1) {
-                                return 1;
-                            }
-                        }
-                        if (languageSelectActivity.h.isEmpty() && i7 == languageSelectActivity.f.size()) {
-                            return 1;
-                        }
-                        languageSelectActivity.r = i - i7;
-                    }
-                    return 3;
-                }
-                return 0;
-            default:
-                if (!z && i == ((vk9) eVar).e) {
-                    return 1;
-                }
-                return 0;
+        long currentTimeMillis = System.currentTimeMillis();
+        cbf cbfVar = this.b;
+        if (this.f == xte.TYPE_THICK) {
+            i = 24603;
+        } else {
+            i = 24602;
         }
-    }
-
-    @Override
-    public final void t(defpackage.ue9 r22, int r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u36.t(ue9, int):void");
-    }
-
-    @Override
-    public final ue9 x(ViewGroup viewGroup, int i) {
-        int i2;
-        int i3;
-        float f;
-        float f2;
-        int i4;
-        int i5;
-        float f3;
-        float f4;
-        mja mjaVar;
-        pj5 pj5Var;
-        byte b = this.c;
-        Context context = this.d;
-        switch (b) {
-            case 0:
-                int i6 = 5;
-                if (i != 0) {
-                    if (i != 2) {
-                        if (i != 3) {
-                            if (i != 4 && i != 5) {
-                                if (i != 6) {
-                                    mjaVar = new mja(context, (io9) null);
-                                } else {
-                                    mjaVar = new tsb(context);
-                                }
-                            } else {
-                                mjaVar = new bub(context);
-                            }
-                        } else {
-                            mjaVar = new pj5(context);
-                        }
-                    } else {
-                        mjaVar = new hsb(context);
-                    }
-                } else {
-                    ?? frameLayout = new FrameLayout(context);
-                    frameLayout.e = 50;
-                    frameLayout.n = (byte) 21;
-                    TextView textView = new TextView(context);
-                    frameLayout.a = textView;
-                    jwb.X(textView, lvb.G6, null);
-                    xq8.w(textView, 1, 16.0f, 1, 1);
-                    textView.setSingleLine(true);
-                    if (ag6.a0) {
-                        i2 = 5;
-                    } else {
-                        i2 = 3;
-                    }
-                    textView.setGravity(i2 | 16);
-                    TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-                    textView.setEllipsize(truncateAt);
-                    boolean z = ag6.a0;
-                    if (z) {
-                        i3 = 5;
-                    } else {
-                        i3 = 3;
-                    }
-                    int i7 = i3 | 48;
-                    if (z) {
-                        f = 21.0f;
-                    } else {
-                        f = 64.0f;
-                    }
-                    if (z) {
-                        f2 = 64.0f;
-                    } else {
-                        f2 = 21.0f;
-                    }
-                    frameLayout.addView(textView, j0f.d(-1, -1.0f, i7, f, 0.0f, f2, 0.0f));
-                    TextView textView2 = new TextView(context);
-                    frameLayout.b = textView2;
-                    jwb.X(textView2, lvb.z6, null);
-                    textView2.setTextSize(1, 13.0f);
-                    if (ag6.a0) {
-                        i4 = 5;
-                    } else {
-                        i4 = 3;
-                    }
-                    textView2.setGravity(i4);
-                    textView2.setLines(1);
-                    textView2.setMaxLines(1);
-                    textView2.setSingleLine(true);
-                    textView2.setPadding(0, 0, 0, 0);
-                    textView2.setEllipsize(truncateAt);
-                    boolean z2 = ag6.a0;
-                    if (z2) {
-                        i5 = 5;
-                    } else {
-                        i5 = 3;
-                    }
-                    int i8 = i5 | 48;
-                    if (z2) {
-                        f3 = 21.0f;
-                    } else {
-                        f3 = 64.0f;
-                    }
-                    if (z2) {
-                        f4 = 64.0f;
-                    } else {
-                        f4 = 21.0f;
-                    }
-                    frameLayout.addView(textView2, j0f.d(-2, -2.0f, i8, f3, 36.0f, f4, 0.0f));
-                    RadioButton radioButton = new RadioButton(context);
-                    frameLayout.c = radioButton;
-                    radioButton.setSize(pl.M(20.0f));
-                    jwb.O(radioButton, lvb.g7, lvb.h7, null);
-                    if (!ag6.a0) {
-                        i6 = 3;
-                    }
-                    frameLayout.addView(radioButton, j0f.d(20, 20.0f, i6 | 16, 22.0f, 0.0f, 22.0f, 0.0f));
-                    frameLayout.h = ag6.a0;
-                    frameLayout.setClipChildren(false);
-                    mjaVar = frameLayout;
-                }
-                return new ue9(mjaVar);
-            default:
-                if (i != 0) {
-                    if (i != 2) {
-                        pj5Var = new mja(context, (io9) null);
-                    } else {
-                        pj5 pj5Var2 = new pj5(context);
-                        pj5Var2.setText(ag6.M0(2131752081, null));
-                        pj5Var = pj5Var2;
-                    }
-                } else {
-                    pj5Var = new isb(context);
-                }
-                return new ue9(pj5Var);
-        }
-    }
-
-    @Override
-    public final void y(ue9 ue9Var) {
-        switch (this.c) {
-            case 0:
-                View view = ue9Var.a;
-                if (view instanceof gtb) {
-                    ((gtb) view).c();
-                    return;
-                }
+        int i2 = i;
+        short s = dueVar.a;
+        long j2 = currentTimeMillis - elapsedRealtime;
+        synchronized (cbfVar) {
+            long elapsedRealtime3 = SystemClock.elapsedRealtime();
+            if (cbfVar.b.get() != -1 && elapsedRealtime3 - cbfVar.b.get() <= 1800000) {
                 return;
-            default:
-                return;
+            }
+            cbfVar.a.i(new asb(0, Arrays.asList(new yk7(i2, s, 0, j2, currentTimeMillis, null, null, 0, -1)))).addOnFailureListener(new ti2(cbfVar, elapsedRealtime3, (byte) 10));
         }
     }
 }

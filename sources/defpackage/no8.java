@@ -1,84 +1,141 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
+import android.content.Context;
+import android.view.ActionMode;
+import android.view.Menu;
 import android.view.View;
-public final class no8 extends yn8 {
-    public final un d;
-    public final z89 e;
-    public final dn0 f;
-    public float h;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class no8 extends to8 {
+    public final oo8 G;
 
-    public no8(View view, hvb hvbVar) {
-        super(hvbVar);
-        z89 z89Var = new z89(view);
-        this.e = z89Var;
-        z89Var.d(null, true, false);
-        z89Var.t = 650.0f;
-        z89Var.e(false, 0.69f);
-        z89Var.p.setStrokeWidth(pl.M(1.5f));
-        this.f = new dn0(260L, view, j63.h);
-        un unVar = new un(true, false, false);
-        this.d = unVar;
-        unVar.x(pl.o());
-        unVar.w(pl.M(13.0f));
-        unVar.b = 17;
-        int v0 = lvb.v0(lvb.i6, hvbVar);
-        if (this.b != v0) {
-            lvb.F1(this.a, v0, false);
-            this.b = v0;
+    public no8(oo8 oo8Var, Context context, int i, os7 os7Var) {
+        super(context, i, os7Var, null);
+        this.G = oo8Var;
+    }
+
+    @Override
+    public final boolean f() {
+        ef9 U;
+        qo8 qo8Var = this.G.d;
+        iwb iwbVar = qo8Var.c;
+        View G = iwbVar.G(this);
+        if (G == null) {
+            U = null;
+        } else {
+            U = iwbVar.U(G);
+        }
+        if (U != null) {
+            int b = U.b();
+            int i = qo8Var.E;
+            if (i == qo8Var.n && b == (qo8Var.o0 + i) - 1) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean g(to8 to8Var) {
+        ef9 U;
+        int b;
+        qo8 qo8Var = this.G.d;
+        iwb iwbVar = qo8Var.c;
+        View G = iwbVar.G(to8Var);
+        if (G == null) {
+            U = null;
+        } else {
+            U = iwbVar.U(G);
+        }
+        if (U != null && (b = U.b()) != -1) {
+            return qo8Var.x[b - qo8Var.o0];
+        }
+        return false;
+    }
+
+    @Override
+    public final void h(uz uzVar, ActionMode actionMode) {
+        if (uzVar.isFocused() && uzVar.hasSelection()) {
+            Menu menu = actionMode.getMenu();
+            if (menu.findItem(16908321) != null) {
+                gw1.E6(menu, this.G.d.f.h, false, true, true, true);
+            }
         }
     }
 
     @Override
-    public final void a(int i) {
-        this.a.setAlpha(i);
-        this.d.C = i;
-    }
-
-    public final float b() {
-        return this.f.e;
-    }
-
-    public final void c(int i) {
-        this.d.u(i);
-        this.e.o = i;
-    }
-
-    public final void d(float f) {
-        if (this.h != f) {
-            this.h = f;
-            Rect bounds = getBounds();
-            int i = (int) this.h;
-            this.d.setBounds(bounds.left, bounds.top + i, bounds.right, bounds.bottom + i);
+    public final void i(to8 to8Var, boolean z) {
+        ef9 U;
+        int b;
+        qo8 qo8Var = this.G.d;
+        qo8Var.c.getChildCount();
+        if (z && qo8Var.M) {
+            Arrays.fill(qo8Var.x, false);
+            for (int i = qo8Var.o0; i < qo8Var.o0 + qo8Var.E; i++) {
+                ef9 L = qo8Var.c.L(i);
+                if (L != null) {
+                    View view = L.a;
+                    if (view instanceof to8) {
+                        ((to8) view).r.a(false, true);
+                    }
+                }
+            }
         }
+        super.i(to8Var, z);
+        iwb iwbVar = qo8Var.c;
+        View G = iwbVar.G(to8Var);
+        if (G == null) {
+            U = null;
+        } else {
+            U = iwbVar.U(G);
+        }
+        if (U != null && (b = U.b()) != -1) {
+            qo8Var.x[b - qo8Var.o0] = z;
+        }
+        qo8Var.k0();
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        float f = this.f.e;
-        if (f < 1.0f) {
-            et3.b(canvas, this.d, 1.0f - f);
-        }
-        if (f > 0.0f) {
-            float exactCenterX = getBounds().exactCenterX();
-            float exactCenterY = getBounds().exactCenterY();
-            canvas.save();
-            canvas.scale(f, f, exactCenterX, exactCenterY);
-            this.e.a(canvas);
-            canvas.restore();
-        }
+    public final void j(boolean z) {
+        this.G.d.o0(this, z);
     }
 
     @Override
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        Rect bounds = getBounds();
-        int i = (int) this.h;
-        this.d.setBounds(bounds.left, bounds.top + i, bounds.right, bounds.bottom + i);
-        int M = pl.M(11.0f);
-        int centerX = rect.centerX();
-        int centerY = rect.centerY();
-        this.e.f(centerX - M, centerY - M, centerX + M, centerY + M);
+    public final void k(to8 to8Var) {
+        this.G.d.p0(to8Var);
+    }
+
+    @Override
+    public final boolean m(ArrayList arrayList) {
+        qo8 qo8Var = this.G.d;
+        if (!arrayList.isEmpty()) {
+            qo8Var.c.getClass();
+            int S = RecyclerView.S(this) - qo8Var.o0;
+            if (S >= 0) {
+                uz uzVar = this.d;
+                uzVar.getText().replace(uzVar.getSelectionStart(), uzVar.getSelectionEnd(), (CharSequence) arrayList.remove(0));
+                int i = S + 1;
+                while (!arrayList.isEmpty() && i < qo8Var.n) {
+                    for (int length = qo8Var.w.length - 1; length > i; length--) {
+                        CharSequence[] charSequenceArr = qo8Var.w;
+                        charSequenceArr[length] = charSequenceArr[length - 1];
+                    }
+                    qo8Var.w[i] = (CharSequence) arrayList.remove(0);
+                    qo8Var.E++;
+                    i++;
+                }
+                qo8Var.v0();
+                qo8Var.h0 = (qo8Var.o0 + i) - 1;
+                qo8Var.b.f();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean p() {
+        return this.G.d.M;
     }
 }

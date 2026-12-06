@@ -1,13 +1,17 @@
 package defpackage;
+public final class wd0 implements sd0 {
+    public final int a;
+    public final int b;
+    public final int c;
 
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-public final class wd0 {
-    public static final AtomicIntegerFieldUpdater b = AtomicIntegerFieldUpdater.newUpdater(wd0.class, "notCompletedCount$volatile");
-    public final rf3[] a;
-    private volatile int notCompletedCount$volatile;
+    public wd0(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+    }
 
-    public wd0(rf3[] rf3VarArr) {
-        this.a = rf3VarArr;
-        this.notCompletedCount$volatile = rf3VarArr.length;
+    @Override
+    public final int getType() {
+        return 1751742049;
     }
 }

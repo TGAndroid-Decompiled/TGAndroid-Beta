@@ -1,9 +1,17 @@
 package defpackage;
-public abstract class w0f {
-    public static final void a(int i) {
-        if (i >= 1) {
-            return;
+public final class w0f implements nx7 {
+    public static final w0f a = new Object();
+
+    static {
+        pvb.y(pvb.p(kvd.class, new ftd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
         }
-        rla.j(io9.j(i, "Expected positive parallelism level, but got "));
+        throw new ClassCastException();
     }
 }

@@ -1,46 +1,51 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import java.io.Serializable;
-import org.telegram.ui.ActionBar.a;
-public final class eia implements dkc, ekc, ux7 {
-    public final nia a;
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
+public final class eia implements Application.ActivityLifecycleCallbacks {
+    public final hra a;
 
-    public eia(nia niaVar) {
-        this.a = niaVar;
+    public eia(hra hraVar) {
+        hraVar.getClass();
+        this.a = hraVar;
     }
 
     @Override
-    public final tad A0(View view, tad tadVar) {
-        nu5 I0 = pl.I0(tadVar, false);
-        int i = I0.d;
-        nia niaVar = this.a;
-        niaVar.d0 = i;
-        int i2 = I0.b;
-        if (niaVar.Q != null) {
-            int currentActionBarHeight = a.getCurrentActionBarHeight() + i2;
-            ViewGroup.LayoutParams layoutParams = niaVar.Q.getLayoutParams();
-            if (layoutParams.height != currentActionBarHeight) {
-                layoutParams.height = currentActionBarHeight;
-                niaVar.Q.setLayoutParams(layoutParams);
-            }
-        }
-        dh0.i(niaVar.c, i2, i, pl.M(12.0f), niaVar.e0);
-        return tad.b;
+    public final void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
     }
 
     @Override
-    public final Boolean e(rfc rfcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.j0(rfcVar, view));
+    public final void onActivityDestroyed(Activity activity) {
+        activity.getClass();
     }
 
     @Override
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.i0((rfc) obj);
+    public final void onActivityPaused(Activity activity) {
+        activity.getClass();
+        this.a.a();
+    }
+
+    @Override
+    public final void onActivityResumed(Activity activity) {
+        activity.getClass();
+        this.a.b();
+    }
+
+    @Override
+    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+        activity.getClass();
+        bundle.getClass();
+    }
+
+    @Override
+    public final void onActivityStarted(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override
+    public final void onActivityStopped(Activity activity) {
+        activity.getClass();
     }
 }

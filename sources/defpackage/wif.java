@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class wif {
+public final class wif extends hcd {
 }

@@ -1,103 +1,288 @@
 package defpackage;
 
-import android.view.KeyEvent;
+import android.content.Context;
+import android.content.res.Configuration;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.UsersSelectActivity;
-public final class mg5 implements View.OnKeyListener {
-    public final byte a;
-    public boolean b;
-    public final e c;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.a;
+public final class mg5 extends dj1 {
+    public wi1 A0;
+    public float B0;
+    public boolean C0;
 
-    public mg5(e eVar, byte b) {
-        this.a = b;
-        this.c = eVar;
+    public mg5(long j) {
+        super(j);
+        this.d = true;
+    }
+
+    public static a m1(mg5 mg5Var) {
+        return mg5Var.actionBar;
+    }
+
+    public static a n1(mg5 mg5Var) {
+        return mg5Var.actionBar;
     }
 
     @Override
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        e eVar = this.c;
+    public final void B0() {
+        xu xuVar = new xu(this, getParentActivity(), this.resourceProvider, (byte) 23);
+        this.N = xuVar;
+        xuVar.setOnScrollListener(new lq2(this, (byte) 17));
+        this.N.setSections(true);
+    }
+
+    @Override
+    public final int D0() {
+        return getMessagesController().n4.j2.f();
+    }
+
+    @Override
+    public final int E0() {
+        return 2131749188;
+    }
+
+    @Override
+    public final int F0() {
+        return 2131749190;
+    }
+
+    @Override
+    public final int I0() {
+        return 2131749186;
+    }
+
+    @Override
+    public final int J0() {
+        return getMessagesController().n4.n2.f();
+    }
+
+    @Override
+    public final int K0() {
+        return 2131749187;
+    }
+
+    @Override
+    public final int L0() {
+        return getMessagesController().n4.o2.f();
+    }
+
+    @Override
+    public final int M0() {
+        return 4;
+    }
+
+    @Override
+    public final int N0() {
+        return getMessagesController().n4.p2.f();
+    }
+
+    @Override
+    public final int O0() {
+        return 2131749151;
+    }
+
+    @Override
+    public final int P0() {
+        return 2131749145;
+    }
+
+    @Override
+    public final int Q0() {
+        return 2131749146;
+    }
+
+    @Override
+    public final int R0() {
+        return 2131749131;
+    }
+
+    @Override
+    public final int S0() {
+        return getMessagesController().n4.m2.f();
+    }
+
+    @Override
+    public final int T0() {
+        return 2131749132;
+    }
+
+    @Override
+    public final boolean V0() {
+        return se2.c0(getMessagesController().M0(Long.valueOf(-this.a)));
+    }
+
+    @Override
+    public final void a1(final int i) {
+        if (this.c != null && !this.C0) {
+            this.C0 = true;
+            qh7.s1(this.currentAccount).G0().b(this.a, this.c, new mkc() {
+                @Override
+                public final void a(Object obj) {
+                    mg5.this.o1(i, (di1) obj);
+                }
+            });
+        }
+    }
+
+    @Override
+    public final View createView(Context context) {
+        View createView = super.createView(context);
+        g1(false);
+        this.actionBar.setAddToContainer(false);
+        this.actionBar.setTitle("");
+        ((ViewGroup) createView).addView(this.actionBar);
+        createView.getViewTreeObserver().addOnGlobalLayoutListener(new kg5(this, (FrameLayout) createView));
+        return createView;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        super.didReceivedNotification(i, i2, objArr);
+        if (i == yt7.V && ((TLRPC.ChatFull) objArr[0]).id == (-this.a)) {
+            i1();
+        }
+    }
+
+    @Override
+    public final void e1(boolean z) {
+        int i;
+        super.e1(z);
+        wi1 wi1Var = this.A0;
+        if (wi1Var != null) {
+            TextView textView = wi1Var.d;
+            TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = this.c;
+            if (tL_premium_boostsStatus != null) {
+                i = tL_premium_boostsStatus.boosts;
+            } else {
+                i = 0;
+            }
+            textView.setText(ul.U2(fg6.G(i, "BoostingGroupBoostCount", new Object[0])));
+        }
+    }
+
+    @Override
+    public final void g1(boolean z) {
+        super.g1(z);
+        this.actionBar.setBackgroundColor(0);
+        uo2 uo2Var = new uo2(new ColorDrawable(svb.w0(svb.d6, this.resourceProvider)), svb.X0(getParentActivity(), 2131231236, svb.b7), 0, 0);
+        uo2Var.x = true;
+        this.P.setBackground(uo2Var);
+        this.N.setBackgroundColor(getThemedColor(svb.a7));
+        wi1 wi1Var = this.A0;
+        if (wi1Var != null && !z) {
+            wi1Var.a.b(this.currentAccount, this.s, false);
+            this.A0.b.b(this.s, false);
+            this.A0.updateColors();
+        }
+    }
+
+    @Override
+    public final void j1() {
+        qi1 qi1Var;
+        qi1 qi1Var2;
+        this.a0 = 0;
         boolean z = true;
-        switch (b) {
-            case 0:
-                ug5 ug5Var = (ug5) eVar;
-                if (i == 67) {
-                    if (keyEvent.getAction() == 0) {
-                        if (ug5Var.f.r.length() != 0) {
-                            z = false;
-                        }
-                        this.b = z;
-                    } else if (keyEvent.getAction() == 1 && this.b && !ug5Var.b0.isEmpty()) {
-                        ug5Var.h.c((ch5) a10.g(1, ug5Var.b0));
-                        ug5Var.x0();
-                        ug5Var.m0();
-                        return true;
-                    }
-                }
-                return false;
-            default:
-                UsersSelectActivity usersSelectActivity = (UsersSelectActivity) eVar;
-                ArrayList arrayList = usersSelectActivity.Q;
-                if (i == 67) {
-                    if (keyEvent.getAction() == 0) {
-                        if (usersSelectActivity.c.length() != 0) {
-                            z = false;
-                        }
-                        this.b = z;
-                    } else if (keyEvent.getAction() == 1 && this.b && !arrayList.isEmpty()) {
-                        ch5 ch5Var = (ch5) a10.g(1, arrayList);
-                        usersSelectActivity.b.b(ch5Var);
-                        if (usersSelectActivity.y == 2) {
-                            if (ch5Var.getUid() == -9223372036854775800L) {
-                                usersSelectActivity.L &= -2;
-                            } else if (ch5Var.getUid() == -9223372036854775799L) {
-                                usersSelectActivity.L &= -3;
-                            } else if (ch5Var.getUid() == Long.MIN_VALUE) {
-                                usersSelectActivity.L &= -5;
-                            } else if (ch5Var.getUid() == -9223372036854775807L) {
-                                usersSelectActivity.L &= -9;
-                            }
-                        } else if (ch5Var.getUid() == Long.MIN_VALUE) {
-                            int i2 = usersSelectActivity.L;
-                            int i3 = kh7.u5;
-                            usersSelectActivity.L = i2 & (-2);
-                        } else if (ch5Var.getUid() == -9223372036854775807L) {
-                            int i4 = usersSelectActivity.L;
-                            int i5 = kh7.u5;
-                            usersSelectActivity.L = i4 & (-3);
-                        } else if (ch5Var.getUid() == -9223372036854775806L) {
-                            int i6 = usersSelectActivity.L;
-                            int i7 = kh7.u5;
-                            usersSelectActivity.L = i6 & (-5);
-                        } else if (ch5Var.getUid() == -9223372036854775805L) {
-                            int i8 = usersSelectActivity.L;
-                            int i9 = kh7.u5;
-                            usersSelectActivity.L = i8 & (-9);
-                        } else if (ch5Var.getUid() == -9223372036854775804L) {
-                            int i10 = usersSelectActivity.L;
-                            int i11 = kh7.u5;
-                            usersSelectActivity.L = i10 & (-17);
-                        } else if (ch5Var.getUid() == -9223372036854775803L) {
-                            int i12 = usersSelectActivity.L;
-                            int i13 = kh7.u5;
-                            usersSelectActivity.L = i12 & (-33);
-                        } else if (ch5Var.getUid() == -9223372036854775802L) {
-                            int i14 = usersSelectActivity.L;
-                            int i15 = kh7.u5;
-                            usersSelectActivity.L = i14 & (-65);
-                        } else if (ch5Var.getUid() == -9223372036854775801L) {
-                            int i16 = usersSelectActivity.L;
-                            int i17 = kh7.u5;
-                            usersSelectActivity.L = i16 & (-129);
-                        }
-                        usersSelectActivity.d0();
-                        usersSelectActivity.a0();
-                        return true;
-                    }
-                }
-                return false;
+        this.b0 = true;
+        this.c0 = 2;
+        this.S = 4;
+        this.d0 = 3;
+        if (this.x == 0 && this.s < 0) {
+            int i = this.f0;
+            this.f0 = -1;
+            if (i >= 0 && (qi1Var2 = this.O) != null) {
+                qi1Var2.r(i);
+                this.O.g(this.d0);
+            }
+        } else {
+            if (this.f0 < 0) {
+                z = false;
+            }
+            this.S = 5;
+            this.f0 = 4;
+            if (!z && (qi1Var = this.O) != null) {
+                qi1Var.i(4);
+                this.O.g(this.d0);
+                this.N.z0(0);
+            }
+        }
+        int i2 = this.S;
+        this.e0 = i2;
+        this.i0 = i2 + 1;
+        this.j0 = i2 + 2;
+        this.g0 = i2 + 3;
+        this.S = i2 + 5;
+        this.h0 = i2 + 4;
+        TLRPC.ChatFull N0 = getMessagesController().N0(-this.a);
+        if (N0 != null && N0.can_set_stickers) {
+            int i3 = this.S;
+            this.k0 = i3;
+            this.S = i3 + 2;
+            this.l0 = i3 + 1;
+        } else {
+            this.k0 = -1;
+            this.l0 = -1;
+        }
+        int i4 = this.S;
+        this.T = i4;
+        this.X = i4 + 1;
+        this.Y = i4 + 2;
+        this.S = i4 + 4;
+        this.Z = i4 + 3;
+    }
+
+    public final void o1(int i, di1 di1Var) {
+        if (di1Var != null && getParentActivity() != null) {
+            lg5 lg5Var = new lg5(this, this, getParentActivity(), i, this.currentAccount, this.resourceProvider);
+            lg5Var.m1(di1Var);
+            lg5Var.l1(this.c, true);
+            lg5Var.n1(this.a);
+            lg5Var.show();
+            return;
+        }
+        this.C0 = false;
+    }
+
+    @Override
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        wi1 wi1Var = this.A0;
+        if (wi1Var != null) {
+            wi1Var.a();
+        }
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        yt7.f(this.currentAccount).b(this, yt7.V);
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        yt7.f(this.currentAccount).n(this, yt7.V);
+    }
+
+    @Override
+    public final void z0() {
+        y0();
+        ce9 ce9Var = this.N;
+        if (ce9Var != null) {
+            ce9Var.setBackgroundColor(getThemedColor(svb.a7));
+        }
+        FrameLayout frameLayout = this.P;
+        if (frameLayout != null && (frameLayout.getBackground() instanceof uo2)) {
+            Drawable drawable = ((uo2) this.P.getBackground()).a;
+            if (drawable instanceof ColorDrawable) {
+                ((ColorDrawable) drawable).setColor(svb.w0(svb.d6, this.resourceProvider));
+                this.P.invalidate();
+            }
         }
     }
 }

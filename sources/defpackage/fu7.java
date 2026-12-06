@@ -1,20 +1,46 @@
 package defpackage;
 
 import android.app.Notification;
+import android.content.Context;
+import android.graphics.Bitmap;
 import android.os.Build;
-import android.support.v4.media.session.MediaSessionCompat$Token;
-public final class fu7 extends nu7 {
-    public int[] e;
-    public MediaSessionCompat$Token f;
+import androidx.core.graphics.drawable.IconCompat;
+public final class fu7 extends uu7 {
+    public IconCompat e;
+    public IconCompat f;
+    public boolean g;
 
     @Override
-    public final void b(p41 p41Var) {
-        int i = Build.VERSION.SDK_INT;
-        Notification.Builder builder = (Notification.Builder) p41Var.c;
-        if (i >= 34) {
-            ut7.d(builder, ut7.b(vt7.a(ut7.a(), null, 0, null, Boolean.FALSE), this.e, this.f));
-        } else {
-            ut7.d(builder, ut7.b(ut7.a(), this.e, this.f));
+    public final void b(u41 u41Var) {
+        Context context = (Context) u41Var.b;
+        Notification.BigPictureStyle bigContentTitle = new Notification.BigPictureStyle((Notification.Builder) u41Var.c).setBigContentTitle(this.b);
+        IconCompat iconCompat = this.e;
+        if (iconCompat != null) {
+            if (Build.VERSION.SDK_INT >= 31) {
+                eu7.a(bigContentTitle, dye.a(iconCompat, context));
+            } else if (iconCompat.i() == 1) {
+                bigContentTitle = bigContentTitle.bigPicture(this.e.f());
+            }
         }
+        if (this.g) {
+            IconCompat iconCompat2 = this.f;
+            if (iconCompat2 == null) {
+                bigContentTitle.bigLargeIcon((Bitmap) null);
+            } else {
+                du7.a(bigContentTitle, dye.a(iconCompat2, context));
+            }
+        }
+        if (this.d) {
+            bigContentTitle.setSummaryText(this.c);
+        }
+        if (Build.VERSION.SDK_INT >= 31) {
+            eu7.c(bigContentTitle, false);
+            eu7.b(bigContentTitle, null);
+        }
+    }
+
+    @Override
+    public final String c() {
+        return "androidx.core.app.NotificationCompat$BigPictureStyle";
     }
 }

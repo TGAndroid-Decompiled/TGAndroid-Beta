@@ -1,36 +1,55 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.json.JSONObject;
-public class w63 extends b43 {
-    public w63(String str, Bundle bundle, byte b) {
-        super(str, bundle);
-        switch (b) {
-            case 2:
-                super("android.credentials.TYPE_PASSWORD_CREDENTIAL", bundle);
-                if (str.length() > 0) {
-                    return;
-                }
-                zf6.i("password should not be empty");
-                throw null;
-            case 3:
-                super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle);
-                if (str.length() != 0) {
-                    try {
-                        new JSONObject(str);
-                        return;
-                    } catch (Exception unused) {
-                    }
-                }
-                zf6.i("authenticationResponseJson must not be empty, and must be a valid JSON");
-                throw null;
+import android.database.ContentObserver;
+import android.database.Cursor;
+import android.os.Handler;
+public final class w63 extends ContentObserver {
+    public final byte a;
+    public final Object b;
+
+    public w63(xmb xmbVar) {
+        super(new Handler());
+        this.a = (byte) 0;
+        this.b = xmbVar;
+    }
+
+    @Override
+    public final boolean deliverSelfNotifications() {
+        switch (this.a) {
+            case 0:
+                return true;
             default:
-                bundle.getClass();
-                if (str.length() > 0) {
+                return super.deliverSelfNotifications();
+        }
+    }
+
+    @Override
+    public final void onChange(boolean z) {
+        Cursor cursor;
+        switch (this.a) {
+            case 0:
+                xmb xmbVar = (xmb) this.b;
+                if (xmbVar.b && (cursor = xmbVar.c) != null && !cursor.isClosed()) {
+                    xmbVar.a = xmbVar.c.requery();
                     return;
                 }
-                zf6.i("type should not be empty");
-                throw null;
+                return;
+            case 1:
+                ul.e3(new sk4(this, (byte) 14));
+                return;
+            default:
+                uid uidVar = (uid) this.b;
+                synchronized (uidVar.d) {
+                    uidVar.e = null;
+                }
+                ((uid) this.b).b();
+                return;
         }
+    }
+
+    public w63(Object obj, byte b) {
+        super(null);
+        this.a = b;
+        this.b = obj;
     }
 }

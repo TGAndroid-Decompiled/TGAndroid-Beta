@@ -1,13 +1,15 @@
 package defpackage;
-public final class g5d extends j5d {
-    public final ju d;
 
-    public g5d(ju juVar) {
-        this.d = juVar;
-    }
+import java.util.TimeZone;
+public abstract class g5d {
+    public static String a;
+    public static f5d b;
 
-    public final void a() {
-        invalidateSelf();
-        this.d.P.setContentDescription(ag6.M0(2131750539, null));
+    public static boolean a() {
+        String id = TimeZone.getDefault().getID();
+        if (!id.startsWith("US/") && !"America/Nassau".equals(id) && !"America/Belize".equals(id) && !"America/Cayman".equals(id) && !"Pacific/Palau".equals(id)) {
+            return true;
+        }
+        return false;
     }
 }

@@ -2,15 +2,23 @@ package defpackage;
 public final class uz2 {
     public static final uz2 a;
     public static final uz2 b;
-    public static final uz2[] c;
+    public static final uz2 c;
+    public static final uz2 d;
+    public static final uz2 e;
+    public static final uz2[] f;
 
     static {
-        ?? r0 = new Enum("DEFAULT", 0);
+        ?? r0 = new Enum("CPU_ACQUIRED", 0);
         a = r0;
-        Enum r1 = new Enum("LAZY", 1);
-        ?? r3 = new Enum("ATOMIC", 2);
-        b = r3;
-        c = new uz2[]{r0, r1, r3, new Enum("UNDISPATCHED", 3)};
+        ?? r1 = new Enum("BLOCKING", 1);
+        b = r1;
+        ?? r3 = new Enum("PARKING", 2);
+        c = r3;
+        ?? r5 = new Enum("DORMANT", 3);
+        d = r5;
+        ?? r7 = new Enum("TERMINATED", 4);
+        e = r7;
+        f = new uz2[]{r0, r1, r3, r5, r7};
     }
 
     public static uz2 valueOf(String str) {
@@ -18,6 +26,6 @@ public final class uz2 {
     }
 
     public static uz2[] values() {
-        return (uz2[]) c.clone();
+        return (uz2[]) f.clone();
     }
 }

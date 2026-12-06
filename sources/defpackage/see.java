@@ -1,52 +1,18 @@
 package defpackage;
-public final class see extends l0f {
-    private static final see zzf;
-    private static volatile a9f zzg;
-    private int zzc;
-    private int zzd;
-    private int zze;
+public enum see implements d1f {
+    FORMAT_UNKNOWN(0),
+    FORMAT_LUMINANCE(1),
+    FORMAT_RGB8(2),
+    FORMAT_MONOCHROME(3);
+    
+    public final byte a;
 
-    static {
-        ?? l0fVar = new l0f();
-        zzf = l0fVar;
-        l0f.g(see.class, l0fVar);
+    see(int i) {
+        this.a = i;
     }
 
     @Override
-    public final Object d(int i) {
-        a9f a9fVar;
-        switch (jfe.a[i - 1]) {
-            case 1:
-                return new l0f();
-            case 2:
-                return new h0f(zzf);
-            case 3:
-                return new p9f(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001", new Object[]{"zzc", "zzd", "zze"});
-            case 4:
-                return zzf;
-            case 5:
-                a9f a9fVar2 = zzg;
-                if (a9fVar2 == null) {
-                    synchronized (see.class) {
-                        a9f a9fVar3 = zzg;
-                        a9fVar = a9fVar3;
-                        if (a9fVar3 == null) {
-                            ?? obj = new Object();
-                            zzg = obj;
-                            a9fVar = obj;
-                        }
-                    }
-                    return a9fVar;
-                }
-                return a9fVar2;
-            case 6:
-                return (byte) 1;
-            case 7:
-                break;
-            default:
-                b8d.b();
-                break;
-        }
-        return null;
+    public final String toString() {
+        return "<" + see.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

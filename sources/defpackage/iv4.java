@@ -1,3 +1,3 @@
 package defpackage;
-public interface iv4 extends kv4 {
+public interface iv4 extends pv4 {
 }

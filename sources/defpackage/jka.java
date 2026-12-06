@@ -1,111 +1,31 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-import android.widget.FrameLayout;
-public final class jka extends FrameLayout {
+import android.view.View;
+public final class jka implements yu3 {
     public final byte a;
-    public final fla b;
+    public final int[] b;
+    public final ut7 c;
+    public final View d;
 
-    public jka(fla flaVar, Context context, byte b) {
-        super(context);
+    public jka(ut7 ut7Var, View view, int[] iArr, byte b) {
         this.a = b;
-        this.b = flaVar;
+        this.c = ut7Var;
+        this.d = view;
+        this.b = iArr;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
+    public final void a(jxa jxaVar, float f, float f2) {
+        byte b = this.a;
+        int[] iArr = this.b;
+        View view = this.d;
+        ut7 ut7Var = this.c;
+        switch (b) {
             case 0:
-                fla flaVar = this.b;
-                hm0 hm0Var = flaVar.N2;
-                hm0Var.setBounds(0, (int) flaVar.l2, getMeasuredWidth(), getMeasuredHeight());
-                hm0Var.draw(canvas);
-                canvas.save();
-                canvas.clipRect(0.0f, flaVar.l2, getMeasuredWidth(), getMeasuredHeight());
-                super.dispatchDraw(canvas);
-                canvas.restore();
+                ((qla) ut7Var).F0((tla) view, iArr, f / 1000.0f);
                 return;
             default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                fla flaVar = this.b;
-                jka jkaVar = flaVar.i1;
-                float f = flaVar.m2;
-                if (f != 0.0f && f != jkaVar.getTop() + flaVar.m2) {
-                    ValueAnimator valueAnimator = flaVar.n2;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                    }
-                    float top = flaVar.m2 - (jkaVar.getTop() + flaVar.l2);
-                    flaVar.l2 = top;
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(top, 0.0f);
-                    flaVar.n2 = ofFloat;
-                    ofFloat.addUpdateListener(new saa(this, (byte) 3));
-                    flaVar.n2.setInterpolator(j63.f);
-                    flaVar.n2.setDuration(200L);
-                    flaVar.n2.start();
-                    flaVar.m2 = 0.0f;
-                }
-                flaVar.J1[1].setTranslationY((-(jkaVar.getMeasuredHeight() - pl.M(48.0f))) + flaVar.l2 + flaVar.k2 + ((1.0f - getAlpha()) * (jkaVar.getMeasuredHeight() - pl.M(48.0f))));
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.a) {
-            case 1:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(ag6.G(this.b.L1.m(), "AccDescrShareInChats", new Object[0]));
-                accessibilityNodeInfo.setClassName(Button.class.getName());
-                accessibilityNodeInfo.setLongClickable(true);
-                accessibilityNodeInfo.setClickable(true);
-                return;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                return;
-        }
-    }
-
-    @Override
-    public final void setAlpha(float f) {
-        switch (this.a) {
-            case 0:
-                super.setAlpha(f);
-                invalidate();
-                return;
-            default:
-                super.setAlpha(f);
-                return;
-        }
-    }
-
-    @Override
-    public final void setVisibility(int i) {
-        switch (this.a) {
-            case 0:
-                super.setVisibility(i);
-                if (i != 0) {
-                    this.b.J1[1].setTranslationY(0.0f);
-                    return;
-                }
-                return;
-            default:
-                super.setVisibility(i);
+                ((yka) ut7Var).d.F0(view, iArr, f / 1000.0f);
                 return;
         }
     }

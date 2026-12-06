@@ -1,40 +1,69 @@
 package defpackage;
-public abstract class u0e {
-    public static final Object a(rf3[] rf3VarArr, hnb hnbVar) {
-        if (rf3VarArr.length == 0) {
-            return b54.a;
-        }
-        wd0 wd0Var = new wd0(rf3VarArr);
-        wb1 wb1Var = new wb1(1, hye.a(hnbVar));
-        wb1Var.s();
-        int length = rf3VarArr.length;
-        ud0[] ud0VarArr = new ud0[length];
-        for (int i = 0; i < length; i++) {
-            rf3 rf3Var = rf3VarArr[i];
-            rf3Var.start();
-            ud0 ud0Var = new ud0(wd0Var, wb1Var);
-            ud0Var.f = tye.c(rf3Var, true, ud0Var);
-            ud0VarArr[i] = ud0Var;
-        }
-        vd0 vd0Var = new vd0(ud0VarArr);
-        for (int i2 = 0; i2 < length; i2++) {
-            ud0 ud0Var2 = ud0VarArr[i2];
-            ud0Var2.getClass();
-            rx.a.putObjectVolatile(ud0Var2, ud0.n, vd0Var);
-        }
-        if (!(wb1Var.r() instanceof at7)) {
-            vd0Var.b();
-        } else {
-            wb1Var.v(vd0Var);
-        }
-        return wb1Var.q();
+
+import android.content.Context;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+public final class u0e extends c45 {
+    public final kta F;
+    public final kta G;
+    public final kta H;
+
+    public u0e(ng4 ng4Var, j45 j45Var, k45 k45Var, Context context, Looper looper) {
+        super(23, ng4Var, j45Var, k45Var, context, looper);
+        this.F = new kta(0);
+        this.G = new kta(0);
+        this.H = new kta(0);
     }
 
-    public static final java.lang.Object b(java.util.Collection r4, defpackage.xy2 r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u0e.b(java.util.Collection, xy2):java.lang.Object");
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.location.internal.IGoogleLocationManagerService");
+        if (queryLocalInterface instanceof cgf) {
+            return (cgf) queryLocalInterface;
+        }
+        return new hcd(iBinder, "com.google.android.gms.location.internal.IGoogleLocationManagerService", (byte) 5);
     }
 
-    public static final java.lang.Object c(defpackage.mz5[] r6, defpackage.xy2 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u0e.c(mz5[], xy2):java.lang.Object");
+    @Override
+    public final eb4[] f() {
+        return yxd.a;
+    }
+
+    @Override
+    public final int i() {
+        return 11717000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.location.internal.IGoogleLocationManagerService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.location.internal.GoogleLocationManagerService.START";
+    }
+
+    @Override
+    public final void t(int i) {
+        super.t(i);
+        synchronized (this.F) {
+            this.F.clear();
+        }
+        synchronized (this.G) {
+            this.G.clear();
+        }
+        synchronized (this.H) {
+            this.H.clear();
+        }
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

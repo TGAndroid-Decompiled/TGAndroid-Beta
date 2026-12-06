@@ -4,40 +4,40 @@ import android.app.Service;
 import android.content.Intent;
 import android.os.IBinder;
 import org.telegram.messenger.a;
-public class StoryUploadingService extends Service implements nt7 {
-    public eu7 a;
+public class StoryUploadingService extends Service implements ut7 {
+    public lu7 a;
     public String b;
     public float c;
     public int d = -1;
 
     public StoryUploadingService() {
-        rt7.e().a(this, rt7.G5);
+        yt7.e().a(this, yt7.G5);
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         String str;
         boolean z = false;
-        if (i == rt7.F5) {
+        if (i == yt7.F5) {
             String str2 = this.b;
             if (str2 != null && str2.equals((String) objArr[0])) {
                 float floatValue = ((Float) objArr[1]).floatValue();
                 this.c = floatValue;
-                eu7 eu7Var = this.a;
+                lu7 lu7Var = this.a;
                 int round = Math.round(floatValue * 100.0f);
                 if (this.c <= 0.0f) {
                     z = true;
                 }
-                eu7Var.n = (byte) 100;
-                eu7Var.o = round;
-                eu7Var.p = z;
+                lu7Var.n = (byte) 100;
+                lu7Var.o = round;
+                lu7Var.p = z;
                 try {
-                    new wu7(a.b).e(null, 33, this.a.b());
+                    new dv7(a.b).e(null, 33, this.a.b());
                 } catch (Throwable th) {
-                    ef4.g(th, true);
+                    if4.g(th, true);
                 }
             }
-        } else if (i == rt7.G5 && (str = this.b) != null && str.equals((String) objArr[0])) {
+        } else if (i == yt7.G5 && (str = this.b) != null && str.equals((String) objArr[0])) {
             stopSelf();
         }
     }
@@ -54,73 +54,73 @@ public class StoryUploadingService extends Service implements nt7 {
             stopForeground(true);
         } catch (Exception unused) {
         }
-        new wu7(a.b).b(33, null);
-        rt7.e().n(this, rt7.G5);
-        rt7.f(this.d).n(this, rt7.F5);
-        if (e21.a) {
-            ef4.b("upload story destroy");
+        new dv7(a.b).b(33, null);
+        yt7.e().n(this, yt7.G5);
+        yt7.f(this.d).n(this, yt7.F5);
+        if (j21.a) {
+            if4.b("upload story destroy");
         }
     }
 
     @Override
     public final int onStartCommand(Intent intent, int i, int i2) {
-        int i3 = rt7.F5;
+        int i3 = yt7.F5;
         this.b = intent.getStringExtra("path");
         int i4 = this.d;
-        int intExtra = intent.getIntExtra("currentAccount", nic.t0);
+        int intExtra = intent.getIntExtra("currentAccount", uic.t0);
         this.d = intExtra;
-        if (!nic.q(intExtra)) {
+        if (!uic.q(intExtra)) {
             stopSelf();
             return 2;
         }
         if (i4 != this.d) {
             if (i4 != -1) {
-                rt7.f(i4).n(this, i3);
+                yt7.f(i4).n(this, i3);
             }
             int i5 = this.d;
             if (i5 != -1) {
-                rt7.f(i5).a(this, i3);
+                yt7.f(i5).a(this, i3);
             }
         }
         if (this.b == null) {
             stopSelf();
             return 2;
         }
-        if (e21.a) {
-            ef4.b("start upload story");
+        if (j21.a) {
+            if4.b("start upload story");
         }
         if (this.a == null) {
-            qv7.c();
-            eu7 eu7Var = new eu7(a.b, null);
-            this.a = eu7Var;
-            eu7Var.F.icon = 17301640;
-            eu7Var.F.when = System.currentTimeMillis();
-            eu7 eu7Var2 = this.a;
-            eu7Var2.y = qv7.k0;
-            eu7Var2.e(ag6.M0(2131689472, null));
-            this.a.k(ag6.M0(2131744046, null));
-            this.a.d(ag6.M0(2131744046, null));
+            xv7.c();
+            lu7 lu7Var = new lu7(a.b, null);
+            this.a = lu7Var;
+            lu7Var.F.icon = 17301640;
+            lu7Var.F.when = System.currentTimeMillis();
+            lu7 lu7Var2 = this.a;
+            lu7Var2.y = xv7.k0;
+            lu7Var2.e(fg6.M0(2131689472, null));
+            this.a.k(fg6.M0(2131744047, null));
+            this.a.d(fg6.M0(2131744047, null));
         }
         this.c = 0.0f;
-        eu7 eu7Var3 = this.a;
-        eu7Var3.n = (byte) 100;
-        eu7Var3.o = 0;
-        eu7Var3.p = false;
+        lu7 lu7Var3 = this.a;
+        lu7Var3.n = (byte) 100;
+        lu7Var3.o = 0;
+        lu7Var3.p = false;
         try {
-            startForeground(33, eu7Var3.b());
+            startForeground(33, lu7Var3.b());
         } catch (Throwable th) {
-            ef4.g(th, true);
+            if4.g(th, true);
         }
         try {
-            new wu7(a.b).e(null, 33, this.a.b());
+            new dv7(a.b).e(null, 33, this.a.b());
         } catch (Throwable th2) {
-            ef4.g(th2, true);
+            if4.g(th2, true);
         }
         return 2;
     }
 
     public final void onTimeout(int i, int i2) {
-        ef4.b("StoryUploadingService timeout, type = " + i2);
+        if4.b("StoryUploadingService timeout, type = " + i2);
         try {
             stopForeground(true);
         } catch (Throwable unused) {

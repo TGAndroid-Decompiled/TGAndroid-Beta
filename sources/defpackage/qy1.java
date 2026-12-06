@@ -1,31 +1,18 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class qy1 extends eb7 {
-    public final byte E0;
-    public final Object F0;
+import android.view.ViewTreeObserver;
+public final class qy1 implements ViewTreeObserver.OnDrawListener {
+    public final lta a;
+    public final efa b;
 
-    public qy1(Object obj, Context context, hvb hvbVar, byte b) {
-        super(context, hvbVar);
-        this.E0 = b;
-        this.F0 = obj;
+    public qy1(lta ltaVar, efa efaVar) {
+        this.a = ltaVar;
+        this.b = efaVar;
     }
 
     @Override
-    public final void m(long j) {
-        byte b = this.E0;
-        Object obj = this.F0;
-        switch (b) {
-            case 0:
-                ((ChatActivityEnterView) obj).setEffectId(j);
-                return;
-            default:
-                w22 w22Var = (w22) obj;
-                y12 y12Var = w22Var.R1;
-                w22Var.W1 = j;
-                y12Var.setEffect(j);
-                return;
-        }
+    public final void onDraw() {
+        lta ltaVar = this.a;
+        ltaVar.post(new to1(this, ltaVar, this.b, (byte) 10));
     }
 }

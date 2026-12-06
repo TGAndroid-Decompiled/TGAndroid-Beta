@@ -1,26 +1,31 @@
 package defpackage;
-
-import j$.util.Objects;
 public final class d03 {
-    public String a;
-    public String b;
-    public String c;
-    public String d;
+    public final c03 a;
+    public long b;
+    public boolean c;
+    public final ge2 d = new ge2(this, (byte) 19);
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && d03.class == obj.getClass()) {
-            d03 d03Var = (d03) obj;
-            if (Objects.equals(this.a, d03Var.a) && Objects.equals(this.c, d03Var.c)) {
-                return true;
-            }
-        }
-        return false;
+    public d03(c03 c03Var) {
+        this.a = c03Var;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.c);
+    public final void a(long j) {
+        if (this.c && this.b == j) {
+            return;
+        }
+        this.b = j;
+        if (j <= 0) {
+            b();
+            return;
+        }
+        this.c = true;
+        ge2 ge2Var = this.d;
+        ul.r(ge2Var);
+        ul.f3(ge2Var, 1000L);
+    }
+
+    public final void b() {
+        this.c = false;
+        ul.r(this.d);
     }
 }

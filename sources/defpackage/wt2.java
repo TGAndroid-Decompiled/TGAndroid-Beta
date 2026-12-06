@@ -1,67 +1,34 @@
 package defpackage;
+public final class wt2 extends vt2 {
+    public double d;
+    public double e;
+    public double f;
+    public double g;
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.TLRPC;
-public final class wt2 extends ut2 {
-    public final float d;
-    public final int e;
-    public volatile float f;
-
-    public wt2(String str, int i, float f) {
-        super(str);
-        this.d = f;
-        this.e = i;
-        this.f = f;
-    }
-
-    @Override
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        if (jSONValue instanceof TLRPC.TL_jsonNumber) {
-            float f = (float) ((TLRPC.TL_jsonNumber) jSONValue).value;
-            if (!Float.isNaN(f) && !Float.isInfinite(f)) {
-                float max = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, f));
-                if (max != this.f) {
-                    this.f = max;
-                    editor.putFloat(e(), max);
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final xt2 u(ju2 ju2Var) {
+        boolean z;
+        double d = this.d;
+        if (d >= this.e && d <= this.f) {
+            z = true;
+        } else {
+            z = false;
         }
-        return false;
+        r(z, Double.valueOf(d));
+        xt2 xt2Var = new xt2(s(), this.d, this.e, this.f, this.g, this.a);
+        q(ju2Var, xt2Var);
+        return xt2Var;
     }
 
-    @Override
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e == 2) {
-            float f = this.f;
-            float f2 = this.d;
-            if (f != f2) {
-                this.f = f2;
-                editor.remove(e());
-                return true;
-            }
-            return false;
+    public final void v(double d) {
+        if (d >= 0.0d) {
+            this.g = d;
+            return;
         }
-        return false;
+        throw new IllegalArgumentException("precision " + d);
     }
 
-    @Override
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            this.f = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, sharedPreferences.getFloat(e(), this.d)));
-        } catch (ClassCastException e) {
-            ef4.g(e, true);
-            this.f = this.d;
-        }
-    }
-
-    public final float f() {
-        return this.f;
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.f;
+    public final void w() {
+        this.e = 0.0d;
+        this.f = Double.MAX_VALUE;
     }
 }

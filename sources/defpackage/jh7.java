@@ -1,5 +1,9 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-public abstract class jh7 extends TLRPC.Updates {
+public final class jh7 {
+    public long a;
+    public long b;
+    public long c;
+    public int d;
+    public int e;
+    public long f;
 }

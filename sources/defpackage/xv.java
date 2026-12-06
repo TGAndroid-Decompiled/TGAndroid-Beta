@@ -1,102 +1,102 @@
 package defpackage;
 
 import android.app.Activity;
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
+import android.text.StaticLayout;
+import android.text.TextUtils;
+import android.view.MotionEvent;
 import android.view.View;
 import java.util.HashSet;
+import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class xv extends View implements evb {
-    public final byte a = 0;
-    public Object b;
-    public Drawable c;
+public final class xv extends View {
+    public final gn5 a;
+    public final vx b;
+    public final yv c;
 
-    public xv(Activity activity, an5 an5Var) {
+    public xv(yv yvVar, Activity activity, gn5 gn5Var, vx vxVar) {
         super(activity);
-        this.b = an5Var;
-        qo2 qo2Var = new qo2(new ColorDrawable(lvb.w0(null, lvb.Hl, false)), lvb.V0(activity, 2131231236, -16777216));
-        this.c = qo2Var;
-        qo2Var.x = true;
-        setBackgroundDrawable(qo2Var);
-        setImportantForAccessibility(2);
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        switch (this.a) {
-            case 0:
-                hashSet.add(Integer.valueOf(lvb.Hl));
-                return;
-            default:
-                return;
-        }
+        this.c = yvVar;
+        this.a = gn5Var;
+        this.b = vxVar;
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                float measuredWidth = getMeasuredWidth() / 2.0f;
-                float measuredHeight = getMeasuredHeight() / 2.0f;
-                canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, (Paint) this.b);
-                qr8.d().f(-pl.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - pl.M(2.0f), qr8.d().e());
-                float M = pl.M(18.0f) / 2.0f;
-                Drawable drawable = this.c;
-                drawable.setBounds((int) (measuredWidth - M), (int) (measuredHeight - M), (int) (measuredWidth + M), (int) (measuredHeight + M));
-                drawable.draw(canvas);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
+        yv yvVar = this.c;
+        if (yvVar.c != null) {
+            canvas.save();
+            o.s(this.a, canvas, yvVar, 0);
+            yvVar.c.d(canvas, this);
+            canvas.restore();
+            yvVar.c.s = (int) getX();
+            yvVar.c.w = (int) getY();
         }
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                setMeasuredDimension(View.MeasureSpec.getSize(i), pl.M(12.0f));
-                int i3 = lvb.Hl;
-                ((o) ((an5) this.b)).getClass();
-                lvb.z1((qo2) this.c, lvb.u0(i3), false);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
+        int i3;
+        StaticLayout staticLayout;
+        StaticLayout staticLayout2;
+        yv yvVar = this.c;
+        TL_iv.pageBlockPreformatted pageblockpreformatted = yvVar.f;
+        int i4 = 1;
+        if (pageblockpreformatted != null) {
+            CharSequence charSequence = yvVar.h;
+            vx vxVar = this.b;
+            gn5 gn5Var = this.a;
+            if (charSequence == null) {
+                TL_iv.RichText richText = pageblockpreformatted.text;
+                int M = ul.M(5000.0f);
+                HashSet hashSet = o.d1;
+                CharSequence z = o.z(gn5Var, vxVar.F, this, richText, richText, pageblockpreformatted, M);
+                yvVar.h = z;
+                TL_iv.pageBlockPreformatted pageblockpreformatted2 = yvVar.f;
+                boolean z2 = pageblockpreformatted2.diff;
+                String str = pageblockpreformatted2.language;
+                if (z2) {
+                    yvVar.h = yvVar.a(z, str);
+                } else if (!TextUtils.isEmpty(str)) {
+                    yvVar.h = hm2.b(yvVar.h, yvVar.f.language);
+                }
+            }
+            tw m = o.m(gn5Var, this, yvVar.h, null, ul.M(5000.0f), 0, yvVar.f, vxVar);
+            yvVar.c = m;
+            if (m != null) {
+                i3 = m.d.getHeight();
+                int lineCount = yvVar.c.d.getLineCount();
+                int i5 = 1;
+                for (int i6 = 0; i6 < lineCount; i6++) {
+                    i5 = Math.max((int) Math.ceil(yvVar.c.d.getLineWidth(i6)), i5);
+                }
+                if (yvVar.f.diff && (staticLayout2 = yvVar.c.d) != null) {
+                    i5 = Math.max((int) Math.ceil(staticLayout2.getPaint().measureText("m") * yvVar.f.diffColumns), i5);
+                }
+                yvVar.r = 0;
+                if (yvVar.f.continuesNext && (staticLayout = yvVar.c.d) != null && staticLayout.getLineCount() > 1) {
+                    StaticLayout staticLayout3 = yvVar.c.d;
+                    int lineCount2 = staticLayout3.getLineCount() - 1;
+                    int max = Math.max(0, (staticLayout3.getLineBottom(0) - staticLayout3.getLineTop(0)) - (staticLayout3.getLineBottom(lineCount2) - staticLayout3.getLineTop(lineCount2)));
+                    yvVar.r = max;
+                    i3 += max;
+                }
+                i4 = i5;
+            } else {
+                i3 = 0;
+            }
+        } else {
+            i3 = 1;
         }
+        setMeasuredDimension(ul.M(32.0f) + i4, i3);
     }
 
     @Override
-    public final void updateColors() {
-        switch (this.a) {
-            case 0:
-                try {
-                    qo2 qo2Var = (qo2) this.c;
-                    if (qo2Var != null && ((an5) this.b) != null) {
-                        lvb.z1(qo2Var, lvb.w0(null, lvb.Hl, false), false);
-                        invalidate();
-                        return;
-                    }
-                    return;
-                } catch (Exception e) {
-                    ef4.g(e, true);
-                    return;
-                }
-            default:
-                ((Paint) this.b).setColor(lvb.w0(null, lvb.h5, false));
-                invalidate();
-                return;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        yv yvVar = this.c;
+        if (!o.i(this.a, this.b, motionEvent, yvVar, yvVar.c, 0, 0) && !super.onTouchEvent(motionEvent)) {
+            return false;
         }
-    }
-
-    private final void a(HashSet hashSet) {
-    }
-
-    public xv(Context context) {
-        super(context);
+        return true;
     }
 }

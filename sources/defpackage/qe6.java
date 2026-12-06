@@ -1,16 +1,30 @@
 package defpackage;
-public final class qe6 {
-    public final vm8 a;
-    public final nzb b;
-    public final d47 c;
-    public final long d;
-    public final float e;
 
-    public qe6(vm8 vm8Var, nzb nzbVar, d47 d47Var, long j, float f, boolean z, long j2) {
-        this.a = vm8Var;
-        this.b = nzbVar;
-        this.c = d47Var;
-        this.d = j;
-        this.e = f;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+public final class qe6 implements VideoSink {
+    public volatile VideoSink a;
+    public volatile int b;
+    public volatile int c;
+    public final pa6 d = new pa6(this, (byte) 4);
+    public final re6 e;
+
+    public qe6(re6 re6Var) {
+        this.e = re6Var;
+    }
+
+    @Override
+    public final void onFrame(VideoFrame videoFrame) {
+        int rotatedWidth = videoFrame.getRotatedWidth();
+        int rotatedHeight = videoFrame.getRotatedHeight();
+        if (rotatedWidth != this.b || rotatedHeight != this.c) {
+            this.b = rotatedWidth;
+            this.c = rotatedHeight;
+            ul.e3(this.d);
+        }
+        VideoSink videoSink = this.a;
+        if (videoSink != null) {
+            videoSink.onFrame(videoFrame);
+        }
     }
 }

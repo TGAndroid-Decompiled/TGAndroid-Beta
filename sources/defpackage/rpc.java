@@ -1,8 +1,8 @@
 package defpackage;
 public final class rpc {
-    public Object a;
-    public int b;
-    public boolean c;
-    public float d;
-    public float e;
+    public final yo4 a;
+
+    public rpc(yo4 yo4Var) {
+        this.a = yo4Var;
+    }
 }

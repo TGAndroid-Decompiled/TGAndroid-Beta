@@ -1,84 +1,181 @@
 package defpackage;
 
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.RectF;
+import android.util.SparseArray;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class vw8 extends ke9 {
-    public final byte a;
-    public final ProfileActivity b;
+public final class vw8 extends oqa {
+    public boolean C2;
+    public final ProfileActivity D2;
 
-    public vw8(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    public vw8(ProfileActivity profileActivity, Context context, long j, gqa gqaVar, int i, ArrayList arrayList, TLRPC.ChatFull chatFull, TLRPC.UserFull userFull, int i2, int i3, ProfileActivity profileActivity2, ProfileActivity profileActivity3, hy8 hy8Var, nm0 nm0Var) {
+        super(context, j, gqaVar, i, arrayList, chatFull, userFull, i2, i3, profileActivity2, profileActivity3, 1, hy8Var, nm0Var);
+        this.D2 = profileActivity;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        boolean z;
-        View m;
-        byte b = this.a;
-        boolean z2 = true;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                if (i == 1) {
-                    pl.v1(profileActivity.getParentActivity().getCurrentFocus());
-                    return;
+    public final void N0(SparseArray sparseArray) {
+        char c;
+        ProfileActivity profileActivity = this.D2;
+        if (profileActivity.s1) {
+            int size = sparseArray.size();
+            int selectedTab = getSelectedTab();
+            if (!oqa.x0(selectedTab) && selectedTab != 8) {
+                if (selectedTab == 9) {
+                    c = 1;
+                } else {
+                    c = 65535;
                 }
-                return;
-            default:
-                if (i == 1) {
-                    pl.v1(profileActivity.getParentActivity().getCurrentFocus());
+            } else {
+                c = 0;
+            }
+            if (c >= 0) {
+                if (c == 0) {
+                    profileActivity.P1(size);
                 }
-                if (profileActivity.G0 && i != 2) {
-                    profileActivity.G0 = false;
-                }
-                if (i == 0 && !profileActivity.G1 && (m = profileActivity.c.m(0)) != null) {
-                    profileActivity.A3(m, 0.0f);
-                }
-                usa usaVar = profileActivity.U0;
-                if (usaVar != null) {
-                    if (i != 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    profileActivity.z1 = z;
-                    if (z || profileActivity.q2) {
-                        z2 = false;
-                    }
-                    usaVar.setEnabled(z2);
-                }
-                wx8 wx8Var = profileActivity.O;
-                boolean z3 = profileActivity.a.J1;
-                wx8Var.getClass();
-                return;
+                profileActivity.C5[c].c(size, true);
+            }
         }
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        switch (this.a) {
-            case 1:
-                ProfileActivity profileActivity = this.b;
-                ok5 ok5Var = profileActivity.X;
-                boolean z = true;
-                if (ok5Var != null) {
-                    ok5Var.f(true);
-                }
-                profileActivity.G1();
-                if (profileActivity.C1 != null && !profileActivity.D1 && profileActivity.c.M0() > profileActivity.y4 - 8) {
-                    profileActivity.a2(false);
-                }
-                wx8 wx8Var = profileActivity.O;
-                if (wx8Var.getY() > 0.0f) {
-                    z = false;
-                }
-                wx8Var.setPinnedToTop(z);
-                profileActivity.J3();
-                return;
-            default:
-                return;
+    public final void O0() {
+        FrameLayout frameLayout;
+        vw8 vw8Var;
+        ProfileActivity profileActivity = this.D2;
+        if (profileActivity.s1 && (frameLayout = profileActivity.z5[0]) != null && (vw8Var = profileActivity.O) != null) {
+            ProfileActivity.z3(frameLayout, 1.0f - vw8Var.getBottomButtonStoriesVisibility());
         }
+    }
+
+    @Override
+    public final boolean S0(TLRPC.ChatParticipant chatParticipant, boolean z, View view) {
+        return this.D2.g(chatParticipant, z, false, view);
+    }
+
+    @Override
+    public final void S1(boolean z) {
+        int i;
+        int i2;
+        super.S1(z);
+        ProfileActivity profileActivity = this.D2;
+        boolean z2 = profileActivity.t1;
+        mna mnaVar = this.b0;
+        if (z2 && !profileActivity.w1 && this.L0.d(14)) {
+            if (!this.C2 && (i2 = profileActivity.u1) > 0 && mnaVar != null) {
+                this.C2 = true;
+                mnaVar.R = i2;
+                mnaVar.e();
+            }
+            profileActivity.w1 = true;
+            j1(14);
+        } else if (profileActivity.t1 && profileActivity.w1 && !this.C2 && (i = profileActivity.u1) > 0 && mnaVar != null) {
+            this.C2 = true;
+            mnaVar.R = i;
+            mnaVar.e();
+        }
+    }
+
+    @Override
+    public final void U0() {
+        RectF rectF = ProfileActivity.s7;
+        ProfileActivity profileActivity = this.D2;
+        boolean z = true;
+        profileActivity.h4(true);
+        vw8 vw8Var = profileActivity.O;
+        if (vw8Var == null || !vw8Var.r0()) {
+            z = false;
+        }
+        if (profileActivity.M6 != z) {
+            profileActivity.M6 = z;
+            if (z) {
+                profileActivity.u3(false);
+                ul.e3(new ma6(profileActivity, (byte) 4));
+            }
+        }
+    }
+
+    @Override
+    public final void V0(boolean z) {
+        int i;
+        ProfileActivity profileActivity = this.D2;
+        Activity parentActivity = profileActivity.getParentActivity();
+        i = ((e) profileActivity).classGuid;
+        ul.A2(parentActivity, i);
+        profileActivity.a.G0();
+        profileActivity.Z.setPivotY((profileActivity.Y.getMeasuredHeight() / 2.0f) + profileActivity.Y.getPivotY());
+        ku kuVar = profileActivity.Z;
+        kuVar.setPivotX(kuVar.getMeasuredWidth() / 2.0f);
+        ul.V3(profileActivity.Z, !z, 0.95f, true, true);
+        profileActivity.s4(false);
+    }
+
+    @Override
+    public final void W0() {
+        this.D2.W();
+    }
+
+    @Override
+    public final void X0(float f) {
+        O0();
+        ProfileActivity profileActivity = this.D2;
+        vw8 vw8Var = profileActivity.O;
+        if (vw8Var != null && profileActivity.s1) {
+            if (profileActivity.z5[0] != null) {
+                profileActivity.z5[0].setTranslationX(vw8Var.c0(8, true));
+            }
+            if (profileActivity.z5[1] != null) {
+                profileActivity.z5[1].setTranslationX(profileActivity.O.c0(9, false));
+            }
+            profileActivity.P1(profileActivity.e7);
+            profileActivity.T3();
+        }
+    }
+
+    @Override
+    public final int g1(int i) {
+        RectF rectF = ProfileActivity.s7;
+        return i;
+    }
+
+    @Override
+    public final int getInitialTab() {
+        return 8;
+    }
+
+    @Override
+    public final boolean k0() {
+        ProfileActivity profileActivity = this.D2;
+        if (profileActivity.i1 == profileActivity.getUserConfig().e() && !profileActivity.h1) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ul.e3(new dk8(this, (byte) 15));
+    }
+
+    @Override
+    public final void p1(boolean r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vw8.p1(boolean):void");
+    }
+
+    @Override
+    public final boolean v0() {
+        return this.D2.s1;
+    }
+
+    @Override
+    public final boolean w0() {
+        return this.D2.s1;
     }
 }

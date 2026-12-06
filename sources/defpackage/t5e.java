@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class t5e {
-    public static final m5e a;
-    public static final m5e b;
+public final class t5e implements nx7 {
+    public static final t5e a = new Object();
 
     static {
-        m5e m5eVar = null;
-        try {
-            m5eVar = (m5e) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        pvb.y(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, pvb.r(pvb.n(lkd.class, new ijd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
         }
-        a = m5eVar;
-        b = new Object();
+        throw new ClassCastException();
     }
 }

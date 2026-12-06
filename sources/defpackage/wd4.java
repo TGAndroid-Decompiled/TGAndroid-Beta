@@ -1,101 +1,164 @@
 package defpackage;
-public final class wd4 {
-    public static final wd4 b;
-    public static final wd4 c;
-    public static final wd4[] d;
-    public static final wd4[] e;
-    public final byte a;
-    wd4 EF0;
 
-    static {
-        lz5 lz5Var = lz5.DOUBLE;
-        wd4 wd4Var = new wd4("DOUBLE", 0, 0, 1, lz5Var);
-        lz5 lz5Var2 = lz5.FLOAT;
-        wd4 wd4Var2 = new wd4("FLOAT", 1, 1, 1, lz5Var2);
-        lz5 lz5Var3 = lz5.LONG;
-        wd4 wd4Var3 = new wd4("INT64", 2, 2, 1, lz5Var3);
-        wd4 wd4Var4 = new wd4("UINT64", 3, 3, 1, lz5Var3);
-        lz5 lz5Var4 = lz5.INT;
-        wd4 wd4Var5 = new wd4("INT32", 4, 4, 1, lz5Var4);
-        wd4 wd4Var6 = new wd4("FIXED64", 5, 5, 1, lz5Var3);
-        wd4 wd4Var7 = new wd4("FIXED32", 6, 6, 1, lz5Var4);
-        lz5 lz5Var5 = lz5.BOOLEAN;
-        wd4 wd4Var8 = new wd4("BOOL", 7, 7, 1, lz5Var5);
-        lz5 lz5Var6 = lz5.STRING;
-        wd4 wd4Var9 = new wd4("STRING", 8, 8, 1, lz5Var6);
-        lz5 lz5Var7 = lz5.MESSAGE;
-        wd4 wd4Var10 = new wd4("MESSAGE", 9, 9, 1, lz5Var7);
-        lz5 lz5Var8 = lz5.BYTE_STRING;
-        wd4 wd4Var11 = new wd4("BYTES", 10, 10, 1, lz5Var8);
-        wd4 wd4Var12 = new wd4("UINT32", 11, 11, 1, lz5Var4);
-        lz5 lz5Var9 = lz5.ENUM;
-        wd4 wd4Var13 = new wd4("ENUM", 12, 12, 1, lz5Var9);
-        wd4 wd4Var14 = new wd4("SFIXED32", 13, 13, 1, lz5Var4);
-        wd4 wd4Var15 = new wd4("SFIXED64", 14, 14, 1, lz5Var3);
-        wd4 wd4Var16 = new wd4("SINT32", 15, 15, 1, lz5Var4);
-        wd4 wd4Var17 = new wd4("SINT64", 16, 16, 1, lz5Var3);
-        wd4 wd4Var18 = new wd4("GROUP", 17, 17, 1, lz5Var7);
-        wd4 wd4Var19 = new wd4("DOUBLE_LIST", 18, 18, 2, lz5Var);
-        wd4 wd4Var20 = new wd4("FLOAT_LIST", 19, 19, 2, lz5Var2);
-        wd4 wd4Var21 = new wd4("INT64_LIST", 20, 20, 2, lz5Var3);
-        wd4 wd4Var22 = new wd4("UINT64_LIST", 21, 21, 2, lz5Var3);
-        wd4 wd4Var23 = new wd4("INT32_LIST", 22, 22, 2, lz5Var4);
-        wd4 wd4Var24 = new wd4("FIXED64_LIST", 23, 23, 2, lz5Var3);
-        wd4 wd4Var25 = new wd4("FIXED32_LIST", 24, 24, 2, lz5Var4);
-        wd4 wd4Var26 = new wd4("BOOL_LIST", 25, 25, 2, lz5Var5);
-        wd4 wd4Var27 = new wd4("STRING_LIST", 26, 26, 2, lz5Var6);
-        wd4 wd4Var28 = new wd4("MESSAGE_LIST", 27, 27, 2, lz5Var7);
-        wd4 wd4Var29 = new wd4("BYTES_LIST", 28, 28, 2, lz5Var8);
-        wd4 wd4Var30 = new wd4("UINT32_LIST", 29, 29, 2, lz5Var4);
-        wd4 wd4Var31 = new wd4("ENUM_LIST", 30, 30, 2, lz5Var9);
-        wd4 wd4Var32 = new wd4("SFIXED32_LIST", 31, 31, 2, lz5Var4);
-        wd4 wd4Var33 = new wd4("SFIXED64_LIST", 32, 32, 2, lz5Var3);
-        wd4 wd4Var34 = new wd4("SINT32_LIST", 33, 33, 2, lz5Var4);
-        wd4 wd4Var35 = new wd4("SINT64_LIST", 34, 34, 2, lz5Var3);
-        wd4 wd4Var36 = new wd4("DOUBLE_LIST_PACKED", 35, 35, 3, lz5Var);
-        b = wd4Var36;
-        wd4 wd4Var37 = new wd4("FLOAT_LIST_PACKED", 36, 36, 3, lz5Var2);
-        wd4 wd4Var38 = new wd4("INT64_LIST_PACKED", 37, 37, 3, lz5Var3);
-        wd4 wd4Var39 = new wd4("UINT64_LIST_PACKED", 38, 38, 3, lz5Var3);
-        wd4 wd4Var40 = new wd4("INT32_LIST_PACKED", 39, 39, 3, lz5Var4);
-        wd4 wd4Var41 = new wd4("FIXED64_LIST_PACKED", 40, 40, 3, lz5Var3);
-        wd4 wd4Var42 = new wd4("FIXED32_LIST_PACKED", 41, 41, 3, lz5Var4);
-        wd4 wd4Var43 = new wd4("BOOL_LIST_PACKED", 42, 42, 3, lz5Var5);
-        wd4 wd4Var44 = new wd4("UINT32_LIST_PACKED", 43, 43, 3, lz5Var4);
-        wd4 wd4Var45 = new wd4("ENUM_LIST_PACKED", 44, 44, 3, lz5Var9);
-        wd4 wd4Var46 = new wd4("SFIXED32_LIST_PACKED", 45, 45, 3, lz5Var4);
-        wd4 wd4Var47 = new wd4("SFIXED64_LIST_PACKED", 46, 46, 3, lz5Var3);
-        wd4 wd4Var48 = new wd4("SINT32_LIST_PACKED", 47, 47, 3, lz5Var4);
-        wd4 wd4Var49 = new wd4("SINT64_LIST_PACKED", 48, 48, 3, lz5Var3);
-        c = wd4Var49;
-        e = new wd4[]{wd4Var, wd4Var2, wd4Var3, wd4Var4, wd4Var5, wd4Var6, wd4Var7, wd4Var8, wd4Var9, wd4Var10, wd4Var11, wd4Var12, wd4Var13, wd4Var14, wd4Var15, wd4Var16, wd4Var17, wd4Var18, wd4Var19, wd4Var20, wd4Var21, wd4Var22, wd4Var23, wd4Var24, wd4Var25, wd4Var26, wd4Var27, wd4Var28, wd4Var29, wd4Var30, wd4Var31, wd4Var32, wd4Var33, wd4Var34, wd4Var35, wd4Var36, wd4Var37, wd4Var38, wd4Var39, wd4Var40, wd4Var41, wd4Var42, wd4Var43, wd4Var44, wd4Var45, wd4Var46, wd4Var47, wd4Var48, wd4Var49, new wd4("GROUP_LIST", 49, 49, 2, lz5Var7), new wd4("MAP", 50, 50, 4, lz5.VOID)};
-        wd4[] values = values();
-        d = new wd4[values.length];
-        for (wd4 wd4Var50 : values) {
-            d[wd4Var50.a] = wd4Var50;
-        }
+import android.content.Context;
+import android.content.Intent;
+import android.os.Looper;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import com.google.android.gms.identitycredentials.GetCredentialRequest;
+import com.google.android.gms.location.LocationRequest;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.Arrays;
+public final class wd4 extends g45 implements kc9 {
+    public static final so l = new so("Fido.FIDO2_API", new aw5((byte) 22), new Object());
+    public static final so m = new so("IdentityCredentials.API", new aw5((byte) 0), new Object());
+    public static final so n = new so("ClientNotification.API", new aw5((byte) 5), new Object());
+    public static final so o = new so("ClientTelemetry.API", new aw5((byte) 6), new Object());
+    public static final so p = new so("ModuleInstall.API", new aw5((byte) 4), new Object());
+    public static final so q = new so("SmsRetriever.API", new aw5((byte) 11), new Object());
+    public static final so r = new so("LocationServices.API", new aw5((byte) 14), new Object());
+    public static final so s = new so("RecaptchaBase.API", new aw5((byte) 19), new Object());
+    public static final so t = new so("CloudMessaging.API", new aw5((byte) 17), new Object());
+    public static final so u = new so("CastApi.API", new aw5((byte) 20), new Object());
+    public static byte v = 1;
+
+    public wd4(Context context, f45 f45Var) {
+        super(context, a5d.a, z4d.a, f45Var);
     }
 
-    public wd4(String str, int i, int i2, int i3, lz5 lz5Var) {
-        this.a = i2;
-        int F = xq8.F(i3);
-        if (F != 1) {
-            if (F == 3) {
-                Class cls = lz5Var.a;
-            }
+    public final Task f(l08... l08VarArr) {
+        boolean z;
+        if (l08VarArr.length > 0) {
+            z = true;
         } else {
-            Class cls2 = lz5Var.a;
+            z = false;
         }
-        if (i3 == 1) {
-            lz5Var.ordinal();
+        r4f.a("Please provide at least one OptionalModuleApi.", z);
+        for (l08 l08Var : l08VarArr) {
+            r4f.i(l08Var, "Requested API must not be null.");
         }
+        xo b = xo.b(Arrays.asList(l08VarArr), false);
+        if (b.a.isEmpty()) {
+            return Tasks.forResult(new rl7(0, true));
+        }
+        nrb b2 = orb.b();
+        b2.c = new eb4[]{grd.a};
+        b2.d = (char) 27301;
+        b2.b = false;
+        b2.a = new bec(this, b, false, (byte) 9);
+        return e(0, b2.a());
     }
 
-    public static wd4 valueOf(String str) {
-        return (wd4) Enum.valueOf(wd4.class, str);
+    public final Task g(GetCredentialRequest getCredentialRequest) {
+        nrb b = orb.b();
+        b.c = new eb4[]{vrd.a};
+        b.a = new hje(getCredentialRequest, (byte) 3);
+        b.d = (char) 32701;
+        Task e = e(0, b.a());
+        e.getClass();
+        return e;
     }
 
-    public static wd4[] values() {
-        return (wd4[]) e.clone();
+    public final Intent h() {
+        int l2 = l();
+        int i = l2 - 1;
+        if (l2 != 0) {
+            po poVar = this.e;
+            Context context = this.a;
+            if (i != 2) {
+                if (i != 3) {
+                    lhd.a.a("getNoImplementationSignInIntent()", new Object[0]);
+                    Intent a = lhd.a(context, (GoogleSignInOptions) poVar);
+                    a.setAction("com.google.android.gms.auth.NO_IMPL");
+                    return a;
+                }
+                return lhd.a(context, (GoogleSignInOptions) poVar);
+            }
+            lhd.a.a("getFallbackSignInIntent()", new Object[0]);
+            Intent a2 = lhd.a(context, (GoogleSignInOptions) poVar);
+            a2.setAction("com.google.android.gms.auth.APPAUTH_SIGN_IN");
+            return a2;
+        }
+        throw null;
+    }
+
+    public final Task i(asb asbVar) {
+        nrb b = orb.b();
+        b.c = new eb4[]{frd.a};
+        b.b = false;
+        b.a = new cp8(asbVar, (byte) 29);
+        return e(2, b.a());
+    }
+
+    public final void j(LocationRequest locationRequest, q45 q45Var, Looper looper) {
+        if (looper == null) {
+            looper = Looper.myLooper();
+            r4f.i(looper, "invalid null looper");
+        }
+        oc6 R = pm4.R(looper, q45Var, q45.class.getSimpleName());
+        jy jyVar = new jy(this, R);
+        bec becVar = new bec(jyVar, locationRequest, false, (byte) 12);
+        ?? obj = new Object();
+        obj.e = true;
+        obj.a = becVar;
+        obj.b = jyVar;
+        obj.c = R;
+        obj.f = (short) 2436;
+        b(obj.a());
+    }
+
+    public final Task k() {
+        boolean z;
+        BasePendingResult basePendingResult;
+        if (l() == 3) {
+            z = true;
+        } else {
+            z = false;
+        }
+        lhd.a.a("Signing out", new Object[0]);
+        lhd.b(this.a);
+        afd afdVar = this.i;
+        if (z) {
+            BasePendingResult t9bVar = new t9b(afdVar, (byte) 0);
+            t9bVar.a(Status.e);
+            basePendingResult = t9bVar;
+        } else {
+            jhd jhdVar = new jhd(afdVar, (byte) 0);
+            afdVar.b.d(1, jhdVar);
+            basePendingResult = jhdVar;
+        }
+        return gpd.a(basePendingResult, new grf((byte) 29));
+    }
+
+    public final synchronized int l() {
+        byte b;
+        b = v;
+        if (b == 1) {
+            Context context = this.a;
+            h45 h45Var = h45.e;
+            int c = h45Var.c(context, 12451000);
+            if (c == 0) {
+                b = 4;
+                v = (byte) 4;
+            } else if (h45Var.a(c, context, null) == null && dv3.a(context, "com.google.android.gms.auth.api.fallback") != 0) {
+                b = 3;
+                v = (byte) 3;
+            } else {
+                b = 2;
+                v = (byte) 2;
+            }
+        }
+        return b;
+    }
+
+    public final Task m(String[] strArr) {
+        nrb b = orb.b();
+        b.a = new hje(this, strArr);
+        b.c = new eb4[]{qrd.b};
+        b.b = false;
+        b.d = (char) 8425;
+        return e(0, b.a());
     }
 }

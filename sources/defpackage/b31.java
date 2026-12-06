@@ -1,82 +1,109 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public class b31 extends p21 {
-    public final x89 a;
-    public TextView b;
-    public int c;
+import java.util.LinkedList;
+public final class b31 implements xu3 {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public b31(Context context, hvb hvbVar) {
-        super(context, hvbVar);
-        ?? imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView((View) imageView, j0f.h(56.0f, 48.0f, 8388627));
-        a31 a31Var = new a31(context, null, (byte) 0);
-        a31Var.setDisablePaddingsOffset(true);
-        this.b = a31Var;
-        rt7.i(a31Var);
-        this.b.setSingleLine();
-        this.b.setTypeface(Typeface.SANS_SERIF);
-        this.b.setTextSize(1, 15.0f);
-        this.b.setEllipsize(TextUtils.TruncateAt.END);
-        this.b.setPadding(0, pl.M(8.0f), 0, pl.M(8.0f));
-        addView(this.b, j0f.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
-        jwb.G(this.b, lvb.xj, hvbVar);
-        setTextColor(getThemedColor(lvb.yj));
-        setBackground(getThemedColor(lvb.wj));
-    }
-
-    public final void g(int i, int i2, int i3, String... strArr) {
-        x89 x89Var = this.a;
-        x89Var.f(i, i2, i3, null);
-        for (String str : strArr) {
-            x89Var.h(this.c, str);
-        }
+    public b31(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public CharSequence getAccessibilityText() {
-        return this.b.getText();
-    }
-
-    public final void h(int i, String... strArr) {
-        g(i, 32, 32, strArr);
-    }
-
-    public final void i(TLRPC.Document document, String... strArr) {
-        x89 x89Var = this.a;
-        x89Var.setAutoRepeat(true);
-        x89Var.g(36, 36, document);
-        for (String str : strArr) {
-            x89Var.h(this.c, str);
+    public final void a(jxa jxaVar, boolean z, float f, float f2) {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                ys0 ys0Var = (ys0) obj;
+                ((d31) obj2).setInOutOffset(0.0f);
+                if (!z) {
+                    ys0Var.run();
+                    return;
+                }
+                return;
+            case 1:
+                b32 b32Var = (b32) obj2;
+                yr0 yr0Var = (yr0) obj;
+                if (b32Var.z2 == jxaVar) {
+                    b32Var.H1.D(1.0f);
+                    b32Var.I1.D(1.0f);
+                    b32Var.H1.u();
+                    b32Var.I1.u();
+                    b32Var.d.invalidate();
+                    yr0Var.run();
+                    return;
+                }
+                return;
+            case 2:
+                v32 v32Var = (v32) obj2;
+                Runnable runnable = (Runnable) obj;
+                if (jxaVar == v32Var.H) {
+                    v32Var.H = null;
+                    if (runnable != null) {
+                        runnable.run();
+                    }
+                    Runnable runnable2 = v32Var.F;
+                    if (runnable2 != null) {
+                        runnable2.run();
+                    }
+                    float f3 = v32Var.h;
+                    if (f3 != -1.0f) {
+                        boolean z2 = v32Var.s;
+                        v32Var.s = true;
+                        v32Var.setOffsetY(f3);
+                        v32Var.h = -1.0f;
+                        v32Var.s = z2;
+                    }
+                    v32Var.n = -2.1474836E9f;
+                    return;
+                }
+                return;
+            case 3:
+                ((xz4) obj2).b(0.0f);
+                ((sk4) obj).run();
+                return;
+            case 4:
+                v58 v58Var = (v58) obj2;
+                em7 em7Var = (em7) obj;
+                LinkedList linkedList = v58Var.V;
+                v58Var.U = null;
+                em7Var.A = null;
+                em7Var.z();
+                if (!z) {
+                    em7Var.f = 1.0f;
+                    em7Var.z();
+                    if (!linkedList.isEmpty()) {
+                        ((Runnable) linkedList.poll()).run();
+                        v58Var.W.poll();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 5:
+                ffa ffaVar = (ffa) obj2;
+                jxa jxaVar2 = (jxa) obj;
+                if (!z) {
+                    ffaVar.A.remove(jxaVar2);
+                    jxaVar.d();
+                    return;
+                }
+                return;
+            default:
+                py1 py1Var = (py1) obj2;
+                jxa jxaVar3 = (jxa) obj;
+                if (!z) {
+                    py1Var.A.remove(jxaVar3);
+                    jxaVar.d();
+                    return;
+                }
+                py1Var.getClass();
+                return;
         }
-    }
-
-    @Override
-    public final void onShow() {
-        super.onShow();
-        this.a.d();
-    }
-
-    public void setIconPaddingBottom(int i) {
-        this.a.setLayoutParams(j0f.i(56.0f, 48 - i, 8388627, 0.0f, 0.0f, 0.0f, i));
-    }
-
-    public void setTextColor(int i) {
-        this.c = i;
-        this.b.setTextColor(i);
-    }
-
-    public b31(int i, int i2, hvb hvbVar, Context context) {
-        this(context, hvbVar);
-        setBackground(i);
-        setTextColor(i2);
     }
 }

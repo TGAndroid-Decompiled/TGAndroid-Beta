@@ -1,10 +1,15 @@
 package defpackage;
 public final class wc3 {
-    public final int a;
-    public final long b;
+    public final long a;
+    public final boolean b;
+    public final long c;
+    public final Object d;
+    public int e;
 
-    public wc3(int i, long j) {
-        this.a = i;
-        this.b = j;
+    public wc3(long j, boolean z, long j2, Object obj) {
+        this.a = j;
+        this.b = z;
+        this.c = j2;
+        this.d = obj;
     }
 }

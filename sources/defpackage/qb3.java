@@ -1,3 +1,6 @@
 package defpackage;
-public final class qb3 extends IllegalStateException {
+public interface qb3 {
+    void a();
+
+    void b();
 }

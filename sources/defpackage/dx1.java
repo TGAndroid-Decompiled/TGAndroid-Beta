@@ -1,96 +1,155 @@
 package defpackage;
 
+import android.view.View;
+import java.util.ArrayList;
+import java.util.List;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Wallet.c;
-public final class dx1 implements akc {
-    public final byte a;
-    public final Object b;
+public final class dx1 implements mkc {
+    public final byte a = 1;
+    public final boolean b;
     public final Object c;
     public final Object d;
     public final Object e;
 
-    public dx1(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+    public dx1(gc8 gc8Var, boolean z, wb9 wb9Var, View view) {
+        this.c = gc8Var;
+        this.b = z;
+        this.d = wb9Var;
+        this.e = view;
     }
 
     @Override
-    public final void a(Object obj, Object obj2, Object obj3) {
+    public final void a(Object obj) {
+        sb9 sb9Var;
+        TLRPC.Document e;
+        h41 h41Var;
+        int i;
+        int i2;
+        String M0;
         byte b = this.a;
-        Object obj4 = this.e;
-        Object obj5 = this.d;
-        Object obj6 = this.c;
-        Object obj7 = this.b;
+        Object obj2 = this.e;
+        boolean z = this.b;
+        Object obj3 = this.d;
+        Object obj4 = this.c;
         switch (b) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj7;
-                boolean[] zArr = (boolean[]) obj6;
-                evc evcVar = (evc) obj5;
-                String str = (String) obj4;
-                Boolean bool = (Boolean) obj;
-                Integer num = (Integer) obj2;
-                Integer num2 = (Integer) obj3;
-                int i = ChatActivityEnterView.Y7;
-                ow1 ow1Var = chatActivityEnterView.q6;
-                boolean z = false;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    chatActivityEnterView.N0 = System.currentTimeMillis();
-                    evcVar.run();
-                    long K2 = chatActivityEnterView.K2(str, new dp1(chatActivityEnterView, bool, num, num2, (byte) 4));
-                    if (num.intValue() == 0) {
-                        z = true;
-                    }
-                    chatActivityEnterView.p6 = z;
-                    pl.r(ow1Var);
-                    pl.f3(ow1Var, K2 + 500);
-                    return;
-                }
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj4;
+                int i3 = ChatActivityEnterView.W7;
+                ((wd) obj3).dismiss();
+                w15 w15Var = new w15(chatActivityEnterView.getContext(), chatActivityEnterView.R, ((TLRPC.User) obj2).id, ro0.d(ro0.c(1, (List) obj)), null);
+                w15Var.V0(z);
+                w15Var.show();
                 return;
             case 1:
-                c cVar = (c) obj7;
-                fkc fkcVar = (fkc) obj6;
-                byte[] bArr = (byte[]) obj5;
-                v65 v65Var = (v65) obj4;
-                TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP = (TLRPC.InputCheckPasswordSRP) obj3;
-                int i2 = cVar.a;
-                if (tL_error != null) {
-                    if (!"WALLET_PROOF_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                        String str2 = tL_error.text;
-                        if (str2 == null) {
-                            str2 = "NULL_ERROR";
+                gc8 gc8Var = (gc8) obj4;
+                wb9 wb9Var = (wb9) obj3;
+                View view = (View) obj2;
+                Long l = (Long) obj;
+                dd8 dd8Var = gc8Var.a;
+                if (z && wb9Var.f != null) {
+                    try {
+                        dd8Var.performHapticFeedback(0);
+                    } catch (Exception unused) {
+                    }
+                    sb9Var = new sb9(view.getContext(), null, dd8Var.F1, null, view, dd8Var.getMeasuredWidth() / 2.0f, dd8Var.getMeasuredHeight() / 2.0f, wb9Var, dd8Var.c2, 0, true);
+                } else {
+                    sb9Var = new sb9(view.getContext(), null, dd8Var.F1, null, view, dd8Var.getMeasuredWidth() / 2.0f, dd8Var.getMeasuredHeight() / 2.0f, wb9Var, dd8Var.c2, 2, true);
+                }
+                sb9.B = sb9Var;
+                pb9 pb9Var = sb9Var.i;
+                pb9Var.setTag(2131296593, 1);
+                dd8Var.addView(pb9Var);
+                cd8 cd8Var = dd8Var.o1;
+                sb9Var.s = true;
+                sb9Var.y = System.currentTimeMillis();
+                String str = wb9Var.f;
+                int i4 = dd8Var.c2;
+                if (str != null) {
+                    e = yw6.d0(i4).V(wb9Var.f);
+                    tea a = tea.a(dd8Var.b1, wb9Var.f);
+                    a.H = cd8Var.a;
+                    a.Q = l.longValue();
+                    vea.B(dd8Var.c2).q0(a);
+                } else {
+                    e = jm.e(i4, wb9Var.g);
+                    String V = k97.V(e, null, null);
+                    if (V == null) {
+                        if (dd8Var.F1.getReactionsWindow() != null) {
+                            dd8Var.F1.getReactionsWindow().e();
                         }
-                        fkcVar.a(str2);
+                        dd8Var.c0();
                         return;
                     }
-                    return;
+                    tea a2 = tea.a(dd8Var.b1, V);
+                    a2.w = new ArrayList();
+                    TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
+                    tL_messageEntityCustomEmoji.document_id = wb9Var.g;
+                    tL_messageEntityCustomEmoji.offset = 0;
+                    tL_messageEntityCustomEmoji.length = V.length();
+                    a2.w.add(tL_messageEntityCustomEmoji);
+                    a2.H = cd8Var.a;
+                    a2.Q = l.longValue();
+                    vea.B(dd8Var.c2).q0(a2);
                 }
-                cVar.C0(walletState);
-                new m75(i2, c.C(), cVar.y()).q(nic.h(i2).e(), bArr, v65Var, fkcVar);
-                cVar.c0();
+                if (l.longValue() <= 0) {
+                    z31 r = new h41(dd8Var.C0, dd8Var.b0).r(e, fg6.M0(2131746064, null), fg6.M0(2131743146, null), new k58(gc8Var, (byte) 11));
+                    r.j = 5000;
+                    r.j();
+                }
+                if (dd8Var.F1.getReactionsWindow() != null) {
+                    dd8Var.F1.getReactionsWindow().e();
+                }
+                dd8Var.c0();
                 return;
             default:
-                f2d f2dVar = (f2d) obj7;
-                c cVar2 = (c) obj6;
-                TLRPC.User user = (TLRPC.User) obj5;
-                String str3 = (String) obj4;
-                String str4 = (String) obj;
-                Boolean bool2 = (Boolean) obj2;
-                fkc fkcVar2 = (fkc) obj3;
-                if (!c.b(f2dVar.f, cVar2.y())) {
-                    fkcVar2.a("WALLET_CHANGED");
-                    return;
+                TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj3;
+                b83 b83Var = (b83) obj2;
+                dd8 dd8Var2 = ((yc8) obj4).x;
+                kc8 kc8Var = dd8Var2.C0;
+                if (((Boolean) obj).booleanValue()) {
+                    storyItem.pinned = z;
+                    i = 2131623980;
+                    int i5 = 2131623990;
+                    if (dd8Var2.c1) {
+                        h41 h41Var2 = new h41(kc8Var, b83Var);
+                        if (z) {
+                            M0 = fg6.M0(2131744178, null);
+                        } else {
+                            i5 = 2131623980;
+                            M0 = fg6.M0(2131744326, null);
+                        }
+                        h41Var2.Q(i5, 36, M0).j();
+                        return;
+                    } else if (z) {
+                        new h41(kc8Var, b83Var).I(2131623990, fg6.M0(2131744180, null), fg6.M0(2131744179, null)).j();
+                        return;
+                    } else {
+                        h41Var = new h41(kc8Var, b83Var);
+                        i2 = 2131744050;
+                    }
                 } else {
-                    cVar2.q0(user, str3, 0L, str4, null, f2dVar.e, null, new xx9(f2dVar, fkcVar2, (byte) 24), null);
-                    return;
+                    h41Var = new h41(kc8Var, b83Var);
+                    i = 2131624012;
+                    i2 = 2131743476;
                 }
+                gu2.u(null, i2, h41Var, i, 36);
+                return;
         }
+    }
+
+    public dx1(yc8 yc8Var, TL_stories.StoryItem storyItem, boolean z, b83 b83Var) {
+        this.c = yc8Var;
+        this.d = storyItem;
+        this.b = z;
+        this.e = b83Var;
+    }
+
+    public dx1(ChatActivityEnterView chatActivityEnterView, wd wdVar, TLRPC.User user, boolean z) {
+        this.c = chatActivityEnterView;
+        this.d = wdVar;
+        this.e = user;
+        this.b = z;
     }
 }

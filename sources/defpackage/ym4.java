@@ -1,12 +1,36 @@
 package defpackage;
-public final class ym4 extends vq {
-    public static final ym4 e;
 
-    static {
-        int[] iArr = new int[32];
-        for (int i = 0; i < 32; i++) {
-            iArr[i] = 5;
+import android.view.View;
+public final class ym4 extends zn {
+    public final byte e0;
+    public final Object f0;
+
+    public ym4(Runnable runnable) {
+        super(false, true, true, true, false);
+        this.e0 = (byte) 1;
+        this.f0 = runnable;
+    }
+
+    @Override
+    public final void invalidateSelf() {
+        byte b = this.e0;
+        Object obj = this.f0;
+        switch (b) {
+            case 0:
+                ((View) obj).invalidate();
+                return;
+            case 1:
+                ((Runnable) obj).run();
+                return;
+            default:
+                ((iwa) obj).invalidate();
+                return;
         }
-        e = new vq(iArr);
+    }
+
+    public ym4(View view, byte b) {
+        super(false, false, false, true, true);
+        this.e0 = b;
+        this.f0 = view;
     }
 }

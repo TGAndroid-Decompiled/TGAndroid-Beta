@@ -1,105 +1,83 @@
 package defpackage;
 
-import android.app.Activity;
-import java.util.HashSet;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class qt0 implements RequestDelegate {
+import android.text.SpannableStringBuilder;
+public final class qt0 implements Runnable {
     public final byte a;
-    public final long b;
-    public final boolean c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+    public final eu0 b;
 
-    public qt0(zt0 zt0Var, TwoStepVerificationActivity twoStepVerificationActivity, Activity activity, boolean z, long j) {
-        this.a = (byte) 0;
-        this.d = zt0Var;
-        this.e = twoStepVerificationActivity;
-        this.f = activity;
-        this.c = z;
-        this.b = j;
+    public qt0(eu0 eu0Var, byte b) {
+        this.a = b;
+        this.b = eu0Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
+        boolean z;
+        String H;
         byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
+        eu0 eu0Var = this.b;
         switch (b) {
             case 0:
-                pl.e3(new rt0((zt0) obj3, tL_error, (TwoStepVerificationActivity) obj2, (Activity) obj, this.c, this.b, tLObject));
+                qt0 qt0Var = eu0Var.t0;
+                int currentTime = eu0Var.getConnectionsManager().getCurrentTime();
+                wb wbVar = eu0Var.b0;
+                if (eu0Var.Z <= 0 && eu0Var.Q <= currentTime) {
+                    z = false;
+                } else {
+                    z = true;
+                }
+                wbVar.setEnabled(z);
+                int i = eu0Var.Q;
+                wb wbVar2 = eu0Var.b0;
+                if (currentTime < i) {
+                    wbVar2.i(fg6.M0(2131752942, null), true, true);
+                    if (eu0Var.s0 == null) {
+                        eu0Var.s0 = new SpannableStringBuilder("l");
+                        ro2 ro2Var = new ro2(2131231983, 0);
+                        ro2Var.n = 1;
+                        eu0Var.s0.setSpan(ro2Var, 0, 1, 33);
+                    }
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                    spannableStringBuilder.append((CharSequence) eu0Var.s0).append((CharSequence) eu0.x0(eu0Var.Q - currentTime));
+                    eu0Var.b0.g(spannableStringBuilder, true);
+                    z31 z31Var = eu0Var.k0;
+                    if (z31Var != null) {
+                        d31 d31Var = z31Var.e;
+                        if ((d31Var instanceof g31) && d31Var.isAttachedToWindow()) {
+                            to9.r(null, null, 2131752926, new Object[]{eu0.x0(eu0Var.Q - currentTime)}, ((g31) eu0Var.k0.e).b);
+                        }
+                    }
+                    ul.r(qt0Var);
+                    ul.f3(qt0Var, 1000L);
+                    return;
+                }
+                wbVar2.g(null, true);
+                wb wbVar3 = eu0Var.b0;
+                if (eu0Var.Y) {
+                    H = fg6.M0(2131752943, null);
+                } else {
+                    H = fg6.H(' ', "BotStarsButtonWithdrawShort", (int) eu0Var.Z);
+                }
+                wbVar3.i(c7b.Z0(false, H, eu0Var.d0), true, true);
                 return;
             case 1:
-                pl.e3(new hg2((qg2) obj3, tLObject, this.b, this.c, (String) obj2, (sc) obj));
+                eu0Var.u0();
                 return;
             case 2:
-                d57 d57Var = (d57) obj3;
-                d57Var.getClass();
-                pl.e3(new rt0(d57Var, tL_error, tLObject, (TLRPC.TL_chatInviteImporter) obj2, this.c, this.b, (f57) obj));
+                q11.u(eu0Var.getParentActivity(), fg6.M0(2131752930, null));
                 return;
             case 3:
-                kh7 kh7Var = (kh7) obj3;
-                lm6 lm6Var = (lm6) obj2;
-                gh7 gh7Var = (gh7) obj;
-                TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers = null;
-                if (tLObject != null) {
-                    TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers2 = (TLRPC.TL_channels_sendAsPeers) tLObject;
-                    if (!tL_channels_sendAsPeers2.peers.isEmpty()) {
-                        pl.e3(new fd7(kh7Var, tL_channels_sendAsPeers2, (byte) 8));
-                        tL_channels_sendAsPeers = tL_channels_sendAsPeers2;
-                    }
-                }
-                pl.e3(new tt0(kh7Var, tL_channels_sendAsPeers, lm6Var, this.b, gh7Var, this.c, (byte) 4));
+                eu0Var.s0();
                 return;
             case 4:
-                pl.e3(new tt0((mdb) obj3, tL_error, this.c, this.b, (fkc) obj2, (hvb) obj));
+                q11.u(eu0Var.getParentActivity(), fg6.M0(2131753006, null));
                 return;
             case 5:
-                pl.e3(new tt0((e6c) obj3, tLObject, this.c, this.b, (HashSet) obj2, (l40) obj));
+                q11.u(eu0Var.getParentActivity(), fg6.M0(2131753026, null));
                 return;
             default:
-                pl.e3(new rt0((ncc) obj3, (jcc) obj2, tLObject, this.c, tL_error, this.b, (HashSet) obj));
+                eu0Var.c0.setLoading(false);
                 return;
         }
-    }
-
-    public qt0(pg0 pg0Var, Object obj, boolean z, long j, Object obj2, byte b) {
-        this.a = b;
-        this.d = pg0Var;
-        this.e = obj;
-        this.c = z;
-        this.b = j;
-        this.f = obj2;
-    }
-
-    public qt0(qg2 qg2Var, long j, boolean z, String str, sc scVar) {
-        this.a = (byte) 1;
-        this.d = qg2Var;
-        this.b = j;
-        this.c = z;
-        this.e = str;
-        this.f = scVar;
-    }
-
-    public qt0(kh7 kh7Var, lm6 lm6Var, long j, gh7 gh7Var, boolean z) {
-        this.a = (byte) 3;
-        this.d = kh7Var;
-        this.e = lm6Var;
-        this.b = j;
-        this.f = gh7Var;
-        this.c = z;
-    }
-
-    public qt0(Object obj, boolean z, long j, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = z;
-        this.b = j;
-        this.e = obj2;
-        this.f = obj3;
     }
 }

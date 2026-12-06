@@ -1,106 +1,137 @@
 package defpackage;
 
-import android.graphics.Rect;
+import android.os.Looper;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
 public final class fm {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public long i;
-    public boolean j;
-    public float k;
-    public final gm l;
+    public HashMap a;
+    public HashMap b;
+    public HashSet c;
+    public c1 d;
+    public final int e;
 
-    public fm(gm gmVar) {
-        this.l = gmVar;
+    public fm(int i) {
+        this.e = i;
     }
 
-    public final void a() {
-        float f;
-        long j;
-        gm gmVar = this.l;
-        boolean z = gmVar.f;
-        ArrayList arrayList = gmVar.c;
-        Rect rect = gmVar.b;
-        float f2 = 0.0f;
-        this.h = 0.0f;
-        float b = b();
-        float c = c();
-        for (int i = 0; i < 20; i++) {
-            float b2 = b();
-            float c2 = c();
-            float f3 = 2.1474836E9f;
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                float f4 = ((fm) arrayList.get(i2)).c - b2;
-                float f5 = ((fm) arrayList.get(i2)).d - c2;
-                float f6 = (f5 * f5) + (f4 * f4);
-                if (f6 < f3) {
-                    f3 = f6;
+    public static boolean a() {
+        if (Thread.currentThread() != Looper.getMainLooper().getThread()) {
+            boolean z = j21.a;
+            if4.e("EmojiDocumentFetcher", new IllegalStateException("Wrong thread"));
+            return false;
+        }
+        return true;
+    }
+
+    public final void b(long j, gm gmVar) {
+        TLRPC.Document document;
+        if (j != 0) {
+            synchronized (this) {
+                HashMap hashMap = this.a;
+                if (hashMap != null && (document = (TLRPC.Document) hashMap.get(Long.valueOf(j))) != null) {
+                    if (gmVar != null) {
+                        gmVar.a(document);
+                    }
+                } else if (a()) {
+                    HashMap hashMap2 = this.b;
+                    if (hashMap2 == null) {
+                        hashMap2 = new HashMap();
+                        this.b = hashMap2;
+                    }
+                    ArrayList arrayList = (ArrayList) hashMap2.get(Long.valueOf(j));
+                    if (arrayList != null) {
+                        arrayList.add(gmVar);
+                        return;
+                    }
+                    ArrayList arrayList2 = new ArrayList(1);
+                    arrayList2.add(gmVar);
+                    this.b.put(Long.valueOf(j), arrayList2);
+                    HashSet hashSet = this.c;
+                    if (hashSet == null) {
+                        hashSet = new HashSet();
+                        this.c = hashSet;
+                    }
+                    hashSet.add(Long.valueOf(j));
+                    if (this.d != null) {
+                        return;
+                    }
+                    c1 c1Var = new c1(this, (byte) 14);
+                    this.d = c1Var;
+                    ul.e3(c1Var);
                 }
             }
-            if (f3 > f2) {
-                b = b2;
-                c = c2;
-                f2 = f3;
-            }
         }
-        if (z) {
-            f = 0.8f;
-        } else {
-            f = 0.5f;
-        }
-        this.c = b;
-        if (b > rect.width() * f) {
-            this.a = rect.width() * f;
-        } else {
-            float width = rect.width() * f;
-            this.a = width;
-            if (this.c > width) {
-                this.c = width - 0.1f;
-            }
-        }
-        vbd vbdVar = Utilities.c;
-        this.b = a10.B(Math.abs(((int) vbdVar.nextLong()) % 100), 100.0f, rect.height() * 0.1f, rect.height() * 0.45f);
-        if (z) {
-            float B = a10.B(Math.abs(((int) vbdVar.nextLong()) % 100), 100.0f, rect.width() * 0.1f, rect.width() * 0.05f);
-            this.f = B;
-            this.g = (((Math.abs(((int) vbdVar.nextLong()) % 100) / 100.0f) * 1.5f) + 1.5f) * B;
-            this.d = a10.B(Math.abs(((int) vbdVar.nextLong()) % 100), 100.0f, rect.height() * 0.1f, this.f / 2.0f);
-            this.e = rect.height() + this.f;
-            j = Math.abs(((int) vbdVar.nextLong()) % 600) + 1000;
-            this.i = j;
-        } else {
-            float B2 = a10.B(Math.abs(((int) vbdVar.nextLong()) % 100), 100.0f, rect.width() * 0.1f, rect.width() * 0.05f);
-            this.f = B2;
-            this.g = (((Math.abs(((int) vbdVar.nextLong()) % 100) / 100.0f) * 0.5f) + 1.5f) * B2;
-            this.d = c;
-            this.e = c + rect.height();
-            j = 1800;
-            this.i = 1800L;
-        }
-        this.i = ((float) j) / 1.75f;
-        this.j = vbdVar.nextBoolean();
-        this.k = ((((int) vbdVar.nextLong()) % 100) / 100.0f) * 20.0f;
     }
 
-    public final float b() {
-        gm gmVar = this.l;
-        boolean z = gmVar.f;
-        Rect rect = gmVar.b;
-        if (z) {
-            float width = rect.width() * 1.5f;
-            return a10.B(Math.abs(((int) Utilities.c.nextLong()) % 100), 100.0f, width, rect.width() * (-0.25f));
+    public final TLRPC.InputStickerSet c(long j) {
+        synchronized (this) {
+            HashMap hashMap = this.a;
+            if (hashMap == null) {
+                return null;
+            }
+            TLRPC.Document document = (TLRPC.Document) hashMap.get(Long.valueOf(j));
+            if (document == null) {
+                return null;
+            }
+            return k97.j1(document);
         }
-        return (Math.abs(((int) Utilities.c.nextLong()) % 100) / 100.0f) * rect.width();
     }
 
-    public final float c() {
-        return (Math.abs(((int) Utilities.c.nextLong()) % 100) / 100.0f) * this.l.b.height() * 0.5f;
+    public final void d(ArrayList arrayList) {
+        ArrayList arrayList2;
+        if (a()) {
+            jm.w();
+            for (int i = 0; i < arrayList.size(); i++) {
+                if (arrayList.get(i) instanceof TLRPC.Document) {
+                    TLRPC.Document document = (TLRPC.Document) arrayList.get(i);
+                    e(document);
+                    HashMap hashMap = this.b;
+                    if (hashMap != null && (arrayList2 = (ArrayList) hashMap.remove(Long.valueOf(document.id))) != null) {
+                        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                            gm gmVar = (gm) arrayList2.get(i2);
+                            if (gmVar != null) {
+                                gmVar.a(document);
+                            }
+                        }
+                        arrayList2.clear();
+                    }
+                }
+            }
+        }
+    }
+
+    public final void e(TLRPC.Document document) {
+        if (document == null) {
+            return;
+        }
+        synchronized (this) {
+            HashMap hashMap = this.a;
+            if (hashMap == null) {
+                hashMap = new HashMap();
+                this.a = hashMap;
+            }
+            hashMap.put(Long.valueOf(document.id), document);
+        }
+    }
+
+    public final void f(ArrayList arrayList) {
+        if (arrayList == null) {
+            return;
+        }
+        synchronized (this) {
+            if (this.a == null) {
+                this.a = new HashMap();
+            }
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                TLRPC.Document document = (TLRPC.Document) obj;
+                this.a.put(Long.valueOf(document.id), document);
+            }
+        }
     }
 }

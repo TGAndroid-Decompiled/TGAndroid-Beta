@@ -1,186 +1,127 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.view.View;
-import android.widget.Button;
-import android.widget.TextView;
-import org.telegram.ui.o;
-public final class xb extends TextView {
-    public final byte a;
+public final class xb extends t2b {
+    public final byte r;
 
     public xb(Context context, byte b) {
         super(context);
-        this.a = b;
+        this.r = b;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
+    public final void a() {
+        switch (this.r) {
             case 0:
-                super.dispatchDraw(canvas);
-                canvas.drawCircle(pl.M(3.5f), pl.M(11.5f), pl.M(2.5f), getPaint());
+                super.a();
+                s2b s2bVar = this.a;
+                s2bVar.q = true;
+                s2bVar.J = false;
+                s2bVar.K = true;
+                s2bVar.H = true;
+                s2bVar.c();
                 return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final CharSequence getAccessibilityClassName() {
-        switch (this.a) {
             case 1:
-                return Button.class.getName();
+                super.a();
+                s2b s2bVar2 = this.a;
+                s2bVar2.q = true;
+                s2bVar2.J = false;
+                s2bVar2.K = true;
+                s2bVar2.H = true;
+                s2bVar2.c();
+                return;
             case 2:
-                return Button.class.getName();
+                s2b s2bVar3 = this.a;
+                s2bVar3.q = true;
+                s2bVar3.J = false;
+                s2bVar3.H = true;
+                s2bVar3.I = true;
+                s2bVar3.k = ul.M(-14.0f);
+                s2b s2bVar4 = this.a;
+                s2bVar4.x = (short) 2000;
+                s2bVar4.y = (short) 3000;
+                s2bVar4.r = (byte) 16;
+                s2bVar4.G = false;
+                s2bVar4.N = 28;
+                s2bVar4.P = svb.Bk;
+                s2bVar4.c();
+                return;
             case 3:
-                return Button.class.getName();
+                s2b s2bVar5 = new s2b(50);
+                this.a = s2bVar5;
+                s2bVar5.N = 100;
+                s2bVar5.L = false;
+                s2bVar5.G = false;
+                s2bVar5.J = true;
+                s2bVar5.H = true;
+                s2bVar5.I = false;
+                s2bVar5.r = (byte) 4;
+                s2bVar5.w = 0.98f;
+                s2bVar5.v = 0.98f;
+                s2bVar5.u = 0.98f;
+                s2bVar5.c();
+                return;
             case 4:
-                return Button.class.getName();
-            case 5:
-                return Button.class.getName();
-            case 6:
-                return Button.class.getName();
-            case 7:
-                return Button.class.getName();
-            case 8:
-                return Button.class.getName();
-            case 9:
-                return Button.class.getName();
-            case 10:
-            case 11:
+                s2b s2bVar6 = this.a;
+                s2bVar6.q = true;
+                s2bVar6.J = false;
+                s2bVar6.H = true;
+                s2bVar6.I = true;
+                s2bVar6.k = ul.M(-14.0f);
+                s2b s2bVar7 = this.a;
+                s2bVar7.x = (short) 2000;
+                s2bVar7.y = (short) 3000;
+                s2bVar7.r = (byte) 16;
+                s2bVar7.G = false;
+                s2bVar7.N = 28;
+                s2bVar7.P = svb.Bk;
+                s2bVar7.c();
+                return;
             default:
-                return super.getAccessibilityClassName();
-            case 12:
-                return Button.class.getName();
+                super.a();
+                s2b s2bVar8 = this.a;
+                s2bVar8.q = true;
+                s2bVar8.J = false;
+                s2bVar8.K = true;
+                s2bVar8.H = true;
+                s2bVar8.c();
+                return;
         }
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 11:
-                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, o.t1);
-                super.onDraw(canvas);
-                return;
+    public final int getStarsRectWidth() {
+        switch (this.r) {
+            case 0:
+                return getMeasuredWidth();
+            case 1:
+                return getMeasuredWidth();
+            case 2:
             default:
-                super.onDraw(canvas);
-                return;
+                return super.getStarsRectWidth();
+            case 3:
+                return getMeasuredWidth();
         }
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        int i3 = 0;
-        switch (this.a) {
-            case 14:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), pl.M(220.0f)), View.MeasureSpec.getMode(i)), i2);
-                return;
-            case 15:
-                if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE && getLayout() != null) {
-                    Layout layout = getLayout();
-                    int i4 = 0;
-                    while (i3 < layout.getLineCount()) {
-                        i4 = Math.max(i4, (int) Math.ceil(layout.getLineWidth(i3)));
-                        i3++;
-                    }
-                    i = View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + i4, 1073741824);
-                }
+        switch (this.r) {
+            case 2:
                 super.onMeasure(i, i2);
+                this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - ul.M(52.0f));
                 return;
-            case 16:
-                if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE && getLayout() != null) {
-                    Layout layout2 = getLayout();
-                    int i5 = 0;
-                    while (i3 < layout2.getLineCount()) {
-                        i5 = Math.max(i5, (int) Math.ceil(layout2.getLineWidth(i3)));
-                        i3++;
-                    }
-                    i = View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + i5, 1073741824);
-                }
-                super.onMeasure(i, i2);
-                return;
-            case 17:
-                if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE && getLayout() != null) {
-                    Layout layout3 = getLayout();
-                    int i6 = 0;
-                    while (i3 < layout3.getLineCount()) {
-                        i6 = Math.max(i6, (int) Math.ceil(layout3.getLineWidth(i3)));
-                        i3++;
-                    }
-                    i = View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + i6, 1073741824);
-                }
-                super.onMeasure(i, i2);
-                return;
-            case 18:
-                super.onMeasure(i, i2);
-                try {
-                    Layout layout4 = getLayout();
-                    if (layout4.getLineCount() > 1) {
-                        for (int lineCount = layout4.getLineCount() - 1; lineCount >= 0; lineCount--) {
-                            i3 = Math.max(i3, Math.round(layout4.getPaint().measureText(getText(), layout4.getLineStart(lineCount), layout4.getLineEnd(lineCount))));
-                        }
-                        super.onMeasure(Math.min(i3 + getPaddingLeft() + getPaddingRight(), getMeasuredWidth()) | 1073741824, getMeasuredHeight() | 1073741824);
-                        return;
-                    }
-                    return;
-                } catch (Exception unused) {
-                    return;
-                }
-            case 19:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - pl.M(8.0f)) / 2, 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(42.0f), 1073741824));
-                return;
-            case 20:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - pl.M(8.0f)) / 2, 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(42.0f), 1073741824));
-                return;
-            case 21:
-            case 26:
+            case 3:
             default:
                 super.onMeasure(i, i2);
                 return;
-            case 22:
+            case 4:
                 super.onMeasure(i, i2);
+                this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - ul.M(52.0f));
                 return;
-            case 23:
-                if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-                    i = xq8.f(52.0f, View.MeasureSpec.getSize(i), Integer.MIN_VALUE);
-                }
+            case 5:
                 super.onMeasure(i, i2);
-                return;
-            case 24:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(100.0f), Integer.MIN_VALUE));
-                return;
-            case 25:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(View.MeasureSpec.getSize(i2), pl.M(100.0f)), Integer.MIN_VALUE));
-                return;
-            case 27:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(100.0f), Integer.MIN_VALUE));
-                return;
-            case 28:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(100.0f), Integer.MIN_VALUE));
-                return;
-        }
-    }
-
-    @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        switch (this.a) {
-            case 10:
-                super.setText(ux3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            case 13:
-                super.setText(ux3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            case 21:
-                super.setText(ux3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            case 26:
-                super.setText(ux3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            default:
-                super.setText(charSequence, bufferType);
+                this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - ul.M(52.0f));
                 return;
         }
     }

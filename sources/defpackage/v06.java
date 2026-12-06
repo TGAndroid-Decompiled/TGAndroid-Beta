@@ -1,105 +1,69 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.List;
-public final class v06 implements ea4 {
-    public ga4 b;
-    public byte c;
-    public int d;
-    public int e;
-    public bm7 g;
-    public bd3 h;
-    public oi2 i;
-    public mm7 j;
-    public final l48 a = new l48(2);
-    public long f = -1;
+import android.content.Context;
+import android.text.TextUtils;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.RadialProgressView;
+public final class v06 extends qy0 {
+    public static final int p1 = 0;
+    public int h1;
+    public final String i1;
+    public final e j1;
+    public final TLRPC.ChatInvite k1;
+    public final TLRPC.Chat l1;
+    public final TextView m1;
+    public final RadialProgressView n1;
+    public h41 o1;
 
-    @Override
-    public final int b(defpackage.fa4 r26, defpackage.u21 r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v06.b(fa4, u21):int");
+    public v06(android.content.Context r33, org.telegram.tgnet.TLObject r34, java.lang.String r35, org.telegram.ui.ActionBar.e r36, defpackage.nvb r37) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v06.<init>(android.content.Context, org.telegram.tgnet.TLObject, java.lang.String, org.telegram.ui.ActionBar.e, nvb):void");
     }
 
-    @Override
-    public final boolean c(fa4 fa4Var) {
-        String v;
-        l48 l48Var = this.a;
-        l48Var.K(2);
-        ((bd3) fa4Var).d(l48Var.a, 0, 2, false);
-        if (l48Var.H() == 65496) {
-            while (true) {
-                bd3 bd3Var = (bd3) fa4Var;
-                l48Var.K(2);
-                bd3Var.d(l48Var.a, 0, 2, false);
-                int H = l48Var.H();
-                this.d = H;
-                if (H == 65498) {
-                    break;
-                }
-                l48Var.K(2);
-                bd3Var.d(l48Var.a, 0, 2, false);
-                int H2 = l48Var.H() - 2;
-                if (H2 < 0) {
-                    break;
-                } else if (this.d != 65505) {
-                    bd3Var.a(H2, false);
-                } else {
-                    l48Var.K(H2);
-                    bd3Var.d(l48Var.a, 0, H2, false);
-                    if (Objects.equals(l48Var.v(), "http://ns.adobe.com/xap/1.0/") && (v = l48Var.v()) != null) {
-                        for (int i = 0; i < 4; i++) {
-                            if (v.contains(vqd.a[i] + "=\"1\"")) {
-                                return true;
-                            }
-                        }
-                        continue;
-                    }
-                }
+    public static CharSequence y0(TextView textView, TLRPC.ChatInvite chatInvite, int i) {
+        String str = chatInvite.participants.get(i).first_name;
+        if (str == null) {
+            str = "";
+        }
+        return TextUtils.ellipsize(str.trim(), textView.getPaint(), ul.M(120.0f), TextUtils.TruncateAt.END);
+    }
+
+    public static void z0(Context context, e eVar, h41 h41Var, boolean z) {
+        String M0;
+        if (context == null) {
+            if (eVar != null) {
+                eVar.getContext();
+                return;
             }
+            return;
         }
-        return false;
-    }
-
-    @Override
-    public final void d(long j, long j2) {
-        if (j == 0) {
-            this.c = (byte) 0;
-            this.j = null;
-        } else if (this.c == 5) {
-            mm7 mm7Var = this.j;
-            mm7Var.getClass();
-            mm7Var.d(j, j2);
+        if (h41Var == null) {
+            h41Var = h41.b0(eVar);
         }
-    }
-
-    @Override
-    public final List e() {
-        ps5 ps5Var = rs5.b;
-        return yf9.e;
-    }
-
-    @Override
-    public final void f(ga4 ga4Var) {
-        this.b = ga4Var;
-    }
-
-    public final void g() {
-        ga4 ga4Var = this.b;
-        ga4Var.getClass();
-        ga4Var.B();
-        this.b.m0(new od0(-9223372036854775807L));
-        this.c = (byte) 6;
-    }
-
-    @Override
-    public final void release() {
-        mm7 mm7Var = this.j;
-        if (mm7Var != null) {
-            mm7Var.getClass();
+        w31 w31Var = new w31(context, eVar.getResourceProvider());
+        w31Var.a.f(2131624290, 28, 28, null);
+        w31Var.b.setText(fg6.M0(2131745834, null));
+        if (z) {
+            M0 = fg6.M0(2131745844, null);
+        } else {
+            M0 = fg6.M0(2131745840, null);
         }
+        w31Var.c.setText(M0);
+        h41Var.b(w31Var, 2750).j();
     }
 
     @Override
-    public final ea4 a() {
-        return this;
+    public final void l0() {
+        int w0;
+        super.l0();
+        try {
+            if (this.F0 == this.h1 && (w0 = svb.w0(svb.d6, this.H0)) != this.F0) {
+                G(w0);
+                this.h1 = this.F0;
+            }
+        } catch (Exception e) {
+            if4.g(e, true);
+        }
     }
 }

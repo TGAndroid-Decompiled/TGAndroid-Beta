@@ -1,22 +1,38 @@
 package defpackage;
 public abstract class p1f {
-    public static float a(float f, float f2, float f3) {
-        if (f < f2) {
-            return f2;
+    public static int a(wk0 wk0Var, boolean z) {
+        byte b;
+        int i = wk0Var.b;
+        int i2 = wk0Var.c;
+        if (!z) {
+            i2 = i;
+            i = i2;
         }
-        if (f > f3) {
-            return f3;
+        byte[][] bArr = (byte[][]) wk0Var.d;
+        int i3 = 0;
+        for (int i4 = 0; i4 < i2; i4++) {
+            byte b2 = -1;
+            int i5 = 0;
+            for (int i6 = 0; i6 < i; i6++) {
+                if (z) {
+                    b = bArr[i4][i6];
+                } else {
+                    b = bArr[i6][i4];
+                }
+                if (b == b2) {
+                    i5++;
+                } else {
+                    if (i5 >= 5) {
+                        i3 += i5 - 2;
+                    }
+                    i5 = 1;
+                    b2 = b;
+                }
+            }
+            if (i5 >= 5) {
+                i3 = (i5 - 2) + i3;
+            }
         }
-        return f;
-    }
-
-    public static int b(int i, int i2, int i3) {
-        if (i < i2) {
-            return i2;
-        }
-        if (i > i3) {
-            return i3;
-        }
-        return i;
+        return i3;
     }
 }

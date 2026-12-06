@@ -1,61 +1,111 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class gm7 implements jk7 {
-    public final float a;
-    public final fm7 b;
-    public final fm7 c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class gm7 extends Drawable {
+    private final Path a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public boolean e;
+    public final zm f;
 
-    public gm7(float f, fm7 fm7Var, fm7 fm7Var2) {
-        this.a = f;
-        this.b = fm7Var;
-        this.c = fm7Var2;
+    public gm7() {
+        Path path = new Path();
+        this.a = path;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        Paint paint3 = new Paint(1);
+        this.d = paint3;
+        this.f = new zm(new ub7(this, (byte) 4), 320L, n63.h, 0);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setColor(-1);
+        paint2.setPathEffect(new CornerPathEffect(ul.O(2.0f)));
+        paint2.setColor(-1);
+        paint3.setStyle(style);
+        paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        path.moveTo(-ul.O(3.75f), -ul.O(5.4166f));
+        path.lineTo(ul.O(3.75f), 0.0f);
+        path.lineTo(-ul.O(3.75f), ul.O(5.4166f));
+        path.close();
     }
 
     @Override
-    public final mr4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof gm7)) {
-            return false;
-        }
-        gm7 gm7Var = (gm7) obj;
-        if (Float.compare(this.a, gm7Var.a) != 0 || !Objects.equals(this.b, gm7Var.b) || !Objects.equals(this.c, gm7Var.c)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        int floatToIntBits = Float.floatToIntBits(this.a) * 31;
-        int i2 = 0;
-        fm7 fm7Var = this.b;
-        if (fm7Var != null) {
-            i = fm7Var.hashCode();
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        float O = ul.O(1.66f);
+        Paint paint = this.b;
+        paint.setStrokeWidth(O);
+        float O2 = ul.O(3.32f);
+        Paint paint2 = this.d;
+        paint2.setStrokeWidth(O2);
+        float d = this.f.d(this.e);
+        float centerX = getBounds().centerX();
+        float centerY = getBounds().centerY();
+        float O3 = ul.O(10.66f);
+        RectF rectF = ul.P;
+        rectF.set(centerX - O3, centerY - O3, centerX + O3, O3 + centerY);
+        canvas.drawRoundRect(rectF, ul.O(8.33f), ul.O(8.33f), paint);
+        int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
+        if (i > 0) {
+            canvas.saveLayerAlpha(rectF, 255, 31);
         } else {
-            i = 0;
+            canvas.save();
         }
-        int i3 = (floatToIntBits + i) * 31;
-        fm7 fm7Var2 = this.c;
-        if (fm7Var2 != null) {
-            i2 = fm7Var2.hashCode();
+        canvas.save();
+        canvas.translate(ul.O(1.0f) + centerX, centerY - ul.O(0.5f));
+        canvas.drawPath(this.a, this.c);
+        canvas.restore();
+        if (i > 0) {
+            if (this.e) {
+                canvas2 = canvas;
+                canvas2.drawLine(centerX - ul.O(8.33f), centerY - ul.O(8.33f), iq1.g(16.66f, d, centerX - ul.O(8.33f)), iq1.g(16.66f, d, centerY - ul.O(8.33f)), paint2);
+                canvas2.drawLine(centerX - ul.O(8.33f), centerY - ul.O(8.33f), iq1.g(16.66f, d, centerX - ul.O(8.33f)), iq1.g(16.66f, d, centerY - ul.O(8.33f)), paint);
+            } else {
+                canvas2 = canvas;
+                canvas2.drawLine(ul.O(8.33f) + centerX, ul.O(8.33f) + centerY, (ul.O(8.33f) + centerX) - (ul.O(16.66f) * d), (ul.O(8.33f) + centerY) - (ul.O(16.66f) * d), paint2);
+                canvas2.drawLine(ul.O(8.33f) + centerX, ul.O(8.33f) + centerY, (ul.O(8.33f) + centerX) - (ul.O(16.66f) * d), (ul.O(8.33f) + centerY) - (ul.O(16.66f) * d), paint);
+            }
+        } else {
+            canvas2 = canvas;
         }
-        return i3 + i2;
-    }
-
-    public final String toString() {
-        return "ReplayGain Xing/Info: peak=" + this.a + ", field 1=" + this.b + ", field 2=" + this.c;
+        canvas2.restore();
     }
 
     @Override
-    public final void b(tx6 tx6Var) {
+    public final int getIntrinsicHeight() {
+        return ul.M(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return ul.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+        this.c.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.setColorFilter(colorFilter);
+        this.b.setColorFilter(colorFilter);
     }
 }

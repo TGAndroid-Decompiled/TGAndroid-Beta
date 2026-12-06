@@ -1,60 +1,47 @@
 package defpackage;
-
-import java.util.Arrays;
-import java.util.List;
-public abstract class u11 {
-    public static final List a = Arrays.asList(new Object(), new Object(), new Object(), new Object(), new Object(), new Object());
-
-    public float a() {
-        return 0.85f;
+public final class u11 extends z11 {
+    @Override
+    public final float a() {
+        return 0.3f;
     }
 
-    public int b() {
-        return -16777216;
+    @Override
+    public final int b() {
+        return -10742;
     }
 
-    public float c() {
-        return 0.25f;
+    @Override
+    public final float c() {
+        return 0.5f;
     }
 
-    public int d() {
-        return 2131624128;
+    @Override
+    public final int d() {
+        return 2131624132;
     }
 
-    public float e() {
-        return 1.0f;
+    @Override
+    public final float e() {
+        return 0.45f;
     }
 
-    public float f() {
+    @Override
+    public final float f() {
         return 0.4f;
     }
 
-    public float g() {
-        return 1.0f;
+    @Override
+    public final float g() {
+        return 1.5f;
     }
 
-    public String h(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    return null;
-                }
-                return "brush";
-            }
-            return "compositeWithMask";
-        }
-        return "blitWithMask";
+    @Override
+    public final float j() {
+        return 0.04f;
     }
 
-    public float i() {
-        return 1.0f;
-    }
-
-    public float j() {
-        return 0.15f;
-    }
-
-    public int k() {
-        return 2131232535;
+    @Override
+    public final int k() {
+        return 2131232533;
     }
 }

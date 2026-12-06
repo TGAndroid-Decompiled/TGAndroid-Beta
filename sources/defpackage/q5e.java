@@ -1,12 +1,17 @@
 package defpackage;
-public final class q5e {
-    public final g5e a;
-    public final Integer b;
-    public final agf c;
+public final class q5e implements nx7 {
+    public static final q5e a = new Object();
 
-    public q5e(c0e c0eVar) {
-        this.a = (g5e) c0eVar.b;
-        this.b = (Integer) c0eVar.c;
-        this.c = (agf) c0eVar.d;
+    static {
+        pvb.y(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, new gwd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

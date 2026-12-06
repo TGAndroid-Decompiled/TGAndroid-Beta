@@ -1,19 +1,26 @@
 package defpackage;
-public final class c74 extends d74 {
-    public final a0c c;
 
-    public c74(long j, a0c a0cVar) {
-        super(j);
-        this.c = a0cVar;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayDeque;
+import java.util.HashMap;
+import java.util.concurrent.Executor;
+public final class c74 implements xlb, e59 {
+    public final HashMap a = new HashMap();
+    public ArrayDeque b = new ArrayDeque();
+    public final Executor c;
+
+    public c74(Executor executor) {
+        this.c = executor;
     }
 
-    @Override
-    public final void run() {
-        this.c.run();
-    }
-
-    @Override
-    public final String toString() {
-        return super.toString() + this.c;
+    public final void a(ql4 ql4Var) {
+        Executor executor = this.c;
+        synchronized (this) {
+            executor.getClass();
+            if (!this.a.containsKey(v83.class)) {
+                this.a.put(v83.class, new ConcurrentHashMap());
+            }
+            ((ConcurrentHashMap) this.a.get(v83.class)).put(ql4Var, executor);
+        }
     }
 }

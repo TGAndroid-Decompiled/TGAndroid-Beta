@@ -1,42 +1,47 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class led extends w35 {
+import android.os.Bundle;
+import java.util.concurrent.locks.ReentrantLock;
+public final class led implements j45, k45 {
+    public final med a;
+
+    public led(med medVar) {
+        this.a = medVar;
+    }
+
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final void onConnected(Bundle bundle) {
+        med medVar = this.a;
+        r4f.h(medVar.I);
+        hsa hsaVar = medVar.w;
+        r4f.h(hsaVar);
+        hsaVar.B(new ked(medVar));
+    }
+
+    @Override
+    public final void onConnectionFailed(wu2 wu2Var) {
+        boolean z;
+        med medVar = this.a;
+        ReentrantLock reentrantLock = medVar.b;
+        reentrantLock.lock();
+        try {
+            if (medVar.x && !wu2Var.b()) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (z) {
+                medVar.f();
+                medVar.b();
+            } else {
+                medVar.g(wu2Var);
+            }
+        } finally {
+            reentrantLock.unlock();
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientNotificationTelemetryService");
-        if (queryLocalInterface instanceof vfd) {
-            return (vfd) queryLocalInterface;
-        }
-        return new bcd(iBinder, "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService", (byte) 1);
     }
 
     @Override
-    public final ab4[] f() {
-        return ard.c;
-    }
-
-    @Override
-    public final int i() {
-        return 253600000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.common.telemetry.notification.service.START";
-    }
-
-    @Override
-    public final boolean p() {
-        return true;
+    public final void onConnectionSuspended(int i) {
     }
 }

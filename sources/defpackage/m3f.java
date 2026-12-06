@@ -1,37 +1,17 @@
 package defpackage;
-public final class m3f extends afe {
-    private static final m3f zzb;
-    private int zzd;
-    private int zze;
+public final class m3f implements nx7 {
+    public static final m3f a = new Object();
 
     static {
-        ?? afeVar = new afe();
-        zzb = afeVar;
-        afe.k(m3f.class, afeVar);
-    }
-
-    public static m3f n() {
-        return zzb;
+        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new cde(zzb);
-                }
-                return new afe();
-            }
-            return new rne(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", w3e.i});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

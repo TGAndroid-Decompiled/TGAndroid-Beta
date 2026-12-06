@@ -1,75 +1,86 @@
 package defpackage;
 
-import android.media.MediaMetadata;
-import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
-public final class yx6 implements Parcelable {
-    public static final Parcelable.Creator<yx6> CREATOR;
-    public static final ct c;
-    public static final String[] d;
-    public final Bundle a;
-    public MediaMetadata b;
+import com.google.android.gms.cast.MediaInfo;
+import java.util.Arrays;
+import org.json.JSONObject;
+public final class yx6 extends c4 {
+    public final MediaInfo a;
+    public final ry6 b;
+    public final Boolean c;
+    public final long d;
+    public final double e;
+    public final long[] f;
+    public String h;
+    public final JSONObject n;
+    public final String r;
+    public final String s;
+    public final String w;
+    public final String x;
+    public final long y;
+    public static final zi6 E = new zi6("MediaLoadRequestData", null);
+    public static final Parcelable.Creator<yx6> CREATOR = new mtd((byte) 9);
 
-    static {
-        ?? xsaVar = new xsa(0);
-        c = xsaVar;
-        xsaVar.put("android.media.metadata.TITLE", 1);
-        xsaVar.put("android.media.metadata.ARTIST", 1);
-        xsaVar.put("android.media.metadata.DURATION", 0);
-        xsaVar.put("android.media.metadata.ALBUM", 1);
-        xsaVar.put("android.media.metadata.AUTHOR", 1);
-        xsaVar.put("android.media.metadata.WRITER", 1);
-        xsaVar.put("android.media.metadata.COMPOSER", 1);
-        xsaVar.put("android.media.metadata.COMPILATION", 1);
-        xsaVar.put("android.media.metadata.DATE", 1);
-        xsaVar.put("android.media.metadata.YEAR", 0);
-        xsaVar.put("android.media.metadata.GENRE", 1);
-        xsaVar.put("android.media.metadata.TRACK_NUMBER", 0);
-        xsaVar.put("android.media.metadata.NUM_TRACKS", 0);
-        xsaVar.put("android.media.metadata.DISC_NUMBER", 0);
-        xsaVar.put("android.media.metadata.ALBUM_ARTIST", 1);
-        xsaVar.put("android.media.metadata.ART", 2);
-        xsaVar.put("android.media.metadata.ART_URI", 1);
-        xsaVar.put("android.media.metadata.ALBUM_ART", 2);
-        xsaVar.put("android.media.metadata.ALBUM_ART_URI", 1);
-        xsaVar.put("android.media.metadata.USER_RATING", 3);
-        xsaVar.put("android.media.metadata.RATING", 3);
-        xsaVar.put("android.media.metadata.DISPLAY_TITLE", 1);
-        xsaVar.put("android.media.metadata.DISPLAY_SUBTITLE", 1);
-        xsaVar.put("android.media.metadata.DISPLAY_DESCRIPTION", 1);
-        xsaVar.put("android.media.metadata.DISPLAY_ICON", 2);
-        xsaVar.put("android.media.metadata.DISPLAY_ICON_URI", 1);
-        xsaVar.put("android.media.metadata.MEDIA_ID", 1);
-        xsaVar.put("android.media.metadata.BT_FOLDER_TYPE", 0);
-        xsaVar.put("android.media.metadata.MEDIA_URI", 1);
-        xsaVar.put("android.media.metadata.ADVERTISEMENT", 0);
-        xsaVar.put("android.media.metadata.DOWNLOAD_STATUS", 0);
-        d = new String[]{"android.media.metadata.TITLE", "android.media.metadata.ARTIST", "android.media.metadata.ALBUM", "android.media.metadata.ALBUM_ARTIST", "android.media.metadata.WRITER", "android.media.metadata.AUTHOR", "android.media.metadata.COMPOSER", "android.media.metadata.DISPLAY_SUBTITLE", "android.media.metadata.DISPLAY_DESCRIPTION"};
-        CREATOR = new f41((byte) 28);
+    public yx6(MediaInfo mediaInfo, ry6 ry6Var, Boolean bool, long j, double d, long[] jArr, JSONObject jSONObject, String str, String str2, String str3, String str4, long j2) {
+        this.a = mediaInfo;
+        this.b = ry6Var;
+        this.c = bool;
+        this.d = j;
+        this.e = d;
+        this.f = jArr;
+        this.n = jSONObject;
+        this.r = str;
+        this.s = str2;
+        this.w = str3;
+        this.x = str4;
+        this.y = j2;
     }
 
-    public yx6(Bundle bundle) {
-        Bundle bundle2 = new Bundle(bundle);
-        this.a = bundle2;
-        ClassLoader classLoader = y17.class.getClassLoader();
-        classLoader.getClass();
-        bundle2.setClassLoader(classLoader);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof yx6)) {
+            return false;
+        }
+        yx6 yx6Var = (yx6) obj;
+        if (l16.a(this.n, yx6Var.n) && o3f.a(this.a, yx6Var.a) && o3f.a(this.b, yx6Var.b) && o3f.a(this.c, yx6Var.c) && this.d == yx6Var.d && this.e == yx6Var.e && Arrays.equals(this.f, yx6Var.f) && o3f.a(this.r, yx6Var.r) && o3f.a(this.s, yx6Var.s) && o3f.a(this.w, yx6Var.w) && o3f.a(this.x, yx6Var.x) && this.y == yx6Var.y) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final int describeContents() {
-        return 0;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Long.valueOf(this.d), Double.valueOf(this.e), this.f, String.valueOf(this.n), this.r, this.s, this.w, this.x, Long.valueOf(this.y)});
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeBundle(this.a);
-    }
-
-    public yx6(Parcel parcel) {
-        Bundle readBundle = parcel.readBundle(y17.class.getClassLoader());
-        readBundle.getClass();
-        this.a = readBundle;
+        String jSONObject;
+        JSONObject jSONObject2 = this.n;
+        if (jSONObject2 == null) {
+            jSONObject = null;
+        } else {
+            jSONObject = jSONObject2.toString();
+        }
+        this.h = jSONObject;
+        int r = u6f.r(parcel, 20293);
+        u6f.k(parcel, 2, this.a, i);
+        u6f.k(parcel, 3, this.b, i);
+        u6f.a(parcel, 4, this.c);
+        u6f.q(parcel, 5, 8);
+        parcel.writeLong(this.d);
+        u6f.q(parcel, 6, 8);
+        parcel.writeDouble(this.e);
+        u6f.j(parcel, 7, this.f);
+        u6f.l(parcel, 8, this.h);
+        u6f.l(parcel, 9, this.r);
+        u6f.l(parcel, 10, this.s);
+        u6f.l(parcel, 11, this.w);
+        u6f.l(parcel, 12, this.x);
+        u6f.q(parcel, 13, 8);
+        parcel.writeLong(this.y);
+        u6f.s(parcel, r);
     }
 }

@@ -1,17 +1,24 @@
 package defpackage;
-public final class s80 implements gx7 {
-    public static final s80 a = new Object();
-    public static final ud4 b = ud4.c("eventType");
-    public static final ud4 c = ud4.c("sessionData");
-    public static final ud4 d = ud4.c("applicationInfo");
+public final class s80 {
+    public short a;
+    public short b;
+    public float c;
+    public long d;
+    public long e;
+    public long f;
+    public float g;
+    public int h;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        oga ogaVar = (oga) obj;
-        hx7 hx7Var = (hx7) obj2;
-        ogaVar.getClass();
-        hx7Var.a(b, k74.SESSION_START);
-        hx7Var.a(c, ogaVar.a);
-        hx7Var.a(d, ogaVar.b);
+    public final float a(long j) {
+        long j2 = this.d;
+        if (j < j2) {
+            return 0.0f;
+        }
+        long j3 = this.f;
+        if (j3 >= 0 && j >= j3) {
+            float f = this.g;
+            return (kc6.b(((float) (j - j3)) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
+        }
+        return kc6.b(((float) (j - j2)) / this.a, 0.0f, 1.0f) * 0.5f;
     }
 }

@@ -1,40 +1,38 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.PasscodeActivity;
-public final class qu0 implements View.OnFocusChangeListener {
-    public final byte a;
-    public final Object b;
-    public final EditTextBoldCursor c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.Date;
+import org.telegram.ui.Components.RadioButton;
+public final class qu0 extends FrameLayout {
+    public final String a;
+    public final RadioButton b;
+    public final boolean c;
 
-    public qu0(Object obj, EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = editTextBoldCursor;
+    public qu0(ru0 ru0Var, boolean z, Context context) {
+        super(context);
+        this.a = ru0Var.a;
+        RadioButton radioButton = new RadioButton(context);
+        this.b = radioButton;
+        radioButton.setSize(ul.M(20.0f));
+        qwb.O(radioButton, svb.D5, svb.E5, null);
+        addView(radioButton, n0f.d(22, 22.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
+        TextView b = s8f.b(context, 16.0f, svb.G6, true, null);
+        b.setText(ru0Var.c);
+        addView(b, n0f.t(-1, -2, 7, 62, 9, 8, 0));
+        TextView b2 = s8f.b(context, 14.0f, svb.y6, false, null);
+        b2.setText(fg6.a0(null, null, 2131752967, fg6.a0(null, null, 2131742283, fg6.T(ru0Var.d / 1000), fg6.D0().o0().format(new Date(ru0Var.d / 1000)))));
+        addView(b2, n0f.t(-1, -2, 7, 62, 32, 8, 0));
+        this.c = z;
+        setWillNotDraw(!z);
     }
 
     @Override
-    public final void onFocusChange(View view, boolean z) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((q08) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
-                return;
-            case 1:
-                ((q08) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
-                return;
-            case 2:
-                ((q08) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
-                return;
-            default:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                passcodeActivity.w.setEditText((em2) editTextBoldCursor);
-                passcodeActivity.w.setDispatchBackWhenEmpty(true);
-                return;
+    public final void onDraw(Canvas canvas) {
+        if (this.c) {
+            canvas.drawLine(ul.M(62.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, svb.j0);
         }
     }
 }

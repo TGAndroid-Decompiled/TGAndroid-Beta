@@ -1,20 +1,17 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-public final class h35 implements f35 {
-    public final Paint a = new Paint(1);
-    public int b;
+import android.graphics.Bitmap;
+import android.graphics.NinePatch;
+public final class h35 {
+    public final NinePatch a;
+    public final Bitmap b;
+    public final int c;
+    public final int d;
 
-    public final void a(int i) {
-        if (this.b != i) {
-            this.b = i;
-            this.a.setColor(i);
-        }
-    }
-
-    @Override
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.drawRect(f, f2, f3, f4, this.a);
+    public h35(NinePatch ninePatch, Bitmap bitmap, int i, int i2) {
+        this.a = ninePatch;
+        this.b = bitmap;
+        this.c = i;
+        this.d = i2;
     }
 }

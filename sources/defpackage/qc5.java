@@ -1,37 +1,32 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class qc5 extends n8 {
-    public final nd5 p;
+import android.view.ViewTreeObserver;
+public final class qc5 implements ViewTreeObserver.OnPreDrawListener {
+    public final byte a;
+    public final td5 b;
 
-    public qc5(nd5 nd5Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.p = nd5Var;
+    public qc5(td5 td5Var, byte b) {
+        this.a = b;
+        this.b = td5Var;
     }
 
     @Override
-    public final void dismiss() {
-        d(true);
-        nd5 nd5Var = this.p;
-        if (nd5Var.Q4 != this) {
-            return;
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        td5 td5Var = this.b;
+        switch (b) {
+            case 0:
+                td5Var.F1.getViewTreeObserver().removeOnPreDrawListener(this);
+                td5Var.P3.h(null);
+                ul.X3(td5Var.a4);
+                td5Var.b.requestLayout();
+                return false;
+            default:
+                td5Var.F1.getViewTreeObserver().removeOnPreDrawListener(this);
+                td5Var.P3.h(null);
+                ul.X3(td5Var.a4);
+                td5Var.b.requestLayout();
+                return false;
         }
-        nd5Var.Q4 = null;
-        AnimatorSet animatorSet = nd5Var.P4;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            nd5Var.P4 = null;
-        }
-        nd5Var.N1.X = true;
-        nd5Var.P4 = new AnimatorSet();
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(ObjectAnimator.ofInt(nd5Var.H4, go.b, 0));
-        nd5Var.P4.playTogether(arrayList);
-        nd5Var.P4.setDuration(220L);
-        nd5Var.P4.addListener(new sw4(this, (byte) 2));
-        nd5Var.P4.start();
     }
 }

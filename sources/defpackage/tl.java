@@ -1,94 +1,138 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.view.View;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Calendar;
+import org.telegram.messenger.Utilities;
 public final class tl {
-    public final View a;
-    public final Runnable b;
     public int c;
-    public int d;
-    public boolean e;
-    public final short f;
-    public final j63 g;
-    public boolean h;
-    public long i;
-    public int j;
+    public final ArrayList a = new ArrayList();
+    public String b = "";
+    public boolean d = true;
 
-    public tl(View view, long j, j63 j63Var) {
-        this.f = (short) 200;
-        j63 j63Var2 = j63.f;
-        this.a = view;
-        this.f = (int) j;
-        this.g = j63Var;
-        this.e = true;
+    public final String a(boolean z) {
+        int indexOf = this.b.indexOf(58);
+        if (indexOf >= 0) {
+            String substring = this.b.substring(0, indexOf);
+            if (this.c == 20) {
+                String[] split = substring.substring(2).split(";");
+                if (z) {
+                    return split[0];
+                }
+                if (split.length > 1) {
+                    return split[split.length - 1];
+                }
+                return "";
+            }
+            String[] split2 = substring.split(";");
+            for (int i = 0; i < split2.length; i++) {
+                if (split2[i].indexOf(61) < 0) {
+                    substring = split2[i];
+                }
+            }
+            return substring;
+        }
+        return "";
     }
 
-    public final int a(int i, boolean z) {
-        long j = this.f;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (!z && j > 0 && !this.e) {
-            if (this.d != i) {
-                this.h = true;
-                this.d = i;
-                this.j = this.c;
-                this.i = elapsedRealtime;
-            }
-        } else {
-            this.d = i;
-            this.c = i;
-            this.h = false;
-            this.e = false;
+    public final String[] b() {
+        byte[] I;
+        int indexOf = this.b.indexOf(58);
+        if (indexOf < 0) {
+            return new String[0];
         }
-        if (this.h) {
-            float a = p1f.a(((float) (elapsedRealtime - this.i)) / ((float) j), 0.0f, 1.0f);
-            if (elapsedRealtime - this.i >= 0) {
-                int i2 = this.j;
-                int i3 = this.d;
-                j63 j63Var = this.g;
-                if (j63Var == null) {
-                    this.c = mo2.f(a, i2, i3);
-                } else {
-                    this.c = mo2.f(j63Var.getInterpolation(a), i2, i3);
-                }
-            }
-            if (a >= 1.0f) {
-                this.h = false;
-            } else {
-                View view = this.a;
-                if (view != null) {
-                    view.invalidate();
-                }
-                Runnable runnable = this.b;
-                if (runnable != null) {
-                    runnable.run();
+        String substring = this.b.substring(0, indexOf);
+        String substring2 = this.b.substring(indexOf + 1);
+        String str = null;
+        String str2 = "UTF-8";
+        for (String str3 : substring.split(";")) {
+            String[] split = str3.split("=");
+            if (split.length == 2) {
+                if (split[0].equals("CHARSET")) {
+                    str2 = split[1];
+                } else if (split[0].equals("ENCODING")) {
+                    str = split[1];
                 }
             }
         }
-        return this.c;
+        String[] split2 = substring2.split(";");
+        for (int i = 0; i < split2.length; i++) {
+            if (!TextUtils.isEmpty(split2[i]) && str != null && str.equalsIgnoreCase("QUOTED-PRINTABLE") && (I = ul.I(ul.i1(split2[i]))) != null && I.length != 0) {
+                try {
+                    split2[i] = new String(I, str2);
+                } catch (Exception unused) {
+                }
+            }
+        }
+        return split2;
     }
 
-    public tl(View view) {
-        this.f = (short) 200;
-        this.g = j63.f;
-        this.a = view;
-        this.e = true;
-    }
-
-    public tl(View view, long j, j63 j63Var, int i) {
-        this.f = (short) 200;
-        j63 j63Var2 = j63.f;
-        this.a = view;
-        this.f = (int) j;
-        this.g = j63Var;
-        this.e = true;
-    }
-
-    public tl(Runnable runnable, long j, j63 j63Var) {
-        this.f = (short) 200;
-        j63 j63Var2 = j63.f;
-        this.b = runnable;
-        this.f = (int) j;
-        this.g = j63Var;
-        this.e = true;
+    public final String c(boolean z) {
+        byte[] I;
+        StringBuilder sb = new StringBuilder();
+        int indexOf = this.b.indexOf(58);
+        if (indexOf < 0) {
+            return "";
+        }
+        if (sb.length() > 0) {
+            sb.append(", ");
+        }
+        String substring = this.b.substring(0, indexOf);
+        String substring2 = this.b.substring(indexOf + 1);
+        String str = null;
+        String str2 = "UTF-8";
+        for (String str3 : substring.split(";")) {
+            String[] split = str3.split("=");
+            if (split.length == 2) {
+                if (split[0].equals("CHARSET")) {
+                    str2 = split[1];
+                } else if (split[0].equals("ENCODING")) {
+                    str = split[1];
+                }
+            }
+        }
+        String[] split2 = substring2.split(";");
+        boolean z2 = false;
+        for (int i = 0; i < split2.length; i++) {
+            if (!TextUtils.isEmpty(split2[i])) {
+                if (str != null && str.equalsIgnoreCase("QUOTED-PRINTABLE") && (I = ul.I(ul.i1(split2[i]))) != null && I.length != 0) {
+                    try {
+                        split2[i] = new String(I, str2);
+                    } catch (Exception unused) {
+                    }
+                }
+                if (z2 && sb.length() > 0) {
+                    sb.append(" ");
+                }
+                sb.append(split2[i]);
+                if (!z2) {
+                    if (split2[i].length() > 0) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                }
+            }
+        }
+        if (z) {
+            int i2 = this.c;
+            if (i2 == 0) {
+                return ud8.g().f(sb.toString());
+            }
+            if (i2 == 5) {
+                String[] split3 = sb.toString().split("T");
+                if (split3.length > 0) {
+                    String[] split4 = split3[0].split("-");
+                    if (split4.length == 3) {
+                        Calendar calendar = Calendar.getInstance();
+                        calendar.set(1, Utilities.z(split4[0]).intValue());
+                        calendar.set(2, Utilities.z(split4[1]).intValue() - 1);
+                        calendar.set(5, Utilities.z(split4[2]).intValue());
+                        return fg6.D0().C0().format(calendar.getTime());
+                    }
+                }
+            }
+        }
+        return sb.toString();
     }
 }

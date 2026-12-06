@@ -1,74 +1,304 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PointF;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 import android.view.animation.DecelerateInterpolator;
-import android.view.animation.LinearInterpolator;
-public final class bi8 extends qe9 {
-    public final float k;
-    public final LinearInterpolator i = new LinearInterpolator();
-    public final DecelerateInterpolator j = new DecelerateInterpolator(1.5f);
-    public int l = 0;
-    public int m = 0;
+import org.telegram.ui.PhotoViewer;
+public final class bi8 {
+    public final View i;
+    public boolean p;
+    public final uo2 q;
+    public final gm8 r;
+    public final PhotoViewer s;
+    public final PhotoViewer t;
+    public long a = 0;
+    public float b = 0.0f;
+    public float c = 0.0f;
+    public float d = 0.0f;
+    public long e = 0;
+    public float f = 0.0f;
+    public final RectF g = new RectF();
+    public int h = -1;
+    public final int j = ul.M(64.0f);
+    public int k = -2;
+    public float l = 1.0f;
+    public final float[] m = new float[3];
+    public final float[] n = new float[3];
+    public float o = 1.0f;
 
-    public bi8(Context context) {
-        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
-    }
-
-    @Override
-    public final PointF a(int i) {
-        fe9 fe9Var = this.c;
-        if (fe9Var instanceof g96) {
-            return ((g96) fe9Var).D0(i);
+    public bi8(PhotoViewer photoViewer, View view) {
+        this.t = photoViewer;
+        this.s = photoViewer;
+        if (PhotoViewer.h9 == null) {
+            PhotoViewer.h9 = new DecelerateInterpolator(1.5f);
+            Paint paint = new Paint(1);
+            PhotoViewer.i9 = paint;
+            paint.setStyle(Paint.Style.STROKE);
+            PhotoViewer.i9.setStrokeCap(Paint.Cap.ROUND);
+            PhotoViewer.i9.setStrokeWidth(ul.M(3.0f));
+            PhotoViewer.i9.setColor(-1);
         }
-        return null;
-    }
-
-    @Override
-    public final void d(int i, int i2, pe9 pe9Var) {
-        if (this.b.y.r() == 0) {
-            h();
-            return;
-        }
-        int i3 = this.l;
-        int i4 = i3 - i;
-        int i5 = 0;
-        if (i3 * i4 <= 0) {
-            i4 = 0;
-        }
-        this.l = i4;
-        int i6 = this.m;
-        int i7 = i6 - i2;
-        if (i6 * i7 > 0) {
-            i5 = i7;
-        }
-        this.m = i5;
-        if (i4 == 0 && i5 == 0) {
-            PointF a = a(this.a);
-            if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
-                qe9.b(a);
-                this.l = (int) (a.x * 10000.0f);
-                this.m = (int) (a.y * 10000.0f);
-                pe9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
+        this.i = view;
+        int i = 0;
+        while (true) {
+            float[] fArr = this.n;
+            if (i < fArr.length) {
+                this.m[i] = 1.0f;
+                fArr[i] = 1.0f;
+                i++;
+            } else {
+                a();
+                gm8 gm8Var = new gm8(28);
+                this.r = gm8Var;
+                gm8Var.h = 200.0f;
+                this.q = new uo2(photoViewer.E.getDrawable(2131231011).mutate(), gm8Var);
                 return;
             }
-            pe9Var.d = this.a;
-            h();
         }
     }
 
-    @Override
-    public final void f() {
-        this.m = 0;
-        this.l = 0;
+    public final void a() {
+        boolean z;
+        int i = 0;
+        while (true) {
+            float[] fArr = this.n;
+            if (i < fArr.length) {
+                if (fArr[i] != 1.0f) {
+                    z = false;
+                    break;
+                }
+                i++;
+            } else {
+                z = true;
+                break;
+            }
+        }
+        if (z != this.p) {
+            this.p = z;
+            PhotoViewer photoViewer = this.t;
+            if (this == photoViewer.X0[0]) {
+                photoViewer.C2();
+            }
+        }
     }
 
-    @Override
-    public final void g(android.view.View r8, defpackage.pe9 r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bi8.g(android.view.View, pe9):void");
+    public final int b() {
+        int i;
+        int i2 = ul.q.y;
+        Drawable[] drawableArr = PhotoViewer.e9;
+        PhotoViewer photoViewer = this.s;
+        if (!photoViewer.s) {
+            i = ul.m;
+        } else {
+            i = 0;
+        }
+        int i3 = (int) ((((i2 + i) - ((int) (this.j * this.o))) / 2) + 0.0f);
+        if (photoViewer.d2 == 1) {
+            return i3 - ul.M(38.0f);
+        }
+        return i3;
     }
 
-    @Override
-    public final void e() {
+    public final void c(Canvas canvas) {
+        int i;
+        Drawable drawable;
+        float f = this.j;
+        int i2 = (int) (this.o * f);
+        int width = (this.s.f0.getWidth() - ((int) (f * this.o))) / 2;
+        int b = b();
+        float f2 = 1.0f;
+        int i3 = 0;
+        while (true) {
+            float[] fArr = this.m;
+            if (i3 >= fArr.length) {
+                break;
+            }
+            if (i3 == 2) {
+                f2 = ul.G.getInterpolation(fArr[i3]) * f2;
+            } else {
+                f2 *= fArr[i3];
+            }
+            i3++;
+        }
+        int i4 = this.k;
+        Drawable drawable2 = this.q;
+        if (i4 >= 0) {
+            Drawable[] drawableArr = PhotoViewer.e9;
+            if (i4 < drawableArr.length + 2) {
+                if (i4 < drawableArr.length) {
+                    drawable = drawableArr[i4];
+                } else {
+                    drawable = drawable2;
+                }
+                if (drawable != null) {
+                    drawable.setAlpha((int) (this.l * 255.0f * f2));
+                    drawable.setBounds(width, b, width + i2, b + i2);
+                    drawable.draw(canvas);
+                }
+            }
+        }
+        int i5 = this.h;
+        if (i5 >= 0) {
+            Drawable[] drawableArr2 = PhotoViewer.e9;
+            if (i5 < drawableArr2.length + 2) {
+                if (i5 < drawableArr2.length) {
+                    drawable2 = drawableArr2[i5];
+                }
+                if (drawable2 != null) {
+                    if (this.k != -2) {
+                        drawable2.setAlpha((int) xg4.z(1.0f, this.l, 255.0f, f2));
+                    } else {
+                        drawable2.setAlpha((int) (f2 * 255.0f));
+                    }
+                    drawable2.setBounds(width, b, width + i2, b + i2);
+                    drawable2.draw(canvas);
+                }
+            }
+        }
+        int i6 = this.h;
+        if (i6 != 0 && i6 != 1 && (i = this.k) != 0 && i != 1) {
+            g(false);
+            return;
+        }
+        int M = ul.M(4.0f);
+        if (this.k != -2) {
+            PhotoViewer.i9.setAlpha((int) (this.l * 255.0f * f2));
+        } else {
+            PhotoViewer.i9.setAlpha((int) (f2 * 255.0f));
+        }
+        RectF rectF = this.g;
+        rectF.set(width + M, b + M, (width + i2) - M, (b + i2) - M);
+        canvas.drawArc(rectF, this.b - 90.0f, Math.max(4.0f, this.f * 360.0f), false, PhotoViewer.i9);
+        g(true);
+    }
+
+    public final void d(int i, boolean z, boolean z2) {
+        int i2;
+        boolean z3;
+        int i3 = this.h;
+        if (i3 == i) {
+            return;
+        }
+        View view = this.i;
+        gm8 gm8Var = this.r;
+        if (gm8Var != null) {
+            if (z2 && (i3 == 3 || i3 == 4)) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            if (i == 3) {
+                gm8Var.a(false, z3);
+            } else if (i == 4) {
+                gm8Var.a(true, z3);
+            }
+            gm8Var.f = view;
+            gm8Var.invalidateSelf();
+        }
+        this.a = System.currentTimeMillis();
+        if (z && (i2 = this.h) != i) {
+            this.k = i2;
+            this.l = 1.0f;
+        } else {
+            this.k = -2;
+        }
+        this.h = i;
+        PhotoViewer photoViewer = this.t;
+        if (this == photoViewer.X0[0]) {
+            photoViewer.C2();
+        }
+        view.invalidate();
+    }
+
+    public final void e(int i, float f, boolean z) {
+        float[] fArr = this.n;
+        if (fArr[i] != f) {
+            fArr[i] = f;
+            if (!z) {
+                this.m[i] = f;
+            }
+            a();
+            this.i.invalidate();
+        }
+    }
+
+    public final void f(boolean z, float f) {
+        if (!z) {
+            this.f = f;
+            this.d = f;
+        } else {
+            this.d = this.f;
+        }
+        this.c = f;
+        this.e = 0L;
+        this.i.invalidate();
+    }
+
+    public final void g(boolean z) {
+        boolean z2;
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.a;
+        if (j > 18) {
+            j = 18;
+        }
+        this.a = currentTimeMillis;
+        int i = 0;
+        if (z) {
+            if (this.f == 1.0f && this.c == 1.0f) {
+                z2 = false;
+            } else {
+                this.b = (((float) (360 * j)) / 3000.0f) + this.b;
+                float f = this.c - this.d;
+                if (Math.abs(f) > 0.0f) {
+                    long j2 = this.e + j;
+                    this.e = j2;
+                    if (j2 >= 300) {
+                        float f2 = this.c;
+                        this.f = f2;
+                        this.d = f2;
+                        this.e = 0L;
+                    } else {
+                        this.f = (PhotoViewer.h9.getInterpolation(((float) j2) / 300.0f) * f) + this.d;
+                    }
+                }
+                z2 = true;
+            }
+            float f3 = this.l;
+            if (f3 > 0.0f && this.k != -2) {
+                float f4 = f3 - (((float) j) / 200.0f);
+                this.l = f4;
+                if (f4 <= 0.0f) {
+                    this.l = 0.0f;
+                    this.k = -2;
+                }
+                z2 = true;
+            }
+        } else {
+            z2 = false;
+        }
+        while (true) {
+            float[] fArr = this.n;
+            if (i >= fArr.length) {
+                break;
+            }
+            float f5 = fArr[i];
+            float[] fArr2 = this.m;
+            float f6 = fArr2[i];
+            if (f5 > f6) {
+                fArr2[i] = ez6.z((float) j, 200.0f, f6, 1.0f);
+            } else if (f5 < f6) {
+                fArr2[i] = iq1.w((float) j, 200.0f, f6, 0.0f);
+            } else {
+                i++;
+            }
+            z2 = true;
+            i++;
+        }
+        if (z2) {
+            this.i.postInvalidateOnAnimation();
+        }
     }
 }

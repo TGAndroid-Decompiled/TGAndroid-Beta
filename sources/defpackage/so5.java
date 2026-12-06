@@ -1,40 +1,10 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public interface so5 {
-    boolean a();
+import android.os.IInterface;
+public interface so5 extends IInterface {
+    void g(int i);
 
-    void b(boolean z, boolean z2);
+    void i(int i);
 
-    void c(TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
-
-    float getAlpha();
-
-    float getCheckBoxTranslation();
-
-    float getDeltaBottom();
-
-    int getHeight();
-
-    int getMeasuredHeight();
-
-    e97 getMessageObject();
-
-    float getPivotX();
-
-    float getScaleX();
-
-    float getScaleY();
-
-    float getSlidingOffsetX();
-
-    float getX();
-
-    float getY();
-
-    boolean j();
-
-    boolean l();
-
-    boolean n();
+    void j(mm8 mm8Var);
 }

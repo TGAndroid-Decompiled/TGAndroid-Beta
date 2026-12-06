@@ -1,38 +1,41 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class e42 implements Runnable {
-    public final byte a;
-    public final f42 b;
-    public final String c;
-    public final int d;
+import j$.util.Objects;
+import org.telegram.tgnet.TLRPC;
+public final class e42 {
+    public final int a;
+    public final long b;
 
-    public e42(f42 f42Var, String str, int i, byte b) {
-        this.a = b;
-        this.b = f42Var;
-        this.c = str;
-        this.d = i;
+    public e42(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                f42 f42Var = this.b;
-                String str = this.c;
-                int i = this.d;
-                f42Var.getClass();
-                pl.e3(new e42(f42Var, str, i, (byte) 1));
-                return;
-            default:
-                f42 f42Var2 = this.b;
-                String str2 = this.c;
-                int i2 = this.d;
-                f42Var2.getClass();
-                int i3 = nic.t0;
-                Utilities.g.b(new h01(f42Var2, str2, new ArrayList(ix2.r(i3).Z.values()), new ArrayList(ix2.r(i3).f0), i3, i2));
-                return;
+    public static e42 a(Object obj) {
+        if (obj instanceof kx2) {
+            return new e42(2, ((kx2) obj).a);
         }
+        if (obj instanceof TLRPC.User) {
+            return new e42(1, ((TLRPC.User) obj).id);
+        }
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && e42.class == obj.getClass()) {
+                e42 e42Var = (e42) obj;
+                if (this.b == e42Var.b && this.a == e42Var.a) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(er8.b(this.a), Long.valueOf(this.b));
     }
 }

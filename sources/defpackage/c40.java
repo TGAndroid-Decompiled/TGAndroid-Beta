@@ -1,22 +1,29 @@
 package defpackage;
-public final class c40 {
-    public static final c40 a;
-    public static final c40 b;
-    public static final c40[] c;
+public final class c40 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    static {
-        ?? r0 = new Enum("DISABLED", 0);
-        a = r0;
-        ?? r1 = new Enum("RNNOISE", 1);
-        b = r1;
-        c = new c40[]{r0, r1};
+    public c40(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public static c40 valueOf(String str) {
-        return (c40) Enum.valueOf(c40.class, str);
+    private final void a() {
+        boolean z;
+        k11 k11Var = (k11) this.b;
+        Runnable runnable = (Runnable) this.c;
+        synchronized (k11Var.g) {
+            z = k11Var.h;
+        }
+        if (!z) {
+            runnable.run();
+        }
     }
 
-    public static c40[] values() {
-        return (c40[]) c.clone();
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.c40.run():void");
     }
 }

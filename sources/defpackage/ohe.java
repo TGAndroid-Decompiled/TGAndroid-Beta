@@ -1,118 +1,148 @@
 package defpackage;
 
+import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
+import java.nio.ByteBuffer;
 import java.util.Arrays;
-import java.util.Set;
-public abstract class ohe extends hcd implements Set, j$.util.Set {
-    public static final int r = 0;
-    public transient sge n;
-
-    public static int y(int i) {
-        int max = Math.max(i, 2);
-        if (max < 751619276) {
-            int highestOneBit = Integer.highestOneBit(max - 1);
-            do {
-                highestOneBit <<= 1;
-            } while (highestOneBit * 0.7d < max);
-            return highestOneBit;
-        } else if (max < 1073741824) {
-            return 1073741824;
-        } else {
-            zf6.i("collection too large");
-            return 0;
-        }
-    }
-
-    public static ohe z(int i, Object... objArr) {
-        if (i != 0) {
-            if (i != 1) {
-                int y = y(i);
-                Object[] objArr2 = new Object[y];
-                int i2 = y - 1;
-                int i3 = 0;
-                int i4 = 0;
-                for (int i5 = 0; i5 < i; i5++) {
-                    Object obj = objArr[i5];
-                    if (obj != null) {
-                        int hashCode = obj.hashCode();
-                        int a = zef.a(hashCode);
-                        while (true) {
-                            int i6 = a & i2;
-                            Object obj2 = objArr2[i6];
-                            if (obj2 == null) {
-                                objArr[i4] = obj;
-                                objArr2[i6] = obj;
-                                i3 += hashCode;
-                                i4++;
-                                break;
-                            } else if (!obj2.equals(obj)) {
-                                a++;
-                            }
-                        }
-                    } else {
-                        b8d.i(io9.j(i5, "at index "));
-                        return null;
-                    }
-                }
-                Arrays.fill(objArr, i4, i, (Object) null);
-                if (i4 == 1) {
-                    Object obj3 = objArr[0];
-                    obj3.getClass();
-                    return new oke(obj3);
-                }
-                if (y(i4) < y / 2) {
-                    return z(i4, objArr);
-                }
-                int length = objArr.length;
-                if (i4 < (length >> 1) + (length >> 2)) {
-                    objArr = Arrays.copyOf(objArr, i4);
-                }
-                return new cke(i3, i2, i4, objArr, objArr2);
+public abstract class ohe {
+    public static final void b(ohe oheVar, byte[] bArr, int i) {
+        try {
+            rgd rgdVar = new rgd(i, bArr);
+            oheVar.a(rgdVar);
+            ByteBuffer byteBuffer = (ByteBuffer) rgdVar.b;
+            if (byteBuffer.remaining() == 0) {
+                return;
             }
-            Object obj4 = objArr[0];
-            obj4.getClass();
-            return new oke(obj4);
+            int remaining = byteBuffer.remaining();
+            throw new IllegalStateException("Did not write as much data as expected, " + remaining + " bytes remaining.");
+        } catch (IOException e) {
+            lec.g("Serializing to a byte array threw an IOException (should never happen).", e);
         }
-        return cke.G;
     }
 
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if ((obj instanceof ohe) && (this instanceof cke) && (((ohe) obj) instanceof cke) && hashCode() != obj.hashCode()) {
-            return false;
-        }
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
-    }
+    public abstract void a(rgd rgdVar);
 
-    @Override
-    public int hashCode() {
+    public final int c() {
         int i;
-        int i2 = 0;
-        for (Object obj : this) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
+        int[] iArr;
+        int i2;
+        int i3;
+        vpe vpeVar = (vpe) this;
+        String str = vpeVar.x;
+        String str2 = vpeVar.r;
+        String str3 = vpeVar.n;
+        String str4 = vpeVar.h;
+        byte[] bArr = vpeVar.e;
+        long j = vpeVar.a;
+        int i4 = 0;
+        if (j != 0) {
+            i = rgd.u(j) + rgd.v(1);
+        } else {
+            i = 0;
         }
-        return i2;
+        aqe[] aqeVarArr = vpeVar.d;
+        if (aqeVarArr != null && aqeVarArr.length > 0) {
+            int i5 = 0;
+            while (true) {
+                aqe[] aqeVarArr2 = vpeVar.d;
+                if (i5 >= aqeVarArr2.length) {
+                    break;
+                }
+                aqe aqeVar = aqeVarArr2[i5];
+                i5++;
+            }
+        }
+        byte[] bArr2 = sud.b;
+        if (!Arrays.equals(bArr, bArr2)) {
+            i += rgd.w(bArr.length) + bArr.length + rgd.v(4);
+        }
+        if (!Arrays.equals(vpeVar.f, bArr2)) {
+            byte[] bArr3 = vpeVar.f;
+            i += rgd.w(bArr3.length) + bArr3.length + rgd.v(6);
+        }
+        if (str4 != null && !str4.equals("")) {
+            i += rgd.q(8, str4);
+        }
+        int i6 = vpeVar.c;
+        if (i6 != 0) {
+            int v = rgd.v(11);
+            if (i6 >= 0) {
+                i3 = rgd.w(i6);
+            } else {
+                i3 = 10;
+            }
+            i += i3 + v;
+        }
+        if (str3 != null && !str3.equals("")) {
+            i += rgd.q(13, str3);
+        }
+        if (str2 != null && !str2.equals("")) {
+            i += rgd.q(14, str2);
+        }
+        long j2 = vpeVar.s;
+        if (j2 != 180000) {
+            i += rgd.u((j2 << 1) ^ (j2 >> 63)) + rgd.v(15);
+        }
+        long j3 = vpeVar.b;
+        if (j3 != 0) {
+            i += rgd.u(j3) + rgd.v(17);
+        }
+        if (!Arrays.equals(vpeVar.w, bArr2)) {
+            byte[] bArr4 = vpeVar.w;
+            i += rgd.w(bArr4.length) + bArr4.length + rgd.v(18);
+        }
+        int[] iArr2 = vpeVar.y;
+        if (iArr2 != null && iArr2.length > 0) {
+            int i7 = 0;
+            while (true) {
+                iArr = vpeVar.y;
+                if (i4 >= iArr.length) {
+                    break;
+                }
+                int i8 = iArr[i4];
+                if (i8 >= 0) {
+                    i2 = rgd.w(i8);
+                } else {
+                    i2 = 10;
+                }
+                i7 += i2;
+                i4++;
+            }
+            i = i + i7 + (iArr.length << 1);
+        }
+        if (str != null && !str.equals("")) {
+            i += rgd.q(24, str);
+        }
+        if (vpeVar.E) {
+            return rgd.v(25) + 1 + i;
+        }
+        return i;
+    }
+
+    public final ohe d() {
+        ohe oheVar = (ohe) super.clone();
+        Object obj = mie.a;
+        return oheVar;
+    }
+
+    public final String toString() {
+        String valueOf;
+        StringBuffer stringBuffer = new StringBuffer();
+        try {
+            mff.a(null, this, new StringBuffer(), stringBuffer);
+            return stringBuffer.toString();
+        } catch (IllegalAccessException e) {
+            valueOf = String.valueOf(e.getMessage());
+            if (valueOf.length() == 0) {
+                return new String("Error printing proto: ");
+            }
+            return "Error printing proto: ".concat(valueOf);
+        } catch (InvocationTargetException e2) {
+            valueOf = String.valueOf(e2.getMessage());
+            if (valueOf.length() == 0) {
+                return new String("Error printing proto: ");
+            }
+            return "Error printing proto: ".concat(valueOf);
+        }
     }
 }

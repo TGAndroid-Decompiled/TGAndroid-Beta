@@ -1,170 +1,194 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.Handler;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
-public final class xk5 {
-    public final r9b a;
-    public final ng9 b;
-    public final kc3 c;
-    public final rs5 d;
-    public final rs5 e;
-    public final rs5 f;
-    public final rs5 g;
-    public final HashSet h;
-    public final HashSet i;
-    public final gob j;
-    public boolean k;
-    public String l;
-    public rs5 m;
+import java.util.TimeZone;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.NumberTextView;
+public final class xk5 extends jhc {
+    public final mkc e;
+    public boolean n;
+    public String r;
+    public NumberTextView s;
+    public t7 x;
+    public pab y;
+    public ArrayList f = s2e.a(new cm3(this, (byte) 18));
+    public final ArrayList h = new ArrayList();
+    public final HashSet w = new HashSet();
 
-    public xk5(p35 p35Var, ld3 ld3Var, ng9 ng9Var, kc3 kc3Var) {
-        this.a = new r9b(new x35(p35Var, (byte) 11));
-        this.b = ng9Var;
-        this.c = kc3Var;
-        rs5 c = ld3Var.c(0);
-        c.getClass();
-        this.d = c;
-        rs5 c2 = ld3Var.c(1);
-        c2.getClass();
-        this.e = c2;
-        rs5 c3 = ld3Var.c(2);
-        c3.getClass();
-        this.f = c3;
-        rs5 c4 = ld3Var.c(3);
-        c4.getClass();
-        this.g = c4;
-        q4f.p(!c.isEmpty());
-        tl5 tl5Var = (tl5) c.get(0);
-        tl5Var.getClass();
-        this.h = new HashSet(tl5Var.a());
-        this.i = new HashSet();
-        this.j = new gob(new Handler(wjc.z(), null));
-        this.l = ((tl5) c.get(0)).d;
+    public xk5(qt qtVar, mkc mkcVar) {
+        this.e = mkcVar;
     }
 
-    public static Uri.Builder b(Uri uri, o9b o9bVar) {
-        Uri.Builder clearQuery = uri.buildUpon().clearQuery();
-        String str = o9bVar.a;
-        if (str != null) {
-            clearQuery.authority(str);
-        }
-        TreeMap treeMap = new TreeMap();
-        for (String str2 : uri.getQueryParameterNames()) {
-            String queryParameter = uri.getQueryParameter(str2);
-            queryParameter.getClass();
-            treeMap.put(str2, queryParameter);
-        }
-        treeMap.putAll(o9bVar.b);
-        for (Map.Entry entry : treeMap.entrySet()) {
-            clearQuery.appendQueryParameter((String) entry.getKey(), (String) entry.getValue());
-        }
-        return clearQuery;
-    }
-
-    public static void d(n9b n9bVar, List list, os5 os5Var, os5 os5Var2) {
-        Uri build;
-        o9b o9bVar = n9bVar.c;
-        vs5 vs5Var = o9bVar.d;
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            tl5 tl5Var = (tl5) it.next();
-            Uri uri = (Uri) tl5Var.b.get(n9bVar.a);
-            String str = tl5Var.a.b;
-            uri.getClass();
-            if (vs5Var.containsKey(str)) {
-                build = (Uri) vs5Var.get(str);
-                build.getClass();
-            } else {
-                build = b(uri, o9bVar).build();
+    @Override
+    public final void Z(ArrayList arrayList, hhc hhcVar) {
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTimeZone(TimeZone.getDefault());
+        int i = 5;
+        int i2 = 2;
+        if (TextUtils.isEmpty(this.r)) {
+            ArrayList arrayList2 = this.f;
+            if (arrayList2 != null) {
+                int i3 = 0;
+                for (int size = arrayList2.size() - 1; size >= 0; size--) {
+                    r11 r11Var = (r11) this.f.get(size);
+                    calendar.setTimeInMillis(r11Var.b);
+                    int i4 = calendar.get(5) + (calendar.get(2) * 100) + (calendar.get(1) * 10000);
+                    if (i3 != i4) {
+                        arrayList.add(yfc.s(fg6.u(r11Var.b / 1000, false)));
+                        i3 = i4;
+                    }
+                    String str = this.r;
+                    int i5 = db.b;
+                    yfc L = yfc.L(db.class);
+                    L.A = 3;
+                    L.r = false;
+                    L.I = r11Var;
+                    L.n = str;
+                    arrayList.add(L);
+                }
             }
-            if (build != null) {
-                os5Var.c(build);
-                os5Var2.c(uri);
+        } else {
+            ArrayList arrayList3 = this.h;
+            int size2 = arrayList3.size() - 1;
+            int i6 = 0;
+            while (size2 >= 0) {
+                r11 r11Var2 = (r11) arrayList3.get(size2);
+                calendar.setTimeInMillis(r11Var2.b);
+                int i7 = calendar.get(i) + (calendar.get(i2) * 100) + (calendar.get(1) * 10000);
+                if (i6 != i7) {
+                    arrayList.add(yfc.s(fg6.u(r11Var2.b / 1000, false)));
+                    i6 = i7;
+                }
+                String str2 = this.r;
+                int i8 = db.b;
+                yfc L2 = yfc.L(db.class);
+                L2.A = 3;
+                L2.r = false;
+                L2.I = r11Var2;
+                L2.n = str2;
+                arrayList.add(L2);
+                size2--;
+                i = 5;
+                i2 = 2;
             }
+            if (this.n) {
+                arrayList.add(yfc.p(32));
+                arrayList.add(yfc.p(32));
+                arrayList.add(yfc.p(32));
+            }
+        }
+        if (!arrayList.isEmpty()) {
+            arrayList.add(yfc.D(null));
         }
     }
 
-    public final boolean a(long j) {
-        if (this.k && this.m != null) {
-            String str = this.l;
-            e(j);
-            if (!this.l.equals(str)) {
-                this.i.add(str);
-                this.j.a.postDelayed(new oh5(this, str, (byte) 2), j);
-                return true;
-            }
-            return false;
+    @Override
+    public final CharSequence a0() {
+        return fg6.M0(2131742420, null);
+    }
+
+    @Override
+    public final void b0(yfc yfcVar, View view) {
+        if (yfcVar.I(db.class) && !this.actionBar.C()) {
+            finishFragment();
+            this.e.a((r11) yfcVar.I);
+        }
+    }
+
+    @Override
+    public final boolean c0(yfc yfcVar, View view) {
+        return false;
+    }
+
+    @Override
+    public final View createView(Context context) {
+        int i;
+        this.fragmentView = super.createView(context);
+        a aVar = this.actionBar;
+        int i2 = svb.d6;
+        qwb.h(i2, getResourceProvider(), aVar);
+        this.actionBar.setActionModeColor(svb.x0(null, i2, false));
+        this.actionBar.setBackButtonImage(2131231246);
+        a aVar2 = this.actionBar;
+        int i3 = svb.G6;
+        qwb.l(aVar2, 5, i3, getResourceProvider());
+        qwb.l(this.actionBar, 3, svb.z8, getResourceProvider());
+        qwb.l(this.actionBar, 1, i3, getResourceProvider());
+        qwb.b(this.actionBar, i3, getResourceProvider(), true);
+        this.actionBar.setCastShadows(true);
+        this.actionBar.setActionBarMenuOnItemClick(new jp2(this, (byte) 28));
+        s6 u = this.actionBar.u(null);
+        NumberTextView numberTextView = new NumberTextView(u.getContext());
+        this.s = numberTextView;
+        numberTextView.setTextSize(18);
+        this.s.setTypeface(ul.o());
+        this.s.setTextColor(getThemedColor(svb.y8));
+        this.s.setOnTouchListener(new i12((byte) 11));
+        u.addView(this.s, n0f.m(1.0f, 0, -1, 65, 0, 0));
+        t7 b = this.actionBar.x().b(0, 2131232510, getResourceProvider());
+        b.N();
+        b.I = new fn0(this);
+        this.x = b;
+        b.setSearchFieldHint(fg6.M0(2131745509, null));
+        this.x.setContentDescription(fg6.M0(2131745509, null));
+        EditTextBoldCursor searchField = this.x.getSearchField();
+        qwb.X(searchField, i3, getResourceProvider());
+        qwb.D(searchField, svb.Hj, getResourceProvider());
+        qwb.v(searchField, i3, getResourceProvider());
+        pab pabVar = new pab(context, null, 1, null);
+        this.y = pabVar;
+        if (TextUtils.isEmpty(this.r)) {
+            i = 2131742418;
+        } else {
+            i = 2131742417;
+        }
+        pabVar.d.setText(fg6.M0(i, null));
+        this.y.e.setVisibility(8);
+        this.y.e(false, false);
+        this.y.setAnimateLayoutChange(true);
+        ((FrameLayout) this.fragmentView).addView(this.y, n0f.c(-1.0f, -1));
+        this.a.setEmptyView(this.y);
+        this.a.j(new lq2(this, (byte) 21));
+        return this.fragmentView;
+    }
+
+    @Override
+    public final boolean isLightStatusBar() {
+        if (ul.B(getThemedColor(svb.d6)) > 0.721f) {
+            return true;
         }
         return false;
     }
 
-    public final void c(long j) {
-        boolean z;
-        Uri uri;
-        String str = this.l;
-        ld3 ld3Var = (ld3) this.b.b;
-        int i = (j > (-9223372036854775807L) ? 1 : (j == (-9223372036854775807L) ? 0 : -1));
-        if (i == 0 && ld3Var.J == null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        for (kd3 kd3Var : ld3Var.d.values()) {
-            if (i != 0) {
-                uri = kd3Var.a.b();
-            } else {
-                uri = null;
+    @Override
+    public final void onThemeColorsChanged() {
+        try {
+            super.onThemeColorsChanged();
+            a aVar = this.actionBar;
+            if (aVar != null) {
+                aVar.setActionModeColor(svb.x0(null, svb.d6, false));
             }
-            if (uri == null) {
-                kd3Var.f(str, z);
-            } else {
-                kd3Var.a(j, uri, str);
+        } catch (Exception e) {
+            if4.g(e, true);
+        }
+        try {
+            NumberTextView numberTextView = this.s;
+            if (numberTextView != null) {
+                numberTextView.setTextColor(getThemedColor(svb.y8));
             }
-        }
-    }
-
-    public final void e(long j) {
-        String str = this.l;
-        ps5 listIterator = this.m.listIterator(0);
-        while (true) {
-            if (!listIterator.hasNext()) {
-                break;
+            t7 t7Var = this.x;
+            if (t7Var != null && t7Var.getSearchField() != null) {
+                this.x.getSearchField().setCursorColor(getThemedColor(svb.G6));
             }
-            String str2 = (String) listIterator.next();
-            if (j == -9223372036854775807L || !str2.equals(str)) {
-                if (this.h.contains(str2) && !this.i.contains(str2)) {
-                    this.l = str2;
-                    break;
-                }
-            }
+        } catch (Exception e2) {
+            if4.g(e2, true);
         }
-        if (!this.l.equals(str)) {
-            c(j);
-        }
-    }
-
-    public final void f() {
-        r9b r9bVar = this.a;
-        z17 z17Var = r9bVar.i;
-        if (z17Var != null) {
-            z17Var.h0(null);
-            r9bVar.i = null;
-        }
-        gob gobVar = r9bVar.h;
-        if (gobVar != null) {
-            gobVar.f();
-            r9bVar.h = null;
-        }
-        r9bVar.e = null;
-        r9bVar.g = null;
-        r9bVar.f = null;
-        r9bVar.j = false;
-        this.j.f();
-        this.k = false;
     }
 }

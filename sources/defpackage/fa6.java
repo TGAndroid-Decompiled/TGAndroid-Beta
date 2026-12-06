@@ -1,57 +1,67 @@
 package defpackage;
-public final class fa6 implements Runnable {
-    public final byte a;
-    public final na6 b;
-    public final String c;
 
-    public fa6(na6 na6Var, String str, byte b) {
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class fa6 implements TextWatcher {
+    public final byte a;
+    public final ja6 b;
+
+    public fa6(ja6 ja6Var, byte b) {
         this.a = b;
-        this.b = na6Var;
-        this.c = str;
+        this.b = ja6Var;
     }
 
     @Override
-    public final void run() {
+    public final void afterTextChanged(Editable editable) {
         byte b = this.a;
-        String str = this.c;
-        na6 na6Var = this.b;
+        ja6 ja6Var = this.b;
         switch (b) {
             case 0:
-                if ("disable".equalsIgnoreCase(str)) {
-                    na6Var.x("disablePasscodeRow");
-                }
-                if ("change".equalsIgnoreCase(str)) {
-                    na6Var.x("changePasscodeRow");
-                }
-                if ("auto-lock".equalsIgnoreCase(str)) {
-                    na6Var.x("autoLockRow");
-                }
-                if ("fingerprint".equalsIgnoreCase(str)) {
-                    na6Var.x("fingerprintRow");
-                    return;
-                }
-                return;
-            case 1:
-                na6Var.w(str);
-                return;
-            case 2:
-                if ("disable".equalsIgnoreCase(str)) {
-                    na6Var.x("turnPasswordOffRow");
-                }
-                if ("change".equalsIgnoreCase(str)) {
-                    na6Var.x("changePasswordRow");
-                }
-                if ("change-email".equalsIgnoreCase(str)) {
-                    na6Var.x("emailRow");
-                    return;
+                if (!ja6Var.O) {
+                    if (editable.toString().equals("0")) {
+                        ja6Var.G.setText("");
+                        return;
+                    }
+                    try {
+                        int parseInt = Integer.parseInt(editable.toString());
+                        if (parseInt > 100000) {
+                            ja6Var.c0();
+                            return;
+                        } else {
+                            ja6Var.b0(parseInt);
+                            return;
+                        }
+                    } catch (NumberFormatException unused) {
+                        ja6Var.c0();
+                        return;
+                    }
                 }
                 return;
             default:
-                if (na6Var.a()) {
-                    na6Var.w(str);
-                    return;
-                }
+                yx3.l(editable, ja6Var.L.getPaint().getFontMetricsInt(), false);
                 return;
         }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

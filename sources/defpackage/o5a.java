@@ -1,10 +1,6 @@
 package defpackage;
-public final class o5a {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
+public interface o5a {
+    void b(r48 r48Var);
+
+    void c(o0c o0cVar, ka4 ka4Var, eec eecVar);
 }

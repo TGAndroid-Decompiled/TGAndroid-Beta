@@ -1,11 +1,7 @@
 package defpackage;
+
+import org.telegram.tgnet.TLRPC;
 public final class x69 {
-    public byte a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
+    public TLRPC.ShareTheme a;
+    public long b;
 }

@@ -1,17 +1,34 @@
 package defpackage;
-public final class zye implements gx7 {
-    public static final zye a = new Object();
+public final class zye extends ffe {
+    private static final zye zzb;
+    private int zzd;
+    private boolean zze;
+    private boolean zzf;
 
     static {
-        wub.z(wub.q(fvd.class, new atd(1)));
+        ?? ffeVar = new ffe();
+        zzb = ffeVar;
+        ffe.k(zye.class, ffeVar);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new hde(zzb);
+                }
+                return new ffe();
+            }
+            return new xne(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
-        throw new ClassCastException();
+        return (byte) 1;
     }
 }

@@ -1,28 +1,44 @@
 package defpackage;
 
 import org.telegram.messenger.voip.VoIPService;
-public final class otc implements yjc {
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class otc implements Runnable {
     public final byte a;
     public final VoIPService b;
+    public final TLRPC.TL_error c;
+    public final TLObject d;
 
-    public otc(VoIPService voIPService, byte b) {
-        this.a = b;
+    public otc(VoIPService voIPService, TLObject tLObject, TLRPC.TL_error tL_error) {
+        this.a = (byte) 2;
         this.b = voIPService;
+        this.d = tLObject;
+        this.c = tL_error;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
+    public final void run() {
         byte b = this.a;
+        TLRPC.TL_error tL_error = this.c;
+        TLObject tLObject = this.d;
         VoIPService voIPService = this.b;
-        Boolean bool = (Boolean) obj;
-        Boolean bool2 = (Boolean) obj2;
         switch (b) {
             case 0:
-                voIPService.lambda$switchToSpeaker$88(bool, bool2);
+                voIPService.lambda$acceptIncomingCall$98(tL_error, tLObject);
+                return;
+            case 1:
+                voIPService.lambda$processAcceptedCall$22(tL_error, tLObject);
                 return;
             default:
-                voIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$92(bool, bool2);
+                voIPService.lambda$startGroupCheckShortpoll$64(tLObject, tL_error);
                 return;
         }
+    }
+
+    public otc(VoIPService voIPService, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = tL_error;
+        this.d = tLObject;
     }
 }

@@ -1,4 +1,4 @@
 package defpackage;
-public final class zz9 extends a0a {
-    public long d;
+public interface zz9 {
+    void a();
 }

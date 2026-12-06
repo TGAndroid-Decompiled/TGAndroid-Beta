@@ -1,15 +1,15 @@
 package defpackage;
-public final class fue implements gx7 {
+public final class fue implements nx7 {
     public static final fue a = new Object();
 
     static {
-        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)));
+        pvb.y(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, pvb.u(pvb.q(oxd.class, new gwd(3)), 4)), 5)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
+            ox7 ox7Var = (ox7) obj2;
             throw null;
         }
         throw new ClassCastException();

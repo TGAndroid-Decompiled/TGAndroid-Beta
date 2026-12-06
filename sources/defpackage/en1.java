@@ -1,41 +1,29 @@
 package defpackage;
 public final class en1 implements Runnable {
     public final byte a;
-    public final d1a b;
+    public final gw1 b;
+    public final long c;
+    public final long d;
 
-    public en1(d1a d1aVar, byte b) {
+    public en1(gw1 gw1Var, long j, long j2, byte b) {
         this.a = b;
-        this.b = d1aVar;
+        this.b = gw1Var;
+        this.c = j;
+        this.d = j2;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        d1a d1aVar = this.b;
+        long j = this.d;
+        long j2 = this.c;
+        gw1 gw1Var = this.b;
         switch (b) {
             case 0:
-                if (!d1aVar.N) {
-                    d1aVar.N = true;
-                    d1aVar.a(new en1(d1aVar, (byte) 2), false);
-                    d1aVar.s.invalidate();
-                    return;
-                }
-                return;
-            case 1:
-                d1aVar.dismiss();
-                return;
-            case 2:
-                d1aVar.getClass();
-                pl.e3(new en1(d1aVar, (byte) 4));
-                return;
-            case 3:
-                pl.e3(new en1(d1aVar, (byte) 5));
-                return;
-            case 4:
-                d1aVar.c();
+                gw1Var.U9(j2, j);
                 return;
             default:
-                d1aVar.b();
+                gw1Var.s9(j2, j);
                 return;
         }
     }

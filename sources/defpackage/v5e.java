@@ -1,17 +1,12 @@
 package defpackage;
-public final class v5e implements gx7 {
-    public static final v5e a = new Object();
+public final class v5e {
+    public final l5e a;
+    public final Integer b;
+    public final ggf c;
 
-    static {
-        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public v5e(g0e g0eVar) {
+        this.a = (l5e) g0eVar.b;
+        this.b = (Integer) g0eVar.c;
+        this.c = (ggf) g0eVar.d;
     }
 }

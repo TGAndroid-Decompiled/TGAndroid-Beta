@@ -1,356 +1,183 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class u2a extends Drawable {
-    public final Paint b;
-    public boolean f;
-    public byte j;
-    public boolean m;
-    public ew6 o;
-    public float p;
-    public float q;
-    public float r;
-    public int a = 255;
-    private Path c = new Path();
-    public final RectF d = new RectF();
-    public long e = -1;
-    public float g = 0.0f;
-    public float h = 0.0f;
-    public final float[] i = new float[2];
-    public byte k = 0;
-    public boolean l = false;
-    public final um n = new um(1.0f, new ax9(this, (byte) 6), 0, 350, j63.h);
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public class u2a {
+    public t2a a;
+    public ArrayList k;
+    public ArrayList l;
+    public String n;
+    public final boolean o;
+    public ArrayList q;
+    public HashMap r;
+    public final ArrayList b = new ArrayList();
+    public String c = null;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public final qm6 f = new qm6();
+    public final ArrayList g = new ArrayList();
+    public final qm6 h = new qm6();
+    public final qm6 i = new qm6();
+    public final ArrayList j = new ArrayList();
+    public final int m = uic.t0;
+    public boolean p = true;
+    public boolean s = false;
 
-    public u2a() {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(pl.M(1.333f));
+    public u2a(boolean z) {
+        this.o = z;
     }
 
-    public final void a(int i) {
-        Paint paint = this.b;
-        paint.setColor(i);
-        this.a = paint.getAlpha();
-        paint.setAlpha(255);
-    }
-
-    public final void b(int i) {
-        c(i, true, false);
-    }
-
-    public final void c(int i, boolean z, boolean z2) {
-        if (this.k == i) {
-            if (i != 2) {
-                pl.r(this.o);
-                this.o = null;
-            }
-        } else if (!z2 && i == 2) {
-            if (this.o == null) {
-                ew6 ew6Var = new ew6(this, i, z);
-                this.o = ew6Var;
-                pl.f3(ew6Var, 65L);
-            }
-        } else {
-            ew6 ew6Var2 = this.o;
-            if (ew6Var2 != null) {
-                pl.r(ew6Var2);
-            }
-            um umVar = this.n;
-            boolean z3 = false;
-            if (umVar.c < 1.0f && z) {
-                c(this.k, false, false);
-            }
-            if (i == 2) {
-                this.g = 180.0f;
-                this.e = -1L;
-            } else if (this.k == 2) {
-                if (i == 0) {
-                    this.h = -45.0f;
-                } else {
-                    this.h = 0.0f;
+    public final void a(CharSequence charSequence) {
+        if (charSequence != null) {
+            Matcher matcher = Pattern.compile("(^|\\s)#[^0-9][\\w@.]+").matcher(charSequence);
+            boolean z = false;
+            while (matcher.find()) {
+                int start = matcher.start();
+                int end = matcher.end();
+                if (charSequence.charAt(start) != '@' && charSequence.charAt(start) != '#') {
+                    start++;
                 }
+                String charSequence2 = charSequence.subSequence(start, end).toString();
+                if (this.r == null) {
+                    this.r = new HashMap();
+                    this.q = new ArrayList();
+                }
+                s2a s2aVar = (s2a) this.r.get(charSequence2);
+                if (s2aVar == 0) {
+                    s2aVar = new Object();
+                    s2aVar.a = charSequence2;
+                    this.r.put(charSequence2, s2aVar);
+                } else {
+                    this.q.remove((Object) s2aVar);
+                }
+                s2aVar.b = (int) (System.currentTimeMillis() / 1000);
+                this.q.add(0, s2aVar);
+                z = true;
             }
             if (z) {
-                byte b = this.k;
-                this.j = b;
-                this.k = i;
-                if (b == 2 && i != 2) {
-                    z3 = true;
-                }
-                this.l = z3;
-                umVar.e(true, 0.0f);
-            } else {
-                this.k = i;
-                this.j = i;
-                this.l = false;
-                umVar.e(true, 1.0f);
+                gk7.a0(this.m).a.b(new si9(this, this.q, (byte) 28));
             }
-            invalidateSelf();
         }
     }
 
-    public final float d(float f) {
-        return wx6.B(0.5f, f, this.p, this.q);
+    public final void b() {
+        this.e.clear();
+        this.f.b();
+        this.d.clear();
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        ?? r19;
-        float f5;
-        float d;
-        ?? r23;
-        float d2;
-        float f6;
-        float f7;
-        float f8;
-        float f9;
-        boolean z;
-        boolean z2;
-        float d3;
-        Rect bounds = getBounds();
-        this.p = Math.min(bounds.width(), bounds.height());
-        this.q = bounds.centerX();
-        this.r = bounds.centerY();
-        int i = this.a;
-        if (i < 255) {
-            float f10 = bounds.bottom;
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(bounds.left, bounds.top, bounds.right, f10, i, 31);
-        } else {
-            canvas2 = canvas;
+    public final void c() {
+        this.q = new ArrayList();
+        this.r = new HashMap();
+        gk7.a0(this.m).a.b(new r2a(this, (byte) 1));
+    }
+
+    public boolean d(TLObject tLObject) {
+        return true;
+    }
+
+    public final boolean e() {
+        if (this.b.size() > 0) {
+            return true;
         }
-        if (this.l) {
-            f = 0.0f;
-        } else {
-            f = 1.0f;
-        }
-        float e = this.n.e(false, f);
-        byte b = this.k;
-        byte b2 = this.j;
-        if (b == 0) {
-            if (b2 == 0) {
-                f2 = 1.0f;
-            } else {
-                f2 = e;
-            }
-        } else if (b2 == 0) {
-            f2 = 1.0f - e;
-        } else {
-            f2 = 0.0f;
-        }
-        if (b == 1) {
-            if (b2 == 1) {
-                f3 = 1.0f;
-            } else {
-                f3 = e;
-            }
-        } else if (b2 == 1) {
-            f3 = 1.0f - e;
-        } else {
-            f3 = 0.0f;
-        }
-        if (b == 2) {
-            if (b2 == 2) {
-                f4 = 1.0f;
-            } else {
-                f4 = e;
-            }
-        } else if (b2 == 2) {
-            f4 = 1.0f - e;
-        } else {
-            f4 = 0.0f;
-        }
-        int i2 = (f2 > 0.0f ? 1 : (f2 == 0.0f ? 0 : -1));
-        Paint paint = this.b;
-        if (i2 > 0) {
-            boolean z3 = true;
-            float T1 = pl.T1(d(0.25f), d(0.444f), f2);
-            float T12 = pl.T1(e(0.5f), e(0.444f), f2);
-            float T13 = pl.T1(0.0f, this.p * 0.208f, f2);
-            r19 = z3;
-            if (T13 >= this.p * 0.075f) {
-                canvas2.drawCircle(T1, T12, T13, paint);
-                r19 = z3;
-            }
-        } else {
-            r19 = 1;
-        }
-        if (i2 <= 0 && f3 <= 0.0f) {
-            f5 = 45.0f;
-            f7 = 0.0f;
-            r23 = 0;
-            f9 = 0.25f;
-            f6 = f4;
-            f8 = 0.5f;
-        } else {
-            canvas2.save();
-            f5 = 45.0f;
-            canvas2.rotate(f2 * 45.0f, this.q, this.r);
-            float d4 = d(0.914f);
-            float d5 = d(0.7638f);
-            if (this.j == 2) {
-                d = d(0.75f);
-            } else {
-                d = d(0.2409f);
-            }
-            float f11 = (d * f4) + (d5 * f3) + (d4 * f2);
-            float e2 = e(0.5f);
-            float d6 = d(0.658f);
-            float d7 = d(0.2409f);
-            r23 = 0;
-            if (this.j == 2) {
-                d2 = d(0.75f);
-            } else {
-                d2 = d(0.2409f);
-            }
-            float f12 = (d2 * f4) + (d7 * f3) + (d6 * f2);
-            float e3 = e(0.5f);
-            if (o1f.a(f11, e2, f12, e3) <= this.p * 0.075f) {
-                f6 = f4;
-                f7 = 0.0f;
-                f8 = 0.5f;
-                f9 = 0.25f;
-            } else {
-                f6 = f4;
-                f7 = 0.0f;
-                f8 = 0.5f;
-                f9 = 0.25f;
-                canvas2.drawLine(f11, e2, f12, e3, paint);
-            }
-            canvas2.restore();
-        }
-        if (f3 > f7) {
-            if (this.j == 2) {
-                d3 = pl.T1(d(0.75f), d(0.2409f), f3);
-            } else {
-                d3 = d(0.2409f);
-            }
-            canvas2.save();
-            canvas2.rotate(f2 * f5, this.q, this.r);
-            float d8 = (d(0.2452f) * f3) + d3;
-            float T14 = pl.T1(e(f8), e(f9), f3);
-            float e4 = e(f8);
-            float d9 = (d(0.2452f) * f3) + d3;
-            float T15 = pl.T1(e(f8), e(0.75f), f3);
-            if (Math.max(o1f.a(d8, T14, d3, e4), o1f.a(d9, T15, d3, e4)) > this.p * 0.075f) {
-                this.c.rewind();
-                this.c.moveTo(d8, T14);
-                this.c.lineTo(d3, e4);
-                this.c.lineTo(d9, T15);
-                canvas2.drawPath(this.c, paint);
-            }
-            canvas2.restore();
-        }
-        if (f6 > f7) {
-            long j = this.e;
-            if (j < 0 && f6 > 0.8f) {
-                j = System.currentTimeMillis();
-                this.e = j;
-                this.m = this.l;
-            }
-            if (j > 0) {
-                float[] fArr = this.i;
-                sj2.a(((float) (System.currentTimeMillis() - this.e)) % 5400.0f, fArr);
-                float f13 = fArr[r23];
-                float f14 = fArr[r19];
-                if (this.k != 2 && !this.l) {
-                    float max = Math.max(f7, (((float) Math.floor((f13 - 180.0f) / 360.0f)) * 360.0f) + 180.0f);
-                    f14 = Math.min(f14, this.h + max);
-                    f13 = pl.T1(f14, Math.min(f13, max + this.h), f6);
-                }
-                float f15 = this.h;
-                float f16 = this.g;
-                float f17 = f16 + f13;
-                float f18 = f16 + f14;
-                float f19 = f17 % 360.0f;
-                if (f19 < 0.0f) {
-                    f19 += 360.0f;
-                }
-                float f20 = f18 % 360.0f;
-                if (f20 < 0.0f) {
-                    f20 += 360.0f;
-                }
-                if (f19 <= f20 ? !(f15 < f19 || f15 > f20) : !(f15 < f19 && f15 > f20)) {
-                    z = r19;
+        return false;
+    }
+
+    public final void f(ArrayList arrayList, ArrayList arrayList2) {
+        int size;
+        int size2;
+        Object obj;
+        TLRPC.Chat chat;
+        this.k = arrayList;
+        this.l = arrayList2;
+        qm6 qm6Var = this.f;
+        if (qm6Var.m() != 0) {
+            if (arrayList == null) {
+                if (arrayList2 != null) {
+                    size = 0;
                 } else {
-                    z = r23;
+                    return;
                 }
-                boolean z4 = this.l;
-                if (z4 && !this.m) {
-                    this.m = z4;
-                    this.f = z;
-                }
-                boolean z5 = this.f;
-                if (z5 && !z) {
-                    z2 = r23;
-                    this.f = z2;
-                    z5 = z2;
+            } else {
+                size = arrayList.size();
+            }
+            if (arrayList2 == null) {
+                size2 = 0;
+            } else {
+                size2 = arrayList2.size();
+            }
+            int i = size2 + size;
+            for (int i2 = 0; i2 < i; i2++) {
+                if (i2 < size) {
+                    obj = arrayList.get(i2);
                 } else {
-                    z2 = r23;
+                    obj = arrayList2.get(i2 - size);
                 }
-                if (z4 && z && !z5) {
-                    this.l = z2;
+                if (obj instanceof vn3) {
+                    obj = ((vn3) obj).a;
                 }
-                float d10 = d(f9);
-                float e5 = e(f9);
-                float d11 = d(0.75f);
-                float e6 = e(0.75f);
-                float f21 = f13;
-                RectF rectF = this.d;
-                rectF.set(d10, e5, d11, e6);
-                canvas2.drawArc(rectF, this.g + f21, f14 - f21, false, paint);
-                invalidateSelf();
+                if (obj instanceof fla) {
+                    obj = ((fla) obj).b;
+                }
+                boolean z = obj instanceof TLRPC.User;
+                ArrayList arrayList3 = this.d;
+                ArrayList arrayList4 = this.e;
+                if (z) {
+                    TLRPC.User user = (TLRPC.User) obj;
+                    TLRPC.User user2 = (TLRPC.User) qm6Var.f(user.id);
+                    if (user2 != null) {
+                        arrayList4.remove(user2);
+                        arrayList3.remove(user2);
+                        qm6Var.l(user2.id);
+                    }
+                    long j = user.id;
+                    qm6 qm6Var2 = this.h;
+                    TLObject tLObject = (TLObject) qm6Var2.f(j);
+                    if (tLObject != null) {
+                        this.g.remove(tLObject);
+                        qm6Var2.l(user.id);
+                    }
+                    long j2 = user.id;
+                    qm6 qm6Var3 = this.i;
+                    Object f = qm6Var3.f(j2);
+                    if (f != null) {
+                        this.j.remove(f);
+                        qm6Var3.l(user.id);
+                    }
+                } else if ((obj instanceof TLRPC.Chat) && (chat = (TLRPC.Chat) qm6Var.f(-((TLRPC.Chat) obj).id)) != null) {
+                    arrayList4.remove(chat);
+                    arrayList3.remove(chat);
+                    qm6Var.l(-chat.id);
+                }
             }
         }
-        if (this.a < 255) {
-            canvas.restore();
+    }
+
+    public final void g(String str, boolean z, boolean z2, boolean z3, boolean z4, long j, boolean z5, int i, int i2) {
+        h(str, z, z2, z3, z4, false, j, z5, i, i2, 0L, null);
+    }
+
+    public final void h(final java.lang.String r22, boolean r23, final boolean r24, final boolean r25, boolean r26, final boolean r27, long r28, boolean r30, int r31, final int r32, final long r33, final java.lang.Runnable r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u2a.h(java.lang.String, boolean, boolean, boolean, boolean, boolean, long, boolean, int, int, long, java.lang.Runnable):void");
+    }
+
+    public final void i() {
+        qm6 qm6Var = this.f;
+        if (qm6Var.m() != 0) {
+            qm6 qm6Var2 = this.h;
+            int m = qm6Var2.m();
+            for (int i = 0; i < m; i++) {
+                TLRPC.User user = (TLRPC.User) qm6Var.f(qm6Var2.j(i));
+                if (user != null) {
+                    this.e.remove(user);
+                    this.d.remove(user);
+                    qm6Var.l(user.id);
+                }
+            }
         }
-        if (e < 1.0f) {
-            invalidateSelf();
-        }
-    }
-
-    public final float e(float f) {
-        return wx6.B(0.5f, f, this.p, this.r);
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return pl.M(24.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return pl.M(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.b.setColorFilter(colorFilter);
     }
 }

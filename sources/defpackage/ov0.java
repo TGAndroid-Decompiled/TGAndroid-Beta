@@ -1,59 +1,41 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-public final class ov0 extends xo5 {
-    public final byte d;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class ov0 implements mkc {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public ov0(hvb hvbVar, byte b) {
-        super(hvbVar);
-        this.d = b;
+    public ov0(ChatActivityEnterView chatActivityEnterView, k97 k97Var, TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer, TLRPC.User user) {
+        this.a = (byte) 3;
+        this.b = chatActivityEnterView;
+        this.c = k97Var;
+        this.e = tL_buttonTypeRequestPeer;
+        this.d = user;
     }
 
     @Override
-    public final void a() {
-        switch (this.d) {
-            case 0:
-                SparseIntArray sparseIntArray = (SparseIntArray) this.b;
-                sparseIntArray.append(lvb.h5, -14803426);
-                sparseIntArray.append(lvb.a7, -16777216);
-                return;
-            case 1:
-                SparseIntArray sparseIntArray2 = (SparseIntArray) this.b;
-                sparseIntArray2.append(lvb.h5, -14803426);
-                sparseIntArray2.append(lvb.a7, -16777216);
-                return;
-            case 2:
-                ((SparseIntArray) this.b).put(lvb.zf, mo2.o(-1, 30));
-                return;
-            case 3:
-                SparseIntArray sparseIntArray3 = (SparseIntArray) this.b;
-                sparseIntArray3.append(lvb.h5, -14737633);
-                sparseIntArray3.append(lvb.a7, -13421773);
-                return;
-            case 4:
-                ((SparseIntArray) this.b).put(lvb.zf, -1071635414);
-                return;
-            case 5:
-                SparseIntArray sparseIntArray4 = (SparseIntArray) this.b;
-                sparseIntArray4.put(lvb.zf, mo2.f(0.2f, -16777216, -1));
-                sparseIntArray4.put(lvb.Oe, mo2.f(0.5f, -16777216, -1));
-                return;
-            case 6:
-                ((SparseIntArray) this.b).put(lvb.zf, mo2.o(-1, 30));
-                return;
-            case 7:
-                ((SparseIntArray) this.b).put(lvb.zf, mo2.o(-1, 30));
-                return;
-            case 8:
-                SparseIntArray sparseIntArray5 = (SparseIntArray) this.b;
-                sparseIntArray5.append(lvb.h5, -14737633);
-                sparseIntArray5.append(lvb.a7, -13421773);
-                return;
-            default:
-                SparseIntArray sparseIntArray6 = (SparseIntArray) this.b;
-                sparseIntArray6.append(lvb.h5, -14803426);
-                sparseIntArray6.append(lvb.a7, -16777216);
-                return;
-        }
+    public final void a(java.lang.Object r36) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ov0.a(java.lang.Object):void");
+    }
+
+    public ov0(Object obj, String str, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.d = str;
+        this.c = obj2;
+        this.e = obj3;
+    }
+
+    public ov0(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
     }
 }

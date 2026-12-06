@@ -1,15 +1,19 @@
 package defpackage;
+
+import java.util.List;
 public final class ba0 extends n13 {
     public final String a;
-    public final int b;
-    public final int c;
-    public final boolean d;
+    public final String b;
+    public final List c;
+    public final n13 d;
+    public final int e;
 
-    public ba0(int i, int i2, String str, boolean z) {
+    public ba0(String str, String str2, List list, n13 n13Var, int i) {
         this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+        this.b = str2;
+        this.c = list;
+        this.d = n13Var;
+        this.e = i;
     }
 
     public final boolean equals(Object obj) {
@@ -18,25 +22,53 @@ public final class ba0 extends n13 {
         }
         if (obj instanceof n13) {
             ba0 ba0Var = (ba0) ((n13) obj);
-            if (this.a.equals(ba0Var.a) && this.b == ba0Var.b && this.c == ba0Var.c && this.d == ba0Var.d) {
-                return true;
+            if (this.a.equals(ba0Var.a)) {
+                String str = ba0Var.b;
+                String str2 = this.b;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    if (this.c.equals(ba0Var.c)) {
+                        n13 n13Var = ba0Var.d;
+                        n13 n13Var2 = this.d;
+                        if (n13Var2 != null ? n13Var2.equals(n13Var) : n13Var == null) {
+                            if (this.e == ba0Var.e) {
+                                return true;
+                            }
+                        }
+                    }
+                }
             }
         }
         return false;
     }
 
     public final int hashCode() {
-        int i;
-        int hashCode = (((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c) * 1000003;
-        if (this.d) {
-            i = 1231;
+        int hashCode;
+        int hashCode2 = (this.a.hashCode() ^ 1000003) * 1000003;
+        int i = 0;
+        String str = this.b;
+        if (str == null) {
+            hashCode = 0;
         } else {
-            i = 1237;
+            hashCode = str.hashCode();
         }
-        return hashCode ^ i;
+        int hashCode3 = (((hashCode2 ^ hashCode) * 1000003) ^ this.c.hashCode()) * 1000003;
+        n13 n13Var = this.d;
+        if (n13Var != null) {
+            i = n13Var.hashCode();
+        }
+        return ((hashCode3 ^ i) * 1000003) ^ this.e;
     }
 
     public final String toString() {
-        return "ProcessDetails{processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", defaultProcess=" + this.d + "}";
+        StringBuilder sb = new StringBuilder("Exception{type=");
+        sb.append(this.a);
+        sb.append(", reason=");
+        sb.append(this.b);
+        sb.append(", frames=");
+        sb.append(this.c);
+        sb.append(", causedBy=");
+        sb.append(this.d);
+        sb.append(", overflowCount=");
+        return to9.l(sb, this.e, "}");
     }
 }

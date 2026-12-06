@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class c3e {
-    public static final w2e a;
-    public static final w2e b;
+public final class c3e implements nx7 {
+    public static final c3e a = new Object();
 
     static {
-        w2e w2eVar = null;
-        try {
-            w2eVar = (w2e) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
         }
-        a = w2eVar;
-        b = new Object();
+        throw new ClassCastException();
     }
 }

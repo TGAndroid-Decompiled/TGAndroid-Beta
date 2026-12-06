@@ -1,24 +1,26 @@
 package defpackage;
 
-import android.view.View;
-public final class kt7 implements View.OnAttachStateChangeListener {
-    public final jt7 a;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class kt7 extends c4 {
+    public static final Parcelable.Creator<kt7> CREATOR = new zsf((byte) 9);
+    public final String a;
     public final int b;
-    public final rt7 c;
+    public final String c;
 
-    public kt7(rt7 rt7Var, jt7 jt7Var, int i) {
-        this.c = rt7Var;
-        this.a = jt7Var;
+    public kt7(String str, int i, String str2) {
+        this.a = str;
         this.b = i;
+        this.c = str2;
     }
 
     @Override
-    public final void onViewAttachedToWindow(View view) {
-        this.c.a(this.a, this.b);
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        this.c.n(this.a, this.b);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.l(parcel, 2, this.a);
+        u6f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        u6f.l(parcel, 4, this.c);
+        u6f.s(parcel, r);
     }
 }

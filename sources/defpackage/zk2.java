@@ -1,92 +1,52 @@
 package defpackage;
-public final class zk2 implements rz9 {
-    public final rz9 a;
-    public final boolean b;
-    public boolean c;
-    public final al2 d;
 
-    public zk2(al2 al2Var, rz9 rz9Var, boolean z) {
-        this.d = al2Var;
-        this.a = rz9Var;
-        this.b = z;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class zk2 extends c4 {
+    public static final Parcelable.Creator<zk2> CREATOR = new a27((byte) 28);
+    public final int a;
+    public final String b;
+
+    public zk2(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
-    @Override
-    public final int a() {
-        int a = this.a.a();
-        if (this.d.r != Long.MIN_VALUE) {
-            a |= 1;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        if (this.b) {
-            return (a & (-3)) | 4;
+        if (!(obj instanceof zk2)) {
+            return false;
         }
-        return a;
-    }
-
-    @Override
-    public final void g() {
-        this.a.g();
-    }
-
-    @Override
-    public final boolean i() {
-        if (!this.d.b() && this.a.i()) {
+        zk2 zk2Var = (zk2) obj;
+        if (zk2Var.a == this.a && o3f.a(zk2Var.b, this.b)) {
             return true;
         }
         return false;
     }
 
-    @Override
-    public final int m(long j) {
-        if (this.d.b()) {
-            return -3;
-        }
-        return this.a.m(j);
+    public final int hashCode() {
+        return this.a;
+    }
+
+    public final String toString() {
+        int i = this.a;
+        int length = String.valueOf(i).length();
+        String str = this.b;
+        StringBuilder sb = new StringBuilder(length + 1 + String.valueOf(str).length());
+        sb.append(i);
+        sb.append(":");
+        sb.append(str);
+        return sb.toString();
     }
 
     @Override
-    public final int p(nm4 nm4Var, rb3 rb3Var, int i) {
-        al2 al2Var = this.d;
-        if (al2Var.b()) {
-            return -3;
-        }
-        if (this.c) {
-            rb3Var.setFlags(4);
-            return -4;
-        }
-        long s = al2Var.s();
-        int p = this.a.p(nm4Var, rb3Var, i);
-        if (al2Var.h != -9223372036854775807L && p != -3) {
-            al2Var.h = -9223372036854775807L;
-        }
-        if (p == -5) {
-            long j = al2Var.n;
-            long j2 = al2Var.r;
-            mr4 mr4Var = (mr4) nm4Var.c;
-            mr4Var.getClass();
-            int i2 = mr4Var.S;
-            int i3 = mr4Var.R;
-            if (i3 != 0 || i2 != 0) {
-                if (j != 0) {
-                    i3 = 0;
-                }
-                if (j2 != Long.MIN_VALUE) {
-                    i2 = 0;
-                }
-                lr4 a = mr4Var.a();
-                a.Q = i3;
-                a.R = i2;
-                nm4Var.c = new mr4(a);
-            }
-            return -5;
-        }
-        long j3 = al2Var.r;
-        if (j3 != Long.MIN_VALUE && ((p == -4 && rb3Var.e >= j3) || (p == -3 && s == Long.MIN_VALUE && !rb3Var.d))) {
-            rb3Var.clear();
-            rb3Var.setFlags(4);
-            this.c = true;
-            return -4;
-        }
-        return p;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        u6f.l(parcel, 2, this.b);
+        u6f.s(parcel, r);
     }
 }

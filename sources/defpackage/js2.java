@@ -1,46 +1,53 @@
 package defpackage;
 
-import android.util.Log;
-import com.google.firebase.components.ComponentRegistrar;
-import java.lang.reflect.InvocationTargetException;
-public final class js2 implements m39 {
-    public final byte a;
-    public final Object b;
+import android.app.Activity;
+import android.os.Bundle;
+import android.view.KeyEvent;
+import android.view.View;
+public abstract class js2 extends Activity implements u76, a26 {
+    public final w76 a = new w76(this);
 
-    public js2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        keyEvent.getClass();
+        View decorView = getWindow().getDecorView();
+        decorView.getClass();
+        if (gpc.d(decorView, keyEvent)) {
+            return true;
+        }
+        return lze.a(this, decorView, this, keyEvent);
     }
 
     @Override
-    public final Object get() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                String str = (String) obj;
-                try {
-                    Class<?> cls = Class.forName(str);
-                    if (ComponentRegistrar.class.isAssignableFrom(cls)) {
-                        return (ComponentRegistrar) cls.getDeclaredConstructor(null).newInstance(null);
-                    }
-                    throw new RuntimeException("Class " + str + " is not an instance of com.google.firebase.components.ComponentRegistrar");
-                } catch (ClassNotFoundException unused) {
-                    Log.w("ComponentDiscovery", "Class " + str + " is not an found.");
-                    return null;
-                } catch (IllegalAccessException e) {
-                    throw new RuntimeException(wx6.o("Could not instantiate ", str, "."), e);
-                } catch (InstantiationException e2) {
-                    throw new RuntimeException(wx6.o("Could not instantiate ", str, "."), e2);
-                } catch (NoSuchMethodException e3) {
-                    throw new RuntimeException(a10.i("Could not instantiate ", str), e3);
-                } catch (InvocationTargetException e4) {
-                    throw new RuntimeException(a10.i("Could not instantiate ", str), e4);
-                }
-            case 1:
-                return (ComponentRegistrar) obj;
-            default:
-                return new fq5((ml4) obj);
+    public final boolean dispatchKeyShortcutEvent(KeyEvent keyEvent) {
+        keyEvent.getClass();
+        View decorView = getWindow().getDecorView();
+        decorView.getClass();
+        if (gpc.d(decorView, keyEvent)) {
+            return true;
         }
+        return super.dispatchKeyShortcutEvent(keyEvent);
+    }
+
+    @Override
+    public final boolean i(KeyEvent keyEvent) {
+        keyEvent.getClass();
+        return super.dispatchKeyEvent(keyEvent);
+    }
+
+    @Override
+    public void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        int i = ri9.b;
+        pi9.b(this);
+    }
+
+    @Override
+    public void onSaveInstanceState(Bundle bundle) {
+        bundle.getClass();
+        w76 w76Var = this.a;
+        w76Var.d("setCurrentState");
+        w76Var.f(l76.c);
+        super.onSaveInstanceState(bundle);
     }
 }

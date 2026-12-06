@@ -1,18 +1,50 @@
 package defpackage;
-public final class d3a {
-    public nb9 a;
-    public int b;
-    public String c;
-    public int d;
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof d3a) {
-            d3a d3aVar = (d3a) obj;
-            if (this.b == d3aVar.b && this.a.h == d3aVar.a.h && this.d == d3aVar.d) {
-                return true;
-            }
-            return false;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class d3a {
+    public static ArrayList d;
+    public final String a;
+    public final String b;
+    public final String c;
+
+    public d3a(String str, String str2, String str3) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+    }
+
+    public static d3a a() {
+        ArrayList b = b();
+        if (b.isEmpty()) {
+            return new d3a("Google", "https://www.google.com/search?q=", "https://suggestqueries.google.com/complete/search?client=chrome&amp;q=");
         }
-        return false;
+        return (d3a) b.get(Utilities.j(fma.l0, b.size() - 1, 0));
+    }
+
+    public static ArrayList b() {
+        if (d == null) {
+            d = new ArrayList();
+            int i = 1;
+            while (true) {
+                String c = c(fg6.N0("SearchEngine" + i + "Name"));
+                if (c == null) {
+                    break;
+                }
+                String c2 = c(fg6.N0("SearchEngine" + i + "SearchURL"));
+                String c3 = c(fg6.N0("SearchEngine" + i + "AutocompleteURL"));
+                c(fg6.N0("SearchEngine" + i + "PrivacyPolicyURL"));
+                d.add(new d3a(c, c2, c3));
+                i++;
+            }
+        }
+        return d;
+    }
+
+    public static String c(String str) {
+        if (!str.startsWith("LOC_ERR") && !"reserved".equals(str)) {
+            return str;
+        }
+        return null;
     }
 }

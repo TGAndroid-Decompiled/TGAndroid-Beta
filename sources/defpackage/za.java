@@ -1,40 +1,57 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.ViewGroup;
-public final class za extends di2 {
-    public final byte d;
-    public final ViewGroup e;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class za extends xfc {
+    public static final int b = 0;
 
-    public za(yw4 yw4Var, Context context, w73 w73Var) {
-        super(24, w73Var, context);
-        this.d = (byte) 2;
-        this.e = yw4Var;
+    static {
+        xfc.h(new xfc());
     }
 
     @Override
-    public final void invalidate() {
-        byte b = this.d;
-        ViewGroup viewGroup = this.e;
-        switch (b) {
-            case 0:
-                super.invalidate();
-                ((cb) viewGroup).invalidate();
-                return;
-            case 1:
-                super.invalidate();
-                ((mh3) viewGroup).invalidate();
-                return;
-            default:
-                super.invalidate();
-                ((yw4) viewGroup).invalidate();
-                return;
+    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
+        int i;
+        ab abVar = (ab) view;
+        if (yfcVar.H == null) {
+            abVar.setAsShowMore((hb) yfcVar.I);
+            return;
         }
+        int i2 = yfcVar.A;
+        String charSequence = yfcVar.m.toString();
+        View.OnClickListener onClickListener = yfcVar.E;
+        hb hbVar = (hb) yfcVar.I;
+        ImageView imageView = abVar.a;
+        imageView.setVisibility(0);
+        int i3 = hbVar.G;
+        int i4 = hbVar.I;
+        TextView textView = abVar.b;
+        textView.setTextColor(i4);
+        int r1 = svb.r1(0.6f, i4);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        imageView.setColorFilter(new PorterDuffColorFilter(r1, mode));
+        ImageView imageView2 = abVar.c;
+        imageView2.setColorFilter(new PorterDuffColorFilter(svb.r1(0.6f, i4), mode));
+        imageView2.setBackground(svb.Z(0, svb.r1(0.15f, i4), ul.M(4.0f), ul.M(4.0f)));
+        if (i2 == 0) {
+            i = 2131232102;
+        } else {
+            i = 2131232362;
+        }
+        imageView.setImageResource(i);
+        textView.setText(charSequence);
+        imageView2.setOnClickListener(onClickListener);
+        abVar.d.setColor(svb.r1(0.1f, hbVar.I));
+        abVar.e = z;
+        abVar.setWillNotDraw(!z);
     }
 
-    public za(ViewGroup viewGroup, Context context, hvb hvbVar, byte b) {
-        super(21, hvbVar, context);
-        this.d = b;
-        this.e = viewGroup;
+    @Override
+    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
+        return new ab(context);
     }
 }

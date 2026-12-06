@@ -1,69 +1,89 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-public final class q0e extends w35 {
-    public final xsa F;
-    public final xsa G;
-    public final xsa H;
-
-    public q0e(jg4 jg4Var, d45 d45Var, e45 e45Var, Context context, Looper looper) {
-        super(23, jg4Var, d45Var, e45Var, context, looper);
-        this.F = new xsa(0);
-        this.G = new xsa(0);
-        this.H = new xsa(0);
-    }
+import android.content.Intent;
+import android.os.Bundle;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.Map;
+import java.util.WeakHashMap;
+public final class q0e extends ks4 implements s76 {
+    public static final WeakHashMap m0 = new WeakHashMap();
+    public final jl8 l0 = new jl8();
 
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.location.internal.IGoogleLocationManagerService");
-        if (queryLocalInterface instanceof wff) {
-            return (wff) queryLocalInterface;
-        }
-        return new bcd(iBinder, "com.google.android.gms.location.internal.IGoogleLocationManagerService", (byte) 5);
-    }
-
-    @Override
-    public final ab4[] f() {
-        return txd.a;
-    }
-
-    @Override
-    public final int i() {
-        return 11717000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.location.internal.IGoogleLocationManagerService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.location.internal.GoogleLocationManagerService.START";
-    }
-
-    @Override
-    public final void t(int i) {
-        super.t(i);
-        synchronized (this.F) {
-            this.F.clear();
-        }
-        synchronized (this.G) {
-            this.G.clear();
-        }
-        synchronized (this.H) {
-            this.H.clear();
+    public final void A() {
+        this.V = true;
+        jl8 jl8Var = this.l0;
+        jl8Var.a = (byte) 5;
+        for (o76 o76Var : ((Map) jl8Var.b).values()) {
+            o76Var.onDestroy();
         }
     }
 
     @Override
-    public final boolean x() {
-        return true;
+    public final void F() {
+        this.V = true;
+        jl8 jl8Var = this.l0;
+        jl8Var.a = (byte) 3;
+        for (o76 o76Var : ((Map) jl8Var.b).values()) {
+            o76Var.onResume();
+        }
+    }
+
+    @Override
+    public final void G(Bundle bundle) {
+        this.l0.c(bundle);
+    }
+
+    @Override
+    public final void H() {
+        this.V = true;
+        jl8 jl8Var = this.l0;
+        jl8Var.a = (byte) 2;
+        for (o76 o76Var : ((Map) jl8Var.b).values()) {
+            o76Var.onStart();
+        }
+    }
+
+    @Override
+    public final void I() {
+        this.V = true;
+        jl8 jl8Var = this.l0;
+        jl8Var.a = (byte) 4;
+        for (o76 o76Var : ((Map) jl8Var.b).values()) {
+            o76Var.onStop();
+        }
+    }
+
+    @Override
+    public final void a(String str, o76 o76Var) {
+        this.l0.a(str, o76Var);
+    }
+
+    @Override
+    public final o76 b(Class cls, String str) {
+        return (o76) cls.cast(((Map) this.l0.b).get(str));
+    }
+
+    @Override
+    public final void i(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        super.i(str, fileDescriptor, printWriter, strArr);
+        for (o76 o76Var : ((Map) this.l0.b).values()) {
+            o76Var.dump(str, fileDescriptor, printWriter, strArr);
+        }
+    }
+
+    @Override
+    public final void x(int i, int i2, Intent intent) {
+        super.x(i, i2, intent);
+        for (o76 o76Var : ((Map) this.l0.b).values()) {
+            o76Var.onActivityResult(i, i2, intent);
+        }
+    }
+
+    @Override
+    public final void z(Bundle bundle) {
+        super.z(bundle);
+        this.l0.b(bundle);
     }
 }

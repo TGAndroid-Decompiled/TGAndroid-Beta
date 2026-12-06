@@ -1,55 +1,37 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class wb7 implements Runnable {
-    public final byte a;
-    public final kh7 b;
-    public final ArrayList c;
+import org.telegram.tgnet.TLRPC;
+public final class wb7 {
+    public final ck a;
+    public final long b;
 
-    public wb7(kh7 kh7Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = kh7Var;
-        this.c = arrayList;
+    public wb7(ck ckVar, long j) {
+        this.a = ckVar;
+        this.b = j;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        kh7 kh7Var = this.b;
-        switch (b) {
-            case 0:
-                kh7Var.getNotificationsController().K(arrayList, true, false, null);
-                return;
-            case 1:
-                pl.e3(new wb7(kh7Var, arrayList, (byte) 2));
-                return;
-            case 2:
-                kh7Var.getNotificationsController().K(arrayList, true, false, null);
-                return;
-            case 3:
-                pl.e3(new wb7(kh7Var, arrayList, (byte) 4));
-                return;
-            case 4:
-                kh7Var.getNotificationsController().K(arrayList, true, false, null);
-                return;
-            case 5:
-                int size = arrayList.size();
-                for (int i = 0; i < size; i++) {
-                    kh7Var.getNotificationCenter().k(82, arrayList.get(i));
-                }
-                return;
-            case 6:
-                break;
-            case 7:
-                kh7Var.getNotificationsController().K(arrayList, true, false, null);
-                return;
-            default:
-                pl.e3(new wb7(kh7Var, arrayList, (byte) 0));
-                return;
+    public static wb7 a() {
+        return new wb7(ck.h(0L, dk.a), 0L);
+    }
+
+    public static wb7 b(TLRPC.SuggestedPost suggestedPost) {
+        if (suggestedPost == null) {
+            return a();
         }
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            kh7Var.o4(kh7Var.j1(-((Long) arrayList.get(i2)).longValue()), 0L);
+        return new wb7(ck.m(suggestedPost.price), suggestedPost.schedule_date);
+    }
+
+    public final TLRPC.SuggestedPost c() {
+        TLRPC.SuggestedPost suggestedPost = new TLRPC.SuggestedPost();
+        ck ckVar = this.a;
+        if (ckVar != null && !ckVar.l()) {
+            suggestedPost.price = ckVar.q();
         }
+        long j = this.b;
+        if (j > 0) {
+            suggestedPost.schedule_date = (int) j;
+            suggestedPost.flags |= 1;
+        }
+        return suggestedPost;
     }
 }

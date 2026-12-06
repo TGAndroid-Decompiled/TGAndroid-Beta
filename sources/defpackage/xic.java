@@ -1,58 +1,39 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseLongArray;
-import org.telegram.tgnet.TLRPC;
-public final class xic {
-    public static final xic[] f = new xic[4];
-    public final int a;
-    public final LongSparseLongArray b = new LongSparseLongArray();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public final wic e = new wic(this);
+import android.content.Context;
+import android.text.Editable;
+import org.telegram.ui.UserInfoActivity;
+public final class xic extends hw3 {
+    public final byte F;
+    public final UserInfoActivity G;
 
-    public xic(int i) {
-        this.a = i;
+    public xic(UserInfoActivity userInfoActivity, Context context, String str, int i, nvb nvbVar) {
+        super(context, str, true, false, i, nvbVar);
+        this.F = (byte) 2;
+        this.G = userInfoActivity;
     }
 
-    public final void a(td9 td9Var) {
-        long j;
-        TLRPC.UserStatus userStatus;
-        long currentTimeMillis = System.currentTimeMillis();
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        for (int i = 0; i < td9Var.getChildCount(); i++) {
-            View childAt = td9Var.getChildAt(i);
-            if (childAt instanceof mh3) {
-                j = ((mh3) childAt).getDialogId();
-            } else if (childAt instanceof kic) {
-                j = ((kic) childAt).getDialogId();
-            } else {
-                j = 0;
-            }
-            int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-            LongSparseLongArray longSparseLongArray = this.b;
-            int i3 = this.a;
-            if (i2 > 0) {
-                TLRPC.User X1 = kh7.s1(i3).X1(Long.valueOf(j));
-                if (X1 != null && !X1.bot && !X1.self && !X1.contact && (userStatus = X1.status) != null && !(userStatus instanceof TLRPC.TL_userStatusEmpty) && currentTimeMillis - longSparseLongArray.get(j, 0L) > 3600000) {
-                    longSparseLongArray.put(j, currentTimeMillis);
-                    arrayList.add(Long.valueOf(j));
-                }
-            } else {
-                TLRPC.Chat M0 = kh7.s1(i3).M0(Long.valueOf(-j));
-                if (ne2.T(M0) && !ne2.p0(M0) && currentTimeMillis - longSparseLongArray.get(j, 0L) > 3600000) {
-                    longSparseLongArray.put(j, currentTimeMillis);
-                    arrayList.add(Long.valueOf(j));
-                }
-            }
+    @Override
+    public final void b(Editable editable) {
+        byte b = this.F;
+        UserInfoActivity userInfoActivity = this.G;
+        switch (b) {
+            case 0:
+                userInfoActivity.f0(true);
+                return;
+            case 1:
+                userInfoActivity.f0(true);
+                return;
+            default:
+                userInfoActivity.f0(true);
+                userInfoActivity.j0();
+                return;
         }
-        if (!arrayList.isEmpty()) {
-            this.d.addAll(arrayList);
-            wic wicVar = this.e;
-            pl.r(wicVar);
-            pl.f3(wicVar, 300L);
-        }
+    }
+
+    public xic(UserInfoActivity userInfoActivity, Context context, String str, nvb nvbVar, byte b) {
+        super(context, str, false, false, -1, nvbVar);
+        this.F = b;
+        this.G = userInfoActivity;
     }
 }

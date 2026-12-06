@@ -1,34 +1,26 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class v28 extends AnimatorListenerAdapter {
+public final class v28 implements Runnable {
     public final byte a;
-    public final za9 b;
+    public final q38 b;
+    public final rw9 c;
 
-    public v28(za9 za9Var, byte b) {
+    public v28(q38 q38Var, rw9 rw9Var, byte b) {
         this.a = b;
-        this.b = za9Var;
+        this.b = q38Var;
+        this.c = rw9Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        za9 za9Var = this.b;
+        rw9 rw9Var = this.c;
+        q38 q38Var = this.b;
         switch (b) {
             case 0:
-                pl.D2(za9Var);
-                return;
-            case 1:
-                super.onAnimationEnd(animator);
-                za9Var.M0.e();
+                q38Var.x0(rw9Var, true);
                 return;
             default:
-                super.onAnimationEnd(animator);
-                za9Var.R = null;
-                za9Var.o0 = 0.0f;
-                za9Var.m0 = null;
-                za9Var.invalidate();
+                q38Var.v0(rw9Var);
                 return;
         }
     }

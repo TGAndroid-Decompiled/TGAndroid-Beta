@@ -1,100 +1,103 @@
 package defpackage;
 
-import android.graphics.Outline;
+import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
-import android.view.ViewOutlineProvider;
-import org.telegram.messenger.ImageReceiver;
-public final class gj extends ViewOutlineProvider {
-    public final byte a;
+import android.widget.Button;
+public final class gj extends ao {
+    public final byte s;
 
-    public gj(byte b) {
-        this.a = b;
+    public gj(Context context, boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
+        super(context, z, z2, z3, z4, z5);
+        this.s = (byte) 5;
     }
 
     @Override
-    public final void getOutline(View view, Outline outline) {
-        switch (this.a) {
+    public final CharSequence getAccessibilityClassName() {
+        switch (this.s) {
             case 0:
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), pl.M(6.0f) + view.getMeasuredHeight(), pl.M(6.0f));
-                return;
+                return Button.class.getName();
             case 1:
-                outline.setRoundRect(0, 0, view.getWidth(), pl.M(29.0f) + view.getHeight(), pl.M(29.0f));
-                return;
+            default:
+                return super.getAccessibilityClassName();
             case 2:
-                int i = pl.u;
-                outline.setOval(0, 0, i, i);
-                return;
-            case 3:
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), pl.M(18.0f));
-                return;
-            case 4:
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), pl.M(4.0f));
-                return;
+                return Button.class.getName();
+        }
+    }
+
+    @Override
+    public final int getBaseline() {
+        switch (this.s) {
             case 5:
-                outline.setOval(0, 0, view.getWidth(), view.getHeight());
-                return;
-            case 6:
-                outline.setOval(0, 0, view.getWidth(), view.getHeight());
-                return;
-            case 7:
-                outline.setRoundRect(pl.M(1.0f), pl.M(1.0f), view.getMeasuredWidth() - pl.M(1.0f), view.getMeasuredHeight() - pl.M(1.0f), pl.M(6.0f));
-                return;
-            case 8:
-                outline.setOval(0, 0, pl.M(56.0f), pl.M(56.0f));
-                return;
-            case 9:
-                outline.setOval(0, 0, pl.M(56.0f), pl.M(56.0f));
-                return;
-            case 10:
-                ImageReceiver imageReceiver = (ImageReceiver) view.getTag(2131296593);
-                if (imageReceiver != null) {
-                    int[] z = imageReceiver.z();
-                    int i2 = 0;
-                    for (int i3 = 0; i3 < 4; i3++) {
-                        i2 = Math.max(i2, z[i3]);
-                    }
-                    outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), i2);
+                return Math.round((getHeight() - getDrawable().e) / 2.0f) - getPaint().getFontMetricsInt().ascent;
+            default:
+                return super.getBaseline();
+        }
+    }
+
+    @Override
+    public final void invalidate() {
+        switch (this.s) {
+            case 3:
+                if (!an5.b(this)) {
+                    super.invalidate();
                     return;
                 }
-                int i4 = pl.u;
-                outline.setOval(0, 0, i4, i4);
-                return;
-            case 11:
-                float M = pl.M(12.0f);
-                outline.setRoundRect(0, 0, view.getWidth(), (int) (view.getHeight() + M), M);
-                return;
-            case 12:
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), pl.M(12.0f));
-                return;
-            case 13:
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), pl.M(22.0f));
-                return;
-            case 14:
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), pl.M(22.0f));
-                return;
-            case 15:
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), pl.M(22.0f));
-                return;
-            case 16:
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), pl.M(22.0f));
-                return;
-            case 17:
-                outline.setRoundRect(0, pl.M(50.0f), view.getWidth(), pl.M(24.0f) + view.getHeight(), pl.M(24.0f));
-                return;
-            case 18:
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), pl.M(6.0f));
-                return;
-            case 19:
-                outline.setRoundRect(0, 0, pl.M(24.0f) + view.getWidth(), view.getHeight(), pl.M(24.0f));
-                return;
-            case 20:
-                outline.setOval(0, 0, view.getWidth(), view.getHeight());
-                return;
-            case 21:
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), Math.min(view.getWidth(), view.getHeight()) / 2.0f);
                 return;
             default:
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), (1.0f / view.getScaleX()) * pl.M(4.0f));
+                super.invalidate();
+                return;
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.s) {
+            case 4:
+                canvas.save();
+                canvas.translate(ul.M(17.0f), 0.0f);
+                super.onDraw(canvas);
+                canvas.restore();
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.s) {
+            case 1:
+                super.onMeasure(i, i2);
+                setPivotX(getMeasuredWidth());
+                return;
+            case 5:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(ul.q.x, Integer.MIN_VALUE), i2);
+                setMeasuredDimension(View.resolveSize((int) Math.ceil(getDrawable().c()), i), getMeasuredHeight());
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    public gj(Context context, boolean z, boolean z2, boolean z3, byte b) {
+        super(context, z, z2, z3);
+        this.s = b;
+    }
+
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        switch (this.s) {
+            case 3:
+                if (an5.b(this)) {
+                    return;
+                }
+                super.invalidate(i, i2, i3, i4);
+                return;
+            default:
+                super.invalidate(i, i2, i3, i4);
                 return;
         }
     }

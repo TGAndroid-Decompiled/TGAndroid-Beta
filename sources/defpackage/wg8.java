@@ -1,8 +1,10 @@
 package defpackage;
 
-import android.view.View;
+import android.graphics.drawable.Drawable;
+import android.text.style.ClickableSpan;
+import android.widget.TextView;
 import org.telegram.ui.PhotoViewer;
-public final class wg8 implements View.OnClickListener {
+public final class wg8 implements fkc {
     public final byte a;
     public final PhotoViewer b;
 
@@ -12,7 +14,18 @@ public final class wg8 implements View.OnClickListener {
     }
 
     @Override
-    public final void onClick(android.view.View r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wg8.onClick(android.view.View):void");
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        PhotoViewer photoViewer = this.b;
+        switch (b) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.e9;
+                photoViewer.b1((ClickableSpan) obj, (TextView) obj2);
+                return;
+            default:
+                Drawable[] drawableArr2 = PhotoViewer.e9;
+                photoViewer.x(((Boolean) obj2).booleanValue(), false, (((Float) obj).floatValue() * 2.8f) + 0.2f);
+                return;
+        }
     }
 }

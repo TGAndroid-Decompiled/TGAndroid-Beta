@@ -1,14 +1,21 @@
 package defpackage;
 
-import java.util.ArrayList;
-public interface i2a {
-    boolean D1(int i);
-
-    lm6 E0();
-
-    void Y1(ArrayList arrayList);
-
-    lm6 c1();
-
-    void o(int i);
+import android.app.Activity;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import org.telegram.messenger.GoogleVoiceClientService;
+public abstract class i2a extends Activity {
+    @Override
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Intent intent = new Intent(this, GoogleVoiceClientService.class);
+        intent.putExtra("SearchActionVerificationClientExtraIntent", getIntent());
+        if (Build.VERSION.SDK_INT >= 26) {
+            startForegroundService(intent);
+        } else {
+            startService(intent);
+        }
+        finish();
+    }
 }

@@ -1,89 +1,64 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.view.View;
-public final class ix5 extends ljc {
-    public float f;
-    public float h;
-    public final Paint n;
-    public float r;
-    public du9 s;
-    public final qx5 w;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class ix5 extends FrameLayout implements kvb {
+    public final ImageView a;
+    public final TextView b;
+    public final TextView c;
+    public int d;
+    public int e;
+    public final lx5 f;
 
-    public ix5(qx5 qx5Var, Context context) {
-        super(qx5Var, context);
-        this.w = qx5Var;
-        this.n = new Paint();
+    public ix5(lx5 lx5Var, Context context) {
+        super(context);
+        this.f = lx5Var;
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setBackground(svb.L(46, svb.x0(null, svb.R7, false), svb.x0(null, svb.Y7, false)));
+        imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        imageView.setImageResource(2131231616);
+        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        addView(imageView, n0f.d(46, 46.0f, 19, 13.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        gu2.s(textView, 1, 16.0f);
+        qwb.X(textView, svb.G6, null);
+        addView(textView, n0f.d(-1, -2.0f, 51, 72.0f, 9.0f, 0.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        textView2.setTextSize(1, 14.0f);
+        qwb.X(textView2, svb.y6, null);
+        addView(textView2, n0f.d(-1, -2.0f, 51, 72.0f, 32.0f, 0.0f, 0.0f));
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        qx5 qx5Var = this.w;
-        qx5Var.L1.setTranslationY(pl.M(64.0f) + pl.M(6.0f) + (qx5Var.t1 - qx5Var.r0));
-        float f = qx5Var.e2 + qx5Var.k2;
-        gab gabVar = qx5Var.p1;
-        if (gabVar.getVisibility() != 0) {
-            this.f = f;
-            this.h = f;
-        } else {
-            float f2 = this.h;
-            if (f2 != f) {
-                this.h = f;
-                this.r = (f - this.f) * 0.10666667f;
-            } else {
-                f = f2;
-            }
-        }
-        float f3 = this.f;
-        if (f3 != f) {
-            float f4 = this.r;
-            float f5 = f3 + f4;
-            this.f = f5;
-            if (f4 > 0.0f && f5 > f) {
-                this.f = f;
-            } else if (f4 < 0.0f && f5 < f) {
-                this.f = f;
-            } else {
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ul.M(58.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        int x0 = svb.x0(null, svb.R7, false);
+        int x02 = svb.x0(null, svb.Y7, false);
+        ImageView imageView = this.a;
+        if (imageView != null) {
+            if (x0 != this.d || x02 != this.e) {
+                this.d = x0;
+                this.e = x02;
+                imageView.setBackground(svb.L(46, x0, x02));
                 invalidate();
             }
         }
-        gabVar.setTranslationY(qx5Var.t1 + this.f);
-        super.dispatchDraw(canvas);
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        qx5 qx5Var = this.w;
-        if (view == qx5Var.L1) {
-            canvas.save();
-            canvas.clipRect(0.0f, view.getY() - pl.M(4.0f), getMeasuredWidth(), view.getY() + qx5Var.a2 + 1.0f);
-            canvas.drawColor(mo2.o(lvb.w0(null, lvb.d6, false), (int) (qx5Var.X1 * 255.0f)));
-            int o = mo2.o(lvb.w0(null, lvb.d7, false), (int) (qx5Var.X1 * 255.0f));
-            Paint paint = this.n;
-            paint.setColor(o);
-            canvas.drawRect(0.0f, view.getY() + qx5Var.a2, getMeasuredWidth(), view.getY() + qx5Var.a2 + 1.0f, paint);
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.restore();
-            return drawChild;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        du9 du9Var = this.s;
-        if (du9Var != null) {
-            ((rlc) du9Var.b).b = true;
-        }
-    }
-
-    @Override
-    public final void onViewAdded(View view) {
-        if (view == this.w.j2 && this.s == null) {
-            this.s = new du9(view);
-        }
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,37 +1,49 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-public final class he8 extends bf0 {
-    public final Paint H;
-    public long I;
-    public Drawable J;
-    public Drawable K;
-    public final le8 L;
+import android.view.KeyEvent;
+public final class he8 implements kx4, m8, vj {
+    public final byte a;
+    public final le8 b;
 
-    public he8(le8 le8Var, Context context) {
-        super(context);
-        this.L = le8Var;
-        this.H = new Paint(1);
+    public he8(le8 le8Var, byte b) {
+        this.a = b;
+        this.b = le8Var;
     }
 
     @Override
-    public final void onDraw(android.graphics.Canvas r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.he8.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        boolean z;
-        super.onMeasure(i, i2);
-        le8 le8Var = this.L;
-        ws6 ws6Var = le8Var.I;
-        if (ws6Var != null && ws6Var.M) {
-            z = true;
-        } else {
-            z = false;
+    public final void B(int i, int i2, boolean z) {
+        byte b = this.a;
+        le8 le8Var = this.b;
+        switch (b) {
+            case 3:
+                le8Var.a0(le8Var.b, le8Var.c, z, i);
+                le8Var.finishFragment();
+                return;
+            default:
+                le8Var.a0(le8Var.b, le8Var.c, z, i);
+                le8Var.finishFragment();
+                return;
         }
-        le8Var.i(z);
+    }
+
+    @Override
+    public final boolean d(ct6 ct6Var) {
+        byte b = this.a;
+        le8 le8Var = this.b;
+        switch (b) {
+            case 0:
+                return le8Var.b.containsValue(ct6Var);
+            default:
+                return le8Var.b.containsValue(ct6Var);
+        }
+    }
+
+    @Override
+    public final void l(KeyEvent keyEvent) {
+        le8 le8Var;
+        o8 o8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (le8Var = this.b).L) != null && o8Var.isShowing()) {
+            le8Var.L.d(true);
+        }
     }
 }

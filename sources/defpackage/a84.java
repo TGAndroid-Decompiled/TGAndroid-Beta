@@ -1,17 +1,21 @@
 package defpackage;
+public final class a84 {
+    public final char a;
+    public final String b;
+    public final byte c;
+    public final int d;
 
-import android.system.Os;
-import java.io.FileDescriptor;
-public abstract class a84 {
-    public static void a(FileDescriptor fileDescriptor) {
-        Os.close(fileDescriptor);
+    public a84(String str, int i, int i2) {
+        this.b = str;
+        this.a = i;
+        this.c = i2;
+        this.d = -1;
     }
 
-    public static FileDescriptor b(FileDescriptor fileDescriptor) {
-        return Os.dup(fileDescriptor);
-    }
-
-    public static long c(FileDescriptor fileDescriptor, long j, int i) {
-        return Os.lseek(fileDescriptor, j, i);
+    public a84(int i, int i2, int i3, String str) {
+        this.b = str;
+        this.a = i;
+        this.c = i2;
+        this.d = i3;
     }
 }

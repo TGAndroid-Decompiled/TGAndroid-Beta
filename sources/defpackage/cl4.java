@@ -1,11 +1,10 @@
 package defpackage;
 
-import android.graphics.drawable.AnimatedVectorDrawable;
-import android.graphics.drawable.Drawable;
-public abstract class cl4 {
-    public static void a(Drawable drawable) {
-        if (drawable instanceof AnimatedVectorDrawable) {
-            ((AnimatedVectorDrawable) drawable).start();
-        }
+import java.io.Serializable;
+import java.util.Comparator;
+public final class cl4 implements Comparator, Serializable {
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        return Float.compare(((bl4) obj).c, ((bl4) obj2).c);
     }
 }

@@ -1,17 +1,15 @@
 package defpackage;
-public final class ixd implements gx7 {
-    public static final ixd a = new Object();
+public final class ixd {
+    public static final ixd a;
+    public static final ixd[] b;
 
     static {
-        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)), 3)));
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new ixd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static ixd[] values() {
+        return (ixd[]) b.clone();
     }
 }

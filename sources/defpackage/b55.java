@@ -1,50 +1,71 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public final class b55 extends b61 {
-    public final RectF m0;
-    public boolean n0;
-    public float o0;
-    public final gf1 p0;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageInstaller;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.util.Log;
+import java.util.concurrent.atomic.AtomicBoolean;
+public abstract class b55 {
+    public static boolean b = false;
+    public static boolean c = false;
+    public static final int e = 0;
+    public static final AtomicBoolean a = new AtomicBoolean();
+    public static final AtomicBoolean d = new AtomicBoolean();
 
-    public b55(Context context, hvb hvbVar) {
-        super(hvbVar, context, true);
-        this.m0 = new RectF();
-        gf1 gf1Var = new gf1();
-        this.p0 = gf1Var;
-        gf1Var.n = 1.2f;
-        gf1Var.k = false;
-        gf1Var.m = 4.0f;
+    public static int a(Context context) {
+        try {
+            return context.getPackageManager().getPackageInfo("com.google.android.gms", 0).versionCode;
+        } catch (PackageManager.NameNotFoundException unused) {
+            Log.w("GooglePlayServicesUtil", "Google Play services is missing.");
+            return 0;
+        }
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        boolean z = this.n0;
-        float f = this.o0;
-        if (z) {
-            float f2 = f + 0.016f;
-            this.o0 = f2;
-            if (f2 > 3.0f) {
-                this.n0 = false;
+    public static boolean b(Context context) {
+        int i;
+        try {
+            if (!c) {
+                x73 a2 = ubd.a(context);
+                if (Build.VERSION.SDK_INT >= 28) {
+                    i = 134217792;
+                } else {
+                    i = 64;
+                }
+                PackageInfo b2 = a2.b(i, "com.google.android.gms");
+                f55.a(context);
+                if (b2 != null && !f55.b(b2, false) && f55.b(b2, true)) {
+                    b = true;
+                } else {
+                    b = false;
+                }
             }
-        } else {
-            float f3 = f - 0.016f;
-            this.o0 = f3;
-            if (f3 < 1.0f) {
-                this.n0 = true;
-            }
+        } catch (PackageManager.NameNotFoundException e2) {
+            Log.w("GooglePlayServicesUtil", "Cannot find Google Play services package name.", e2);
+        } finally {
+            c = true;
         }
-        RectF rectF = this.m0;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        qr8.d().f((-getMeasuredWidth()) * 0.1f * this.o0, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, pl.M(8.0f), pl.M(8.0f), qr8.d().e());
-        int measuredWidth = getMeasuredWidth();
-        gf1 gf1Var = this.p0;
-        gf1Var.f = measuredWidth;
-        gf1Var.a(pl.M(8.0f), canvas, rectF, null);
-        super.onDraw(canvas);
-        invalidate();
+        if (!b && "user".equals(Build.TYPE)) {
+            return false;
+        }
+        return true;
+    }
+
+    public static int c(android.content.Context r9, int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b55.c(android.content.Context, int):int");
+    }
+
+    public static boolean d(Context context) {
+        try {
+            for (PackageInstaller.SessionInfo sessionInfo : context.getPackageManager().getPackageInstaller().getAllSessions()) {
+                if ("com.google.android.gms".equals(sessionInfo.getAppPackageName())) {
+                    return true;
+                }
+            }
+            return context.getPackageManager().getApplicationInfo("com.google.android.gms", 8192).enabled;
+        } catch (PackageManager.NameNotFoundException | Exception unused) {
+            return false;
+        }
     }
 }

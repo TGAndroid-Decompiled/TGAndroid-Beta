@@ -1,4 +1,6 @@
 package defpackage;
+
+import android.view.KeyEvent;
 public interface m8 {
-    void b();
+    void l(KeyEvent keyEvent);
 }

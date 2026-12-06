@@ -1,111 +1,85 @@
 package defpackage;
 
-import android.media.MediaExtractor;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.camera.Size;
-import org.telegram.ui.Components.AnimatedFileNative;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.widget.FrameLayout;
+import java.io.File;
+import java.util.ArrayList;
 import org.telegram.ui.PhotoViewer;
-public final class zi8 implements Runnable {
-    public final String a;
-    public final long b;
-    public final int c;
-    public final PhotoViewer d;
+public final class zi8 extends i36 {
+    public boolean S1;
+    public final PhotoViewer T1;
 
-    public zi8(PhotoViewer photoViewer, String str, long j, int i) {
-        this.d = photoViewer;
-        this.a = str;
-        this.b = j;
-        this.c = i;
+    public zi8(PhotoViewer photoViewer, Context context, Activity activity, int i, Bitmap bitmap, Bitmap bitmap2, int i2, ArrayList arrayList, us6 us6Var, og8 og8Var, nvb nvbVar) {
+        super(context, activity, i, bitmap, bitmap2, i2, arrayList, us6Var, og8Var, nvbVar);
+        this.T1 = photoViewer;
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        boolean z2;
-        if (this.d.D8 == this) {
-            int C = MediaController.C(this.a);
-            int[] iArr = new int[11];
-            AnimatedFileNative.d(this.a, iArr, this.b);
-            boolean z3 = false;
-            if (iArr[10] != 0) {
-                z = true;
-            } else {
-                z = false;
+    public final FrameLayout getCaptionsBulletinContainer() {
+        return this.T1.f0;
+    }
+
+    @Override
+    public final long getCaptionsTrimEnd() {
+        PhotoViewer photoViewer = this.T1;
+        ci8 ci8Var = photoViewer.Y7;
+        if (ci8Var == null) {
+            return 0L;
+        }
+        return ci8Var.getRightProgress() * ((float) photoViewer.z0());
+    }
+
+    @Override
+    public final long getCaptionsTrimStart() {
+        PhotoViewer photoViewer = this.T1;
+        ci8 ci8Var = photoViewer.Y7;
+        if (ci8Var == null) {
+            return 0L;
+        }
+        return ci8Var.getLeftProgress() * ((float) photoViewer.z0());
+    }
+
+    @Override
+    public final File getCaptionsVideoFile() {
+        int i;
+        PhotoViewer photoViewer = this.T1;
+        if (photoViewer.s1 && photoViewer.d5 != null && (i = photoViewer.d2) != 1 && i != 11) {
+            return new File(photoViewer.d5);
+        }
+        return null;
+    }
+
+    @Override
+    public final long getCaptionsVideoPosition() {
+        inc incVar = this.T1.G2;
+        if (incVar != null) {
+            return incVar.S();
+        }
+        return 0L;
+    }
+
+    @Override
+    public final int getPKeyboardHeight() {
+        c26 c26Var = this.T1.L1;
+        if (c26Var != null) {
+            return c26Var.l;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void k0(boolean z) {
+        PhotoViewer photoViewer = this.T1;
+        if (photoViewer.G2 != null) {
+            photoViewer.H2 = false;
+            photoViewer.m();
+            if (z) {
+                photoViewer.G2.f0();
+            } else if (!photoViewer.T0()) {
+                photoViewer.G2.g0();
             }
-            PhotoViewer photoViewer = this.d;
-            if (iArr[0] != 0 && (!z || iArr[9] != 0)) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            photoViewer.q8 = z2;
-            PhotoViewer photoViewer2 = this.d;
-            if (C == -1) {
-                C = iArr[3];
-            }
-            photoViewer2.m8 = C;
-            photoViewer2.n8 = C;
-            if (this.d.q8) {
-                PhotoViewer photoViewer3 = this.d;
-                int i = iArr[1];
-                photoViewer3.i8 = i;
-                photoViewer3.k8 = i;
-                PhotoViewer photoViewer4 = this.d;
-                int i2 = iArr[2];
-                photoViewer4.j8 = i2;
-                photoViewer4.l8 = i2;
-                PhotoViewer photoViewer5 = this.d;
-                int max = Math.max(photoViewer5.i8, this.d.j8);
-                if (max > 1280) {
-                    photoViewer5.f8 = 4;
-                } else if (max > 854) {
-                    photoViewer5.f8 = 3;
-                } else if (max > 640) {
-                    photoViewer5.f8 = 2;
-                } else {
-                    photoViewer5.f8 = 1;
-                }
-                PhotoViewer photoViewer6 = this.d;
-                int i3 = this.c;
-                if (i3 == -1) {
-                    i3 = photoViewer6.E1();
-                }
-                photoViewer6.e8 = i3;
-                PhotoViewer photoViewer7 = this.d;
-                if (photoViewer7.m8 != 0 && photoViewer7.d2 != 1) {
-                    Size i4 = photoViewer7.i();
-                    if (i4.getWidth() == photoViewer7.i8 && i4.getHeight() == photoViewer7.j8) {
-                        MediaController.s(i4.getWidth(), i4.getHeight(), photoViewer7.n8, false);
-                    } else {
-                        MediaController.s(i4.getWidth(), i4.getHeight(), MediaController.T(photoViewer7.j8, photoViewer7.i8, photoViewer7.n8, i4.getHeight(), i4.getWidth()), false);
-                    }
-                }
-                PhotoViewer photoViewer8 = this.d;
-                String str = this.a;
-                MediaExtractor mediaExtractor = new MediaExtractor();
-                try {
-                    try {
-                        mediaExtractor.setDataSource(str);
-                        int t = MediaController.t(mediaExtractor, false);
-                        if (t >= 0) {
-                            if (mediaExtractor.getTrackFormat(t).getString("mime").equals("video/avc")) {
-                                z3 = true;
-                            }
-                        }
-                    } catch (Exception e) {
-                        ef4.g(e, true);
-                    }
-                    mediaExtractor.release();
-                    photoViewer8.r8 = z3;
-                } catch (Throwable th) {
-                    mediaExtractor.release();
-                    throw th;
-                }
-            }
-            if (this.d.D8 != this) {
-                return;
-            }
-            pl.e3(new bc8(this, this, iArr, (byte) 7));
         }
     }
 }

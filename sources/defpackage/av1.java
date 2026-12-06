@@ -1,64 +1,51 @@
 package defpackage;
 
-import android.view.View;
-public final class av1 implements ckc {
+import org.telegram.ui.Components.UndoView;
+public final class av1 implements Runnable {
     public final byte a;
-    public final bjb b;
-    public final View c;
-    public final ly0 d;
+    public final qv1 b;
+    public final k97 c;
 
-    public av1(ly0 ly0Var, bjb bjbVar, View view, byte b) {
+    public av1(qv1 qv1Var, k97 k97Var, byte b) {
         this.a = b;
-        this.d = ly0Var;
-        this.b = bjbVar;
-        this.c = view;
+        this.b = qv1Var;
+        this.c = k97Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+    public final void run() {
+        int i;
         byte b = this.a;
-        uib uibVar = null;
-        View view = this.c;
-        bjb bjbVar = this.b;
-        ly0 ly0Var = this.d;
+        k97 k97Var = this.c;
+        qv1 qv1Var = this.b;
         switch (b) {
             case 0:
-                fv1 fv1Var = (fv1) ly0Var;
-                Long l = (Long) obj;
-                Runnable runnable = (Runnable) obj2;
-                Long l2 = (Long) obj4;
-                if (((Boolean) obj3).booleanValue()) {
-                    pl.e3(new kk1(fv1Var, l2, (byte) 23));
-                    fv1Var.dismiss();
-                    bjbVar.Y(null);
-                } else {
-                    if ((view instanceof ila) && view.isAttachedToWindow()) {
-                        uibVar = wib.b((ila) view);
+                gw1 gw1Var = qv1Var.a;
+                gw1Var.i6();
+                UndoView undoView = gw1Var.N3;
+                if (undoView != null) {
+                    if (gw1Var.a0.getVisibility() == 0 && gw1Var.T.getVisibility() != 0) {
+                        i = 16;
+                    } else {
+                        i = 17;
                     }
-                    bjbVar.Y(uibVar);
+                    undoView.k(0L, i, k97Var.C0(), null, null, new av1(qv1Var, k97Var, (byte) 2));
+                    return;
                 }
-                pl.e3(runnable);
+                return;
+            case 1:
+                gw1 gw1Var2 = qv1Var.a;
+                gw1Var2.uc = k97Var.f1();
+                gw1Var2.vc = 0;
                 return;
             default:
-                d2b d2bVar = (d2b) ly0Var;
-                Long l3 = (Long) obj;
-                Runnable runnable2 = (Runnable) obj2;
-                Long l4 = (Long) obj4;
-                if (((Boolean) obj3).booleanValue()) {
-                    pl.e3(new r3a(d2bVar, l4, (byte) 29));
-                    bjbVar.Y(null);
-                    g0b g0bVar = d2bVar.Q2;
-                    if (g0bVar != null) {
-                        g0bVar.dismiss();
-                        d2bVar.Q2 = null;
-                    }
-                } else {
-                    if ((view instanceof ila) && view.isAttachedToWindow()) {
-                        uibVar = wib.b((ila) view);
-                    }
-                    bjbVar.Y(uibVar);
+                gw1 gw1Var3 = qv1Var.a;
+                if (gw1Var3.r5()) {
+                    tea b2 = tea.b(k97Var.C0(), gw1Var3.l6, gw1Var3.F5, gw1Var3.m4, null, false, null, null, null, true, 0, 0, null, false);
+                    b2.K = gw1Var3.X6();
+                    gw1Var3.getSendMessagesHelper().q0(b2);
+                    return;
                 }
-                pl.e3(runnable2);
                 return;
         }
     }

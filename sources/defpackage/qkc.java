@@ -1,43 +1,24 @@
 package defpackage;
+
+import android.text.TextUtils;
+import java.util.regex.Pattern;
 public final class qkc {
-    public float a;
-    public float b;
-    public float c;
+    public static final Pattern b = Pattern.compile("\\AA[\\w-]{38}\\z");
+    public static qkc c;
+    public final fje a;
 
-    public qkc(float f) {
-        d(f);
+    public qkc(fje fjeVar) {
+        this.a = fjeVar;
     }
 
-    public final boolean a(float f) {
-        float f2 = this.b;
-        float A = tg4.A(this.c, f2, f, f2);
-        if (this.a != A) {
-            this.a = A;
-            return true;
+    public final boolean a(lb0 lb0Var) {
+        if (!TextUtils.isEmpty(lb0Var.c)) {
+            this.a.getClass();
+            if (lb0Var.f + lb0Var.e < (System.currentTimeMillis() / 1000) + 3600) {
+                return true;
+            }
+            return false;
         }
-        return false;
-    }
-
-    public final boolean b(float f) {
-        if (this.c != f) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void c(boolean z) {
-        if (z) {
-            float f = this.c;
-            this.a = f;
-            this.b = f;
-            return;
-        }
-        this.b = this.a;
-    }
-
-    public final void d(float f) {
-        this.b = f;
-        this.c = f;
-        this.a = f;
+        return true;
     }
 }

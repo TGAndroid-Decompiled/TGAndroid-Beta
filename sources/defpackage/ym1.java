@@ -1,29 +1,44 @@
 package defpackage;
-public final class ym1 implements Runnable {
-    public final byte a;
-    public final bw1 b;
-    public final long c;
-    public final long d;
 
-    public ym1(bw1 bw1Var, long j, long j2, byte b) {
+import android.animation.ValueAnimator;
+public final class ym1 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final gw1 b;
+
+    public ym1(gw1 gw1Var, byte b) {
         this.a = b;
-        this.b = bw1Var;
-        this.c = j;
-        this.d = j2;
+        this.b = gw1Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        long j = this.d;
-        long j2 = this.c;
-        bw1 bw1Var = this.b;
+        gw1 gw1Var = this.b;
         switch (b) {
             case 0:
-                bw1Var.U9(j2, j);
+                gw1Var.x3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gw1Var.Vc();
+                return;
+            case 1:
+                gw1Var.db = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gw1Var.N7();
+                return;
+            case 2:
+                gw1Var.db = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gw1Var.N7();
+                return;
+            case 3:
+                gw1Var.x3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gw1Var.Vc();
                 return;
             default:
-                bw1Var.s9(j2, j);
+                gw1Var.c9 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                uu1 uu1Var = gw1Var.m1;
+                if (uu1Var != null) {
+                    uu1Var.invalidate();
+                    gw1Var.A0.invalidate();
+                    return;
+                }
                 return;
         }
     }

@@ -1,50 +1,14 @@
 package defpackage;
+public final class zc9 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class zc9 extends Drawable {
-    public final Paint a = new Paint(1);
-    public final View b;
-    final Path c;
-    public final RectF d;
-    public final td9 e;
-
-    public zc9(td9 td9Var, View view, Path path, RectF rectF) {
-        this.e = td9Var;
-        this.b = view;
-        this.c = path;
-        this.d = rectF;
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        View view = this.b;
-        canvas.translate(-view.getX(), -view.getY());
-        canvas.clipPath(this.c);
-        int v0 = lvb.v0(lvb.d6, this.e.o2);
-        Paint paint = this.a;
-        paint.setColor(mo2.o(v0, paint.getAlpha()));
-        canvas.drawRect(this.d, paint);
-        canvas.restore();
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public zc9(float f, float f2, float f3, float f4) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+        this.d = f4;
     }
 }

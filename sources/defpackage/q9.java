@@ -1,19 +1,67 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-public abstract class q9 {
-    public static final Class a;
-    public static final Field b;
-    public static final Field c;
-    public static final Method d;
-    public static final Method e;
-    public static final Method f;
-    public static final Handler g = new Handler(Looper.getMainLooper());
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
+import android.util.Log;
+public final class q9 implements Application.ActivityLifecycleCallbacks {
+    public Object a;
+    public Activity b;
+    public final int c;
+    public boolean d = false;
+    public boolean e = false;
+    public boolean f = false;
 
-    static {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q9.<clinit>():void");
+    public q9(Activity activity) {
+        this.b = activity;
+        this.c = activity.hashCode();
+    }
+
+    @Override
+    public final void onActivityDestroyed(Activity activity) {
+        if (this.b == activity) {
+            this.b = null;
+            this.e = true;
+        }
+    }
+
+    @Override
+    public final void onActivityPaused(Activity activity) {
+        if (this.e && !this.f && !this.d) {
+            Object obj = this.a;
+            try {
+                Object obj2 = r9.c.get(activity);
+                if (obj2 == obj && activity.hashCode() == this.c) {
+                    r9.g.postAtFrontOfQueue(new xyd(r9.b.get(activity), obj2, (byte) 2));
+                    this.f = true;
+                    this.a = null;
+                }
+            } catch (Throwable th) {
+                Log.e("ActivityRecreator", "Exception while fetching field values", th);
+            }
+        }
+    }
+
+    @Override
+    public final void onActivityStarted(Activity activity) {
+        if (this.b == activity) {
+            this.d = true;
+        }
+    }
+
+    @Override
+    public final void onActivityResumed(Activity activity) {
+    }
+
+    @Override
+    public final void onActivityStopped(Activity activity) {
+    }
+
+    @Override
+    public final void onActivityCreated(Activity activity, Bundle bundle) {
+    }
+
+    @Override
+    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
     }
 }

@@ -1,52 +1,50 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Arrays;
-public final class di5 {
-    public static final byte[] f = {0, 0, 1};
-    public int a;
-    public int b;
-    public boolean c;
-    public byte d;
-    public Serializable e;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class di5 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final fi5 b;
 
-    public final ba0 a() {
-        String str;
-        if (this.d == 7 && (str = (String) this.e) != null) {
-            return new ba0(this.a, this.b, str, this.c);
-        }
-        StringBuilder sb = new StringBuilder();
-        if (((String) this.e) == null) {
-            sb.append(" processName");
-        }
-        if ((this.d & 1) == 0) {
-            sb.append(" pid");
-        }
-        if ((this.d & 2) == 0) {
-            sb.append(" importance");
-        }
-        if ((this.d & 4) == 0) {
-            sb.append(" defaultProcess");
-        }
-        xob.c(zt2.n("Missing required properties:", sb));
-        return null;
+    public di5(fi5 fi5Var, byte b) {
+        this.a = b;
+        this.b = fi5Var;
     }
 
-    public final void b(int i, int i2, byte[] bArr) {
-        if (!this.c) {
-            return;
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        fi5 fi5Var = this.b;
+        switch (b) {
+            case 0:
+                if (fi5Var.c0 == animator) {
+                    fi5Var.c0 = null;
+                    fi5Var.b();
+                    return;
+                }
+                return;
+            default:
+                if (fi5Var.b0 == animator) {
+                    fi5Var.b0 = null;
+                    return;
+                }
+                return;
         }
-        int i3 = i2 - i;
-        byte[] bArr2 = (byte[]) this.e;
-        int length = bArr2.length;
-        int i4 = this.a + i3;
-        byte[] bArr3 = bArr2;
-        if (length < i4) {
-            ?? copyOf = Arrays.copyOf(bArr2, i4 << 1);
-            this.e = copyOf;
-            bArr3 = copyOf;
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 1:
+                ei5 ei5Var = this.b.a0;
+                if (ei5Var != null) {
+                    ((zh8) ei5Var).a.f0.requestLayout();
+                    return;
+                }
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
         }
-        System.arraycopy(bArr, i, bArr3, this.a, i3);
-        this.a += i3;
     }
 }

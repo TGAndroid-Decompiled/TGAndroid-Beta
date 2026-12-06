@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class y4 extends ryd {
+public abstract class y4 extends wyd {
 }

@@ -1,28 +1,28 @@
 package defpackage;
 
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 public final class df7 implements Runnable {
     public final byte a;
-    public final wg7 b;
-    public final TLRPC.TL_error c;
+    public final qh7 b;
+    public final TLRPC.Updates c;
+    public final boolean d;
 
-    public df7(wg7 wg7Var, TLRPC.TL_error tL_error, byte b) {
+    public df7(qh7 qh7Var, TLRPC.Updates updates, boolean z, byte b) {
         this.a = b;
-        this.b = wg7Var;
-        this.c = tL_error;
+        this.b = qh7Var;
+        this.c = updates;
+        this.d = z;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        wg7 wg7Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                wg7Var.b(tL_error);
+                Utilities.d.b(new df7(this.b, this.c, this.d, (byte) 1));
                 return;
             default:
-                wg7Var.b(tL_error);
+                this.b.Z3(this.c, this.d);
                 return;
         }
     }

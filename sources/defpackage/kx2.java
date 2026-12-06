@@ -1,62 +1,30 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPPendingCall;
-public final class kx2 implements nt7 {
-    public final byte a;
-    public final Object b;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class kx2 {
+    public int a;
+    public String b;
+    public String c;
+    public boolean d;
+    public final ArrayList e = new ArrayList(4);
+    public final ArrayList f = new ArrayList(4);
+    public final ArrayList g = new ArrayList(4);
+    public final ArrayList h = new ArrayList(4);
+    public String i;
+    public String j;
+    public boolean k;
+    public int l;
+    public TLRPC.User m;
 
-    public kx2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
-        wa waVar;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                a40 a40Var = (a40) obj;
-                if (i == 25) {
-                    a40Var.o(false);
-                    return;
-                }
-                return;
-            case 1:
-                bub bubVar = (bub) obj;
-                if (i == 265) {
-                    bubVar.getTextView().invalidate();
-                    return;
-                }
-                return;
-            case 2:
-                ((dy0) obj).invalidate();
-                return;
-            case 3:
-                z69 z69Var = (z69) obj;
-                if (objArr.length > 1 && objArr[1] == z69Var.k2) {
-                    z69Var.y0();
-                    return;
-                }
-                return;
-            case 4:
-                orb orbVar = (orb) obj;
-                if (i == 259) {
-                    pl.e3(new icb(orbVar, (byte) 23));
-                    return;
-                }
-                return;
-            case 5:
-                VoIPPendingCall.b((VoIPPendingCall) obj, i, i2, objArr);
-                return;
-            default:
-                f2d f2dVar = (f2d) obj;
-                if (!f2dVar.r && (waVar = f2dVar.a) != null) {
-                    waVar.g3.O(true);
-                    return;
-                }
-                return;
+    public static String a(String str, String str2) {
+        if (!TextUtils.isEmpty(str)) {
+            return str.substring(0, 1);
         }
+        if (!TextUtils.isEmpty(str2)) {
+            return str2.substring(0, 1);
+        }
+        return "#";
     }
 }

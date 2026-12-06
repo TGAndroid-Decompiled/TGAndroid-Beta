@@ -1,31 +1,21 @@
 package defpackage;
-public final class u6b implements Runnable {
-    public final byte a;
-    public final k7b b;
 
-    public u6b(k7b k7bVar, byte b) {
-        this.a = b;
-        this.b = k7bVar;
+import android.content.Context;
+import android.view.View;
+public final class u6b extends xfc {
+    public static final int b = 0;
+
+    static {
+        xfc.h(new xfc());
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        k7b k7bVar = this.b;
-        switch (b) {
-            case 0:
-                k7bVar.J1 = true;
-                k7bVar.z0(null);
-                pl.f3(new u6b(k7bVar, (byte) 1), 240L);
-                return;
-            case 1:
-                k7bVar.dismiss();
-                return;
-            default:
-                z6b z6bVar = k7bVar.o1;
-                z6bVar.G = false;
-                z6bVar.invalidate();
-                return;
-        }
+    public final void b(android.view.View r32, defpackage.yfc r33, boolean r34, defpackage.hhc r35, defpackage.mhc r36) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u6b.b(android.view.View, yfc, boolean, hhc, mhc):void");
+    }
+
+    @Override
+    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
+        return new v6b(i, nvbVar, context);
     }
 }

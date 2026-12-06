@@ -1,40 +1,70 @@
 package defpackage;
 
-import android.animation.ObjectAnimator;
-public final class u21 implements x21 {
-    public long a;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+public abstract class u21 extends d31 {
+    private t21 button;
+    private int childrenMeasuredWidth;
+    nvb resourcesProvider;
+    public s31 timerView;
+    private boolean wrapWidth;
 
-    public u21(e97 e97Var) {
-        this.a = e97.B0(e97Var.k);
-        e97Var.f1();
+    public u21(Context context, nvb nvbVar) {
+        super(context, nvbVar);
+        this.resourcesProvider = nvbVar;
+    }
+
+    public t21 getButton() {
+        return this.button;
     }
 
     @Override
-    public final void D(y21 y21Var, i21 i21Var, j21 j21Var, tw twVar) {
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(y21Var, y21.IN_OUT_OFFSET_Y2, y21Var.getHeight());
-        ofFloat.setDuration(175L);
-        ofFloat.setInterpolator(hv3.c);
-        ofFloat.addListener(new v5(i21Var, j21Var, false, (byte) 6));
-        ofFloat.addUpdateListener(new tk(twVar, y21Var, (byte) 4));
-        ofFloat.start();
-    }
-
-    public final boolean a(hn6 hn6Var) {
-        if (hn6Var.b == this.a && fn5.c(hn6Var)) {
-            return true;
+    public void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
+        t21 t21Var = this.button;
+        if (t21Var != null && view != t21Var) {
+            i2 = f10.A(12.0f, t21Var.getMeasuredWidth(), i2);
         }
-        return false;
+        super.measureChildWithMargins(view, i, i2, i3, i4);
+        if (view != this.button) {
+            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
+            this.childrenMeasuredWidth = Math.max(this.childrenMeasuredWidth, view.getMeasuredWidth() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin);
+        }
     }
 
     @Override
-    public final void c(y21 y21Var, i21 i21Var, ts0 ts0Var, j62 j62Var) {
-        y21Var.setInOutOffset(y21Var.getMeasuredHeight());
-        j62Var.accept(Float.valueOf(y21Var.getTranslationY()));
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(y21Var, y21.IN_OUT_OFFSET_Y2, 0.0f);
-        ofFloat.setDuration(this.a);
-        ofFloat.setInterpolator(hv3.d);
-        ofFloat.addListener(new v5(i21Var, ts0Var, false, (byte) 5));
-        ofFloat.addUpdateListener(new tk(j62Var, y21Var, (byte) 5));
-        ofFloat.start();
+    public void onMeasure(int i, int i2) {
+        this.childrenMeasuredWidth = 0;
+        if (this.wrapWidth) {
+            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), Integer.MIN_VALUE);
+        }
+        super.onMeasure(i, i2);
+        if (this.button != null && View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            setMeasuredDimension(this.button.getMeasuredWidth() + this.childrenMeasuredWidth, getMeasuredHeight());
+        }
+    }
+
+    public void setButton(t21 t21Var) {
+        t21 t21Var2 = this.button;
+        if (t21Var2 != null) {
+            removeCallback(t21Var2);
+            removeView(this.button);
+        }
+        this.button = t21Var;
+        if (t21Var != null) {
+            addCallback(t21Var);
+            addView(t21Var, 0, n0f.h(-2.0f, -2.0f, 8388629));
+        }
+    }
+
+    public void setTimer() {
+        s31 s31Var = new s31(getContext(), this.resourcesProvider);
+        this.timerView = s31Var;
+        s31Var.b = 5000L;
+        addView(s31Var, n0f.i(20.0f, 20.0f, 8388627, 21.0f, 0.0f, 21.0f, 0.0f));
+    }
+
+    public void setWrapWidth() {
+        this.wrapWidth = true;
     }
 }

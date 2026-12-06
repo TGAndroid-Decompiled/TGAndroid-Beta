@@ -1,9 +1,16 @@
 package defpackage;
 
-import com.google.firebase.components.ComponentRegistrar;
-import java.util.List;
+import java.util.Set;
 public interface ls2 {
-    public static final k32 q = new k32((byte) 29);
+    Object b(Class cls);
 
-    List f(ComponentRegistrar componentRegistrar);
+    Set c(l79 l79Var);
+
+    v39 e(Class cls);
+
+    n08 h(l79 l79Var);
+
+    v39 i(l79 l79Var);
+
+    Object j(l79 l79Var);
 }

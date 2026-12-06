@@ -1,74 +1,23 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.nio.charset.Charset;
-public final class c9f {
-    public static final c9f c = new c9f();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final ng9 a = new ng9((byte) 2);
-
-    public final u9f a(Class cls) {
-        boolean z;
-        u9f l;
-        Class cls2;
-        Charset charset = e1f.a;
-        if (cls != null) {
-            ConcurrentHashMap concurrentHashMap = this.b;
-            u9f u9fVar = (u9f) concurrentHashMap.get(cls);
-            if (u9fVar == null) {
-                Class cls3 = caf.a;
-                if (!l0f.class.isAssignableFrom(cls) && (cls2 = caf.a) != null && !cls2.isAssignableFrom(cls)) {
-                    zf6.i("Message classes must extend GeneratedMessage or GeneratedMessageLite");
-                    return null;
-                }
-                p9f zzb = ((t5f) this.a.b).zzb(cls);
-                if ((zzb.d & 2) == 2) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (z) {
-                    if (l0f.class.isAssignableFrom(cls)) {
-                        l = new v7f(caf.d, dye.a, zzb.a);
-                    } else {
-                        jcf jcfVar = caf.b;
-                        uxe uxeVar = dye.b;
-                        if (uxeVar != null) {
-                            l = new v7f(jcfVar, uxeVar, zzb.a);
-                        } else {
-                            xob.c("Protobuf runtime is not correctly loaded.");
-                            return null;
-                        }
-                    }
-                } else if (l0f.class.isAssignableFrom(cls)) {
-                    if ((zzb.d & 1) == 1) {
-                        l = o7f.l(zzb, m8f.b, x3f.b, caf.d, dye.a, s6f.b);
-                    } else {
-                        l = o7f.l(zzb, m8f.b, x3f.b, caf.d, null, s6f.b);
-                    }
-                } else if ((zzb.d & 1) == 1) {
-                    q8f q8fVar = m8f.a;
-                    h4f h4fVar = x3f.a;
-                    jcf jcfVar2 = caf.b;
-                    uxe uxeVar2 = dye.b;
-                    if (uxeVar2 != null) {
-                        l = o7f.l(zzb, q8fVar, h4fVar, jcfVar2, uxeVar2, s6f.a);
-                    } else {
-                        xob.c("Protobuf runtime is not correctly loaded.");
-                        return null;
-                    }
-                } else {
-                    l = o7f.l(zzb, m8f.a, x3f.a, caf.c, null, s6f.a);
-                }
-                u9f u9fVar2 = (u9f) concurrentHashMap.putIfAbsent(cls, l);
-                if (u9fVar2 != null) {
-                    return u9fVar2;
-                }
-                return l;
-            }
-            return u9fVar;
+import java.util.Date;
+import org.json.JSONObject;
+public abstract class c9f {
+    public static ou9 a(String str) {
+        String str2;
+        JSONObject jSONObject = new JSONObject(str);
+        String a = b8f.a(jSONObject.getString("id"));
+        long j = jSONObject.getLong("created");
+        jSONObject.getBoolean("livemode");
+        if ("card".equals(b8f.a(jSONObject.getString("type")))) {
+            str2 = "card";
+        } else {
+            str2 = null;
         }
-        b8d.i("messageType");
-        return null;
+        Boolean valueOf = Boolean.valueOf(jSONObject.getBoolean("used"));
+        JSONObject jSONObject2 = jSONObject.getJSONObject("card");
+        fe1 fe1Var = new fe1(null, Integer.valueOf(jSONObject2.getInt("exp_month")), Integer.valueOf(jSONObject2.getInt("exp_year")), null, b8f.a(jSONObject2.optString("name")), b8f.a(jSONObject2.optString("address_line1")), b8f.a(jSONObject2.optString("address_line2")), b8f.a(jSONObject2.optString("address_city")), b8f.a(jSONObject2.optString("address_state")), b8f.a(jSONObject2.optString("address_zip")), b8f.a(jSONObject2.optString("address_country")), d8f.a(b8f.a(jSONObject2.optString("brand"))), b8f.a(jSONObject2.optString("last4")), b8f.a(jSONObject2.optString("fingerprint")), d8f.b(b8f.a(jSONObject2.optString("funding"))), b8f.a(jSONObject2.optString("country")), b8f.a(jSONObject2.optString("currency")));
+        new Date(j * 1000);
+        return new ou9(a, valueOf, fe1Var, str2);
     }
 }

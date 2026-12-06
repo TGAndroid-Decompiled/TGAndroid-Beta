@@ -1,135 +1,118 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class s31 extends o21 implements evb {
-    public final hvb a;
-    public Runnable b;
-    public Runnable c;
-    public u31 d;
-    public final TextView e;
-    public boolean f;
-    public final Drawable h;
-    public final Drawable n;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+public class s31 extends View {
+    public final Paint a;
+    public long b;
+    public int c;
+    public String d;
+    public int e;
+    public StaticLayout f;
+    public StaticLayout h;
+    public int n;
+    public float r;
+    public final TextPaint s;
+    public long w;
+    public final RectF x;
 
-    public s31(hvb hvbVar, Context context, boolean z, boolean z2) {
+    public s31(Context context, nvb nvbVar) {
         super(context);
-        int w0;
-        float f;
-        float f2;
-        this.a = hvbVar;
-        int i = lvb.xj;
-        if (hvbVar != null) {
-            w0 = hvbVar.i(i);
+        this.r = 1.0f;
+        this.x = new RectF();
+        TextPaint textPaint = new TextPaint(1);
+        this.s = textPaint;
+        textPaint.setTextSize(ul.M(12.0f));
+        textPaint.setTypeface(ul.p1("fonts/num.otf"));
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(ul.M(2.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        setColor(svb.w0(svb.wj, nvbVar));
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        long j;
+        int i;
+        String valueOf;
+        super.onDraw(canvas);
+        if (this.b > 0) {
+            i = (int) Math.ceil(((float) j) / 1000.0f);
         } else {
-            w0 = lvb.w0(null, i, false);
+            i = 0;
         }
-        if (z) {
-            TextView textView = new TextView(context);
-            this.e = textView;
-            textView.setBackground(lvb.f0((w0 & 16777215) | 419430400, 7, -1));
-            this.h = textView.getBackground();
-            zt2.s(textView, 1, 14.0f);
-            xq8.x(textView, i, hvbVar, null, 2131743481);
-            textView.setGravity(16);
-            if (z2) {
-                f = 34.0f;
+        RectF rectF = this.x;
+        rectF.set(ul.M(1.0f), ul.M(1.0f), getMeasuredWidth() - ul.M(1.0f), getMeasuredHeight() - ul.M(1.0f));
+        int i2 = this.c;
+        TextPaint textPaint = this.s;
+        if (i2 != i) {
+            this.c = i;
+            this.d = String.valueOf(Math.max(0, i));
+            StaticLayout staticLayout = this.f;
+            if (staticLayout != null) {
+                this.h = staticLayout;
+                this.r = 0.0f;
+                this.n = this.e;
+            }
+            this.e = (int) Math.ceil(textPaint.measureText(valueOf));
+            this.f = new StaticLayout(this.d, textPaint, Integer.MAX_VALUE, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        }
+        float f = this.r;
+        if (f < 1.0f) {
+            float f2 = f + 0.10666667f;
+            this.r = f2;
+            if (f2 > 1.0f) {
+                this.r = 1.0f;
             } else {
-                f = 12.0f;
-            }
-            if (ag6.a0) {
-                f2 = 12.0f;
-            } else {
-                f2 = f;
-                f = 12.0f;
-            }
-            abf.a(textView, f2, 8.0f, f, 8.0f);
-            addView(textView, j0f.i(-2.0f, -2.0f, 16, 8.0f, 0.0f, 8.0f, 0.0f));
-        }
-        if (z2) {
-            ImageView imageView = new ImageView(getContext());
-            imageView.setImageResource(2131231006);
-            jwb.s(imageView, i, hvbVar, PorterDuff.Mode.MULTIPLY);
-            if (!z) {
-                imageView.setBackground(lvb.f0((w0 & 16777215) | 419430400, 1, -1));
-                this.n = imageView.getBackground();
-            }
-            abf.a(imageView, 0.0f, 12.0f, 0.0f, 12.0f);
-            addView(imageView, j0f.h(56.0f, 48.0f, 16));
-        }
-        setOnClickListener(new k1(this, (byte) 24));
-    }
-
-    @Override
-    public final void c() {
-        this.d = null;
-        Runnable runnable = this.c;
-        if (runnable != null && !this.f) {
-            runnable.run();
-        }
-    }
-
-    @Override
-    public final void d(u31 u31Var) {
-        this.d = u31Var;
-    }
-
-    public final void e(String str) {
-        TextView textView = this.e;
-        if (textView != null) {
-            textView.setText(str);
-        }
-    }
-
-    public final void f() {
-        if (this.d != null) {
-            this.f = true;
-            Runnable runnable = this.b;
-            if (runnable != null) {
-                runnable.run();
-            }
-            u31 u31Var = this.d;
-            if (u31Var != null) {
-                u31Var.b();
+                invalidate();
             }
         }
-    }
-
-    @Override
-    public final void updateColors() {
-        int w0;
-        Drawable drawable;
-        try {
-            int i = lvb.xj;
-            hvb hvbVar = this.a;
-            if (hvbVar != null) {
-                w0 = hvbVar.i(i);
-            } else {
-                w0 = lvb.w0(null, i, false);
+        int alpha = textPaint.getAlpha();
+        if (this.h != null) {
+            float f3 = this.r;
+            if (f3 < 1.0f) {
+                textPaint.setAlpha((int) ((1.0f - f3) * alpha));
+                canvas.save();
+                canvas.translate(rectF.centerX() - (this.n / 2.0f), ((ul.M(10.0f) * this.r) + (rectF.centerY() - (this.h.getHeight() / 2.0f))) - ul.M(0.5f));
+                this.h.draw(canvas);
+                textPaint.setAlpha(alpha);
+                canvas.restore();
             }
-            int i2 = (w0 & 16777215) | 419430400;
-            TextView textView = this.e;
-            if (textView != null && (drawable = this.h) != null && textView.getBackground() == drawable) {
-                lvb.F1(drawable, i2, true);
-            }
-            Drawable drawable2 = this.n;
-            if (drawable2 != null) {
-                lvb.F1(drawable2, i2, true);
-            }
-        } catch (Exception e) {
-            ef4.g(e, true);
         }
+        if (this.f != null) {
+            float f4 = this.r;
+            if (f4 != 1.0f) {
+                textPaint.setAlpha((int) (alpha * f4));
+            }
+            canvas.save();
+            canvas.translate(rectF.centerX() - (this.e / 2.0f), ez6.B(1.0f, this.r, ul.M(10.0f), rectF.centerY() - (this.f.getHeight() / 2.0f)) - ul.M(0.5f));
+            this.f.draw(canvas);
+            if (this.r != 1.0f) {
+                textPaint.setAlpha(alpha);
+            }
+            canvas.restore();
+        }
+        canvas.drawArc(rectF, -90.0f, (((float) Math.max(0L, this.b)) / 5000.0f) * (-360.0f), false, this.a);
+        if (this.w != 0) {
+            long currentTimeMillis = System.currentTimeMillis();
+            this.b -= currentTimeMillis - this.w;
+            this.w = currentTimeMillis;
+        } else {
+            this.w = System.currentTimeMillis();
+        }
+        invalidate();
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    public s31(hvb hvbVar, Context context, boolean z) {
-        this(hvbVar, context, z, !z);
+    public void setColor(int i) {
+        this.s.setColor(i);
+        this.a.setColor(i);
     }
 }

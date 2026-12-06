@@ -1,15 +1,17 @@
 package defpackage;
-public final class zpe implements gx7 {
+public final class zpe implements nx7 {
     public static final zpe a = new Object();
-    public static final ud4 b = new ud4("maxLabels", a10.n(wub.r(jxd.class, new bwd(1))));
-    public static final ud4 c = new ud4("confidenceThreshold", a10.n(wub.r(jxd.class, new bwd(2))));
-    public static final ud4 d = new ud4("customLocalModelOptions", a10.n(wub.r(jxd.class, new bwd(3))));
+
+    static {
+        pvb.y(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, pvb.t(pvb.p(kvd.class, new ftd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
 
     @Override
     public final void a(Object obj, Object obj2) {
-        hx7 hx7Var = (hx7) obj2;
-        hx7Var.a(b, null);
-        hx7Var.a(c, ((haf) obj).a);
-        hx7Var.a(d, null);
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

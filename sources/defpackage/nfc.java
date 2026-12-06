@@ -1,64 +1,99 @@
 package defpackage;
+public abstract class nfc {
+    public static final xu5 a = new xu5("UNDEFINED");
+    public static final xu5 b = new xu5("REUSABLE_CLAIMED");
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Typeface;
-import android.text.style.ReplacementSpan;
-public final class nfc extends ReplacementSpan {
-    public final uz3 b;
-    public final Paint.FontMetricsInt a = new Paint.FontMetricsInt();
-    public float c = 1.0f;
-
-    public nfc(uz3 uz3Var) {
-        s4f.a(uz3Var, "metadata cannot be null");
-        this.b = uz3Var;
+    public static void a(int i, Object obj) {
+        if (obj != null && !b(i, obj)) {
+            ClassCastException classCastException = new ClassCastException(xg4.y(obj.getClass().getName(), " cannot be cast to ", to9.k(i, "kotlin.jvm.functions.Function")));
+            dw5.d(classCastException, nfc.class.getName());
+            throw classCastException;
+        }
     }
 
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        lz3.a().getClass();
-        uz3 uz3Var = this.b;
-        ofa ofaVar = uz3Var.b;
-        Typeface typeface = paint.getTypeface();
-        paint.setTypeface((Typeface) ofaVar.d);
-        int i6 = uz3Var.a << 1;
-        canvas.drawText((char[]) ofaVar.b, i6, 2, f, i4, paint);
-        paint.setTypeface(typeface);
+    public static boolean b(int i, Object obj) {
+        int i2;
+        if (obj instanceof pv4) {
+            if (obj instanceof yv4) {
+                i2 = ((yv4) obj).getArity();
+            } else if (obj instanceof yu4) {
+                i2 = 0;
+            } else if (obj instanceof av4) {
+                i2 = 1;
+            } else if (obj instanceof ov4) {
+                i2 = 2;
+            } else if (obj instanceof qv4) {
+                i2 = 3;
+            } else {
+                i2 = -1;
+            }
+            if (i2 == i) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        short s;
-        Paint.FontMetricsInt fontMetricsInt2 = this.a;
-        paint.getFontMetricsInt(fontMetricsInt2);
-        float abs = Math.abs(fontMetricsInt2.descent - fontMetricsInt2.ascent) * 1.0f;
-        uz3 uz3Var = this.b;
-        ok7 b = uz3Var.b();
-        int a = b.a(14);
-        short s2 = 0;
-        if (a != 0) {
-            s = b.b.getShort(a + b.a);
-        } else {
-            s = 0;
+    public static final void c(bz2 bz2Var, Object obj) {
+        Object tr2Var;
+        ugc ugcVar;
+        if (bz2Var instanceof fr3) {
+            fr3 fr3Var = (fr3) bz2Var;
+            rz2 rz2Var = fr3Var.d;
+            cz2 cz2Var = fr3Var.e;
+            Throwable a2 = jl9.a(obj);
+            if (a2 == null) {
+                tr2Var = obj;
+            } else {
+                tr2Var = new tr2(a2, false);
+            }
+            if (rz2Var.d(cz2Var.getContext())) {
+                fr3Var.f = tr2Var;
+                fr3Var.c = 1;
+                rz2Var.c(cz2Var.getContext(), fr3Var);
+                return;
+            }
+            e74 a3 = xyb.a();
+            if (a3.c >= 4294967296L) {
+                fr3Var.f = tr2Var;
+                fr3Var.c = 1;
+                ct ctVar = a3.e;
+                if (ctVar == null) {
+                    ctVar = new ct();
+                    a3.e = ctVar;
+                }
+                ctVar.addLast(fr3Var);
+                return;
+            }
+            a3.g(true);
+            try {
+                rz5 rz5Var = (rz5) cz2Var.getContext().get(zj5.c);
+                if (rz5Var != null && !rz5Var.isActive()) {
+                    fr3Var.resumeWith(i6f.a(rz5Var.getCancellationException()));
+                } else {
+                    Object obj2 = fr3Var.h;
+                    oz2 context = cz2Var.getContext();
+                    Object c = qqd.c(context, obj2);
+                    if (c != qqd.a) {
+                        ugcVar = jme.c(cz2Var, context, c);
+                    } else {
+                        ugcVar = null;
+                    }
+                    cz2Var.resumeWith(obj);
+                    if (ugcVar == null || ugcVar.S()) {
+                        qqd.a(context, c);
+                    }
+                }
+                do {
+                } while (a3.i());
+            } finally {
+                try {
+                    return;
+                } finally {
+                }
+            }
+            return;
         }
-        this.c = abs / s;
-        ok7 b2 = uz3Var.b();
-        int a2 = b2.a(14);
-        if (a2 != 0) {
-            b2.b.getShort(a2 + b2.a);
-        }
-        ok7 b3 = uz3Var.b();
-        int a3 = b3.a(12);
-        if (a3 != 0) {
-            s2 = b3.b.getShort(a3 + b3.a);
-        }
-        short s3 = (short) (s2 * this.c);
-        if (fontMetricsInt != null) {
-            fontMetricsInt.ascent = fontMetricsInt2.ascent;
-            fontMetricsInt.descent = fontMetricsInt2.descent;
-            fontMetricsInt.top = fontMetricsInt2.top;
-            fontMetricsInt.bottom = fontMetricsInt2.bottom;
-        }
-        return s3;
+        bz2Var.resumeWith(obj);
     }
 }

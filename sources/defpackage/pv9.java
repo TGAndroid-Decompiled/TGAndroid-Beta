@@ -1,24 +1,36 @@
 package defpackage;
 
 import android.content.Context;
-import java.io.File;
-public final class pv9 {
-    public final Context a;
-    public final yu5 b;
-    public File c;
-    public rv9 d;
-    public wv9 e;
-    public sv9 f;
-    public tv9 g;
-    public int h;
-    public boolean i = true;
-    public boolean j;
-    public yi4 k;
-    public srb l;
-    public x35 m;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import org.telegram.messenger.camera.CameraView;
+public final class pv9 extends CameraView {
+    private final Path a;
+    public final qv9 b;
 
-    public pv9(Context context, yu5 yu5Var) {
-        this.a = context;
-        this.b = yu5Var;
+    public pv9(qv9 qv9Var, Context context) {
+        super(context, true, false);
+        this.b = qv9Var;
+        this.a = new Path();
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        this.a.rewind();
+        this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth() / 2.0f, getHeight() / 2.0f), Path.Direction.CW);
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void receivedAmplitude(double d) {
+        ((cd1) this.b).G.setAmplitude(d);
+    }
+
+    @Override
+    public final boolean square() {
+        return true;
     }
 }

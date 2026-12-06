@@ -1,13 +1,16 @@
 package defpackage;
 
-import android.hardware.biometrics.BiometricPrompt;
-import android.security.identity.IdentityCredential;
-public abstract class i63 {
-    public static BiometricPrompt.CryptoObject a(IdentityCredential identityCredential) {
-        return new BiometricPrompt.CryptoObject(identityCredential);
+import android.media.MediaCodec;
+public final class i63 {
+    public final MediaCodec.CryptoInfo a;
+    public final MediaCodec.CryptoInfo.Pattern b = a3.b();
+
+    public i63(MediaCodec.CryptoInfo cryptoInfo) {
+        this.a = cryptoInfo;
     }
 
-    public static IdentityCredential b(BiometricPrompt.CryptoObject cryptoObject) {
-        return cryptoObject.getIdentityCredential();
+    public final void a(int i, int i2) {
+        this.b.set(i, i2);
+        this.a.setPattern(this.b);
     }
 }

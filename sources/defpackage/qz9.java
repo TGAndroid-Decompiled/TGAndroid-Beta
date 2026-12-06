@@ -1,81 +1,90 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class qz9 extends h2 {
-    public static final qj4 n;
-    public static final qj4 r;
-    public static final qj4 s;
-    public static final qj4 w;
-    public long e;
-    public long[] f;
-    public int h;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.WeakHashMap;
+public class qz9 implements Iterable {
+    public nz9 a;
+    public nz9 b;
+    public final WeakHashMap c = new WeakHashMap();
+    public int d = 0;
 
-    static {
-        ua4 ua4Var = new ua4(qz9.class, "SampleSizeBox.java");
-        n = ua4Var.e(ua4Var.d("getSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
-        ua4Var.e(ua4Var.d("setSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "long", "sampleSize", "void"));
-        ua4Var.e(ua4Var.d("getSampleSizeAtIndex", "com.coremedia.iso.boxes.SampleSizeBox", "int", "index", "long"));
-        r = ua4Var.e(ua4Var.d("getSampleCount", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
-        ua4Var.e(ua4Var.d("getSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "[J"));
-        s = ua4Var.e(ua4Var.d("setSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "[J", "sampleSizes", "void"));
-        w = ua4Var.e(ua4Var.d("toString", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "java.lang.String"));
+    public final boolean equals(java.lang.Object r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qz9.equals(java.lang.Object):boolean");
     }
 
-    @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.e = lye.g(byteBuffer);
-        int a = u3e.a(lye.g(byteBuffer));
-        this.h = a;
-        if (this.e == 0) {
-            this.f = new long[a];
-            for (int i = 0; i < this.h; i++) {
-                this.f[i] = lye.g(byteBuffer);
+    public nz9 h(Object obj) {
+        nz9 nz9Var = this.a;
+        while (nz9Var != null && !nz9Var.a.equals(obj)) {
+            nz9Var = nz9Var.c;
+        }
+        return nz9Var;
+    }
+
+    public final int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
+        while (true) {
+            mz9 mz9Var = (mz9) it;
+            if (mz9Var.hasNext()) {
+                i += ((Map.Entry) mz9Var.next()).hashCode();
+            } else {
+                return i;
             }
         }
     }
 
-    @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt((int) this.e);
-        if (this.e == 0) {
-            byteBuffer.putInt(this.f.length);
-            long[] jArr = this.f;
-            for (long j : jArr) {
-                byteBuffer.putInt((int) j);
-            }
-            return;
+    public Object i(Object obj) {
+        nz9 h = h(obj);
+        if (h == null) {
+            return null;
         }
-        byteBuffer.putInt(this.h);
-    }
-
-    @Override
-    public final long getContentSize() {
-        int i;
-        if (this.e == 0) {
-            i = this.f.length << 2;
+        this.d--;
+        WeakHashMap weakHashMap = this.c;
+        if (!weakHashMap.isEmpty()) {
+            for (pz9 pz9Var : weakHashMap.keySet()) {
+                pz9Var.a(h);
+            }
+        }
+        nz9 nz9Var = h.d;
+        nz9 nz9Var2 = h.c;
+        if (nz9Var != null) {
+            nz9Var.c = nz9Var2;
         } else {
-            i = 0;
+            this.a = nz9Var2;
         }
-        return i + 12;
+        nz9 nz9Var3 = h.c;
+        if (nz9Var3 != null) {
+            nz9Var3.d = nz9Var;
+        } else {
+            this.b = nz9Var;
+        }
+        h.c = null;
+        h.d = null;
+        return h.b;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        mz9 mz9Var = new mz9(this.a, this.b, (byte) 0);
+        this.c.put(mz9Var, Boolean.FALSE);
+        return mz9Var;
     }
 
     public final String toString() {
-        int length;
-        s6d b = ua4.b(w, this, this);
-        qi9.a().getClass();
-        qi9.b(b);
-        StringBuilder sb = new StringBuilder("SampleSizeBox[sampleSize=");
-        cq1.s(ua4.b(n, this, this));
-        sb.append(this.e);
-        sb.append(";sampleCount=");
-        cq1.s(ua4.b(r, this, this));
-        if (this.e > 0) {
-            length = this.h;
-        } else {
-            length = this.f.length;
+        StringBuilder sb = new StringBuilder("[");
+        Iterator it = iterator();
+        while (true) {
+            mz9 mz9Var = (mz9) it;
+            if (mz9Var.hasNext()) {
+                sb.append(((Map.Entry) mz9Var.next()).toString());
+                if (mz9Var.hasNext()) {
+                    sb.append(", ");
+                }
+            } else {
+                sb.append("]");
+                return sb.toString();
+            }
         }
-        return wx6.q(sb, length, "]");
     }
 }

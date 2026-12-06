@@ -1,42 +1,44 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class wbc implements Runnable {
-    public final byte a;
-    public final ncc b;
-    public final long c;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.ScrollView;
+public final class wbc extends ScrollView {
+    public Drawable a;
+    public zm b;
+    public boolean c;
 
-    public wbc(ncc nccVar, long j, byte b) {
-        this.a = b;
-        this.b = nccVar;
-        this.c = j;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        super.dispatchDraw(canvas);
+        zm zmVar = this.b;
+        if (canScrollVertically(-1)) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        float e = zmVar.e(false, f) * 0.5f;
+        if (e > 0.0f) {
+            Drawable drawable = this.a;
+            if (drawable == null) {
+                drawable = getContext().getResources().getDrawable(2131231243);
+                this.a = drawable;
+            }
+            drawable.setBounds(0, getScrollY(), getWidth(), this.a.getIntrinsicHeight() + getScrollY());
+            this.a.setAlpha((int) (e * 255.0f));
+            this.a.draw(canvas);
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        ncc nccVar = this.b;
-        switch (b) {
-            case 0:
-                rt7.f(nccVar.currentAccount).k(133, Long.valueOf(j));
-                return;
-            default:
-                ArrayList arrayList = (ArrayList) nccVar.n.U.f(j);
-                if (arrayList != null) {
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        e97 e97Var = (e97) arrayList.get(i);
-                        if (e97Var != null && e97Var.k != null) {
-                            arrayList2.add(nccVar.getMessagesStorage().e0(e97Var.f1(), e97.B0(e97Var.k)));
-                        } else {
-                            arrayList2.add(null);
-                        }
-                    }
-                    pl.e3(new lw6(nccVar, arrayList2, arrayList, (byte) 5));
-                    return;
-                }
-                return;
+    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
+        super.onNestedScroll(view, i, i2, i3, i4);
+        boolean canScrollVertically = canScrollVertically(-1);
+        if (this.c != canScrollVertically) {
+            invalidate();
+            this.c = canScrollVertically;
         }
     }
 }

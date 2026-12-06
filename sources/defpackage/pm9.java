@@ -1,70 +1,132 @@
 package defpackage;
 
-import android.os.SystemClock;
 import android.text.Editable;
-import android.text.TextWatcher;
-public final class pm9 implements TextWatcher {
-    public final tm9 a;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
+public final class pm9 implements dn9 {
+    public final sm9 a;
 
-    public pm9(tm9 tm9Var) {
-        this.a = tm9Var;
+    public pm9(sm9 sm9Var) {
+        this.a = sm9Var;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        Editable editable2;
-        tm9 tm9Var = this.a;
-        if (!tm9Var.j2 && tm9Var.f2 != null) {
-            if (tm9Var.r2 && editable.length() > 0) {
-                editable2 = editable;
-                bt9.o(editable2, 0, editable.length(), 1, true, tm9Var.y2);
-            } else {
-                editable2 = editable;
+    public final boolean E(en9 en9Var) {
+        sm9 sm9Var = this.a;
+        if (sm9Var.h != null && sm9Var.f != null && en9Var.length() == 0) {
+            sm9Var.h.a(sm9Var.f);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void F() {
+        ql0 ql0Var;
+        sm9 sm9Var = this.a;
+        xo9 xo9Var = sm9Var.h;
+        if (xo9Var != null && (ql0Var = sm9Var.f) != null) {
+            xo9Var.a(ql0Var);
+        }
+    }
+
+    @Override
+    public final void J(CharSequence charSequence) {
+        xo9 xo9Var = this.a.h;
+        if (xo9Var != null && charSequence != null && charSequence.length() > 0) {
+            xo9Var.a.B4(charSequence.toString());
+        }
+    }
+
+    @Override
+    public final void M(Editable editable) {
+        sm9 sm9Var = this.a;
+        ql0 ql0Var = sm9Var.f;
+        if (ql0Var != null) {
+            ql0Var.s = true;
+            ql0Var.r = sm9Var.d.r2;
+        }
+        if (ql0Var != null) {
+            TL_iv.PageBlock pageBlock = ql0Var.b;
+            if (pageBlock instanceof TL_iv.pageBlockDetails) {
+                ((TL_iv.pageBlockDetails) pageBlock).title = mt9.f(editable);
             }
-            if (!tm9Var.o2 && !tm9Var.k2 && !tm9Var.l2) {
-                tm9Var.j2 = true;
-                boolean z = false;
-                for (int length = editable2.length() - 1; length >= 0; length--) {
-                    if (editable2.charAt(length) == '\n') {
-                        editable2.delete(length, length + 1);
-                        z = true;
-                    }
-                }
-                tm9Var.j2 = false;
-                sm9 sm9Var = tm9Var.f2;
-                if (z) {
-                    sm9Var.P(tm9Var);
-                    return;
-                } else {
-                    sm9Var.M(editable2);
-                    return;
-                }
+        }
+        xo9 xo9Var = sm9Var.h;
+        if (xo9Var != null && sm9Var.f != null) {
+            op9 op9Var = xo9Var.a;
+            co9 co9Var = op9Var.S3;
+            if (co9Var != null) {
+                co9Var.g();
             }
-            tm9Var.f2.M(editable2);
+            op9Var.q3.onContentChanged();
         }
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        sm9 sm9Var;
-        tm9 tm9Var = this.a;
-        if (!tm9Var.j2 && (sm9Var = tm9Var.f2) != null) {
-            sm9Var.p(i2, i3);
+    public final void P(en9 en9Var) {
+        ql0 ql0Var;
+        op9 op9Var;
+        ArrayList arrayList;
+        int indexOf;
+        sm9 sm9Var = this.a;
+        xo9 xo9Var = sm9Var.h;
+        if (xo9Var != null && (ql0Var = sm9Var.f) != null && (indexOf = (arrayList = (op9Var = xo9Var.a).u3).indexOf(ql0Var)) >= 0) {
+            TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) ql0Var.b;
+            if (!pageblockdetails.open) {
+                pageblockdetails.open = true;
+                op9Var.h3.O(true);
+            }
+            int i = indexOf + 1;
+            if (i < arrayList.size() && !((ql0) arrayList.get(i)).i && !op9.A3((ql0) arrayList.get(i))) {
+                op9Var.post(new jo9(op9Var, (ql0) arrayList.get(i), (byte) 25));
+            }
         }
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        tm9 tm9Var = this.a;
-        if (i2 > 0 && i3 == 0) {
-            tm9Var.z2 = SystemClock.uptimeMillis();
+    public final boolean R(boolean z) {
+        return false;
+    }
+
+    @Override
+    public final void d(en9 en9Var) {
+        xo9 xo9Var = this.a.h;
+        if (xo9Var != null) {
+            op9 op9Var = xo9Var.a;
+            op9Var.p4(en9Var);
+            op9Var.q3.k(en9Var, true);
         }
-        boolean z = true;
-        tm9Var.w2 = true;
-        tm9Var.O();
-        if (tm9Var.length() != 0) {
-            z = false;
+    }
+
+    @Override
+    public final boolean i() {
+        sm9 sm9Var = this.a;
+        xo9 xo9Var = sm9Var.h;
+        if (xo9Var != null && sm9Var.f != null) {
+            return xo9Var.a.c5();
         }
-        tm9Var.setLongClickable(z);
+        return false;
+    }
+
+    @Override
+    public final void q(en9 en9Var, int i, int i2) {
+        xo9 xo9Var;
+        ttb textSelectionHelper;
+        sm9 sm9Var = this.a;
+        if (!sm9Var.n && i != i2 && (xo9Var = sm9Var.h) != null && (textSelectionHelper = xo9Var.a.getTextSelectionHelper()) != null) {
+            if (!textSelectionHelper.w() || textSelectionHelper.W != sm9Var) {
+                sm9Var.post(new l01(this, en9Var, i2, textSelectionHelper, i, (byte) 3));
+            }
+        }
+    }
+
+    @Override
+    public final boolean w(en9 en9Var) {
+        return false;
+    }
+
+    @Override
+    public final void m(int i, int i2) {
     }
 }

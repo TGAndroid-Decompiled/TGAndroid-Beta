@@ -1,17 +1,23 @@
 package defpackage;
 
-import android.view.View;
-public final class nya implements View.OnClickListener {
-    public final byte a;
-    public final d2b b;
+import android.os.Build;
+public final class nya implements p25, q25 {
+    public final vya a;
 
-    public nya(d2b d2bVar, byte b) {
-        this.a = b;
-        this.b = d2bVar;
+    @Override
+    public final int i() {
+        return this.a.T0();
     }
 
     @Override
-    public final void onClick(android.view.View r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nya.onClick(android.view.View):void");
+    public final void j(int i) {
+        vya vyaVar = this.a;
+        at3 at3Var = vyaVar.i2;
+        if (Build.VERSION.SDK_INT >= 31 && at3Var != null) {
+            if (v1e.a(i, 4)) {
+                at3Var.h(vyaVar.V0.e());
+            }
+            at3Var.e(vyaVar.n2, vyaVar.b.getWidth(), vyaVar.b.getHeight());
+        }
     }
 }

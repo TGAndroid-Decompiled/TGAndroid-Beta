@@ -1,11 +1,17 @@
 package defpackage;
-public abstract class ndf {
-    public static void a(int i, Object[] objArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == null) {
-                b8d.i(io9.j(i2, "at index "));
-                return;
-            }
+public final class ndf {
+    public final boolean equals(Object obj) {
+        if (obj == this || (obj instanceof ndf)) {
+            return true;
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return 1269983555;
+    }
+
+    public final String toString() {
+        return "MLKitLoggingOptions{libraryName=vision-common, enableFirelog=true, firelogEventType=1}";
     }
 }

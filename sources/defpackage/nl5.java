@@ -1,15 +1,16 @@
 package defpackage;
+public final class nl5 {
+    public final long a;
+    public final boolean b;
+    public final long c;
+    public final long d;
+    public final boolean e;
 
-import j$.util.DesugarCollections;
-import java.util.List;
-public abstract class nl5 implements lj4 {
-    public final String a;
-    public final List b;
-    public final boolean c;
-
-    public nl5(String str, List list, boolean z) {
-        this.a = str;
-        this.b = DesugarCollections.unmodifiableList(list);
-        this.c = z;
+    public nl5(long j, boolean z, long j2, long j3, boolean z2) {
+        this.a = j;
+        this.b = z;
+        this.c = j2;
+        this.d = j3;
+        this.e = z2;
     }
 }

@@ -1,35 +1,31 @@
 package defpackage;
+public final class li9 implements Runnable {
+    public final byte a;
+    public final ni9 b;
 
-import j$.util.DesugarCollections;
-import java.math.RoundingMode;
-import java.util.ArrayList;
-import java.util.List;
-public abstract class li9 {
-    public final mr4 a;
-    public final rs5 b;
-    public final long c;
-    public final List d;
-    public final g99 e;
-
-    public li9(mr4 mr4Var, rs5 rs5Var, g6a g6aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        q4f.f(!rs5Var.isEmpty());
-        this.a = mr4Var;
-        this.b = rs5.q(rs5Var);
-        this.d = DesugarCollections.unmodifiableList(arrayList);
-        this.e = g6aVar.b(this);
-        long j = g6aVar.c;
-        long j2 = g6aVar.b;
-        String str = wjc.a;
-        this.c = wjc.b0(j, 1000000L, j2, RoundingMode.DOWN);
+    public li9(ni9 ni9Var, byte b) {
+        this.a = b;
+        this.b = ni9Var;
     }
 
-    public String a() {
-        return null;
-    }
-
-    public abstract i83 b();
-
-    public g99 c() {
-        return null;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ni9 ni9Var = this.b;
+        switch (b) {
+            case 0:
+                int i = ni9Var.a;
+                oi9 oi9Var = ni9Var.w;
+                if (i == 0) {
+                    oi9Var.dismiss();
+                    return;
+                } else {
+                    oi9Var.onBackPressed();
+                    return;
+                }
+            default:
+                ul.G3(ni9Var.n.d);
+                return;
+        }
     }
 }

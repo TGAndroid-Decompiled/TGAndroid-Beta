@@ -1,20 +1,57 @@
 package defpackage;
 
-import android.view.View;
 import java.util.ArrayList;
-public final class l86 implements View.OnClickListener {
-    public final m86 a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class l86 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public l86(m86 m86Var) {
-        this.a = m86Var;
+    public l86(int i, TLRPC.TL_error tL_error, e eVar, TLRPC.TL_payments_assignPlayMarketTransaction tL_payments_assignPlayMarketTransaction) {
+        this.a = (byte) 22;
+        this.b = i;
+        this.c = tL_error;
+        this.d = eVar;
+        this.e = tL_payments_assignPlayMarketTransaction;
     }
 
     @Override
-    public final void onClick(View view) {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(((kb) view.getParent()).getCurrentChannel());
-        u86 u86Var = this.a.c;
-        int i = u86.N2;
-        u86Var.j1(arrayList);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.l86.run():void");
+    }
+
+    public l86(dka dkaVar, zja zjaVar, int i, ArrayList arrayList) {
+        this.a = (byte) 29;
+        this.c = dkaVar;
+        this.e = zjaVar;
+        this.b = i;
+        this.d = arrayList;
+    }
+
+    public l86(Object obj, int i, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+        this.e = obj3;
+    }
+
+    public l86(Object obj, Object obj2, int i, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
+        this.e = obj3;
+    }
+
+    public l86(Object obj, Object obj2, Object obj3, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = i;
     }
 }

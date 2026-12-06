@@ -1,12 +1,14 @@
 package defpackage;
-public abstract class edf {
-    public static int a(Object obj) {
-        int hashCode;
-        if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
-        }
-        return (int) (Integer.rotateLeft((int) (hashCode * (-862048943)), 15) * 461845907);
+
+import android.content.ComponentName;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+public final class edf implements ServiceConnection {
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
+    }
+
+    @Override
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
     }
 }

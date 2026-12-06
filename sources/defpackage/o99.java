@@ -1,44 +1,43 @@
 package defpackage;
-public final class o99 {
-    public final by4 a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
 
-    public o99(by4 by4Var, String str, Object[] objArr) {
-        this.a = by4Var;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
-        }
-        int i = charAt & 8191;
-        int i2 = 13;
-        int i3 = 1;
-        while (true) {
-            int i4 = i3 + 1;
-            char charAt2 = str.charAt(i3);
-            if (charAt2 >= 55296) {
-                i |= (charAt2 & 8191) << i2;
-                i2 += 13;
-                i3 = i4;
-            } else {
-                this.d = i | (charAt2 << i2);
-                return;
-            }
-        }
+import java.io.InputStream;
+public final class o99 extends m61 {
+    public final long d;
+
+    public o99(InputStream inputStream, long j, long j2) {
+        super(inputStream, j);
+        this.d = j + j2;
     }
 
-    public final int a() {
-        int i = this.d;
-        if ((i & 1) != 0) {
-            return 1;
+    public final long e() {
+        return this.d - this.b;
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        long j = this.b;
+        long j2 = this.d;
+        if (i2 + j > j2 && (i2 = (int) (j2 - j)) == 0) {
+            return -1;
         }
-        if ((i & 4) == 4) {
-            return 3;
+        return super.read(bArr, i, i2);
+    }
+
+    @Override
+    public final long skip(long j) {
+        long j2 = this.b;
+        long j3 = this.d;
+        if (j2 + j > j3) {
+            j = (int) (j3 - j2);
         }
-        return 2;
+        return super.skip(j);
+    }
+
+    @Override
+    public final int read() {
+        if (this.b == this.d) {
+            return -1;
+        }
+        return super.read();
     }
 }

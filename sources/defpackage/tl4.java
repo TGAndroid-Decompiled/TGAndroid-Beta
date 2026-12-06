@@ -1,15 +1,45 @@
 package defpackage;
-public final class tl4 implements Runnable {
-    public final byte a;
-    public final ul4 b;
+public final class tl4 {
+    public final String a;
+    public final String b;
 
-    public tl4(ul4 ul4Var, byte b) {
-        this.a = b;
-        this.b = ul4Var;
+    public tl4(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tl4.run():void");
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof tl4)) {
+            return false;
+        }
+        tl4 tl4Var = (tl4) obj;
+        if (dw5.a(this.a, tl4Var.a) && dw5.a(this.b, tl4Var.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        String str = this.a;
+        if (str == null) {
+            hashCode = 0;
+        } else {
+            hashCode = str.hashCode();
+        }
+        int i2 = hashCode * 31;
+        String str2 = this.b;
+        if (str2 != null) {
+            i = str2.hashCode();
+        }
+        return i2 + i;
+    }
+
+    public final String toString() {
+        return "FirebaseInstallationId(fid=" + this.a + ", authToken=" + this.b + ')';
     }
 }

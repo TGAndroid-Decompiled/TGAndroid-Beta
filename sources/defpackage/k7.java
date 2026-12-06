@@ -1,26 +1,95 @@
 package defpackage;
 
-import android.view.ViewTreeObserver;
-public final class k7 implements ViewTreeObserver.OnPreDrawListener {
-    public final float a;
-    public final s7 b;
+import android.transition.Transition;
+public final class k7 implements Transition.TransitionListener {
+    public final byte a;
+    public final Object b;
 
-    public k7(s7 s7Var, float f) {
-        this.b = s7Var;
-        this.a = f;
+    public k7(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final boolean onPreDraw() {
-        s7 s7Var = this.b;
-        s7Var.e.getViewTreeObserver().removeOnPreDrawListener(this);
-        float x = s7Var.e.getX();
-        float f = this.a;
-        if (x != f) {
-            m7 m7Var = s7Var.e;
-            m7Var.setTranslationX(f - m7Var.getX());
+    public final void onTransitionCancel(Transition transition) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((t7) obj).j0.e();
+                return;
+            case 1:
+                ((wt4) obj).G.e();
+                return;
+            default:
+                return;
         }
-        s7Var.e.animate().translationX(0.0f).setDuration(250L).setStartDelay(0L).setInterpolator(j63.f).start();
-        return true;
+    }
+
+    @Override
+    public final void onTransitionEnd(Transition transition) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((t7) obj).j0.e();
+                return;
+            case 1:
+                ((wt4) obj).G.e();
+                return;
+            default:
+                ((ej7) obj).run();
+                return;
+        }
+    }
+
+    @Override
+    public final void onTransitionPause(Transition transition) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTransitionResume(Transition transition) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTransitionStart(Transition transition) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((t7) obj).j0.d();
+                return;
+            case 1:
+                ((wt4) obj).G.d();
+                return;
+            default:
+                return;
+        }
+    }
+
+    private final void a(Transition transition) {
+    }
+
+    private final void b(Transition transition) {
+    }
+
+    private final void c(Transition transition) {
+    }
+
+    private final void d(Transition transition) {
+    }
+
+    private final void e(Transition transition) {
+    }
+
+    private final void f(Transition transition) {
+    }
+
+    private final void g(Transition transition) {
+    }
+
+    private final void h(Transition transition) {
     }
 }

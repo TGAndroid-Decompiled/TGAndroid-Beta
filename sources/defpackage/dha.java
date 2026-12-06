@@ -1,27 +1,27 @@
 package defpackage;
 public final class dha {
-    public final String a;
+    public static final double f = Math.random();
+    public static final int g = 0;
+    public final ol4 a;
+    public final xl4 b;
+    public final gia c;
+    public final d74 d;
+    public final oz2 e;
 
-    public dha(String str) {
-        str.getClass();
-        this.a = str;
+    public dha(ol4 ol4Var, xl4 xl4Var, gia giaVar, d74 d74Var, oz2 oz2Var) {
+        ol4Var.getClass();
+        xl4Var.getClass();
+        giaVar.getClass();
+        d74Var.getClass();
+        oz2Var.getClass();
+        this.a = ol4Var;
+        this.b = xl4Var;
+        this.c = giaVar;
+        this.d = d74Var;
+        this.e = oz2Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if ((obj instanceof dha) && yv5.a(this.a, ((dha) obj).a)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "SessionDetails(sessionId=" + this.a + ')';
+    public final java.lang.Object a(defpackage.cz2 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dha.a(cz2):java.lang.Object");
     }
 }

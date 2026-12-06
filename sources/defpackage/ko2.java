@@ -1,169 +1,227 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Color;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
+import android.graphics.RectF;
+import android.util.LongSparseArray;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class ko2 extends ly0 {
-    public static final int p1 = 0;
-    public final hi2 h1;
-    public final ImageView i1;
-    public final bo2 j1;
-    private Path k1;
-    public int l1;
-    public lv2 m1;
-    public ey n1;
-    public boolean o1;
+import java.util.HashMap;
+import java.util.Map;
+public final class ko2 extends View {
+    public final Paint a;
+    public final int[] b;
+    public final Paint c;
+    public final LongSparseArray d;
+    public long e;
+    private Path f;
+    public final float[] h;
+    public final HashMap n;
+    public final oo2 r;
 
-    public ko2(Context context, hvb hvbVar) {
-        super(1, hvbVar, context, true);
-        this.k1 = new Path();
-        G(-14342875);
-        Drawable mutate = context.getResources().getDrawable(2131232752).mutate();
-        this.q0 = mutate;
-        mutate.setColorFilter(new PorterDuffColorFilter(-14342875, PorterDuff.Mode.MULTIPLY));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.setPadding(0, pl.M(16.0f), 0, 0);
-        ImageView imageView = new ImageView(context);
-        this.i1 = imageView;
-        imageView.setImageResource(2131232562);
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        imageView.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        imageView.setBackground(lvb.f0(1090519039, 1, -1));
-        imageView.setOnClickListener(new sc1(this, context, (byte) 22));
-        ImageView imageView2 = new ImageView(context);
-        imageView2.setImageResource(2131231248);
-        imageView2.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        imageView2.setBackground(lvb.f0(1090519039, 1, -1));
-        imageView2.setOnClickListener(new s91(this, (byte) 16));
-        bo2 bo2Var = new bo2(this, context);
-        this.j1 = bo2Var;
-        bo2Var.c = 1.0f;
-        bo2Var.a();
-        bo2Var.invalidate();
-        hi2 hi2Var = new hi2(context, (byte) 2);
-        hi2Var.setOrientation(1);
-        go2 go2Var = new go2(this, context);
-        hi2Var.b = go2Var;
-        go2Var.a(this.l1);
-        hi2Var.c = new fo2(this, context);
-        hi2Var.d = new jo2(this, context);
-        mqc mqcVar = new mqc(context, this.H0);
-        mqcVar.setAdapter(new do2(hi2Var, (byte) 0));
-        hi2Var.addView(mqcVar, j0f.l(1.0f, -1, 0));
-        hi2Var.addView(bo2Var, j0f.k(12.0f, 0.0f, 12.0f, 0.0f, -1, 48));
-        LinearLayout linearLayout2 = new LinearLayout(context);
-        linearLayout2.setOrientation(0);
-        linearLayout2.setGravity(16);
-        linearLayout2.addView(imageView, j0f.o(28, 28));
-        linearLayout2.addView(mqcVar.k(8, false), j0f.q(-1, 40, 1.0f, 16, 12, 0, 12, 0));
-        linearLayout2.addView(imageView2, j0f.o(28, 28));
-        hi2Var.addView(linearLayout2, j0f.k(14.0f, 0.0f, 14.0f, 0.0f, -1, 48));
-        this.h1 = hi2Var;
-        linearLayout.addView(hi2Var, j0f.o(-1, 0));
-        ao2 ao2Var = new ao2(this, context, linearLayout);
-        ao2Var.addView(linearLayout);
-        this.N = ao2Var;
-    }
-
-    @Override
-    public final void dismiss() {
-        super.dismiss();
-        lv2 lv2Var = this.m1;
-        if (lv2Var != null) {
-            lv2Var.accept(Integer.valueOf(this.l1));
-        }
-    }
-
-    @Override
-    public final void show() {
-        ey eyVar = this.n1;
-        boolean z = false;
-        switch (eyVar.a) {
-            case 6:
-                if (((Bitmap) eyVar.c) != null) {
-                    z = true;
-                    break;
+    public ko2(oo2 oo2Var, Context context) {
+        super(context);
+        int f;
+        this.r = oo2Var;
+        this.a = new Paint(1);
+        this.b = new int[]{-16735784, -16752387, -11788361, -6804548, -4707235, -180718, -38656, -152832, -211200, -198077, -2495689, -8996289};
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new LongSparseArray();
+        this.e = Long.MIN_VALUE;
+        this.f = new Path();
+        this.h = new float[8];
+        this.n = new HashMap();
+        setPadding(ul.M(14.0f), ul.M(3.0f), ul.M(14.0f), ul.M(3.0f));
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        for (int i = 0; i < 12; i++) {
+            for (int i2 = 0; i2 < 10; i2++) {
+                if (i2 == 0) {
+                    this.n.put(Long.valueOf((i << 16) + i2), Integer.valueOf(qo2.f(i / 11.0f, -1, -16777216)));
+                } else {
+                    int[] iArr = this.b;
+                    if (i2 < 6) {
+                        f = qo2.f(((5 - i2) / 4.0f) * 0.5f, iArr[i], -16777216);
+                    } else {
+                        f = qo2.f(to9.x(9 - i2, 5.0f, 0.5f, 0.5f), iArr[i], -1);
+                    }
+                    this.n.put(Long.valueOf((i << 16) + i2), Integer.valueOf(f));
                 }
-                break;
+            }
         }
-        if (!z) {
-            this.i1.setVisibility(8);
-        }
-        super.show();
     }
 
-    public final void z0(int i, int i2) {
-        boolean z;
-        float B;
-        View findFocus;
-        if (!this.o1) {
-            if (i2 != 2) {
+    public final void a(int i) {
+        for (Map.Entry entry : this.n.entrySet()) {
+            if (((Integer) entry.getValue()).intValue() == i) {
+                long longValue = ((Long) entry.getKey()).longValue();
+                int i2 = (int) (longValue >> 16);
+                b(i2, (int) (longValue - (i2 << 16)));
                 return;
             }
-            this.o1 = true;
         }
-        hi2 hi2Var = this.h1;
-        if (i2 != 5 && (findFocus = hi2Var.findFocus()) != null) {
-            findFocus.clearFocus();
-            pl.v1(findFocus);
+        this.e = Long.MIN_VALUE;
+        invalidate();
+    }
+
+    public final void b(int i, int i2) {
+        long j = (i << 16) + i2;
+        this.e = j;
+        LongSparseArray longSparseArray = this.d;
+        if (longSparseArray.get(j) == null) {
+            longSparseArray.put(this.e, Float.valueOf(0.0f));
         }
-        if (i2 != 3) {
-            ((go2) hi2Var.b).a(i);
+        invalidate();
+    }
+
+    public final void c(MotionEvent motionEvent) {
+        int x = (int) ((motionEvent.getX() - getPaddingLeft()) / (((getWidth() - getPaddingLeft()) - getPaddingRight()) / 12));
+        int y = (int) (motionEvent.getY() / (((getHeight() - getPaddingTop()) - getPaddingBottom()) / 10));
+        Integer num = (Integer) this.n.get(Long.valueOf((x << 16) + y));
+        if (num != null) {
+            int intValue = num.intValue();
+            int i = oo2.p1;
+            this.r.z0(intValue, 3);
+            b(x, y);
         }
-        if (i2 != 0) {
-            fo2 fo2Var = (fo2) hi2Var.c;
-            if (i2 != 1) {
-                z = true;
-            } else {
-                z = false;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Path path;
+        Path path2;
+        Path path3;
+        HashMap hashMap;
+        float max;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        int i;
+        super.onDraw(canvas);
+        RectF rectF = ul.P;
+        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+        canvas.save();
+        oo2 oo2Var = this.r;
+        path = oo2Var.k1;
+        path.rewind();
+        path2 = oo2Var.k1;
+        float f5 = 10.0f;
+        path2.addRoundRect(rectF, ul.M(10.0f), ul.M(10.0f), Path.Direction.CW);
+        path3 = oo2Var.k1;
+        canvas.clipPath(path3);
+        float width = ((getWidth() - getPaddingLeft()) - getPaddingRight()) / 12.0f;
+        float height = ((getHeight() - getPaddingTop()) - getPaddingBottom()) / 10.0f;
+        int i2 = 0;
+        while (true) {
+            hashMap = this.n;
+            if (i2 >= 12) {
+                break;
             }
-            fo2Var.n.l1 = i;
-            float[] fArr = fo2Var.h;
-            Color.colorToHSV(i, fArr);
-            if (z) {
-                float f = (fArr[1] * 0.5f) + 1.0f;
-                float f2 = fArr[2];
-                if (f2 <= 0.5f) {
-                    B = 1.0f - (((1.0f - f2) * 0.22000003f) + 0.78f);
-                } else {
-                    B = wx6.B(1.0f, f2, 0.22f, 1.0f);
+            for (int i3 = 0; i3 < 10; i3++) {
+                Integer num = (Integer) hashMap.get(Long.valueOf((i2 << 16) + i3));
+                if (num != null) {
+                    int intValue = num.intValue();
+                    Paint paint = this.a;
+                    paint.setColor(intValue);
+                    RectF rectF2 = ul.P;
+                    rectF2.set((i2 * width) + getPaddingLeft(), (i3 * height) + getPaddingTop(), ((i2 + 1) * width) + getPaddingLeft(), ((i3 + 1) * height) + getPaddingTop());
+                    canvas.drawRect(rectF2, paint);
                 }
-                fo2Var.d = f - B;
-                fo2Var.e = fArr[0] / 360.0f;
             }
-            fo2Var.invalidate();
+            i2++;
         }
-        if (i2 != 1) {
-            bo2 bo2Var = this.j1;
-            bo2Var.c = Color.alpha(i) / 255.0f;
-            bo2Var.a();
-            bo2Var.invalidate();
-        }
-        jo2 jo2Var = (jo2) hi2Var.d;
-        jo2Var.e = true;
-        jo2Var.a.b();
-        jo2Var.b.b();
-        jo2Var.c.b();
-        EditTextBoldCursor editTextBoldCursor = jo2Var.d;
-        if (!editTextBoldCursor.isFocused()) {
-            int selectionStart = editTextBoldCursor.getSelectionStart();
-            int selectionEnd = editTextBoldCursor.getSelectionEnd();
-            StringBuilder sb = new StringBuilder(Integer.toHexString(jo2Var.f.l1));
-            while (sb.length() < 8) {
-                sb.insert(0, "0");
+        canvas.restore();
+        int i4 = 0;
+        while (true) {
+            LongSparseArray longSparseArray = this.d;
+            if (i4 < longSparseArray.size()) {
+                long keyAt = longSparseArray.keyAt(i4);
+                float floatValue = ((Float) longSparseArray.valueAt(i4)).floatValue();
+                if (this.e == keyAt) {
+                    max = Math.min(1.0f, floatValue + 0.045714285f);
+                } else {
+                    max = Math.max(0.0f, floatValue - 0.10666667f);
+                }
+                float f6 = f5;
+                int i5 = (int) (keyAt >> 16);
+                int i6 = (int) (keyAt - (i5 << 16));
+                Integer num2 = (Integer) hashMap.get(Long.valueOf(keyAt));
+                Paint paint2 = this.c;
+                if (num2 != null) {
+                    if (ul.B(num2.intValue()) > 0.721f) {
+                        i = -15658735;
+                    } else {
+                        i = -1;
+                    }
+                    paint2.setColor(i);
+                }
+                paint2.setStrokeWidth(n63.h.getInterpolation(max) * ul.M(3.0f));
+                this.f.rewind();
+                RectF rectF3 = ul.P;
+                float f7 = width;
+                float f8 = height;
+                HashMap hashMap2 = hashMap;
+                rectF3.set((i5 * width) + getPaddingLeft(), (i6 * height) + getPaddingTop(), ((i5 + 1) * f7) + getPaddingLeft(), ((i6 + 1) * f8) + getPaddingTop());
+                if (i5 == 0 && i6 == 0) {
+                    f = ul.M(f6);
+                } else {
+                    f = 0.0f;
+                }
+                float[] fArr = this.h;
+                fArr[1] = f;
+                fArr[0] = f;
+                if (i5 == 11 && i6 == 0) {
+                    f2 = ul.M(f6);
+                } else {
+                    f2 = 0.0f;
+                }
+                fArr[3] = f2;
+                fArr[2] = f2;
+                if (i5 == 11 && i6 == 9) {
+                    f3 = ul.M(f6);
+                } else {
+                    f3 = 0.0f;
+                }
+                fArr[5] = f3;
+                fArr[4] = f3;
+                if (i5 == 0 && i6 == 9) {
+                    f4 = ul.M(f6);
+                } else {
+                    f4 = 0.0f;
+                }
+                fArr[7] = f4;
+                fArr[6] = f4;
+                this.f.addRoundRect(rectF3, fArr, Path.Direction.CW);
+                canvas.drawPath(this.f, paint2);
+                if (max <= 0.0f && this.e != keyAt) {
+                    longSparseArray.removeAt(i4);
+                    i4--;
+                    invalidate();
+                } else {
+                    if (max < 1.0f) {
+                        invalidate();
+                    }
+                    longSparseArray.setValueAt(i4, Float.valueOf(max));
+                }
+                i4++;
+                f5 = f6;
+                width = f7;
+                height = f8;
+                hashMap = hashMap2;
+            } else {
+                return;
             }
-            editTextBoldCursor.setText(sb.toString().toUpperCase().substring(2));
-            editTextBoldCursor.setSelection(selectionStart, selectionEnd);
         }
-        jo2Var.e = false;
+    }
+
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ko2.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

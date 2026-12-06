@@ -1,15 +1,29 @@
 package defpackage;
 
-import android.content.ComponentName;
-import java.util.ArrayDeque;
-public final class uu7 {
-    public final ComponentName a;
-    public cp5 c;
-    public boolean b = false;
-    public final ArrayDeque d = new ArrayDeque();
-    public int e = 0;
+import android.os.Bundle;
+public abstract class uu7 {
+    public lu7 a;
+    public CharSequence b;
+    public CharSequence c;
+    public boolean d = false;
 
-    public uu7(ComponentName componentName) {
-        this.a = componentName;
+    public void a(Bundle bundle) {
+        if (this.d) {
+            bundle.putCharSequence("android.summaryText", this.c);
+        }
+        CharSequence charSequence = this.b;
+        if (charSequence != null) {
+            bundle.putCharSequence("android.title.big", charSequence);
+        }
+        String c = c();
+        if (c != null) {
+            bundle.putString("androidx.core.app.extra.COMPAT_TEMPLATE", c);
+        }
+    }
+
+    public abstract void b(u41 u41Var);
+
+    public String c() {
+        return null;
     }
 }

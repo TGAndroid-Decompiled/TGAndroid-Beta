@@ -1,9 +1,45 @@
 package defpackage;
-public final class xg5 extends ka {
-    public final String c;
 
-    public xg5(String str) {
-        super(5, true);
-        this.c = str;
+import android.content.Context;
+import android.view.View;
+public final class xg5 extends pab {
+    public final byte L;
+
+    public xg5(Context context, View view, int i, nvb nvbVar, byte b) {
+        super(context, view, i, nvbVar);
+        this.L = b;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        switch (this.L) {
+            case 0:
+                super.onAttachedToWindow();
+                this.b.getImageReceiver().w0(false);
+                return;
+            case 1:
+                super.onAttachedToWindow();
+                this.b.getImageReceiver().w0(false);
+                return;
+            default:
+                super.onAttachedToWindow();
+                return;
+        }
+    }
+
+    @Override
+    public final void setVisibility(int i) {
+        switch (this.L) {
+            case 2:
+                super.setVisibility(i);
+                if (i != 0) {
+                    e(false, false);
+                    return;
+                }
+                return;
+            default:
+                super.setVisibility(i);
+                return;
+        }
     }
 }

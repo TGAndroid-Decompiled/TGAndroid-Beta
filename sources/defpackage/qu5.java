@@ -1,49 +1,46 @@
 package defpackage;
 
-import android.content.ContentResolver;
+import android.content.ClipDescription;
 import android.net.Uri;
-import android.util.Log;
-import java.util.HashMap;
-public final class qu5 implements gld {
-    public String a;
+import android.view.inputmethod.InputContentInfo;
+public final class qu5 implements ru5 {
+    public final InputContentInfo a;
 
-    public qu5(String str) {
-        this.a = str;
+    public qu5(Uri uri, ClipDescription clipDescription, Uri uri2) {
+        this.a = new InputContentInfo(uri, clipDescription, uri2);
     }
 
     @Override
-    public final Object zzp() {
-        Object obj;
-        boolean z;
-        String str = this.a;
-        ContentResolver contentResolver = fjd.g.getContentResolver();
-        Uri uri = nuf.a;
-        synchronized (nuf.class) {
-            nuf.c(contentResolver);
-            obj = nuf.k;
-        }
-        HashMap hashMap = nuf.g;
-        Boolean bool = Boolean.FALSE;
-        Boolean bool2 = (Boolean) nuf.a(hashMap, str, bool);
-        if (bool2 != null) {
-            z = bool2.booleanValue();
-        } else {
-            String b = nuf.b(contentResolver, str);
-            boolean z2 = false;
-            if (b != null && !b.equals("")) {
-                if (nuf.c.matcher(b).matches()) {
-                    bool = Boolean.TRUE;
-                    z2 = true;
-                } else if (!nuf.d.matcher(b).matches()) {
-                    Log.w("Gservices", a10.j("attempt to read gservices key ", str, " (value \"", b, "\") as boolean"));
-                }
-                nuf.e(obj, hashMap, str, bool);
-                z = z2;
-            }
-            bool = bool2;
-            nuf.e(obj, hashMap, str, bool);
-            z = z2;
-        }
-        return Boolean.valueOf(z);
+    public final Uri e() {
+        return this.a.getContentUri();
+    }
+
+    @Override
+    public final void g() {
+        this.a.requestPermission();
+    }
+
+    @Override
+    public final ClipDescription getDescription() {
+        return this.a.getDescription();
+    }
+
+    @Override
+    public final Uri i() {
+        return this.a.getLinkUri();
+    }
+
+    @Override
+    public final Object l() {
+        return this.a;
+    }
+
+    @Override
+    public final void n() {
+        this.a.releasePermission();
+    }
+
+    public qu5(Object obj) {
+        this.a = (InputContentInfo) obj;
     }
 }

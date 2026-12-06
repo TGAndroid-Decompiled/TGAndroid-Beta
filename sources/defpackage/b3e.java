@@ -1,24 +1,25 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class b3e extends c4 {
-    public static final Parcelable.Creator<b3e> CREATOR = new p2e((byte) 1);
-    public final int a;
-    public final int b;
-
-    public b3e(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        q6f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        q6f.s(parcel, r);
+import java.util.LinkedHashMap;
+public final class b3e {
+    public static o2e a(Object obj, Object obj2) {
+        o2e o2eVar = (o2e) obj;
+        o2e o2eVar2 = (o2e) obj2;
+        if (!o2eVar2.isEmpty()) {
+            if (!o2eVar.a) {
+                if (o2eVar.isEmpty()) {
+                    o2eVar = new o2e();
+                } else {
+                    ?? linkedHashMap = new LinkedHashMap(o2eVar);
+                    linkedHashMap.a = true;
+                    o2eVar = linkedHashMap;
+                }
+            }
+            o2eVar.b();
+            if (!o2eVar2.isEmpty()) {
+                o2eVar.putAll(o2eVar2);
+            }
+        }
+        return o2eVar;
     }
 }

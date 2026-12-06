@@ -1,249 +1,126 @@
 package defpackage;
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.content.res.AssetManager;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import android.graphics.fonts.FontVariationAxis;
-import android.net.Uri;
-import android.os.ParcelFileDescriptor;
-import android.util.Log;
-import j$.util.DesugarCollections;
-import java.io.IOException;
-import java.lang.reflect.Array;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.nio.ByteBuffer;
-import java.util.HashMap;
-import java.util.Map;
-public class kfc extends ifc {
-    public final Class f;
-    public final Constructor g;
-    public final Method h;
-    public final Method i;
-    public final Method j;
-    public final Method k;
-    public final Method l;
+import android.graphics.Rect;
+import android.os.Build;
+import android.util.Property;
+import android.view.View;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class kfc extends ScrollView {
+    public final int[] a;
+    public final Rect b;
+    public boolean c;
+    public final lfc d;
 
-    public kfc() {
-        Method method;
-        Constructor<?> constructor;
-        Method method2;
-        Method method3;
-        Method method4;
-        Method method5;
-        Class<?> cls = null;
-        try {
-            Class<?> cls2 = Class.forName("android.graphics.FontFamily");
-            constructor = cls2.getConstructor(null);
-            method2 = k(cls2);
-            Class<?> cls3 = Integer.TYPE;
-            method3 = cls2.getMethod("addFontFromBuffer", ByteBuffer.class, cls3, FontVariationAxis[].class, cls3, cls3);
-            method4 = cls2.getMethod("freeze", null);
-            method5 = cls2.getMethod("abortCreation", null);
-            method = l(cls2);
-            cls = cls2;
-        } catch (ClassNotFoundException | NoSuchMethodException e) {
-            Log.e("TypefaceCompatApi26Impl", "Unable to collect necessary methods for class ".concat(e.getClass().getName()), e);
-            method = null;
-            constructor = null;
-            method2 = null;
-            method3 = null;
-            method4 = null;
-            method5 = null;
-        }
-        this.f = cls;
-        this.g = constructor;
-        this.h = method2;
-        this.i = method3;
-        this.j = method4;
-        this.k = method5;
-        this.l = method;
-    }
-
-    public static Method k(Class cls) {
-        Class<?> cls2 = Integer.TYPE;
-        return cls.getMethod("addFontFromAssetManager", AssetManager.class, String.class, cls2, Boolean.TYPE, cls2, cls2, cls2, FontVariationAxis[].class);
+    public kfc(lfc lfcVar, Context context) {
+        super(context);
+        this.d = lfcVar;
+        this.a = new int[2];
+        this.b = new Rect();
+        this.c = true;
     }
 
     @Override
-    public final Typeface a(Context context, er4 er4Var, Resources resources, int i) {
-        Object obj;
-        if (this.h == null) {
-            Log.w("TypefaceCompatApi26Impl", "Unable to collect necessary private methods. Fallback to legacy implementation.");
-            return super.a(context, er4Var, resources, i);
-        }
-        try {
-            obj = this.g.newInstance(null);
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
-            obj = null;
-        }
-        if (obj != null) {
-            fr4[] fr4VarArr = er4Var.a;
-            int length = fr4VarArr.length;
-            int i2 = 0;
-            while (true) {
-                if (i2 < length) {
-                    fr4 fr4Var = fr4VarArr[i2];
-                    String str = fr4Var.a;
-                    int i3 = fr4Var.e;
-                    int i4 = fr4Var.b;
-                    boolean z = fr4Var.c;
-                    FontVariationAxis[] fromFontVariationSettings = FontVariationAxis.fromFontVariationSettings(fr4Var.d);
-                    kfc kfcVar = this;
-                    Context context2 = context;
-                    if (!kfcVar.h(context2, obj, str, i3, i4, z ? 1 : 0, fromFontVariationSettings)) {
-                        try {
-                            kfcVar.k.invoke(obj, null);
-                            break;
-                        } catch (IllegalAccessException | InvocationTargetException unused2) {
-                        }
-                    } else {
-                        i2++;
-                        this = kfcVar;
-                        context = context2;
-                    }
-                } else {
-                    kfc kfcVar2 = this;
-                    if (kfcVar2.j(obj)) {
-                        return kfcVar2.i(obj);
-                    }
-                }
-            }
-        }
-        return null;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        this.c = false;
+        super.onLayout(z, i, i2, i3, i4);
     }
 
     @Override
-    public final Typeface b(Context context, ir4[] ir4VarArr, int i) {
-        Object obj;
-        Typeface i2;
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        a aVar;
         boolean z;
-        if (ir4VarArr.length >= 1) {
-            if (this.h == null) {
-                Log.w("TypefaceCompatApi26Impl", "Unable to collect necessary private methods. Fallback to legacy implementation.");
-                ir4 e = jaf.e(ir4VarArr, i);
-                try {
-                    ParcelFileDescriptor openFileDescriptor = context.getContentResolver().openFileDescriptor(e.a, "r", null);
-                    if (openFileDescriptor == null) {
-                        if (openFileDescriptor != null) {
-                            openFileDescriptor.close();
-                            return null;
-                        }
-                    } else {
-                        Typeface build = new Typeface.Builder(openFileDescriptor.getFileDescriptor()).setWeight(e.c).setItalic(e.d).build();
-                        openFileDescriptor.close();
-                        return build;
-                    }
-                } catch (IOException | IllegalAccessException | InvocationTargetException unused) {
-                }
+        boolean z2;
+        Integer num;
+        float f;
+        a aVar2;
+        super.onScrollChanged(i, i2, i3, i4);
+        lfc lfcVar = this.d;
+        TextView textView = lfcVar.c;
+        if (textView != null) {
+            int[] iArr = this.a;
+            textView.getLocationOnScreen(iArr);
+            int measuredHeight = lfcVar.c.getMeasuredHeight() + iArr[1];
+            aVar = ((e) lfcVar).actionBar;
+            if (measuredHeight < aVar.getBottom()) {
+                z = true;
             } else {
-                HashMap hashMap = new HashMap();
-                for (ir4 ir4Var : ir4VarArr) {
-                    if (ir4Var.e == 0) {
-                        Uri uri = ir4Var.a;
-                        if (!hashMap.containsKey(uri)) {
-                            hashMap.put(uri, kaf.d(context, uri));
-                        }
-                    }
+                z = false;
+            }
+            if (lfcVar.c.getTag() == null) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if (z != z2) {
+                TextView textView2 = lfcVar.c;
+                if (z) {
+                    num = null;
+                } else {
+                    num = 1;
                 }
-                Map unmodifiableMap = DesugarCollections.unmodifiableMap(hashMap);
-                try {
-                    obj = this.g.newInstance(null);
-                } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused2) {
-                    obj = null;
+                textView2.setTag(num);
+                AnimatorSet animatorSet = lfcVar.L;
+                if (animatorSet != null) {
+                    animatorSet.cancel();
+                    lfcVar.L = null;
                 }
-                if (obj != null) {
-                    int length = ir4VarArr.length;
-                    int i3 = 0;
-                    boolean z2 = false;
-                    while (true) {
-                        Method method = this.k;
-                        if (i3 < length) {
-                            ir4 ir4Var2 = ir4VarArr[i3];
-                            ByteBuffer byteBuffer = (ByteBuffer) unmodifiableMap.get(ir4Var2.a);
-                            if (byteBuffer != null) {
-                                try {
-                                    z = ((Boolean) this.i.invoke(obj, byteBuffer, Integer.valueOf(ir4Var2.b), null, Integer.valueOf(ir4Var2.c), Integer.valueOf(ir4Var2.d ? 1 : 0))).booleanValue();
-                                } catch (IllegalAccessException | InvocationTargetException unused3) {
-                                    z = false;
-                                }
-                                if (!z) {
-                                    method.invoke(obj, null);
-                                    break;
-                                }
-                                z2 = true;
-                            }
-                            i3++;
-                            z2 = z2;
-                        } else if (!z2) {
-                            method.invoke(obj, null);
-                        } else if (j(obj) && (i2 = i(obj)) != null) {
-                            return Typeface.create(i2, i);
-                        }
-                    }
+                AnimatorSet animatorSet2 = new AnimatorSet();
+                lfcVar.L = animatorSet2;
+                e91 e91Var = lfcVar.E;
+                float f2 = 0.0f;
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
                 }
+                float[] fArr = {f};
+                Property property = View.ALPHA;
+                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(e91Var, property, fArr);
+                aVar2 = ((e) lfcVar).actionBar;
+                tta titleTextView = aVar2.getTitleTextView();
+                if (z) {
+                    f2 = 1.0f;
+                }
+                animatorSet2.playTogether(ofFloat, ObjectAnimator.ofFloat(titleTextView, property, f2));
+                lfcVar.L.setDuration(150L);
+                lfcVar.L.addListener(new tcb(this, (byte) 16));
+                lfcVar.L.start();
             }
         }
-        return null;
     }
 
     @Override
-    public final Typeface d(Context context, Resources resources, int i, String str, int i2) {
-        Object obj;
-        if (this.h == null) {
-            Log.w("TypefaceCompatApi26Impl", "Unable to collect necessary private methods. Fallback to legacy implementation.");
-            return super.d(context, resources, i, str, i2);
+    public final void requestChildFocus(View view, View view2) {
+        if (Build.VERSION.SDK_INT < 29 && view2 != null && !this.c) {
+            scrollToDescendant(view2);
         }
-        try {
-            obj = this.g.newInstance(null);
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
-            obj = null;
-        }
-        if (obj != null) {
-            if (!h(context, obj, str, 0, -1, -1, null)) {
-                try {
-                    this.k.invoke(obj, null);
-                } catch (IllegalAccessException | InvocationTargetException unused2) {
-                }
-            } else if (j(obj)) {
-                return i(obj);
-            }
-        }
-        return null;
+        super.requestChildFocus(view, view2);
     }
 
-    public final boolean h(Context context, Object obj, String str, int i, int i2, int i3, FontVariationAxis[] fontVariationAxisArr) {
-        try {
-            return ((Boolean) this.h.invoke(obj, context.getAssets(), str, 0, Boolean.FALSE, Integer.valueOf(i), Integer.valueOf(i2), Integer.valueOf(i3), fontVariationAxisArr)).booleanValue();
-        } catch (IllegalAccessException | InvocationTargetException unused) {
-            return false;
-        }
+    @Override
+    public final void requestLayout() {
+        this.c = true;
+        super.requestLayout();
     }
 
-    public Typeface i(Object obj) {
-        try {
-            Object newInstance = Array.newInstance(this.f, 1);
-            Array.set(newInstance, 0, obj);
-            return (Typeface) this.l.invoke(null, newInstance, -1, -1);
-        } catch (IllegalAccessException | InvocationTargetException unused) {
-            return null;
+    @Override
+    public final void scrollToDescendant(View view) {
+        Rect rect = this.b;
+        view.getDrawingRect(rect);
+        offsetDescendantRectToMyCoords(view, rect);
+        rect.bottom = ul.M(120.0f) + rect.bottom;
+        int computeScrollDeltaToGetChildRectOnScreen = computeScrollDeltaToGetChildRectOnScreen(rect);
+        if (computeScrollDeltaToGetChildRectOnScreen < 0) {
+            computeScrollDeltaToGetChildRectOnScreen -= (getMeasuredHeight() - view.getMeasuredHeight()) / 2;
         }
-    }
-
-    public final boolean j(Object obj) {
-        try {
-            return ((Boolean) this.j.invoke(obj, null)).booleanValue();
-        } catch (IllegalAccessException | InvocationTargetException unused) {
-            return false;
+        if (computeScrollDeltaToGetChildRectOnScreen != 0) {
+            smoothScrollBy(0, computeScrollDeltaToGetChildRectOnScreen);
         }
-    }
-
-    public Method l(Class cls) {
-        Class cls2 = Integer.TYPE;
-        Method declaredMethod = Typeface.class.getDeclaredMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass(), cls2, cls2);
-        declaredMethod.setAccessible(true);
-        return declaredMethod;
     }
 }

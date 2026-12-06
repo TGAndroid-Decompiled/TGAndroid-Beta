@@ -1,19 +1,17 @@
 package defpackage;
+public final class y4f implements nx7 {
+    public static final y4f a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class y4f extends c4 {
-    public static final Parcelable.Creator<y4f> CREATOR = new oue((byte) 20);
-    public final byte[] a;
-
-    public y4f(byte[] bArr) {
-        this.a = bArr;
+    static {
+        pvb.y(pvb.p(kvd.class, new ftd(1)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.c(parcel, 2, this.a);
-        q6f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

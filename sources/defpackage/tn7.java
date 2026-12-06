@@ -1,57 +1,74 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-public final class tn7 extends r3 {
-    public final r3 e;
-    public final yi4 f;
+import java.io.File;
+public final class tn7 implements wv5 {
+    public static final fje j = new Object();
+    public final oz2 a;
+    public final File b;
+    public final qj1 c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final qo7 g;
+    public final kob h;
+    public final kob i;
 
-    public tn7(r3 r3Var, yi4 yi4Var) {
-        r3Var.getClass();
-        this.e = r3Var;
-        this.f = yi4Var;
+    public tn7(oz2 oz2Var, File file) {
+        oz2Var.getClass();
+        this.a = oz2Var;
+        this.b = file;
+        Object obj = wn7.b;
+        this.c = new qj1(new ea3(file, null, (byte) 1), c54.a, -2, b21.a, (byte) 0);
+        this.d = ".lock";
+        this.e = ".version";
+        this.f = "fcntl failed: EAGAIN";
+        this.g = new qo7();
+        this.h = new kob(new qn7(this, (byte) 1));
+        this.i = new kob(new qn7(this, (byte) 0));
+    }
+
+    public static void f(File file) {
+        File parentFile = file.getCanonicalFile().getParentFile();
+        if (parentFile != null) {
+            parentFile.mkdirs();
+            if (!parentFile.isDirectory()) {
+                pg.e(file, "Unable to create parent directories of ");
+                return;
+            }
+        }
+        if (!file.exists()) {
+            file.createNewFile();
+        }
     }
 
     @Override
-    public final void b() {
-        this.e.b();
+    public final Object a(ra3 ra3Var) {
+        if (this.i.b != zj5.d) {
+            return new Integer(gma.b.nativeIncrementAndGetCounterValue(((gma) this.i.getValue()).a));
+        }
+        return e3e.c(this.a, new pn7(this, null, (byte) 1), ra3Var);
     }
 
     @Override
-    public final Map d() {
-        return new dp6(this.e.a(), new mq6(this, (byte) 14));
+    public final Object b(bz2 bz2Var) {
+        if (this.i.b != zj5.d) {
+            return new Integer(gma.b.nativeGetCounterValue(((gma) this.i.getValue()).a));
+        }
+        return e3e.c(this.a, new pn7(this, null, (byte) 0), bz2Var);
     }
 
     @Override
-    public final Collection e() {
-        return new q3(this, (byte) 0);
+    public final java.lang.Object c(defpackage.av4 r9, defpackage.bz2 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tn7.c(av4, bz2):java.lang.Object");
     }
 
     @Override
-    public final Set f() {
-        return this.e.j();
+    public final qp4 d() {
+        return this.c;
     }
 
     @Override
-    public final Iterator h() {
-        return new vy5(this.e.g().iterator(), new ap6(this.f));
-    }
-
-    @Override
-    public final Collection i(Object obj) {
-        return a1f.b((List) this.e.i(obj), new yo6(this.f, obj));
-    }
-
-    @Override
-    public final boolean k(Object obj, Object obj2) {
-        return i(obj).remove(obj2);
-    }
-
-    @Override
-    public final int l() {
-        return this.e.l();
+    public final java.lang.Object e(defpackage.ov4 r18, defpackage.bz2 r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tn7.e(ov4, bz2):java.lang.Object");
     }
 }

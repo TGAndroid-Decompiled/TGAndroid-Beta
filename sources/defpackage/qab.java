@@ -1,70 +1,51 @@
 package defpackage;
 
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class qab {
-    public String a;
-    public String b;
-    public String c;
-    public CharSequence d;
-    public TLRPC.TL_inputStickerSetItem e;
-    public TLRPC.TL_messageMediaDocument f;
-    public TLRPC.InputFile g;
-    public boolean h;
-    public long i;
-    public TLRPC.StickerSet j;
-    public TLRPC.Document k;
-    public String l;
-    public c m;
-    public ty1 n;
-    public boolean o;
-    public ArrayList p;
-    public ArrayList q;
-    public e97 r;
-    public emc s;
-    public float t;
-    public float u;
+import android.content.Context;
+public final class qab extends gf0 implements ut7 {
+    public final int H;
+    public int I;
+    public String J;
 
-    public final void a() {
-        ArrayList arrayList = this.q;
-        ArrayList arrayList2 = this.p;
-        int size = arrayList2.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            try {
-                ((File) obj).delete();
-            } catch (Exception e) {
-                ef4.g(e, true);
-            }
-        }
-        arrayList2.clear();
-        int size2 = arrayList.size();
-        while (i < size2) {
-            Object obj2 = arrayList.get(i);
-            i++;
-            try {
-                ((File) obj2).delete();
-            } catch (Exception e2) {
-                ef4.g(e2, true);
-            }
-        }
-        arrayList.clear();
+    public qab(Context context, int i) {
+        super(context);
+        this.J = "tg_placeholders_android";
+        this.H = i;
     }
 
-    public final float b() {
-        float f;
-        if (this.m == null) {
-            f = 0.9f;
-        } else {
-            f = 1.0f;
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == yt7.A0) {
+            if (this.J.equals((String) objArr[0])) {
+                v();
+            }
         }
-        if (this.s == null) {
-            return f * this.u;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        v();
+        yt7.f(this.H).b(this, yt7.A0);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        yt7.f(this.H).n(this, yt7.A0);
+    }
+
+    public void setStickerNum(int i) {
+        if (this.I != i) {
+            this.I = i;
+            v();
         }
-        return wub.A(this.u, 0.5f, this.t * 0.5f, f);
+    }
+
+    public void setStickerPackName(String str) {
+        this.J = str;
+    }
+
+    public final void v() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qab.v():void");
     }
 }

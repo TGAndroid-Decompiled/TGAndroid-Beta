@@ -1,14 +1,24 @@
 package defpackage;
 
-import android.app.Notification;
-import android.app.Person;
-import android.os.Parcelable;
+import android.media.AudioAttributes;
 public abstract class ku7 {
-    public static Parcelable a(Person person) {
-        return person;
+    public static AudioAttributes a(AudioAttributes.Builder builder) {
+        return builder.build();
     }
 
-    public static Notification.MessagingStyle.Message b(CharSequence charSequence, long j, Person person) {
-        return new Notification.MessagingStyle.Message(charSequence, j, person);
+    public static AudioAttributes.Builder b() {
+        return new AudioAttributes.Builder();
+    }
+
+    public static AudioAttributes.Builder c(AudioAttributes.Builder builder, int i) {
+        return builder.setContentType(i);
+    }
+
+    public static AudioAttributes.Builder d(AudioAttributes.Builder builder, int i) {
+        return builder.setLegacyStreamType(i);
+    }
+
+    public static AudioAttributes.Builder e(AudioAttributes.Builder builder, int i) {
+        return builder.setUsage(i);
     }
 }

@@ -1,12 +1,16 @@
 package defpackage;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class udd extends acd {
-    public final TaskCompletionSource b;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class udd implements ydd, IInterface {
+    public final IBinder a;
 
-    public udd(TaskCompletionSource taskCompletionSource) {
-        super((byte) 0, false);
-        this.b = taskCompletionSource;
-        attachInterface(this, "com.google.firebase.pnv.internal.IFpnvCallbacks");
+    public udd(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

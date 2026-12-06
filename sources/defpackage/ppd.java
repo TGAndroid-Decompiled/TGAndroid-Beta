@@ -1,331 +1,615 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import com.google.android.gms.common.data.DataHolder;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.FileInputStream;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.RandomAccess;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
-public final class ppd implements Runnable {
-    public final byte a;
-    public Object b;
+import java.util.Arrays;
+import java.util.BitSet;
+import java.util.Map;
+import java.util.TreeMap;
+public abstract class ppd {
+    public static final byte[] a = {112, 114, 111, 0};
+    public static final byte[] b = {112, 114, 109, 0};
 
-    public ppd(orf orfVar) {
-        this.a = (byte) 8;
-        mif mifVar = mif.UNKNOWN_EVENT;
-        this.b = orfVar;
+    public static byte[] a(dh3[] dh3VarArr, byte[] bArr) {
+        int i = 0;
+        for (dh3 dh3Var : dh3VarArr) {
+            i += ((((dh3Var.g << 1) + 7) & (-8)) / 8) + b(bArr, dh3Var.a, dh3Var.b).getBytes(StandardCharsets.UTF_8).length + 16 + (dh3Var.e << 1) + dh3Var.f;
+        }
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream(i);
+        if (Arrays.equals(bArr, rpd.c)) {
+            for (dh3 dh3Var2 : dh3VarArr) {
+                j(byteArrayOutputStream, dh3Var2, b(bArr, dh3Var2.a, dh3Var2.b));
+                l(byteArrayOutputStream, dh3Var2);
+                int[] iArr = dh3Var2.h;
+                int length = iArr.length;
+                int i2 = 0;
+                int i3 = 0;
+                while (i2 < length) {
+                    int i4 = iArr[i2];
+                    vse.f(byteArrayOutputStream, i4 - i3);
+                    i2++;
+                    i3 = i4;
+                }
+                k(byteArrayOutputStream, dh3Var2);
+            }
+        } else {
+            for (dh3 dh3Var3 : dh3VarArr) {
+                j(byteArrayOutputStream, dh3Var3, b(bArr, dh3Var3.a, dh3Var3.b));
+            }
+            for (dh3 dh3Var4 : dh3VarArr) {
+                l(byteArrayOutputStream, dh3Var4);
+                int[] iArr2 = dh3Var4.h;
+                int length2 = iArr2.length;
+                int i5 = 0;
+                int i6 = 0;
+                while (i5 < length2) {
+                    int i7 = iArr2[i5];
+                    vse.f(byteArrayOutputStream, i7 - i6);
+                    i5++;
+                    i6 = i7;
+                }
+                k(byteArrayOutputStream, dh3Var4);
+            }
+        }
+        if (byteArrayOutputStream.size() == i) {
+            return byteArrayOutputStream.toByteArray();
+        }
+        throw new IllegalStateException("The bytes saved do not match expectation. actual=" + byteArrayOutputStream.size() + " expected=" + i);
     }
 
-    @Override
-    public final void run() {
-        xzd xzdVar;
-        kwd kwdVar;
-        long j;
-        m3 m3Var;
-        m3 m3Var2;
-        double d = 75.0d;
-        int i = 3;
-        m3 m3Var3 = null;
-        long j2 = 0;
-        switch (this.a) {
-            case 0:
-                wpd wpdVar = (wpd) this.b;
-                ti0 ti0Var = wpdVar.e;
-                ti0Var.k(0);
-                fj0 fj0Var = pwd.i;
-                ti0Var.j(24, wpdVar.d, fj0Var);
-                wpdVar.c(fj0Var);
-                return;
-            case 1:
-                r1e r1eVar = (r1e) this.b;
-                if (r1eVar != null && (xzdVar = r1eVar.n) != null) {
-                    this.b = null;
-                    if (xzdVar.isDone()) {
-                        Object obj = r1eVar.a;
-                        if (obj == null) {
-                            if (xzdVar.isDone()) {
-                                if (zwd.h.f(r1eVar, null, r1e.h(xzdVar))) {
-                                    r1e.j(r1eVar);
-                                    return;
-                                }
-                                return;
+    public static String b(byte[] bArr, String str, String str2) {
+        Object obj;
+        byte[] bArr2 = rpd.e;
+        boolean equals = Arrays.equals(bArr, bArr2);
+        byte[] bArr3 = rpd.d;
+        String str3 = "!";
+        if (!equals && !Arrays.equals(bArr, bArr3)) {
+            obj = "!";
+        } else {
+            obj = ":";
+        }
+        if (str.length() <= 0) {
+            if ("!".equals(obj)) {
+                return str2.replace(":", "!");
+            }
+            if (":".equals(obj)) {
+                return str2.replace("!", ":");
+            }
+        } else if (str2.equals("classes.dex")) {
+            return str;
+        } else {
+            if (!str2.contains("!") && !str2.contains(":")) {
+                if (!str2.endsWith(".apk")) {
+                    return f10.k(new StringBuilder(str), (Arrays.equals(bArr, bArr2) || Arrays.equals(bArr, bArr3)) ? ":" : ":", str2);
+                }
+            } else if ("!".equals(obj)) {
+                return str2.replace(":", "!");
+            } else {
+                if (":".equals(obj)) {
+                    return str2.replace("!", ":");
+                }
+            }
+        }
+        return str2;
+    }
+
+    public static int[] c(ByteArrayInputStream byteArrayInputStream, int i) {
+        int[] iArr = new int[i];
+        int i2 = 0;
+        for (int i3 = 0; i3 < i; i3++) {
+            i2 += (int) vse.d(2, byteArrayInputStream);
+            iArr[i3] = i2;
+        }
+        return iArr;
+    }
+
+    public static dh3[] d(FileInputStream fileInputStream, byte[] bArr, byte[] bArr2, dh3[] dh3VarArr) {
+        byte[] bArr3 = rpd.f;
+        if (Arrays.equals(bArr, bArr3)) {
+            if (!Arrays.equals(rpd.a, bArr2)) {
+                if (Arrays.equals(bArr, bArr3)) {
+                    int d = (int) vse.d(1, fileInputStream);
+                    byte[] c = vse.c(fileInputStream, (int) vse.d(4, fileInputStream), (int) vse.d(4, fileInputStream));
+                    if (fileInputStream.read() <= 0) {
+                        ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(c);
+                        try {
+                            dh3[] e = e(byteArrayInputStream, d, dh3VarArr);
+                            byteArrayInputStream.close();
+                            return e;
+                        } catch (Throwable th) {
+                            try {
+                                byteArrayInputStream.close();
+                            } catch (Throwable th2) {
+                                th.addSuppressed(th2);
                             }
-                            iwd iwdVar = new iwd(r1eVar, xzdVar);
-                            if (zwd.h.f(r1eVar, null, iwdVar)) {
-                                try {
-                                    xzdVar.c(iwdVar, zxd.a);
-                                    return;
-                                } catch (Throwable th) {
-                                    try {
-                                        kwdVar = new kwd(th);
-                                    } catch (Error | Exception unused) {
-                                        kwdVar = kwd.b;
-                                    }
-                                    zwd.h.f(r1eVar, iwdVar, kwdVar);
-                                    return;
-                                }
-                            }
-                            obj = r1eVar.a;
+                            throw th;
                         }
-                        if (obj instanceof hwd) {
-                            xzdVar.cancel(((hwd) obj).a);
-                            return;
-                        }
-                        return;
                     }
+                    fpb.c("Content found after the end of file");
+                    return null;
+                }
+                fpb.c("Unsupported meta version");
+                return null;
+            }
+            fpb.c("Requires new Baseline Profile Metadata. Please rebuild the APK with Android Gradle Plugin 7.2 Canary 7 or higher");
+            return null;
+        } else if (Arrays.equals(bArr, rpd.g)) {
+            int d2 = (int) vse.d(2, fileInputStream);
+            byte[] c2 = vse.c(fileInputStream, (int) vse.d(4, fileInputStream), (int) vse.d(4, fileInputStream));
+            if (fileInputStream.read() <= 0) {
+                ByteArrayInputStream byteArrayInputStream2 = new ByteArrayInputStream(c2);
+                try {
+                    dh3[] f = f(byteArrayInputStream2, bArr2, d2, dh3VarArr);
+                    byteArrayInputStream2.close();
+                    return f;
+                } catch (Throwable th3) {
                     try {
-                        ScheduledFuture scheduledFuture = r1eVar.r;
-                        r1eVar.r = null;
-                        String str = "Timed out";
-                        if (scheduledFuture != null) {
-                            long abs = Math.abs(scheduledFuture.getDelay(TimeUnit.MILLISECONDS));
-                            if (abs > 10) {
-                                str = "Timed out (timeout delayed by " + abs + " ms after scheduled time)";
-                            }
-                        }
-                        if (zwd.h.f(r1eVar, null, new kwd(new TimeoutException(str + ": " + xzdVar.toString())))) {
-                            r1e.j(r1eVar);
-                        }
-                        xzdVar.cancel(true);
-                        return;
-                    } catch (Throwable th2) {
-                        xzdVar.cancel(true);
-                        throw th2;
+                        byteArrayInputStream2.close();
+                    } catch (Throwable th4) {
+                        th3.addSuppressed(th4);
                     }
+                    throw th3;
                 }
-                return;
-            case 2:
-                List list = ((n1e) this.b).e;
-                if (list != null) {
-                    list.isEmpty();
-                }
-                throw null;
-            case 3:
-                c5f c5fVar = (c5f) this.b;
-                k9f k9fVar = c5fVar.g;
-                if (k9fVar != null) {
-                    c5fVar.a.a((wgf) c5fVar.c.b(k9fVar).a(), 223);
-                }
-                c5fVar.e();
-                return;
-            case 4:
-                fif fifVar = (fif) this.b;
-                HashSet hashSet = fifVar.f;
-                SharedPreferences sharedPreferences = fifVar.b;
-                HashSet hashSet2 = fifVar.g;
-                if (!hashSet.isEmpty()) {
-                    if (true != hashSet2.equals(hashSet)) {
-                        j = 86400000;
-                    } else {
-                        j = 172800000;
-                    }
-                    long currentTimeMillis = System.currentTimeMillis();
-                    long j3 = fifVar.h;
-                    if (j3 == 0 || currentTimeMillis - j3 >= j) {
-                        fif.i.b("Upload the feature usage report.", new Object[0]);
-                        dgf l = ggf.l();
-                        String str2 = fif.j;
-                        l.c();
-                        ggf.n((ggf) l.b, str2);
-                        String str3 = fifVar.c;
-                        l.c();
-                        ggf.m((ggf) l.b, str3);
-                        ArrayList arrayList = new ArrayList();
-                        arrayList.addAll(hashSet);
-                        kff l2 = nff.l();
-                        l2.c();
-                        nff.n((nff) l2.b, arrayList);
-                        l2.c();
-                        nff.m((nff) l2.b, (ggf) l.a());
-                        ugf m = wgf.m();
-                        m.c();
-                        wgf.s((wgf) m.b, (nff) l2.a());
-                        fifVar.a.a((wgf) m.a(), 243);
-                        SharedPreferences.Editor edit = sharedPreferences.edit();
-                        if (!hashSet2.equals(hashSet)) {
-                            hashSet2.clear();
-                            hashSet2.addAll(hashSet);
-                            Iterator it = hashSet2.iterator();
-                            while (it.hasNext()) {
-                                String num = Integer.toString(((hef) it.next()).a);
-                                String i2 = a10.i("feature_usage_timestamp_reported_feature_", num);
-                                if (!sharedPreferences.contains(i2)) {
-                                    i2 = a10.i("feature_usage_timestamp_detected_feature_", num);
-                                }
-                                String i3 = a10.i("feature_usage_timestamp_reported_feature_", num);
-                                if (!TextUtils.equals(i2, i3)) {
-                                    long j4 = j2;
-                                    long j5 = sharedPreferences.getLong(i2, j4);
-                                    edit.remove(i2);
-                                    if (j5 != j4) {
-                                        edit.putLong(i3, j5);
-                                    }
-                                    j2 = j4;
-                                }
-                            }
-                        }
-                        fifVar.h = currentTimeMillis;
-                        edit.putLong("feature_usage_last_report_time", currentTimeMillis).apply();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 5:
-                xgf xgfVar = (xgf) this.b;
-                c6f c6fVar = c6f.AGGREGATED_ON_DEVICE_IMAGE_LABEL_DETECTION;
-                HashMap hashMap = xgfVar.j;
-                jkd jkdVar = (jkd) hashMap.get(c6fVar);
-                if (jkdVar != null) {
-                    jkd jkdVar2 = jkdVar;
-                    cid cidVar = jkdVar2.a;
-                    if (cidVar == null) {
-                        jkd jkdVar3 = jkdVar2;
-                        cid cidVar2 = new cid(jkdVar3, jkdVar3.c);
-                        jkdVar2.a = cidVar2;
-                        cidVar = cidVar2;
-                    }
-                    Iterator it2 = cidVar.iterator();
-                    while (it2.hasNext()) {
-                        Object next = it2.next();
-                        Object obj2 = (Collection) jkdVar.c.get(next);
-                        if (obj2 == null) {
-                            obj2 = new ArrayList(3);
-                        }
-                        List list2 = (List) obj2;
-                        if (list2 instanceof RandomAccess) {
-                            m3Var = new m3(jkdVar, next, list2, (m3) null);
-                        } else {
-                            m3Var = new m3(jkdVar, next, list2, (m3) null);
-                        }
-                        ArrayList arrayList2 = new ArrayList(m3Var);
-                        Collections.sort(arrayList2);
-                        ?? obj3 = new Object();
-                        int size = arrayList2.size();
-                        long j6 = 0;
-                        int i4 = 0;
-                        while (i4 < size) {
-                            Object obj4 = arrayList2.get(i4);
-                            i4++;
-                            j6 = ((Long) obj4).longValue() + j6;
-                        }
-                        obj3.c = Long.valueOf((j6 / arrayList2.size()) & Long.MAX_VALUE);
-                        obj3.a = Long.valueOf(xgf.a(arrayList2, 100.0d) & Long.MAX_VALUE);
-                        obj3.f = Long.valueOf(xgf.a(arrayList2, d) & Long.MAX_VALUE);
-                        obj3.e = Long.valueOf(xgf.a(arrayList2, 50.0d) & Long.MAX_VALUE);
-                        obj3.d = Long.valueOf(xgf.a(arrayList2, 25.0d) & Long.MAX_VALUE);
-                        obj3.b = Long.valueOf(xgf.a(arrayList2, 0.0d) & Long.MAX_VALUE);
-                        r2f r2fVar = new r2f(obj3);
-                        int size2 = arrayList2.size();
-                        ?? obj5 = new Object();
-                        obj5.c = r5f.TYPE_THIN;
-                        c0e c0eVar = new c0e((byte) 1);
-                        c0eVar.c = Integer.valueOf(size2 & Integer.MAX_VALUE);
-                        c0eVar.b = (a2e) next;
-                        c0eVar.d = r2fVar;
-                        obj5.f = new m2e(c0eVar);
-                        wub.c(1, new ee1(xgfVar, new ey((rp) obj5, 0), c6fVar, xgfVar.b(), (byte) 4));
-                        d = 75.0d;
-                    }
-                    hashMap.remove(c6fVar);
-                    return;
-                }
-                return;
-            case 6:
-                ((gtf) this.b).g(false);
-                return;
-            case 7:
-                DataHolder dataHolder = (DataHolder) this.b;
-                int i5 = dataHolder.e;
-                dataHolder.close();
-                return;
-            default:
-                orf orfVar = (orf) this.b;
-                mif mifVar = mif.AGGREGATED_ON_DEVICE_SUBJECT_SEGMENTATION_INFERENCE;
-                HashMap hashMap2 = orfVar.j;
-                suf sufVar = (suf) hashMap2.get(mifVar);
-                if (sufVar != null) {
-                    suf sufVar2 = sufVar;
-                    ucf ucfVar = sufVar2.a;
-                    if (ucfVar == null) {
-                        suf sufVar3 = sufVar2;
-                        ucf ucfVar2 = new ucf(sufVar3, sufVar3.c);
-                        sufVar2.a = ucfVar2;
-                        ucfVar = ucfVar2;
-                    }
-                    Iterator it3 = ucfVar.iterator();
-                    while (it3.hasNext()) {
-                        Object next2 = it3.next();
-                        Object obj6 = (Collection) sufVar.c.get(next2);
-                        if (obj6 == null) {
-                            obj6 = new ArrayList(i);
-                        }
-                        List list3 = (List) obj6;
-                        if (list3 instanceof RandomAccess) {
-                            m3Var2 = new m3(sufVar, next2, list3, m3Var3);
-                        } else {
-                            m3Var2 = new m3(sufVar, next2, list3, m3Var3);
-                        }
-                        ArrayList arrayList3 = new ArrayList(m3Var2);
-                        Collections.sort(arrayList3);
-                        ?? obj7 = new Object();
-                        int size3 = arrayList3.size();
-                        long j7 = 0;
-                        int i6 = 0;
-                        while (i6 < size3) {
-                            Object obj8 = arrayList3.get(i6);
-                            i6++;
-                            j7 = ((Long) obj8).longValue() + j7;
-                        }
-                        obj7.c = Long.valueOf((j7 / arrayList3.size()) & Long.MAX_VALUE);
-                        obj7.a = Long.valueOf(orf.a(arrayList3, 100.0d) & Long.MAX_VALUE);
-                        obj7.f = Long.valueOf(orf.a(arrayList3, 75.0d) & Long.MAX_VALUE);
-                        obj7.e = Long.valueOf(orf.a(arrayList3, 50.0d) & Long.MAX_VALUE);
-                        obj7.d = Long.valueOf(orf.a(arrayList3, 25.0d) & Long.MAX_VALUE);
-                        obj7.b = Long.valueOf(orf.a(arrayList3, 0.0d) & Long.MAX_VALUE);
-                        agf agfVar = new agf(obj7);
-                        int size4 = arrayList3.size();
-                        ?? obj9 = new Object();
-                        obj9.c = shf.TYPE_THIN;
-                        c0e c0eVar2 = new c0e((byte) 3);
-                        c0eVar2.c = Integer.valueOf(size4 & Integer.MAX_VALUE);
-                        c0eVar2.b = (g5e) next2;
-                        c0eVar2.d = agfVar;
-                        obj9.h = new q5e(c0eVar2);
-                        orf orfVar2 = orfVar;
-                        mif mifVar2 = mifVar;
-                        wub.c(1, new ee1(orfVar2, new ey((jg4) obj9, 0), mifVar2, orfVar.c(), (byte) 5));
-                        mifVar = mifVar2;
-                        orfVar = orfVar2;
-                        i = 3;
-                        m3Var3 = null;
-                    }
-                    hashMap2.remove(mifVar);
-                    return;
-                }
-                return;
+            }
+            fpb.c("Content found after the end of file");
+            return null;
+        } else {
+            fpb.c("Unsupported meta version");
+            return null;
         }
     }
 
-    public ppd(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public static dh3[] e(ByteArrayInputStream byteArrayInputStream, int i, dh3[] dh3VarArr) {
+        if (byteArrayInputStream.available() == 0) {
+            return new dh3[0];
+        }
+        if (i == dh3VarArr.length) {
+            String[] strArr = new String[i];
+            int[] iArr = new int[i];
+            for (int i2 = 0; i2 < i; i2++) {
+                iArr[i2] = (int) vse.d(2, byteArrayInputStream);
+                strArr[i2] = new String(vse.b((int) vse.d(2, byteArrayInputStream), byteArrayInputStream), StandardCharsets.UTF_8);
+            }
+            for (int i3 = 0; i3 < i; i3++) {
+                dh3 dh3Var = dh3VarArr[i3];
+                if (dh3Var.b.equals(strArr[i3])) {
+                    int i4 = iArr[i3];
+                    dh3Var.e = i4;
+                    dh3Var.h = c(byteArrayInputStream, i4);
+                } else {
+                    fpb.c("Order of dexfiles in metadata did not match baseline");
+                    return null;
+                }
+            }
+            return dh3VarArr;
+        }
+        fpb.c("Mismatched number of dex files found in metadata");
+        return null;
     }
 
-    public ppd(did didVar, DataHolder dataHolder) {
-        this.a = (byte) 7;
-        this.b = dataHolder;
+    public static dh3[] f(ByteArrayInputStream byteArrayInputStream, byte[] bArr, int i, dh3[] dh3VarArr) {
+        dh3 dh3Var;
+        String str;
+        if (byteArrayInputStream.available() == 0) {
+            return new dh3[0];
+        }
+        if (i == dh3VarArr.length) {
+            for (int i2 = 0; i2 < i; i2++) {
+                vse.d(2, byteArrayInputStream);
+                String str2 = new String(vse.b((int) vse.d(2, byteArrayInputStream), byteArrayInputStream), StandardCharsets.UTF_8);
+                long d = vse.d(4, byteArrayInputStream);
+                int d2 = (int) vse.d(2, byteArrayInputStream);
+                if (dh3VarArr.length > 0) {
+                    int indexOf = str2.indexOf("!");
+                    if (indexOf < 0) {
+                        indexOf = str2.indexOf(":");
+                    }
+                    if (indexOf > 0) {
+                        str = str2.substring(indexOf + 1);
+                    } else {
+                        str = str2;
+                    }
+                    for (int i3 = 0; i3 < dh3VarArr.length; i3++) {
+                        if (dh3VarArr[i3].b.equals(str)) {
+                            dh3Var = dh3VarArr[i3];
+                            break;
+                        }
+                    }
+                }
+                dh3Var = null;
+                if (dh3Var != null) {
+                    dh3Var.d = d;
+                    int[] c = c(byteArrayInputStream, d2);
+                    if (Arrays.equals(bArr, rpd.e)) {
+                        dh3Var.e = d2;
+                        dh3Var.h = c;
+                    }
+                } else {
+                    fpb.c("Missing profile key: ".concat(str2));
+                    return null;
+                }
+            }
+            return dh3VarArr;
+        }
+        fpb.c("Mismatched number of dex files found in metadata");
+        return null;
     }
 
-    public ppd() {
-        this.a = (byte) 1;
+    public static dh3[] g(FileInputStream fileInputStream, byte[] bArr, String str) {
+        if (Arrays.equals(bArr, rpd.b)) {
+            int d = (int) vse.d(1, fileInputStream);
+            byte[] c = vse.c(fileInputStream, (int) vse.d(4, fileInputStream), (int) vse.d(4, fileInputStream));
+            if (fileInputStream.read() <= 0) {
+                ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(c);
+                try {
+                    dh3[] h = h(byteArrayInputStream, str, d);
+                    byteArrayInputStream.close();
+                    return h;
+                } catch (Throwable th) {
+                    try {
+                        byteArrayInputStream.close();
+                    } catch (Throwable th2) {
+                        th.addSuppressed(th2);
+                    }
+                    throw th;
+                }
+            }
+            fpb.c("Content found after the end of file");
+            return null;
+        }
+        fpb.c("Unsupported version");
+        return null;
+    }
+
+    public static dh3[] h(ByteArrayInputStream byteArrayInputStream, String str, int i) {
+        int i2;
+        int i3 = 0;
+        if (byteArrayInputStream.available() == 0) {
+            return new dh3[0];
+        }
+        dh3[] dh3VarArr = new dh3[i];
+        for (int i4 = 0; i4 < i; i4++) {
+            int d = (int) vse.d(2, byteArrayInputStream);
+            dh3VarArr[i4] = new dh3(str, new String(vse.b((int) vse.d(2, byteArrayInputStream), byteArrayInputStream), StandardCharsets.UTF_8), vse.d(4, byteArrayInputStream), d, (int) vse.d(4, byteArrayInputStream), (int) vse.d(4, byteArrayInputStream), new int[d], new TreeMap());
+        }
+        int i5 = 0;
+        while (i5 < i) {
+            dh3 dh3Var = dh3VarArr[i5];
+            int available = byteArrayInputStream.available();
+            int i6 = dh3Var.f;
+            int i7 = dh3Var.g;
+            TreeMap treeMap = dh3Var.i;
+            int i8 = available - i6;
+            int i9 = i3;
+            while (byteArrayInputStream.available() > i8) {
+                i9 += (int) vse.d(2, byteArrayInputStream);
+                treeMap.put(Integer.valueOf(i9), 1);
+                int d2 = (int) vse.d(2, byteArrayInputStream);
+                while (d2 > 0) {
+                    vse.d(2, byteArrayInputStream);
+                    int d3 = (int) vse.d(1, byteArrayInputStream);
+                    if (d3 != 6 && d3 != 7) {
+                        while (d3 > 0) {
+                            vse.d(1, byteArrayInputStream);
+                            int i10 = i3;
+                            int i11 = i5;
+                            for (int d4 = (int) vse.d(1, byteArrayInputStream); d4 > 0; d4--) {
+                                vse.d(2, byteArrayInputStream);
+                            }
+                            d3--;
+                            i3 = i10;
+                            i5 = i11;
+                        }
+                    }
+                    d2--;
+                    i3 = i3;
+                    i5 = i5;
+                }
+            }
+            int i12 = i3;
+            int i13 = i5;
+            if (byteArrayInputStream.available() == i8) {
+                dh3Var.h = c(byteArrayInputStream, dh3Var.e);
+                BitSet valueOf = BitSet.valueOf(vse.b((((i7 << 1) + 7) & (-8)) / 8, byteArrayInputStream));
+                for (int i14 = i12; i14 < i7; i14++) {
+                    if (valueOf.get(i14)) {
+                        i2 = 2;
+                    } else {
+                        i2 = i12;
+                    }
+                    if (valueOf.get(i14 + i7)) {
+                        i2 |= 4;
+                    }
+                    if (i2 != 0) {
+                        Integer num = (Integer) treeMap.get(Integer.valueOf(i14));
+                        if (num == null) {
+                            num = Integer.valueOf(i12);
+                        }
+                        treeMap.put(Integer.valueOf(i14), Integer.valueOf(num.intValue() | i2));
+                    }
+                }
+                i5 = i13 + 1;
+                i3 = i12;
+            } else {
+                fpb.c("Read too much data during profile line parse");
+                return null;
+            }
+        }
+        return dh3VarArr;
+    }
+
+    public static boolean i(ByteArrayOutputStream byteArrayOutputStream, byte[] bArr, dh3[] dh3VarArr) {
+        int i;
+        ArrayList arrayList;
+        int length;
+        byte[] bArr2 = rpd.a;
+        int i2 = 0;
+        if (Arrays.equals(bArr, bArr2)) {
+            ArrayList arrayList2 = new ArrayList(3);
+            ArrayList arrayList3 = new ArrayList(3);
+            ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
+            try {
+                vse.f(byteArrayOutputStream2, dh3VarArr.length);
+                int i3 = 2;
+                for (dh3 dh3Var : dh3VarArr) {
+                    vse.e(byteArrayOutputStream2, dh3Var.c, 4);
+                    vse.e(byteArrayOutputStream2, dh3Var.d, 4);
+                    vse.e(byteArrayOutputStream2, dh3Var.g, 4);
+                    String b2 = b(bArr2, dh3Var.a, dh3Var.b);
+                    Charset charset = StandardCharsets.UTF_8;
+                    int length2 = b2.getBytes(charset).length;
+                    vse.f(byteArrayOutputStream2, length2);
+                    i3 = i3 + 14 + length2;
+                    byteArrayOutputStream2.write(b2.getBytes(charset));
+                }
+                byte[] byteArray = byteArrayOutputStream2.toByteArray();
+                if (i3 == byteArray.length) {
+                    wbd wbdVar = new wbd(1, false, byteArray);
+                    byteArrayOutputStream2.close();
+                    arrayList2.add(wbdVar);
+                    ByteArrayOutputStream byteArrayOutputStream3 = new ByteArrayOutputStream();
+                    int i4 = 0;
+                    int i5 = 0;
+                    while (i4 < dh3VarArr.length) {
+                        try {
+                            dh3 dh3Var2 = dh3VarArr[i4];
+                            vse.f(byteArrayOutputStream3, i4);
+                            vse.f(byteArrayOutputStream3, dh3Var2.e);
+                            i5 = i5 + 4 + (dh3Var2.e << 1);
+                            int[] iArr = dh3Var2.h;
+                            int length3 = iArr.length;
+                            int i6 = i2;
+                            while (i2 < length3) {
+                                int i7 = iArr[i2];
+                                vse.f(byteArrayOutputStream3, i7 - i6);
+                                i2++;
+                                i6 = i7;
+                            }
+                            i4++;
+                            i2 = 0;
+                        } finally {
+                        }
+                    }
+                    int i8 = 2;
+                    byte[] byteArray2 = byteArrayOutputStream3.toByteArray();
+                    if (i5 == byteArray2.length) {
+                        wbd wbdVar2 = new wbd(3, true, byteArray2);
+                        byteArrayOutputStream3.close();
+                        arrayList2.add(wbdVar2);
+                        byteArrayOutputStream2 = new ByteArrayOutputStream();
+                        int i9 = 0;
+                        int i10 = 0;
+                        while (i9 < dh3VarArr.length) {
+                            try {
+                                dh3 dh3Var3 = dh3VarArr[i9];
+                                int i11 = 0;
+                                for (Map.Entry entry : dh3Var3.i.entrySet()) {
+                                    i11 |= ((Integer) entry.getValue()).intValue();
+                                }
+                                ByteArrayOutputStream byteArrayOutputStream4 = new ByteArrayOutputStream();
+                                k(byteArrayOutputStream4, dh3Var3);
+                                byte[] byteArray3 = byteArrayOutputStream4.toByteArray();
+                                byteArrayOutputStream4.close();
+                                ByteArrayOutputStream byteArrayOutputStream5 = new ByteArrayOutputStream();
+                                l(byteArrayOutputStream5, dh3Var3);
+                                byte[] byteArray4 = byteArrayOutputStream5.toByteArray();
+                                byteArrayOutputStream5.close();
+                                vse.f(byteArrayOutputStream2, i9);
+                                int length4 = byteArray3.length + 2 + byteArray4.length;
+                                int i12 = i10 + 6;
+                                ArrayList arrayList4 = arrayList3;
+                                vse.e(byteArrayOutputStream2, length4, 4);
+                                vse.f(byteArrayOutputStream2, i11);
+                                byteArrayOutputStream2.write(byteArray3);
+                                byteArrayOutputStream2.write(byteArray4);
+                                i10 = i12 + length4;
+                                i9++;
+                                arrayList3 = arrayList4;
+                            } finally {
+                            }
+                        }
+                        ArrayList arrayList5 = arrayList3;
+                        byte[] byteArray5 = byteArrayOutputStream2.toByteArray();
+                        if (i10 == byteArray5.length) {
+                            wbd wbdVar3 = new wbd(4, true, byteArray5);
+                            byteArrayOutputStream2.close();
+                            arrayList2.add(wbdVar3);
+                            long size = 12 + (arrayList2.size() << 4);
+                            vse.e(byteArrayOutputStream, arrayList2.size(), 4);
+                            int i13 = 0;
+                            while (i13 < arrayList2.size()) {
+                                wbd wbdVar4 = (wbd) arrayList2.get(i13);
+                                int i14 = wbdVar4.a;
+                                byte[] bArr3 = wbdVar4.b;
+                                if (i14 != 1) {
+                                    if (i14 != i8) {
+                                        if (i14 != 3) {
+                                            if (i14 != 4) {
+                                                if (i14 == 5) {
+                                                    i = 4;
+                                                } else {
+                                                    throw null;
+                                                }
+                                            } else {
+                                                i = 3;
+                                            }
+                                        } else {
+                                            i = 2;
+                                        }
+                                    } else {
+                                        i = 1;
+                                    }
+                                } else {
+                                    i = 0;
+                                }
+                                vse.e(byteArrayOutputStream, i, 4);
+                                vse.e(byteArrayOutputStream, size, 4);
+                                if (wbdVar4.c) {
+                                    long length5 = bArr3.length;
+                                    byte[] a2 = vse.a(bArr3);
+                                    arrayList = arrayList5;
+                                    arrayList.add(a2);
+                                    vse.e(byteArrayOutputStream, a2.length, 4);
+                                    vse.e(byteArrayOutputStream, length5, 4);
+                                    length = a2.length;
+                                } else {
+                                    arrayList = arrayList5;
+                                    arrayList.add(bArr3);
+                                    vse.e(byteArrayOutputStream, bArr3.length, 4);
+                                    vse.e(byteArrayOutputStream, 0L, 4);
+                                    length = bArr3.length;
+                                }
+                                size += length;
+                                i13++;
+                                arrayList5 = arrayList;
+                                i8 = 2;
+                            }
+                            ArrayList arrayList6 = arrayList5;
+                            for (int i15 = 0; i15 < arrayList6.size(); i15++) {
+                                byteArrayOutputStream.write((byte[]) arrayList6.get(i15));
+                            }
+                            return true;
+                        }
+                        throw new IllegalStateException("Expected size " + i10 + ", does not match actual size " + byteArray5.length);
+                    }
+                    throw new IllegalStateException("Expected size " + i5 + ", does not match actual size " + byteArray2.length);
+                }
+                throw new IllegalStateException("Expected size " + i3 + ", does not match actual size " + byteArray.length);
+            } finally {
+                try {
+                    byteArrayOutputStream2.close();
+                } catch (Throwable th) {
+                    th.addSuppressed(th);
+                }
+            }
+        }
+        byte[] bArr4 = rpd.b;
+        if (Arrays.equals(bArr, bArr4)) {
+            byte[] a3 = a(dh3VarArr, bArr4);
+            vse.e(byteArrayOutputStream, dh3VarArr.length, 1);
+            vse.e(byteArrayOutputStream, a3.length, 4);
+            byte[] a4 = vse.a(a3);
+            vse.e(byteArrayOutputStream, a4.length, 4);
+            byteArrayOutputStream.write(a4);
+            return true;
+        }
+        byte[] bArr5 = rpd.d;
+        if (Arrays.equals(bArr, bArr5)) {
+            vse.e(byteArrayOutputStream, dh3VarArr.length, 1);
+            for (dh3 dh3Var4 : dh3VarArr) {
+                String b3 = b(bArr5, dh3Var4.a, dh3Var4.b);
+                Charset charset2 = StandardCharsets.UTF_8;
+                vse.f(byteArrayOutputStream, b3.getBytes(charset2).length);
+                vse.f(byteArrayOutputStream, dh3Var4.h.length);
+                vse.e(byteArrayOutputStream, dh3Var4.i.size() << 2, 4);
+                vse.e(byteArrayOutputStream, dh3Var4.c, 4);
+                byteArrayOutputStream.write(b3.getBytes(charset2));
+                for (Integer num : dh3Var4.i.keySet()) {
+                    vse.f(byteArrayOutputStream, num.intValue());
+                    vse.f(byteArrayOutputStream, 0);
+                }
+                for (int i16 : dh3Var4.h) {
+                    vse.f(byteArrayOutputStream, i16);
+                }
+            }
+            return true;
+        }
+        byte[] bArr6 = rpd.c;
+        if (Arrays.equals(bArr, bArr6)) {
+            byte[] a5 = a(dh3VarArr, bArr6);
+            vse.e(byteArrayOutputStream, dh3VarArr.length, 1);
+            vse.e(byteArrayOutputStream, a5.length, 4);
+            byte[] a6 = vse.a(a5);
+            vse.e(byteArrayOutputStream, a6.length, 4);
+            byteArrayOutputStream.write(a6);
+            return true;
+        }
+        byte[] bArr7 = rpd.e;
+        if (Arrays.equals(bArr, bArr7)) {
+            vse.f(byteArrayOutputStream, dh3VarArr.length);
+            for (dh3 dh3Var5 : dh3VarArr) {
+                String str = dh3Var5.a;
+                TreeMap treeMap = dh3Var5.i;
+                String b4 = b(bArr7, str, dh3Var5.b);
+                Charset charset3 = StandardCharsets.UTF_8;
+                vse.f(byteArrayOutputStream, b4.getBytes(charset3).length);
+                vse.f(byteArrayOutputStream, treeMap.size());
+                vse.f(byteArrayOutputStream, dh3Var5.h.length);
+                vse.e(byteArrayOutputStream, dh3Var5.c, 4);
+                byteArrayOutputStream.write(b4.getBytes(charset3));
+                for (Integer num2 : treeMap.keySet()) {
+                    vse.f(byteArrayOutputStream, num2.intValue());
+                }
+                for (int i17 : dh3Var5.h) {
+                    vse.f(byteArrayOutputStream, i17);
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public static void j(ByteArrayOutputStream byteArrayOutputStream, dh3 dh3Var, String str) {
+        Charset charset = StandardCharsets.UTF_8;
+        vse.f(byteArrayOutputStream, str.getBytes(charset).length);
+        vse.f(byteArrayOutputStream, dh3Var.e);
+        vse.e(byteArrayOutputStream, dh3Var.f, 4);
+        vse.e(byteArrayOutputStream, dh3Var.c, 4);
+        vse.e(byteArrayOutputStream, dh3Var.g, 4);
+        byteArrayOutputStream.write(str.getBytes(charset));
+    }
+
+    public static void k(ByteArrayOutputStream byteArrayOutputStream, dh3 dh3Var) {
+        byte[] bArr = new byte[(((dh3Var.g << 1) + 7) & (-8)) / 8];
+        for (Map.Entry entry : dh3Var.i.entrySet()) {
+            int intValue = ((Integer) entry.getKey()).intValue();
+            int intValue2 = ((Integer) entry.getValue()).intValue();
+            if ((intValue2 & 2) != 0) {
+                int i = intValue / 8;
+                bArr[i] = (byte) (bArr[i] | (1 << (intValue % 8)));
+            }
+            if ((intValue2 & 4) != 0) {
+                int i2 = intValue + dh3Var.g;
+                int i3 = i2 / 8;
+                bArr[i3] = (byte) (bArr[i3] | (1 << (i2 % 8)));
+            }
+        }
+        byteArrayOutputStream.write(bArr);
+    }
+
+    public static void l(ByteArrayOutputStream byteArrayOutputStream, dh3 dh3Var) {
+        int i = 0;
+        for (Map.Entry entry : dh3Var.i.entrySet()) {
+            int intValue = ((Integer) entry.getKey()).intValue();
+            if ((((Integer) entry.getValue()).intValue() & 1) != 0) {
+                vse.f(byteArrayOutputStream, intValue - i);
+                vse.f(byteArrayOutputStream, 0);
+                i = intValue;
+            }
+        }
     }
 }

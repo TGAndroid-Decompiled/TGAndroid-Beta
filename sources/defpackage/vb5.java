@@ -1,13 +1,8 @@
 package defpackage;
+public final class vb5 implements me5 {
+    public final td5 a;
 
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-public final class vb5 extends FrameLayout {
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (getAlpha() <= 0.95f) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    public vb5(td5 td5Var) {
+        this.a = td5Var;
     }
 }

@@ -1,78 +1,53 @@
 package defpackage;
-
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import java.util.Arrays;
-public final class clb extends Drawable {
-    public am0 a;
-    public int b;
-    public int c;
-    public int f;
-    public a35 j;
-    public boolean l;
-    public float m;
-    public float d = 1.0f;
-    public final RectF e = new RectF();
-    public final Paint g = new Paint(1);
-    public final d35 h = new d35();
-    public final float[] i = new float[8];
-    public int k = jwb.b;
-
-    public final void a() {
-        this.k = jwb.b;
-        am0 am0Var = this.a;
-        if (am0Var == null) {
-            return;
-        }
-        this.b = lvb.p1(this.d, am0Var.V());
-        this.c = lvb.p1(this.d, this.a.w0());
-        this.j = new a35(pl.O(1.0f), this.b, pl.O(0.6666667f), this.c, 0.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f);
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        if (this.k != jwb.b) {
-            try {
-                a();
-            } catch (Exception e) {
-                ef4.g(e, true);
+public abstract class clb extends blb {
+    public static Integer b(String str) {
+        boolean z;
+        int i;
+        int i2;
+        str.getClass();
+        int length = str.length();
+        if (length != 0) {
+            int i3 = 0;
+            char charAt = str.charAt(0);
+            int i4 = -2147483647;
+            if (dw5.b(charAt, 48) < 0) {
+                i = 1;
+                if (length != 1) {
+                    if (charAt != '+') {
+                        if (charAt == '-') {
+                            i4 = Integer.MIN_VALUE;
+                            z = true;
+                        } else {
+                            return null;
+                        }
+                    } else {
+                        z = false;
+                    }
+                } else {
+                    return null;
+                }
+            } else {
+                z = false;
+                i = 0;
             }
+            int i5 = -59652323;
+            while (i < length) {
+                int digit = Character.digit((int) str.charAt(i), 10);
+                if (digit >= 0) {
+                    if ((i3 < i5 && (i5 != -59652323 || i3 < (i5 = i4 / 10))) || (i2 = i3 * 10) < i4 + digit) {
+                        return null;
+                    }
+                    i3 = i2 - digit;
+                    i++;
+                } else {
+                    return null;
+                }
+            }
+            if (z) {
+                return Integer.valueOf(i3);
+            }
+            return Integer.valueOf(-i3);
         }
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float min = (Math.min(getBounds().width(), getBounds().height()) / 2.0f) - this.f;
-        RectF rectF = this.e;
-        rectF.set(centerX - min, centerY - min, centerX + min, centerY + min);
-        if (this.l) {
-            rectF.set(getBounds());
-            min = this.m;
-        }
-        Paint paint = this.g;
-        if (Color.alpha(paint.getColor()) > 0) {
-            canvas.drawCircle(centerX, centerY, min, paint);
-        }
-        if (this.j != null) {
-            Arrays.fill(this.i, min);
-            this.h.a(canvas, rectF.left, rectF.top, rectF.right, rectF.bottom, this.i, this.j, 1.0f);
-        }
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.d = i / 255.0f;
-        a();
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+        return null;
     }
 }

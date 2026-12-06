@@ -1,32 +1,84 @@
 package defpackage;
+public final class fi0 implements jc6 {
+    public final jc6 a;
+    public byte b = 0;
+    public int c = -1;
+    public int d = -1;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class fi0 extends c4 {
-    public static final Parcelable.Creator<fi0> CREATOR = new ydd((byte) 22);
-    public final boolean a;
-
-    public fi0(boolean z) {
-        this.a = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof fi0) || this.a != ((fi0) obj).a) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    public fi0(jc6 jc6Var) {
+        this.a = jc6Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        q6f.s(parcel, r);
+    public final void D(int i, int i2) {
+        int i3;
+        int i4;
+        int i5;
+        if (this.b == 3 && i <= (i4 = this.d + (i3 = this.c)) && (i5 = i + i2) >= i3) {
+            this.c = Math.min(i, i3);
+            this.d = Math.max(i4, i5) - this.c;
+            return;
+        }
+        a();
+        this.c = i;
+        this.d = i2;
+        this.b = (byte) 3;
+    }
+
+    public final void a() {
+        byte b = this.b;
+        if (b == 0) {
+            return;
+        }
+        jc6 jc6Var = this.a;
+        if (b != 1) {
+            if (b != 2) {
+                if (b == 3) {
+                    jc6Var.D(this.c, this.d);
+                }
+            } else {
+                jc6Var.t(this.c, this.d);
+            }
+        } else {
+            jc6Var.l(this.c, this.d);
+        }
+        this.b = (byte) 0;
+    }
+
+    @Override
+    public final void f(int i, int i2) {
+        a();
+        this.a.f(i, i2);
+    }
+
+    @Override
+    public final void l(int i, int i2) {
+        int i3;
+        if (this.b == 1 && i >= (i3 = this.c)) {
+            int i4 = this.d;
+            if (i <= i3 + i4) {
+                this.d = i4 + i2;
+                this.c = Math.min(i, i3);
+                return;
+            }
+        }
+        a();
+        this.c = i;
+        this.d = i2;
+        this.b = (byte) 1;
+    }
+
+    @Override
+    public final void t(int i, int i2) {
+        int i3;
+        if (this.b == 2 && (i3 = this.c) >= i && i3 <= i + i2) {
+            this.d += i2;
+            this.c = i;
+            return;
+        }
+        a();
+        this.c = i;
+        this.d = i2;
+        this.b = (byte) 2;
     }
 }

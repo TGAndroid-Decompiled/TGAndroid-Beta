@@ -1,32 +1,48 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class o81 extends ka {
-    public s71 c;
-    public b81 d;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class o81 extends qj8 {
+    public ce9 a;
+    public final a91 b;
 
-    public final boolean equals(Object obj) {
-        b81 b81Var;
-        b81 b81Var2;
-        s71 s71Var;
-        s71 s71Var2;
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && o81.class == obj.getClass()) {
-            o81 o81Var = (o81) obj;
-            int i = this.a;
-            if (i == o81Var.a) {
-                if (i == 1 && (s71Var = this.c) != null && (s71Var2 = o81Var.c) != null) {
-                    if (s71Var.a == s71Var2.a) {
-                        return true;
-                    }
-                    return false;
-                } else if (i == 2 && (b81Var = this.d) != null && (b81Var2 = o81Var.d) != null) {
-                    return Objects.equals(b81Var.a, b81Var2.a);
+    public o81(a91 a91Var) {
+        this.b = a91Var;
+    }
+
+    @Override
+    public final xj8 M(k97 k97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        sqa sqaVar;
+        ce9 listView = this.b.getListView();
+        int i2 = 0;
+        while (true) {
+            if (i2 < listView.getChildCount()) {
+                View childAt = listView.getChildAt(i2);
+                if (RecyclerView.S(childAt) == i && (childAt instanceof sqa)) {
+                    sqaVar = (sqa) childAt;
+                    break;
                 }
+                i2++;
+            } else {
+                sqaVar = null;
+                break;
             }
         }
-        return false;
+        if (sqaVar == null) {
+            return null;
+        }
+        int[] iArr = new int[2];
+        sqaVar.getLocationInWindow(iArr);
+        xj8 xj8Var = new xj8();
+        xj8Var.b = iArr[0];
+        xj8Var.c = iArr[1];
+        xj8Var.d = this.a;
+        ImageReceiver imageReceiver = sqaVar.c;
+        xj8Var.a = imageReceiver;
+        xj8Var.e = imageReceiver.p();
+        xj8Var.k = sqaVar.getScaleX();
+        return xj8Var;
     }
 }

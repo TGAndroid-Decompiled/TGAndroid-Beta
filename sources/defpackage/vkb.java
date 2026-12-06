@@ -1,39 +1,156 @@
 package defpackage;
-public abstract class vkb extends ukb {
-    public static String c(String str, String str2, String str3) {
+public abstract class vkb extends dlb {
+    public static final int e(int i, CharSequence charSequence, String str, boolean z) {
+        String str2;
+        boolean z2;
+        boolean regionMatches;
+        charSequence.getClass();
         str.getClass();
-        str3.getClass();
-        int e = nkb.e(0, str, str2, false);
-        if (e < 0) {
-            return str;
+        if (!z && (charSequence instanceof String)) {
+            return ((String) charSequence).indexOf(str, i);
         }
-        int length = str2.length();
-        int i = 1;
-        if (length >= 1) {
-            i = length;
+        int length = charSequence.length();
+        if (i < 0) {
+            i = 0;
         }
-        int length2 = str3.length() + (str.length() - length);
-        if (length2 >= 0) {
-            StringBuilder sb = new StringBuilder(length2);
-            int i2 = 0;
-            do {
-                sb.append((CharSequence) str, i2, e);
-                sb.append(str3);
-                i2 = e + length;
-                if (e >= str.length()) {
-                    break;
+        int length2 = charSequence.length();
+        if (length > length2) {
+            length = length2;
+        }
+        rv5 rv5Var = new rv5(i, length, 1);
+        boolean z3 = charSequence instanceof String;
+        int i2 = rv5Var.c;
+        int i3 = rv5Var.b;
+        if (z3) {
+            if ((i2 > 0 && i <= i3) || (i2 < 0 && i3 <= i)) {
+                int i4 = i;
+                while (true) {
+                    String str3 = (String) charSequence;
+                    int length3 = str.length();
+                    if (!z) {
+                        regionMatches = str.regionMatches(0, str3, i4, length3);
+                        str2 = str;
+                        z2 = z;
+                    } else {
+                        str2 = str;
+                        z2 = z;
+                        regionMatches = str2.regionMatches(z2, 0, str3, i4, length3);
+                    }
+                    if (regionMatches) {
+                        return i4;
+                    }
+                    if (i4 != i3) {
+                        i4 += i2;
+                        str = str2;
+                        z = z2;
+                    } else {
+                        return -1;
+                    }
                 }
-                e = nkb.e(e + i, str, str2, false);
-            } while (e > 0);
-            sb.append((CharSequence) str, i2, str.length());
-            return sb.toString();
+            } else {
+                return -1;
+            }
+        } else if ((i2 <= 0 || i > i3) && (i2 >= 0 || i3 > i)) {
+            return -1;
+        } else {
+            while (true) {
+                int length4 = str.length();
+                if (i >= 0 && str.length() - length4 >= 0 && i <= charSequence.length() - length4) {
+                    for (int i5 = 0; i5 < length4; i5++) {
+                        if (m4e.a(str.charAt(i5), charSequence.charAt(i + i5), z)) {
+                        }
+                    }
+                    return i;
+                }
+                if (i != i3) {
+                    i += i2;
+                } else {
+                    return -1;
+                }
+            }
         }
-        throw new OutOfMemoryError();
     }
 
-    public static boolean d(String str, String str2) {
+    public static int f(int i, int i2, CharSequence charSequence, String str) {
+        if ((i2 & 2) != 0) {
+            i = 0;
+        }
+        return e(i, charSequence, str, false);
+    }
+
+    public static int g(CharSequence charSequence, char c, int i, int i2) {
+        if ((i2 & 2) != 0) {
+            i = 0;
+        }
+        charSequence.getClass();
+        if (!(charSequence instanceof String)) {
+            char[] cArr = {c};
+            if (charSequence instanceof String) {
+                return ((String) charSequence).indexOf(cArr[0], i);
+            }
+            if (i < 0) {
+                i = 0;
+            }
+            int length = charSequence.length() - 1;
+            if (i <= length) {
+                while (!m4e.a(cArr[0], charSequence.charAt(i), false)) {
+                    if (i != length) {
+                        i++;
+                    } else {
+                        return -1;
+                    }
+                }
+                return i;
+            }
+            return -1;
+        }
+        return ((String) charSequence).indexOf(c, i);
+    }
+
+    public static boolean h(CharSequence charSequence) {
+        charSequence.getClass();
+        for (int i = 0; i < charSequence.length(); i++) {
+            char charAt = charSequence.charAt(i);
+            if (!Character.isWhitespace(charAt) && !Character.isSpaceChar(charAt)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static String i(int i, String str) {
+        CharSequence charSequence;
         str.getClass();
-        str2.getClass();
-        return str.startsWith(str2);
+        if (i >= 0) {
+            if (i <= str.length()) {
+                charSequence = str.subSequence(0, str.length());
+            } else {
+                StringBuilder sb = new StringBuilder(i);
+                sb.append((CharSequence) str);
+                int length = i - str.length();
+                int i2 = 1;
+                if (1 <= length) {
+                    while (true) {
+                        sb.append(' ');
+                        if (i2 == length) {
+                            break;
+                        }
+                        i2++;
+                    }
+                }
+                charSequence = sb;
+            }
+            return charSequence.toString();
+        }
+        eg6.i(xg4.n(i, "Desired length ", " is less than zero."));
+        return null;
+    }
+
+    public static String j(String str, String str2, String str3) {
+        int f = f(0, 6, str, str2);
+        if (f == -1) {
+            return str3;
+        }
+        return str.substring(str2.length() + f, str.length());
     }
 }

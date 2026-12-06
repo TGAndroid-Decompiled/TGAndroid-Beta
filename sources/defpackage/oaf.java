@@ -1,21 +1,17 @@
 package defpackage;
-public abstract class oaf {
-    public static final Object a(a1a a1aVar, a1a a1aVar2, jv4 jv4Var) {
-        Object pr2Var;
-        Object C;
-        try {
-            gfc.a(2, jv4Var);
-            pr2Var = jv4Var.invoke(a1aVar2, a1aVar);
-        } catch (Throwable th) {
-            pr2Var = new pr2(th, false);
+public final class oaf implements nx7 {
+    public static final oaf a = new Object();
+
+    static {
+        pvb.y(pvb.p(kvd.class, new ftd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
         }
-        sz2 sz2Var = sz2.a;
-        if (pr2Var != sz2Var && (C = a1aVar.C(pr2Var)) != lnd.b) {
-            if (!(C instanceof pr2)) {
-                return lnd.a(C);
-            }
-            throw ((pr2) C).a;
-        }
-        return sz2Var;
+        throw new ClassCastException();
     }
 }

@@ -1,24 +1,17 @@
 package defpackage;
-public final class n80 {
-    public short a;
-    public short b;
-    public float c;
-    public long d;
-    public long e;
-    public long f;
-    public float g;
-    public int h;
+public final class n80 implements nx7 {
+    public static final n80 a = new Object();
 
-    public final float a(long j) {
-        long j2 = this.d;
-        if (j < j2) {
-            return 0.0f;
+    static {
+        yd4.c("clientMetrics");
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
         }
-        long j3 = this.f;
-        if (j3 >= 0 && j >= j3) {
-            float f = this.g;
-            return (fc6.b(((float) (j - j3)) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
-        }
-        return fc6.b(((float) (j - j2)) / this.a, 0.0f, 1.0f) * 0.5f;
+        throw new ClassCastException();
     }
 }

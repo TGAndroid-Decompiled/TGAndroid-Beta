@@ -1,27 +1,47 @@
 package defpackage;
-public final class v03 implements Runnable {
-    public final byte a;
-    public final ae1 b;
-    public final hd1 c;
 
-    public v03(ae1 ae1Var, hd1 hd1Var, byte b) {
-        this.a = b;
-        this.b = ae1Var;
-        this.c = hd1Var;
+import android.util.Log;
+import j$.util.Objects;
+import java.io.File;
+import java.util.Collections;
+import java.util.List;
+public final class v03 {
+    public final t83 a;
+    public final f27 b;
+
+    public v03(t83 t83Var, ng4 ng4Var) {
+        this.a = t83Var;
+        this.b = new f27(ng4Var);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        hd1 hd1Var = this.c;
-        ae1 ae1Var = this.b;
-        switch (b) {
-            case 0:
-                ae1Var.a(hd1Var);
-                return;
-            default:
-                ae1Var.a(hd1Var);
-                return;
+    public final String a(String str) {
+        String substring;
+        f27 f27Var = this.b;
+        synchronized (f27Var) {
+            if (Objects.equals((String) f27Var.c, str)) {
+                return (String) f27Var.d;
+            }
+            u03 u03Var = f27.n;
+            File file = new File((File) ((ng4) f27Var.b).d, str);
+            file.mkdirs();
+            List g = ng4.g(file.listFiles(u03Var));
+            if (g.isEmpty()) {
+                substring = null;
+                Log.w("FirebaseCrashlytics", "Unable to read App Quality Sessions session id.", null);
+            } else {
+                substring = ((File) Collections.min(g, f27.r)).getName().substring(4);
+            }
+            return substring;
+        }
+    }
+
+    public final void b(String str) {
+        f27 f27Var = this.b;
+        synchronized (f27Var) {
+            if (!Objects.equals((String) f27Var.c, str)) {
+                f27.d0((ng4) f27Var.b, str, (String) f27Var.d);
+                f27Var.c = str;
+            }
         }
     }
 }

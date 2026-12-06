@@ -1,5 +1,4 @@
 package defpackage;
-
-import java.io.IOException;
-public final class wz2 extends IOException {
+public interface wz2 {
+    oz2 c();
 }

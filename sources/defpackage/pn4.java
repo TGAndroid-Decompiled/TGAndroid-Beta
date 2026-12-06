@@ -1,47 +1,27 @@
 package defpackage;
-
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.view.View;
-public final class pn4 extends View {
+public final class pn4 implements Runnable {
     public final byte a;
-    public final tn4 b;
+    public final un4 b;
+    public final ax9 c;
 
-    public pn4(tn4 tn4Var, Context context, byte b) {
-        super(context);
+    public pn4(un4 un4Var, ax9 ax9Var, byte b) {
         this.a = b;
-        this.b = tn4Var;
+        this.b = un4Var;
+        this.c = ax9Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
+    public final void run() {
         byte b = this.a;
-        tn4 tn4Var = this.b;
+        ax9 ax9Var = this.c;
+        un4 un4Var = this.b;
+        un4Var.getClass();
         switch (b) {
             case 0:
-                tn4Var.q.reset();
-                tn4Var.b(canvas, true);
+                ul.f3(new pn4(un4Var, ax9Var, (byte) 1), 320L);
                 return;
             default:
-                Matrix matrix = tn4Var.q;
-                matrix.reset();
-                matrix.postTranslate(-getX(), (-getY()) + pl.m);
-                matrix.postScale(1.0f / getScaleX(), 1.0f / getScaleY(), getPivotX(), getPivotY());
-                tn4Var.b(canvas, false);
-                return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, i2);
-                this.b.g();
-                return;
-            default:
-                super.onMeasure(i, i2);
+                ax9Var.a(new cm3(un4Var, (byte) 9));
                 return;
         }
     }

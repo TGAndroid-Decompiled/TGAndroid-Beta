@@ -1,48 +1,46 @@
 package defpackage;
+public final class a01 implements yz0 {
+    public final r48 a;
+    public final int b;
+    public final int c;
+    public int d;
+    public short e;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class a01 extends n5a {
-    public final byte n0;
-
-    public a01(Context context, dxb dxbVar) {
-        super(dxbVar, context, false);
-        this.n0 = (byte) 3;
+    public a01(pm7 pm7Var) {
+        r48 r48Var = pm7Var.e;
+        this.a = r48Var;
+        r48Var.N(12);
+        this.c = r48Var.E() & 255;
+        this.b = r48Var.E();
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.n0) {
-            case 0:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                return d(motionEvent);
-            case 1:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                return d(motionEvent);
-            case 2:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                return d(motionEvent);
-            default:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                return d(motionEvent);
+    public final int a() {
+        return -1;
+    }
+
+    @Override
+    public final int b() {
+        return this.b;
+    }
+
+    @Override
+    public final int c() {
+        r48 r48Var = this.a;
+        int i = this.c;
+        if (i == 8) {
+            return r48Var.A();
         }
-    }
-
-    public a01(Context context, boolean z, hvb hvbVar, byte b) {
-        super(hvbVar, context, z);
-        this.n0 = b;
-    }
-
-    public a01(Context context) {
-        super(context);
-        this.n0 = (byte) 1;
+        if (i == 16) {
+            return r48Var.H();
+        }
+        int i2 = this.d;
+        this.d = i2 + 1;
+        if (i2 % 2 == 0) {
+            ?? A = r48Var.A();
+            this.e = A;
+            return (A & 240) >> 4;
+        }
+        return this.e & 15;
     }
 }

@@ -1,12 +1,6 @@
 package defpackage;
-
-import android.os.Bundle;
-public abstract class a33 {
-    public final Bundle a;
-
-    public a33(String str, Bundle bundle) {
-        str.getClass();
-        bundle.getClass();
-        this.a = bundle;
+public final class a33 extends x23 {
+    public a33(CharSequence charSequence) {
+        super(charSequence, "android.credentials.CreateCredentialException.TYPE_NO_CREATE_OPTIONS");
     }
 }

@@ -1,73 +1,99 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-public final class s39 extends AnimatorListenerAdapter {
+public final class s39 implements wkc {
     public final byte a;
-    public final t39 b;
+    public boolean b = false;
+    public boolean c = false;
+    public yd4 d;
+    public final ox7 e;
 
-    public s39(t39 t39Var, byte b) {
+    public s39(ox7 ox7Var, byte b) {
         this.a = b;
-        this.b = t39Var;
+        this.e = ox7Var;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
+    public final wkc b(String str) {
         byte b = this.a;
-        t39 t39Var = this.b;
+        ox7 ox7Var = this.e;
         switch (b) {
+            case 0:
+                if (!this.b) {
+                    this.b = true;
+                    ((q39) ox7Var).i(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
             case 1:
-                AnimatorSet animatorSet = t39Var.s;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    t39Var.s = null;
-                    t39Var.getClass();
-                    return;
+                if (!this.b) {
+                    this.b = true;
+                    ((dld) ox7Var).c(this.d, str, this.c);
+                    return this;
                 }
-                return;
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
             case 2:
-                AnimatorSet animatorSet2 = t39Var.s;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    t39Var.s = null;
-                    return;
+                if (!this.b) {
+                    this.b = true;
+                    ((tld) ox7Var).c(this.d, str, this.c);
+                    return this;
                 }
-                return;
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 3:
+                if (!this.b) {
+                    this.b = true;
+                    ((tvd) ox7Var).c(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
             default:
-                super.onAnimationCancel(animator);
-                return;
+                if (!this.b) {
+                    this.b = true;
+                    ((xxd) ox7Var).c(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
         }
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final wkc c(boolean z) {
         byte b = this.a;
-        t39 t39Var = this.b;
+        ox7 ox7Var = this.e;
         switch (b) {
             case 0:
-                AnimatorSet animatorSet = t39Var.h;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    t39Var.h = null;
+                if (!this.b) {
+                    this.b = true;
+                    ((q39) ox7Var).c(this.d, z ? 1 : 0, this.c);
+                    return this;
                 }
-                rt7.e().k(102, 512);
-                return;
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
             case 1:
-                AnimatorSet animatorSet2 = t39Var.s;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    t39Var.s = null;
-                    if (t39Var.x) {
-                        t39Var.setLayerType(0, null);
-                    }
+                if (!this.b) {
+                    this.b = true;
+                    ((dld) ox7Var).h(this.d, z ? 1 : 0, this.c);
+                    return this;
                 }
-                rt7.e().k(102, 512);
-                return;
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 2:
+                if (!this.b) {
+                    this.b = true;
+                    ((tld) ox7Var).h(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 3:
+                if (!this.b) {
+                    this.b = true;
+                    ((tvd) ox7Var).h(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
             default:
-                AnimatorSet animatorSet3 = t39Var.s;
-                if (animatorSet3 != null && animatorSet3.equals(animator)) {
-                    t39Var.s = null;
-                    pl.e3(new vj8(this, (byte) 27));
+                if (!this.b) {
+                    this.b = true;
+                    ((xxd) ox7Var).h(this.d, z ? 1 : 0, this.c);
+                    return this;
                 }
-                rt7.e().k(102, 512);
-                return;
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
         }
     }
 }

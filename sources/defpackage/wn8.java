@@ -1,40 +1,139 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import org.telegram.messenger.ImageReceiver;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.View;
+import java.io.File;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
-public final class wn8 extends mn8 {
-    public final TLRPC.Document b;
-    public final Object c;
+import org.telegram.ui.Components.RadialProgress2;
+public final class wn8 extends tn8 {
+    public final String b;
+    public final Uri c;
+    public final String d;
+    public final long e;
+    public final String f;
+    public final Drawable h;
+    public final StaticLayout n;
 
-    public wn8(Object obj, TLRPC.Document document) {
-        boolean z;
-        String str;
-        this.b = document;
-        this.c = obj;
-        e97.I2(document);
-        ImageReceiver imageReceiver = this.a;
-        if (!e97.u4(document) && !e97.N4(document)) {
-            z = false;
-        } else {
-            z = true;
+    public wn8(String str) {
+        long j;
+        String str2;
+        this.b = str;
+        this.c = null;
+        File file = new File(str);
+        try {
+            j = file.length();
+        } catch (Throwable unused) {
+            j = 0;
         }
-        e97.L2(document, true);
-        pnb f = nr3.f(document, lvb.cd, 1.0f, null);
-        lr5 b = lr5.b(document);
-        long j = document.size;
-        if (z) {
-            str = "webp";
+        this.e = j;
+        String name = file.getName();
+        this.d = name;
+        String[] split = name.split("\\.");
+        if (split.length > 1) {
+            str2 = split[split.length - 1];
         } else {
-            str = null;
+            str2 = "?";
         }
-        imageReceiver.c0(b, "38_38", f, j, str, obj, 0);
+        this.f = str2;
+        int n1 = ul.n1(name, false);
+        if (n1 != 0) {
+            this.h = a.b.getResources().getDrawable(n1);
+        } else {
+            this.h = null;
+        }
+        if (!TextUtils.isEmpty(str2)) {
+            TextPaint textPaint = new TextPaint(1);
+            to9.p(textPaint, ul.M(13.0f));
+            textPaint.setColor(svb.x0(null, svb.qj, false));
+            this.n = new StaticLayout(TextUtils.ellipsize(str2, textPaint, ul.M(34.0f), TextUtils.TruncateAt.END), textPaint, ul.M(34.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+            return;
+        }
+        this.n = null;
+    }
+
+    public static vn8 d(View view, String str, String str2, TLRPC.Document document, k97 k97Var) {
+        vn8 vn8Var = new vn8();
+        vn8Var.a.setColor(svb.x0(null, svb.G6, false));
+        vn8Var.b.setColor(svb.x0(null, svb.y6, false));
+        vn8Var.d = true;
+        RadialProgress2 radialProgress2 = new RadialProgress2(view, null);
+        vn8Var.c = radialProgress2;
+        radialProgress2.setCircleRadius(ul.M(21.0f));
+        vn8Var.c.g(svb.Ze, svb.af, svb.ld, svb.md);
+        if (k97.K3(document)) {
+            if (k97.X2(document)) {
+                TLRPC.PhotoSize x = df4.x(document.thumbs, ul.M(22.0f), true, null, false);
+                vn8Var.c.j(df4.x(document.thumbs, ul.M(44.0f), true, x, true), x, document, k97Var);
+            } else {
+                String t0 = k97.t0(document, true);
+                boolean isEmpty = TextUtils.isEmpty(t0);
+                RadialProgress2 radialProgress22 = vn8Var.c;
+                if (!isEmpty) {
+                    radialProgress22.h(t0);
+                } else {
+                    radialProgress22.i(null, null, null);
+                }
+            }
+            vn8Var.c.setIcon(0, false, false);
+        } else {
+            vn8Var.c.setIcon(5, false, false);
+        }
+        if (str == null) {
+            str = "";
+        }
+        vn8Var.e = str;
+        vn8Var.f = str2;
+        vn8Var.m = -1;
+        vn8Var.g = null;
+        vn8Var.h = null;
+        vn8Var.invalidateSelf();
+        view.addOnAttachStateChangeListener(new un8(vn8Var));
+        return vn8Var;
     }
 
     @Override
     public final void c(Canvas canvas, int i, int i2) {
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(0.0f, 0.0f, i, i2);
-        imageReceiver.h(canvas, null);
+        Drawable drawable = this.h;
+        if (drawable != null) {
+            drawable.setBounds(0, 0, i, i2);
+            drawable.draw(canvas);
+            canvas.save();
+            canvas.translate((i - ul.M(34.0f)) / 2.0f, ul.M(15.0f));
+            this.n.draw(canvas);
+            canvas.restore();
+        }
+    }
+
+    public wn8(Uri uri) {
+        this.b = null;
+        this.c = uri;
+        String y = MediaController.y(uri);
+        this.d = y;
+        String[] split = y.split("\\.");
+        String str = split.length > 1 ? split[split.length - 1] : "?";
+        this.f = str;
+        this.e = 0L;
+        int n1 = ul.n1(y, false);
+        if (n1 != 0) {
+            this.h = a.b.getResources().getDrawable(n1);
+        } else {
+            this.h = null;
+        }
+        if (!TextUtils.isEmpty(str)) {
+            TextPaint textPaint = new TextPaint(1);
+            to9.p(textPaint, ul.M(13.0f));
+            textPaint.setColor(svb.x0(null, svb.qj, false));
+            this.n = new StaticLayout(TextUtils.ellipsize(str, textPaint, ul.M(34.0f), TextUtils.TruncateAt.END), textPaint, ul.M(34.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+            return;
+        }
+        this.n = null;
     }
 }

@@ -1,15 +1,37 @@
 package defpackage;
-public final class mlc {
-    public final byte a;
-    public final byte b;
 
-    public mlc(int i) {
-        this.a = (byte) (i & 224);
-        this.b = (byte) (i & 31);
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+public final class mlc extends Drawable.ConstantState {
+    public int a;
+    public llc b;
+    public ColorStateList c;
+    public PorterDuff.Mode d;
+    public boolean e;
+    public Bitmap f;
+    public ColorStateList g;
+    public PorterDuff.Mode h;
+    public int i;
+    public boolean j;
+    public boolean k;
+    public Paint l;
+
+    @Override
+    public int getChangingConfigurations() {
+        return this.a;
     }
 
-    public mlc(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    @Override
+    public final Drawable newDrawable() {
+        return new olc(this);
+    }
+
+    @Override
+    public final Drawable newDrawable(Resources resources) {
+        return new olc(this);
     }
 }

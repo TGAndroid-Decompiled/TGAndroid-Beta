@@ -1,11 +1,38 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import androidx.recyclerview.widget.RecyclerView;
-public interface je9 {
-    void a(RecyclerView recyclerView, MotionEvent motionEvent);
+import android.database.Observable;
+public final class je9 extends Observable {
+    public final boolean a() {
+        return !((Observable) this).mObservers.isEmpty();
+    }
 
-    boolean b(RecyclerView recyclerView, MotionEvent motionEvent);
+    public final void b() {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((ke9) ((Observable) this).mObservers.get(size)).a();
+        }
+    }
 
-    void c(boolean z);
+    public final void c(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((ke9) ((Observable) this).mObservers.get(size)).e(i, i2);
+        }
+    }
+
+    public final void d(int i, int i2, Object obj) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((ke9) ((Observable) this).mObservers.get(size)).c(i, i2, obj);
+        }
+    }
+
+    public final void e(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((ke9) ((Observable) this).mObservers.get(size)).d(i, i2);
+        }
+    }
+
+    public final void f(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((ke9) ((Observable) this).mObservers.get(size)).f(i, i2);
+        }
+    }
 }

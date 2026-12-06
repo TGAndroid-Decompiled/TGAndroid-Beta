@@ -1,60 +1,26 @@
 package defpackage;
+public final class ord extends gnd {
+    public final transient Object[] h;
+    public final transient boolean n;
+    public final transient boolean r;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ord extends c4 implements Parcelable {
-    public static final Parcelable.Creator<ord> CREATOR = new kmd((byte) 25);
-    public final String a;
-    public final String b;
-    public final String c;
-
-    public ord(String str, String str2, String str3) {
-        n4f.h(str);
-        this.a = str;
-        n4f.h(str2);
-        this.b = str2;
-        n4f.h(str3);
-        this.c = str3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof ord)) {
-            return false;
-        }
-        ord ordVar = (ord) obj;
-        if (this.a.equals(ordVar.a) && k3f.a(ordVar.b, this.b) && k3f.a(ordVar.c, this.c)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        String str = this.a;
-        int i = 0;
-        for (char c : str.toCharArray()) {
-            i += c;
-        }
-        String trim = str.trim();
-        int length = trim.length();
-        if (length > 25) {
-            trim = trim.substring(0, 10) + "..." + trim.substring(length - 10, length) + "::" + i;
-        }
-        return a10.k(wub.m("Channel{token=", trim, ", nodeId=", this.b, ", path="), this.c, "}");
+    public ord(int i, Object[] objArr) {
+        super((byte) 0);
+        this.h = objArr;
+        this.n = i;
+        this.r = true;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.l(parcel, 2, this.a);
-        q6f.l(parcel, 3, this.b);
-        q6f.l(parcel, 4, this.c);
-        q6f.s(parcel, r);
+    public final Object get(int i) {
+        dgf.a(i, this.r ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

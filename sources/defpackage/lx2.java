@@ -1,89 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.RemoteViews;
-import android.widget.RemoteViewsService;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.a;
-public final class lx2 implements RemoteViewsService.RemoteViewsFactory {
-    public ArrayList a;
-    public Context b;
-    public int c;
-    public k5 d;
-    public Paint e;
-    public RectF f;
-    public lm6 g;
-    public boolean h;
+import android.database.ContentObserver;
+import org.telegram.messenger.Utilities;
+public final class lx2 extends ContentObserver {
+    public final uc a;
+    public final nx2 b;
 
-    @Override
-    public final int getCount() {
-        if (this.h) {
-            return 1;
-        }
-        return ((int) Math.ceil(this.a.size() / 2.0f)) + 1;
+    public lx2(nx2 nx2Var) {
+        super(null);
+        this.b = nx2Var;
+        this.a = new uc((byte) 26);
     }
 
     @Override
-    public final long getItemId(int i) {
-        return i;
+    public final boolean deliverSelfNotifications() {
+        return false;
     }
 
     @Override
-    public final RemoteViews getLoadingView() {
-        return null;
-    }
-
-    @Override
-    public final android.widget.RemoteViews getViewAt(int r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lx2.getViewAt(int):android.widget.RemoteViews");
-    }
-
-    @Override
-    public final int getViewTypeCount() {
-        return 2;
-    }
-
-    @Override
-    public final boolean hasStableIds() {
-        return true;
-    }
-
-    @Override
-    public final void onCreate() {
-        a.v();
-    }
-
-    @Override
-    public final void onDataSetChanged() {
-        ArrayList arrayList = this.a;
-        arrayList.clear();
-        k5 k5Var = this.d;
-        if (k5Var != null) {
-            int i = k5Var.a;
-            if (nic.h(i).o()) {
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                lm6 lm6Var = new lm6();
-                ak7 a0 = ak7.a0(i);
-                int i2 = this.c;
-                lm6 lm6Var2 = this.g;
-                CountDownLatch countDownLatch = new CountDownLatch(1);
-                a0.a.b(new ij7(a0, i2, arrayList, 1, lm6Var2, lm6Var, arrayList3, arrayList2, countDownLatch));
-                try {
-                    countDownLatch.await();
-                } catch (Exception e) {
-                    a0.p(e, true);
-                }
-                kh7.s1(i).k4(arrayList2, true);
-                kh7.s1(i).d4(arrayList3, true);
+    public final void onChange(boolean z) {
+        super.onChange(z);
+        synchronized (this.b.f) {
+            if (this.b.d) {
+                return;
             }
+            Utilities.e.a(this.a);
+            Utilities.e.c(this.a, 500L);
         }
-    }
-
-    @Override
-    public final void onDestroy() {
     }
 }

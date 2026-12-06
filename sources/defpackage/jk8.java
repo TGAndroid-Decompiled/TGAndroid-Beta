@@ -1,272 +1,232 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.RenderEffect;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.ImageView;
+import android.webkit.WebView;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-public final class jk8 extends y21 {
-    public final LinearLayout a;
-    public final TextView b;
-    public final x89 c;
-    public final RectF d;
-    private final Path e;
-    public final yl0 f;
-    public ValueAnimator h;
-    public float n;
-    public float r;
-    public float s;
-    public float w;
-    public boolean x;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.PhotoViewer;
+public abstract class jk8 extends FrameLayout {
+    public TLRPC.WebPage E;
+    public float F;
+    public boolean G;
+    public boolean H;
+    public int I;
+    public int J;
+    public float K;
+    public boolean L;
+    public dk8 M;
+    public int a;
+    public PhotoViewer b;
+    public LinearLayout c;
+    public TextView d;
+    public TextView e;
+    public nx3 f;
+    public vb h;
+    public RadialProgressView n;
+    public c8 r;
+    public String s;
+    public ArrayList w;
+    public String x;
+    public boolean y;
 
-    public jk8(Context context, hvb hvbVar, Drawable drawable, SpannableStringBuilder spannableStringBuilder) {
-        super(context, hvbVar);
-        this.d = new RectF();
-        this.e = new Path();
-        this.n = 1.0f;
-        this.r = 1.0f;
-        this.s = 1.0f;
-        this.w = 1.0f;
-        setPadding(pl.M(4.0f), pl.M(4.0f), pl.M(4.0f), pl.M(4.0f));
-        setBackground(Integer.MIN_VALUE, 24);
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.a = linearLayout;
-        linearLayout.setGravity(16);
-        linearLayout.setPadding(pl.M(16.0f), 0, pl.M(16.0f), 0);
-        ?? imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setImageDrawable(drawable);
-        imageView.setColorFilter(-1);
-        linearLayout.addView((View) imageView, j0f.o(24, 24));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 15.0f);
-        textView.setGravity(16);
-        textView.setMaxLines(2);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setText(spannableStringBuilder);
-        linearLayout.addView(textView, j0f.m(1.0f, 0, -1, 12, 0, 0));
-        addView(linearLayout, j0f.e(-1, 48, 17));
-        this.f = new yl0(new r58(this, (byte) 7));
+    public final void a(boolean z) {
+        dk8 dk8Var = this.M;
+        boolean z2 = this.H;
+        if (!z) {
+            if (z2) {
+                ul.f3(dk8Var, 500L);
+            }
+        } else if (!z2) {
+            ul.r(dk8Var);
+        }
     }
 
-    public static float h(float f) {
-        return Math.max(0.0f, Math.min(1.0f, f));
+    public final java.lang.String b(int r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jk8.b(int):java.lang.String");
+    }
+
+    public final boolean c() {
+        if (this.y && "inapp".equals(qh7.s1(this.a).n4.T0.f)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean d() {
+        if (this.n.getVisibility() != 0) {
+            gl8 a = ke3.b().a();
+            if (a != null) {
+                a.b();
+                ul.f3(new fk8(this, (byte) 0), 300L);
+                return true;
+            }
+            this.h.setVisibility(0);
+            PhotoViewer photoViewer = this.b;
+            if (photoViewer.E != null && photoViewer.g0 != null) {
+                photoViewer.W();
+                photoViewer.V8.i(photoViewer.E, null, true);
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public final x21 createTransition() {
-        return new yi4(this, (byte) 29);
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.L) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float width = (getWidth() - pl.M(8.0f)) * this.n;
-        float M = pl.M(48.0f) * this.r;
-        RectF rectF = this.d;
-        rectF.set((getWidth() - width) / 2.0f, (getHeight() - M) / 2.0f, (getWidth() + width) / 2.0f, (getHeight() + M) / 2.0f);
-        this.background.setBounds(Math.round(rectF.left), Math.round(rectF.top), Math.round(rectF.right), Math.round(rectF.bottom));
-        this.background.setAlpha(Math.round(this.w * 255.0f));
-        this.background.draw(canvas);
-        this.background.setAlpha(255);
-        if (this.s > 0.0f) {
-            canvas.save();
-            this.e.rewind();
-            float f = M / 2.0f;
-            this.e.addRoundRect(rectF, f, f, Path.Direction.CW);
-            canvas.clipPath(this.e);
-            int i = (this.s > 1.0f ? 1 : (this.s == 1.0f ? 0 : -1));
-            yl0 yl0Var = this.f;
-            if (i < 0 && yl0Var.c == null) {
-                yl0Var.b(getWidth(), getHeight(), 2.0f, pl.M(3.0f));
+    public final void e() {
+        if (this.H && this.y) {
+            h("pauseVideo();");
+            this.H = false;
+            a(true);
+        }
+    }
+
+    public final void f() {
+        if (!this.H && this.y) {
+            h("playVideo();");
+            this.H = true;
+            a(false);
+        }
+    }
+
+    public final void g(String str) {
+        String str2;
+        double ceil;
+        int videoDuration = getVideoDuration() / 1000;
+        ArrayList arrayList = this.w;
+        arrayList.clear();
+        if (videoDuration > 15) {
+            String[] split = str.split("\\|");
+            String k = f10.k(new StringBuilder(), split[0].split("\\$")[0], "2/");
+            String str3 = split[0].split("\\$N")[1];
+            if (split.length == 3) {
+                str2 = split[2].split("M#")[1];
+            } else if (split.length == 2) {
+                str2 = split[1].split("t#")[1];
+            } else {
+                str2 = split[3].split("M#")[1];
             }
-            yl0Var.setBounds(0, 0, getWidth(), getHeight());
-            yl0Var.i = Math.round(this.s * 255.0f);
-            yl0Var.draw(canvas);
-            canvas.restore();
-        }
-    }
-
-    public final void g(final boolean z, Runnable runnable, Runnable runnable2, final lv2 lv2Var) {
-        final boolean z2;
-        float f;
-        long j;
-        ValueAnimator valueAnimator = this.h;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            this.h.cancel();
-            this.transitionRunningEnter = false;
-        }
-        this.f.a();
-        y21.IN_OUT_OFFSET_Y.b(this, 0.0f);
-        runnable.run();
-        if (z && this.x) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (z2) {
-            f = 220.0f;
-        } else if (z) {
-            f = 320.0f;
-        } else {
-            f = 180.0f;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, f);
-        this.h = ofFloat;
-        if (z2) {
-            j = 220;
-        } else if (z) {
-            j = 320;
-        } else {
-            j = 180;
-        }
-        ofFloat.setDuration(j);
-        this.h.setInterpolator(null);
-        this.h.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-            @Override
-            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                jk8.this.i(z2, lv2Var, z, valueAnimator2);
+            if (videoDuration <= 100) {
+                ceil = Math.ceil(videoDuration / 25.0f);
+            } else if (videoDuration <= 250) {
+                ceil = Math.ceil((videoDuration / 2.0f) / 25.0f);
+            } else if (videoDuration <= 500) {
+                ceil = Math.ceil((videoDuration / 4.0f) / 25.0f);
+            } else if (videoDuration <= 1000) {
+                ceil = Math.ceil((videoDuration / 5.0f) / 25.0f);
+            } else {
+                ceil = Math.ceil((videoDuration / 10.0f) / 25.0f);
             }
-        });
-        this.h.addListener(new ik8(this, runnable2, (byte) 0));
-        if (z2) {
-            this.w = 1.0f;
-            this.s = 1.0f;
-            this.r = 1.0f;
-            this.n = 1.0f;
-            setAlpha(0.0f);
-            setScaleX(0.92f);
-            setScaleY(0.92f);
-            if (Build.VERSION.SDK_INT >= 31) {
-                setRenderEffect(null);
+            int i = (int) ceil;
+            for (int i2 = 0; i2 < i; i2++) {
+                Locale locale = Locale.ROOT;
+                arrayList.add(k + "M" + i2 + str3 + "&sigh=" + str2);
             }
-        } else if (z) {
-            this.w = 0.0f;
-            this.s = 0.0f;
-            this.r = 0.0f;
-            this.n = 0.0f;
-        } else {
-            setAlpha(1.0f);
-            setScaleX(1.0f);
-            setScaleY(1.0f);
         }
-        this.h.start();
     }
 
-    @Override
-    public CharSequence getAccessibilityText() {
-        return this.b.getText();
+    public float getBufferedPosition() {
+        return this.K;
     }
 
-    public final void i(boolean z, lv2 lv2Var, boolean z2, ValueAnimator valueAnimator) {
-        float h;
-        RenderEffect renderEffect;
-        Shader.TileMode tileMode;
-        float sin;
-        Float valueOf = Float.valueOf(0.0f);
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+    public int getCurrentPosition() {
+        return this.J;
+    }
+
+    public int getEmbedHeight() {
+        TLRPC.WebPage webPage = this.E;
+        if (webPage != null) {
+            return webPage.embed_height;
+        }
+        return 0;
+    }
+
+    public int getEmbedWidth() {
+        TLRPC.WebPage webPage = this.E;
+        if (webPage != null) {
+            return webPage.embed_width;
+        }
+        return 0;
+    }
+
+    public int getVideoDuration() {
+        return this.I;
+    }
+
+    public WebView getWebView() {
+        return this.f;
+    }
+
+    public final void h(String str) {
+        this.f.evaluateJavascript(str, null);
+    }
+
+    public final void i(long j) {
+        boolean z = this.H;
+        this.J = (int) j;
         if (z) {
-            float pow = 1.0f - ((float) Math.pow(1.0f - h(floatValue / 220.0f), 3.0d));
-            this.s = 1.0f;
-            this.r = 1.0f;
-            this.n = 1.0f;
-            this.w = 1.0f;
-            setAlpha(pow);
-            float f = (pow * 0.08f) + 0.92f;
-            setScaleX(f);
-            setScaleY(f);
-            lv2Var.accept(valueOf);
-            invalidate();
+            e();
+            ul.f3(new bu(this, j, (byte) 25), 100L);
             return;
         }
-        if (z2) {
-            if (floatValue <= 200.0f) {
-                float h2 = 1.0f - h(floatValue / 200.0f);
-                this.n = (1.0f - (h2 * h2)) * 1.027027f;
-            } else {
-                float h3 = 1.0f - h((floatValue - 200.0f) / 120.0f);
-                this.n = a10.x(h3, 0.027027028f, h3, 1.0f);
-            }
-            if (floatValue < 160.0f) {
-                sin = 1.0f - ((float) Math.pow(1.0f - (floatValue / 160.0f), 3.0d));
-            } else {
-                sin = (((float) Math.sin(h((floatValue - 160.0f) / 160.0f) * 3.141592653589793d)) / 48.0f) + 1.0f;
-            }
-            this.r = sin;
-            this.s = h((floatValue - 130.0f) / 70.0f);
-            this.w = h(floatValue / 160.0f);
-        } else {
-            this.s = 1.0f - h(floatValue / 60.0f);
-            float h4 = h(floatValue / 150.0f);
-            this.n = 1.0f - (((float) Math.pow(h4, 0.7d)) * 0.8783784f);
-            this.r = cq1.g(h4, 0.625f, h4, 1.0f);
-            this.w = (1.0f - h((floatValue - 150.0f) / 30.0f)) * (1.0f - (h4 * 0.15f));
-        }
-        if (Build.VERSION.SDK_INT >= 31) {
-            if (z2) {
-                h = (1.0f - h(floatValue / 160.0f)) * pl.M(6.0f);
-            } else {
-                h = (h(floatValue / 180.0f) + 1.0f) * pl.M(3.0f);
-            }
-            if (h > 0.01f) {
-                tileMode = Shader.TileMode.DECAL;
-                renderEffect = RenderEffect.createBlurEffect(h, h, tileMode);
-            } else {
-                renderEffect = null;
-            }
-            setRenderEffect(renderEffect);
-        }
-        lv2Var.accept(valueOf);
-        invalidate();
-    }
-
-    public final void j(Canvas canvas, int i) {
-        int saveLayerAlpha = canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i);
-        drawChild(canvas, this.a, getDrawingTime());
-        canvas.restoreToCount(saveLayerAlpha);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ValueAnimator valueAnimator = this.h;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            this.h.cancel();
-            this.h = null;
-        }
-        this.f.a();
+        h("seekTo(" + Math.round(((float) j) / 1000.0f) + ", true);");
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        int min = Math.min(pl.M(304.0f), Math.max(0, View.MeasureSpec.getSize(i) - pl.M(24.0f)));
-        if (this.x) {
-            TextView textView = this.b;
-            int paddingRight = getPaddingRight() + getPaddingLeft();
-            LinearLayout linearLayout = this.a;
-            int paddingRight2 = linearLayout.getPaddingRight();
-            min = Math.min(min, pl.M(24.0f) + paddingRight2 + linearLayout.getPaddingLeft() + paddingRight + ((LinearLayout.LayoutParams) textView.getLayoutParams()).leftMargin + ((int) Math.ceil(Layout.getDesiredWidth(textView.getText(), textView.getPaint()))));
+        nx3 nx3Var = this.f;
+        if (nx3Var.getParent() == this) {
+            TLRPC.WebPage webPage = this.E;
+            int i3 = webPage.embed_width;
+            int i4 = 100;
+            if (i3 == 0) {
+                i3 = 100;
+            }
+            int i5 = webPage.embed_height;
+            if (i5 != 0) {
+                i4 = i5;
+            }
+            int size = View.MeasureSpec.getSize(i);
+            int size2 = View.MeasureSpec.getSize(i2);
+            float f = i3;
+            float f2 = i4;
+            float min = Math.min(size / f, size2 / f2);
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) nx3Var.getLayoutParams();
+            int i6 = (int) (f * min);
+            layoutParams.width = i6;
+            int i7 = (int) (f2 * min);
+            layoutParams.height = i7;
+            layoutParams.topMargin = (size2 - i7) / 2;
+            layoutParams.leftMargin = (size - i6) / 2;
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(56.0f), 1073741824));
+        super.onMeasure(i, i2);
     }
 
-    @Override
-    public final void onShow() {
-        super.onShow();
-        this.c.d();
+    public void setPlaybackSpeed(float f) {
+        this.F = f;
+        if (this.n.getVisibility() != 0) {
+            if (this.y) {
+                h("setPlaybackSpeed(" + f + ");");
+                return;
+            }
+            return;
+        }
+        this.G = true;
+    }
+
+    public void setTouchDisabled(boolean z) {
+        this.L = z;
     }
 }

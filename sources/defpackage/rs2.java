@@ -1,30 +1,64 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ComposeShader;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.Shader;
-public final class rs2 extends qs2 {
-    public final kja d;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.os.Bundle;
+public final class rs2 implements v39 {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public rs2() {
-        super((byte) 0);
-        this.d = new kja(Shader.TileMode.CLAMP);
+    public rs2(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void D(Canvas canvas, j3d j3dVar) {
-        Paint paint = (Paint) this.a;
-        boolean f = f(j3dVar.c(), j3dVar);
-        Bitmap a = j3dVar.a();
-        kja kjaVar = this.d;
-        boolean c = f | kjaVar.c(a);
-        kjaVar.d.setLocalMatrix(j3dVar.c);
-        if (c || paint.getShader() == null) {
-            paint.setShader(new ComposeShader(kjaVar.d, ((kja) this.b).d, PorterDuff.Mode.SRC_OVER));
+    public final Object get() {
+        ApplicationInfo applicationInfo;
+        Bundle bundle;
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                as2 as2Var = (as2) obj;
+                return as2Var.f.d0(new vn2(as2Var, (ss2) obj2));
+            case 1:
+                return new dk5((Context) obj2, (String) obj);
+            default:
+                ol4 ol4Var = (ol4) obj2;
+                Context context = (Context) obj;
+                String d = ol4Var.d();
+                e59 e59Var = (e59) ol4Var.d.b(e59.class);
+                ?? obj3 = new Object();
+                int i = Build.VERSION.SDK_INT;
+                if (i >= 24) {
+                    if (i >= 24) {
+                        context = oi0.d(context);
+                    } else {
+                        context = null;
+                    }
+                }
+                SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.common.prefs:".concat(d), 0);
+                boolean z = true;
+                if (sharedPreferences.contains("firebase_data_collection_default_enabled")) {
+                    z = sharedPreferences.getBoolean("firebase_data_collection_default_enabled", true);
+                } else {
+                    try {
+                        PackageManager packageManager = context.getPackageManager();
+                        if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("firebase_data_collection_default_enabled")) {
+                            z = applicationInfo.metaData.getBoolean("firebase_data_collection_default_enabled");
+                        }
+                    } catch (PackageManager.NameNotFoundException unused) {
+                    }
+                }
+                obj3.a = z;
+                return obj3;
         }
-        c(canvas, j3dVar);
     }
 }

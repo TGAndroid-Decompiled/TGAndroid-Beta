@@ -1,35 +1,39 @@
 package defpackage;
-public final class rh7 implements Runnable {
-    public final byte a;
-    public final ak7 b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final long h;
+public final class rh7 implements oh3 {
+    public final uh7 a;
 
-    public rh7(ak7 ak7Var, int i, int i2, int i3, int i4, long j) {
-        this.a = (byte) 1;
-        this.b = ak7Var;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
-        this.h = j;
+    public rh7(uh7 uh7Var) {
+        this.a = uh7Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rh7.run():void");
+    public final void k(sh3 sh3Var) {
+        uh7 uh7Var = this.a;
+        gw1 gw1Var = uh7Var.f;
+        if (qh7.s1(uh7Var.r).O1().J(sh3Var.getDialogId())) {
+            gw1Var.getOrCreateStoryViewer().getClass();
+            gw1Var.getOrCreateStoryViewer().H(uh7Var.c, sh3Var.getDialogId(), deb.a((ce9) sh3Var.getParent()));
+        }
     }
 
-    public rh7(ak7 ak7Var, long j, int i, int i2, int i3, int i4, byte b) {
-        this.a = b;
-        this.b = ak7Var;
-        this.h = j;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
+    @Override
+    public final boolean l() {
+        return false;
+    }
+
+    @Override
+    public final void o(sh3 sh3Var) {
+    }
+
+    @Override
+    public final void s() {
+    }
+
+    @Override
+    public final void v(sh3 sh3Var) {
+    }
+
+    @Override
+    public final void w(sh3 sh3Var) {
     }
 }

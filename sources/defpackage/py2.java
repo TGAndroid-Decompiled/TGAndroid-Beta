@@ -1,47 +1,13 @@
 package defpackage;
+public final class py2 implements Runnable {
+    public final ty2 a;
 
-import java.util.concurrent.CopyOnWriteArraySet;
-public final class py2 implements pce {
-    public final byte a;
-    public Object b;
-    public volatile Object c;
-
-    public py2() {
-        this.a = (byte) 0;
-        this.b = new CopyOnWriteArraySet();
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 2:
-                Object obj = (pce) this.c;
-                if (obj == gl2.f) {
-                    obj = wx6.o("<supplier that returned ", String.valueOf(this.b), ">");
-                }
-                return wx6.o("Suppliers.memoize(", String.valueOf(obj), ")");
-            default:
-                return super.toString();
-        }
+    public py2(ty2 ty2Var) {
+        this.a = ty2Var;
     }
 
     @Override
-    public final Object zza() {
-        pce pceVar = (pce) this.c;
-        gl2 gl2Var = gl2.f;
-        if (pceVar != gl2Var) {
-            synchronized (this) {
-                if (((pce) this.c) != gl2Var) {
-                    Object zza = ((pce) this.c).zza();
-                    this.b = zza;
-                    this.c = gl2Var;
-                    return zza;
-                }
-            }
-        }
-        return this.b;
-    }
-
-    public py2(byte b) {
-        this.a = b;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.py2.run():void");
     }
 }

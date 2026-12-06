@@ -1,32 +1,31 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class j4a implements Runnable {
-    public final byte a;
-    public final p4a b;
-    public final TLRPC.TL_encryptedChatDiscarded c;
+import android.app.Activity;
+public final class j4a extends wn3 {
+    public final xl3 J0;
+    public final Activity K0;
+    public final el3 L0;
 
-    public j4a(p4a p4aVar, TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded, byte b) {
-        this.a = b;
-        this.b = p4aVar;
-        this.c = tL_encryptedChatDiscarded;
+    public j4a(el3 el3Var, Activity activity, xl3 xl3Var, int i, int i2, ee3 ee3Var, boolean z, xl3 xl3Var2, Activity activity2) {
+        super(activity, xl3Var, i, i2, ee3Var, z);
+        this.L0 = el3Var;
+        this.J0 = xl3Var2;
+        this.K0 = activity2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded = this.c;
-        p4a p4aVar = this.b;
-        switch (b) {
-            case 0:
-                p4aVar.getMessagesController().g4(tL_encryptedChatDiscarded, false);
-                p4aVar.getNotificationCenter().k(38, tL_encryptedChatDiscarded);
-                return;
-            default:
-                p4aVar.getMessagesController().g4(tL_encryptedChatDiscarded, false);
-                p4aVar.getMessagesStorage().Y1(tL_encryptedChatDiscarded);
-                p4aVar.getNotificationCenter().k(38, tL_encryptedChatDiscarded);
-                return;
+    public final void f() {
+        j3a j3aVar;
+        int i = this.C0;
+        super.f();
+        el3 el3Var = this.L0;
+        if (!el3Var.L0 && (j3aVar = el3Var.b0) != null) {
+            j3aVar.z0(0);
+            el3Var.L0 = true;
         }
+        if (b() != 0 || i == 0 || this.E0 > 0) {
+            return;
+        }
+        el3Var.c0.e(false, false);
     }
 }

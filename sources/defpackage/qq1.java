@@ -1,70 +1,102 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
+import android.content.Context;
+import android.util.SparseArray;
+import android.util.SparseIntArray;
 import android.view.View;
-public final class qq1 implements View.OnTouchListener {
-    public final byte a;
-    public final int[] b;
-    public final Rect c;
-    public final Object d;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
+public final class qq1 extends h18 {
+    public final int c;
+    public final SparseArray d;
+    public final boolean e;
+    public final List f;
+    public final k97 g;
+    public final da9 h;
+    public final k97 i;
+    public final SparseIntArray j;
+    public final int k;
+    public final cqc l;
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout m;
+    public final int[] n;
+    public final int o;
+    public final gw1 p;
 
-    public qq1(nd5 nd5Var, Rect rect) {
-        this.a = (byte) 1;
-        this.d = nd5Var;
-        this.c = rect;
-        this.b = new int[2];
+    public qq1(gw1 gw1Var, int i, SparseArray sparseArray, boolean z, List list, k97 k97Var, da9 da9Var, k97 k97Var2, SparseIntArray sparseIntArray, int i2, cqc cqcVar, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr, int i3) {
+        this.p = gw1Var;
+        this.c = i;
+        this.d = sparseArray;
+        this.e = z;
+        this.f = list;
+        this.g = k97Var;
+        this.h = da9Var;
+        this.i = k97Var2;
+        this.j = sparseIntArray;
+        this.k = i2;
+        this.l = cqcVar;
+        this.m = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.n = iArr;
+        this.o = i3;
     }
 
     @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        qc5 qc5Var;
-        byte b = this.a;
-        Object obj = this.d;
-        int[] iArr = this.b;
-        Rect rect = this.c;
-        switch (b) {
-            case 0:
-                bw1 bw1Var = (bw1) obj;
-                if (motionEvent.getActionMasked() == 0) {
-                    n8 n8Var = bw1Var.i9;
-                    if (n8Var != null && n8Var.isShowing()) {
-                        View contentView = bw1Var.i9.getContentView();
-                        contentView.getLocationInWindow(iArr);
-                        int i = iArr[0];
-                        rect.set(i, iArr[1], contentView.getMeasuredWidth() + i, contentView.getMeasuredHeight() + iArr[1]);
-                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                            bw1Var.M5(true);
-                        }
-                    }
-                } else if (motionEvent.getActionMasked() == 4) {
-                    bw1Var.M5(true);
-                }
-                return false;
-            default:
-                nd5 nd5Var = (nd5) obj;
-                if (motionEvent.getActionMasked() == 0) {
-                    qc5 qc5Var2 = nd5Var.Q4;
-                    if (qc5Var2 != null && qc5Var2.isShowing()) {
-                        View contentView2 = nd5Var.Q4.getContentView();
-                        contentView2.getLocationInWindow(iArr);
-                        int i2 = iArr[0];
-                        rect.set(i2, iArr[1], contentView2.getMeasuredWidth() + i2, contentView2.getMeasuredHeight() + iArr[1]);
-                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                            nd5Var.Q4.dismiss();
-                        }
-                    }
-                } else if (motionEvent.getActionMasked() == 4 && (qc5Var = nd5Var.Q4) != null && qc5Var.isShowing()) {
-                    nd5Var.Q4.dismiss();
-                }
-                return false;
-        }
+    public final void a(cqc cqcVar, Object obj) {
+        cqcVar.removeView((View) obj);
     }
 
-    public qq1(bw1 bw1Var, Rect rect) {
-        this.a = (byte) 0;
-        this.d = bw1Var;
-        this.c = rect;
-        this.b = new int[2];
+    @Override
+    public final int b() {
+        return this.c;
+    }
+
+    @Override
+    public final Object e(cqc cqcVar, int i) {
+        int i2;
+        TLRPC.ReactionCount reactionCount;
+        int i3;
+        SparseArray sparseArray = this.d;
+        View view = (View) sparseArray.get(i);
+        if (view != null) {
+            cqcVar.addView(view);
+            return view;
+        }
+        if (this.e) {
+            i2 = i - 1;
+        } else {
+            i2 = i;
+        }
+        if (i2 >= 0) {
+            reactionCount = (TLRPC.ReactionCount) this.f.get(i2);
+        } else {
+            reactionCount = null;
+        }
+        TLRPC.ReactionCount reactionCount2 = reactionCount;
+        Context context = cqcVar.getContext();
+        gw1 gw1Var = this.p;
+        ew1 ew1Var = gw1Var.Da;
+        i3 = ((e) gw1Var).currentAccount;
+        pa9 pa9Var = new pa9(context, ew1Var, i3, this.g, reactionCount2, true);
+        da9 da9Var = this.h;
+        pa9Var.d(da9Var.getSeenUsers());
+        pa9Var.H = new gf1(this, (byte) 6);
+        pa9Var.F = new l11(this, this.i, (byte) 16);
+        pa9Var.E = new tn0(this.j, i, this.k, this.l, this.m, this.n);
+        if (i2 < 0) {
+            pa9Var.setPredictiveCount(this.o);
+            da9Var.setSeenCallback(new yw(pa9Var, (byte) 3));
+        }
+        cqcVar.addView(pa9Var);
+        sparseArray.put(i, pa9Var);
+        return pa9Var;
+    }
+
+    @Override
+    public final boolean f(View view, Object obj) {
+        if (view == obj) {
+            return true;
+        }
+        return false;
     }
 }

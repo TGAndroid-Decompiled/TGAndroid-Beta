@@ -1,21 +1,28 @@
 package defpackage;
 
 import android.content.Context;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class lz1 extends mr0 {
-    public final ChatActivityEnterView E;
+import android.view.View;
+public final class lz1 extends View {
+    public final byte a;
+    public final kvc b;
 
-    public lz1(ChatActivityEnterView chatActivityEnterView, Context context, hvb hvbVar) {
-        super(context, hvbVar);
-        this.E = chatActivityEnterView;
+    public lz1(Context context, kvc kvcVar, byte b) {
+        super(context);
+        this.a = b;
+        this.b = kvcVar;
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        ChatActivityEnterView chatActivityEnterView = this.E;
-        if (chatActivityEnterView.W0 != null && chatActivityEnterView.d4 == 1) {
-            chatActivityEnterView.O3.n(f);
+    public final void setAlpha(float f) {
+        switch (this.a) {
+            case 0:
+                super.setAlpha(f);
+                this.b.setLanguagePillAlpha(f);
+                return;
+            default:
+                super.setAlpha(f);
+                this.b.setPillAlpha(f);
+                return;
         }
     }
 }

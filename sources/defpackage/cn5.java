@@ -1,50 +1,20 @@
 package defpackage;
-
-import android.os.IBinder;
-import android.os.Parcel;
-public final class cn5 implements en5 {
-    public IBinder a;
-
-    public final boolean a(o73 o73Var) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.customtabs.ICustomTabsService");
-            obtain.writeStrongBinder(o73Var);
-            boolean z = false;
-            this.a.transact(3, obtain, obtain2, 0);
-            obtain2.readException();
-            if (obtain2.readInt() != 0) {
-                z = true;
-            }
-            return z;
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
+public abstract class cn5 extends qeb {
+    @Override
+    public final void invalidate() {
+        if (bn5.c) {
+            bn5.b.add(this);
+        } else {
+            super.invalidate();
         }
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
-    }
-
-    public final boolean b() {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.customtabs.ICustomTabsService");
-            obtain.writeLong(0L);
-            boolean z = false;
-            this.a.transact(2, obtain, obtain2, 0);
-            obtain2.readException();
-            if (obtain2.readInt() != 0) {
-                z = true;
-            }
-            return z;
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (bn5.c) {
+            bn5.b.add(this);
+        } else {
+            super.invalidate(i, i2, i3, i4);
         }
     }
 }

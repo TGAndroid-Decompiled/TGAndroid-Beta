@@ -1,43 +1,41 @@
 package defpackage;
+public final class va7 implements Runnable {
+    public final byte a;
+    public final kb7 b;
 
-import android.content.Context;
-public final class va7 extends c02 {
-    public final boolean A0;
-    public final eb7 B0;
-    public final c02 z0;
-
-    public va7(eb7 eb7Var, Context context, int i, hvb hvbVar, c02 c02Var, boolean z) {
-        super(i, hvbVar, context, false);
-        this.B0 = eb7Var;
-        this.z0 = c02Var;
-        this.A0 = z;
+    public va7(kb7 kb7Var, byte b) {
+        this.a = b;
+        this.b = kb7Var;
     }
 
     @Override
-    public final boolean b() {
-        return this.z0.b();
-    }
-
-    @Override
-    public final boolean c() {
-        return this.z0.c();
-    }
-
-    @Override
-    public final boolean d() {
-        if (this.A0 && this.B0.u0 && this.w <= 0) {
-            return false;
+    public final void run() {
+        byte b = this.a;
+        kb7 kb7Var = this.b;
+        switch (b) {
+            case 0:
+                kb7Var.l();
+                return;
+            case 1:
+                kb7Var.getClass();
+                zwa.f(false);
+                zwa zwaVar = kb7Var.i0;
+                if (zwaVar != null) {
+                    zwaVar.b(kb7Var.F);
+                }
+                ul.e3(new va7(kb7Var, (byte) 0));
+                return;
+            case 2:
+                zwa.f(false);
+                zwa zwaVar2 = kb7Var.i0;
+                if (zwaVar2 != null) {
+                    zwaVar2.b(kb7Var.F);
+                }
+                ul.e3(new va7(kb7Var, (byte) 3));
+                return;
+            default:
+                kb7Var.k();
+                return;
         }
-        return true;
-    }
-
-    @Override
-    public final int getFillColor() {
-        return this.z0.getFillColor();
-    }
-
-    @Override
-    public final boolean j() {
-        return this.z0.j();
     }
 }

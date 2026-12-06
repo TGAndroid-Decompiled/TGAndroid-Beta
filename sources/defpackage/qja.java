@@ -1,14 +1,27 @@
 package defpackage;
-public final class qja {
-    public double a;
-    public double b;
 
-    public qja(double d, double d2) {
-        this.a = d;
-        this.b = d2;
+import android.app.Activity;
+import android.content.Context;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class qja extends e {
+    @Override
+    public final Context getContext() {
+        return ul.X(LaunchActivity.H1);
     }
 
-    public final double a(double d, double d2) {
-        return Math.sqrt(Math.pow(d2 - this.b, 2.0d) + Math.pow(d - this.a, 2.0d));
+    @Override
+    public final int getCurrentAccount() {
+        return this.currentAccount;
+    }
+
+    @Override
+    public final Activity getParentActivity() {
+        Activity X = ul.X(a.b);
+        if (X == null) {
+            return LaunchActivity.H1;
+        }
+        return X;
     }
 }

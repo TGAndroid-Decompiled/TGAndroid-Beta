@@ -1,227 +1,129 @@
 package defpackage;
 
-import java.util.AbstractCollection;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.NoSuchElementException;
-import java.util.Set;
-public abstract class jn2 extends pn2 {
-    public static final void e(Iterable iterable, StringBuilder sb, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, CharSequence charSequence4, vu4 vu4Var) {
-        iterable.getClass();
-        sb.append(charSequence2);
-        int i = 0;
-        for (Object obj : iterable) {
-            i++;
-            if (i > 1) {
-                sb.append(charSequence);
-            }
-            okb.a(sb, obj, vu4Var);
-        }
-        sb.append(charSequence3);
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.text.style.CharacterStyle;
+import android.view.View;
+import android.widget.TextView;
+import j$.util.Objects;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class jn2 extends xfc {
+    public static final int b = 0;
+
+    static {
+        xfc.h(new xfc());
     }
 
-    public static String f(Iterable iterable, String str, String str2, String str3, vu4 vu4Var, int i) {
-        String str4;
-        String str5;
-        if ((i & 1) != 0) {
-            str = ", ";
-        }
-        String str6 = str;
-        if ((i & 2) != 0) {
-            str4 = "";
+    @Override
+    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
+        boolean z2;
+        float f;
+        kn2 kn2Var = (kn2) view;
+        boolean z3 = false;
+        if (yfcVar.v == 1) {
+            z2 = true;
         } else {
-            str4 = str2;
+            z2 = false;
         }
-        if ((i & 4) != 0) {
-            str5 = "";
+        kn2Var.setGrid(z2);
+        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) yfcVar.H;
+        TextView textView = kn2Var.d;
+        TextView textView2 = kn2Var.c;
+        gf0 gf0Var = kn2Var.b;
+        sr5 sr5Var = null;
+        if (TextUtils.isEmpty(nftitem.name)) {
+            textView2.setText(fg6.M0(2131742769, null));
         } else {
-            str5 = str3;
-        }
-        if ((i & 32) != 0) {
-            vu4Var = null;
-        }
-        iterable.getClass();
-        StringBuilder sb = new StringBuilder();
-        e(iterable, sb, str6, str4, str5, "...", vu4Var);
-        return sb.toString();
-    }
-
-    public static List g(Iterable iterable, int i) {
-        Object next;
-        iterable.getClass();
-        if (i >= 0) {
-            b54 b54Var = b54.a;
-            if (i == 0) {
-                return b54Var;
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(nftitem.name);
+            int indexOf = nftitem.name.indexOf(35);
+            if (indexOf >= 0) {
+                spannableStringBuilder.setSpan(new CharacterStyle(), indexOf, spannableStringBuilder.length(), 33);
             }
-            if (iterable instanceof Collection) {
-                if (i >= ((Collection) iterable).size()) {
-                    return k(iterable);
-                }
-                if (i == 1) {
-                    if (iterable instanceof List) {
-                        List list = (List) iterable;
-                        if (!list.isEmpty()) {
-                            next = list.get(0);
-                        } else {
-                            throw new NoSuchElementException("List is empty.");
-                        }
-                    } else {
-                        Iterator it = iterable.iterator();
-                        if (it.hasNext()) {
-                            next = it.next();
-                        } else {
-                            throw new NoSuchElementException("Collection is empty.");
-                        }
-                    }
-                    return kn2.a(next);
-                }
-            }
-            ArrayList arrayList = new ArrayList(i);
-            int i2 = 0;
-            for (Object obj : iterable) {
-                arrayList.add(obj);
-                i2++;
-                if (i2 == i) {
-                    break;
-                }
-            }
-            int size = arrayList.size();
-            if (size != 0) {
-                if (size != 1) {
-                    return arrayList;
-                }
-                return kn2.a(arrayList.get(0));
-            }
-            return b54Var;
+            textView2.setText(spannableStringBuilder);
         }
-        rla.j(tg4.o(i, "Requested element count ", " is less than zero."));
-        return null;
-    }
-
-    public static byte[] h(ArrayList arrayList) {
-        byte[] bArr = new byte[arrayList.size()];
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            bArr[i] = ((Number) obj).byteValue();
-            i++;
-        }
-        return bArr;
-    }
-
-    public static final void i(Iterable iterable, AbstractCollection abstractCollection) {
-        iterable.getClass();
-        for (Object obj : iterable) {
-            abstractCollection.add(obj);
-        }
-    }
-
-    public static int[] j(ArrayList arrayList) {
-        int[] iArr = new int[arrayList.size()];
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            iArr[i] = ((Number) obj).intValue();
-            i++;
-        }
-        return iArr;
-    }
-
-    public static List k(Iterable iterable) {
-        ArrayList arrayList;
-        Object next;
-        iterable.getClass();
-        boolean z = iterable instanceof Collection;
-        b54 b54Var = b54.a;
-        if (z) {
-            Collection collection = (Collection) iterable;
-            int size = collection.size();
-            if (size != 0) {
-                if (size != 1) {
-                    return new ArrayList(collection);
-                }
-                if (iterable instanceof List) {
-                    next = ((List) iterable).get(0);
-                } else {
-                    next = collection.iterator().next();
-                }
-                return kn2.a(next);
-            }
-            return b54Var;
-        }
-        if (z) {
-            arrayList = new ArrayList((Collection) iterable);
+        String b2 = kn2.b(nftitem, "Model");
+        String b3 = kn2.b(nftitem, "Backdrop");
+        if (!TextUtils.isEmpty(b2) && !TextUtils.isEmpty(b3)) {
+            textView.setText(fg6.V(null, null, 2131742767, b2, b3));
         } else {
-            arrayList = new ArrayList();
-            i(iterable, arrayList);
+            textView.setText(nftitem.description);
         }
-        int size2 = arrayList.size();
-        if (size2 != 0) {
-            if (size2 != 1) {
-                return arrayList;
-            }
-            return kn2.a(arrayList.get(0));
+        sr5 c = kn2.c(nftitem, !kn2Var.f);
+        int w0 = svb.w0(svb.y6, kn2Var.a);
+        Drawable mutate = kn2Var.getContext().getResources().getDrawable(2131232868).mutate();
+        mutate.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
+        if (kn2Var.f) {
+            f = 11.0f;
+        } else {
+            f = 8.0f;
         }
-        return b54Var;
-    }
-
-    public static long[] l(Collection collection) {
-        collection.getClass();
-        long[] jArr = new long[collection.size()];
-        Iterator it = collection.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            jArr[i] = ((Number) it.next()).longValue();
-            i++;
-        }
-        return jArr;
-    }
-
-    public static Set m(Iterable iterable) {
-        Object next;
-        iterable.getClass();
-        if (iterable instanceof Collection) {
-            Collection collection = (Collection) iterable;
-            int size = collection.size();
-            if (size != 0) {
-                if (size != 1) {
-                    LinkedHashSet linkedHashSet = new LinkedHashSet(fp6.b(collection.size()));
-                    i(iterable, linkedHashSet);
-                    return linkedHashSet;
+        ShapeDrawable b0 = svb.b0(ul.M(f), svb.r1(0.1f, w0));
+        uo2 uo2Var = new uo2(b0, mutate);
+        kn2Var.h = mutate;
+        kn2Var.n = b0;
+        kn2Var.r = w0;
+        if (c != null) {
+            if (kn2Var.f) {
+                if (nftitem.image_small != null && nftitem.image != null) {
+                    sr5Var = kn2.c(nftitem, true);
                 }
-                if (iterable instanceof List) {
-                    next = ((List) iterable).get(0);
-                } else {
-                    next = collection.iterator().next();
-                }
-                Set singleton = Collections.singleton(next);
-                singleton.getClass();
-                return singleton;
+                gf0Var.a.Z(c, "160_160", sr5Var, "100_100", uo2Var, 0L, null, nftitem, 0);
+                gf0Var.f();
+            } else {
+                gf0Var.n(c, "46_46", uo2Var, nftitem);
             }
         } else {
-            LinkedHashSet linkedHashSet2 = new LinkedHashSet();
-            i(iterable, linkedHashSet2);
-            int size2 = linkedHashSet2.size();
-            if (size2 != 0) {
-                if (size2 != 1) {
-                    return linkedHashSet2;
-                }
-                Set singleton2 = Collections.singleton(linkedHashSet2.iterator().next());
-                singleton2.getClass();
-                return singleton2;
-            }
+            gf0Var.setImageDrawable(uo2Var);
         }
-        return e54.a;
+        if (z && !kn2Var.f) {
+            z3 = true;
+        }
+        kn2Var.e = z3;
+        kn2Var.updateColors();
+        kn2Var.invalidate();
+    }
+
+    @Override
+    public final boolean c(yfc yfcVar, yfc yfcVar2) {
+        if (e(yfcVar, yfcVar2)) {
+            TL_wallet.nftItem nftitem = (TL_wallet.nftItem) yfcVar.H;
+            TL_wallet.nftItem nftitem2 = (TL_wallet.nftItem) yfcVar2.H;
+            if (nftitem != nftitem2) {
+                if (nftitem == null || nftitem2 == null || !Objects.equals(nftitem.name, nftitem2.name) || !Objects.equals(nftitem.image, nftitem2.image) || !Objects.equals(nftitem.image_small, nftitem2.image_small) || !Objects.equals(nftitem.description, nftitem2.description) || !Objects.equals(nftitem.attributes, nftitem2.attributes) || !Objects.equals(nftitem.extra, nftitem2.extra)) {
+                    return false;
+                }
+                return true;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
+        return new kn2(context, nvbVar);
+    }
+
+    @Override
+    public final boolean e(yfc yfcVar, yfc yfcVar2) {
+        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) yfcVar.H;
+        TL_wallet.nftItem nftitem2 = (TL_wallet.nftItem) yfcVar2.H;
+        if (nftitem != null && nftitem2 != null) {
+            return TextUtils.equals(nftitem.address, nftitem2.address);
+        }
+        if (nftitem == nftitem2) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean f() {
+        return true;
     }
 }

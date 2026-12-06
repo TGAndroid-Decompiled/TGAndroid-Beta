@@ -1,56 +1,39 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import android.view.MotionEvent;
-public final class o22 extends st4 {
-    public final w22 L;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+public final class o22 {
+    public final byte a;
+    public final p22 b;
 
-    public o22(w22 w22Var, hvb hvbVar, Context context) {
-        super(context, hvbVar);
-        this.L = w22Var;
+    public o22(p22 p22Var, byte b) {
+        this.a = b;
+        this.b = p22Var;
     }
 
-    public final boolean h() {
-        boolean z;
-        m7 m7Var = this.r;
-        boolean isFocused = m7Var.isFocused();
-        w22 w22Var = this.L;
-        if (isFocused && w22Var.G) {
-            z = true;
-        } else {
-            z = false;
+    public final void a(Canvas canvas, RectF rectF) {
+        byte b = this.a;
+        p22 p22Var = this.b;
+        switch (b) {
+            case 0:
+                p22Var.g(canvas, rectF);
+                return;
+            case 1:
+                ce9 ce9Var = (ce9) p22Var.y;
+                int width = ce9Var.getWidth();
+                int height = ce9Var.getHeight();
+                if ((ce9Var.getParent() instanceof ViewGroup) && ((ViewGroup) ce9Var.getParent()).getClipChildren()) {
+                    canvas.clipRect(0, 0, width, height);
+                }
+                if (ce9Var.getClipToPadding()) {
+                    canvas.clipRect(ce9Var.getPaddingLeft(), ce9Var.getPaddingTop(), width - ce9Var.getPaddingRight(), height - ce9Var.getPaddingBottom());
+                }
+                ce9Var.f(canvas, rectF);
+                return;
+            default:
+                p22Var.f(canvas, rectF);
+                return;
         }
-        if (m7Var.length() == 0 && !z) {
-            w22Var.getClass();
-            if (!m7Var.hasFocus()) {
-                return false;
-            }
-            if (Build.VERSION.SDK_INT < 28) {
-                w22Var.c.requestFocus();
-                return false;
-            }
-            m7Var.clearFocus();
-            return false;
-        }
-        if (m7Var.length() > 0) {
-            m7Var.setText("");
-        }
-        w22Var.j(m7Var);
-        if (!m7Var.hasFocus()) {
-            return true;
-        }
-        if (Build.VERSION.SDK_INT < 28) {
-            w22Var.c.requestFocus();
-            return true;
-        }
-        m7Var.clearFocus();
-        return true;
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        this.L.A0(this.r, true);
-        return super.onInterceptTouchEvent(motionEvent);
     }
 }

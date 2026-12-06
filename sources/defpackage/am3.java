@@ -1,174 +1,192 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.HashMap;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_chatlists;
-public final class am3 extends ka {
-    public final TLRPC.Dialog c;
-    public final TLRPC.RecentMeUrl d;
-    public final TLRPC.TL_contact e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
-    public final TL_chatlists.TL_chatlists_chatlistUpdates i;
-    public final int j;
-    public final int k;
-    public final String l;
-    public final TLRPC.Chat m;
-    public final TLRPC.User n;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.ui.Components.FragmentContextView;
+public class am3 extends cn implements kvb {
+    public FragmentContextView E;
+    public boolean F;
+    public boolean G;
+    public lm0 s;
+    private final Path w;
+    public final RectF x;
+    public int y;
 
-    public am3(cm3 cm3Var, int i, TLRPC.Dialog dialog) {
-        super(i, true);
-        char c;
-        LongSparseIntArray longSparseIntArray = cm3Var.Y;
-        boolean z = true;
-        this.c = dialog;
-        if (dialog != null) {
-            int i2 = longSparseIntArray.get(dialog.id, -1);
-            if (i2 >= 0) {
-                this.k = i2;
-            } else {
-                int i3 = cm3Var.X;
-                cm3Var.X = i3 + 1;
-                this.k = i3;
-                longSparseIntArray.put(dialog.id, i3);
+    public am3(Context context) {
+        super(context);
+        this.w = new Path();
+        this.x = new RectF();
+        this.y = 24;
+        setOrientation(1);
+        updateColors();
+    }
+
+    @Override
+    public void dispatchDraw(Canvas canvas) {
+        boolean z;
+        int currentStyle;
+        FragmentContextView fragmentContextView;
+        Canvas canvas2 = canvas;
+        if (getMetadata().c.a != 0.0f) {
+            lm0 lm0Var = this.s;
+            if (lm0Var != null) {
+                lm0Var.draw(canvas2);
             }
-        } else if (i == 19) {
-            this.k = 5;
-        } else {
-            int i4 = cm3Var.X;
-            cm3Var.X = i4 + 1;
-            this.k = i4;
-        }
-        if (dialog != null) {
-            int i5 = cm3Var.h;
-            int i6 = cm3Var.G;
-            if (i5 != 7 && i5 != 8) {
-                this.g = dialog.pinned;
-            } else {
-                qg7[] qg7VarArr = kh7.s1(i6).N;
-                if (cm3Var.h == 8) {
-                    c = 1;
-                } else {
-                    c = 0;
+            FragmentContextView fragmentContextView2 = this.E;
+            pb6 pb6Var = this.c;
+            View view = null;
+            if (fragmentContextView2 != null && ((currentStyle = fragmentContextView2.getCurrentStyle()) == 3 || currentStyle == 1)) {
+                int entriesCount = getEntriesCount();
+                for (int i = 0; i < entriesCount; i++) {
+                    mb6 i2 = pb6Var.i(i);
+                    float paddingTop = getPaddingTop() + i2.b().top;
+                    View view2 = ((bn) i2.a).a;
+                    float c = i2.c();
+                    if (c > 0.0f && (fragmentContextView = this.E) != null && (fragmentContextView == view2 || fragmentContextView.getParent() == view2)) {
+                        ic1 capsuleBlobDrawable = this.E.getCapsuleBlobDrawable();
+                        int M = ul.M(1.0f) + ((int) capsuleBlobDrawable.d());
+                        int i3 = -M;
+                        capsuleBlobDrawable.setBounds(getPaddingLeft() - M, i3, (getMeasuredWidth() - getPaddingRight()) + M, ul.M(36.0f) + (M << 1) + i3);
+                        capsuleBlobDrawable.setAlpha((int) (c * 255.0f));
+                        canvas2.save();
+                        canvas2.translate(0.0f, paddingTop);
+                        capsuleBlobDrawable.draw(canvas2);
+                        canvas2.restore();
+                        view = view2;
+                    }
                 }
-                qg7 qg7Var = qg7VarArr[c];
-                this.g = (qg7Var == null || qg7Var.j.indexOfKey(dialog.id) < 0) ? false : z;
             }
-            this.h = dialog.isFolder;
-            this.f = kh7.s1(i6).v2(dialog.id);
-        }
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.c, this.m, this.d, this.e, this.l);
-    }
-
-    public am3(cm3 cm3Var, String str) {
-        super(22, false);
-        HashMap hashMap = cm3Var.Z;
-        Integer num = (Integer) hashMap.get(str);
-        if (num != null) {
-            this.k = num.intValue();
-        } else {
-            int i = cm3Var.X;
-            cm3Var.X = i + 1;
-            this.k = i;
-            hashMap.put(str, Integer.valueOf(i));
-        }
-        this.l = str;
-    }
-
-    public am3(cm3 cm3Var, TLRPC.User user) {
-        super(23, false);
-        this.n = user;
-        long j = user.id;
-        LongSparseIntArray longSparseIntArray = cm3Var.Y;
-        int i = longSparseIntArray.get(j, -1);
-        if (i >= 0) {
-            this.k = i;
-            return;
-        }
-        int i2 = cm3Var.X;
-        cm3Var.X = i2 + 1;
-        this.k = i2;
-        longSparseIntArray.put(user.id, i2);
-    }
-
-    public am3(cm3 cm3Var, TLRPC.Chat chat) {
-        super(23, false);
-        this.m = chat;
-        long j = chat.id;
-        LongSparseIntArray longSparseIntArray = cm3Var.Y;
-        int i = longSparseIntArray.get(-j, -1);
-        if (i >= 0) {
-            this.k = i;
-            return;
-        }
-        int i2 = cm3Var.X;
-        cm3Var.X = i2 + 1;
-        this.k = i2;
-        longSparseIntArray.put(-chat.id, i2);
-    }
-
-    public am3(cm3 cm3Var, TL_chatlists.TL_chatlists_chatlistUpdates tL_chatlists_chatlistUpdates) {
-        super(17, true);
-        this.i = tL_chatlists_chatlistUpdates;
-        int i = cm3Var.X;
-        cm3Var.X = i + 1;
-        this.k = i;
-    }
-
-    public am3(cm3 cm3Var, TLRPC.RecentMeUrl recentMeUrl) {
-        super(4, true);
-        this.d = recentMeUrl;
-        int i = cm3Var.X;
-        cm3Var.X = i + 1;
-        this.k = i;
-    }
-
-    public am3(cm3 cm3Var, int i) {
-        super(i, true);
-        this.j = i;
-        if (i == 10) {
-            this.k = 1;
-        } else if (i == 19) {
-            this.k = 5;
-        } else {
-            int i2 = cm3Var.X;
-            cm3Var.X = i2 + 1;
-            this.k = i2;
-        }
-    }
-
-    public am3(cm3 cm3Var, int i, int i2) {
-        super(5, true);
-        this.j = i;
-        int i3 = cm3Var.X;
-        cm3Var.X = i3 + 1;
-        this.k = i3;
-    }
-
-    public am3(cm3 cm3Var, TLRPC.TL_contact tL_contact) {
-        super(6, true);
-        LongSparseIntArray longSparseIntArray = cm3Var.Y;
-        this.e = tL_contact;
-        if (tL_contact != null) {
-            int i = longSparseIntArray.get(tL_contact.user_id, -1);
-            if (i > 0) {
-                this.k = i;
-                return;
+            View view3 = view;
+            canvas2.save();
+            canvas2.clipPath(this.w);
+            int entriesCount2 = getEntriesCount();
+            int i4 = 0;
+            while (i4 < entriesCount2) {
+                mb6 i5 = pb6Var.i(i4);
+                float paddingTop2 = getPaddingTop() + i5.b().top;
+                View view4 = ((bn) i5.a).a;
+                float min = Math.min(1.0f, i5.c.a) * i5.c();
+                if (min > 0.0f && view3 != view4) {
+                    int alpha = svb.j0.getAlpha();
+                    svb.j0.setAlpha((int) (alpha * min));
+                    float f = 1.0f - min;
+                    canvas2.drawLine(getPaddingLeft() + (ul.M(16.0f) * f), paddingTop2, getWidth() - ((ul.M(16.0f) * f) + getPaddingRight()), paddingTop2, svb.j0);
+                    svb.j0.setAlpha(alpha);
+                }
+                i4++;
+                canvas2 = canvas;
             }
-            int i2 = cm3Var.X;
-            cm3Var.X = i2 + 1;
-            this.k = i2;
-            longSparseIntArray.put(tL_contact.user_id, i2);
-            return;
+            if (view3 != null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.F = z;
+            this.G = false;
+            super.dispatchDraw(canvas);
+            canvas.restore();
+            if (view3 != null) {
+                this.G = true;
+                this.F = false;
+                super.dispatchDraw(canvas);
+            }
         }
-        int i3 = cm3Var.X;
-        cm3Var.X = i3 + 1;
-        this.k = i3;
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        lm0 lm0Var;
+        if (!super.dispatchTouchEvent(motionEvent)) {
+            if (motionEvent.getAction() != 0 || (lm0Var = this.s) == null || !lm0Var.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        FragmentContextView fragmentContextView = this.E;
+        if (fragmentContextView != null && (fragmentContextView == view || fragmentContextView.getParent() == view)) {
+            if (this.F) {
+                return false;
+            }
+        } else if (this.G) {
+            return false;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void e() {
+        k();
+        invalidate();
+    }
+
+    public final void k() {
+        float f = getMetadata().g.a;
+        float f2 = getMetadata().c.a;
+        RectF rectF = this.x;
+        rectF.set(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getPaddingTop() + f);
+        float min = Math.min(ul.M(this.y), Math.min(rectF.width(), rectF.height()) / 2.0f);
+        this.w.rewind();
+        this.w.addRoundRect(rectF, min, min, Path.Direction.CW);
+        lm0 lm0Var = this.s;
+        if (lm0Var != null) {
+            lm0Var.setAlpha((int) (f2 * 255.0f));
+            this.s.setBounds(ul.M(4.0f), ul.M(14.0f), getMeasuredWidth() - ul.M(4.0f), ((getPaddingBottom() + getPaddingTop()) + ((int) f)) - ul.M(14.0f));
+            this.s.s(Math.min(ul.M(this.y), f / 2.0f));
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        k();
+    }
+
+    public void setBlurredBackground(lm0 lm0Var) {
+        this.s = lm0Var;
+    }
+
+    public void setCallFragmentContextView(FragmentContextView fragmentContextView) {
+        this.E = fragmentContextView;
+        fragmentContextView.getCapsuleBlobDrawable().setCallback(this);
+    }
+
+    public void setDefaultRadiusDp(int i) {
+        this.y = i;
+    }
+
+    @Override
+    public final void updateColors() {
+        lm0 lm0Var = this.s;
+        if (lm0Var != null) {
+            lm0Var.updateColors();
+        }
+        invalidate();
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (!super.verifyDrawable(drawable)) {
+            FragmentContextView fragmentContextView = this.E;
+            if (fragmentContextView == null || fragmentContextView.getCapsuleBlobDrawable() != drawable) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

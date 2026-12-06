@@ -1,34 +1,20 @@
 package defpackage;
-
-import java.util.HashMap;
 public final class jb0 {
-    public final el2 a;
-    public final HashMap b;
+    public final long a;
+    public final wb0 b;
+    public final ua0 c;
 
-    public jb0(el2 el2Var, HashMap hashMap) {
-        this.a = el2Var;
-        this.b = hashMap;
-    }
-
-    public final long a(gt8 gt8Var, long j, int i) {
-        long j2;
-        long e = j - this.a.e();
-        kb0 kb0Var = (kb0) this.b.get(gt8Var);
-        long j3 = kb0Var.a;
-        int i2 = i - 1;
-        if (j3 > 1) {
-            j2 = j3;
-        } else {
-            j2 = 2;
-        }
-        return Math.min(Math.max((long) (Math.pow(3.0d, i2) * j3 * Math.max(1.0d, 9.210340371976184d / Math.log(j2 * i2))), e), kb0Var.b);
+    public jb0(long j, wb0 wb0Var, ua0 ua0Var) {
+        this.a = j;
+        this.b = wb0Var;
+        this.c = ua0Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj != this) {
             if (obj instanceof jb0) {
                 jb0 jb0Var = (jb0) obj;
-                if (this.a.equals(jb0Var.a) && this.b.equals(jb0Var.b)) {
+                if (this.a == jb0Var.a && this.b.equals(jb0Var.b) && this.c.equals(jb0Var.c)) {
                     return true;
                 }
                 return false;
@@ -39,10 +25,11 @@ public final class jb0 {
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+        long j = this.a;
+        return ((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
     }
 
     public final String toString() {
-        return "SchedulerConfig{clock=" + this.a + ", values=" + this.b + "}";
+        return "PersistedEvent{id=" + this.a + ", transportContext=" + this.b + ", event=" + this.c + "}";
     }
 }

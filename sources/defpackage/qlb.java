@@ -1,21 +1,27 @@
 package defpackage;
+public final class qlb extends IllegalStateException {
+    public final byte a;
+    public final int b;
 
-import android.animation.ValueAnimator;
-import android.text.StaticLayout;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class qlb {
-    public final EditTextBoldCursor a;
-    public StaticLayout b;
-    public StaticLayout c;
-    public StaticLayout d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public float h;
-    public float i;
-    public ValueAnimator j;
+    public qlb(int r3, int r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qlb.<init>(int, int):void");
+    }
 
-    public qlb(EditTextBoldCursor editTextBoldCursor) {
-        this.a = editTextBoldCursor;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && qlb.class == obj.getClass()) {
+                qlb qlbVar = (qlb) obj;
+                if (this.a == qlbVar.a && this.b == qlbVar.b) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return ((527 + this.a) * 31) + this.b;
     }
 }

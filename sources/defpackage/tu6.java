@@ -1,113 +1,134 @@
 package defpackage;
 
+import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class tu6 implements Runnable {
-    public final byte a;
-    public final sw6 b;
+import org.telegram.tgnet.tl.TL_stories;
+public final class tu6 implements RequestDelegate {
+    public final byte a = 1;
+    public final j0c b;
     public final long c;
+    public final boolean d;
+    public final k0c e;
+    public final Runnable f;
+    public final Object g;
+    public final Cloneable h;
+    public final Serializable i;
 
-    public tu6(sw6 sw6Var, long j, byte b) {
-        this.a = b;
-        this.b = sw6Var;
+    public tu6(yw6 yw6Var, j0c j0cVar, long j, qm6 qm6Var, boolean z, k0c k0cVar, AtomicInteger atomicInteger, Runnable runnable) {
+        this.g = yw6Var;
+        this.b = j0cVar;
         this.c = j;
+        this.h = qm6Var;
+        this.d = z;
+        this.e = k0cVar;
+        this.i = atomicInteger;
+        this.f = runnable;
     }
 
     @Override
-    public final void run() {
-        int i;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        char c;
         byte b = this.a;
-        sw6 sw6Var = this.b;
-        long j = this.c;
+        Runnable runnable = this.f;
+        Serializable serializable = this.i;
+        k0c k0cVar = this.e;
+        boolean z = this.d;
+        Cloneable cloneable = this.h;
+        j0c j0cVar = this.b;
+        Object obj = this.g;
         switch (b) {
             case 0:
-                lm6 lm6Var = sw6Var.z1;
-                ArrayList arrayList = (ArrayList) lm6Var.f(j);
-                if (arrayList != null) {
-                    for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                        int i3 = sw6Var.currentAccount;
-                        zj7 a = zj7.a(j, e97.c2(i3, (TLRPC.Message) arrayList.get(i2), ne2.b0(i3, j), false));
-                        sw6Var.A1.remove(a);
-                        sw6Var.getNotificationCenter().k(72, null, a);
-                    }
-                }
-                lm6Var.l(j);
-                return;
-            case 1:
-                sw6 sw6Var2 = this.b;
-                ArrayList[] arrayListArr = sw6Var2.v0;
-                arrayListArr[0].remove(Long.valueOf(j));
-                sw6Var2.w0[0].remove(Long.valueOf(j));
-                long[] jArr = sw6Var2.q0;
-                ArrayList[] arrayListArr2 = sw6Var2.t0;
-                jArr[0] = sw6Var2.q(arrayListArr2[0], false);
-                sw6Var2.getNotificationCenter().k(65, new Object[0]);
-                sw6Var2.K1(false, arrayListArr2[0], arrayListArr[0], sw6Var2.r0[0], jArr[0], sw6Var2.s0);
-                return;
-            case 2:
-                final long j2 = this.c;
-                int i4 = 0;
-                final sw6 sw6Var3 = this.b;
-                sw6Var3.getClass();
-                double d = 0.0d;
-                try {
-                    SQLiteCursor queryFinalized = sw6Var3.getMessagesStorage().b.queryFinalized(String.format(Locale.US, "SELECT (SELECT mid FROM messages_v2 WHERE uid = %1$d AND out = 1 ORDER BY mid DESC LIMIT 1), (SELECT MAX(+date) FROM messages_v2 WHERE uid = %1$d AND out = 1)", Long.valueOf(j2)), new Object[0]);
-                    if (queryFinalized.next()) {
-                        i4 = queryFinalized.intValue(0);
-                        i = queryFinalized.intValue(1);
-                    } else {
-                        i = 0;
-                    }
-                    queryFinalized.dispose();
-                    if (i4 > 0 && sw6Var3.getUserConfig().E != 0) {
-                        d = i - sw6Var3.getUserConfig().E;
-                    }
-                } catch (Exception e) {
-                    ef4.g(e, true);
-                }
-                final double d2 = d;
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        sw6 sw6Var4;
-                        long j3;
-                        TLRPC.TL_topPeer tL_topPeer;
-                        int i5 = 0;
-                        while (true) {
-                            sw6Var4 = sw6.this;
-                            int size = sw6Var4.j1.size();
-                            j3 = j2;
-                            if (i5 < size) {
-                                tL_topPeer = (TLRPC.TL_topPeer) sw6Var4.j1.get(i5);
-                                if (tL_topPeer.peer.user_id == j3) {
-                                    break;
-                                }
-                                i5++;
-                            } else {
-                                tL_topPeer = null;
-                                break;
+                yw6 yw6Var = (yw6) obj;
+                qm6 qm6Var = (qm6) cloneable;
+                AtomicInteger atomicInteger = (AtomicInteger) serializable;
+                k0c.a(j0cVar);
+                if (tL_error == null) {
+                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                    int i = 0;
+                    while (true) {
+                        int size = messages_messages.messages.size();
+                        ArrayList<TLRPC.Message> arrayList = messages_messages.messages;
+                        long j = this.c;
+                        if (i < size) {
+                            TLRPC.Message message = arrayList.get(i);
+                            if (message.dialog_id == 0) {
+                                message.dialog_id = j;
                             }
+                            i++;
+                        } else {
+                            rr5.T(arrayList);
+                            yw6Var.n(messages_messages.messages, qm6Var, messages_messages.users, messages_messages.chats, j, false);
+                            yw6Var.getMessagesStorage().o1(messages_messages.users, messages_messages.chats, true, true);
+                            yw6Var.X1(qm6Var, messages_messages.messages, z);
                         }
-                        if (tL_topPeer == null) {
-                            tL_topPeer = new TLRPC.TL_topPeer();
-                            TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-                            tL_topPeer.peer = tL_peerUser;
-                            tL_peerUser.user_id = j3;
-                            sw6Var4.j1.add(tL_topPeer);
-                        }
-                        tL_topPeer.rating = Math.exp(d2 / sw6Var4.getMessagesController().U2) + tL_topPeer.rating;
-                        Collections.sort(sw6Var4.j1, new nd6((byte) 6));
-                        sw6Var4.getMessagesStorage().a.b(new kv6(sw6Var4, j3, 0, tL_topPeer.rating));
-                        sw6Var4.getNotificationCenter().k(rt7.U0, new Object[0]);
                     }
-                });
+                } else {
+                    k0c.c(k0cVar, "messages.getMessages error: " + tL_error.code + " " + tL_error.text);
+                }
+                if (atomicInteger.decrementAndGet() == 0 && runnable != null) {
+                    ul.e3(runnable);
+                    return;
+                }
                 return;
             default:
-                sw6Var.q1.l(j);
+                heb hebVar = (heb) obj;
+                ArrayList arrayList2 = (ArrayList) cloneable;
+                int[] iArr = (int[]) serializable;
+                int i2 = hebVar.a;
+                k0c.a(j0cVar);
+                if (tLObject != null) {
+                    TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
+                    for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+                        k97 k97Var = (k97) arrayList2.get(i3);
+                        int i4 = 0;
+                        while (true) {
+                            int size2 = tL_stories_stories.stories.size();
+                            long j2 = this.c;
+                            if (i4 < size2) {
+                                if (tL_stories_stories.stories.get(i4).id == heb.d(k97Var)) {
+                                    heb.a(i2, j2, k97Var, tL_stories_stories.stories.get(i4));
+                                } else {
+                                    i4++;
+                                }
+                            } else {
+                                TL_stories.TL_storyItemDeleted tL_storyItemDeleted = new TL_stories.TL_storyItemDeleted();
+                                tL_storyItemDeleted.id = heb.d(k97Var);
+                                heb.a(i2, j2, k97Var, tL_storyItemDeleted);
+                            }
+                        }
+                        if (z) {
+                            hebVar.b.a.b(new yza(hebVar, arrayList2, (byte) 29));
+                        }
+                    }
+                    c = 0;
+                } else {
+                    c = 0;
+                    if (tL_error != null) {
+                        k0c.c(k0cVar, "fillMessagesWithStories: getStoriesByID error " + tL_error.code + " " + tL_error.text);
+                    }
+                }
+                int i5 = iArr[c] - 1;
+                iArr[c] = i5;
+                if (i5 == 0) {
+                    runnable.run();
+                    return;
+                }
                 return;
         }
+    }
+
+    public tu6(heb hebVar, j0c j0cVar, ArrayList arrayList, long j, boolean z, k0c k0cVar, int[] iArr, Runnable runnable) {
+        this.g = hebVar;
+        this.b = j0cVar;
+        this.h = arrayList;
+        this.c = j;
+        this.d = z;
+        this.e = k0cVar;
+        this.i = iArr;
+        this.f = runnable;
     }
 }

@@ -1,314 +1,157 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-public final class hmc extends Drawable {
-    public static final int[] r = {10, 7, 26, 16, 10, 25};
-    public final Paint a;
-    public final TextPaint b;
-    private Path c;
-    public boolean d;
-    public final boolean e;
-    private Path f;
-    public int g;
-    public float h;
-    public float i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public long m;
-    public gmc n;
-    public long o;
-    public String p;
-    public float q;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Matrix;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+public final class hmc extends TextureView implements TextureView.SurfaceTextureListener {
+    public inc a;
+    public zi4 b;
+    public final zc9 c;
+    public int d;
+    public int e;
+    public tfb f;
+    public gmc h;
+    public int n;
+    public int r;
+    public wm0 s;
 
-    public hmc(boolean z) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        this.c = new Path();
-        this.q = 1.0f;
-        this.e = z;
-        paint.setColor(-1);
-        textPaint.setColor(-1);
-        textPaint.setTextSize(pl.M(12.0f));
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        this.c.reset();
-        int i = 0;
-        while (true) {
-            Path path = this.c;
-            if (i < 3) {
-                int[] iArr = r;
-                int i2 = i << 1;
-                if (i == 0) {
-                    path.moveTo(pl.M(iArr[i2]), pl.M(iArr[i2 + 1]));
-                } else {
-                    path.lineTo(pl.M(iArr[i2]), pl.M(iArr[i2 + 1]));
-                }
-                i++;
-            } else {
-                path.close();
-                return;
+    public hmc(inc incVar, Context context) {
+        super(context);
+        this.c = new Object();
+        this.a = incVar;
+        setSurfaceTextureListener(this);
+    }
+
+    public final void a(float f, float f2, float f3, float f4) {
+        zc9 zc9Var = this.c;
+        zc9Var.a = f;
+        zc9Var.b = f2;
+        zc9Var.c = f3;
+        zc9Var.d = f4;
+    }
+
+    public Bitmap getUiBlurBitmap() {
+        bn0 bn0Var;
+        zi4 zi4Var = this.b;
+        if (zi4Var == null || (bn0Var = zi4Var.J) == null) {
+            return null;
+        }
+        synchronized (bn0Var.n) {
+            if (!bn0Var.q) {
+                return null;
             }
+            return bn0Var.p;
         }
     }
 
-    public final void a() {
-        gmc gmcVar = this.n;
-        if (gmcVar != null) {
-            gmcVar.invalidate();
-        } else {
-            invalidateSelf();
-        }
+    public int getVideoHeight() {
+        return this.e;
     }
 
-    public final void b(boolean z) {
-        boolean z2 = this.d;
-        if (z2 == z && this.h >= 1.0f && this.k) {
-            return;
-        }
-        if (z2 != z) {
-            this.o = 0L;
-            this.p = null;
-        }
-        this.d = z;
-        this.j = true;
-        this.h = 0.0f;
-        invalidateSelf();
-    }
-
-    public final void c(boolean z) {
-        if (this.k != z) {
-            this.k = z;
-            this.p = null;
-            this.o = 0L;
-            this.h = 0.0f;
-        }
-    }
-
-    public final void d(boolean z) {
-        this.l = z;
-        a();
+    public int getVideoWidth() {
+        return this.d;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        int v;
-        int i;
-        int i2;
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
         int i3;
-        int i4;
-        Rect bounds = getBounds();
-        int width = ((bounds.width() - pl.M(32.0f)) / 2) + bounds.left;
-        int height = ((bounds.height() - pl.M(32.0f)) / 2) + bounds.top;
-        if (this.d) {
-            v = io9.f(16.0f, bounds.width() / 4, width);
-        } else {
-            v = io9.v(16.0f, bounds.width() / 4, width);
-        }
-        canvas.save();
-        if (this.e) {
-            Path path = this.f;
-            if (path == null) {
-                path = new Path();
-                this.f = path;
-            }
-            int i5 = bounds.left + (bounds.top << 8) + (bounds.bottom << 16) + (bounds.right << 24);
-            if (this.g != i5) {
-                path.reset();
-                RectF rectF = pl.P;
-                rectF.set(bounds);
-                this.f.addOval(rectF, Path.Direction.CCW);
-                this.g = i5;
-            }
-            canvas.clipPath(this.f);
-        } else {
-            canvas.clipRect(bounds.left, bounds.top, bounds.right, bounds.bottom);
-        }
-        boolean z = this.k;
-        TextPaint textPaint = this.b;
-        Paint paint = this.a;
-        if (!z) {
-            paint.setAlpha((int) (this.i * 80.0f));
-            textPaint.setAlpha((int) (this.i * 255.0f));
-        } else {
-            float f = this.h;
-            if (f <= 0.7f) {
-                paint.setAlpha((int) (Math.min(1.0f, f / 0.3f) * 80.0f));
-                textPaint.setAlpha((int) (Math.min(1.0f, this.h / 0.3f) * 255.0f));
-            } else {
-                paint.setAlpha((int) ((1.0f - ((f - 0.7f) / 0.3f)) * 80.0f));
-                textPaint.setAlpha((int) ((1.0f - ((this.h - 0.7f) / 0.3f)) * 255.0f));
-            }
-        }
-        int max = Math.max(bounds.width(), bounds.height()) / 4;
-        int i6 = 1;
-        if (this.d) {
-            i = -1;
-        } else {
-            i = 1;
-        }
-        canvas.drawCircle((max * i) + v, pl.M(16.0f) + height, Math.max(bounds.width(), bounds.height()) / 2, paint);
-        canvas.restore();
-        String str = this.p;
-        if (str != null) {
-            int M = pl.M(32.0f);
-            if (this.d) {
-                i6 = -1;
-            }
-            canvas.drawText(str, (M * i6) + v, pl.M(15.0f) + pl.M(32.0f) + height, textPaint);
-        }
-        canvas.save();
-        float f2 = this.q;
-        float f3 = v;
-        float f4 = height;
-        canvas.scale(f2, f2, f3, (pl.M(32.0f) / 2.0f) + f4);
-        if (this.d) {
-            canvas.rotate(180.0f, f3, (pl.M(32.0f) / 2) + height);
-        }
-        canvas.translate(f3, f4);
-        float f5 = this.h;
-        if (f5 <= 0.6f) {
-            if (f5 < 0.4f) {
-                i4 = Math.min(255, (int) ((f5 * 255.0f) / 0.2f));
-            } else {
-                i4 = (int) ((1.0f - ((f5 - 0.4f) / 0.2f)) * 255.0f);
-            }
-            if (!this.k) {
-                i4 = (int) (i4 * this.i);
-            }
-            paint.setAlpha(i4);
-            canvas.drawPath(this.c, paint);
-        }
-        canvas.translate(pl.M(18.0f), 0.0f);
-        float f6 = this.h;
-        if (f6 >= 0.2f && f6 <= 0.8f) {
-            float f7 = f6 - 0.2f;
-            if (f7 < 0.4f) {
-                i3 = Math.min(255, (int) ((f7 * 255.0f) / 0.2f));
-            } else {
-                i3 = (int) ((1.0f - ((f7 - 0.4f) / 0.2f)) * 255.0f);
-            }
-            if (!this.k) {
-                i3 = (int) (i3 * this.i);
-            }
-            paint.setAlpha(i3);
-            canvas.drawPath(this.c, paint);
-        }
-        canvas.translate(pl.M(18.0f), 0.0f);
-        float f8 = this.h;
-        if (f8 >= 0.4f && f8 <= 1.0f) {
-            float f9 = f8 - 0.4f;
-            if (f9 < 0.4f) {
-                i2 = Math.min(255, (int) ((f9 * 255.0f) / 0.2f));
-            } else {
-                i2 = (int) ((1.0f - ((f9 - 0.4f) / 0.2f)) * 255.0f);
-            }
-            if (!this.k) {
-                i2 = (int) (i2 * this.i);
-            }
-            paint.setAlpha(i2);
-            canvas.drawPath(this.c, paint);
-        }
-        canvas.restore();
-        if (this.j) {
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = currentTimeMillis - this.m;
-            if (j > 17) {
-                j = 17;
-            }
-            this.m = currentTimeMillis;
-            float f10 = this.h;
-            if (f10 < 1.0f) {
-                float f11 = (((float) j) / 800.0f) + f10;
-                this.h = f11;
-                if (!this.k) {
-                    if (f11 >= 1.0f) {
-                        if (this.l) {
-                            this.h = 0.0f;
-                        } else {
-                            this.h = 1.0f;
-                        }
-                    }
-                } else if (f11 >= 1.0f) {
-                    this.h = 0.0f;
-                    this.j = false;
-                    this.o = 0L;
-                    this.p = null;
+        if (this.b == null && surfaceTexture != null && this.a != null) {
+            zi4 zi4Var = new zi4(surfaceTexture, new a1c(this, (byte) 9), this.f, this.s, i, i2);
+            this.b = zi4Var;
+            zi4Var.f(this.n, this.r);
+            zi4 zi4Var2 = this.b;
+            wm0 wm0Var = this.s;
+            bn0 bn0Var = zi4Var2.J;
+            if (bn0Var != null) {
+                wm0 wm0Var2 = bn0Var.t;
+                if (wm0Var2 != null && wm0Var2.m != null) {
+                    wm0Var2.m = null;
                 }
-                a();
-            }
-            if (!this.k) {
-                boolean z2 = this.l;
-                float f12 = this.i;
-                if (z2) {
-                    if (f12 != 1.0f) {
-                        this.i = f12 + 0.10666667f;
-                        a();
-                    }
-                } else if (f12 != 0.0f) {
-                    this.i = f12 - 0.10666667f;
-                    a();
-                }
-                float f13 = this.i;
-                if (f13 < 0.0f) {
-                    this.i = 0.0f;
-                } else if (f13 > 1.0f) {
-                    this.i = 1.0f;
+                bn0Var.t = wm0Var;
+                if (wm0Var != null && wm0Var.m != bn0Var) {
+                    wm0Var.m = bn0Var;
+                    wm0Var.d();
                 }
             }
+            int i4 = this.d;
+            if (i4 != 0 && (i3 = this.e) != 0) {
+                zi4 zi4Var3 = this.b;
+                zi4Var3.getClass();
+                zi4Var3.postRunnable(new wi4(zi4Var3, i4, i3, (byte) 0));
+            }
+            this.b.b(true, true, false);
+            gmc gmcVar = this.h;
+            if (gmcVar != null) {
+                gmcVar.a(this.b);
+            }
         }
     }
 
-    public final void e(long j) {
-        this.o = j;
-        if (j >= 1000) {
-            this.p = ag6.G((int) (j / 1000), "Seconds", new Object[0]);
-        } else {
-            this.p = null;
+    @Override
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        zi4 zi4Var = this.b;
+        if (zi4Var != null) {
+            zi4Var.postRunnable(new xi4(zi4Var, (byte) 0));
+            this.b = null;
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        zi4 zi4Var = this.b;
+        if (zi4Var != null) {
+            zi4Var.postRunnable(new wi4(zi4Var, i, i2, (byte) 1));
+            this.b.b(false, true, false);
+            this.b.postRunnable(new wub(this, (byte) 23));
+        }
+    }
+
+    public void setDelegate(gmc gmcVar) {
+        this.h = gmcVar;
+        zi4 zi4Var = this.b;
+        if (zi4Var != null) {
+            if (gmcVar == null) {
+                zi4Var.c(null);
+            } else {
+                gmcVar.a(zi4Var);
+            }
+        }
+    }
+
+    public void setHDRInfo(tfb tfbVar) {
+        this.f = tfbVar;
+        zi4 zi4Var = this.b;
+        if (zi4Var != null) {
+            zi4Var.postRunnable(new zh4(zi4Var, tfbVar, (byte) 2));
         }
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return pl.M(32.0f);
+    public void setTransform(Matrix matrix) {
+        super.setTransform(matrix);
+        zi4 zi4Var = this.b;
+        if (zi4Var != null) {
+            int width = getWidth();
+            int height = getHeight();
+            bn0 bn0Var = zi4Var.J;
+            if (bn0Var != null) {
+                Matrix matrix2 = bn0Var.v;
+                matrix.invert(matrix2);
+                float f = width;
+                float f2 = height;
+                matrix2.preScale(f, f2);
+                matrix2.postScale(1.0f / f, 1.0f / f2);
+                bn0Var.c(matrix2);
+                zi4Var.b(false, false, false);
+            }
+        }
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        return pl.M(32.0f);
-    }
-
-    @Override
-    public final int getMinimumHeight() {
-        return pl.M(32.0f);
-    }
-
-    @Override
-    public final int getMinimumWidth() {
-        return pl.M(32.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-        this.b.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

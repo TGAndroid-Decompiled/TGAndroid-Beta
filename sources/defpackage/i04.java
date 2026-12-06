@@ -1,55 +1,17 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
+import android.content.Context;
 import org.telegram.tgnet.TLRPC;
-public final class i04 extends View {
-    public nr5[] a;
-    public vl b;
-    public pm c;
-    public ValueAnimator d;
-    public float e;
+public final class i04 extends qla {
+    public final t04 Q2;
 
-    public TLRPC.Document getDocument() {
-        pm pmVar = this.c;
-        if (pmVar != null) {
-            TLRPC.Document document = pmVar.document;
-            if (document == null) {
-                return em.e(nic.t0, pmVar.getDocumentId());
-            }
-            return document;
-        }
-        return null;
+    public i04(t04 t04Var, Context context, String str, String str2, nvb nvbVar) {
+        super(context, null, str, false, str2, false, nvbVar);
+        this.Q2 = t04Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        setPadding(pl.M(2.0f), pl.M(2.0f), pl.M(2.0f), pl.M(2.0f));
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824));
-    }
-
-    @Override
-    public void setPressed(boolean z) {
-        ValueAnimator valueAnimator;
-        if (isPressed() != z) {
-            super.setPressed(z);
-            invalidate();
-            if (z && (valueAnimator = this.d) != null) {
-                valueAnimator.removeAllListeners();
-                this.d.cancel();
-            }
-            if (!z) {
-                float f = this.e;
-                if (f != 0.0f) {
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                    this.d = ofFloat;
-                    ofFloat.addUpdateListener(new gt1(this, (byte) 23));
-                    this.d.addListener(new ei2(this, (byte) 18));
-                    a10.o(5.0f, this.d);
-                    this.d.setDuration(350L);
-                    this.d.start();
-                }
-            }
-        }
+    public final void G0(qm6 qm6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        ul.f3(new wj7(this, qm6Var, i, (byte) 23), 100L);
     }
 }

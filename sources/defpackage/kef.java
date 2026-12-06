@@ -1,23 +1,13 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.SortedSet;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 public abstract class kef {
-    public static boolean a(Comparator comparator, Collection collection) {
-        Object obj;
-        comparator.getClass();
-        collection.getClass();
-        if (collection instanceof SortedSet) {
-            obj = ((SortedSet) collection).comparator();
-            if (obj == null) {
-                obj = byd.b;
+    public static boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, exd exdVar, Object obj, Object obj2) {
+        while (!atomicReferenceFieldUpdater.compareAndSet(exdVar, obj, obj2)) {
+            if (atomicReferenceFieldUpdater.get(exdVar) != obj && atomicReferenceFieldUpdater.get(exdVar) != obj) {
+                return false;
             }
-        } else if (collection instanceof uwd) {
-            obj = ((uwd) collection).s;
-        } else {
-            return false;
         }
-        return comparator.equals(obj);
+        return true;
     }
 }

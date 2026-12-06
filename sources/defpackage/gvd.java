@@ -1,40 +1,20 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class gvd extends wsd {
-    public final transient pvd c;
-    public final transient jvd d;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class gvd extends c4 {
+    public static final Parcelable.Creator<gvd> CREATOR = new mtd((byte) 10);
+    public final int a;
 
-    public gvd(pvd pvdVar, jvd jvdVar) {
-        this.c = pvdVar;
-        this.d = jvdVar;
+    public gvd(int i) {
+        this.a = i;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.c.get(obj) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        return this.d.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.d.listIterator(0);
-    }
-
-    @Override
-    public final esd k() {
-        return this.d;
-    }
-
-    @Override
-    public final int size() {
-        return this.c.h;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = u6f.r(parcel, 20293);
+        u6f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        u6f.s(parcel, r);
     }
 }

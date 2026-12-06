@@ -1,27 +1,30 @@
 package defpackage;
+public final class r09 implements Runnable {
+    public final byte a;
+    public final b19 b;
 
-import android.content.Context;
-public final class r09 extends d2b {
-    public final byte u3;
-    public final s09 v3;
-
-    public r09(s09 s09Var, Context context, int i, long j, hvb hvbVar, byte b) {
-        super(context, i, j, hvbVar, null);
-        this.u3 = b;
-        this.v3 = s09Var;
+    public r09(b19 b19Var, byte b) {
+        this.a = b;
+        this.b = b19Var;
     }
 
     @Override
-    public final c41 j() {
-        byte b = this.u3;
-        s09 s09Var = this.v3;
+    public final void run() {
+        byte b = this.a;
+        b19 b19Var = this.b;
         switch (b) {
             case 0:
-                return c41.b0(s09Var.a.a);
+                b19Var.c();
+                return;
             case 1:
-                return c41.b0(s09Var.a.a);
+                b19Var.d();
+                return;
+            case 2:
+                b19Var.g(false);
+                return;
             default:
-                return c41.b0(s09Var.a.a);
+                b19Var.e();
+                return;
         }
     }
 }

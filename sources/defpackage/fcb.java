@@ -1,27 +1,10 @@
 package defpackage;
-public final class fcb implements Runnable {
-    public final gcb a;
 
-    public fcb(gcb gcbVar) {
-        this.a = gcbVar;
-    }
+import org.telegram.tgnet.TLRPC;
+public interface fcb {
+    boolean b();
 
-    public final void a() {
-        gcb gcbVar = this.a;
-        if (gcbVar.R) {
-            return;
-        }
-        gcbVar.R = true;
-        gcbVar.J.clear();
-        gcbVar.K.clear();
-        gcbVar.G.clear();
-        gcbVar.F.clear();
-        gcbVar.H.clear();
-        gcbVar.I.clear();
-    }
+    boolean c();
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fcb.run():void");
-    }
+    void e(TLRPC.Document document, String str, Object obj, g97 g97Var, boolean z, boolean z2, int i, int i2);
 }

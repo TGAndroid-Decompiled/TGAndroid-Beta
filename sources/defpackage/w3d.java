@@ -1,9 +1,6 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import java.io.File;
+import java.io.InputStream;
 public interface w3d {
-    void a();
-
-    void b(File file, Bitmap bitmap, boolean z);
+    InputStream a();
 }

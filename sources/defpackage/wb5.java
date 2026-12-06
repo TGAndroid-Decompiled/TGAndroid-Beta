@@ -1,20 +1,45 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.view.ViewGroup;
-public final class wb5 extends Paint {
-    public final nd5 a;
+import android.os.Bundle;
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+public final class wb5 implements ce5 {
+    public final td5 a;
 
-    public wb5(nd5 nd5Var) {
-        this.a = nd5Var;
+    public wb5(td5 td5Var) {
+        this.a = td5Var;
     }
 
-    @Override
-    public final void setAlpha(int i) {
-        super.setAlpha(i);
-        ViewGroup viewGroup = this.a.b;
-        if (viewGroup != null) {
-            viewGroup.invalidate();
+    public final void a(GroupCallMessage groupCallMessage) {
+        e Q = LaunchActivity.Q();
+        if (Q == null) {
+            return;
         }
+        boolean z = Q instanceof ProfileActivity;
+        td5 td5Var = this.a;
+        if (z && ((ProfileActivity) Q).a() == groupCallMessage.fromId) {
+            td5Var.dismiss();
+            return;
+        }
+        int A0 = td5Var.A0();
+        Bundle bundle = new Bundle();
+        long j = groupCallMessage.fromId;
+        if (j > 0) {
+            bundle.putLong("user_id", j);
+        } else {
+            bundle.putLong("chat_id", -j);
+        }
+        boolean z2 = true;
+        if (groupCallMessage.fromId == uic.h(td5Var.j1.a).e()) {
+            bundle.putBoolean("my_profile", true);
+        }
+        ProfileActivity profileActivity = new ProfileActivity(bundle, null);
+        if (A0 > 0 && A0 != Integer.MAX_VALUE) {
+            z2 = false;
+        }
+        Q.presentFragment(profileActivity, false, z2);
+        td5Var.dismiss();
     }
 }

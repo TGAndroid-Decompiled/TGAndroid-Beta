@@ -1,73 +1,45 @@
 package defpackage;
 
-import android.content.Intent;
-import android.text.TextUtils;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-public final class pk implements Runnable {
-    public final byte a;
-    public final Intent b;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.net.Uri;
+import android.os.Build;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class pk {
+    public static final Uri g = Uri.parse("content://androidx.car.app.connection");
+    public final Context a;
+    public final n27 b;
+    public final Executor c;
+    public final ok d;
+    public final AtomicBoolean e;
+    public final AtomicBoolean f;
 
-    public pk(Intent intent, byte b) {
-        this.a = b;
-        this.b = intent;
+    public pk(Context context, n27 n27Var) {
+        this.a = context.getApplicationContext();
+        this.b = n27Var;
+        Executor a = ue0.a();
+        this.c = a;
+        this.d = new ok(this, (byte) 0);
+        this.e = new AtomicBoolean();
+        this.f = new AtomicBoolean();
+        a.execute(new nk(this, (byte) 1));
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Intent intent = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    int i = nic.t0;
-                    a.v();
-                    if (!pl.p2(false) && !tla.A) {
-                        String stringExtra = intent.getStringExtra("android.intent.extra.TEXT");
-                        if (!TextUtils.isEmpty(stringExtra)) {
-                            String stringExtra2 = intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_URI");
-                            long parseLong = Long.parseLong(intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_CHAT_ID"));
-                            TLRPC.User X1 = kh7.s1(i).X1(Long.valueOf(parseLong));
-                            if (X1 == null && (X1 = ak7.a0(i).j0(parseLong)) != null) {
-                                kh7.s1(i).j4(X1, true, false);
-                            }
-                            if (X1 != null) {
-                                ix2.r(i);
-                                if (stringExtra2 != null) {
-                                    Utilities.h.b(new nw2(stringExtra2, (byte) 0));
-                                }
-                                kea.B(i).q0(iea.b(stringExtra, X1.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                } catch (Exception e) {
-                    ef4.g(e, true);
-                    return;
-                }
-            case 1:
-                a.b.sendBroadcast(intent);
-                return;
-            case 2:
-                a.b.sendBroadcast(intent);
-                return;
-            case 3:
-                a.b.sendBroadcast(intent);
-                return;
-            case 4:
-                try {
-                    a.b.sendBroadcast(intent);
-                    return;
-                } catch (Exception unused) {
-                    return;
-                }
-            default:
-                a.b.sendBroadcast(intent);
-                return;
+    public final void a() {
+        IntentFilter intentFilter = new IntentFilter("androidx.car.app.connection.action.CAR_CONNECTION_UPDATED");
+        int i = Build.VERSION.SDK_INT;
+        ok okVar = this.d;
+        Context context = this.a;
+        if (i >= 33) {
+            context.registerReceiver(okVar, intentFilter, 2);
+        } else {
+            js.n(context, okVar, intentFilter, 2);
         }
+        b();
+    }
+
+    public final void b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pk.b():void");
     }
 }

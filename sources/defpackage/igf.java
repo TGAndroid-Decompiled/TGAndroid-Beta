@@ -1,3 +1,6 @@
 package defpackage;
-public final class igf extends qrf {
+public abstract class igf {
+    public static int a(int i) {
+        return (i >>> 1) ^ (-(i & 1));
+    }
 }

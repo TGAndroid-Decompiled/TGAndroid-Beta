@@ -1,5 +1,17 @@
 package defpackage;
+public final class kxe implements nx7 {
+    public static final kxe a = new Object();
 
-import java.util.RandomAccess;
-public abstract class kxe extends lre implements v8f, RandomAccess {
+    static {
+        pvb.y(pvb.p(kvd.class, new ftd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

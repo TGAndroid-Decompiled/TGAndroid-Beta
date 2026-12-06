@@ -1,209 +1,152 @@
 package defpackage;
 
-import android.text.SpannableString;
-import android.view.KeyEvent;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-public final class mw3 implements t34 {
-    public final pw3 a;
+import android.content.Context;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MotionEvent;
+public final class mw3 extends fw3 {
+    public Drawable f2;
+    public final int g2;
+    public final tw3 h2;
 
-    public mw3(pw3 pw3Var) {
-        this.a = pw3Var;
+    public mw3(tw3 tw3Var, Context context, nvb nvbVar, int i) {
+        super(context, nvbVar);
+        this.h2 = tw3Var;
+        this.g2 = i;
+        this.f2 = null;
     }
 
     @Override
-    public final boolean A() {
-        return false;
+    public final void H(int i, int i2) {
+        this.h2.t(i, i2);
     }
 
     @Override
-    public final long a() {
-        return 0L;
+    public final int e() {
+        return this.h2.i();
     }
 
     @Override
-    public final boolean b() {
-        return false;
+    public final int getActionModeStyle() {
+        int i = this.g2;
+        if (i == 2 || i == 3) {
+            return 2;
+        }
+        return super.getActionModeStyle();
     }
 
     @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final int f() {
-        return 0;
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
-    }
-
-    @Override
-    public final void j(int i) {
+    public final void o(ActionMode actionMode, Menu menu) {
         boolean z;
-        pw3 pw3Var = this.a;
-        if (pw3Var.b()) {
-            if (i != 0) {
+        tw3 tw3Var = this.h2;
+        if (tw3Var.a()) {
+            if (tw3Var.L == 3) {
                 z = true;
             } else {
                 z = false;
             }
-            pw3Var.y = z;
-            pw3Var.C();
-            bua buaVar = pw3Var.f;
-            if (buaVar != null) {
-                buaVar.S();
+            gw1.E6(menu, null, z, true, true, true);
+            return;
+        }
+        tw3Var.j(actionMode, menu);
+    }
+
+    @Override
+    public final void onFocusChanged(boolean z, int i, Rect rect) {
+        boolean z2;
+        super.onFocusChanged(z, i, rect);
+        tw3 tw3Var = this.h2;
+        sw3 sw3Var = tw3Var.Q;
+        if (sw3Var != null) {
+            if (z && ((b32) ((in6) sw3Var).a).G) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            tw3Var.w = z2;
+            if (!z) {
+                tw3Var.e();
             }
         }
     }
 
     @Override
-    public final boolean k() {
-        return false;
+    public final void onSelectionChanged(int i, int i2) {
+        boolean z;
+        super.onSelectionChanged(i, i2);
+        tw3 tw3Var = this.h2;
+        yh9 yh9Var = tw3Var.c;
+        if (yh9Var != null) {
+            boolean z2 = false;
+            if (i2 != i) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (tw3Var.a() && z) {
+                bcf.b();
+                z2 = true;
+            }
+            if (tw3Var.n != z2) {
+                tw3Var.n = z2;
+                if (z2) {
+                    this.f2 = yh9Var.d;
+                    yh9Var.a(2131232124, true);
+                    return;
+                }
+                yh9Var.b(this.f2, true);
+                this.f2 = null;
+            }
+        }
     }
 
     @Override
-    public final boolean l() {
-        iw3 iw3Var = this.a.a;
-        if (iw3Var.length() == 0) {
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int i;
+        nw3 nw3Var;
+        tw3 tw3Var = this.h2;
+        if (tw3Var.e && motionEvent.getAction() == 0) {
+            tw3Var.x();
+            if (tw3Var.y && (nw3Var = tw3Var.d) != null) {
+                nw3Var.s(false);
+                tw3Var.y = false;
+                tw3Var.m(true);
+                ul.G3(this);
+            } else {
+                if (ul.D) {
+                    i = 0;
+                } else {
+                    i = 2;
+                }
+                tw3Var.B(i);
+            }
+            tw3Var.z();
+        }
+        if (motionEvent.getAction() == 0) {
+            boolean isFocused = isFocused();
+            requestFocus();
+            if (!ul.G3(this)) {
+                clearFocus();
+                requestFocus();
+            }
+            if (!isFocused) {
+                setSelection(getText().length());
+            }
+        }
+        try {
+            return super.onTouchEvent(motionEvent);
+        } catch (Exception e) {
+            if4.g(e, true);
             return false;
         }
-        iw3Var.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
     }
 
     @Override
-    public final void m(String str) {
-        iw3 iw3Var = this.a.a;
-        int selectionEnd = iw3Var.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
+    public final void scrollTo(int i, int i2) {
+        if (this.h2.w(i2)) {
+            super.scrollTo(i, i2);
         }
-        try {
-            CharSequence m = ux3.m(str, iw3Var.getPaint().getFontMetricsInt(), false, null, 0);
-            iw3Var.setText(iw3Var.getText().insert(selectionEnd, m));
-            int length = selectionEnd + m.length();
-            iw3Var.setSelection(length, length);
-        } catch (Exception e) {
-            ef4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void n() {
-        pw3 pw3Var = this.a;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, pw3Var.M, pw3Var.getContext());
-        String M0 = ag6.M0(2131752025, null);
-        qd qdVar = alertDialog$Builder.a;
-        qdVar.S = M0;
-        qdVar.U = ag6.M0(2131752026, null);
-        alertDialog$Builder.j(ag6.M0(2131752056, null), new kw3(this, (byte) 0));
-        alertDialog$Builder.g(ag6.M0(2131752562, null), null);
-        e eVar = pw3Var.h;
-        if (eVar != null) {
-            eVar.showDialog(qdVar);
-        } else {
-            alertDialog$Builder.o();
-        }
-    }
-
-    @Override
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void p() {
-        e eVar = this.a.h;
-        if (eVar == null) {
-            new mr8((e) new pv0(this, (byte) 2), 11, false).show();
-        } else {
-            eVar.showDialog(new mr8(eVar, 11, false));
-        }
-    }
-
-    @Override
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        pm pmVar;
-        pw3 pw3Var = this.a;
-        iw3 iw3Var = pw3Var.a;
-        int selectionEnd = iw3Var.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            SpannableString spannableString = new SpannableString(str);
-            if (document != null) {
-                pmVar = new pm(document, iw3Var.getPaint().getFontMetricsInt());
-            } else {
-                pmVar = new pm(j, iw3Var.getPaint().getFontMetricsInt());
-            }
-            pmVar.cacheType = pw3Var.d.c;
-            spannableString.setSpan(pmVar, 0, spannableString.length(), 33);
-            iw3Var.setText(iw3Var.getText().insert(selectionEnd, spannableString));
-            int length = selectionEnd + spannableString.length();
-            iw3Var.setSelection(length, length);
-        } catch (Exception e) {
-            ef4.g(e, true);
-        }
-    }
-
-    @Override
-    public final boolean z() {
-        return this.a.y;
-    }
-
-    @Override
-    public final void g(qdc qdcVar) {
-    }
-
-    @Override
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void r(int i) {
-    }
-
-    @Override
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override
-    public final void t() {
-    }
-
-    @Override
-    public final void v() {
-    }
-
-    @Override
-    public final void y(long j) {
-    }
-
-    @Override
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, a97 a97Var, boolean z, int i) {
     }
 }

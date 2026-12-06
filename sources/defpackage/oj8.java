@@ -1,118 +1,84 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-public interface oj8 {
-    void A(int i);
+import android.content.Context;
+import android.widget.FrameLayout;
+import androidx.core.widget.NestedScrollView;
+public final class oj8 extends oub {
+    public boolean a;
+    public float b;
+    public NestedScrollView c;
+    public FrameLayout d;
 
-    CharSequence B(int i);
+    public oj8(Context context) {
+        super(context);
+        this.a = false;
+        this.b = 1.0f;
+    }
 
-    void C();
+    public final void b(int i, boolean z) {
+        super.setVisibility(i);
+        if (this.a && z) {
+            this.c.setVisibility(i);
+        }
+    }
 
-    int D(int i, emc emcVar);
+    @Override
+    public float getAlpha() {
+        if (this.a) {
+            return this.b;
+        }
+        return super.getAlpha();
+    }
 
-    void E(boolean z);
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (this.d != null && getParent() == this.d) {
+            this.a = true;
+            this.c.setVisibility(getVisibility());
+            this.c.setAlpha(this.b);
+            super.setAlpha(1.0f);
+        }
+    }
 
-    void F();
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        if (this.a) {
+            this.a = false;
+            this.c.setVisibility(8);
+            super.setAlpha(this.b);
+        }
+    }
 
-    int G();
+    @Override
+    public void setAlpha(float f) {
+        this.b = f;
+        if (this.a) {
+            this.c.setAlpha(f);
+        } else {
+            super.setAlpha(f);
+        }
+    }
 
-    boolean H();
+    public void setContainer(FrameLayout frameLayout) {
+        this.d = frameLayout;
+    }
 
-    void I();
+    public void setScrollView(NestedScrollView nestedScrollView) {
+        this.c = nestedScrollView;
+    }
 
-    boolean J();
+    @Override
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        if (this.a) {
+            this.c.invalidate();
+        }
+    }
 
-    boolean K();
-
-    void L(int i, emc emcVar, boolean z, int i2, int i3, boolean z2);
-
-    pj8 M(e97 e97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2);
-
-    boolean N();
-
-    boolean O();
-
-    boolean P();
-
-    boolean Q();
-
-    int R(Object obj);
-
-    int S(int i);
-
-    boolean T();
-
-    boolean U();
-
-    e97 V();
-
-    void W();
-
-    void X(int i);
-
-    void Y(bw1 bw1Var);
-
-    void Z(int i);
-
-    long a();
-
-    boolean a0();
-
-    boolean b();
-
-    void b0(int i);
-
-    void c(emc emcVar);
-
-    String c0();
-
-    ArrayList d();
-
-    CharSequence d0(int i);
-
-    void e();
-
-    void f(CharSequence charSequence);
-
-    void g(String str, String str2, boolean z);
-
-    boolean h();
-
-    boolean i();
-
-    void j();
-
-    or5 k(int i);
-
-    boolean l();
-
-    void m();
-
-    void n();
-
-    boolean o();
-
-    boolean p();
-
-    boolean q();
-
-    void r();
-
-    boolean s();
-
-    boolean t();
-
-    HashMap u();
-
-    boolean v();
-
-    boolean w(int i);
-
-    int x();
-
-    boolean y();
-
-    boolean z();
+    @Override
+    public void setVisibility(int i) {
+        b(i, true);
+    }
 }

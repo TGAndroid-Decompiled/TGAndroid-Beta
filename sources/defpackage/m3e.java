@@ -1,24 +1,17 @@
 package defpackage;
+public final class m3e implements nx7 {
+    public static final m3e a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class m3e extends c4 {
-    public static final Parcelable.Creator<m3e> CREATOR = new p2e((byte) 2);
-    public final int a;
-    public final ArrayList b;
-
-    public m3e(int i, ArrayList arrayList) {
-        this.a = i;
-        this.b = arrayList;
+    static {
+        pvb.y(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, pvb.s(pvb.o(nld.class, new gkd(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = q6f.r(parcel, 20293);
-        q6f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        q6f.p(parcel, 3, this.b);
-        q6f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ox7 ox7Var = (ox7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,33 +1,33 @@
 package defpackage;
-public abstract class d2 implements hz2 {
-    public final iz2 a;
+public abstract class d2 implements mz2 {
+    public final nz2 a;
 
-    public d2(iz2 iz2Var) {
-        this.a = iz2Var;
+    public d2(nz2 nz2Var) {
+        this.a = nz2Var;
     }
 
     @Override
-    public final Object fold(Object obj, jv4 jv4Var) {
-        return jv4Var.invoke(obj, this);
+    public final Object fold(Object obj, ov4 ov4Var) {
+        return ov4Var.invoke(obj, this);
     }
 
     @Override
-    public hz2 get(iz2 iz2Var) {
-        return yle.a(this, iz2Var);
+    public mz2 get(nz2 nz2Var) {
+        return eme.a(this, nz2Var);
     }
 
     @Override
-    public final iz2 getKey() {
+    public final nz2 getKey() {
         return this.a;
     }
 
     @Override
-    public jz2 minusKey(iz2 iz2Var) {
-        return yle.b(this, iz2Var);
+    public oz2 minusKey(nz2 nz2Var) {
+        return eme.b(this, nz2Var);
     }
 
     @Override
-    public final jz2 plus(jz2 jz2Var) {
-        return yle.c(this, jz2Var);
+    public final oz2 plus(oz2 oz2Var) {
+        return eme.c(this, oz2Var);
     }
 }

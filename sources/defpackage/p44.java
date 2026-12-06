@@ -1,26 +1,15 @@
 package defpackage;
+public final class p44 implements mkc {
+    public final byte a;
+    public final q44 b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import org.telegram.tgnet.TLRPC;
-public final class p44 extends bf0 {
-    public final q44 H;
-
-    public p44(q44 q44Var, Context context) {
-        super(context);
-        this.H = q44Var;
+    public p44(q44 q44Var, byte b) {
+        this.a = b;
+        this.b = q44Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        q44 q44Var = this.H;
-        s44 s44Var = q44Var.d;
-        boolean z = q44Var.c;
-        if (!z) {
-            if (sw6.d0(s44Var.d1).v0[z ? 1 : 0].contains(Long.valueOf(((TLRPC.StickerSetCovered) getTag()).set.id)) && s44Var.t1 != null) {
-                canvas.drawCircle(canvas.getWidth() - pl.M(8.0f), pl.M(14.0f), pl.M(3.0f), s44Var.t1);
-            }
-        }
+    public final void a(java.lang.Object r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p44.a(java.lang.Object):void");
     }
 }

@@ -1,39 +1,18 @@
 package defpackage;
+public abstract class q6a {
+    public final p99 a;
+    public final long b;
+    public final long c;
 
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
-import org.telegram.tgnet.TLRPC;
-public final class q6a implements fkc {
-    public final byte a;
-    public final LinkedHashSet b;
-    public final Runnable c;
-
-    public q6a(LinkedHashSet linkedHashSet, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = linkedHashSet;
-        this.c = runnable;
+    public q6a(p99 p99Var, long j, long j2) {
+        this.a = p99Var;
+        this.b = j;
+        this.c = j2;
     }
 
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        LinkedHashSet linkedHashSet = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                if (arrayList != null) {
-                    linkedHashSet.addAll(arrayList);
-                }
-                runnable.run();
-                return;
-            default:
-                TLRPC.TL_emojiList tL_emojiList = (TLRPC.TL_emojiList) obj;
-                if (tL_emojiList != null) {
-                    linkedHashSet.addAll(tL_emojiList.document_id);
-                }
-                runnable.run();
-                return;
-        }
+    public abstract q6a a();
+
+    public p99 b(wi9 wi9Var) {
+        return this.a;
     }
 }

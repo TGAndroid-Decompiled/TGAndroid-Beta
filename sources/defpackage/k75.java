@@ -1,3 +1,6 @@
 package defpackage;
-public final class k75 extends Exception {
+
+import org.telegram.tgnet.tl.TL_wallet;
+public interface k75 {
+    TL_wallet.WalletStakingAction run();
 }

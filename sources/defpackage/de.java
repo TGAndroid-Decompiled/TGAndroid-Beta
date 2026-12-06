@@ -1,53 +1,85 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-public final class de implements Runnable {
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LanguageSelectActivity;
+import org.telegram.ui.LaunchActivity;
+public final class de implements td, t58 {
     public final byte a;
-    public final qd b;
-    public final Context c;
+    public final LaunchActivity b;
 
-    public de(qd qdVar, Context context) {
-        this.a = (byte) 2;
-        this.c = context;
-        this.b = qdVar;
+    public de(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        qd qdVar = this.b;
-        Context context = this.c;
-        switch (b) {
-            case 0:
-                if (qdVar != null) {
-                    qdVar.dismiss();
+    public final void h(v58 v58Var) {
+        String str = LaunchActivity.C1;
+        fma.B = false;
+        LaunchActivity launchActivity = this.b;
+        Intent intent = launchActivity.K0;
+        if (intent != null) {
+            launchActivity.V(intent, launchActivity.L0, launchActivity.M0, true, null, false, true);
+            launchActivity.K0 = null;
+        }
+        launchActivity.p0.getView().setVisibility(0);
+        launchActivity.p0.W(true, true);
+        ActionBarLayout actionBarLayout = launchActivity.p0;
+        e lastFragment = actionBarLayout.getLastFragment();
+        if (lastFragment != null) {
+            lastFragment.setTitleOverlayText(actionBarLayout.N0, actionBarLayout.O0, actionBarLayout.P0);
+        }
+        if (ul.Q1()) {
+            ActionBarLayout actionBarLayout2 = launchActivity.q0;
+            if (actionBarLayout2 != null) {
+                actionBarLayout2.W(true, true);
+                if (launchActivity.q0.getView().getVisibility() == 4) {
+                    launchActivity.q0.getView().setVisibility(0);
                 }
-                l11.u(context, ag6.M0(2131752868, null));
-                return;
-            case 1:
-                if (qdVar != null) {
-                    qdVar.dismiss();
-                }
-                l11.u(context, ag6.M0(2131752868, null));
-                return;
-            default:
-                if (!((Activity) context).isFinishing()) {
-                    try {
-                        qdVar.dismiss();
-                        return;
-                    } catch (Exception e) {
-                        ef4.g(e, true);
-                        return;
-                    }
-                }
-                return;
+            }
+            ActionBarLayout actionBarLayout3 = launchActivity.r0;
+            if (actionBarLayout3 != null) {
+                actionBarLayout3.W(true, true);
+                launchActivity.r0.getView().setVisibility(0);
+            }
+        }
+        yt7.e().k(yt7.q0, v58Var);
+        try {
+            xv7.n(uic.t0).Y();
+        } catch (Exception e) {
+            if4.g(e, true);
         }
     }
 
-    public de(qd qdVar, Context context, byte b) {
-        this.a = b;
-        this.b = qdVar;
-        this.c = context;
+    @Override
+    public final void r(wd wdVar, int i) {
+        byte b = this.a;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    launchActivity.startActivity(intent);
+                    return;
+                } catch (Exception e) {
+                    if4.g(e, true);
+                    return;
+                }
+            case 1:
+                launchActivity.t0(new LanguageSelectActivity());
+                return;
+            case 2:
+                launchActivity.t0(new d81());
+                return;
+            default:
+                String str = LaunchActivity.C1;
+                qh7.s1(launchActivity.P).K3(2);
+                return;
+        }
     }
 }

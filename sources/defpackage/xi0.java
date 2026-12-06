@@ -1,23 +1,10 @@
 package defpackage;
 
-import java.util.List;
-public final class xi0 implements aj0, a59 {
-    public final byte a;
-    public final bj0 b;
+import java.math.BigInteger;
+public abstract class xi0 {
+    public static final int a = 0;
 
-    public xi0(bj0 bj0Var, byte b) {
-        this.a = b;
-        this.b = bj0Var;
-    }
-
-    @Override
-    public final void a(fj0 fj0Var, List list) {
-        this.b.m(fj0Var, list, null);
-    }
-
-    @Override
-    public final void b(fj0 fj0Var, List list) {
-        byte b = this.a;
-        this.b.n(fj0Var, list);
+    static {
+        new BigInteger("16a09e667f3bcc908b2fb1366ea957d3e3adec17512775099da2f590b0667322a", 16);
     }
 }

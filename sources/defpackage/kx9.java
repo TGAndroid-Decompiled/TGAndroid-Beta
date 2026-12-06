@@ -1,35 +1,20 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
-public final class kx9 implements TextView.OnEditorActionListener {
-    public final byte a;
-    public final qd b;
+import java.util.ArrayList;
+public final class kx9 implements oy9 {
+    public final nx9 a;
 
-    public kx9(qd qdVar, byte b) {
-        this.a = b;
-        this.b = qdVar;
+    public kx9(nx9 nx9Var) {
+        this.a = nx9Var;
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        qd qdVar = this.b;
-        switch (b) {
-            case 0:
-                pl.v1(textView);
-                View c = qdVar.c(-1);
-                if (c != null) {
-                    c.callOnClick();
-                }
-                return false;
-            default:
-                if (i != 6) {
-                    return false;
-                }
-                qdVar.c(-1).callOnClick();
-                return true;
-        }
+    public final void onRejoinRequested() {
+        ul.e3(new u79(this, (byte) 29));
+    }
+
+    @Override
+    public final void onStreamChannels(ArrayList arrayList) {
+        ul.e3(new si9(this, arrayList, (byte) 25));
     }
 }

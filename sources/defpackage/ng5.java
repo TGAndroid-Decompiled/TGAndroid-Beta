@@ -1,22 +1,46 @@
 package defpackage;
 
-import java.util.Comparator;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ng5 implements Comparator {
-    public static String a(TLObject tLObject) {
-        if (tLObject instanceof TLRPC.User) {
-            TLRPC.User user = (TLRPC.User) tLObject;
-            return ix2.m(0, user.first_name, user.last_name);
-        } else if (tLObject instanceof TLRPC.Chat) {
-            return ((TLRPC.Chat) tLObject).title;
-        } else {
-            return "";
+import android.view.View;
+public final class ng5 implements xt4, td, by7 {
+    public final byte a;
+    public final ah5 b;
+
+    public ng5(ah5 ah5Var, byte b) {
+        this.a = b;
+        this.b = ah5Var;
+    }
+
+    @Override
+    public final void a(int i) {
+        ah5 ah5Var = this.b;
+        ah5Var.b.a(Math.min(i, ah5Var.d0));
+    }
+
+    @Override
+    public final void r(wd wdVar, int i) {
+        byte b = this.a;
+        ah5 ah5Var = this.b;
+        switch (b) {
+            case 1:
+                ah5Var.s0();
+                return;
+            default:
+                ah5Var.finishFragment();
+                return;
         }
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        return a((TLObject) obj).compareTo(a((TLObject) obj2));
+    public final zad w0(View view, zad zadVar) {
+        int i = ul.I0(zadVar, false).d;
+        ah5 ah5Var = this.b;
+        ah5Var.n0 = i;
+        g91 g91Var = ah5Var.G;
+        if (g91Var != null) {
+            g91Var.setPadding(0, 0, 0, i);
+        }
+        ah5Var.l0();
+        ah5Var.j0();
+        return zad.b;
     }
 }

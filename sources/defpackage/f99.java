@@ -1,43 +1,46 @@
 package defpackage;
 
-import java.io.InputStream;
-public final class f99 extends h61 {
-    public final long d;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class f99 extends Drawable {
+    public final byte a;
+    public final byte b;
+    public final g99 c;
 
-    public f99(InputStream inputStream, long j, long j2) {
-        super(inputStream, j);
-        this.d = j + j2;
-    }
-
-    public final long e() {
-        return this.d - this.b;
-    }
-
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        long j = this.b;
-        long j2 = this.d;
-        if (i2 + j > j2 && (i2 = (int) (j2 - j)) == 0) {
-            return -1;
-        }
-        return super.read(bArr, i, i2);
+    public f99(g99 g99Var, int i, int i2) {
+        this.c = g99Var;
+        this.a = i;
+        this.b = i2;
     }
 
     @Override
-    public final long skip(long j) {
-        long j2 = this.b;
-        long j3 = this.d;
-        if (j2 + j > j3) {
-            j = (int) (j3 - j2);
-        }
-        return super.skip(j);
+    public final void draw(Canvas canvas) {
+        Rect rect = ul.Q;
+        int centerX = getBounds().centerX();
+        float f = this.a;
+        int M = centerX - (ul.M(f) / 2);
+        int centerY = getBounds().centerY();
+        float f2 = this.b;
+        rect.set(M, centerY - (ul.M(f2) / 2), (ul.M(f) / 2) + getBounds().centerX(), (ul.M(f2) / 2) + getBounds().centerY());
+        g99 g99Var = this.c;
+        g99Var.c.j0(rect);
+        g99Var.c.h(canvas, null);
     }
 
     @Override
-    public final int read() {
-        if (this.b == this.d) {
-            return -1;
-        }
-        return super.read();
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.c.c.setAlpha(i / 255.0f);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.c.p1 = colorFilter;
     }
 }

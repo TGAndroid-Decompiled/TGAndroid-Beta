@@ -1,45 +1,36 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-public final class og7 {
-    public final int a;
-    public final long b;
-    public boolean c;
-    public boolean d;
-    public final ArrayList e;
-    public int f;
-    public int g;
+public final class og7 extends f81 {
+    public final qh7 e;
 
-    public og7(int i, long j) {
-        long j2;
-        int i2;
-        ArrayList arrayList = new ArrayList();
-        this.e = arrayList;
-        this.f = -1;
-        this.a = i;
-        this.b = j;
-        if (!this.c && !this.d) {
-            boolean isEmpty = arrayList.isEmpty();
-            this.c = true;
-            TLRPC.TL_messages_getCommonChats tL_messages_getCommonChats = new TLRPC.TL_messages_getCommonChats();
-            tL_messages_getCommonChats.user_id = kh7.s1(i).o1(j);
-            if (arrayList.isEmpty()) {
-                j2 = 0;
-            } else {
-                j2 = ((TLRPC.Chat) a10.g(1, arrayList)).id;
-            }
-            tL_messages_getCommonChats.max_id = j2;
-            if (isEmpty) {
-                i2 = 15;
-            } else {
-                i2 = 30;
-            }
-            tL_messages_getCommonChats.limit = i2;
-            int sendRequest = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getCommonChats, new wj1(this, r7, isEmpty, (byte) 9));
-            this.f = sendRequest;
-            int[] iArr = {sendRequest};
-        }
+    public og7(qh7 qh7Var) {
+        this.e = qh7Var;
+    }
+
+    @Override
+    public final void e(int i, Object obj, fkc fkcVar) {
+        Integer num = (Integer) obj;
+        this.e.getMessagesStorage().a.b(new mg7(i, (f) fkcVar, (byte) 0));
+    }
+
+    @Override
+    public final void f(int i, Object obj, long j, e81 e81Var) {
+        Integer num = (Integer) obj;
+        TLRPC.TL_help_getAppConfig tL_help_getAppConfig = new TLRPC.TL_help_getAppConfig();
+        tL_help_getAppConfig.hash = (int) j;
+        this.e.getConnectionsManager().sendRequest(tL_help_getAppConfig, new ng7(e81Var, (byte) 0));
+    }
+
+    @Override
+    public final void g(int i, Object obj, Object obj2) {
+        Integer num = (Integer) obj;
+        gk7.a0(i).a.b(new kn3(i, (TLRPC.TL_help_appConfig) obj2, (byte) 26));
+    }
+
+    @Override
+    public final boolean j(Object obj) {
+        Integer num = (Integer) obj;
+        return false;
     }
 }

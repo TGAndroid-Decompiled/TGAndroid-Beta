@@ -1,106 +1,159 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.Layout;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.tgnet.tl.TL_iv;
-public final class ds9 extends ql9 implements evb, ltb {
-    public final hvb n;
-    public final tm9 r;
-    public bs9 s;
-    public final ArrayList w;
-    public boolean x;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+import org.telegram.tgnet.TLObject;
+public final class ds9 extends MetricAffectingSpan {
+    public final gs9 a;
+    public final int b;
+    public final boolean c;
+    public boolean d;
+    public int e;
 
-    public ds9(Context context, hvb hvbVar) {
-        super(context);
-        this.w = new ArrayList();
-        this.n = hvbVar;
-        f(pl.M(16.0f), pl.M(1.0f), pl.M(16.0f), pl.M(8.0f));
-        tm9 tm9Var = new tm9(context, hvbVar);
-        this.r = tm9Var;
-        tm9Var.setPadding(pl.M(2.0f), pl.M(1.0f), pl.M(2.0f), pl.M(1.0f));
-        tm9Var.setAllowNewlines(false);
-        tm9Var.setInputType(147457);
-        tm9Var.setGravity(8388659);
-        tm9Var.setTextSize(1, Math.max(8, tla.R0 - 2));
-        tm9Var.setTypeface(pl.p1("fonts/rmedium.ttf"));
-        tm9Var.setTextColorKey(lvb.Fi);
-        tm9Var.setAccentHint(true);
-        tm9Var.setHint(ag6.M0(2131754005, null));
-        tm9Var.setListener(new vp8(this, (byte) 11));
-        tm9Var.setDelegate(new pl9(this, (byte) 7));
-        addView(tm9Var, j0f.e(-1, -2, 51));
-        updateColors();
+    public ds9(gs9 gs9Var, int i, boolean z) {
+        this.a = gs9Var;
+        this.b = i;
+        this.c = z;
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(lvb.Fi));
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        mtb mtbVar;
-        bs9 bs9Var = this.s;
-        if (bs9Var != null) {
-            mtbVar = ((ko9) bs9Var).a.getTextSelectionHelper();
-        } else {
-            mtbVar = null;
-        }
-        if (mtbVar != null) {
-            ArrayList arrayList = this.w;
-            arrayList.clear();
-            k(arrayList);
-            for (int i = 0; i < arrayList.size(); i++) {
-                wtb wtbVar = (wtb) arrayList.get(i);
-                canvas.save();
-                canvas.translate(wtbVar.getX(), wtbVar.getY());
-                mtbVar.Y(canvas, this, i);
-                canvas.restore();
-            }
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    public final void g() {
-        kl0 kl0Var;
-        bs9 bs9Var = this.s;
-        if (bs9Var != null && (kl0Var = this.a) != null) {
-            long j = kl0Var.t;
-            TL_iv.RichText f = bt9.f(this.r.getText());
-            HashMap hashMap = ((ko9) bs9Var).a.u3;
-            if (f != null && !(f instanceof TL_iv.textEmpty)) {
-                hashMap.put(Long.valueOf(j), f);
+    public final void a(TextPaint textPaint) {
+        boolean z;
+        Typeface typeface;
+        int M;
+        int i;
+        int w0;
+        int i2;
+        int i3;
+        int i4 = this.b;
+        int i5 = i4 & 15;
+        if (i5 == 8) {
+            typeface = Typeface.MONOSPACE;
+        } else if (i5 == 11) {
+            typeface = ul.o();
+        } else if (i5 >= 1 && i5 <= 6) {
+            if (TLObject.hasFlag(i4, 32)) {
+                typeface = ul.p1("fonts/rmediumitalic.ttf");
             } else {
-                hashMap.remove(Long.valueOf(j));
+                typeface = ul.o();
+            }
+        } else if (TLObject.hasFlag(i4, 256)) {
+            typeface = Typeface.MONOSPACE;
+        } else {
+            boolean hasFlag = TLObject.hasFlag(i4, 16);
+            if (!TLObject.hasFlag(i4, 32) && i5 != 12) {
+                z = false;
+            } else {
+                z = true;
+            }
+            if (hasFlag) {
+                if (z) {
+                    typeface = ul.p1("fonts/rmediumitalic.ttf");
+                } else {
+                    typeface = ul.o();
+                }
+            } else if (z) {
+                typeface = ul.p1("fonts/ritalic.ttf");
+            } else {
+                typeface = null;
             }
         }
-    }
-
-    public kl0 getRow() {
-        return this.a;
-    }
-
-    @Override
-    public final void k(ArrayList arrayList) {
-        tm9 tm9Var = this.r;
-        Layout layout = tm9Var.getLayout();
-        if (layout == null) {
-            return;
+        if (typeface != null) {
+            textPaint.setTypeface(typeface);
         }
-        arrayList.add(new as9(layout, tm9Var.getPaddingLeft() + tm9Var.getLeft(), tm9Var.getPaddingTop() + tm9Var.getTop(), (byte) 0));
+        int i6 = fma.R0;
+        if (i5 == 14 && this.d) {
+            M = ul.M(i6);
+        } else {
+            switch (i5) {
+                case 1:
+                    M = ul.M(i6 + 4);
+                    break;
+                case 2:
+                    M = ul.M(i6 + 2);
+                    break;
+                case 3:
+                    M = ul.M(i6 + 1);
+                    break;
+                case 4:
+                case 5:
+                case 6:
+                    M = ul.M(i6);
+                    break;
+                case 7:
+                case 13:
+                    M = ul.M(i6 - 2);
+                    break;
+                case 8:
+                    int i7 = i6 - 2;
+                    M = ul.M(Math.max(Math.min(10, i7), i7 - this.e));
+                    break;
+                case 9:
+                case 11:
+                case 12:
+                    M = ul.M(i6 - 2);
+                    break;
+                case 10:
+                    M = ul.M(i6 - 2);
+                    break;
+                case 14:
+                    M = ul.M(Math.max(8, i6 - 2));
+                    break;
+                case 15:
+                    M = ul.M(i6 - 2);
+                    break;
+                default:
+                    M = ul.M(i6);
+                    break;
+            }
+        }
+        if (TLObject.hasFlag(i4, 6144)) {
+            M -= ul.M(4.0f);
+        }
+        textPaint.setTextSize(M);
+        if (!this.c) {
+            textPaint.setFlags(TLObject.setFlag(TLObject.setFlag(textPaint.getFlags(), 8, TLObject.hasFlag(i4, 64)), 16, TLObject.hasFlag(i4, 128)));
+            if (i5 != 8) {
+                gs9 gs9Var = this.a;
+                if (i5 == 11) {
+                    if (gs9Var.D()) {
+                        i3 = svb.Tb;
+                    } else {
+                        i3 = svb.Nd;
+                    }
+                    w0 = svb.w0(i3, gs9Var.D);
+                } else if (i5 == 10) {
+                    if (gs9Var.D()) {
+                        i2 = svb.Wc;
+                    } else {
+                        i2 = svb.Vc;
+                    }
+                    w0 = svb.r1(0.5f, svb.w0(i2, gs9Var.D));
+                } else {
+                    if (gs9Var.D()) {
+                        i = svb.Wc;
+                    } else {
+                        i = svb.Vc;
+                    }
+                    w0 = svb.w0(i, gs9Var.D);
+                }
+                textPaint.setColor(w0);
+            }
+        }
+        if (TLObject.hasFlag(i4, 4096)) {
+            textPaint.baselineShift -= ul.M(6.0f);
+        } else if (TLObject.hasFlag(i4, 2048)) {
+            textPaint.baselineShift = ul.M(2.0f) + textPaint.baselineShift;
+        }
     }
 
     @Override
-    public final void updateColors() {
-        tm9 tm9Var = this.r;
-        tm9Var.updateColors();
-        int i = lvb.Fi;
-        hvb hvbVar = this.n;
-        tm9Var.setTextColor(lvb.v0(i, hvbVar));
-        tm9Var.setHintTextColor(lvb.p1(0.5f, lvb.v0(i, hvbVar)));
+    public final void updateDrawState(TextPaint textPaint) {
+        a(textPaint);
+    }
+
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
+        a(textPaint);
     }
 }

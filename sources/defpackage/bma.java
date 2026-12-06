@@ -1,70 +1,59 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
-public final class bma implements View.OnClickListener {
-    public final byte a;
-    public final bqa b;
+public final class bma extends xfc {
+    public static final int b = 0;
 
-    public bma(bqa bqaVar, byte b) {
-        this.a = b;
-        this.b = bqaVar;
+    static {
+        xfc.h(new xfc());
+    }
+
+    public static yfc i(ts6 ts6Var, nkc nkcVar) {
+        yfc L = yfc.L(bma.class);
+        L.H = ts6Var;
+        L.I = nkcVar;
+        return L;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        bqa bqaVar = this.b;
-        switch (b) {
-            case 0:
-                int closestTab = bqaVar.getClosestTab();
-                ny5 K = ny5.K(bqaVar.y1, view);
-                K.P = false;
-                if (bqaVar.M(closestTab, new vp8(K, (byte) 17))) {
-                    if (closestTab != 13 && closestTab != 11) {
-                        K.p0 = true;
-                    } else {
-                        K.d0(0.0f, -pl.M(52.0f));
-                    }
-                    K.s = (short) 0;
-                    K.c0();
-                    return;
-                }
-                return;
-            case 1:
-                usa usaVar = bqaVar.J;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = usaVar.b;
-                if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.d();
-                }
-                if (bqaVar.M(bqaVar.getClosestTab(), new mc9(bqaVar, (byte) 9))) {
-                    usaVar.U(null, null);
-                    return;
-                }
-                return;
-            case 2:
-                bqaVar.F(true);
-                return;
-            case 3:
-                if (bqaVar.t0.getAlpha() >= 0.1f) {
-                    ana anaVar = bqaVar.b0;
-                    if (anaVar != null && anaVar.h()) {
-                        anaVar.j();
-                    }
-                    dna dnaVar = bqaVar.c0;
-                    if (dnaVar != null && dnaVar.f) {
-                        bqaVar.v1(true);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                e eVar = bqaVar.y1;
-                eVar.getMessagesController().a4.edit().putBoolean("story_keep", true).apply();
-                bjb.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
-                return;
+    public final void b(View view, yfc yfcVar, boolean z, hhc hhcVar, mhc mhcVar) {
+        cma cmaVar = (cma) view;
+        Object obj = yfcVar.H;
+        if (obj instanceof k97) {
+            cmaVar.f((k97) obj, z);
+        } else if (obj instanceof ts6) {
+            ts6 ts6Var = (ts6) obj;
+            cmaVar.setTag(ts6Var);
+            cmaVar.f(ts6Var.e, z);
         }
+        Object obj2 = yfcVar.I;
+        if (obj2 instanceof nkc) {
+            cmaVar.setNeedPlayMessageListener((nkc) obj2);
+        }
+        cmaVar.e(yfcVar.e, false);
+    }
+
+    @Override
+    public final boolean c(yfc yfcVar, yfc yfcVar2) {
+        if (yfcVar.d == yfcVar2.d && yfcVar.H == yfcVar2.H) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, ce9 ce9Var, int i, nvb nvbVar) {
+        cma cmaVar = new cma(0, nvbVar, context);
+        cmaVar.setCheckForButtonPress(true);
+        return cmaVar;
+    }
+
+    @Override
+    public final boolean e(yfc yfcVar, yfc yfcVar2) {
+        if (yfcVar.d == yfcVar2.d && yfcVar.H == yfcVar2.H) {
+            return true;
+        }
+        return false;
     }
 }

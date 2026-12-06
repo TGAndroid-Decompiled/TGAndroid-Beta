@@ -1,76 +1,114 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class dl2 extends pbd {
-    public final ArrayList l;
-    public final mzb m;
-    public final cx6 n;
-    public bl2 o;
-    public cl2 p;
-    public long q;
-    public long r;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class dl2 extends Drawable {
+    public final Drawable a;
+    private Path b;
+    public final RectF c;
+    public final RectF d;
+    public boolean e;
+    public final float[] f;
 
-    public dl2(ey eyVar) {
-        super((qh0) eyVar.c);
-        this.n = new cx6((bx6) eyVar.d);
-        this.l = new ArrayList();
-        this.m = new mzb();
+    public dl2(Drawable drawable) {
+        bo boVar = new bo(this, (byte) 3);
+        this.c = new RectF();
+        this.d = new RectF();
+        this.e = false;
+        this.f = new float[8];
+        Drawable drawable2 = this.a;
+        if (drawable2 != null) {
+            drawable2.setCallback(null);
+        }
+        this.a = drawable;
+        if (drawable != null) {
+            drawable.setBounds(getBounds());
+            this.a.setCallback(boVar);
+        }
     }
 
-    @Override
-    public final void A(nzb nzbVar) {
-        if (this.p != null) {
+    public final void a() {
+        if (!this.e) {
             return;
         }
-        C(nzbVar);
-    }
-
-    public final void C(defpackage.nzb r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dl2.C(nzb):void");
-    }
-
-    @Override
-    public final boolean a(nx6 nx6Var) {
-        qh0 qh0Var = this.k;
-        if (qh0Var.a(nx6Var) && qh0Var.i().e.equals(nx6Var.e)) {
-            return true;
+        Path path = this.b;
+        if (path == null) {
+            this.b = new Path();
+        } else {
+            path.rewind();
         }
-        return false;
+        Rect bounds = getBounds();
+        RectF rectF = this.c;
+        rectF.set(bounds);
+        float f = rectF.left;
+        RectF rectF2 = this.d;
+        rectF.left = f + rectF2.left;
+        rectF.top += rectF2.top;
+        rectF.right -= rectF2.right;
+        rectF.bottom -= rectF2.bottom;
+        this.b.addRoundRect(rectF, this.f, Path.Direction.CW);
     }
 
     @Override
-    public final gy6 c(d47 d47Var, z17 z17Var, long j) {
-        al2 al2Var = new al2(this.k.c(d47Var, z17Var, j), !this.n.g, this.q, this.r, 0);
-        this.l.add(al2Var);
-        return al2Var;
-    }
-
-    @Override
-    public final void k() {
-        cl2 cl2Var = this.p;
-        if (cl2Var == null) {
-            super.k();
-            return;
-        }
-        throw cl2Var;
-    }
-
-    @Override
-    public final void o(gy6 gy6Var) {
-        ArrayList arrayList = this.l;
-        q4f.p(arrayList.remove(gy6Var));
-        this.k.o(((al2) gy6Var).a);
-        if (arrayList.isEmpty() && !this.n.e) {
-            bl2 bl2Var = this.o;
-            bl2Var.getClass();
-            C(bl2Var.e);
+    public final void draw(Canvas canvas) {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setBounds(getBounds());
+            if (!this.e) {
+                canvas.save();
+                canvas.clipRect(getBounds());
+                drawable.draw(canvas);
+                canvas.restore();
+                return;
+            }
+            canvas.save();
+            a();
+            canvas.clipPath(this.b);
+            drawable.draw(canvas);
+            canvas.restore();
         }
     }
 
     @Override
-    public final void q() {
-        super.q();
-        this.p = null;
-        this.o = null;
+    public final int getIntrinsicHeight() {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            return drawable.getIntrinsicHeight();
+        }
+        return super.getIntrinsicHeight();
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            return drawable.getIntrinsicWidth();
+        }
+        return super.getIntrinsicWidth();
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setAlpha(i);
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setColorFilter(colorFilter);
+        }
     }
 }

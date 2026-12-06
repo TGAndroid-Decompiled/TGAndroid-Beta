@@ -1,26 +1,41 @@
 package defpackage;
-public final class vpf extends rof implements Runnable {
-    public final Runnable n;
 
-    public vpf(Runnable runnable) {
-        runnable.getClass();
-        this.n = runnable;
-    }
+import java.util.Set;
+public abstract class vpf extends dmd implements Set {
+    public transient ikf f;
 
     @Override
-    public final String a() {
-        return wx6.o("task=[", this.n.toString(), "]");
-    }
-
-    @Override
-    public final void run() {
-        try {
-            this.n.run();
-        } catch (Error | RuntimeException e) {
-            if (rof.f.f(this, null, new kof(e))) {
-                rof.g(this);
-            }
-            throw e;
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
         }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        for (Object obj : this) {
+            if (obj != null) {
+                i = obj.hashCode();
+            } else {
+                i = 0;
+            }
+            i2 += i;
+        }
+        return i2;
     }
 }

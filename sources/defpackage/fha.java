@@ -1,64 +1,46 @@
 package defpackage;
-
-import android.media.session.MediaSession;
-import android.os.Bundle;
-import android.text.TextUtils;
-import j$.util.Objects;
 public final class fha {
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public final int a;
+    public final String a;
     public final String b;
-    public final a47 c;
-    public final Bundle d;
-    public final MediaSession.Token e;
+    public final int c;
+    public final long d;
+    public final x83 e;
+    public final String f;
+    public final String g;
 
-    static {
-        String str = wjc.a;
-        f = "0";
-        g = "1";
-        h = "2";
-        i = "3";
-        j = "4";
-        k = "5";
-        l = "6";
-        m = "7";
-        n = "8";
-        o = "9";
-    }
-
-    public fha(int i2, String str, a47 a47Var, Bundle bundle, MediaSession.Token token) {
+    public fha(String str, String str2, int i, long j, x83 x83Var, String str3, String str4) {
         str.getClass();
-        this.a = i2;
-        this.b = str;
-        this.c = a47Var;
-        this.d = bundle;
-        this.e = token;
+        str2.getClass();
+        str4.getClass();
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = j;
+        this.e = x83Var;
+        this.f = str3;
+        this.g = str4;
     }
 
     public final boolean equals(Object obj) {
-        if (obj instanceof fha) {
-            fha fhaVar = (fha) obj;
-            if (this.a == fhaVar.a && TextUtils.equals(this.b, fhaVar.b) && this.c == fhaVar.c && Objects.equals(this.e, fhaVar.e)) {
+        if (this != obj) {
+            if (obj instanceof fha) {
+                fha fhaVar = (fha) obj;
+                if (!dw5.a(this.a, fhaVar.a) || !dw5.a(this.b, fhaVar.b) || this.c != fhaVar.c || this.d != fhaVar.d || !this.e.equals(fhaVar.e) || !this.f.equals(fhaVar.f) || !dw5.a(this.g, fhaVar.g)) {
+                    return false;
+                }
                 return true;
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), 0, 1011001300, 10, this.b, "", null, this.c, this.e, null);
+        long j = this.d;
+        return this.g.hashCode() + gu2.i((this.e.hashCode() + ((((gu2.i(this.a.hashCode() * 31, 31, this.b) + this.c) * 31) + ((int) (j ^ (j >>> 32)))) * 31)) * 31, 31, this.f);
     }
 
     public final String toString() {
-        return "SessionToken {pkg=" + this.b + " type=0 libraryVersion=1011001300 interfaceVersion=10 service= IMediaSession=" + this.c + " extras=" + this.d + "}";
+        return "SessionInfo(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", eventTimestampUs=" + this.d + ", dataCollectionStatus=" + this.e + ", firebaseInstallationId=" + this.f + ", firebaseAuthenticationToken=" + this.g + ')';
     }
 }

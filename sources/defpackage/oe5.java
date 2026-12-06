@@ -1,77 +1,45 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-public final class oe5 extends AnimatorListenerAdapter {
-    public final byte a = 0;
-    public final View b;
-    public final ViewGroup c;
-    public final FrameLayout d;
-    public final Object e;
-    public final Object f;
+import android.animation.ValueAnimator;
+public final class oe5 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final te5 b;
 
-    public oe5(vsb vsbVar, f87 f87Var, ld2 ld2Var, ns1 ns1Var, bw1 bw1Var) {
-        this.f = vsbVar;
-        this.b = f87Var;
-        this.c = ld2Var;
-        this.d = ns1Var;
-        this.e = bw1Var;
+    public oe5(te5 te5Var, byte b) {
+        this.a = b;
+        this.b = te5Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        boolean z;
         byte b = this.a;
-        Object obj = this.e;
-        FrameLayout frameLayout = this.d;
-        ViewGroup viewGroup = this.c;
-        View view = this.b;
-        Object obj2 = this.f;
+        te5 te5Var = this.b;
         switch (b) {
             case 0:
-                hd hdVar = (hd) viewGroup;
-                WindowManager windowManager = (WindowManager) obj;
-                se5 se5Var = (se5) view;
-                if (se5Var.getParent() != null) {
-                    se5Var.setVisibility(8);
-                    hdVar.setVisibility(8);
-                    frameLayout.setVisibility(8);
-                    windowManager.removeView(se5Var);
-                    windowManager.removeView(hdVar);
-                    windowManager.removeView(frameLayout);
-                    windowManager.removeView((y81) obj2);
-                    return;
-                }
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                te5Var.a0 = floatValue;
+                te5Var.b0.setAlpha(floatValue);
+                te5Var.a.invalidate();
                 return;
             default:
-                vsb vsbVar = (vsb) obj2;
-                vsbVar.E.e();
-                f87 f87Var = (f87) view;
-                f87Var.a.remove(vsbVar);
-                f87Var.a();
-                f87Var.c.invalidate();
-                ld2 ld2Var = (ld2) viewGroup;
-                ld2Var.setEnterTransitionInProgress(false);
-                ld2Var.getTransitionParams().E0.set(ld2Var.getBackgroundDrawableLeft(), ld2Var.getBackgroundDrawableTop(), ld2Var.getBackgroundDrawableRight(), ld2Var.getBackgroundDrawableBottom());
-                ns1 ns1Var = (ns1) frameLayout;
-                ns1Var.setTextTransitionIsRunning(false);
-                ns1Var.getEditField().setAlpha(1.0f);
-                bw1 bw1Var = (bw1) obj;
-                ((we2[]) bw1Var.c0.b)[0].c.setAlpha(1.0f);
-                ((we2[]) bw1Var.c0.b)[0].d.setAlpha(1.0f);
-                pm.release((View) null, vsbVar.I);
+                pe5 pe5Var = te5Var.a;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (floatValue2 < 0.5f) {
+                    z = false;
+                } else {
+                    floatValue2 -= 1.0f;
+                    z = true;
+                }
+                if (z && !te5Var.I0) {
+                    te5Var.x0.setAlpha(1.0f);
+                    te5Var.I0 = true;
+                    pe5Var.d.a();
+                }
+                float f = floatValue2 * 180.0f;
+                te5Var.x0.setRotationY(f);
+                pe5Var.d.setRotationY(f);
                 return;
         }
-    }
-
-    public oe5(se5 se5Var, hd hdVar, FrameLayout frameLayout, WindowManager windowManager, y81 y81Var) {
-        this.b = se5Var;
-        this.c = hdVar;
-        this.d = frameLayout;
-        this.e = windowManager;
-        this.f = y81Var;
     }
 }

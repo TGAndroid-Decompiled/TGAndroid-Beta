@@ -1,12 +1,63 @@
 package defpackage;
-public interface rz9 {
-    int a();
 
-    void g();
+import android.os.Process;
+import java.util.ArrayDeque;
+import java.util.Deque;
+public final class rz9 implements Runnable {
+    public final byte a;
+    public final Runnable b;
 
-    boolean i();
+    public rz9(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
+    }
 
-    int m(long j);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    runnable.run();
+                    return;
+                } catch (Exception e) {
+                    f1f.b("Executor", "Background execution failure.", e);
+                    return;
+                }
+            case 1:
+                runnable.run();
+                return;
+            case 2:
+                Process.setThreadPriority(0);
+                runnable.run();
+                return;
+            case 3:
+                Deque deque = (Deque) il7.b.get();
+                r4f.h(deque);
+                deque.add(runnable);
+                if (deque.size() <= 1) {
+                    do {
+                        runnable.run();
+                        deque.removeFirst();
+                        runnable = (Runnable) deque.peekFirst();
+                    } while (runnable != null);
+                    return;
+                }
+                return;
+            default:
+                il7.b.set(new ArrayDeque());
+                runnable.run();
+                return;
+        }
+    }
 
-    int p(nm4 nm4Var, rb3 rb3Var, int i);
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return this.b.toString();
+            default:
+                return super.toString();
+        }
+    }
 }

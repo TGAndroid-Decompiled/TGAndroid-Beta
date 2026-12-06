@@ -1,39 +1,20 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.Messenger;
 import android.os.Parcel;
 import android.os.Parcelable;
-public final class h0e implements Parcelable {
-    public static final Parcelable.Creator<h0e> CREATOR = new kmd((byte) 17);
-    public final Messenger a;
+public abstract class h0e {
+    public static final int a = 0;
 
-    public h0e(IBinder iBinder) {
-        this.a = new Messenger(iBinder);
+    static {
+        h0e.class.getClassLoader();
     }
 
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != null) {
-            try {
-                return this.a.getBinder().equals(((h0e) obj).a.getBinder());
-            } catch (ClassCastException unused) {
-                return false;
-            }
+    public static void a(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+            return;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.getBinder().hashCode();
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeStrongBinder(this.a.getBinder());
+        parcel.writeInt(1);
+        parcelable.writeToParcel(parcel, 0);
     }
 }

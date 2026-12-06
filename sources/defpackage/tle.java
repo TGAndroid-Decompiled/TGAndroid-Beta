@@ -1,17 +1,19 @@
 package defpackage;
-public final class tle implements gx7 {
-    public static final tle a = new Object();
+
+import j$.util.Objects;
+import java.util.Comparator;
+public abstract class tle {
+    public static final Comparator a;
 
     static {
-        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            hx7 hx7Var = (hx7) obj2;
-            throw null;
+        Comparator comparator;
+        try {
+            Object[] enumConstants = Class.forName(tle.class.getName().concat("$UnsafeComparator")).getEnumConstants();
+            Objects.requireNonNull(enumConstants);
+            comparator = (Comparator) enumConstants[0];
+        } catch (Throwable unused) {
+            comparator = ole.a;
         }
-        throw new ClassCastException();
+        a = comparator;
     }
 }

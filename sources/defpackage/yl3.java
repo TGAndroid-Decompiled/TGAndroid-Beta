@@ -1,70 +1,72 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-public final class yl3 extends tsb {
-    public long E;
-    public int F;
-    public int G;
-    public final cm3 H;
-    public boolean x;
-    public float y;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.a;
+public final class yl3 extends View implements kvb {
+    public final in0 a;
+    public final Paint b;
+    public final RectF c;
+    public final RectF d;
+    public final RectF e;
+    public final hf3 f;
 
-    public yl3(cm3 cm3Var, Context context) {
+    public yl3(Context context) {
         super(context);
-        this.H = cm3Var;
+        this.a = new in0(380L, this, n63.h);
+        this.b = new Paint(1);
+        this.c = new RectF();
+        this.d = new RectF();
+        this.e = new RectF();
+        this.f = new hf3(this, (byte) 11);
+        updateColors();
     }
 
     @Override
-    public final void a() {
-        cm3 cm3Var = this.H;
-        Drawable drawable = cm3Var.P;
-        if (drawable != null) {
-            Rect bounds = drawable.getBounds();
-            Drawable drawable2 = cm3Var.P;
-            int i = this.F;
-            drawable2.setBounds(i, this.G, bounds.width() + i, bounds.height() + this.G);
-        }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ul.f3(this.f, 3000L);
     }
 
     @Override
-    public final void b() {
-        cm3 cm3Var = this.H;
-        Drawable drawable = cm3Var.P;
-        if (drawable != null) {
-            Rect bounds = drawable.getBounds();
-            int M = (int) (this.y * pl.M(3.0f));
-            int i = bounds.left;
-            this.F = i;
-            int i2 = bounds.top;
-            this.G = i2;
-            cm3Var.P.setBounds(i + M, pl.M(1.0f) + i2, bounds.width() + this.F + M, bounds.height() + pl.M(1.0f) + this.G);
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = elapsedRealtime - this.E;
-            if (j > 17) {
-                j = 17;
-            }
-            this.E = elapsedRealtime;
-            boolean z = this.x;
-            float f = this.y;
-            if (!z) {
-                float f2 = (((float) j) / 664.0f) + f;
-                this.y = f2;
-                if (f2 >= 1.0f) {
-                    this.x = true;
-                    this.y = 1.0f;
-                }
-            } else {
-                float f3 = f - (((float) j) / 664.0f);
-                this.y = f3;
-                if (f3 <= 0.0f) {
-                    this.x = false;
-                    this.y = 0.0f;
-                }
-            }
-            getTextView().invalidate();
-        }
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ul.r(this.f);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f = this.a.e;
+        RectF rectF = this.d;
+        RectF rectF2 = this.c;
+        RectF rectF3 = this.e;
+        ul.X1(f, rectF, rectF2, rectF3);
+        float W1 = ul.W1(f, ul.M(15.0f), 0);
+        canvas.drawRoundRect(rectF3, W1, W1, this.b);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int currentActionBarHeight = a.getCurrentActionBarHeight();
+        int paddingTop = getPaddingTop();
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(paddingTop + currentActionBarHeight, 1073741824));
+        this.c.set(0.0f, 0.0f, getMeasuredWidth(), paddingTop);
+        int M = ((currentActionBarHeight / 2) + paddingTop) - ul.M(15.0f);
+        int M2 = ul.M(12.0f);
+        this.d.set(ul.M(12.0f), M, ul.M(30.0f) + M2, ul.M(30.0f) + M);
+    }
+
+    @Override
+    public final void updateColors() {
+        this.b.setColor(svb.x0(null, svb.Wl, false));
+        invalidate();
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

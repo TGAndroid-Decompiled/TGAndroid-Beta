@@ -1,14 +1,24 @@
 package defpackage;
 
-import android.view.View;
+import android.os.Bundle;
 public final class hs4 {
-    public boolean a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public Object f;
-    public Object g;
-    public Object h;
-    public View i;
+    public final ks4 a;
+
+    public hs4(ks4 ks4Var) {
+        this.a = ks4Var;
+    }
+
+    public final void a() {
+        Bundle bundle;
+        ks4 ks4Var = this.a;
+        ks4Var.h0.f();
+        ypd.b(ks4Var);
+        Bundle bundle2 = ks4Var.b;
+        if (bundle2 != null) {
+            bundle = bundle2.getBundle("registryState");
+        } else {
+            bundle = null;
+        }
+        ks4Var.h0.g(bundle);
+    }
 }

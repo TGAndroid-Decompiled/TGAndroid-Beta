@@ -1,91 +1,69 @@
 package defpackage;
+public final class d46 implements jx3 {
+    public final String a;
+    public final int b;
+    public final r48 c;
+    public final ef1 d;
+    public p9c e;
+    public String f;
+    public or4 g;
+    public byte h;
+    public int i;
+    public int j;
+    public short k;
+    public long l;
+    public boolean m;
+    public int n;
+    public int o;
+    public int p;
+    public boolean q;
+    public long r;
+    public int s;
+    public long t;
+    public int u;
+    public String v;
 
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class d46 implements fkc {
-    public final byte a;
-    public final LaunchActivity b;
-    public final oh5 c;
-    public final Long d;
-
-    public d46(LaunchActivity launchActivity, oh5 oh5Var, Long l, byte b) {
-        this.a = b;
-        this.b = launchActivity;
-        this.c = oh5Var;
-        this.d = l;
+    public d46(String str, int i) {
+        this.a = str;
+        this.b = i;
+        r48 r48Var = new r48(1024);
+        this.c = r48Var;
+        byte[] bArr = r48Var.a;
+        this.d = new ef1(bArr.length, bArr);
+        this.l = -9223372036854775807L;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        Long l = this.d;
-        oh5 oh5Var = this.c;
-        LaunchActivity launchActivity = this.b;
-        TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj;
-        switch (b) {
-            case 0:
-                String str = LaunchActivity.C1;
-                try {
-                    oh5Var.run();
-                } catch (Exception e) {
-                    ef4.g(e, true);
-                }
-                e Q = LaunchActivity.Q();
-                if (storyItem == null) {
-                    c41 Y = c41.Y();
-                    if (Y != null) {
-                        zt2.u(null, 2131744201, Y, 2131624233, 36);
-                        return;
-                    }
-                    return;
-                } else if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
-                    c41 Y2 = c41.Y();
-                    if (Y2 != null) {
-                        zt2.u(null, 2131744201, Y2, 2131624232, 36);
-                        return;
-                    }
-                    return;
-                } else if (Q != null) {
-                    storyItem.dialogId = l.longValue();
-                    ujb createOverlayStoryViewer = Q.createOverlayStoryViewer();
-                    createOverlayStoryViewer.z();
-                    createOverlayStoryViewer.J(launchActivity, storyItem, null);
-                    return;
-                } else {
-                    return;
-                }
-            default:
-                String str2 = LaunchActivity.C1;
-                try {
-                    oh5Var.run();
-                } catch (Exception e2) {
-                    ef4.g(e2, true);
-                }
-                e Q2 = LaunchActivity.Q();
-                if (storyItem == null) {
-                    c41 Y3 = c41.Y();
-                    if (Y3 != null) {
-                        zt2.u(null, 2131744201, Y3, 2131624233, 36);
-                        return;
-                    }
-                    return;
-                } else if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
-                    c41 Y4 = c41.Y();
-                    if (Y4 != null) {
-                        zt2.u(null, 2131744201, Y4, 2131624232, 36);
-                        return;
-                    }
-                    return;
-                } else if (Q2 != null) {
-                    storyItem.dialogId = l.longValue();
-                    ujb createOverlayStoryViewer2 = Q2.createOverlayStoryViewer();
-                    createOverlayStoryViewer2.z();
-                    createOverlayStoryViewer2.J(launchActivity, storyItem, null);
-                    return;
-                } else {
-                    return;
-                }
-        }
+    public final void b(defpackage.r48 r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d46.b(r48):void");
+    }
+
+    @Override
+    public final void d() {
+        this.h = (byte) 0;
+        this.l = -9223372036854775807L;
+        this.m = false;
+    }
+
+    @Override
+    public final void g(int i, long j) {
+        this.l = j;
+    }
+
+    @Override
+    public final void h(ka4 ka4Var, eec eecVar) {
+        eecVar.a();
+        eecVar.b();
+        this.e = ka4Var.a0(eecVar.d, 1);
+        eecVar.b();
+        this.f = eecVar.e;
+    }
+
+    @Override
+    public final void e() {
+    }
+
+    @Override
+    public final void f() {
     }
 }

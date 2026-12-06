@@ -1,15 +1,5 @@
 package defpackage;
 
-import android.view.View;
-public final class fe8 extends View {
-    public int a;
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(xq8.E(2.0f, this.a, 1073741824), xq8.E(2.0f, this.a, 1073741824));
-    }
-
-    public void setItemSize(int i) {
-        this.a = i;
-    }
+import android.widget.LinearLayout;
+public final class fe8 extends LinearLayout {
 }

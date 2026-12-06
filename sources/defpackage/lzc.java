@@ -1,112 +1,114 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BlurMaskFilter;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.a;
-public final class lzc extends Drawable {
-    public static float[] k;
-    public static Bitmap l;
-    public static Bitmap m;
-    public final int b;
-    public final int c;
-    public final Drawable d;
-    public float f;
-    public float g;
-    public static final float[] j = {0.2126f, 0.7152f, 0.0722f};
-    public static final int[] n = new int[2];
-    public static final int[] o = new int[2];
-    public final Paint a = new Paint(3);
-    public float e = -1.0f;
-    public int h = 255;
-    public float i = 1.0f;
+import android.content.Context;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.View;
+import android.view.WindowManager;
+import java.util.WeakHashMap;
+public final class lzc implements SensorEventListener {
+    public static lzc H;
+    public float E;
+    public float F;
+    public final SensorManager a;
+    public final Sensor b;
+    public final WindowManager c;
+    public boolean r;
+    public boolean s;
+    public float w;
+    public float x;
+    public final Handler d = new Handler(Looper.getMainLooper());
+    public final WeakHashMap e = new WeakHashMap();
+    public final float[] f = new float[9];
+    public final float[] h = new float[9];
+    public final float[] n = new float[3];
+    public int y = -1;
+    public final kzc G = new kzc(this);
 
-    public lzc(int i, int i2) {
-        this.b = i;
-        this.c = i2;
-        Drawable e = a10.e(a.b, 2131232841);
-        this.d = e;
-        if (l != null) {
-            return;
+    public lzc(Context context) {
+        Sensor defaultSensor;
+        SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
+        this.a = sensorManager;
+        this.c = (WindowManager) context.getSystemService("window");
+        if (sensorManager == null) {
+            defaultSensor = null;
+        } else {
+            defaultSensor = sensorManager.getDefaultSensor(15);
         }
-        Bitmap createBitmap = Bitmap.createBitmap(84, 84, Bitmap.Config.ARGB_8888);
-        e.setBounds(0, 0, 84, 84);
-        e.draw(new Canvas(createBitmap));
-        Paint paint = new Paint();
-        BlurMaskFilter.Blur blur = BlurMaskFilter.Blur.NORMAL;
-        paint.setMaskFilter(new BlurMaskFilter(15.0f, blur));
-        l = createBitmap.extractAlpha(paint, n);
-        paint.setMaskFilter(new BlurMaskFilter(4.5f, blur));
-        m = createBitmap.extractAlpha(paint, o);
-        createBitmap.recycle();
+        if (defaultSensor == null && sensorManager != null) {
+            defaultSensor = sensorManager.getDefaultSensor(11);
+        }
+        this.b = defaultSensor;
     }
 
-    public static float[] a(float f, float f2, float f3) {
-        float max = Math.max(f, Math.max(f2, f3));
-        float min = max - Math.min(f, Math.min(f2, f3));
-        float f4 = 0.55f * max;
-        if (min > f4) {
-            float f5 = f4 / min;
-            f = tg4.A(f, max, f5, max);
-            f2 = tg4.A(f2, max, f5, max);
-            f3 = tg4.A(f3, max, f5, max);
+    public final void a() {
+        if (this.r) {
+            this.a.unregisterListener(this);
         }
-        return new float[]{f, f2, f3};
+        this.s = false;
+        this.r = false;
+        this.d.removeCallbacks(this.G);
+        this.F = 0.0f;
+        this.E = 0.0f;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        if (this.h > 0 && this.e >= 0.0f) {
-            Rect bounds = getBounds();
-            if (this.i > 0.0f) {
-                float width = bounds.width() / 84.0f;
-                canvas.save();
-                canvas.translate(bounds.left, bounds.top);
-                canvas.scale(width, bounds.height() / 84.0f);
-                Paint paint = this.a;
-                paint.setColor(-16777216);
-                paint.setAlpha((int) (this.h * 0.35f * this.i));
-                Bitmap bitmap = l;
-                int[] iArr = n;
-                canvas.drawBitmap(bitmap, iArr[0], (pl.M(1.0f) / width) + iArr[1], paint);
-                paint.setAlpha((int) (this.h * 0.55f * this.i));
-                Bitmap bitmap2 = m;
-                int[] iArr2 = o;
-                canvas.drawBitmap(bitmap2, iArr2[0], iArr2[1], paint);
-                canvas.restore();
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        int i;
+        float[] fArr = sensorEvent.values;
+        float[] fArr2 = this.f;
+        SensorManager.getRotationMatrixFromVector(fArr2, fArr);
+        int rotation = this.c.getDefaultDisplay().getRotation();
+        int i2 = this.y;
+        if (i2 != rotation) {
+            this.s = false;
+            this.y = rotation;
+        } else {
+            rotation = i2;
+        }
+        int i3 = 129;
+        if (rotation == 1) {
+            i = 129;
+            i3 = 2;
+        } else {
+            i = 130;
+            if (rotation != 2) {
+                if (rotation == 3) {
+                    i3 = 130;
+                    i = 1;
+                } else {
+                    i = 2;
+                    i3 = 1;
+                }
             }
-            Drawable drawable = this.d;
-            drawable.setBounds(bounds);
-            drawable.setAlpha(this.h);
-            drawable.draw(canvas);
+        }
+        float[] fArr3 = this.h;
+        SensorManager.remapCoordinateSystem(fArr2, i3, i, fArr3);
+        float[] fArr4 = this.n;
+        SensorManager.getOrientation(fArr3, fArr4);
+        if (!Float.isNaN(fArr4[1]) && !Float.isNaN(fArr4[2])) {
+            if (!this.s) {
+                this.w = fArr4[1];
+                this.x = fArr4[2];
+                this.s = true;
+            }
+            float w = ez6.w((float) Math.IEEEremainder(fArr4[2] - this.x, 6.283185307179586d), 0.45f, 1.0f, -1.0f);
+            float w2 = ez6.w((float) Math.IEEEremainder(fArr4[1] - this.w, 6.283185307179586d), 0.45f, 1.0f, -1.0f);
+            float f = this.E;
+            this.E = xg4.A(w, f, 0.12f, f);
+            float f2 = this.F;
+            this.F = xg4.A(w2, f2, 0.12f, f2);
+            for (View view : this.e.keySet()) {
+                view.invalidate();
+            }
         }
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return this.c;
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return this.b;
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.h = i;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }
